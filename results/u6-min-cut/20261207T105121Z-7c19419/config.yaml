@@ -1,0 +1,12 @@
+# U6: edge-disjoint Spraypoint paths of the Figure 13 RNG design (n=192, d=16, p=10, h=2),
+# every ordered pair, the same graphs as experiments/u6-figure13.yaml. Section 9.3 (p.11)
+# explains the low-f gap by this count: the fat tree's up-down paths give every pair the ToR
+# degree (16 here, tests/test_u6_fattree.py), RNG about 10% fewer at h=2.
+experiment: u6-min-cut
+kind: min_cut
+seeds: [1, 2, 3]
+processes: 16
+spraypoint:
+  - {p: 10, h: 2, pairs: all}
+cases:
+  - {name: figure13-rng, graph: random_regular, n: 192, d: 16}
