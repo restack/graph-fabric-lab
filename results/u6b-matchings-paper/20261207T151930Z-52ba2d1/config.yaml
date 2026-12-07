@@ -1,0 +1,25 @@
+# U6b: Figure 13's matchings panel at the paper's scale (section 9.3, p.11-12): 61,440 servers
+# on 960 ToRs of capacity 64, 128-port switches, both fabrics designed for a worst-case 3:1.
+# RNG: the section 7.4 design (model.design: n=960, d=64, h=2) at p_min = 13, and at p = 64,
+# the largest p the design admits, on a subset of f. LP (PDLP, KKT 1e-5) and ECMP on Spraypoint.
+# Fat tree: fattree.pod_cut_bound, 24-ToR pods (40 pods, 960 + 640 + 160 switches with four
+# parallel ToR-aggregation links) as the main line, 96-ToR pods (10 pods, single links) as a
+# sensitivity line. Traffic seeds as in u6-figure13: (graph seed, 2, round(1000 f), k).
+experiment: u6b-matchings-paper
+kind: matchings_paper
+seeds: [1, 2, 3]
+matrices: 5
+workers: 16
+servers: 61440
+ports: 128
+rng:
+  n: 960
+  d: 64
+  p: [13, 64]
+  h: 2
+  graph: random_regular
+  f: {64: [0.05, 0.1, 0.15, 0.2, 0.3, 0.5, 1.0]}
+fat_tree: {oversub: 3, tors_per_pod: [24, 96]}
+f: [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1}
+figure: phase1/figures/u6b-matchings-paper.svg
