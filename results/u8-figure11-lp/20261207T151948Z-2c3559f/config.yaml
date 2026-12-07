@@ -1,0 +1,28 @@
+# U8: Figure 11's simulation ("RNG") curves (p.11): the U4 LP along the four one-at-a-time
+# sweeps from the default n=1000 d=64 p=4 h=2, x values from phase0/paper-unknowns.md
+# section 10, random_regular, worst of k random derangements per graph seed. The paper uses
+# 100 matchings per setting and plots their minimum (p.10).
+# Budget (brief section 6): 8 cores, about 2 h. LP nonzeros run from 0.3x (d=20) to 4.2x
+# (n=4000) and 5.2x (h=16) the default's 1.08M (phase1/notes/u8.md), and PDLP time grows
+# faster than size, so 2 seeds x 2 matrices per point and 2 seeds x 1 matrix at the four
+# biggest points. U4 has worst of 2 within 0.005 of worst of 10 at the default point.
+# PDLP at KKT tolerance 1e-5, one thread per LP, one LP per core; 1 h limit per LP.
+experiment: u8-figure11-lp
+kind: figure11_lp
+seeds: [1, 2]
+matrices: 2
+reduced: {matrices: 1, at: {n: [3000, 4000], h: [8, 16]}}
+workers: 8
+lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1, time_limit: 3600}
+default: {n: 1000, d: 64, p: 4, h: 2}
+panels:
+  n: [500, 750, 1000, 1500, 2000, 3000, 4000]
+  d: [20, 24, 32, 48, 64, 80, 96]
+  p: [1, 2, 4, 8, 16, 32]
+  h: [1, 2, 4, 8, 16]
+model_grid:
+  n: [500, 750, 1000, 1250, 1500, 1750, 2000, 2250, 2500, 2750, 3000, 3250, 3500, 3750, 4000]
+  d: [20, 24, 28, 32, 40, 48, 56, 64, 72, 80, 88, 96]
+  p: [1, 2, 4, 8, 16, 32]
+  h: [1, 2, 4, 8, 16]
+figure: phase1/figures/u8-figure11.svg
