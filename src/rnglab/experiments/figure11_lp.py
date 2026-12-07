@@ -133,6 +133,13 @@ def _summarize(point: dict, seeds: list, solved: dict) -> dict:
     }
 
 
+def replot(result_json: str) -> None:
+    """Redraw the figure from a finished run's result.json."""
+    record = json.loads(Path(result_json).read_text())
+    config, result = record["config"], record["result"]
+    _plot(result["points"], config["default"], config["model_grid"], Path(config["figure"]))
+
+
 def _plot(summaries: list, default: dict, grid: dict, path: Path) -> None:
     fig = Figure(figsize=(10, 3.1), layout="constrained")
     axes = fig.subplots(1, 4, sharey=True)
@@ -144,6 +151,7 @@ def _plot(summaries: list, default: dict, grid: dict, path: Path) -> None:
             ax.plot(xs, [oversubscription_h2_approx(x, default["d"], default["p"]) for x in xs], color="#257de0",
                     lw=1.2, ls="--", label="footnote 7: log_d(n/p) + 2")
         rows = sorted((s for s in summaries if var in s["panel_x"]), key=lambda s: s[var])
+        rows = [s for s in rows if s["lp_status"] == ["Optimal"]]  # an LP stopped at the time limit has no r
         mean = np.array([s["lp_worst"]["mean"] for s in rows])
         lo = mean - [s["lp_worst"]["min"] for s in rows]
         hi = [s["lp_worst"]["max"] for s in rows] - mean
