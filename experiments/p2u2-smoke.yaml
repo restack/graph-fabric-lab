@@ -1,0 +1,17 @@
+# P2-U2 smoke run: the failure_units pipeline on a 96-ToR ShuffleBox graph and a 16-port fat tree,
+# seconds instead of hours. Not a result; run it after a code change before the full config:
+#   uv run rnglab run experiments/p2u2-smoke.yaml --results /tmp/rnglab-smoke
+experiment: p2u2-smoke
+kind: failure_units
+seeds: [1, 2]
+workers: 6
+tors: 96
+f: 1.0
+min_cut_pairs: 200
+lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1, time_limit: 3600}
+rng: {n: 96, d: 16, p: 4, h: 2, rooms: 4, keep_parallel: true, server_links: 16}
+fat_tree: {ports: 16, oversub: 3, pods: 16, tors_per_pod: 6}
+models:
+  rng: {tor: [1, 5], box: [1], trunk: [1, 4], panel: [1], room: [1]}
+  fat_tree: {agg: [1, 4], spine: [1, 2], pod: [1]}
+figure: /tmp/rnglab-smoke/p2u2-smoke.svg

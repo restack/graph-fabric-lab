@@ -1,0 +1,22 @@
+# P2-U2: correlated failures of physical units against random link failures at the same lost link
+# count (brief section 3 H5, phase2/PLAN.md section 2). Figure 13's scale: 960 ToRs of 64 servers.
+# RNG: ShuffleBox graph n=960, d=64, 10 rooms, keep_parallel (one link per fiber path, so a trunk
+# is 32 links), Spraypoint p=13 h=2. Fat tree: 128 ports, 3:1, 40 pods of 24 ToRs, ECMP shortest
+# path. f=1 matchings, matrix (trial, 2, 1000, 0); LP (PDLP, KKT 1e-5) and ECMP on routable pairs.
+# Every correlated size also runs a random-link twin. Sizes put lost links near 2%, 10% and 20%;
+# the 10% and 20% bands are the H5 rule's, registered in .audit/p2u2.tsv before this run.
+# Min cut: 5000 uniform ordered ToR pairs per trial, the same pairs in every scenario of the trial.
+experiment: p2u2-correlated-failures
+kind: failure_units
+seeds: [1, 2, 3]
+workers: 6
+tors: 960
+f: 1.0
+min_cut_pairs: 5000
+lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1, time_limit: 3600}
+rng: {n: 960, d: 64, p: 13, h: 2, rooms: 10, keep_parallel: true, server_links: 64}
+fat_tree: {ports: 128, oversub: 3, pods: 40, tors_per_pod: 24}
+models:
+  rng: {tor: [1, 10, 48, 96], box: [1, 5, 26, 52], trunk: [1, 19, 96, 192], panel: [1, 2], room: [1, 2]}
+  fat_tree: {agg: [1, 13, 64, 128], spine: [1, 13, 64, 128], pod: [1, 4, 8]}
+figure: phase2/figures/p2u2-correlated-failures.svg
