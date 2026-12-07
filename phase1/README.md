@@ -110,7 +110,7 @@ L 규모 실험은 오래 걸린다. U3 min cut은 6코어에서 약 34분, U4 L
 
 ## Phase 2·3에 넘기는 것
 
-- `rnglab.shufflebox.lost_arcs()`는 포트, ShuffleBox, 패널 장애를 끊기는 arc 집합으로 바꾼다. Phase 2 상관 장애에 쓴다.
+- `rnglab.shufflebox.lost_arcs()`는 포트, ShuffleBox, 패널 장애를 끊기는 arc 집합으로 바꾼다. Phase 2 상관 장애에 쓴다. Phase 2 P2-U0에서 `lost_links()`로 바뀌었다(`phase2/PLAN.md` 1절).
 - fat-tree의 r은 pod 경계 하한식으로 어떤 규모에서도 닫힌 형태로 나온다.
 - RNG LP는 스프레이 열이 d × 수요 쌍 수만큼 생긴다. clique(1)은 n=960에서 약 5,900만 열이라 풀 수 없다.
 - 열린 항목:
