@@ -12,7 +12,7 @@ normalization `link_failures.choose` picks:
 - every LP Optimal and under 1 h.
 """
 
-from rnglab.experiments.link_failures import FABRICS, NORMALIZATIONS, SLIDE
+from rnglab.experiments.link_failures import FABRICS, NORMALIZATIONS, SLIDE, choose
 
 X = 0.3
 TOL = 0.04
@@ -25,7 +25,8 @@ def check(gate, newest_result, notes) -> None:
         gate("P2-U1", "p2u1-link-failures run", False, "no result.json", "run experiments/p2u1-link-failures.yaml")
         return
     res = record["result"]
-    norm = res["choice"]["normalization"]
+    choice = choose(res["curves"], X)  # the rule as fixed, also for runs stored before 5c0d16c
+    norm = choice["normalization"]
     at = {(panel, fabric): next(p for p in pts if p["x"] == X)
           for panel, by_fabric in res["curves"].items() for fabric, pts in by_fabric.items()}
 
@@ -48,9 +49,9 @@ def check(gate, newest_result, notes) -> None:
          f"{record['config']['workers']} concurrent, peak RSS {lp['peak_rss_mb_max']:.0f} MB",
          "all Optimal, each < 3600 s")
 
-    distance = res["choice"]["distance"]
-    notes.append(f"P2-U1 normalization {norm} chosen; largest |mean - slide| at x={X}: "
-                 + ", ".join(f"{c} {distance[c]:.3f}" for c in NORMALIZATIONS))
+    distance = choice["distance"]
+    notes.append(f"P2-U1 normalization {norm} chosen (stored run: {res['choice']['normalization']}); largest "
+                 f"|mean - slide| at x={X}: " + ", ".join(f"{c} {distance[c]:.4f}" for c in NORMALIZATIONS))
     for panel in res["curves"]:
         line = ", ".join(f"{fabric} " + " / ".join(f"{c} {at[(panel, fabric)]['ecmp'][c]['mean']:.2f}"
                                                    for c in NORMALIZATIONS) for fabric in FABRICS)
