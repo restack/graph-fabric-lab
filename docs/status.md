@@ -2,7 +2,7 @@
 
 | Phase | State | Output |
 | --- | --- | --- |
-| 0. Source cross-check and survey | running, started 2026-12-07 | `phase0/` |
-| 1. Reproduction | waiting for operator go after Phase 0 | |
+| 0. Source cross-check and survey | done 2026-12-07, waiting at gate for operator decisions D1-D5 | `phase0/README.md` |
+| 1. Reproduction | waiting for operator go | |
 | 2. Failures and expansion | not started | |
 | 3. AI fabric | not started, needs scope check | |
