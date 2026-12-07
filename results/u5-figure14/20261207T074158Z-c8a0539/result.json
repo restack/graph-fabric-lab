@@ -1,0 +1,825 @@
+{
+  "experiment": "u5-figure14",
+  "kind": "figure14",
+  "run": "20261207T074158Z-c8a0539",
+  "seeds": [
+    1
+  ],
+  "git": {
+    "commit": "c8a0539a6cce2ae0917832e7ce1a2eef3851c391",
+    "dirty": false
+  },
+  "started_utc": "2026-12-07T07:41:58+00:00",
+  "elapsed_s": 0.096,
+  "environment": {
+    "python": "3.13.9",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "networkx": "3.7"
+  },
+  "config": {
+    "experiment": "u5-figure14",
+    "kind": "figure14",
+    "seeds": [
+      1
+    ],
+    "h": 2,
+    "regime_factor": 10,
+    "figure11_range": {
+      "n": [
+        500,
+        4000
+      ],
+      "d": [
+        20,
+        96
+      ],
+      "p": [
+        1,
+        32
+      ]
+    },
+    "figure": "phase1/figures/u5-figure14.svg"
+  },
+  "result": {
+    "bars": [
+      {
+        "ports": 32,
+        "servers": 2048,
+        "oversub": 1,
+        "n": 256,
+        "d": 24,
+        "h": 2,
+        "p_min": 8,
+        "p": 24,
+        "tor_ratio": 0.3333333333333333,
+        "fat_tree": {
+          "tor": 128.0,
+          "aggregation": 128.0,
+          "spine": 64.0,
+          "switches": 320.0
+        },
+        "reduction_pct": 19.999999999999996
+      },
+      {
+        "ports": 32,
+        "servers": 2048,
+        "oversub": 2,
+        "n": 158,
+        "d": 19,
+        "h": 2,
+        "p_min": 7,
+        "p": 19,
+        "tor_ratio": 0.6842105263157895,
+        "fat_tree": {
+          "tor": 128.0,
+          "aggregation": 96.0,
+          "spine": 32.0,
+          "switches": 256.0
+        },
+        "reduction_pct": 38.28125
+      },
+      {
+        "ports": 32,
+        "servers": 2048,
+        "oversub": 3,
+        "n": 128,
+        "d": 16,
+        "h": 2,
+        "p_min": 5,
+        "p": 16,
+        "tor_ratio": 1.0,
+        "fat_tree": {
+          "tor": 128.0,
+          "aggregation": 85.33333333333333,
+          "spine": 21.333333333333332,
+          "switches": 234.66666666666666
+        },
+        "reduction_pct": 45.454545454545446
+      },
+      {
+        "ports": 32,
+        "servers": 2048,
+        "oversub": 7,
+        "n": 128,
+        "d": 16,
+        "h": 2,
+        "p_min": 1,
+        "p": 16,
+        "tor_ratio": 1.0,
+        "fat_tree": {
+          "tor": 128.0,
+          "aggregation": 73.14285714285714,
+          "spine": 9.142857142857142,
+          "switches": 210.28571428571428
+        },
+        "reduction_pct": 39.13043478260869
+      },
+      {
+        "ports": 32,
+        "servers": 2048,
+        "oversub": 15,
+        "n": 128,
+        "d": 16,
+        "h": 2,
+        "p_min": 1,
+        "p": 16,
+        "tor_ratio": 1.0,
+        "fat_tree": {
+          "tor": 128.0,
+          "aggregation": 68.26666666666667,
+          "spine": 4.266666666666667,
+          "switches": 200.53333333333333
+        },
+        "reduction_pct": 36.170212765957444
+      },
+      {
+        "ports": 32,
+        "servers": 4096,
+        "oversub": 1,
+        "n": 512,
+        "d": 24,
+        "h": 2,
+        "p_min": 20,
+        "p": 24,
+        "tor_ratio": 0.3333333333333333,
+        "fat_tree": {
+          "tor": 256.0,
+          "aggregation": 256.0,
+          "spine": 128.0,
+          "switches": 640.0
+        },
+        "reduction_pct": 19.999999999999996
+      },
+      {
+        "ports": 32,
+        "servers": 4096,
+        "oversub": 2,
+        "n": 342,
+        "d": 20,
+        "h": 2,
+        "p_min": 4,
+        "p": 20,
+        "tor_ratio": 0.6,
+        "fat_tree": {
+          "tor": 256.0,
+          "aggregation": 192.0,
+          "spine": 64.0,
+          "switches": 512.0
+        },
+        "reduction_pct": 33.203125
+      },
+      {
+        "ports": 32,
+        "servers": 4096,
+        "oversub": 3,
+        "n": 256,
+        "d": 16,
+        "h": 2,
+        "p_min": 14,
+        "p": 16,
+        "tor_ratio": 1.0,
+        "fat_tree": {
+          "tor": 256.0,
+          "aggregation": 170.66666666666666,
+          "spine": 42.666666666666664,
+          "switches": 469.3333333333333
+        },
+        "reduction_pct": 45.454545454545446
+      },
+      {
+        "ports": 32,
+        "servers": 4096,
+        "oversub": 7,
+        "n": 256,
+        "d": 16,
+        "h": 2,
+        "p_min": 1,
+        "p": 16,
+        "tor_ratio": 1.0,
+        "fat_tree": {
+          "tor": 256.0,
+          "aggregation": 146.28571428571428,
+          "spine": 18.285714285714285,
+          "switches": 420.57142857142856
+        },
+        "reduction_pct": 39.13043478260869
+      },
+      {
+        "ports": 32,
+        "servers": 4096,
+        "oversub": 15,
+        "n": 256,
+        "d": 16,
+        "h": 2,
+        "p_min": 1,
+        "p": 16,
+        "tor_ratio": 1.0,
+        "fat_tree": {
+          "tor": 256.0,
+          "aggregation": 136.53333333333333,
+          "spine": 8.533333333333333,
+          "switches": 401.06666666666666
+        },
+        "reduction_pct": 36.170212765957444
+      },
+      {
+        "ports": 32,
+        "servers": 8192,
+        "oversub": 1,
+        "n": 1171,
+        "d": 25,
+        "h": 2,
+        "p_min": 8,
+        "p": 25,
+        "tor_ratio": 0.28,
+        "fat_tree": {
+          "tor": 512.0,
+          "aggregation": 512.0,
+          "spine": 256.0,
+          "switches": 1280.0
+        },
+        "reduction_pct": 8.515625000000004
+      },
+      {
+        "ports": 32,
+        "servers": 8192,
+        "oversub": 2,
+        "n": 745,
+        "d": 21,
+        "h": 2,
+        "p_min": 4,
+        "p": 21,
+        "tor_ratio": 0.5238095238095238,
+        "fat_tree": {
+          "tor": 512.0,
+          "aggregation": 384.0,
+          "spine": 128.0,
+          "switches": 1024.0
+        },
+        "reduction_pct": 27.24609375
+      },
+      {
+        "ports": 32,
+        "servers": 8192,
+        "oversub": 3,
+        "n": 547,
+        "d": 17,
+        "h": 2,
+        "p_min": 12,
+        "p": 17,
+        "tor_ratio": 0.8823529411764706,
+        "fat_tree": {
+          "tor": 512.0,
+          "aggregation": 341.3333333333333,
+          "spine": 85.33333333333333,
+          "switches": 938.6666666666666
+        },
+        "reduction_pct": 41.72585227272727
+      },
+      {
+        "ports": 32,
+        "servers": 8192,
+        "oversub": 7,
+        "n": 512,
+        "d": 16,
+        "h": 2,
+        "p_min": 2,
+        "p": 16,
+        "tor_ratio": 1.0,
+        "fat_tree": {
+          "tor": 512.0,
+          "aggregation": 292.57142857142856,
+          "spine": 36.57142857142857,
+          "switches": 841.1428571428571
+        },
+        "reduction_pct": 39.13043478260869
+      },
+      {
+        "ports": 32,
+        "servers": 8192,
+        "oversub": 15,
+        "n": 512,
+        "d": 16,
+        "h": 2,
+        "p_min": 2,
+        "p": 16,
+        "tor_ratio": 1.0,
+        "fat_tree": {
+          "tor": 512.0,
+          "aggregation": 273.06666666666666,
+          "spine": 17.066666666666666,
+          "switches": 802.1333333333333
+        },
+        "reduction_pct": 36.170212765957444
+      },
+      {
+        "ports": 128,
+        "servers": 131072,
+        "oversub": 1,
+        "n": 4096,
+        "d": 96,
+        "h": 2,
+        "p_min": 41,
+        "p": 96,
+        "tor_ratio": 0.3333333333333333,
+        "fat_tree": {
+          "tor": 2048.0,
+          "aggregation": 2048.0,
+          "spine": 1024.0,
+          "switches": 5120.0
+        },
+        "reduction_pct": 19.999999999999996
+      },
+      {
+        "ports": 128,
+        "servers": 131072,
+        "oversub": 2,
+        "n": 2571,
+        "d": 77,
+        "h": 2,
+        "p_min": 32,
+        "p": 77,
+        "tor_ratio": 0.6623376623376623,
+        "fat_tree": {
+          "tor": 2048.0,
+          "aggregation": 1536.0,
+          "spine": 512.0,
+          "switches": 4096.0
+        },
+        "reduction_pct": 37.2314453125
+      },
+      {
+        "ports": 128,
+        "servers": 131072,
+        "oversub": 3,
+        "n": 2048,
+        "d": 64,
+        "h": 2,
+        "p_min": 30,
+        "p": 64,
+        "tor_ratio": 1.0,
+        "fat_tree": {
+          "tor": 2048.0,
+          "aggregation": 1365.3333333333333,
+          "spine": 341.3333333333333,
+          "switches": 3754.6666666666665
+        },
+        "reduction_pct": 45.454545454545446
+      },
+      {
+        "ports": 128,
+        "servers": 131072,
+        "oversub": 7,
+        "n": 2048,
+        "d": 64,
+        "h": 2,
+        "p_min": 1,
+        "p": 64,
+        "tor_ratio": 1.0,
+        "fat_tree": {
+          "tor": 2048.0,
+          "aggregation": 1170.2857142857142,
+          "spine": 146.28571428571428,
+          "switches": 3364.5714285714284
+        },
+        "reduction_pct": 39.13043478260869
+      },
+      {
+        "ports": 128,
+        "servers": 131072,
+        "oversub": 15,
+        "n": 2048,
+        "d": 64,
+        "h": 2,
+        "p_min": 1,
+        "p": 64,
+        "tor_ratio": 1.0,
+        "fat_tree": {
+          "tor": 2048.0,
+          "aggregation": 1092.2666666666667,
+          "spine": 68.26666666666667,
+          "switches": 3208.5333333333333
+        },
+        "reduction_pct": 36.170212765957444
+      },
+      {
+        "ports": 128,
+        "servers": 262144,
+        "oversub": 1,
+        "n": 8192,
+        "d": 96,
+        "h": 2,
+        "p_min": 84,
+        "p": 96,
+        "tor_ratio": 0.3333333333333333,
+        "fat_tree": {
+          "tor": 4096.0,
+          "aggregation": 4096.0,
+          "spine": 2048.0,
+          "switches": 10240.0
+        },
+        "reduction_pct": 19.999999999999996
+      },
+      {
+        "ports": 128,
+        "servers": 262144,
+        "oversub": 2,
+        "n": 5141,
+        "d": 77,
+        "h": 2,
+        "p_min": 64,
+        "p": 77,
+        "tor_ratio": 0.6623376623376623,
+        "fat_tree": {
+          "tor": 4096.0,
+          "aggregation": 3072.0,
+          "spine": 1024.0,
+          "switches": 8192.0
+        },
+        "reduction_pct": 37.24365234375
+      },
+      {
+        "ports": 128,
+        "servers": 262144,
+        "oversub": 3,
+        "n": 4096,
+        "d": 64,
+        "h": 2,
+        "p_min": 62,
+        "p": 64,
+        "tor_ratio": 1.0,
+        "fat_tree": {
+          "tor": 4096.0,
+          "aggregation": 2730.6666666666665,
+          "spine": 682.6666666666666,
+          "switches": 7509.333333333333
+        },
+        "reduction_pct": 45.454545454545446
+      },
+      {
+        "ports": 128,
+        "servers": 262144,
+        "oversub": 7,
+        "n": 4096,
+        "d": 64,
+        "h": 2,
+        "p_min": 1,
+        "p": 64,
+        "tor_ratio": 1.0,
+        "fat_tree": {
+          "tor": 4096.0,
+          "aggregation": 2340.5714285714284,
+          "spine": 292.57142857142856,
+          "switches": 6729.142857142857
+        },
+        "reduction_pct": 39.13043478260869
+      },
+      {
+        "ports": 128,
+        "servers": 262144,
+        "oversub": 15,
+        "n": 4096,
+        "d": 64,
+        "h": 2,
+        "p_min": 1,
+        "p": 64,
+        "tor_ratio": 1.0,
+        "fat_tree": {
+          "tor": 4096.0,
+          "aggregation": 2184.5333333333333,
+          "spine": 136.53333333333333,
+          "switches": 6417.066666666667
+        },
+        "reduction_pct": 36.170212765957444
+      },
+      {
+        "ports": 128,
+        "servers": 524288,
+        "oversub": 1,
+        "n": 18725,
+        "d": 100,
+        "h": 2,
+        "p_min": 66,
+        "p": 100,
+        "tor_ratio": 0.28,
+        "fat_tree": {
+          "tor": 8192.0,
+          "aggregation": 8192.0,
+          "spine": 4096.0,
+          "switches": 20480.0
+        },
+        "reduction_pct": 8.5693359375
+      },
+      {
+        "ports": 128,
+        "servers": 524288,
+        "oversub": 2,
+        "n": 11398,
+        "d": 82,
+        "h": 2,
+        "p_min": 44,
+        "p": 82,
+        "tor_ratio": 0.5609756097560976,
+        "fat_tree": {
+          "tor": 8192.0,
+          "aggregation": 6144.0,
+          "spine": 2048.0,
+          "switches": 16384.0
+        },
+        "reduction_pct": 30.43212890625
+      },
+      {
+        "ports": 128,
+        "servers": 524288,
+        "oversub": 3,
+        "n": 8887,
+        "d": 69,
+        "h": 2,
+        "p_min": 69,
+        "p": 69,
+        "tor_ratio": 0.855072463768116,
+        "fat_tree": {
+          "tor": 8192.0,
+          "aggregation": 5461.333333333333,
+          "spine": 1365.3333333333333,
+          "switches": 15018.666666666666
+        },
+        "reduction_pct": 40.82697088068181
+      },
+      {
+        "ports": 128,
+        "servers": 524288,
+        "oversub": 7,
+        "n": 8192,
+        "d": 64,
+        "h": 2,
+        "p_min": 2,
+        "p": 64,
+        "tor_ratio": 1.0,
+        "fat_tree": {
+          "tor": 8192.0,
+          "aggregation": 4681.142857142857,
+          "spine": 585.1428571428571,
+          "switches": 13458.285714285714
+        },
+        "reduction_pct": 39.13043478260869
+      },
+      {
+        "ports": 128,
+        "servers": 524288,
+        "oversub": 15,
+        "n": 8192,
+        "d": 64,
+        "h": 2,
+        "p_min": 2,
+        "p": 64,
+        "tor_ratio": 1.0,
+        "fat_tree": {
+          "tor": 8192.0,
+          "aggregation": 4369.066666666667,
+          "spine": 273.06666666666666,
+          "switches": 12834.133333333333
+        },
+        "reduction_pct": 36.170212765957444
+      }
+    ],
+    "design_points_1to1": [
+      {
+        "ports": 32,
+        "servers": 2048,
+        "n": 256,
+        "d": 24,
+        "h": 2,
+        "mesh_target": 3.0,
+        "rng_switches": 256,
+        "fat_tree_switches": 320.0,
+        "reduction_pct": 19.999999999999996,
+        "at": {
+          "p": {
+            "p": 24,
+            "mesh_ratio": 2.9060297531558072,
+            "regime": {
+              "i_d_floor": true,
+              "i_d_much_less_than_n": true,
+              "ii_p_floor": true,
+              "iii_h_much_less_than_d": true
+            },
+            "in_regime": true,
+            "pd_over_n": 2.25,
+            "in_figure11_range": false
+          },
+          "p_min": {
+            "p": 8,
+            "mesh_ratio": 2.99339921558277,
+            "regime": {
+              "i_d_floor": true,
+              "i_d_much_less_than_n": true,
+              "ii_p_floor": true,
+              "iii_h_much_less_than_d": true
+            },
+            "in_regime": true,
+            "pd_over_n": 0.75,
+            "in_figure11_range": false
+          }
+        }
+      },
+      {
+        "ports": 32,
+        "servers": 4096,
+        "n": 512,
+        "d": 24,
+        "h": 2,
+        "mesh_target": 3.0,
+        "rng_switches": 512,
+        "fat_tree_switches": 640.0,
+        "reduction_pct": 19.999999999999996,
+        "at": {
+          "p": {
+            "p": 24,
+            "mesh_ratio": 2.9337188904162503,
+            "regime": {
+              "i_d_floor": true,
+              "i_d_much_less_than_n": true,
+              "ii_p_floor": true,
+              "iii_h_much_less_than_d": true
+            },
+            "in_regime": true,
+            "pd_over_n": 1.125,
+            "in_figure11_range": true
+          },
+          "p_min": {
+            "p": 20,
+            "mesh_ratio": 2.9574855891724443,
+            "regime": {
+              "i_d_floor": true,
+              "i_d_much_less_than_n": true,
+              "ii_p_floor": true,
+              "iii_h_much_less_than_d": true
+            },
+            "in_regime": true,
+            "pd_over_n": 0.9375,
+            "in_figure11_range": true
+          }
+        }
+      },
+      {
+        "ports": 32,
+        "servers": 8192,
+        "n": 1171,
+        "d": 25,
+        "h": 2,
+        "mesh_target": 3.571428571428571,
+        "rng_switches": 1171,
+        "fat_tree_switches": 1280.0,
+        "reduction_pct": 8.515625000000004,
+        "at": {
+          "p": {
+            "p": 25,
+            "mesh_ratio": 3.410454549325439,
+            "regime": {
+              "i_d_floor": true,
+              "i_d_much_less_than_n": true,
+              "ii_p_floor": true,
+              "iii_h_much_less_than_d": true
+            },
+            "in_regime": true,
+            "pd_over_n": 0.533731853116994,
+            "in_figure11_range": true
+          },
+          "p_min": {
+            "p": 8,
+            "mesh_ratio": 3.5510105830346483,
+            "regime": {
+              "i_d_floor": true,
+              "i_d_much_less_than_n": true,
+              "ii_p_floor": true,
+              "iii_h_much_less_than_d": true
+            },
+            "in_regime": true,
+            "pd_over_n": 0.1707941929974381,
+            "in_figure11_range": true
+          }
+        }
+      },
+      {
+        "ports": 128,
+        "servers": 131072,
+        "n": 4096,
+        "d": 96,
+        "h": 2,
+        "mesh_target": 3.0,
+        "rng_switches": 4096,
+        "fat_tree_switches": 5120.0,
+        "reduction_pct": 19.999999999999996,
+        "at": {
+          "p": {
+            "p": 96,
+            "mesh_ratio": 2.952248459906792,
+            "regime": {
+              "i_d_floor": true,
+              "i_d_much_less_than_n": true,
+              "ii_p_floor": true,
+              "iii_h_much_less_than_d": true
+            },
+            "in_regime": true,
+            "pd_over_n": 2.25,
+            "in_figure11_range": false
+          },
+          "p_min": {
+            "p": 41,
+            "mesh_ratio": 2.982774990303492,
+            "regime": {
+              "i_d_floor": true,
+              "i_d_much_less_than_n": true,
+              "ii_p_floor": true,
+              "iii_h_much_less_than_d": true
+            },
+            "in_regime": true,
+            "pd_over_n": 0.9609375,
+            "in_figure11_range": false
+          }
+        }
+      },
+      {
+        "ports": 128,
+        "servers": 262144,
+        "n": 8192,
+        "d": 96,
+        "h": 2,
+        "mesh_target": 3.0,
+        "rng_switches": 8192,
+        "fat_tree_switches": 10240.0,
+        "reduction_pct": 19.999999999999996,
+        "at": {
+          "p": {
+            "p": 96,
+            "mesh_ratio": 2.970968233794207,
+            "regime": {
+              "i_d_floor": true,
+              "i_d_much_less_than_n": true,
+              "ii_p_floor": true,
+              "iii_h_much_less_than_d": true
+            },
+            "in_regime": true,
+            "pd_over_n": 1.125,
+            "in_figure11_range": false
+          },
+          "p_min": {
+            "p": 84,
+            "mesh_ratio": 2.9792937375832027,
+            "regime": {
+              "i_d_floor": true,
+              "i_d_much_less_than_n": true,
+              "ii_p_floor": true,
+              "iii_h_much_less_than_d": true
+            },
+            "in_regime": true,
+            "pd_over_n": 0.984375,
+            "in_figure11_range": false
+          }
+        }
+      },
+      {
+        "ports": 128,
+        "servers": 524288,
+        "n": 18725,
+        "d": 100,
+        "h": 2,
+        "mesh_target": 3.571428571428571,
+        "rng_switches": 18725,
+        "fat_tree_switches": 20480.0,
+        "reduction_pct": 8.5693359375,
+        "at": {
+          "p": {
+            "p": 100,
+            "mesh_ratio": 3.5274520571101173,
+            "regime": {
+              "i_d_floor": true,
+              "i_d_much_less_than_n": true,
+              "ii_p_floor": true,
+              "iii_h_much_less_than_d": true
+            },
+            "in_regime": true,
+            "pd_over_n": 0.5340453938584779,
+            "in_figure11_range": false
+          },
+          "p_min": {
+            "p": 66,
+            "mesh_ratio": 3.5711749296970674,
+            "regime": {
+              "i_d_floor": true,
+              "i_d_much_less_than_n": true,
+              "ii_p_floor": true,
+              "iii_h_much_less_than_d": true
+            },
+            "in_regime": true,
+            "pd_over_n": 0.35246995994659547,
+            "in_figure11_range": false
+          }
+        }
+      }
+    ],
+    "figure": "phase1/figures/u5-figure14.svg"
+  }
+}

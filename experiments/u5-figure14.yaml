@@ -1,0 +1,10 @@
+# U5: Figure 14 from Model 7.3 and switch counts (rnglab.model.design, rnglab.costs.fat_tree).
+# Gate: all 30 bars +-0.5 point of the readings. Also records the 1:1 design points for
+# Phase 3 RQ3 with their regime check.
+experiment: u5-figure14
+kind: figure14
+seeds: [1]  # closed form, nothing is random; the run record requires a seed list
+h: 2  # Figure 14 ignores the ECMP memory bound on h (paper-unknowns 5.2)
+regime_factor: 10  # "a << b" read as 10 a <= b in model.regime
+figure11_range: {n: [500, 4000], d: [20, 96], p: [1, 32]}  # the sweeps the paper checked the model on
+figure: phase1/figures/u5-figure14.svg
