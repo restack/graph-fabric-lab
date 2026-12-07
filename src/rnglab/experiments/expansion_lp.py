@@ -225,36 +225,40 @@ def replot(result_json: str) -> None:
 
 
 def _plot16(result: dict, path: Path) -> None:
-    fig = Figure(figsize=(10, 3.6), layout="constrained")
-    axes = fig.subplots(1, 2, sharey=True)
+    """Top row: the paper's axes. Bottom row: the same data from t = 0.08 on, r 2.8-4.2."""
+    fig = Figure(figsize=(10, 6.2), layout="constrained")
+    axes = fig.subplots(2, 2, sharey="row")
     colors = {"without": "#257de0", "with": "#2a9d6f"}
-    for ax, (curve, color) in zip(axes, colors.items()):
+    for column, (curve, color) in enumerate(colors.items()):
         data = result["curves"][curve]
         rows = [r for r in data["states"] if r["state"][0] == "rack"]
         t = np.array([r["t"] for r in rows])
-        mean = np.array([r["lp_worst"]["mean"] for r in rows])
-        ax.fill_between(t, [r["lp_worst"]["min"] for r in rows], [r["lp_worst"]["max"] for r in rows],
-                        color=color, alpha=0.25, lw=0)
-        ax.plot(t, mean, color=color, lw=1.5, marker="o", ms=2.5, label="LP, worst of 3 derangements, seed mean")
         model = data["model73"]
-        mt = np.array(model["t"])
-        mr = np.array([np.nan if r is None or not ok else r for r, ok in zip(model["model73"], model["in_regime"])])
-        ax.plot(mt, mr, color="#191919", lw=1.0, ls="--", label="Model 7.3 on current graph (4d < n only)")
-        readings = result["readings"][curve]
-        ax.plot(list(readings), list(readings.values()), ls="none", marker="s", ms=5, mfc="none", mec="#d1495b",
-                mew=1.0, label="paper Figure 16, read")
-        for x in (0.1, 0.2, 0.3, 0.4):
-            ax.axvline(x, color="#bbbbbb", lw=0.8, ls="--")
-        ax.set_title(f"{curve} phases", fontsize=9)
-        ax.set_xlim(0, 0.5)
-        ax.set_ylim(0, 17.5)
-        ax.set_xlabel("fraction of ToRs deployed (10 rooms x 100)")
-        ax.legend(frameon=False, fontsize=7, loc="upper right")
-        ax.grid(color="#e6e6e6", lw=0.8)
-        ax.tick_params(colors="#666666")
-        for side in ("top", "right"):
-            ax.spines[side].set_visible(False)
-    axes[0].set_ylabel("oversubscription r (ToR demand d)")
+        model_r = [np.nan if r is None or not ok else r for r, ok in zip(model["model73"], model["in_regime"])]
+        readings = result["readings"][curve]  # float keys in memory, strings once read back from JSON
+        for row, (xlim, ylim) in enumerate((((0, 0.5), (0, 17.5)), ((0.08, 0.5), (2.8, 4.2)))):
+            ax = axes[row, column]
+            ax.fill_between(t, [r["lp_worst"]["min"] for r in rows], [r["lp_worst"]["max"] for r in rows],
+                            color=color, alpha=0.25, lw=0)
+            ax.plot(t, [r["lp_worst"]["mean"] for r in rows], color=color, lw=1.5, marker="o", ms=2.5,
+                    label="LP, worst of 3 derangements, seed mean and range")
+            ax.plot(model["t"], model_r, color="#191919", lw=1.0, ls="--",
+                    label="Model 7.3 on current graph (4d < n only)")
+            ax.plot([float(x) for x in readings], list(readings.values()), ls="none", marker="s", ms=5, mfc="none",
+                    mec="#d1495b", mew=1.0, label="paper Figure 16, read")
+            for x in (0.1, 0.2, 0.3, 0.4):
+                ax.axvline(x, color="#bbbbbb", lw=0.8, ls="--")
+            ax.set_xlim(*xlim)
+            ax.set_ylim(*ylim)
+            ax.grid(color="#e6e6e6", lw=0.8)
+            ax.tick_params(colors="#666666")
+            for side in ("top", "right"):
+                ax.spines[side].set_visible(False)
+        axes[0, column].set_title(f"{curve} phases", fontsize=9)
+        axes[0, column].legend(frameon=False, fontsize=7, loc="upper right")
+        axes[1, column].set_xlabel("fraction of ToRs deployed (10 rooms x 100)")
+    for row in range(2):
+        axes[row, 0].set_ylabel("oversubscription r (ToR demand d)")
     path.parent.mkdir(parents=True, exist_ok=True)
     with matplotlib.rc_context({"svg.fonttype": "none", "svg.hashsalt": "p2u3"}):
         fig.savefig(path, metadata={"Date": None})
