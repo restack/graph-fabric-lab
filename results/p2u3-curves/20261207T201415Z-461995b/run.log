@@ -1,0 +1,44 @@
+2026-12-08 05:14:15,530 INFO experiment p2u3-curves kind expansion_curves seeds [1, 2, 3, 4, 5]
+2026-12-08 05:14:15,530 INFO git commit 461995b61b3916d827358bceb068b826a3879c6a
+2026-12-08 05:14:45,441 INFO transpose+lane_pair without seed 1: 504 steps, matched at t=0.1 0.990, room-2 min 0.905, 25.1 s
+2026-12-08 05:14:45,442 INFO transpose+lane_pair without seed 2: 504 steps, matched at t=0.1 0.993, room-2 min 0.905, 22.5 s
+2026-12-08 05:14:45,442 INFO transpose+lane_pair without seed 3: 504 steps, matched at t=0.1 0.989, room-2 min 0.894, 18.4 s
+2026-12-08 05:14:46,493 INFO transpose+lane_pair without seed 4: 504 steps, matched at t=0.1 0.993, room-2 min 0.907, 26.4 s
+2026-12-08 05:14:46,494 INFO transpose+lane_pair without seed 5: 504 steps, matched at t=0.1 0.991, room-2 min 0.902, 15.5 s
+2026-12-08 05:14:46,494 INFO transpose+lane_pair with seed 1: 505 steps, matched at t=0.1 0.988, room-2 min 0.896, 16.4 s
+2026-12-08 05:14:55,990 INFO transpose+lane_pair with seed 2: 505 steps, matched at t=0.1 0.994, room-2 min 0.912, 20.5 s
+2026-12-08 05:14:55,990 INFO transpose+lane_pair with seed 3: 505 steps, matched at t=0.1 0.994, room-2 min 0.902, 16.1 s
+2026-12-08 05:14:55,990 INFO transpose+lane_pair with seed 4: 505 steps, matched at t=0.1 0.988, room-2 min 0.904, 14.7 s
+2026-12-08 05:14:57,420 INFO transpose+lane_pair with seed 5: 505 steps, matched at t=0.1 0.992, room-2 min 0.891, 14.5 s
+2026-12-08 05:15:00,765 INFO transpose+port without seed 1: 504 steps, matched at t=0.1 0.994, room-2 min 0.740, 15.3 s
+2026-12-08 05:15:01,749 INFO transpose+port without seed 2: 504 steps, matched at t=0.1 0.985, room-2 min 0.715, 15.3 s
+2026-12-08 05:15:18,265 INFO transpose+port without seed 3: 504 steps, matched at t=0.1 0.991, room-2 min 0.766, 24.9 s
+2026-12-08 05:15:18,265 INFO transpose+port without seed 4: 504 steps, matched at t=0.1 0.989, room-2 min 0.716, 14.7 s
+2026-12-08 05:15:22,942 INFO transpose+port without seed 5: 504 steps, matched at t=0.1 0.995, room-2 min 0.732, 26.9 s
+2026-12-08 05:15:22,942 INFO transpose+port with seed 1: 505 steps, matched at t=0.1 0.985, room-2 min 0.757, 18.5 s
+2026-12-08 05:15:22,942 INFO transpose+port with seed 2: 505 steps, matched at t=0.1 0.995, room-2 min 0.758, 15.2 s
+2026-12-08 05:15:22,942 INFO transpose+port with seed 3: 505 steps, matched at t=0.1 0.990, room-2 min 0.795, 16.0 s
+2026-12-08 05:15:33,666 INFO transpose+port with seed 4: 505 steps, matched at t=0.1 0.985, room-2 min 0.725, 25.5 s
+2026-12-08 05:15:33,666 INFO transpose+port with seed 5: 505 steps, matched at t=0.1 0.992, room-2 min 0.746, 16.1 s
+2026-12-08 05:15:37,291 INFO xor+lane_pair without seed 1: 504 steps, matched at t=0.1 0.991, room-2 min 0.942, 21.3 s
+2026-12-08 05:15:40,696 INFO xor+lane_pair without seed 2: 504 steps, matched at t=0.1 0.989, room-2 min 0.948, 22.9 s
+2026-12-08 05:15:40,697 INFO xor+lane_pair without seed 3: 504 steps, matched at t=0.1 0.990, room-2 min 0.936, 17.2 s
+2026-12-08 05:15:40,697 INFO xor+lane_pair without seed 4: 504 steps, matched at t=0.1 0.993, room-2 min 0.950, 17.5 s
+2026-12-08 05:15:59,587 INFO xor+lane_pair without seed 5: 504 steps, matched at t=0.1 0.992, room-2 min 0.944, 27.5 s
+2026-12-08 05:16:03,334 INFO xor+lane_pair with seed 1: 505 steps, matched at t=0.1 0.993, room-2 min 0.940, 29.6 s
+2026-12-08 05:16:06,999 INFO xor+lane_pair with seed 2: 505 steps, matched at t=0.1 0.991, room-2 min 0.944, 31.5 s
+2026-12-08 05:16:07,000 INFO xor+lane_pair with seed 3: 505 steps, matched at t=0.1 0.991, room-2 min 0.935, 23.6 s
+2026-12-08 05:16:07,000 INFO xor+lane_pair with seed 4: 505 steps, matched at t=0.1 0.991, room-2 min 0.948, 18.3 s
+2026-12-08 05:16:07,000 INFO xor+lane_pair with seed 5: 505 steps, matched at t=0.1 0.991, room-2 min 0.931, 18.4 s
+2026-12-08 05:16:25,725 INFO xor+port without seed 1: 504 steps, matched at t=0.1 0.992, room-2 min 0.745, 27.0 s
+2026-12-08 05:16:25,725 INFO xor+port without seed 2: 504 steps, matched at t=0.1 0.988, room-2 min 0.724, 21.4 s
+2026-12-08 05:16:25,725 INFO xor+port without seed 3: 504 steps, matched at t=0.1 0.990, room-2 min 0.768, 24.7 s
+2026-12-08 05:16:25,725 INFO xor+port without seed 4: 504 steps, matched at t=0.1 0.991, room-2 min 0.721, 20.3 s
+2026-12-08 05:16:27,165 INFO xor+port without seed 5: 504 steps, matched at t=0.1 0.992, room-2 min 0.728, 23.8 s
+2026-12-08 05:16:27,165 INFO xor+port with seed 1: 505 steps, matched at t=0.1 0.991, room-2 min 0.758, 17.9 s
+2026-12-08 05:16:47,559 INFO xor+port with seed 2: 505 steps, matched at t=0.1 0.989, room-2 min 0.753, 27.0 s
+2026-12-08 05:16:47,559 INFO xor+port with seed 3: 505 steps, matched at t=0.1 0.992, room-2 min 0.796, 20.7 s
+2026-12-08 05:16:47,559 INFO xor+port with seed 4: 505 steps, matched at t=0.1 0.990, room-2 min 0.727, 17.2 s
+2026-12-08 05:16:47,559 INFO xor+port with seed 5: 505 steps, matched at t=0.1 0.989, room-2 min 0.746, 17.2 s
+2026-12-08 05:16:48,873 INFO figures written to phase2/figures/p2u3-figure15.svg, phase2/figures/p2u3-figure18.svg
+2026-12-08 05:16:48,878 INFO done in 151.3 s

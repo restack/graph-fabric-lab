@@ -1,0 +1,25 @@
+# P2-U3: Figures 15, 17, 18 (appendix A, p.15-17). 10 rooms x 100 ToRs, rooms 1-5 deployed
+# (installed fraction 0 to 0.5), d = 64 (16 r-ports per ToR, 50 full boxes per room panel).
+# Curves: without phases, and room 1 split into a first phase of 30% (p.16). Trace after every
+# event. Variants: box wiring x c-port picker; the first is primary (phase2/notes/u3.md, the
+# other three are sensitivity). Model 7.3 on the current graph uses Spraypoint p = 4, h = 2
+# (the section 9.1 defaults). Cheap: tracing only, no LP.
+experiment: p2u3-curves
+kind: expansion_curves
+seeds: [1, 2, 3, 4, 5]
+workers: 6
+rooms: 5
+tors_per_room: 100
+d: 64
+p: 4
+h: 2
+curves: {without: null, with: 0.3}
+variants:
+  - {wiring: transpose, picker: lane_pair}
+  - {wiring: transpose, picker: port}
+  - {wiring: xor, picker: lane_pair}
+  - {wiring: xor, picker: port}
+figure18: {alphas: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 0.99]}
+figures:
+  figure15: phase2/figures/p2u3-figure15.svg
+  figure18: phase2/figures/p2u3-figure18.svg

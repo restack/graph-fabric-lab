@@ -1,0 +1,63 @@
+2026-12-08 07:56:50,987 INFO experiment p2u3-d16-probe kind oversub seeds [1, 2, 3]
+2026-12-08 07:56:50,987 INFO git commit fdd338d40ac12bbd691aa0470e701499078038ae
+2026-12-08 07:56:51,850 INFO n100 seed 1: graph, tables and verify 0.1 s, verify ok=True, degree 16.00 [16, 16], ECMP r [9.0, 10.0, 9.75]
+2026-12-08 07:56:51,991 INFO n100 seed 2: graph, tables and verify 0.1 s, verify ok=True, degree 16.00 [16, 16], ECMP r [9.0, 8.5, 8.5]
+2026-12-08 07:56:52,104 INFO n100 seed 3: graph, tables and verify 0.1 s, verify ok=True, degree 16.00 [16, 16], ECMP r [9.25, 8.25, 9.0]
+2026-12-08 07:56:52,363 INFO n200 seed 1: graph, tables and verify 0.1 s, verify ok=True, degree 16.00 [16, 16], ECMP r [11.5, 9.5, 9.5]
+2026-12-08 07:56:52,625 INFO n200 seed 2: graph, tables and verify 0.1 s, verify ok=True, degree 16.00 [16, 16], ECMP r [9.75, 10.0, 10.25]
+2026-12-08 07:56:52,913 INFO n200 seed 3: graph, tables and verify 0.1 s, verify ok=True, degree 16.00 [16, 16], ECMP r [8.75, 10.0, 11.0]
+2026-12-08 07:56:53,682 INFO n300 seed 1: graph, tables and verify 0.3 s, verify ok=True, degree 16.00 [16, 16], ECMP r [10.25, 10.5, 11.875]
+2026-12-08 07:56:54,375 INFO n300 seed 2: graph, tables and verify 0.3 s, verify ok=True, degree 16.00 [16, 16], ECMP r [11.75, 11.25, 11.25]
+2026-12-08 07:56:55,033 INFO n300 seed 3: graph, tables and verify 0.2 s, verify ok=True, degree 16.00 [16, 16], ECMP r [10.75, 10.0, 11.5]
+2026-12-08 07:56:56,506 INFO n400 seed 1: graph, tables and verify 0.4 s, verify ok=True, degree 16.00 [16, 16], ECMP r [11.75, 12.25, 12.25]
+2026-12-08 07:56:57,593 INFO n400 seed 2: graph, tables and verify 0.4 s, verify ok=True, degree 16.00 [16, 16], ECMP r [14.0, 12.5, 13.0]
+2026-12-08 07:56:58,716 INFO n400 seed 3: graph, tables and verify 0.4 s, verify ok=True, degree 16.00 [16, 16], ECMP r [13.0, 12.75, 13.0]
+2026-12-08 07:57:00,163 INFO n450 seed 1: graph, tables and verify 0.5 s, verify ok=True, degree 16.00 [16, 16], ECMP r [14.375, 14.25, 13.75]
+2026-12-08 07:57:01,646 INFO n450 seed 2: graph, tables and verify 0.5 s, verify ok=True, degree 16.00 [16, 16], ECMP r [13.5, 16.5, 13.75]
+2026-12-08 07:57:03,312 INFO n450 seed 3: graph, tables and verify 0.5 s, verify ok=True, degree 16.00 [16, 16], ECMP r [13.25, 13.0, 14.0]
+2026-12-08 07:57:03,313 INFO n100 seed 1 matrix 0: LP r 2.9039 (Optimal, dual 2.9039) build 0.0 s solve 0.2 s peak 91 MB, 6605 cols 5010 rows; ECMP r 9.000
+2026-12-08 07:57:03,313 INFO n100 seed 1 matrix 1: LP r 2.9035 (Optimal, dual 2.9035) build 0.0 s solve 0.2 s peak 91 MB, 6680 cols 5062 rows; ECMP r 10.000
+2026-12-08 07:57:03,313 INFO n100 seed 1 matrix 2: LP r 2.9075 (Optimal, dual 2.9075) build 0.0 s solve 0.3 s peak 91 MB, 6539 cols 4975 rows; ECMP r 9.750
+2026-12-08 07:57:03,313 INFO n100 seed 2 matrix 0: LP r 2.8406 (Optimal, dual 2.8406) build 0.0 s solve 0.3 s peak 91 MB, 6450 cols 4934 rows; ECMP r 9.000
+2026-12-08 07:57:03,313 INFO n100 seed 2 matrix 1: LP r 2.8895 (Optimal, dual 2.8895) build 0.0 s solve 0.2 s peak 91 MB, 6554 cols 4983 rows; ECMP r 8.500
+2026-12-08 07:57:03,313 INFO n100 seed 2 matrix 2: LP r 2.8667 (Optimal, dual 2.8667) build 0.0 s solve 0.3 s peak 90 MB, 6555 cols 4985 rows; ECMP r 8.500
+2026-12-08 07:57:03,313 INFO n100 seed 3 matrix 0: LP r 2.8394 (Optimal, dual 2.8394) build 0.0 s solve 0.2 s peak 92 MB, 6573 cols 4998 rows; ECMP r 9.250
+2026-12-08 07:57:03,313 INFO n100 seed 3 matrix 1: LP r 2.8323 (Optimal, dual 2.8323) build 0.0 s solve 0.2 s peak 91 MB, 6440 cols 4913 rows; ECMP r 8.250
+2026-12-08 07:57:03,313 INFO n100 seed 3 matrix 2: LP r 2.8807 (Optimal, dual 2.8807) build 0.0 s solve 0.2 s peak 92 MB, 6512 cols 4964 rows; ECMP r 9.000
+2026-12-08 07:57:03,313 INFO n200 seed 1 matrix 0: LP r 3.2940 (Optimal, dual 3.2940) build 0.0 s solve 2.0 s peak 123 MB, 16410 cols 12283 rows; ECMP r 11.500
+2026-12-08 07:57:03,313 INFO n200 seed 1 matrix 1: LP r 3.2648 (Optimal, dual 3.2648) build 0.0 s solve 1.9 s peak 128 MB, 16284 cols 12172 rows; ECMP r 9.500
+2026-12-08 07:57:03,313 INFO n200 seed 1 matrix 2: LP r 3.2691 (Optimal, dual 3.2691) build 0.0 s solve 3.4 s peak 126 MB, 16175 cols 12142 rows; ECMP r 9.500
+2026-12-08 07:57:03,313 INFO n200 seed 2 matrix 0: LP r 3.2762 (Optimal, dual 3.2762) build 0.0 s solve 2.1 s peak 133 MB, 16373 cols 12236 rows; ECMP r 9.750
+2026-12-08 07:57:03,313 INFO n200 seed 2 matrix 1: LP r 3.2732 (Optimal, dual 3.2732) build 0.0 s solve 2.9 s peak 123 MB, 16361 cols 12198 rows; ECMP r 10.000
+2026-12-08 07:57:03,313 INFO n200 seed 2 matrix 2: LP r 3.2780 (Optimal, dual 3.2780) build 0.0 s solve 2.2 s peak 126 MB, 16451 cols 12276 rows; ECMP r 10.250
+2026-12-08 07:57:03,313 INFO n200 seed 3 matrix 0: LP r 3.2794 (Optimal, dual 3.2794) build 0.0 s solve 2.2 s peak 134 MB, 16357 cols 12243 rows; ECMP r 8.750
+2026-12-08 07:57:03,313 INFO n200 seed 3 matrix 1: LP r 3.2855 (Optimal, dual 3.2855) build 0.0 s solve 1.7 s peak 132 MB, 16511 cols 12320 rows; ECMP r 10.000
+2026-12-08 07:57:03,313 INFO n200 seed 3 matrix 2: LP r 3.2632 (Optimal, dual 3.2632) build 0.0 s solve 1.7 s peak 129 MB, 16273 cols 12202 rows; ECMP r 11.000
+2026-12-08 07:57:11,461 INFO n300 seed 1 matrix 0: LP r 3.4821 (Optimal, dual 3.4821) build 0.0 s solve 14.9 s peak 199 MB, 25310 cols 19418 rows; ECMP r 10.250
+2026-12-08 07:57:13,286 INFO n300 seed 1 matrix 1: LP r 3.4740 (Optimal, dual 3.4740) build 0.0 s solve 16.4 s peak 192 MB, 25146 cols 19320 rows; ECMP r 10.500
+2026-12-08 07:57:13,286 INFO n300 seed 1 matrix 2: LP r 3.4876 (Optimal, dual 3.4876) build 0.0 s solve 13.7 s peak 192 MB, 25249 cols 19350 rows; ECMP r 11.875
+2026-12-08 07:57:13,287 INFO n300 seed 2 matrix 0: LP r 3.4572 (Optimal, dual 3.4572) build 0.0 s solve 13.6 s peak 175 MB, 25022 cols 19236 rows; ECMP r 11.750
+2026-12-08 07:57:14,907 INFO n300 seed 2 matrix 1: LP r 3.4963 (Optimal, dual 3.4963) build 0.0 s solve 17.3 s peak 178 MB, 25273 cols 19397 rows; ECMP r 11.250
+2026-12-08 07:57:14,907 INFO n300 seed 2 matrix 2: LP r 3.5040 (Optimal, dual 3.5040) build 0.1 s solve 16.3 s peak 190 MB, 25451 cols 19468 rows; ECMP r 11.250
+2026-12-08 07:57:24,463 INFO n300 seed 3 matrix 0: LP r 3.4963 (Optimal, dual 3.4963) build 0.0 s solve 13.5 s peak 194 MB, 25110 cols 19281 rows; ECMP r 10.750
+2026-12-08 07:57:26,724 INFO n300 seed 3 matrix 1: LP r 3.5015 (Optimal, dual 3.5015) build 0.1 s solve 15.7 s peak 198 MB, 25357 cols 19454 rows; ECMP r 10.000
+2026-12-08 07:57:26,724 INFO n300 seed 3 matrix 2: LP r 3.4814 (Optimal, dual 3.4814) build 0.1 s solve 12.9 s peak 198 MB, 25122 cols 19263 rows; ECMP r 11.500
+2026-12-08 07:58:13,069 INFO n400 seed 1 matrix 0: LP r 3.6613 (Optimal, dual 3.6613) build 0.1 s solve 59.7 s peak 310 MB, 34151 cols 26816 rows; ECMP r 11.750
+2026-12-08 07:58:18,259 INFO n400 seed 1 matrix 1: LP r 3.6607 (Optimal, dual 3.6607) build 0.0 s solve 64.1 s peak 302 MB, 34191 cols 26869 rows; ECMP r 12.250
+2026-12-08 07:58:18,259 INFO n400 seed 1 matrix 2: LP r 3.6601 (Optimal, dual 3.6601) build 0.1 s solve 55.3 s peak 312 MB, 33807 cols 26580 rows; ECMP r 12.250
+2026-12-08 07:58:20,436 INFO n400 seed 2 matrix 0: LP r 3.6529 (Optimal, dual 3.6529) build 0.0 s solve 55.9 s peak 295 MB, 33920 cols 26716 rows; ECMP r 14.000
+2026-12-08 07:58:20,436 INFO n400 seed 2 matrix 1: LP r 3.6661 (Optimal, dual 3.6661) build 0.0 s solve 52.5 s peak 292 MB, 34289 cols 26933 rows; ECMP r 12.500
+2026-12-08 07:58:24,206 INFO n400 seed 2 matrix 2: LP r 3.6454 (Optimal, dual 3.6454) build 0.1 s solve 57.4 s peak 330 MB, 33778 cols 26594 rows; ECMP r 13.000
+2026-12-08 07:59:06,499 INFO n400 seed 3 matrix 0: LP r 3.6697 (Optimal, dual 3.6697) build 0.1 s solve 56.1 s peak 299 MB, 34143 cols 26758 rows; ECMP r 13.000
+2026-12-08 07:59:09,171 INFO n400 seed 3 matrix 1: LP r 3.6546 (Optimal, dual 3.6546) build 0.1 s solve 56.0 s peak 333 MB, 33804 cols 26645 rows; ECMP r 12.750
+2026-12-08 07:59:14,412 INFO n400 seed 3 matrix 2: LP r 3.6457 (Optimal, dual 3.6457) build 0.0 s solve 57.4 s peak 314 MB, 34047 cols 26784 rows; ECMP r 13.000
+2026-12-08 07:59:49,507 INFO n450 seed 1 matrix 0: LP r 3.7259 (Optimal, dual 3.7259) build 0.3 s solve 91.0 s peak 350 MB, 38747 cols 30685 rows; ECMP r 14.375
+2026-12-08 07:59:49,508 INFO n450 seed 1 matrix 1: LP r 3.7334 (Optimal, dual 3.7334) build 0.1 s solve 88.2 s peak 327 MB, 38686 cols 30685 rows; ECMP r 14.250
+2026-12-08 07:59:49,508 INFO n450 seed 1 matrix 2: LP r 3.7406 (Optimal, dual 3.7406) build 0.1 s solve 78.1 s peak 340 MB, 38761 cols 30743 rows; ECMP r 13.750
+2026-12-08 08:00:38,308 INFO n450 seed 2 matrix 0: LP r 3.7294 (Optimal, dual 3.7294) build 0.1 s solve 91.7 s peak 338 MB, 38655 cols 30651 rows; ECMP r 13.500
+2026-12-08 08:00:41,821 INFO n450 seed 2 matrix 1: LP r 3.7376 (Optimal, dual 3.7376) build 0.1 s solve 92.6 s peak 358 MB, 38835 cols 30781 rows; ECMP r 16.500
+2026-12-08 08:00:42,225 INFO n450 seed 2 matrix 2: LP r 3.7165 (Optimal, dual 3.7165) build 0.1 s solve 87.7 s peak 333 MB, 38624 cols 30656 rows; ECMP r 13.750
+2026-12-08 08:01:09,736 INFO n450 seed 3 matrix 0: LP r 3.7450 (Optimal, dual 3.7450) build 0.2 s solve 87.2 s peak 333 MB, 38585 cols 30645 rows; ECMP r 13.250
+2026-12-08 08:01:19,577 INFO n450 seed 3 matrix 1: LP r 3.7313 (Optimal, dual 3.7313) build 0.1 s solve 90.7 s peak 332 MB, 38623 cols 30609 rows; ECMP r 13.000
+2026-12-08 08:01:19,577 INFO n450 seed 3 matrix 2: LP r 3.7411 (Optimal, dual 3.7411) build 0.1 s solve 82.5 s peak 330 MB, 38420 cols 30507 rows; ECMP r 14.000
+2026-12-08 08:01:20,133 INFO done in 268.4 s
