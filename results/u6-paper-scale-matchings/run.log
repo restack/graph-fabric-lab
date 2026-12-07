@@ -1,0 +1,10 @@
+f=0.1: FT pods of 24 1.000, pods of 96 1.000
+f=0.3: FT pods of 24 1.500, pods of 96 1.010
+f=0.5: FT pods of 24 2.125, pods of 96 1.573
+f=0.7: FT pods of 24 2.667, pods of 96 2.073
+f=1.0: FT pods of 24 3.000, pods of 96 2.833
+f=0.1: RNG LP 1.363 [1.306, 1.422] status {'Optimal'} wall max 4 s
+f=0.3: RNG LP 1.577 [1.573, 1.583] status {'Optimal'} wall max 52 s
+f=0.5: RNG LP 1.910 [1.904, 1.916] status {'Optimal'} wall max 88 s
+f=0.7: RNG LP 2.287 [2.285, 2.288] status {'Optimal'} wall max 115 s
+f=1.0: RNG LP 2.921 [2.916, 2.924] status {'Optimal'} wall max 153 s

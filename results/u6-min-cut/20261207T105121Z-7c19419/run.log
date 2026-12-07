@@ -1,0 +1,6 @@
+2026-12-07 19:51:21,628 INFO experiment u6-min-cut kind min_cut seeds [1, 2, 3]
+2026-12-07 19:51:21,628 INFO git commit 7c194196d2d5d6b73d80e55c4e5b4dbaaf68eb31
+2026-12-07 19:51:22,339 INFO figure13-rng p10-h2 seed 1: 36672 pairs, median adjacent 10.0 non-adjacent 13.0, verify True, build 0.0s cut 0.4s
+2026-12-07 19:51:22,839 INFO figure13-rng p10-h2 seed 2: 36672 pairs, median adjacent 10.0 non-adjacent 13.0, verify True, build 0.1s cut 0.4s
+2026-12-07 19:51:23,346 INFO figure13-rng p10-h2 seed 3: 36672 pairs, median adjacent 10.0 non-adjacent 13.0, verify True, build 0.1s cut 0.4s
+2026-12-07 19:51:23,354 INFO done in 1.5 s
