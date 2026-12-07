@@ -1,0 +1,16 @@
+# U7: ShuffleBox graphs (rnglab.shufflebox) against random regular graphs, same n, d, seed.
+# Gates (scripts/gate_units/u7.py): plant constraints hold (32x4 r-ports, 4x32 c-ports, no enabled
+# path over 7 connectors, degree accounting); L and S2 comparison tables, 3 seeds, mean [min, max].
+# Defaults: 10 rooms, xor box wiring, panels sized to need, alpha 1 (phase1/notes/u7.md).
+experiment: u7-shufflebox
+kind: shufflebox_compare
+seeds: [1, 2, 3]
+h: 2
+ps: [4, 16]
+cases:
+  - {name: L, n: 1000, d: 64}                                          # 10 rooms x 100 ToRs, 50 full boxes per panel
+  - {name: L-transpose, n: 1000, d: 64, shufflebox: {wiring: transpose}}  # the other c-port slot order
+  - {name: L-spare25, n: 1000, d: 64, shufflebox: {spare: 0.25}}       # 63 boxes per panel: r-port ShuffleBacks, 7-connector limit binds
+  - {name: L-alpha05, n: 1000, d: 64, shufflebox: {alpha: 0.5}}        # appendix B biased cabling
+  - {name: S2, n: 256, d: 16, shufflebox: {rooms: 4}}                  # 4 rooms x 64 ToRs, 8 full boxes per panel
+  - {name: S2-transpose, n: 256, d: 16, shufflebox: {rooms: 4, wiring: transpose}}
