@@ -5,6 +5,7 @@ import pytest
 
 from rnglab import fattree, oversub, traffic
 from rnglab.costs import fat_tree as fat_tree_counts
+from rnglab.paths import min_cut
 from rnglab.verify import pointing_depths, verify
 
 TOR, AGG, SPINE = 0, 1, 2
@@ -174,3 +175,12 @@ def test_lp_and_ecmp_meet_the_pod_cut_bound(pattern, f):
 def test_layouts_that_do_not_fit_whole_ports_are_rejected(ports, ratio, pods):
     with pytest.raises(ValueError):
         fattree.topology(ports, ratio, pods)
+
+
+def test_every_pair_has_as_many_disjoint_paths_as_uplinks():
+    # Section 9.3 (p.11): shortest-path routing on a fat tree finds edge-disjoint paths equal to
+    # the ToR degree. 8-port: 4 uplinks per ToR, so every ordered ToR pair has min cut 4.
+    topo = fattree.topology(8, 3, 4)
+    routing = fattree.up_down(topo)
+    s, t = np.nonzero(~np.eye(topo.meta["tor"], dtype=bool))
+    assert np.all(min_cut(topo, routing, s, t) == 4)
