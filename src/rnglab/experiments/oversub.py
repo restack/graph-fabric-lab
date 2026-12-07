@@ -80,6 +80,9 @@ def _lp(topo, routing, tr, options: dict) -> dict:
     load = result.arc_load
     return {
         "r": result.r,
+        # r of the returned flow scaled down until no arc exceeds capacity: an achievable r
+        # even when the solver stopped at a loose feasibility tolerance.
+        "r_feasible": result.r * max(1.0, float(load.max())),
         "lam": result.lam,
         "dual_bound": result.dual_bound,
         "status": result.status,
@@ -112,6 +115,7 @@ def _summarize(entry: dict) -> dict:
         "ecmp_return_to_source_max": spread([b["max"] for b in adjacent_back if b.get("count")]),
         "lp_status": sorted({m["lp"]["status"] for m in every}),
         "lp_max_arc_load_at_lam": max(m["lp"]["max_arc_load_at_lam"] for m in every),
+        "lp_worst_feasible": spread([max(m["lp"]["r_feasible"] for m in s["matrices"]) for s in seeds]),
         "lp_dual_gap_rel": max(abs(m["lp"]["dual_bound"] - m["lp"]["lam"]) / m["lp"]["lam"] for m in every),
         "lp_wall_s": spread([m["lp"]["timing"]["wall_s"] for m in every]),
         "lp_peak_rss_mb": spread([m["lp"]["timing"]["peak_rss_mb"] for m in every]),

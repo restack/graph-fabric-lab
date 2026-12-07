@@ -55,8 +55,11 @@ class EcmpLoad:
         return float(self.arc_load.max())
 
 
-def lp(topo: Topology, routing: Routing, traffic: Traffic, *, solver: str = "ipm",
+def lp(topo: Topology, routing: Routing, traffic: Traffic, *, solver: str = "ipm", tolerance: float = 1e-7,
        threads: int = 1, time_limit: float = float("inf")) -> LPResult:
+    """tolerance sets HiGHS's KKT (feasibility and optimality) tolerances. Interior point
+    (IPX) is fastest up to about 20K columns; above that its basis factorizations dominate
+    and PDLP at tolerance 1e-5 is faster (phase1/notes/u4.md)."""
     _reset_peak_rss()
     t0 = time.perf_counter()
     c = _Commodities(topo, routing, traffic)
@@ -80,6 +83,8 @@ def lp(topo: Topology, routing: Routing, traffic: Traffic, *, solver: str = "ipm
     h.setOptionValue("solver", solver)
     h.setOptionValue("threads", threads)
     h.setOptionValue("time_limit", time_limit)
+    for option in ("kkt_tolerance", "ipm_optimality_tolerance", "pdlp_optimality_tolerance"):
+        h.setOptionValue(option, tolerance)
     if solver == "ipm":
         h.setOptionValue("run_crossover", "off")
     h.passModel(model)

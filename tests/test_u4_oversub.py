@@ -154,6 +154,18 @@ def test_lp_never_worse_than_ecmp_and_respects_capacity(small_rng, seed):
     assert lp.dual_bound == pytest.approx(lp.lam, rel=1e-5)
 
 
+def test_pdlp_at_loose_tolerance_agrees_with_interior_point(small_rng):
+    # The L runs use PDLP at 1e-5 because interior point is too slow there.
+    topo, routing = small_rng
+    tr = traffic.permutation(np.arange(topo.n), 0)
+
+    exact = oversub.lp(topo, routing, tr)
+    fast = oversub.lp(topo, routing, tr, solver="pdlp", tolerance=1e-5)
+
+    assert fast.status == "Optimal"
+    assert fast.r == pytest.approx(exact.r, rel=1e-4)
+
+
 def test_ecmp_mean_arc_load_is_mean_path_length_for_all_to_all(small_rng):
     # clique(1) sends 1/(n-1) of d from every node to every other, so total load is d times
     # the mean path length over pairs, spread over n d arcs.
