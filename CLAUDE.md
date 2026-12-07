@@ -9,6 +9,7 @@ The full brief is `docs/research-brief.md`. Read it before any work. Its section
 - Sessions run under `/pstack:poteto-mode`. Subagents are `pstack:poteto-agent`, model per `~/.claude/rules/pstack-models.md`.
 - One decision log: `decisions.tsv`, append-only, written with the pstack `show-me-your-work` `log.sh` helper. One row per decision or checkpoint, evidence as a path or commit.
 - Phase status lives in `docs/status.md`. Update it when a phase starts, stops at a gate, or ends.
+- Remote: `origin` is the private repo `github.com/restack/graph-fabric-lab`. Push `main` after each reviewed merge or commit batch. Unit branches stay local until merged. Keep it private while `sources/` holds third-party copies (paper PDF, press text, talk captions and frames).
 
 ## Layout
 
