@@ -1,0 +1,29 @@
+# P2-U1: the NANOG 98 talk's "Failures degrade performance gracefully in RNG" slide
+# (phase0/talk-and-press.md section 2). Random switch-to-switch link failures at the slide's
+# fractions, `trials` nested draws per fraction, routing rebuilt after each draw, LP and ECMP r
+# divided by the three "ideal" candidates a, b, c (src/rnglab/experiments/link_failures.py).
+#   matchings: Figure 13's scale, 960 ToRs of capacity 64 (61,440 servers), 128 ports, 3:1.
+#     Fat tree 960 + 640 + 160 in 40 pods of 24 ToRs; RNG n=960 d=64 p=13 h=2. Matrix: U6b's
+#     seed 1, k = 0 permutation.
+#   clique_hubs: P2-U0's reduced design C, 64 ports, 384 ToRs of capacity 32. Fat tree 16 pods
+#     of 24 ToRs; RNG n=384 d=32 p=10 h=2. At f = 1 clique and hubs are the same matrix.
+# Every LP is PDLP at KKT 1e-5, one thread; workers run with OMP_NUM_THREADS=1.
+experiment: p2u1-link-failures
+kind: link_failures
+seeds: [1]
+workers: 8
+trials: 8
+fractions: [0, 0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3]
+lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1}
+panels:
+  clique_hubs:
+    pattern: clique
+    f: 1.0
+    fat_tree: {fat_tree: {ports: 64, oversub: 3, pods: 16, tors_per_pod: 24}}
+    rng: {rng: {n: 384, d: 32, p: 10, h: 2, graph: random_regular}}
+  matchings:
+    pattern: matchings
+    f: 1.0
+    fat_tree: {fat_tree: {ports: 128, oversub: 3, pods: 40, tors_per_pod: 24}}
+    rng: {rng: {n: 960, d: 64, p: 13, h: 2, graph: random_regular}}
+figure: phase2/figures/p2u1-link-failures.svg
