@@ -1,0 +1,123 @@
+2026-12-07 16:46:44,055 INFO experiment u3-min-cut kind min_cut seeds [1, 2, 3]
+2026-12-07 16:46:44,055 INFO git commit 1beb9b7c0a704eca5338690916fda5f4071a3d7a
+2026-12-07 16:47:36,826 INFO L-rr p4-h1 seed 1: 999000 pairs, median adjacent 37.0 non-adjacent 38.0, verify True, build 3.0s cut 46.7s
+2026-12-07 16:48:51,758 INFO L-rr p4-h2 seed 1: 999000 pairs, median adjacent 58.0 non-adjacent 59.0, verify True, build 3.0s cut 69.2s
+2026-12-07 16:50:34,337 INFO L-rr p4-h4 seed 1: 999000 pairs, median adjacent 64.0 non-adjacent 64.0, verify True, build 3.0s cut 96.4s
+2026-12-07 16:50:40,519 INFO L-rr p16-h1 seed 1: 64000 pairs, median adjacent 36.0 non-adjacent nan, verify True, build 1.9s cut 2.8s
+2026-12-07 16:50:48,473 INFO L-rr p16-h2 seed 1: 64000 pairs, median adjacent 49.0 non-adjacent nan, verify True, build 1.9s cut 4.2s
+2026-12-07 16:50:59,105 INFO L-rr p16-h4 seed 1: 64000 pairs, median adjacent 60.0 non-adjacent nan, verify True, build 1.9s cut 6.8s
+2026-12-07 16:51:05,416 INFO L-rr p21-h1 seed 1: 64000 pairs, median adjacent 35.0 non-adjacent nan, verify True, build 1.8s cut 2.9s
+2026-12-07 16:51:13,371 INFO L-rr p21-h2 seed 1: 64000 pairs, median adjacent 48.0 non-adjacent nan, verify True, build 1.8s cut 4.2s
+2026-12-07 16:51:23,748 INFO L-rr p21-h4 seed 1: 64000 pairs, median adjacent 60.0 non-adjacent nan, verify True, build 1.8s cut 6.6s
+2026-12-07 16:51:29,605 INFO L-rr p32-h1 seed 1: 64000 pairs, median adjacent 35.0 non-adjacent nan, verify True, build 1.5s cut 2.9s
+2026-12-07 16:51:37,053 INFO L-rr p32-h2 seed 1: 64000 pairs, median adjacent 48.0 non-adjacent nan, verify True, build 1.5s cut 4.1s
+2026-12-07 16:51:46,859 INFO L-rr p32-h4 seed 1: 64000 pairs, median adjacent 59.0 non-adjacent nan, verify True, build 1.5s cut 6.4s
+2026-12-07 16:51:59,579 INFO L-rr 8-shortest seed 1: 20000 pairs, median 5.0, 12.7s
+2026-12-07 16:51:59,580 INFO L-rr 64-shortest seed 1: 20000 pairs, median 17.0, 12.7s
+2026-12-07 16:52:49,569 INFO L-rr p4-h1 seed 2: 999000 pairs, median adjacent 37.0 non-adjacent 38.0, verify True, build 3.0s cut 44.3s
+2026-12-07 16:54:00,789 INFO L-rr p4-h2 seed 2: 999000 pairs, median adjacent 58.0 non-adjacent 59.0, verify True, build 2.5s cut 66.3s
+2026-12-07 16:55:49,708 INFO L-rr p4-h4 seed 2: 999000 pairs, median adjacent 64.0 non-adjacent 64.0, verify True, build 2.4s cut 103.8s
+2026-12-07 16:55:56,217 INFO L-rr p16-h1 seed 2: 64000 pairs, median adjacent 36.0 non-adjacent nan, verify True, build 2.1s cut 2.9s
+2026-12-07 16:56:04,223 INFO L-rr p16-h2 seed 2: 64000 pairs, median adjacent 49.0 non-adjacent nan, verify True, build 2.0s cut 4.2s
+2026-12-07 16:56:15,221 INFO L-rr p16-h4 seed 2: 64000 pairs, median adjacent 60.0 non-adjacent nan, verify True, build 2.2s cut 6.8s
+2026-12-07 16:56:21,504 INFO L-rr p21-h1 seed 2: 64000 pairs, median adjacent 35.0 non-adjacent nan, verify True, build 1.8s cut 2.9s
+2026-12-07 16:56:29,411 INFO L-rr p21-h2 seed 2: 64000 pairs, median adjacent 48.0 non-adjacent nan, verify True, build 1.8s cut 4.2s
+2026-12-07 16:56:39,995 INFO L-rr p21-h4 seed 2: 64000 pairs, median adjacent 60.0 non-adjacent nan, verify True, build 1.8s cut 6.5s
+2026-12-07 16:56:45,858 INFO L-rr p32-h1 seed 2: 64000 pairs, median adjacent 35.0 non-adjacent nan, verify True, build 1.5s cut 2.9s
+2026-12-07 16:56:53,381 INFO L-rr p32-h2 seed 2: 64000 pairs, median adjacent 48.0 non-adjacent nan, verify True, build 1.5s cut 4.1s
+2026-12-07 16:57:02,964 INFO L-rr p32-h4 seed 2: 64000 pairs, median adjacent 59.0 non-adjacent nan, verify True, build 1.5s cut 6.1s
+2026-12-07 16:57:15,544 INFO L-rr 8-shortest seed 2: 20000 pairs, median 5.0, 12.6s
+2026-12-07 16:57:15,545 INFO L-rr 64-shortest seed 2: 20000 pairs, median 17.0, 12.6s
+2026-12-07 16:58:05,388 INFO L-rr p4-h1 seed 3: 999000 pairs, median adjacent 37.0 non-adjacent 38.0, verify True, build 3.0s cut 44.2s
+2026-12-07 16:59:19,182 INFO L-rr p4-h2 seed 3: 999000 pairs, median adjacent 58.0 non-adjacent 59.0, verify True, build 3.0s cut 67.9s
+2026-12-07 17:01:08,083 INFO L-rr p4-h4 seed 3: 999000 pairs, median adjacent 64.0 non-adjacent 64.0, verify True, build 3.0s cut 102.6s
+2026-12-07 17:01:14,432 INFO L-rr p16-h1 seed 3: 64000 pairs, median adjacent 36.0 non-adjacent nan, verify True, build 1.9s cut 2.9s
+2026-12-07 17:01:22,371 INFO L-rr p16-h2 seed 3: 64000 pairs, median adjacent 49.0 non-adjacent nan, verify True, build 1.9s cut 4.2s
+2026-12-07 17:01:33,623 INFO L-rr p16-h4 seed 3: 64000 pairs, median adjacent 60.0 non-adjacent nan, verify True, build 2.2s cut 6.8s
+2026-12-07 17:01:39,567 INFO L-rr p21-h1 seed 3: 64000 pairs, median adjacent 35.0 non-adjacent nan, verify True, build 1.7s cut 2.9s
+2026-12-07 17:01:47,513 INFO L-rr p21-h2 seed 3: 64000 pairs, median adjacent 48.0 non-adjacent nan, verify True, build 1.8s cut 4.2s
+2026-12-07 17:01:57,988 INFO L-rr p21-h4 seed 3: 64000 pairs, median adjacent 60.0 non-adjacent nan, verify True, build 1.8s cut 6.6s
+2026-12-07 17:02:03,788 INFO L-rr p32-h1 seed 3: 64000 pairs, median adjacent 35.0 non-adjacent nan, verify True, build 1.5s cut 2.9s
+2026-12-07 17:02:11,203 INFO L-rr p32-h2 seed 3: 64000 pairs, median adjacent 48.0 non-adjacent nan, verify True, build 1.5s cut 4.1s
+2026-12-07 17:02:20,216 INFO L-rr p32-h4 seed 3: 64000 pairs, median adjacent 59.0 non-adjacent nan, verify True, build 1.4s cut 5.8s
+2026-12-07 17:02:32,828 INFO L-rr 8-shortest seed 3: 20000 pairs, median 5.0, 12.6s
+2026-12-07 17:02:32,829 INFO L-rr 64-shortest seed 3: 20000 pairs, median 17.0, 12.6s
+2026-12-07 17:03:21,955 INFO L-cm p4-h1 seed 1: 999000 pairs, median adjacent 36.0 non-adjacent 37.0, verify True, build 2.3s cut 44.4s
+2026-12-07 17:04:34,311 INFO L-cm p4-h2 seed 1: 999000 pairs, median adjacent 56.0 non-adjacent 57.0, verify True, build 2.4s cut 67.2s
+2026-12-07 17:06:20,119 INFO L-cm p4-h4 seed 1: 999000 pairs, median adjacent 61.0 non-adjacent 61.0, verify True, build 2.9s cut 99.3s
+2026-12-07 17:06:26,965 INFO L-cm p16-h1 seed 1: 61972 pairs, median adjacent 34.0 non-adjacent nan, verify True, build 2.2s cut 2.9s
+2026-12-07 17:06:35,086 INFO L-cm p16-h2 seed 1: 61972 pairs, median adjacent 47.0 non-adjacent nan, verify True, build 2.2s cut 3.8s
+2026-12-07 17:06:46,025 INFO L-cm p16-h4 seed 1: 61972 pairs, median adjacent 58.0 non-adjacent nan, verify True, build 2.1s cut 6.4s
+2026-12-07 17:06:51,794 INFO L-cm p21-h1 seed 1: 61972 pairs, median adjacent 34.0 non-adjacent nan, verify True, build 1.6s cut 2.8s
+2026-12-07 17:06:59,657 INFO L-cm p21-h2 seed 1: 61972 pairs, median adjacent 46.0 non-adjacent nan, verify True, build 1.8s cut 4.2s
+2026-12-07 17:07:11,354 INFO L-cm p21-h4 seed 1: 61972 pairs, median adjacent 57.0 non-adjacent nan, verify True, build 1.6s cut 6.2s
+2026-12-07 17:07:17,048 INFO L-cm p32-h1 seed 1: 61972 pairs, median adjacent 34.0 non-adjacent nan, verify True, build 1.4s cut 2.8s
+2026-12-07 17:07:24,292 INFO L-cm p32-h2 seed 1: 61972 pairs, median adjacent 46.0 non-adjacent nan, verify True, build 1.4s cut 4.0s
+2026-12-07 17:07:33,984 INFO L-cm p32-h4 seed 1: 61972 pairs, median adjacent 57.0 non-adjacent nan, verify True, build 1.5s cut 6.1s
+2026-12-07 17:07:45,811 INFO L-cm 8-shortest seed 1: 20000 pairs, median 5.0, 11.8s
+2026-12-07 17:07:45,812 INFO L-cm 64-shortest seed 1: 20000 pairs, median 18.0, 11.8s
+2026-12-07 17:08:35,283 INFO L-cm p4-h1 seed 2: 999000 pairs, median adjacent 36.0 non-adjacent 37.0, verify True, build 2.5s cut 44.7s
+2026-12-07 17:09:44,694 INFO L-cm p4-h2 seed 2: 999000 pairs, median adjacent 57.0 non-adjacent 58.0, verify True, build 2.8s cut 63.7s
+2026-12-07 17:11:28,500 INFO L-cm p4-h4 seed 2: 999000 pairs, median adjacent 61.0 non-adjacent 61.0, verify True, build 2.9s cut 98.1s
+2026-12-07 17:11:35,280 INFO L-cm p16-h1 seed 2: 62048 pairs, median adjacent 34.0 non-adjacent nan, verify True, build 2.2s cut 2.8s
+2026-12-07 17:11:43,743 INFO L-cm p16-h2 seed 2: 62048 pairs, median adjacent 47.0 non-adjacent nan, verify True, build 2.2s cut 4.2s
+2026-12-07 17:11:54,855 INFO L-cm p16-h4 seed 2: 62048 pairs, median adjacent 58.0 non-adjacent nan, verify True, build 2.2s cut 6.4s
+2026-12-07 17:12:00,870 INFO L-cm p21-h1 seed 2: 62048 pairs, median adjacent 34.0 non-adjacent nan, verify True, build 1.8s cut 2.7s
+2026-12-07 17:12:08,605 INFO L-cm p21-h2 seed 2: 62048 pairs, median adjacent 47.0 non-adjacent nan, verify True, build 1.6s cut 4.0s
+2026-12-07 17:12:18,443 INFO L-cm p21-h4 seed 2: 62048 pairs, median adjacent 57.0 non-adjacent nan, verify True, build 1.6s cut 6.2s
+2026-12-07 17:12:24,008 INFO L-cm p32-h1 seed 2: 62048 pairs, median adjacent 34.0 non-adjacent nan, verify True, build 1.4s cut 2.7s
+2026-12-07 17:12:31,306 INFO L-cm p32-h2 seed 2: 62048 pairs, median adjacent 46.0 non-adjacent nan, verify True, build 1.5s cut 4.0s
+2026-12-07 17:12:41,057 INFO L-cm p32-h4 seed 2: 62048 pairs, median adjacent 57.0 non-adjacent nan, verify True, build 1.5s cut 6.1s
+2026-12-07 17:12:53,690 INFO L-cm 8-shortest seed 2: 20000 pairs, median 5.0, 12.6s
+2026-12-07 17:12:53,691 INFO L-cm 64-shortest seed 2: 20000 pairs, median 18.0, 12.6s
+2026-12-07 17:13:39,612 INFO L-cm p4-h1 seed 3: 999000 pairs, median adjacent 36.0 non-adjacent 37.0, verify True, build 2.6s cut 40.9s
+2026-12-07 17:14:49,775 INFO L-cm p4-h2 seed 3: 999000 pairs, median adjacent 56.0 non-adjacent 57.0, verify True, build 2.8s cut 64.2s
+2026-12-07 17:16:33,362 INFO L-cm p4-h4 seed 3: 999000 pairs, median adjacent 61.0 non-adjacent 61.0, verify True, build 2.9s cut 97.3s
+2026-12-07 17:16:40,143 INFO L-cm p16-h1 seed 3: 61940 pairs, median adjacent 34.0 non-adjacent nan, verify True, build 2.2s cut 2.8s
+2026-12-07 17:16:48,622 INFO L-cm p16-h2 seed 3: 61940 pairs, median adjacent 47.0 non-adjacent nan, verify True, build 2.2s cut 4.2s
+2026-12-07 17:16:59,639 INFO L-cm p16-h4 seed 3: 61940 pairs, median adjacent 58.0 non-adjacent nan, verify True, build 2.2s cut 6.4s
+2026-12-07 17:17:05,837 INFO L-cm p21-h1 seed 3: 61940 pairs, median adjacent 34.0 non-adjacent nan, verify True, build 1.8s cut 2.8s
+2026-12-07 17:17:13,587 INFO L-cm p21-h2 seed 3: 61940 pairs, median adjacent 46.0 non-adjacent nan, verify True, build 1.8s cut 4.0s
+2026-12-07 17:17:23,261 INFO L-cm p21-h4 seed 3: 61940 pairs, median adjacent 57.0 non-adjacent nan, verify True, build 1.8s cut 5.7s
+2026-12-07 17:17:28,709 INFO L-cm p32-h1 seed 3: 61940 pairs, median adjacent 34.0 non-adjacent nan, verify True, build 1.4s cut 2.8s
+2026-12-07 17:17:35,633 INFO L-cm p32-h2 seed 3: 61940 pairs, median adjacent 46.0 non-adjacent nan, verify True, build 1.4s cut 4.0s
+2026-12-07 17:17:45,065 INFO L-cm p32-h4 seed 3: 61940 pairs, median adjacent 57.0 non-adjacent nan, verify True, build 1.5s cut 6.1s
+2026-12-07 17:17:57,916 INFO L-cm 8-shortest seed 3: 20000 pairs, median 5.0, 12.8s
+2026-12-07 17:17:57,917 INFO L-cm 64-shortest seed 3: 20000 pairs, median 18.0, 12.8s
+2026-12-07 17:18:05,048 INFO regime-rr p4-h1 seed 1: 20000 pairs, median adjacent 38.0 non-adjacent 39.0, verify True, build 0.8s cut 4.0s
+2026-12-07 17:18:14,244 INFO regime-rr p4-h2 seed 1: 20000 pairs, median adjacent 55.0 non-adjacent 56.0, verify True, build 0.8s cut 6.9s
+2026-12-07 17:18:26,788 INFO regime-rr p4-h4 seed 1: 20000 pairs, median adjacent 59.0 non-adjacent 61.0, verify True, build 0.8s cut 10.1s
+2026-12-07 17:18:29,386 INFO regime-rr p16-h1 seed 1: 3200 pairs, median adjacent 34.0 non-adjacent nan, verify True, build 0.7s cut 0.8s
+2026-12-07 17:18:32,539 INFO regime-rr p16-h2 seed 1: 3200 pairs, median adjacent 50.0 non-adjacent nan, verify True, build 0.6s cut 1.3s
+2026-12-07 17:18:37,382 INFO regime-rr p16-h4 seed 1: 3200 pairs, median adjacent 53.0 non-adjacent nan, verify True, build 0.6s cut 2.6s
+2026-12-07 17:18:40,362 INFO regime-rr p21-h1 seed 1: 3200 pairs, median adjacent 31.0 non-adjacent nan, verify True, build 0.8s cut 0.8s
+2026-12-07 17:18:44,082 INFO regime-rr p21-h2 seed 1: 3200 pairs, median adjacent 46.0 non-adjacent nan, verify True, build 0.8s cut 1.3s
+2026-12-07 17:18:48,473 INFO regime-rr p21-h4 seed 1: 3200 pairs, median adjacent 49.0 non-adjacent nan, verify True, build 0.8s cut 2.3s
+2026-12-07 17:18:51,407 INFO regime-rr p32-h1 seed 1: 3200 pairs, median adjacent 25.0 non-adjacent nan, verify True, build 0.9s cut 0.8s
+2026-12-07 17:18:54,962 INFO regime-rr p32-h2 seed 1: 3200 pairs, median adjacent 37.0 non-adjacent nan, verify True, build 0.9s cut 1.2s
+2026-12-07 17:18:59,634 INFO regime-rr p32-h4 seed 1: 3200 pairs, median adjacent 39.0 non-adjacent nan, verify True, build 0.9s cut 2.3s
+2026-12-07 17:19:06,022 INFO regime-rr p4-h1 seed 2: 20000 pairs, median adjacent 38.0 non-adjacent 39.0, verify True, build 0.7s cut 3.9s
+2026-12-07 17:19:15,246 INFO regime-rr p4-h2 seed 2: 20000 pairs, median adjacent 55.0 non-adjacent 56.0, verify True, build 0.8s cut 7.0s
+2026-12-07 17:19:27,251 INFO regime-rr p4-h4 seed 2: 20000 pairs, median adjacent 59.0 non-adjacent 61.0, verify True, build 0.7s cut 10.1s
+2026-12-07 17:19:29,714 INFO regime-rr p16-h1 seed 2: 3200 pairs, median adjacent 34.0 non-adjacent nan, verify True, build 0.7s cut 0.8s
+2026-12-07 17:19:33,250 INFO regime-rr p16-h2 seed 2: 3200 pairs, median adjacent 50.0 non-adjacent nan, verify True, build 0.7s cut 1.4s
+2026-12-07 17:19:38,237 INFO regime-rr p16-h4 seed 2: 3200 pairs, median adjacent 53.0 non-adjacent nan, verify True, build 0.7s cut 2.7s
+2026-12-07 17:19:41,212 INFO regime-rr p21-h1 seed 2: 3200 pairs, median adjacent 31.0 non-adjacent nan, verify True, build 0.8s cut 0.8s
+2026-12-07 17:19:44,624 INFO regime-rr p21-h2 seed 2: 3200 pairs, median adjacent 46.0 non-adjacent nan, verify True, build 0.8s cut 1.3s
+2026-12-07 17:19:49,490 INFO regime-rr p21-h4 seed 2: 3200 pairs, median adjacent 49.0 non-adjacent nan, verify True, build 0.8s cut 2.4s
+2026-12-07 17:19:52,625 INFO regime-rr p32-h1 seed 2: 3200 pairs, median adjacent 25.0 non-adjacent nan, verify True, build 1.0s cut 0.8s
+2026-12-07 17:19:56,096 INFO regime-rr p32-h2 seed 2: 3200 pairs, median adjacent 37.0 non-adjacent nan, verify True, build 0.9s cut 1.2s
+2026-12-07 17:20:00,675 INFO regime-rr p32-h4 seed 2: 3200 pairs, median adjacent 39.0 non-adjacent nan, verify True, build 0.9s cut 2.2s
+2026-12-07 17:20:06,837 INFO regime-rr p4-h1 seed 3: 20000 pairs, median adjacent 39.0 non-adjacent 40.0, verify True, build 0.7s cut 3.8s
+2026-12-07 17:20:16,120 INFO regime-rr p4-h2 seed 3: 20000 pairs, median adjacent 55.0 non-adjacent 56.0, verify True, build 0.8s cut 7.3s
+2026-12-07 17:20:28,916 INFO regime-rr p4-h4 seed 3: 20000 pairs, median adjacent 59.0 non-adjacent 61.0, verify True, build 0.8s cut 10.3s
+2026-12-07 17:20:31,607 INFO regime-rr p16-h1 seed 3: 3200 pairs, median adjacent 34.0 non-adjacent nan, verify True, build 0.7s cut 0.8s
+2026-12-07 17:20:35,026 INFO regime-rr p16-h2 seed 3: 3200 pairs, median adjacent 50.0 non-adjacent nan, verify True, build 0.7s cut 1.3s
+2026-12-07 17:20:39,706 INFO regime-rr p16-h4 seed 3: 3200 pairs, median adjacent 53.0 non-adjacent nan, verify True, build 0.7s cut 2.5s
+2026-12-07 17:20:42,309 INFO regime-rr p21-h1 seed 3: 3200 pairs, median adjacent 31.0 non-adjacent nan, verify True, build 0.8s cut 0.8s
+2026-12-07 17:20:46,242 INFO regime-rr p21-h2 seed 3: 3200 pairs, median adjacent 46.0 non-adjacent nan, verify True, build 0.9s cut 1.3s
+2026-12-07 17:20:51,349 INFO regime-rr p21-h4 seed 3: 3200 pairs, median adjacent 49.0 non-adjacent nan, verify True, build 0.8s cut 2.5s
+2026-12-07 17:20:54,925 INFO regime-rr p32-h1 seed 3: 3200 pairs, median adjacent 25.0 non-adjacent nan, verify True, build 1.0s cut 0.8s
+2026-12-07 17:20:59,251 INFO regime-rr p32-h2 seed 3: 3200 pairs, median adjacent 37.0 non-adjacent nan, verify True, build 1.1s cut 1.3s
+2026-12-07 17:21:04,832 INFO regime-rr p32-h4 seed 3: 3200 pairs, median adjacent 39.0 non-adjacent nan, verify True, build 1.1s cut 2.4s
+2026-12-07 17:21:04,865 INFO done in 2060.5 s

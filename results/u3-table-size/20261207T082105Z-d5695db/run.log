@@ -1,0 +1,6 @@
+2026-12-07 17:21:05,501 INFO experiment u3-table-size kind table_size seeds [1, 2, 3]
+2026-12-07 17:21:05,501 INFO git commit d5695db232fdbd409cd65c32d893aa0827330b2f
+2026-12-07 17:21:20,597 INFO seed 1: 8-shortest 315716 entries/router (3.947 routers/path, 8.1s); Spraypoint 16693 (16629 next hops + 64 spray), verify True
+2026-12-07 17:21:34,142 INFO seed 2: 8-shortest 315658 entries/router (3.946 routers/path, 7.0s); Spraypoint 16696 (16632 next hops + 64 spray), verify True
+2026-12-07 17:21:47,683 INFO seed 3: 8-shortest 315760 entries/router (3.947 routers/path, 7.1s); Spraypoint 16703 (16639 next hops + 64 spray), verify True
+2026-12-07 17:21:47,686 INFO done in 41.8 s

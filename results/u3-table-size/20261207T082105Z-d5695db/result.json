@@ -1,0 +1,132 @@
+{
+  "experiment": "u3-table-size",
+  "kind": "table_size",
+  "run": "20261207T082105Z-d5695db",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "git": {
+    "commit": "d5695db232fdbd409cd65c32d893aa0827330b2f",
+    "dirty": false
+  },
+  "started_utc": "2026-12-07T08:21:05+00:00",
+  "elapsed_s": 41.827,
+  "environment": {
+    "python": "3.13.9",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "networkx": "3.7"
+  },
+  "config": {
+    "experiment": "u3-table-size",
+    "kind": "table_size",
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "graph": "random_regular",
+    "n": 10000,
+    "d": 64,
+    "k": 8,
+    "pairs": 5000,
+    "destinations": 100,
+    "spraypoint": {
+      "p": 4,
+      "h": 2
+    }
+  },
+  "result": {
+    "paper_entries": 320000,
+    "paper_counting": "4kn^2 entries over n routers: each of k paths per ordered pair, one entry per router traversed",
+    "k_shortest_entries": {
+      "mean": 315711.759,
+      "min": 315658.431,
+      "max": 315760.4208
+    },
+    "routers_per_path": {
+      "mean": 3.9467916666666665,
+      "min": 3.946125,
+      "max": 3.9474
+    },
+    "min_paths_found": {
+      "mean": 8.0,
+      "min": 8.0,
+      "max": 8.0
+    },
+    "spraypoint_next_hop_entries": {
+      "mean": 16633.416666666668,
+      "min": 16629.34,
+      "max": 16638.71
+    },
+    "spraypoint_spray_group": {
+      "mean": 64.0,
+      "min": 64.0,
+      "max": 64.0
+    },
+    "spraypoint_entries": {
+      "mean": 16697.416666666668,
+      "min": 16693.34,
+      "max": 16702.71
+    },
+    "ell": {
+      "mean": 1.0,
+      "min": 1.0,
+      "max": 1.0
+    },
+    "k_shortest_s": {
+      "mean": 7.403802226375167,
+      "min": 7.044892804929987,
+      "max": 8.075935054104775
+    },
+    "spraypoint_build_s": {
+      "mean": 2.0924022666489086,
+      "min": 2.053485609823838,
+      "max": 2.162876137997955
+    },
+    "spraypoint_verify_ok_all": true,
+    "per_seed": [
+      {
+        "seed": 1,
+        "k_shortest_entries": 315716.4252,
+        "routers_per_path": 3.94685,
+        "min_paths_found": 8,
+        "spraypoint_next_hop_entries": 16629.34,
+        "spraypoint_spray_group": 64.0,
+        "spraypoint_entries": 16693.34,
+        "spraypoint_verify_ok": true,
+        "ell": 1,
+        "k_shortest_s": 8.075935054104775,
+        "spraypoint_build_s": 2.053485609823838
+      },
+      {
+        "seed": 2,
+        "k_shortest_entries": 315658.431,
+        "routers_per_path": 3.946125,
+        "min_paths_found": 8,
+        "spraypoint_next_hop_entries": 16632.2,
+        "spraypoint_spray_group": 64.0,
+        "spraypoint_entries": 16696.2,
+        "spraypoint_verify_ok": true,
+        "ell": 1,
+        "k_shortest_s": 7.044892804929987,
+        "spraypoint_build_s": 2.0608450521249324
+      },
+      {
+        "seed": 3,
+        "k_shortest_entries": 315760.4208,
+        "routers_per_path": 3.9474,
+        "min_paths_found": 8,
+        "spraypoint_next_hop_entries": 16638.71,
+        "spraypoint_spray_group": 64.0,
+        "spraypoint_entries": 16702.71,
+        "spraypoint_verify_ok": true,
+        "ell": 1,
+        "k_shortest_s": 7.090578820090741,
+        "spraypoint_build_s": 2.162876137997955
+      }
+    ]
+  }
+}
