@@ -18,6 +18,7 @@ The full brief is `docs/research-brief.md`. Read it before any work. Its section
 | `sources/` | Primary sources: the arXiv v3 PDF and its text extraction, talk transcripts, slide frames. |
 | `phase0/` | Phase 0 outputs: source cross-check, unknowns, related work, talk slide notes. |
 | `phase1/` and later | Code and results per phase, created when the phase starts. |
+| `src/rnglab/`, `tests/`, `experiments/`, `scripts/` | Phase 1 onward: the `rnglab` package, its tests, experiment configs, and `scripts/gates.py`. `uv run rnglab run experiments/<x>.yaml` writes `results/<experiment>/<run>/`. |
 
 ## Source tags
 

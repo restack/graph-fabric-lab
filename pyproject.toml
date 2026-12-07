@@ -1,0 +1,26 @@
+[project]
+name = "rnglab"
+version = "0.1.0"
+description = "Reproduction of the AWS RNG fabric paper: random regular topology, Spraypoint routing, oversubscription"
+requires-python = ">=3.13"
+dependencies = [
+    "networkx>=3.7",
+    "numpy>=2.5.5",
+    "pyyaml>=6.0.4",
+    "scipy>=1.18.1",
+]
+
+[project.scripts]
+rnglab = "rnglab.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

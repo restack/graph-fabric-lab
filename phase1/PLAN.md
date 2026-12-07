@@ -46,7 +46,9 @@ class Routing:
 | `src/rnglab/oversub.py` | LP(해석 B, HiGHS), ECMP 균등 분할 부하(해석 C) |
 | `src/rnglab/model.py` | §7 닫힌 형태 모델(§7.3의 μ5), §7.4 설계 절차 |
 | `src/rnglab/cli.py` | `rnglab run <config.yaml>`. 결과는 `results/<실험>/<run>/`에 config, seed, git commit, 로그, `result.json`으로 남긴다 |
+| `src/rnglab/experiments/<kind>.py` | 실험 종류 하나에 모듈 하나. `run(config, log) -> dict`. config의 `kind`가 모듈 이름이라 단위마다 공유 등록표 없이 파일만 더한다 |
 | `experiments/*.yaml` | 실험별 설정. 그림 하나에 파일 하나 |
+| `scripts/gates.py` | 4절 통과 기준을 PASS/FAIL로 출력한다. U1 이후는 `results/`의 가장 최근 `result.json`을 읽는다 |
 | `tests/` | 동작 테스트. 입력은 작은 그래프, 기대값은 손으로 셀 수 있거나 논문에서 온 값 |
 
 ## 3. 규모

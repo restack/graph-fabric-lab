@@ -1,0 +1,4 @@
+# U0 gate: an empty experiment still records config, seeds, git commit and a log.
+experiment: u0-empty
+kind: empty
+seeds: [1, 2, 3]

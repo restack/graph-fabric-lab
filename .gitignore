@@ -6,3 +6,15 @@ sources/related/*.pdf
 __pycache__/
 .venv/
 /sources/ext/
+.pytest_cache/
+*.egg-info/
+# Run outputs: keep the small record files, drop anything bulky.
+results/**
+!results/**/
+!results/**/config.yaml
+!results/**/run.log
+!results/**/result.json
+!results/**/*.svg
+!results/**/*.png
+# The U0 gate writes a fresh empty run each time it runs.
+results/u0-empty/
