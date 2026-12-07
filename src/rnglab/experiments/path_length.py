@@ -13,9 +13,8 @@ import numpy as np
 from rnglab.experiments import spread
 from rnglab.paths import WEIGHTING, path_length_pmf
 from rnglab.spraypoint import SpraypointConfig, build, level_sizes
-from rnglab.topology import configuration_model, random_regular
+from rnglab import graphs
 
-GRAPHS = {"random_regular": random_regular, "configuration_model": configuration_model}
 from rnglab.verify import verify
 
 
@@ -26,7 +25,7 @@ def run(config: dict, log) -> dict:
         names = case.get("variants", list(variants))
         per_variant = {name: [] for name in names}
         for seed in config["seeds"]:
-            topo = GRAPHS[case.get("graph", "random_regular")](case["n"], case["d"], seed)
+            topo = graphs.make(case.get("graph", "random_regular"), case["n"], case["d"], seed)
             default = None
             for name in names:
                 cfg = SpraypointConfig(p=case["p"], h=config["h"], seed=seed, **variants[name])
