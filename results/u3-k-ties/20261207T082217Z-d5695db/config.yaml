@@ -1,0 +1,11 @@
+# U3 evidence for the Figure 12 k-shortest gap, not a gate. The paper does not name its
+# k-shortest algorithm or how it breaks ties among equal-length paths. u3-min-cut uses
+# Yen's order (networkx); this run takes every shorter path plus a uniform random subset
+# of the paths at the k-th length, on the same graphs and pairs.
+experiment: u3-k-ties
+kind: min_cut
+seeds: [1, 2, 3]
+processes: 6
+cases:
+  - {name: L-rr, graph: random_regular, n: 1000, d: 64, spraypoint: [], k_shortest: {k: [8, 64], pairs: 20000, ties: uniform}}
+  - {name: L-cm, graph: configuration_model, n: 1000, d: 64, spraypoint: [], k_shortest: {k: [8, 64], pairs: 20000, ties: uniform}}

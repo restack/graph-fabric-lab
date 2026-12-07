@@ -1,0 +1,6 @@
+2026-12-07 17:22:09,996 INFO experiment u3-s2-crosscheck kind min_cut seeds [1, 2, 3]
+2026-12-07 17:22:09,996 INFO git commit d5695db232fdbd409cd65c32d893aa0827330b2f
+2026-12-07 17:22:12,609 INFO S2 p4-h2 seed 1: 65280 pairs, median adjacent 12.0 non-adjacent 14.0, verify True, build 0.1s cut 2.1s
+2026-12-07 17:22:14,959 INFO S2 p4-h2 seed 2: 65280 pairs, median adjacent 12.0 non-adjacent 14.0, verify True, build 0.1s cut 2.1s
+2026-12-07 17:22:17,288 INFO S2 p4-h2 seed 3: 65280 pairs, median adjacent 12.0 non-adjacent 14.0, verify True, build 0.1s cut 2.1s
+2026-12-07 17:22:17,300 INFO done in 7.0 s

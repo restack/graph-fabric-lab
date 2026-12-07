@@ -1,0 +1,13 @@
+# U3 cross-check, not a gate: n=256, d=16, p=4, h=2 over all ordered pairs against the
+# external repo's mean min cut, 13.9 non-adjacent and 12.3 adjacent
+# (phase0/ext-spraypoint-flow-bypass.md section 1).
+experiment: u3-s2-crosscheck
+kind: min_cut
+seeds: [1, 2, 3]
+processes: 6
+cases:
+  - name: S2
+    graph: random_regular
+    n: 256
+    d: 16
+    spraypoint: [{p: 4, h: 2, pairs: all}]

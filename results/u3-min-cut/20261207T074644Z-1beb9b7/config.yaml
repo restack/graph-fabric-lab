@@ -1,0 +1,47 @@
+# U3: edge-disjoint paths as per-pair min cuts (paper §9.2 Figure 12, appendix F.3 table).
+# Gates (scripts/gate_units/u3.py, phase1/notes/u3.md):
+#   D1: every F.3 cell, median min cut / d >= table - 0.05. Row p=0 is the s not in Nbr(t)
+#       bound, read from p=4 over non-adjacent pairs; rows p = d/4, d/3, d/2 are the
+#       s in Nbr(t) bound, read from p = 16, 21, 32 over adjacent pairs. Columns are h.
+#   Figure 12 at L (p=4, h=2): Spraypoint median within 2 paths of 58.6 over all pairs;
+#       8- and 64-shortest quartiles within 1 path of the figure on sampled pairs.
+# Both L generators run every gate. regime-rr is not a gate: n=8192 keeps pd/n <= 0.25,
+# the appendix F assumption that L breaks for p >= d/4.
+experiment: u3-min-cut
+kind: min_cut
+seeds: [1, 2, 3]
+processes: 6
+spraypoint:
+  - {p: 4, h: 1, pairs: all}
+  - {p: 4, h: 2, pairs: all}        # Figure 12 Spraypoint curve and F.3 (p=0, h=2)
+  - {p: 4, h: 4, pairs: all}
+  - {p: 16, h: 1, pairs: adjacent}  # d/4
+  - {p: 16, h: 2, pairs: adjacent}
+  - {p: 16, h: 4, pairs: adjacent}
+  - {p: 21, h: 1, pairs: adjacent}  # d/3 = 21.3
+  - {p: 21, h: 2, pairs: adjacent}
+  - {p: 21, h: 4, pairs: adjacent}
+  - {p: 32, h: 1, pairs: adjacent}  # d/2
+  - {p: 32, h: 2, pairs: adjacent}
+  - {p: 32, h: 4, pairs: adjacent}
+cases:
+  - {name: L-rr, graph: random_regular, n: 1000, d: 64, k_shortest: {k: [8, 64], pairs: 20000}}
+  - {name: L-cm, graph: configuration_model, n: 1000, d: 64, k_shortest: {k: [8, 64], pairs: 20000}}
+  - name: regime-rr
+    graph: random_regular
+    n: 8192
+    d: 64
+    destinations: 50
+    spraypoint:
+      - {p: 4, h: 1, pairs: 20000}
+      - {p: 4, h: 2, pairs: 20000}
+      - {p: 4, h: 4, pairs: 20000}
+      - {p: 16, h: 1, pairs: adjacent}
+      - {p: 16, h: 2, pairs: adjacent}
+      - {p: 16, h: 4, pairs: adjacent}
+      - {p: 21, h: 1, pairs: adjacent}
+      - {p: 21, h: 2, pairs: adjacent}
+      - {p: 21, h: 4, pairs: adjacent}
+      - {p: 32, h: 1, pairs: adjacent}
+      - {p: 32, h: 2, pairs: adjacent}
+      - {p: 32, h: 4, pairs: adjacent}

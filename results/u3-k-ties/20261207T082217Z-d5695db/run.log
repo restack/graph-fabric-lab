@@ -1,0 +1,15 @@
+2026-12-07 17:22:17,913 INFO experiment u3-k-ties kind min_cut seeds [1, 2, 3]
+2026-12-07 17:22:17,913 INFO git commit d5695db232fdbd409cd65c32d893aa0827330b2f
+2026-12-07 17:22:26,352 INFO L-rr 8-shortest seed 1: 20000 pairs, median 8.0, 8.1s
+2026-12-07 17:22:26,353 INFO L-rr 64-shortest seed 1: 20000 pairs, median 35.0, 8.1s
+2026-12-07 17:22:34,075 INFO L-rr 8-shortest seed 2: 20000 pairs, median 8.0, 7.6s
+2026-12-07 17:22:34,076 INFO L-rr 64-shortest seed 2: 20000 pairs, median 35.0, 7.6s
+2026-12-07 17:22:42,286 INFO L-rr 8-shortest seed 3: 20000 pairs, median 8.0, 8.1s
+2026-12-07 17:22:42,287 INFO L-rr 64-shortest seed 3: 20000 pairs, median 35.0, 8.1s
+2026-12-07 17:22:50,121 INFO L-cm 8-shortest seed 1: 20000 pairs, median 8.0, 7.6s
+2026-12-07 17:22:50,122 INFO L-cm 64-shortest seed 1: 20000 pairs, median 35.0, 7.6s
+2026-12-07 17:22:57,890 INFO L-cm 8-shortest seed 2: 20000 pairs, median 8.0, 7.6s
+2026-12-07 17:22:57,891 INFO L-cm 64-shortest seed 2: 20000 pairs, median 35.0, 7.6s
+2026-12-07 17:23:05,608 INFO L-cm 8-shortest seed 3: 20000 pairs, median 8.0, 7.5s
+2026-12-07 17:23:05,609 INFO L-cm 64-shortest seed 3: 20000 pairs, median 35.0, 7.5s
+2026-12-07 17:23:05,625 INFO done in 47.4 s

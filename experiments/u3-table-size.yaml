@@ -1,0 +1,13 @@
+# U3: forwarding entries per router, k-shortest paths against Spraypoint (paper §3, p.3).
+# Gate: k-shortest entries near the paper's 4kn = 320K at n=10K, k=8. d is not stated in
+# §3; d=64 is the 128-port case of §5. Spraypoint uses the Figure 11 defaults p=4, h=2.
+experiment: u3-table-size
+kind: table_size
+seeds: [1, 2, 3]
+graph: random_regular
+n: 10000
+d: 64
+k: 8
+pairs: 5000
+destinations: 100
+spraypoint: {p: 4, h: 2}
