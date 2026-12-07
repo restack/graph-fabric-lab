@@ -1,0 +1,12 @@
+# U7: the U2 path_length kind on the default ShuffleBox graph (graphs.make("shufflebox"):
+# 10 rooms, xor box wiring, panels sized to need). Figure 7 p=16 CDF(3) against random_regular
+# 0.938, configuration_model 0.9256 and the paper's 0.925 (scripts/read_figure7.py); p=2 beside it.
+experiment: u7-path-length
+kind: path_length
+seeds: [1, 2, 3]
+h: 2
+cases:
+  - {name: L-p16-shufflebox, n: 1000, d: 64, p: 16, graph: shufflebox}
+  - {name: L-p2-shufflebox, n: 1000, d: 64, p: 2, graph: shufflebox}
+variants:
+  default: {}
