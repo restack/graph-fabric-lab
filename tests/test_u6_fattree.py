@@ -171,8 +171,9 @@ def test_lp_and_ecmp_meet_the_pod_cut_bound(pattern, f):
     assert oversub.ecmp(topo, routing, tr).r == pytest.approx(bound)
 
 
-@pytest.mark.parametrize(("ports", "ratio", "pods"), [(32, 2, 8), (32, 3, 10), (32, 3, 1), (32, 3, 64), (6, 3, 2)])
-def test_layouts_that_do_not_fit_whole_ports_are_rejected(ports, ratio, pods):
+@pytest.mark.parametrize(("ports", "ratio", "pods"), [(32, 2, 8), (32, 3, 128), (32, 3, 1), (32, 3, 64), (6, 3, 2)])
+def test_layouts_that_cannot_be_wired_are_rejected(ports, ratio, pods):
+    # Ports that do not split, one pod, and 64 or 128 pods, where a spine's 32 ports cannot reach every pod.
     with pytest.raises(ValueError):
         fattree.topology(ports, ratio, pods)
 

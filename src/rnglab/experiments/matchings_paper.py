@@ -2,8 +2,9 @@
 
 RNG is the section 7.4 design (`model.design`: n=960, d=64, h=2) at each p in `rng.p`, solved by
 LP and by ECMP on Spraypoint routing over `random_regular` graphs, one per seed. The fat tree is
-not built: the paper's 24-ToR pods need four parallel links per ToR-aggregation pair at 128 ports,
-which `Topology` does not hold. Its r is `fattree.pod_cut_bound` for each pod size in
+not built here: the paper's 24-ToR pods need four parallel links per ToR-aggregation pair at 128
+ports, which `Topology` held only from Phase 2 on (experiments/p2u0-fattree-paper.yaml solves that
+tree's LP). Its r is `fattree.pod_cut_bound` for each pod size in
 `fat_tree.tors_per_pod` (the first is the main line), equal to its LP and ECMP r (phase1/notes/u6.md
 section 2, tests/test_u6b_pod_cut_bound.py).
 
