@@ -1,0 +1,26 @@
+# U2: Spraypoint level sizes, verifier and path length distribution (paper Figure 7).
+# Every case runs every flag variant on the same graph per seed.
+# Gates (PLAN section 4): verifier passes; L-p4 levels near 64/256/679/0 and lengths
+# 1/2/3/4 hops within 1 %p of 0.1/6.3/25.6/68.0 %; Figure 7 table for p = 2 and 16.
+experiment: u2-path-length
+kind: path_length
+seeds: [1, 2, 3]
+h: 2
+cases:
+  - {name: L-p4, n: 1000, d: 64, p: 4}       # gate point, external cross-check
+  - {name: L-p2, n: 1000, d: 64, p: 2}       # Figure 7
+  - {name: L-p16, n: 1000, d: 64, p: 16}     # Figure 7
+  - {name: L-p1, n: 1000, d: 64, p: 1}       # the L case with OR nodes
+  - {name: S-p4, n: 128, d: 16, p: 4}        # D6: flag differences at S
+  - {name: S2-p4, n: 256, d: 16, p: 4}       # external: 0.4/5.9/25.1/67.9/0.7 %
+  - {name: sparse-p2, n: 1000, d: 8, p: 2}   # l = 3, outside the model regime; exercises S2 and S3
+  # Figure 7 on a configuration-model graph with parallel edges merged (mean degree about 62),
+  # the candidate cause of the p=16 gap; not a gate.
+  - {name: L-p2-cm, n: 1000, d: 64, p: 2, graph: configuration_model, variants: [default]}
+  - {name: L-p16-cm, n: 1000, d: 64, p: 16, graph: configuration_model, variants: [default]}
+variants:
+  default: {}
+  s2_any_waypoint: {s2: any_waypoint}
+  s3_no_fallback: {s3_fallback: false}
+  s3b_outer_ring_only: {s3b_bfs_domain: outer_ring_only}
+  parent_order_sorted: {parent_order: sorted}
