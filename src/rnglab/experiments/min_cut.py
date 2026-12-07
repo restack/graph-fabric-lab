@@ -5,9 +5,9 @@ Each case and seed builds one graph. Every Spraypoint setting {p, h, pairs} gets
 Routing on it and the min cut of each pair in its pair set: "all" ordered pairs,
 "adjacent" pairs (s a neighbour of t), or N ordered pairs drawn uniformly. A case may set
 `destinations: N` to route only N sampled destinations, for graphs too large to route
-them all; pairs then end at those. `k_shortest: {k: [...], pairs: N}` runs Yen's paths
-on N uniform ordered pairs, every k a prefix of the largest. Settings come from the case
-or else from the config's top-level `spraypoint`.
+them all; pairs then end at those. `k_shortest: {k: [...], pairs: N, ties: yen|uniform}`
+runs k-shortest paths on N uniform ordered pairs (rnglab.paths.k_shortest; ties defaults
+to yen). Settings come from the case or else from the config's top-level `spraypoint`.
 
 Per seed the result keeps a histogram of min cut values for adjacent and non-adjacent
 pairs; summaries give quantiles over pairs as mean, min and max over seeds.
@@ -67,7 +67,7 @@ def _case(case: dict, config: dict, pool, processes: int, log) -> dict:
             spec = case["k_shortest"]
             s, t = _pairs(topo, spec["pairs"], np.random.default_rng([seed, _K_PAIRS]))
             t0 = time.perf_counter()
-            parts = _chunked(pool, processes, k_shortest, (topo,), s, t, (spec["k"],))
+            parts = _chunked(pool, processes, k_shortest, (topo,), s, t, (spec["k"], spec.get("ties", "yen"), seed))
             elapsed = time.perf_counter() - t0
             for k in spec["k"]:
                 out = {key: np.concatenate([part[k][key] for part in parts]) for key in ("min_cut", "routers", "paths")}
@@ -81,7 +81,9 @@ def _case(case: dict, config: dict, pool, processes: int, log) -> dict:
               "spraypoint": {name: {**setting, **_summarize(runs)} for setting, (name, runs)
                              in zip(settings, spray_runs.items())}}
     if k_runs:
-        result["k_shortest"] = {str(k): _summarize(runs) for k, runs in k_runs.items()}
+        spec = case["k_shortest"]
+        result["k_shortest"] = {"ties": spec.get("ties", "yen"), "pairs": spec["pairs"],
+                                **{str(k): _summarize(runs) for k, runs in k_runs.items()}}
     return result
 
 

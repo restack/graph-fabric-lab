@@ -93,15 +93,22 @@ def min_cut(topo: Topology, routing: Routing, sources, targets) -> np.ndarray:
     return out
 
 
-def k_shortest(topo: Topology, sources, targets, ks) -> dict[int, dict[str, np.ndarray]]:
-    """Yen's k shortest loopless paths per pair (networkx shortest_simple_paths, fewest
-    hops first, equal lengths in networkx's order); each k in ks takes the first k paths.
+def k_shortest(topo: Topology, sources, targets, ks, ties: str = "yen", seed: int = 0) -> dict[int, dict[str, np.ndarray]]:
+    """The k shortest loopless paths per pair, fewest hops first, for each k in ks.
+
+    `ties` picks among paths of equal length, which the paper leaves open:
+      "yen": Yen's algorithm in networkx's order (shortest_simple_paths); every k takes
+             a prefix of the largest k's paths.
+      "uniform": every path shorter than the k-th shortest, plus a uniform random subset
+             of the paths of that length, drawn from (seed, s, t).
 
     Returns {k: {"min_cut", "routers", "paths"}}, int64[m] each: the s-t max flow over the
     union of the paths' directed arcs (capacity 1 per arc), the routers summed over the
     paths (a path of L hops traverses L + 1 routers), and the number of paths found, which
     is below k only when fewer loopless paths exist.
     """
+    if ties not in ("yen", "uniform"):
+        raise ValueError(f"unknown ties {ties!r}")
     ks = sorted(set(ks))
     graph = nx.Graph()
     graph.add_nodes_from(range(topo.n))
@@ -110,14 +117,62 @@ def k_shortest(topo: Topology, sources, targets, ks) -> dict[int, dict[str, np.n
     targets = np.asarray(targets, dtype=np.int64)
     out = {k: {key: np.empty(sources.size, dtype=np.int64) for key in ("min_cut", "routers", "paths")} for k in ks}
     for i, (s, t) in enumerate(zip(sources.tolist(), targets.tolist())):
-        paths = list(itertools.islice(nx.shortest_simple_paths(graph, s, t), ks[-1]))
-        for k in ks:
-            chosen = paths[:k]
+        if ties == "yen":
+            paths = list(itertools.islice(nx.shortest_simple_paths(graph, s, t), ks[-1]))
+            chosen_by_k = {k: paths[:k] for k in ks}
+        else:
+            chosen_by_k = _uniform_ties(topo, s, t, ks, np.random.default_rng([seed, s, t]))
+        for k, chosen in chosen_by_k.items():
             tails = np.concatenate([p[:-1] for p in chosen])
             heads = np.concatenate([p[1:] for p in chosen])
             out[k]["min_cut"][i] = _max_flow(topo.n, tails, heads, s, t)
             out[k]["routers"][i] = sum(len(p) for p in chosen)
             out[k]["paths"][i] = len(chosen)
+    return out
+
+
+def _uniform_ties(topo: Topology, s: int, t: int, ks: list[int], rng) -> dict[int, list[list[int]]]:
+    dist = scipy.sparse.csgraph.shortest_path(adjacency(topo), unweighted=True, indices=t)
+    if not np.isfinite(dist[s]):
+        raise ValueError(f"no path from {s} to {t}")
+    layers, found, length = [], 0, int(dist[s])
+    while found < ks[-1] and length < topo.n:
+        layers.append(_paths_of_length(topo, dist, s, t, length))
+        found += len(layers[-1])
+        length += 1
+    chosen_by_k = {}
+    for k in ks:
+        chosen = []
+        for layer in layers:
+            need = k - len(chosen)
+            if need <= 0:
+                break
+            if len(layer) > need:
+                layer = [layer[j] for j in np.sort(rng.choice(len(layer), size=need, replace=False))]
+            chosen += layer
+        chosen_by_k[k] = chosen
+    return chosen_by_k
+
+
+def _paths_of_length(topo: Topology, dist: np.ndarray, s: int, t: int, length: int) -> list[list[int]]:
+    """Every simple s-t path of exactly `length` hops; dist[v] is v's hop distance to t."""
+    out, path = [], [s]
+    on_path = {s}
+
+    def extend(u: int, left: int) -> None:
+        if left == 0:
+            out.append(list(path))
+            return
+        for v in topo.neighbors(u).tolist():
+            if v in on_path or dist[v] > left - 1 or (v == t) != (left == 1):
+                continue
+            path.append(v)
+            on_path.add(v)
+            extend(v, left - 1)
+            on_path.discard(v)
+            path.pop()
+
+    extend(s, length)
     return out
 
 

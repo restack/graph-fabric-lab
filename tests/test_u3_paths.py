@@ -61,11 +61,12 @@ def test_spraypoint_prism_reaches_the_degree_for_every_pair():
     assert min_cut(topo, routing, s, t).tolist() == [3] * 30
 
 
-def test_k_shortest_on_a_square():
+@pytest.mark.parametrize("ties", ["yen", "uniform"])
+def test_k_shortest_on_a_square(ties):
     topo = from_edges(4, SQUARE)
 
     # (0, 2): two 2-hop paths, edge-disjoint. (0, 1): the edge, then the 3-hop way round.
-    out = k_shortest(topo, [0, 0], [2, 1], [1, 2, 3])
+    out = k_shortest(topo, [0, 0], [2, 1], [1, 2, 3], ties=ties)
 
     assert out[1]["min_cut"].tolist() == [1, 1]
     assert out[1]["routers"].tolist() == [3, 2]
@@ -74,14 +75,36 @@ def test_k_shortest_on_a_square():
     assert out[3]["paths"].tolist() == [2, 2]  # only two loopless paths exist
 
 
-def test_k_shortest_min_cut_counts_a_shared_arc_once():
+@pytest.mark.parametrize("ties", ["yen", "uniform"])
+def test_k_shortest_min_cut_counts_a_shared_arc_once(ties):
     # Both 0->4 paths leave through arc 0->1.
     topo = from_edges(5, [(0, 1), (1, 2), (1, 3), (2, 4), (3, 4)])
 
-    out = k_shortest(topo, [0], [4], [2])
+    out = k_shortest(topo, [0], [4], [2], ties=ties)
 
     assert out[2]["paths"].tolist() == [2]
     assert out[2]["min_cut"].tolist() == [1]
+
+
+# 0 and 1 are adjacent and share middles 2, 3, 4; 5 hangs off 2 and 1, a 3-hop way round.
+FAN = [(0, 1), (0, 2), (0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 5), (5, 1)]
+
+
+@pytest.mark.parametrize("seed", range(5))
+def test_uniform_ties_keep_every_shorter_path_and_fill_from_the_next_length(seed):
+    topo = from_edges(6, FAN)
+
+    # k=3: the edge plus two of the three 2-hop paths. k=5: the edge, all three 2-hop
+    # paths and the 3-hop path 0-2-5-1, which shares arc 0->2 with 0-2-1.
+    out = k_shortest(topo, [0], [1], [3, 5], ties="uniform", seed=seed)
+
+    assert (out[3]["min_cut"].tolist(), out[3]["routers"].tolist()) == ([3], [2 + 3 + 3])
+    assert (out[5]["min_cut"].tolist(), out[5]["routers"].tolist()) == ([4], [2 + 3 * 3 + 4])
+
+
+def test_k_shortest_rejects_an_unknown_tie_rule():
+    with pytest.raises(ValueError):
+        k_shortest(from_edges(4, SQUARE), [0], [2], [1], ties="lexicographic")
 
 
 def test_k_shortest_entries_follow_the_papers_count_on_a_square():
