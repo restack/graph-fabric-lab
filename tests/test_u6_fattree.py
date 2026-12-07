@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from rnglab import fattree, oversub, traffic
+from rnglab import fattree, oversub, shortest, traffic
 from rnglab.costs import fat_tree as fat_tree_counts
 from rnglab.paths import min_cut
 from rnglab.verify import pointing_depths, verify
@@ -52,7 +52,7 @@ def test_smallest_three_to_one_tree_by_hand():
 
 def test_up_down_next_hops_by_hand():
     topo = fattree.topology(4, 3, 2)
-    routing = fattree.up_down(topo)
+    routing = shortest.build(topo)
     assert verify(topo, routing).ok
     assert routing.first_hop == "next_hop"
 
@@ -72,10 +72,10 @@ def test_up_down_next_hops_by_hand():
 @pytest.mark.parametrize(("ports", "ratio", "pods"), [(8, 3, 4), (32, 3, 8)])
 def test_routes_climb_then_descend_over_every_equal_cost_link(ports, ratio, pods):
     topo = fattree.topology(ports, ratio, pods)
-    routing = fattree.up_down(topo)
+    routing = shortest.build(topo)
     assert verify(topo, routing).ok
     tier, pod = tiers(topo), pods_of(topo)
-    shortest, longest, acyclic = pointing_depths(routing)
+    fewest, longest, acyclic = pointing_depths(routing)
     assert acyclic
 
     for row, t in enumerate(routing.destinations):
@@ -96,7 +96,7 @@ def test_routes_climb_then_descend_over_every_equal_cost_link(ports, ratio, pods
         tors = np.flatnonzero(tier == TOR)
         hops = np.where(pod[tors] == pod[t], 2, 4)
         hops[tors == t] = 0
-        assert np.array_equal(shortest[row, tors], hops)
+        assert np.array_equal(fewest[row, tors], hops)
         assert np.array_equal(longest[row, tors], hops)
 
 
@@ -121,7 +121,7 @@ def test_one_pod_sending_out_by_hand(senders):
     # 4-port 3:1: the pod's two aggregation-spine links carry everything that leaves pod 0.
     # Each sender sends its full 2 units, so r = 2 * senders / 2 = senders, LP and ECMP.
     topo = fattree.topology(4, 3, 2)
-    routing = fattree.up_down(topo)
+    routing = shortest.build(topo)
     tr = traffic.Traffic(src=np.arange(senders), dst=3 + np.arange(senders), rate=np.ones(senders), meta={})
 
     assert oversub.lp(topo, routing, tr).r == pytest.approx(senders, rel=1e-6)
@@ -130,7 +130,7 @@ def test_one_pod_sending_out_by_hand(senders):
 
 def test_inside_one_pod_is_non_blocking():
     topo = fattree.topology(4, 3, 2)
-    routing = fattree.up_down(topo)
+    routing = shortest.build(topo)
     tr = traffic.Traffic(src=np.array([0, 1, 2]), dst=np.array([1, 2, 0]), rate=np.ones(3), meta={})
     assert oversub.lp(topo, routing, tr).r == pytest.approx(1.0, rel=1e-6)
     assert oversub.ecmp(topo, routing, tr).r == pytest.approx(1.0)
@@ -140,7 +140,7 @@ def test_inside_one_pod_is_non_blocking():
 def test_classic_k4_fat_tree_is_non_blocking(seed):
     # 4-port 1:1 with 4 pods is the k=4 fat tree of 20 switches and 16 servers.
     topo = fattree.topology(4, 1, 4)
-    routing = fattree.up_down(topo)
+    routing = shortest.build(topo)
     assert (topo.n, topo.meta["servers"]) == (20, 16)
     tr = traffic.permutation(np.flatnonzero(topo.endpoint), seed)
     assert oversub.lp(topo, routing, tr).r == pytest.approx(1.0, rel=1e-6)
@@ -151,7 +151,7 @@ def test_pod_to_pod_permutation_is_the_worst_case():
     # 8-port 3:1, 4 pods of 6 ToRs: every ToR of pod q sends to pod q + 1, so each pod pushes
     # 6 * 4 = 24 units through 4 * 2 = 8 aggregation-spine links: r = 3.
     topo = fattree.topology(8, 3, 4)
-    routing = fattree.up_down(topo)
+    routing = shortest.build(topo)
     src = np.arange(24)
     tr = traffic.Traffic(src=src, dst=(src + 6) % 24, rate=np.ones(24), meta={})
     assert oversub.lp(topo, routing, tr).r == pytest.approx(3.0, rel=1e-6)
@@ -164,7 +164,7 @@ def test_lp_and_ecmp_meet_the_pod_cut_bound(pattern, f):
     # Up-down ECMP spreads a pod's traffic evenly over its aggregation-spine links, so even
     # splitting already meets the cut bound and the LP cannot do better.
     topo = fattree.topology(8, 3, 4)
-    routing = fattree.up_down(topo)
+    routing = shortest.build(topo)
     tr = traffic.PATTERNS[pattern](np.flatnonzero(topo.endpoint), f, (7, 1))
     bound = pod_cut_bound(topo, tr)
     assert oversub.lp(topo, routing, tr).r == pytest.approx(bound, rel=1e-6)
@@ -181,6 +181,6 @@ def test_every_pair_has_as_many_disjoint_paths_as_uplinks():
     # Section 9.3 (p.11): shortest-path routing on a fat tree finds edge-disjoint paths equal to
     # the ToR degree. 8-port: 4 uplinks per ToR, so every ordered ToR pair has min cut 4.
     topo = fattree.topology(8, 3, 4)
-    routing = fattree.up_down(topo)
+    routing = shortest.build(topo)
     s, t = np.nonzero(~np.eye(topo.meta["tor"], dtype=bool))
     assert np.all(min_cut(topo, routing, s, t) == 4)

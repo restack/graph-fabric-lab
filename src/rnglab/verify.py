@@ -1,8 +1,13 @@
 """Check a Routing against its rules, re-deriving them from the Topology.
 
 Every routing: next hops are neighbours, distinct, -1 padded at the tail; the
-destination has none and every other node has at least one; each per-destination
-pointing graph is a DAG.
+destination has none and every other node that has a path to it has at least one; each
+per-destination pointing graph is a DAG. A node with no path to t at all (a graph that a
+failure split) is a fact of the topology, not a routing fault: it is counted in
+stats["unreachable_nodes"] and stats["unreachable_endpoint_pairs"] instead.
+
+Shortest path (meta["routing"] == "shortest_path") also: level is the hop distance (-1 if
+none) and the next hops are exactly the neighbours one hop closer.
 
 Spraypoint (meta["routing"] == "spraypoint") also: WP0 = N(t); every WP l node has
 a WP(l-1) neighbour and |WP l| <= p |WP(l-1)|; IR nodes touch WPl and OR nodes do
@@ -19,7 +24,7 @@ import scipy.sparse.csgraph
 
 from rnglab.routing import Routing
 from rnglab.spraypoint import DEST, IR, OR
-from rnglab.topology import Topology
+from rnglab.topology import Topology, adjacency
 
 MAX_EXAMPLES = 20
 
@@ -49,6 +54,8 @@ def verify(topo: Topology, routing: Routing) -> Report:
     _check_generic(topo, routing, depths, report)
     if routing.meta.get("routing") == "spraypoint":
         _check_spraypoint(topo, routing, depths, report)
+    if routing.meta.get("routing") == "shortest_path":
+        _check_shortest_path(topo, routing, report)
     return report
 
 
@@ -89,6 +96,10 @@ def _check_generic(topo: Topology, routing: Routing, depths, report: Report) -> 
 
     valid = nh >= 0
     arc_keys = topo.arc_src.astype(np.int64) * n + topo.nbr
+    _, component = scipy.sparse.csgraph.connected_components(adjacency(topo), directed=False)
+    endpoints = np.flatnonzero(topo.endpoint)
+    report.stats["unreachable_nodes"] = int(sum((component != component[t]).sum() for t in dsts))
+    report.stats["unreachable_endpoint_pairs"] = int(sum((component[endpoints] != component[t]).sum() for t in dsts))
     for row, t in enumerate(dsts):
         hops, ok = nh[row], valid[row]
         report.flag("padding", t, np.flatnonzero((ok[:, 1:] & ~ok[:, :-1]).any(axis=1)))
@@ -100,7 +111,7 @@ def _check_generic(topo: Topology, routing: Routing, depths, report: Report) -> 
         ordered = np.sort(np.where(ok, hops, -1 - np.arange(hops.shape[1])), axis=1)
         report.flag("duplicate", t, np.flatnonzero((ordered[:, 1:] == ordered[:, :-1]).any(axis=1)))
         report.flag("destination_has_next_hop", t, np.array([t])[ok[t].any(keepdims=True)])
-        missing = ~ok.any(axis=1)
+        missing = ~ok.any(axis=1) & (component == component[t])
         missing[t] = False
         report.flag("no_next_hop", t, np.flatnonzero(missing))
 
@@ -170,6 +181,22 @@ def _check_spraypoint(topo: Topology, routing: Routing, depths, report: Report) 
                 report.flag("ir_hops", t, np.flatnonzero(ir & ((shortest[row] != ell + 2) | (longest[row] != ell + 2))))
     report.stats["or_nodes"] = or_nodes
     report.stats["or_without_ir_neighbor"] = deep_or
+
+
+def _check_shortest_path(topo: Topology, routing: Routing, report: Report) -> None:
+    dsts = routing.destinations
+    dist = scipy.sparse.csgraph.shortest_path(adjacency(topo), unweighted=True, indices=dsts).reshape(dsts.size, topo.n)
+    src, dst = topo.arc_src.astype(np.int64), topo.nbr
+    for row, t in enumerate(dsts):
+        d = dist[row]
+        report.flag("level_not_distance", t, np.flatnonzero(routing.level[row] != np.where(np.isfinite(d), d, -1)))
+        closer = np.isfinite(d[src]) & (d[dst] == d[src] - 1)
+        hops = routing.next_hop[row]
+        u_idx, j_idx = np.nonzero(hops >= 0)
+        given = u_idx * topo.n + hops[u_idx, j_idx]
+        report.flag("next_hop_not_closer", t, np.unique(u_idx[~np.isin(given, src[closer] * topo.n + dst[closer])]))
+        report.flag("closer_neighbour_missing", t,
+                    np.flatnonzero((hops >= 0).sum(axis=1) != np.bincount(src[closer], minlength=topo.n)))
 
 
 def _any_per_node(topo: Topology, arc_mask: np.ndarray) -> np.ndarray:

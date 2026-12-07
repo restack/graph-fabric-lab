@@ -22,7 +22,7 @@ import matplotlib
 import numpy as np
 from matplotlib.figure import Figure
 
-from rnglab import fattree, graphs, oversub, traffic
+from rnglab import fattree, graphs, oversub, shortest, traffic
 from rnglab.costs import fat_tree as fat_tree_counts
 from rnglab.experiments import spread
 from rnglab.model import design
@@ -45,7 +45,7 @@ def run(config: dict, log) -> dict:
         raise ValueError(f"config RNG n={rng_cfg['n']} d={rng_cfg['d']} p={rng_cfg['p']} is not the section 7.4 "
                          f"design n={plan.n} d={plan.d} p in {plan.p_feasible}")
 
-    fabrics = {("fat_tree", 0): (tree, fattree.up_down(tree))}
+    fabrics = {("fat_tree", 0): (tree, shortest.build(tree))}
     for seed in config["seeds"]:
         topo = graphs.make(rng_cfg.get("graph", "random_regular"), rng_cfg["n"], rng_cfg["d"], seed)
         fabrics[("rng", seed)] = (topo, build(topo, SpraypointConfig(p=rng_cfg["p"], h=rng_cfg["h"], seed=seed)))

@@ -11,7 +11,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from rnglab import fattree, graphs, oversub, traffic
+from rnglab import fattree, graphs, oversub, shortest, traffic
 from rnglab.paths import min_cut, path_length_pmf
 from rnglab.shufflebox import audit
 from rnglab.spraypoint import SpraypointConfig, build
@@ -73,7 +73,7 @@ def test_u6_spraypoint_min_cut_histograms_seed1():
 def test_u6_fat_tree_and_rng_lp_seed1(f):
     tree = fattree.topology(32, 3, 8)
     rng = graphs.make("random_regular", 192, 16, 1)
-    fabrics = {"fat_tree": (tree, fattree.up_down(tree)),
+    fabrics = {"fat_tree": (tree, shortest.build(tree)),
                "rng": (rng, build(rng, SpraypointConfig(p=10, h=2, seed=1)))}
     for name, (topo, routing) in fabrics.items():
         record = figure13_record(name, "matchings", f)
