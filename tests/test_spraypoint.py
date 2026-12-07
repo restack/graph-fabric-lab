@@ -15,8 +15,8 @@ PRISM = [(0, 1), (1, 2), (0, 2), (3, 4), (4, 5), (3, 5), (0, 3), (1, 4), (2, 5)]
 BRANCHES = [(0, 1), (1, 2), (1, 3), (2, 4), (3, 5), (4, 6), (6, 7), (7, 5)]
 
 
-def expected_hops(routing, row):
-    pmf = pointing_hop_pmf(routing)[row]
+def expected_hops(topo, routing, row):
+    pmf = pointing_hop_pmf(topo, routing)[row]
     return pmf @ np.arange(pmf.shape[1])
 
 
@@ -68,7 +68,7 @@ def test_s3b_bfs_domain_on_branches(domain, hops):
     report = verify(topo, routing)
     assert report.ok
     assert report.stats["or_without_ir_neighbor"] == 3
-    assert sorted(expected_hops(routing, 0)[1:].round(9).tolist()) == hops
+    assert sorted(expected_hops(topo, routing, 0)[1:].round(9).tolist()) == hops
 
 
 def test_s3_without_fallback_leaves_deep_outer_ring_nodes_unrouted():
@@ -88,8 +88,8 @@ def test_s2_any_waypoint_shortens_some_inner_ring_paths():
     assert verify(topo, last).ok and verify(topo, anyw).ok
 
     ir = last.level == IR
-    hops_last = np.stack([expected_hops(last, r) for r in range(200)])
-    hops_any = np.stack([expected_hops(anyw, r) for r in range(200)])
+    hops_last = np.stack([expected_hops(topo, last, r) for r in range(200)])
+    hops_any = np.stack([expected_hops(topo, anyw, r) for r in range(200)])
     assert np.allclose(hops_last[ir], 3 + 2)
     assert hops_any[ir].max() <= 3 + 2 + 1e-9
     assert hops_any[ir].min() < 3 + 2

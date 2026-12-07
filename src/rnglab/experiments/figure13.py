@@ -148,8 +148,7 @@ def _one(spec, lp_options) -> dict:
     wall = time.perf_counter() - t0
     return {
         "lp": {"r": result.r,
-               # r of the returned flow scaled down until no arc exceeds capacity: achievable at PDLP's tolerance.
-               "r_feasible": result.r * max(1.0, float(result.arc_load.max())),
+               "r_feasible": result.r_feasible,
                "status": result.status, "dual_bound": result.dual_bound,
                "columns": result.size["columns"], "rows": result.size["rows"],
                "solve_s": result.timing["solve_s"], "wall_s": wall, "peak_rss_mb": result.timing["peak_rss_mb"]},

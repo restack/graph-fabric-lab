@@ -77,17 +77,15 @@ def _lp(topo, routing, tr, options: dict) -> dict:
     t0 = time.perf_counter()
     result = oversub.lp(topo, routing, tr, **options)
     wall = time.perf_counter() - t0
-    load = result.arc_load
+    utilization = result.utilization
     return {
         "r": result.r,
-        # r of the returned flow scaled down until no arc exceeds capacity: an achievable r
-        # even when the solver stopped at a loose feasibility tolerance.
-        "r_feasible": result.r * max(1.0, float(load.max())),
+        "r_feasible": result.r_feasible,
         "lam": result.lam,
         "dual_bound": result.dual_bound,
         "status": result.status,
-        "max_arc_load_at_lam": float(load.max()),
-        "saturated_arc_fraction": float((load >= SATURATED).mean()),
+        "max_arc_load_at_lam": float(utilization.max()),
+        "saturated_arc_fraction": float((utilization >= SATURATED).mean()),
         "size": result.size,
         "timing": {**result.timing, "wall_s": wall},
     }
