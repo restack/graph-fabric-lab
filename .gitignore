@@ -5,3 +5,4 @@ sources/talk/frames/
 sources/related/*.pdf
 __pycache__/
 .venv/
+/sources/ext/
