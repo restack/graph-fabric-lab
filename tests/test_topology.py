@@ -1,7 +1,14 @@
 import numpy as np
 import pytest
 
-from rnglab.topology import distance_profile, from_edges, is_simple, random_regular, spectral_gap
+from rnglab.topology import (
+    configuration_model,
+    distance_profile,
+    from_edges,
+    is_simple,
+    random_regular,
+    spectral_gap,
+)
 
 # Triangular prism: triangles 0-1-2 and 3-4-5 joined by 0-3, 1-4, 2-5. 3-regular, 6 nodes.
 PRISM = [(0, 1), (1, 2), (0, 2), (3, 4), (4, 5), (3, 5), (0, 3), (1, 4), (2, 5)]
@@ -58,6 +65,15 @@ def test_prism_spectral_gap_by_hand():
     assert spectrum["lambda2"] == pytest.approx(1)
     assert spectrum["lambda_min"] == pytest.approx(-2)
     assert spectrum["gap"] == pytest.approx(1)
+
+
+def test_configuration_model_merges_parallel_edges():
+    topo = configuration_model(64, 8, seed=7)
+
+    assert is_simple(topo)
+    assert topo.degree.max() <= 8
+    assert topo.degree.sum() < 64 * 8  # some pairings repeat an edge or close a loop
+    assert np.array_equal(topo.nbr, configuration_model(64, 8, seed=7).nbr)
 
 
 def test_random_regular_is_simple_regular_connected_and_seeded():

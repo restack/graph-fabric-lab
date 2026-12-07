@@ -22,6 +22,7 @@ from rnglab import cli
 REPO = Path(__file__).resolve().parents[1]
 RESULTS = REPO / "results"
 rows: list[tuple[str, str, bool, str, str]] = []
+notes: list[str] = []
 
 
 def gate(unit: str, name: str, ok: bool, measured: str, target: str) -> None:
@@ -75,12 +76,59 @@ def u1() -> None:
              f"{pct(hops[k])} mean [min, max], {len(seeds)} seeds", f"{100 * target:.1f}% +-1%p (external)")
 
 
+# Figure 7 RNG curves read from the paper at reading precision 0.015
+# (phase0/paper-unknowns.md section 10): CDF at path length 1..5.
+FIGURE7 = {"L-p2": [0.00, 0.06, 0.19, 1.00, 1.00], "L-p16": [0.00, 0.06, 0.92, 1.00, 1.00]}
+
+
+def u2() -> None:
+    record = newest_result("u2-path-length")
+    if record is None:
+        gate("U2", "u2-path-length run", False, "no result.json", "run experiments/u2-path-length.yaml")
+        return
+    seeds = record["seeds"]
+    cases = record["result"]["cases"]
+    bad = [name for name, c in cases.items() if not c["variants"]["default"]["verify_ok_all"]]
+    gate("U2", "verifier, default flags", not bad,
+         f"{len(cases)} cases x {len(seeds)} seeds, failing: {bad or 'none'}", "no violation")
+
+    base = cases["L-p4"]["variants"]["default"]
+    levels = base["level_mean"]
+    ok = (
+        levels["WP0"]["min"] == levels["WP0"]["max"] == 64
+        and levels["WP1"]["min"] == levels["WP1"]["max"] == 256
+        and within(levels["IR"], 679, 1)
+        and levels["OR"]["max"] <= 1
+    )
+    measured = ", ".join(f"{k} {v['mean']:.2f} [{v['min']:.2f}, {v['max']:.2f}]" for k, v in levels.items())
+    gate("U2", "L-p4 level sizes", ok, f"{measured} (per-seed means)", "WP0 64, WP1 256, IR 679+-1, OR <=1")
+
+    for k, target in (("1", 0.001), ("2", 0.063), ("3", 0.256), ("4", 0.680)):
+        gate("U2", f"L-p4 path length {k} hops", within(base["pmf"][k], target, 0.01),
+             f"{pct(base['pmf'][k])}, {len(seeds)} seeds", f"{100 * target:.1f}% +-1%p (external)")
+
+    for case, targets in FIGURE7.items():
+        cdf = cases[case]["variants"]["default"]["cdf"]
+        for length, target in enumerate(targets, start=1):
+            stat = cdf.get(str(length), {"mean": 1.0, "min": 1.0, "max": 1.0})
+            gate("U2", f"Figure 7 {case} CDF({length})", within(stat, target, 0.015),
+                 f"{stat['mean']:.3f} [{stat['min']:.3f}, {stat['max']:.3f}]", f"{target:.2f} +-0.015 (figure reading)")
+        alt = cases.get(f"{case}-cm")
+        if alt:
+            cdf3 = alt["variants"]["default"]["cdf"]["3"]
+            notes.append(f"{case} on a configuration-model graph (not a gate): CDF(3) {cdf3['mean']:.4f} "
+                         f"[{cdf3['min']:.4f}, {cdf3['max']:.4f}]; scripts/read_figure7.py reads p=16 as 0.925")
+
+
 def main() -> int:
     u0()
     u1()
+    u2()
     width = max(len(r[1]) for r in rows)
     for unit, name, ok, measured, target in rows:
         print(f"{unit}  {name:<{width}}  {'PASS' if ok else 'FAIL'}  measured {measured}  |  target {target}")
+    for note in notes:
+        print(f"note  {note}")
     failed = sum(not r[2] for r in rows)
     print(f"\n{len(rows) - failed}/{len(rows)} gates pass")
     return 1 if failed else 0

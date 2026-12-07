@@ -79,6 +79,20 @@ def random_regular(n: int, d: int, seed: int) -> Topology:
     return from_edges(n, list(graph.edges()), meta=meta)
 
 
+def configuration_model(n: int, d: int, seed: int) -> Topology:
+    """A configuration-model pairing of d stubs per node, self-loops dropped and parallel
+    edges merged, so degrees fall a little below d (about 62 at n=1000, d=64).
+
+    The paper models its graphs as configuration-model graphs (appendix D, p.19). This is
+    one way a simulator can build them at d=64, where rejecting non-simple pairings never
+    succeeds. Whether the paper merged parallel edges is unknown.
+    """
+    graph = nx.Graph(nx.configuration_model([d] * n, seed=seed))
+    graph.remove_edges_from(nx.selfloop_edges(graph))
+    meta = {"generator": "networkx.configuration_model, loops dropped, multi-edges merged", "n": n, "d": d, "seed": seed}
+    return from_edges(n, list(graph.edges()), meta=meta)
+
+
 def is_simple(topo: Topology) -> bool:
     """No self arcs, no repeated arcs, and every arc's rev is its reverse."""
     src = topo.arc_src

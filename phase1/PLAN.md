@@ -32,12 +32,24 @@ class Routing:
 - k-shortest-paths는 목적지별 DAG가 아니라 쌍별 경로 집합이라 `Routing`에 넣지 않는다. Figure 12와 테이블 크기 계산에서만 쓰는 별도 함수로 둔다.
 - Spraypoint 설정은 `SpraypointConfig(p, h, s2, s3_fallback, s3b_bfs_domain, parent_order, seed)` 하나로 받는다. 플래그 기본값은 D6을 따른다. S2와 S3은 두 해석, S3b는 `all_nodes`(외부 구현)와 `outer_ring_only`, 부모 순서는 `random`(기본)과 `sorted`(외부 구현)다.
 
+U0–U2에서 고정한 세부(2026-12-07). 위 두 구조의 필드는 그대로다.
+
+- `Routing`은 `src/rnglab/routing.py`에 둔다. Spraypoint, ECMP, fat-tree 생성기가 모두 import해야 해서 `spraypoint.py`에 둘 수 없다. `Routing.destinations`는 행 번호 순서의 목적지 노드다.
+- 두 구조의 배열은 읽기 전용이다. 바꾼 사본은 `dataclasses.replace`로 만든다.
+- `Topology`는 `from_edges(n, edges, endpoint=, capacity=, meta=)`로 만든다. 자기 루프와 중복 간선은 거부한다. `degree`, `arc_src`, `neighbors(u)`를 함께 쓴다. 이웃은 노드 번호 순으로 정렬돼 있다.
+- 생성기는 둘이다. 기본은 `random_regular(n, d, seed)`(networkx, 단순 d-정규)다. `configuration_model(n, d, seed)`는 configuration model 짝짓기에서 자기 루프를 빼고 중복 간선을 합친 그래프로, 평균 차수가 d보다 조금 낮다(n=1000, d=64에서 약 62). Figure 7 p=16의 차이를 설명하는 후보라 비교용으로만 둔다(`decisions.tsv` 2026-12-07 U2 행).
+- Spraypoint 레벨 코드: WP_l은 l(0 이상), `DEST = -1`, `IR = -2`, `OR = -3`(`rnglab.spraypoint`). `next_hop`의 k는 h다.
+- `SpraypointConfig(p=, h=, seed=, s2=, s3_fallback=, s3b_bfs_domain=, parent_order=)`는 키워드 전용이다. 값은 `s2 ∈ {"wp_last"(§5 규칙 3, 기본), "any_waypoint"(Definition F.1)}`, `s3_fallback ∈ {True(기본), False}`, `s3b_bfs_domain ∈ {"all_nodes"(기본), "outer_ring_only"}`, `parent_order ∈ {"random"(기본), "sorted"}`다. 그래프 seed와 해시 키는 같은 seed를 쓴다.
+- S3의 두 해석은 "IR 이웃, 없으면 IR까지 BFS 최단 경로"(`s3_fallback=True`, §5 규칙 4)와 "IR 이웃만"(`False`, Definition F.1을 글자대로)이다. IR 이웃이 있는 OR 노드에서는 BFS 최단 경로 이웃이 곧 IR 이웃이라, "(a) 뒤 (b)"와 "(b)"는 같은 테이블을 만든다. `False`에서 IR 이웃이 없는 OR 노드는 next hop이 없고 검증기가 `no_next_hop`으로 잡는다.
+- 경로 길이 가중치(`rnglab.paths.WEIGHTING`): 순서쌍 (s, t), s ≠ t마다 1. 쌍 안에서 첫 홉은 s의 이웃에 균등, 이후 홉은 next hop에 균등. 정규 그래프에서는 논문 부록 E.2의 "목적지마다 출발지 × 스프레이 이웃" 모집단과 같다.
+
 ## 2. 모듈
 
 | 파일 | 내용 |
 |---|---|
 | `src/rnglab/topology.py` | `Topology`, random regular 생성기(networkx), 스펙트럴 갭, 지름, 평균 거리 |
 | `src/rnglab/shufflebox.py` | ShuffleBox 제약 quasi-random 생성기(방, 패널, r-port/c-port, ShuffleBack) |
+| `src/rnglab/routing.py` | `Routing`. 모든 라우팅 생성기가 같이 쓴다 |
 | `src/rnglab/spraypoint.py` | `SpraypointConfig`, 목적지별 레벨 분할과 `Routing` 생성 |
 | `src/rnglab/fattree.py` | fat-tree `Topology`와 up-down 최단 경로 `Routing`, 스위치 수 계산 |
 | `src/rnglab/verify.py` | `Routing` 규칙 검증(DAG, 레벨 순서, WP0→t) |
@@ -48,6 +60,7 @@ class Routing:
 | `src/rnglab/cli.py` | `rnglab run <config.yaml>`. 결과는 `results/<실험>/<run>/`에 config, seed, git commit, 로그, `result.json`으로 남긴다 |
 | `src/rnglab/experiments/<kind>.py` | 실험 종류 하나에 모듈 하나. `run(config, log) -> dict`. config의 `kind`가 모듈 이름이라 단위마다 공유 등록표 없이 파일만 더한다 |
 | `experiments/*.yaml` | 실험별 설정. 그림 하나에 파일 하나 |
+| `scripts/read_figure7.py` | Figure 7의 RNG p=16 곡선을 PDF 픽셀에서 다시 읽는다(`uv run --with pillow`) |
 | `scripts/gates.py` | 4절 통과 기준을 PASS/FAIL로 출력한다. U1 이후는 `results/`의 가장 최근 `result.json`을 읽는다 |
 | `tests/` | 동작 테스트. 입력은 작은 그래프, 기대값은 손으로 셀 수 있거나 논문에서 온 값 |
 
