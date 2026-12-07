@@ -1,0 +1,7 @@
+sources/talk/*.mp4
+sources/talk/*.webm
+sources/talk/*.mkv
+sources/talk/frames/
+sources/related/*.pdf
+__pycache__/
+.venv/

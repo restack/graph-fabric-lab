@@ -1,0 +1,34 @@
+# graph-fabric-lab
+
+Reproduce the core results of AWS RNG (quasi-random flat datacenter fabric) from public material, then test whether the design holds under AI training fabric conditions.
+
+The full brief is `docs/research-brief.md`. Read it before any work. Its sections 7 (stop conditions) and 9 (out of scope) bind every phase.
+
+## How work runs here
+
+- Sessions run under `/pstack:poteto-mode`. Subagents are `pstack:poteto-agent`, model per `~/.claude/rules/pstack-models.md`.
+- One decision log: `decisions.tsv`, append-only, written with the pstack `show-me-your-work` `log.sh` helper. One row per decision or checkpoint, evidence as a path or commit.
+- Phase status lives in `docs/status.md`. Update it when a phase starts, stops at a gate, or ends.
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `docs/research-brief.md` | The brief as received. Do not edit. Corrections go in phase outputs. |
+| `sources/` | Primary sources: the arXiv v3 PDF and its text extraction, talk transcripts, slide frames. |
+| `phase0/` | Phase 0 outputs: source cross-check, unknowns, related work, talk slide notes. |
+| `phase1/` and later | Code and results per phase, created when the phase starts. |
+
+## Source tags
+
+Every claim in a phase output ends with one tag from brief section 0: `[논문]`, `[발표]`, `[블로그]`, `[기사]`, `[추론]`, `[미확인]`. A `[논문]` claim also names the section, figure, or appendix and the PDF page. Keep "searched and not found" apart from "not searched".
+
+## Code rules (Phase 1 onward)
+
+- Python, managed with `uv`. LP solver: HiGHS first. No paid solver or cloud spend without asking.
+- Every experiment reruns with one command, from a config file with explicit seeds, and writes its log next to its output.
+- Randomized results report mean, min and max over several seeds.
+
+## Stop gates
+
+Stop and report to the operator at each gate in brief section 7. Phase 0 ends at a gate. Do not start Phase 1 without the operator's go.
