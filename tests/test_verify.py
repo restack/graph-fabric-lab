@@ -69,7 +69,8 @@ def test_shortest_path_routing_on_a_path_graph():
     next_hop[0, 1:, 0] = [0, 1]
     next_hop[1, [0, 2], 0] = [1, 1]
     next_hop[2, :2, 0] = [1, 2]
-    routing = Routing(level=np.zeros((3, 3), np.int8), next_hop=next_hop, first_hop="next_hop",
+    level = np.array([[0, 1, 2], [1, 0, 1], [2, 1, 0]], dtype=np.int8)  # hop distances
+    routing = Routing(level=level, next_hop=next_hop, first_hop="next_hop",
                       dst_index=np.arange(3, dtype=np.int32), meta={"routing": "shortest_path"})
 
     assert verify(topo, routing).ok

@@ -1,0 +1,11 @@
+# P2-U0: Figure 12's ECMP shortest-path comparator. The min cut of every ordered pair's ECMP
+# shortest-path routing graph (rnglab.shortest: every neighbour one hop closer to t), on the
+# same L random_regular graphs, seeds and pairs as u3-min-cut's Figure 12 Spraypoint curve.
+# The paper plots no such curve, so the gate (scripts/gate_units/p2u0.py) reports quartiles
+# and checks verify and the pair count.
+experiment: p2u0-figure12-ecmp
+kind: min_cut
+seeds: [1, 2, 3]
+processes: 16
+cases:
+  - {name: L-rr, graph: random_regular, n: 1000, d: 64, spraypoint: [], shortest_path: {pairs: all}}

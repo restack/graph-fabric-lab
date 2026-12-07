@@ -1,8 +1,9 @@
 """Oversubscription ratio r of one traffic matrix over a Routing (paper section 9.1, appendix G).
 
 r = 1 / lambda, with lambda the largest multiplier such that lambda * demand fits in
-unit arc capacities: the maximum concurrent flow. Two ways to split each pair's traffic
-over the routing's paths (phase0/paper-unknowns.md 2.3):
+the arc capacities (one unit per link, `Topology.arc_capacity` per arc): the maximum
+concurrent flow. Two ways to split each pair's traffic over the routing's paths
+(phase0/paper-unknowns.md 2.3):
 
 lp(): interpretation B. The split is free; HiGHS maximises lambda. Per destination t the
   flow runs on t's next-hop DAG, pruned to the nodes reachable from where traffic enters
@@ -12,9 +13,11 @@ lp(): interpretation B. The split is free; HiGHS maximises lambda. Per destinati
   injects into t's DAG at s itself. Rows: flow conservation per (t, node), one spray sum
   per pair (spraying only), and one capacity row per arc.
 
-ecmp(): interpretation C, not an LP. A source sprays 1/deg(s) of its demand on every
-  arc (or injects at s for "next_hop"); each node splits what it forwards equally over
-  its next hops. r = the largest arc load at full demand, never below the LP r.
+ecmp(): interpretation C, not an LP. Every split is even over links: a source sprays
+  1/link_degree(s) of its demand on every link (or injects at s for "next_hop"), and each
+  node splits what it forwards over the links to its next hops, so a next hop behind c
+  parallel links gets c shares. r = the largest arc utilization (load / capacity) at full
+  demand, never below the LP r. On a simple graph every split is even over arcs.
 
 Both accept any Routing (Spraypoint, shortest-path ECMP, fat-tree up-down).
 """
@@ -29,7 +32,7 @@ import numpy as np
 import scipy.sparse
 
 from rnglab.routing import Routing
-from rnglab.topology import Topology
+from rnglab.topology import Topology, arc_index
 from rnglab.traffic import Traffic, demand
 
 
@@ -39,20 +42,28 @@ class LPResult:
     lam: float  # largest multiplier on the demand
     dual_bound: float  # HiGHS dual objective: lam is at most this, up to solver tolerance
     arc_load: np.ndarray  # float64[A], the optimal flow at lam
+    utilization: np.ndarray  # float64[A], arc_load / arc capacity, at most 1 up to solver tolerance
     status: str  # HiGHS model status
     size: dict  # columns, rows, nonzeros and their parts
     timing: dict  # build_s, solve_s, peak_rss_mb, solver iterations
+
+    @property
+    def r_feasible(self) -> float:
+        """r of the returned flow scaled down until no arc exceeds its capacity: achievable even
+        when the solver stopped at a loose feasibility tolerance."""
+        return self.r * max(1.0, float(self.utilization.max(initial=0.0)))
 
 
 @dataclass(frozen=True, eq=False)
 class EcmpLoad:
     arc_load: np.ndarray  # float64[A] at full demand; spray_load included
+    utilization: np.ndarray  # float64[A], arc_load / arc capacity
     spray_load: np.ndarray  # float64[A], what each source puts on its own arcs
     through: np.ndarray  # float64[n_dst, n], traffic for row t entering node u by pointing or injection
 
     @property
     def r(self) -> float:
-        return float(self.arc_load.max())
+        return float(self.utilization.max())
 
 
 def lp(topo: Topology, routing: Routing, traffic: Traffic, *, solver: str = "ipm", tolerance: float = 1e-7,
@@ -96,6 +107,7 @@ def lp(topo: Topology, routing: Routing, traffic: Traffic, *, solver: str = "ipm
     x = np.asarray(solution.col_value)
     lam = float(x[0]) if x.size else 0.0
     arc_load = np.bincount(var_arc, weights=x[1:], minlength=topo.nbr.size)
+    utilization = arc_load / topo.arc_capacity
     duals = np.asarray(solution.row_dual)
     info = h.getInfo()
     timing = {
@@ -107,7 +119,7 @@ def lp(topo: Topology, routing: Routing, traffic: Traffic, *, solver: str = "ipm
     }
     return LPResult(r=1 / lam if lam > 0 else float("inf"), lam=lam,
                     dual_bound=float(abs(duals @ row_upper)) if duals.size else float("nan"),
-                    arc_load=arc_load, status=status, size=size, timing=timing)
+                    arc_load=arc_load, utilization=utilization, status=status, size=size, timing=timing)
 
 
 def ecmp(topo: Topology, routing: Routing, traffic: Traffic) -> EcmpLoad:
@@ -119,24 +131,72 @@ def ecmp(topo: Topology, routing: Routing, traffic: Traffic) -> EcmpLoad:
     share_of = np.flatnonzero(c.valid.reshape(rows * n, -1).any(axis=1))
     tail = np.repeat(np.arange(rows * n), c.valid.reshape(rows * n, -1).sum(axis=1))
     head = (np.arange(rows)[:, None, None] * n + c.next_hop)[c.valid]
+    links = c.hop_links[c.valid]
     for _ in range(n + 1):
         if not current[share_of].any():
             break
-        current = np.bincount(head, weights=(current / c.count_safe.ravel())[tail], minlength=rows * n)
+        current = np.bincount(head, weights=(current / c.links_safe.ravel())[tail] * links, minlength=rows * n)
         through += current
     else:
         raise ValueError("pointing graph has a cycle")
     through = through.reshape(rows, n)
-    pointing = np.bincount(c.nh_arc[c.valid], weights=(through / c.count_safe)[c.valid.nonzero()[:2]],
+    pointing = np.bincount(c.nh_arc[c.valid], weights=(through / c.links_safe)[c.valid.nonzero()[:2]] * links,
                            minlength=topo.nbr.size)
     spray = np.bincount(c.spray_arc, weights=c.spray_amount, minlength=topo.nbr.size)
-    return EcmpLoad(arc_load=pointing + spray, spray_load=spray, through=through)
+    load = pointing + spray
+    return EcmpLoad(arc_load=load, utilization=load / topo.arc_capacity, spray_load=spray, through=through)
+
+
+def routable(topo: Topology, routing: Routing, traffic: Traffic) -> np.ndarray:
+    """bool[m]: pairs whose every routing path ends at the destination.
+
+    A pair fails when its destination has no routing row (not an endpoint, or a failed node),
+    when its source has no link, or when a first hop or a later next hop reaches a node with no
+    next hop, which is how a routing rebuilt after a failure leaves nodes that cannot reach t
+    (rnglab.failures). lp() and ecmp() accept routable traffic only; drop the rest and count
+    its demand as lost.
+    """
+    rows = routing.dst_index[traffic.dst]
+    ok = (rows >= 0) & (topo.link_degree[traffic.src] > 0)
+    used, pos = np.unique(rows[ok], return_inverse=True)
+    good = _delivers(routing, used)
+    src = traffic.src[ok]
+    if routing.first_hop == "all_neighbors":
+        deg = topo.degree[src]
+        pair = np.repeat(np.arange(src.size), deg)
+        arc = topo.indptr[src][pair] + np.arange(pair.size) - np.repeat(np.cumsum(deg) - deg, deg)
+        bad = np.bincount(pair, weights=~good[pos[pair], topo.nbr[arc]], minlength=src.size)
+        ok[ok] = bad == 0
+    else:
+        ok[ok] = good[pos, src]
+    return ok
+
+
+def _delivers(routing: Routing, rows: np.ndarray) -> np.ndarray:
+    """bool[len(rows), n]: nodes from which every pointing path reaches the row's destination."""
+    hops = routing.next_hop[rows]
+    count, n = rows.size, hops.shape[1]
+    valid = hops >= 0
+    targets = np.where(valid, hops, n)  # column n stands in for "no hop here" and is always good
+    has_any = valid.any(axis=2)
+    index = np.arange(count)
+    good = np.zeros((count, n + 1), dtype=bool)
+    good[:, n] = True
+    good[index, routing.destinations[rows]] = True
+    for _ in range(n):
+        fresh = has_any & good[index[:, None, None], targets].all(axis=2)
+        fresh[index, routing.destinations[rows]] = True
+        if np.array_equal(fresh, good[:, :n]):
+            break
+        good[:, :n] = fresh
+    return good[:, :n]
 
 
 def ecmp_report(topo: Topology, routing: Routing, traffic: Traffic, *, top: int = 5) -> dict:
     """ECMP load split by source-destination adjacency, and what loads the hottest arc.
 
-    Units are arc capacities at full demand. "last hop" is traffic for destination t on an
+    Loads are in links at full demand; the hottest arc is the most utilized one (load over
+    its parallel links). "last hop" is traffic for destination t on an
     arc (u, t) in t's DAG. "return to source" is, for an adjacent pair (s, t), the traffic
     for t that the DAG brings back to s, which then leaves on (s, t); it is that pair's own
     traffic when t has one sender (a permutation).
@@ -146,9 +206,9 @@ def ecmp_report(topo: Topology, routing: Routing, traffic: Traffic, *, top: int 
     parts = {name: _subset(traffic, mask) for name, mask in (("adjacent", adjacent), ("non_adjacent", ~adjacent))}
     loads = {name: ecmp(topo, routing, part) if part.src.size else None for name, part in parts.items()}
 
-    hot = int(np.argmax(full.arc_load))
+    hot = int(np.argmax(full.utilization))
     u, w = int(topo.arc_src[hot]), int(topo.nbr[hot])
-    per_row = _pointing_on_arc(routing, full.through, u, w)
+    per_row = _pointing_on_arc(topo, routing, full.through, u, w)
     order = np.argsort(per_row)[::-1][:top]
     contributors = [{
         "destination": int(routing.destinations[r]),
@@ -159,7 +219,7 @@ def ecmp_report(topo: Topology, routing: Routing, traffic: Traffic, *, top: int 
 
     last_hop = _last_hop_load(topo, routing, full.through)
     k = max(1, full.arc_load.size // 100)
-    hottest_1pct = np.argsort(full.arc_load)[::-1][:k]
+    hottest_1pct = np.argsort(full.utilization)[::-1][:k]
     report = {
         "r": full.r,
         "mean_arc_load": float(full.arc_load.mean()),
@@ -201,17 +261,17 @@ class _Commodities:
 
     def __init__(self, topo: Topology, routing: Routing, traffic: Traffic):
         rows = routing.dst_index[traffic.dst]
-        if np.any(rows < 0):
-            raise ValueError("traffic sent to a node that is not a destination of the routing")
         if np.any(traffic.src == traffic.dst):
             raise ValueError("traffic from a node to itself")
+        lost = ~routable(topo, routing, traffic)
+        if lost.any():
+            raise ValueError(f"{lost.sum()} pairs are not routable, e.g. {traffic.src[lost][0]} -> "
+                             f"{traffic.dst[lost][0]}; drop them with oversub.routable first")
         amount = demand(traffic, topo.capacity)
         n = topo.n
         self.destinations = routing.destinations
         self.next_hop = routing.next_hop
         self.valid = routing.next_hop >= 0
-        count = self.valid.sum(axis=2)
-        self.count_safe = np.maximum(count, 1).astype(np.float64)
         keys = topo.arc_src.astype(np.int64) * n + topo.nbr
         tails = np.broadcast_to(np.arange(n)[None, :, None], self.next_hop.shape)
         query = tails.astype(np.int64) * n + self.next_hop
@@ -220,6 +280,9 @@ class _Commodities:
         if np.any(self.valid & (keys[arc] != query)):
             raise ValueError("a next hop is not a neighbour")
         self.nh_arc = np.where(self.valid, arc, -1)
+        # ECMP shares: each next hop weighs its parallel links; a node with none divides by 1.
+        self.hop_links = np.where(self.valid, topo.arc_capacity[arc], 0).astype(np.float64)
+        self.links_safe = np.maximum(self.hop_links.sum(axis=2), 1.0)
 
         self.pair_row, self.pair_src, self.pair_amount = rows, traffic.src, amount
         self.spraying = routing.first_hop == "all_neighbors"
@@ -228,7 +291,8 @@ class _Commodities:
             self.spray_pair = np.repeat(np.arange(traffic.src.size), deg)
             offset = np.arange(self.spray_pair.size) - np.repeat(np.cumsum(deg) - deg, deg)
             self.spray_arc = topo.indptr[traffic.src][self.spray_pair] + offset
-            self.spray_amount = (amount / deg)[self.spray_pair]
+            links = topo.arc_capacity[self.spray_arc]
+            self.spray_amount = (amount / topo.link_degree[traffic.src])[self.spray_pair] * links
             self.entry_row = rows[self.spray_pair]
             self.entry_node = topo.nbr[self.spray_arc]
             self.entry_amount = self.spray_amount
@@ -295,7 +359,7 @@ def _lp_matrix(topo: Topology, c: _Commodities):
     shape = (cap0 + n_arcs, 1 + r.size + c.spray_arc.size)
     matrix = scipy.sparse.csc_array((vals, (row_idx, col_idx)), shape=shape)
     matrix.sum_duplicates()
-    row_upper = np.concatenate([np.zeros(cap0), np.ones(n_arcs)])
+    row_upper = np.concatenate([np.zeros(cap0), topo.arc_capacity.astype(np.float64)])
     var_arc = np.concatenate([p_arc, c.spray_arc]).astype(np.int64)
     size = {"columns": shape[1], "rows": shape[0], "nonzeros": int(matrix.nnz), "pointing_columns": int(r.size),
             "spray_columns": int(c.spray_arc.size), "conservation_rows": n_cons, "spray_rows": n_pairs,
@@ -314,11 +378,17 @@ def _subset(traffic: Traffic, mask: np.ndarray) -> Traffic:
     return Traffic(src=traffic.src[mask], dst=traffic.dst[mask], rate=traffic.rate[mask], meta=traffic.meta)
 
 
-def _pointing_on_arc(routing: Routing, through: np.ndarray, u: int, w: int) -> np.ndarray:
+def _hop_links(topo: Topology, tails: np.ndarray, hops: np.ndarray) -> np.ndarray:
+    """float64 like hops: parallel links from each tail to each next hop, 0 for -1 padding."""
+    return np.where(hops >= 0, topo.arc_capacity[arc_index(topo, tails, hops)], 0).astype(np.float64)
+
+
+def _pointing_on_arc(topo: Topology, routing: Routing, through: np.ndarray, u: int, w: int) -> np.ndarray:
     """float64[n_dst]: each row's pointing traffic on arc (u, w)."""
     hops = routing.next_hop[:, u, :]
-    count = np.maximum((hops >= 0).sum(axis=1), 1)
-    return np.where((hops == w).any(axis=1), through[:, u] / count, 0.0)
+    links = _hop_links(topo, u, hops)
+    total = np.maximum(links.sum(axis=1), 1.0)
+    return np.where(hops == w, through[:, u, None] / total[:, None] * links, 0.0).sum(axis=1)
 
 
 def _last_hop_load(topo: Topology, routing: Routing, through: np.ndarray) -> np.ndarray:
@@ -327,9 +397,10 @@ def _last_hop_load(topo: Topology, routing: Routing, through: np.ndarray) -> np.
     ok = rows >= 0
     r, u, w = rows[ok], topo.arc_src[ok], topo.nbr[ok]
     hops = routing.next_hop[r, u, :]
-    count = np.maximum((hops >= 0).sum(axis=1), 1)
+    links = _hop_links(topo, u[:, None], hops)
+    total = np.maximum(links.sum(axis=1), 1.0)
     out = np.zeros(topo.nbr.size)
-    out[ok] = np.where((hops == w[:, None]).any(axis=1), through[r, u] / count, 0.0)
+    out[ok] = np.where(hops == w[:, None], through[r, u, None] / total[:, None] * links, 0.0).sum(axis=1)
     return out
 
 

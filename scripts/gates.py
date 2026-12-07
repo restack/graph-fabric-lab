@@ -1,4 +1,4 @@
-"""Print every Phase 1 gate from phase1/PLAN.md section 4 as PASS or FAIL.
+"""Print every Phase 1 gate from phase1/PLAN.md section 4, then Phase 2's, as PASS or FAIL.
 
 Usage: uv run python scripts/gates.py
 
@@ -122,9 +122,11 @@ def u2() -> None:
 
 
 def unit_modules() -> None:
-    """Run scripts/gate_units/u*.py. Each defines check(gate, newest_result, notes), so units
-    built in parallel add a file instead of editing this one."""
-    for path in sorted((REPO / "scripts" / "gate_units").glob("u*.py")):
+    """Run scripts/gate_units/u*.py (Phase 1), then p2u*.py (Phase 2). Each defines
+    check(gate, newest_result, notes), so units built in parallel add a file instead of
+    editing this one."""
+    units = REPO / "scripts" / "gate_units"
+    for path in sorted(units.glob("u*.py")) + sorted(units.glob("p2u*.py")):
         spec = importlib.util.spec_from_file_location(path.stem, path)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)

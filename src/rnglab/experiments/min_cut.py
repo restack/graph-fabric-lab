@@ -8,6 +8,8 @@ Routing on it and the min cut of each pair in its pair set: "all" ordered pairs,
 them all; pairs then end at those. `k_shortest: {k: [...], pairs: N, ties: yen|uniform}`
 runs k-shortest paths on N uniform ordered pairs (rnglab.paths.k_shortest; ties defaults
 to yen). Settings come from the case or else from the config's top-level `spraypoint`.
+`shortest_path: {pairs: ...}` adds ECMP shortest-path routing (rnglab.shortest) on the same graph
+and pairs, the comparator Phase 2 adds to Figure 12.
 
 Per seed the result keeps a histogram of min cut values for adjacent and non-adjacent
 pairs; summaries give quantiles over pairs as mean, min and max over seeds.
@@ -21,7 +23,9 @@ import numpy as np
 
 from rnglab import graphs
 from rnglab.experiments import spread
+from rnglab import shortest
 from rnglab.paths import k_shortest, min_cut
+from rnglab.routing import Routing
 from rnglab.spraypoint import SpraypointConfig, build
 from rnglab.verify import verify
 
@@ -41,6 +45,7 @@ def _case(case: dict, config: dict, pool, processes: int, log) -> dict:
     settings = case.get("spraypoint", config.get("spraypoint", []))
     spray_runs = {_setting_name(s): [] for s in settings}
     k_runs: dict[int, list] = {}
+    sp_runs = []
     degrees = []
     for seed in config["seeds"]:
         topo = graphs.make(case.get("graph", "random_regular"), n, d, seed)
@@ -54,7 +59,7 @@ def _case(case: dict, config: dict, pool, processes: int, log) -> dict:
             report = verify(routed, routing)
             t2 = time.perf_counter()
             s, t = _pairs(routed, setting.get("pairs", "all"), np.random.default_rng([seed, _SAMPLED_PAIRS]))
-            cuts = _chunked(pool, processes, min_cut, (topo, routing), s, t)
+            cuts = _cuts(pool, processes, topo, routing, s, t)
             t3 = time.perf_counter()
             run = {"seed": seed, "ell": routing.meta["ell"], "verify_ok": report.ok, "violations": report.violations,
                    "build_s": t1 - t0, "verify_s": t2 - t1, "min_cut_s": t3 - t2,
@@ -62,6 +67,23 @@ def _case(case: dict, config: dict, pool, processes: int, log) -> dict:
             spray_runs[name].append(run)
             log.info("%s %s seed %d: %d pairs, median adjacent %s non-adjacent %s, verify %s, build %.1fs cut %.1fs",
                      case["name"], name, seed, s.size, _median(run["hist_adjacent"]),
+                     _median(run["hist_nonadjacent"]), report.ok, t1 - t0, t3 - t2)
+        if "shortest_path" in case:
+            t0 = time.perf_counter()
+            routing = shortest.build(routed)
+            t1 = time.perf_counter()
+            report = verify(routed, routing)
+            t2 = time.perf_counter()
+            s, t = _pairs(routed, case["shortest_path"].get("pairs", "all"),
+                          np.random.default_rng([seed, _SAMPLED_PAIRS]))
+            cuts = _cuts(pool, processes, topo, routing, s, t)
+            t3 = time.perf_counter()
+            run = {"seed": seed, "verify_ok": report.ok, "violations": report.violations, "build_s": t1 - t0,
+                   "verify_s": t2 - t1, "min_cut_s": t3 - t2, "max_next_hops": int(routing.next_hop.shape[2]),
+                   **_histograms(topo, d, s, t, cuts)}
+            sp_runs.append(run)
+            log.info("%s shortest path seed %d: %d pairs, median adjacent %s non-adjacent %s, verify %s, "
+                     "build %.1fs cut %.1fs", case["name"], seed, s.size, _median(run["hist_adjacent"]),
                      _median(run["hist_nonadjacent"]), report.ok, t1 - t0, t3 - t2)
         if "k_shortest" in case:
             spec = case["k_shortest"]
@@ -80,6 +102,8 @@ def _case(case: dict, config: dict, pool, processes: int, log) -> dict:
     result = {**case, "mean_degree": spread(degrees),
               "spraypoint": {name: {**setting, **_summarize(runs)} for setting, (name, runs)
                              in zip(settings, spray_runs.items())}}
+    if sp_runs:
+        result["shortest_path"] = {**case["shortest_path"], **_summarize(sp_runs)}
     if k_runs:
         spec = case["k_shortest"]
         result["k_shortest"] = {"ties": spec.get("ties", "yen"), "pairs": spec["pairs"],
@@ -125,6 +149,20 @@ def _chunked(pool, processes: int, fn, head: tuple, s: np.ndarray, t: np.ndarray
     chunks = [c for c in np.array_split(np.arange(s.size), 3 * processes) if c.size]
     parts = list(pool.map(fn, *zip(*[(*head, s[c], t[c], *tail) for c in chunks])))
     return np.concatenate(parts) if isinstance(parts[0], np.ndarray) else parts
+
+
+def _cuts(pool, processes: int, topo, routing: Routing, s: np.ndarray, t: np.ndarray) -> np.ndarray:
+    """min_cut over contiguous chunks, each worker sent only the routing rows of its chunk's targets."""
+    chunks = [c for c in np.array_split(np.arange(s.size), 3 * processes) if c.size]
+    jobs = []
+    for c in chunks:
+        rows = np.unique(routing.dst_index[t[c]])
+        dst_index = np.full(topo.n, -1, dtype=np.int32)
+        dst_index[routing.destinations[rows]] = np.arange(rows.size, dtype=np.int32)
+        part = Routing(level=routing.level[rows], next_hop=routing.next_hop[rows], first_hop=routing.first_hop,
+                       dst_index=dst_index, meta=routing.meta)
+        jobs.append((topo, part, s[c], t[c]))
+    return np.concatenate(list(pool.map(min_cut, *zip(*jobs))))
 
 
 def _histograms(topo, d: int, s: np.ndarray, t: np.ndarray, cuts: np.ndarray) -> dict:

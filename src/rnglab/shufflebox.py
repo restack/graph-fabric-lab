@@ -19,9 +19,10 @@ The plant, as the paper builds it (phase1/notes/u7.md lists every choice the pap
 A fiber path starts at a router lane, runs r-port -> c-port -> (trunk -> c-port) -> r-port, turns
 at every ShuffleBack it meets, and ends at another router lane. Its connector count is the number
 of ports it visits, so Figure 6 (a), (b) and (c) count 3, 4 and 7. A path over max_connectors is
-disabled, a path back to its own router is a self-loop, and a second path between two routers
-merges into the first because Topology is simple. Each of these leaves an uplink idle, so a
-router's degree can fall below d.
+disabled and a path back to its own router is a self-loop. A second path between two routers
+either merges into the first, idle (Phase 1, the default), or with keep_parallel becomes a
+parallel link that adds 1 to the arc's capacity. Every idle path leaves an uplink idle, so a
+router's link count can fall below d.
 """
 
 from dataclasses import dataclass, replace
@@ -34,7 +35,8 @@ from rnglab.topology import Topology, from_edges
 D_R, F_R, D_C, F_C = 32, 4, 4, 32  # paper section 6, p.6
 MAX_CONNECTORS = 7  # "We disable paths with over seven connectors" (section 6, p.6)
 
-# FiberPaths.kind codes
+# FiberPaths.kind codes. LINK carries one unit of an arc's capacity; PARALLEL is a path merged,
+# idle, into another between the same routers; SELF_LOOP and TOO_LONG are idle too.
 LINK, PARALLEL, SELF_LOOP, TOO_LONG = 0, 1, 2, 3
 KINDS = {"link": LINK, "parallel": PARALLEL, "self_loop": SELF_LOOP, "too_long": TOO_LONG}
 
@@ -159,10 +161,13 @@ def box_wiring(name: str, r_ports: int = D_R, lanes: int = F_R) -> np.ndarray:
     raise ValueError(f"unknown wiring {name!r}")
 
 
-def trace(plant: Plant, *, max_connectors: int = MAX_CONNECTORS, meta: dict | None = None) -> Topology:
+def trace(plant: Plant, *, max_connectors: int = MAX_CONNECTORS, keep_parallel: bool = False,
+          meta: dict | None = None) -> Topology:
     """Follow every fiber path and return the logical router graph.
 
-    meta gets "plant", "paths" (FiberPaths) and "max_connectors" on top of the given keys.
+    keep_parallel keeps every path between two routers as a link of their arc instead of only the
+    first. meta gets "plant", "paths" (FiberPaths), "max_connectors" and "keep_parallel" on top of
+    the given keys.
     """
     n, lanes = plant.router_room.size, plant.lanes
     owned = np.flatnonzero(plant.rport_router >= 0)
@@ -180,8 +185,11 @@ def trace(plant: Plant, *, max_connectors: int = MAX_CONNECTORS, meta: dict | No
     kind[connectors > max_connectors] = TOO_LONG
     kind[(kind == PARALLEL) & (u == v)] = SELF_LOOP
     candidates = np.flatnonzero(kind == PARALLEL)
-    _, first = np.unique(lo[candidates] * n + hi[candidates], return_index=True)
-    kind[candidates[first]] = LINK
+    if keep_parallel:
+        kind[candidates] = LINK
+    else:
+        _, first = np.unique(lo[candidates] * n + hi[candidates], return_index=True)
+        kind[candidates[first]] = LINK
 
     link = kind == LINK
     topo = from_edges(n, np.stack([lo[link], hi[link]], axis=1))
@@ -189,26 +197,30 @@ def trace(plant: Plant, *, max_connectors: int = MAX_CONNECTORS, meta: dict | No
     usable = (kind == LINK) | (kind == PARALLEL)
     arc[usable] = np.searchsorted(topo.arc_src.astype(np.int64) * n + topo.nbr, lo[usable] * n + hi[usable])
     paths = FiberPaths(fp=_frozen(fp), ports=_frozen(ports), kind=_frozen(kind, np.int8), arc=_frozen(arc))
-    return replace(topo, meta={**(meta or {}), "plant": plant, "paths": paths, "max_connectors": max_connectors})
+    return replace(topo, meta={**(meta or {}), "plant": plant, "paths": paths, "max_connectors": max_connectors,
+                               "keep_parallel": keep_parallel})
 
 
 def generate(n: int, d: int, seed: int, *, rooms: int = 10, alpha: float = 1.0, spare: float = 0.0,
-             wiring: str = "xor", max_connectors: int = MAX_CONNECTORS) -> Topology:
+             wiring: str = "xor", max_connectors: int = MAX_CONNECTORS, keep_parallel: bool = False) -> Topology:
     """The ShuffleBox graph for `graphs.make("shufflebox", ...)`: build_plant, then trace."""
     plant = build_plant(n, d, seed, rooms=rooms, alpha=alpha, spare=spare, wiring=wiring)
     meta = {"generator": "shufflebox", "n": n, "d": d, "seed": seed, "rooms": rooms, "alpha": alpha,
             "spare": spare, "wiring": wiring, "d_r": D_R, "f_r": F_R, "d_c": D_C, "f_c": F_C}
-    return trace(plant, max_connectors=max_connectors, meta=meta)
+    return trace(plant, max_connectors=max_connectors, keep_parallel=keep_parallel, meta=meta)
 
 
-def lost_arcs(topo: Topology, *, ports=(), boxes=(), panels=()) -> np.ndarray:
-    """bool[A]: arcs that go down when the given ports, ShuffleBoxes or panels fail.
+def lost_links(topo: Topology, *, ports=(), boxes=(), panels=()) -> np.ndarray:
+    """int64[k]: the links that go down when the given ports, ShuffleBoxes or panels fail, as
+    `failures.fail(topo, links=...)` takes them (an arc repeated once per lost link).
 
     A failed port cuts every fiber path through it (an r-port carries f_r paths, a c-port f_c);
-    a box fails its ports, a panel (id = room id) its boxes. A link merged from parallel fiber
-    paths stays up while any of them survives. A room failure cuts the same arcs as its panel,
-    because every path of a router starts in its own room's panel; its routers going down is a
-    node failure, outside this function.
+    a box fails its ports, a panel (id = room id) its boxes. An arc keeps
+    min(capacity, its uncut LINK and PARALLEL paths): a link merged from parallel paths stays up
+    while any of them survives, and with keep_parallel each cut path costs one link. A room
+    failure cuts the same links as its panel, because every path of a router starts in its own
+    room's panel; its routers going down are node failures, failures.fail(nodes=...). topo must
+    be the traced graph, not one that fail() returned.
     """
     plant, paths = topo.meta["plant"], topo.meta["paths"]
     failed_box = np.isin(plant.box_room, list(panels))
@@ -218,9 +230,9 @@ def lost_arcs(topo: Topology, *, ports=(), boxes=(), panels=()) -> np.ndarray:
 
     cut = (failed[paths.ports] & (paths.ports >= 0)).any(axis=1)
     usable = paths.arc >= 0
-    alive = np.zeros(topo.nbr.size, dtype=bool)
-    alive[paths.arc[usable & ~cut]] = True
-    return ~(alive | alive[topo.rev])
+    surviving = np.bincount(paths.arc[usable & ~cut], minlength=topo.nbr.size)
+    arcs = np.flatnonzero(topo.arc_src < topo.nbr)  # paths.arc runs from the lower router id
+    return np.repeat(arcs, topo.arc_capacity[arcs] - np.minimum(topo.arc_capacity[arcs], surviving[arcs]))
 
 
 def audit(topo: Topology) -> dict:
@@ -261,8 +273,8 @@ def audit(topo: Topology) -> dict:
         "lane_not_ending_one_path": int(np.sum(np.bincount(ends, minlength=owner.size * lanes)
                                                != np.repeat(on, lanes))),
         "arc_not_its_path_routers": int(np.sum(np.any(arc_routers != walk_routers, axis=1))),
-        "edges_not_links": int(topo.nbr.size // 2 - np.sum(paths.kind == LINK)),
-        "degree_not_d_minus_idle_lanes": int(np.sum(topo.degree != d - lanes_lost)),
+        "edges_not_links": int(topo.arc_capacity.sum() // 2 - np.sum(paths.kind == LINK)),
+        "degree_not_d_minus_idle_lanes": int(np.sum(topo.link_degree != d - lanes_lost)),
     }
     connectors = np.bincount(paths.connectors)
     return {
@@ -276,8 +288,9 @@ def audit(topo: Topology) -> dict:
         "max_connectors_enabled": int(paths.connectors[paths.kind != TOO_LONG].max(initial=0)),
         "connectors_histogram": connectors.tolist(),
         "paths": {name: int(np.sum(paths.kind == code)) for name, code in KINDS.items()},
-        "degree": {"mean": float(topo.degree.mean()), "min": int(topo.degree.min()), "max": int(topo.degree.max())},
-        "idle_lanes_histogram": np.bincount(d - topo.degree).tolist(),
+        "degree": {"mean": float(topo.link_degree.mean()), "min": int(topo.link_degree.min()),
+                   "max": int(topo.link_degree.max())},
+        "idle_lanes_histogram": np.bincount(d - topo.link_degree).tolist(),
     }
 
 

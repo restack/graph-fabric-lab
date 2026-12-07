@@ -14,17 +14,27 @@ Phase 1의 `Topology`는 모든 arc의 용량이 1이고 병렬 링크를 받지
 
 그래서 `Topology`에 arc 용량을 넣는다. 처음부터 있었어야 할 필드로 다룬다.
 
+P2-U0에서 고정한 모양(2026-12-08). 처음 초안과 다른 곳은 이유를 함께 적는다.
+
 ```python
 @dataclass(frozen=True)
 class Topology:
     ...
-    arc_capacity: np.ndarray    # float64[A]. 병렬 링크 수. 기본 1. 장애는 이 값을 줄이고 0이 되면 arc를 뺀다
+    arc_capacity: np.ndarray    # int32[A]. 그 arc의 간선에 놓인 병렬 링크 수. 1 이상, 양방향 같음
+    # link_degree: int64[n], 노드마다 링크 수(병렬 링크를 센다). 단순 그래프에서는 degree와 같다
 ```
 
-- `from_edges`는 중복 간선을 받아 `arc_capacity`로 합친다. 단순 그래프 생성기는 지금과 같은 결과를 낸다.
-- LP와 ECMP(`oversub`), min cut(`paths`)은 arc 용량을 쓴다. 용량이 1인 그래프에서는 Phase 1 결과가 바뀌지 않아야 한다. 이것이 변경의 회귀 기준이다.
-- ShuffleBox `trace`는 병렬 경로를 합치는 대신 용량으로 남기는 옵션을 받는다. 기본값은 Phase 1과 같게 둔다.
-- 장애 적용은 순수 함수다. `fail(topo, arcs or edges or nodes) -> Topology`가 용량이 줄어든 새 `Topology`를 돌려준다. 장애 뒤 라우팅은 같은 빌더로 다시 만든다. 링크 상태 프로토콜이 다시 수렴한 상태를 뜻한다.
+- **정수 링크 수다.** 초안은 float64였다. 장애는 링크를 통째로 없애고, scipy max flow는 정수 용량만 받으며, 반쪽 링크는 없다. LP는 이 값을 실수로 바꿔 쓴다.
+- **arc 하나가 병렬 링크 묶음 전체다.** `from_edges`는 중복 간선을 거부하지 않고 그 arc의 용량에 1을 더한다. `capacity` 기본값은 `link_degree`다. 용량이 0이 된 arc는 없앤다. 그래서 `fail()` 뒤에는 arc 번호가 바뀐다. arc별 값은 원래 topology 기준으로 다룬다.
+- **ECMP와 스프레이는 링크마다 나눈다.** 병렬 링크 c개 뒤의 이웃은 몫 c를 받는다(`oversub.ecmp`, `paths.path_length_pmf`). 링크 상태 프로토콜에서는 링크 하나가 인접 하나다. 이웃마다 나누면 링크 4개 중 1개를 잃은 fat-tree ToR이 그 aggregation에 전과 같은 몫을 보내 남은 3개를 과부하시킨다. 단순 그래프에서는 두 규칙이 같고, ECMP 부하는 비트 단위로 같다.
+- **LP·ECMP 결과는 `utilization`(부하/용량)을 낸다.** r는 그 최댓값이다. `LPResult.r_feasible`이 실험마다 있던 복사본을 대신한다.
+- **전달할 수 없는 쌍은 거부한다.** 초안에는 없었다. 장애로 경로가 끊긴 쌍이 있으면 `lp()`와 `ecmp()`가 ValueError를 낸다. 전에는 LP가 r = inf를, ECMP가 걸린 트래픽을 조용히 버린 r를 냈다. `oversub.routable(topo, routing, traffic) -> bool[m]`이 라우팅의 모든 경로가 t에 닿는 쌍을 고른다. 호출자가 나머지를 빼고 잃은 수요로 센다.
+- **ECMP 최단 경로 `Routing`은 `shortest.build(topo)`다.** 모든 endpoint t에 대해 t에 한 홉 더 가까운 이웃 전부가 next hop이고, level은 홉 거리, 경로가 없으면 -1이다. `fattree.up_down`을 대신한다. Phase 1의 모든 fat-tree에서 같은 배열을 낸다.
+- **`verify`는 t에 닿는 경로가 아예 없는 노드를 라우팅 결함으로 세지 않는다.** 그래프가 나뉜 것은 topology 사실이라 `stats["unreachable_nodes"]`, `stats["unreachable_endpoint_pairs"]`로 센다. 최단 경로 행은 BFS 거리와 다시 맞춘다.
+- **장애는 `failures.fail(topo, *, links=(), nodes=()) -> Topology`다.** 초안의 "arcs or edges or nodes"를 둘로 줄였다. `links`는 물리 링크 하나에 arc 번호 하나이고(양방향 어느 arc로 불러도 같다), 같은 arc를 c번 주면 병렬 링크 c개가 끊긴다. arc 집합이나 간선 목록은 모두 이 꼴로 바뀐다. `failures.physical_links(topo)`가 링크마다 한 번씩 나열하므로 여기서 균등 표본을 뽑으면 랜덤 링크 장애다. 끊긴 노드는 번호를 유지하고 링크 0, `endpoint` False, `capacity` 0이 된다. 링크만 모두 잃은 노드는 endpoint로 남고 `routable`이 그 쌍을 거른다. 살아 있는 ToR의 `capacity`(서버 수요)는 장애로 줄지 않는다. 결과의 `meta`는 `{"generator": "fail", "base": 원래 meta, "failed_links", "failed_nodes"}`다.
+- **ShuffleBox**: `trace`와 `generate`가 `keep_parallel`(기본 False, Phase 1과 같음)을 받는다. True면 두 라우터 사이의 두 번째 FP 경로가 PARALLEL로 쉬지 않고 LINK가 되어 용량에 1을 더한다. `lost_arcs`(bool[A])는 `lost_links(topo, ports=, boxes=, panels=)`로 바뀌었다. 포트·박스·패널 장애가 없애는 링크를 `fail(links=)` 꼴로 돌려준다. arc는 min(용량, 끊기지 않은 경로 수)를 남긴다. 방 장애는 그 패널의 링크와 방의 라우터(노드)다. `lost_links`는 `trace`가 만든 topology에서 부르고, 여러 장애는 `fail()` 한 번에 합친다.
+- **fat-tree**: `fattree.topology(ports, oversub, pods, *, tors_per_pod=None)`. pod당 ToR a개면 aggregation a(r+1)/2r개와 ToR–aggregation 쌍마다 같은 수의 병렬 링크다. spine 그룹은 그룹 안 aggregation의 uplink를 spine에 차례로 나눠 준다. 모든 spine이 모든 pod에 닿지 않는 배치는 거부한다. 128포트 3:1, 24-ToR pod 40개는 960 + 640 + 160이고 링크 4개씩이다. 128/40이 정수가 아니라 spine 하나가 pod마다 링크 3개 또는 4개로 닿는다(`meta["spine_pod_links"]`). 그래도 무장애 matchings LP는 `pod_cut_bound`와 같고, ECMP는 그보다 높다(`phase2/notes/u0.md`).
+- `paths.pointing_hop_pmf(topo, routing)`은 링크 수를 보려고 topology를 받는다.
 
 ## 2. 단위와 통과 기준
 

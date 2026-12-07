@@ -1,0 +1,549 @@
+{
+  "experiment": "p2u0-reduced-design",
+  "kind": "fabric_lp",
+  "run": "20261207T193725Z-31cd53b",
+  "seeds": [
+    1
+  ],
+  "git": {
+    "commit": "31cd53b00294e6eb647893b58157c4f3c799ed3b",
+    "dirty": true
+  },
+  "started_utc": "2026-12-07T19:37:25+00:00",
+  "elapsed_s": 96.413,
+  "environment": {
+    "python": "3.13.9",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "networkx": "3.7"
+  },
+  "config": {
+    "experiment": "p2u0-reduced-design",
+    "kind": "fabric_lp",
+    "seeds": [
+      1
+    ],
+    "workers": 6,
+    "lp": {
+      "solver": "pdlp",
+      "tolerance": 1e-05,
+      "threads": 1
+    },
+    "fabrics": {
+      "A-ft": {
+        "fat_tree": {
+          "ports": 32,
+          "oversub": 3,
+          "pods": 12,
+          "tors_per_pod": 24
+        }
+      },
+      "A-rng": {
+        "rng": {
+          "n": 288,
+          "d": 16,
+          "p": 16,
+          "h": 2,
+          "graph": "random_regular"
+        }
+      },
+      "B-ft": {
+        "fat_tree": {
+          "ports": 64,
+          "oversub": 3,
+          "pods": 12,
+          "tors_per_pod": 24
+        }
+      },
+      "B-rng": {
+        "rng": {
+          "n": 288,
+          "d": 32,
+          "p": 6,
+          "h": 2,
+          "graph": "random_regular"
+        }
+      },
+      "C-ft": {
+        "fat_tree": {
+          "ports": 64,
+          "oversub": 3,
+          "pods": 16,
+          "tors_per_pod": 24
+        }
+      },
+      "C-rng": {
+        "rng": {
+          "n": 384,
+          "d": 32,
+          "p": 10,
+          "h": 2,
+          "graph": "random_regular"
+        }
+      }
+    },
+    "runs": [
+      {
+        "fabric": "A-ft",
+        "pattern": "clique",
+        "f": [
+          1.0
+        ],
+        "matrices": 1
+      },
+      {
+        "fabric": "A-rng",
+        "pattern": "clique",
+        "f": [
+          1.0
+        ],
+        "matrices": 1
+      },
+      {
+        "fabric": "B-ft",
+        "pattern": "clique",
+        "f": [
+          1.0
+        ],
+        "matrices": 1
+      },
+      {
+        "fabric": "B-rng",
+        "pattern": "clique",
+        "f": [
+          1.0
+        ],
+        "matrices": 1
+      },
+      {
+        "fabric": "C-ft",
+        "pattern": "clique",
+        "f": [
+          1.0
+        ],
+        "matrices": 1
+      },
+      {
+        "fabric": "C-rng",
+        "pattern": "clique",
+        "f": [
+          1.0
+        ],
+        "matrices": 1
+      }
+    ]
+  },
+  "result": {
+    "lp_options": {
+      "solver": "pdlp",
+      "tolerance": 1e-05,
+      "threads": 1
+    },
+    "checks": {
+      "A-ft/1": {
+        "verify_ok": true,
+        "violations": {},
+        "stats": {
+          "unreachable_nodes": 0,
+          "unreachable_endpoint_pairs": 0,
+          "max_pointing_hops": 4
+        },
+        "build_s": 0.07481850404292345,
+        "verify_s": 0.3606140350457281,
+        "nodes": 528,
+        "tors": 288,
+        "arcs": 12288,
+        "links": 6144,
+        "meta": {
+          "generator": "fat_tree",
+          "ports": 32,
+          "oversub": 3,
+          "pods": 12,
+          "servers": 4608,
+          "tor": 288,
+          "aggregation": 192,
+          "spine": 48,
+          "tors_per_pod": 24,
+          "aggregation_per_pod": 16,
+          "tor_agg_links": 1,
+          "spine_groups": 4,
+          "spines_per_group": 12,
+          "spine_pod_links": [
+            2,
+            3
+          ]
+        }
+      },
+      "A-rng/1": {
+        "verify_ok": true,
+        "violations": {},
+        "stats": {
+          "unreachable_nodes": 0,
+          "unreachable_endpoint_pairs": 0,
+          "max_pointing_hops": 3,
+          "or_nodes": 0,
+          "or_without_ir_neighbor": 0
+        },
+        "build_s": 0.06408679205924273,
+        "verify_s": 0.09456528793089092,
+        "nodes": 288,
+        "tors": 288,
+        "arcs": 4608,
+        "links": 2304,
+        "meta": {
+          "generator": "networkx.random_regular_graph",
+          "n": 288,
+          "d": 16,
+          "seed": 1
+        }
+      },
+      "B-ft/1": {
+        "verify_ok": true,
+        "violations": {},
+        "stats": {
+          "unreachable_nodes": 0,
+          "unreachable_endpoint_pairs": 0,
+          "max_pointing_hops": 4
+        },
+        "build_s": 0.07517336099408567,
+        "verify_s": 0.3680511030834168,
+        "nodes": 528,
+        "tors": 288,
+        "arcs": 15360,
+        "links": 12288,
+        "meta": {
+          "generator": "fat_tree",
+          "ports": 64,
+          "oversub": 3,
+          "pods": 12,
+          "servers": 9216,
+          "tor": 288,
+          "aggregation": 192,
+          "spine": 48,
+          "tors_per_pod": 24,
+          "aggregation_per_pod": 16,
+          "tor_agg_links": 2,
+          "spine_groups": 2,
+          "spines_per_group": 24,
+          "spine_pod_links": [
+            5,
+            6
+          ]
+        }
+      },
+      "B-rng/1": {
+        "verify_ok": true,
+        "violations": {},
+        "stats": {
+          "unreachable_nodes": 0,
+          "unreachable_endpoint_pairs": 0,
+          "max_pointing_hops": 3,
+          "or_nodes": 0,
+          "or_without_ir_neighbor": 0
+        },
+        "build_s": 0.19644661014899611,
+        "verify_s": 0.1324933848809451,
+        "nodes": 288,
+        "tors": 288,
+        "arcs": 9216,
+        "links": 4608,
+        "meta": {
+          "generator": "networkx.random_regular_graph",
+          "n": 288,
+          "d": 32,
+          "seed": 1
+        }
+      },
+      "C-ft/1": {
+        "verify_ok": true,
+        "violations": {},
+        "stats": {
+          "unreachable_nodes": 0,
+          "unreachable_endpoint_pairs": 0,
+          "max_pointing_hops": 4
+        },
+        "build_s": 0.13910409295931458,
+        "verify_s": 0.7095280890353024,
+        "nodes": 704,
+        "tors": 384,
+        "arcs": 20480,
+        "links": 16384,
+        "meta": {
+          "generator": "fat_tree",
+          "ports": 64,
+          "oversub": 3,
+          "pods": 16,
+          "servers": 12288,
+          "tor": 384,
+          "aggregation": 256,
+          "spine": 64,
+          "tors_per_pod": 24,
+          "aggregation_per_pod": 16,
+          "tor_agg_links": 2,
+          "spine_groups": 4,
+          "spines_per_group": 16,
+          "spine_pod_links": [
+            4,
+            4
+          ]
+        }
+      },
+      "C-rng/1": {
+        "verify_ok": true,
+        "violations": {},
+        "stats": {
+          "unreachable_nodes": 0,
+          "unreachable_endpoint_pairs": 0,
+          "max_pointing_hops": 3,
+          "or_nodes": 0,
+          "or_without_ir_neighbor": 0
+        },
+        "build_s": 0.2485088319517672,
+        "verify_s": 0.2022823819424957,
+        "nodes": 384,
+        "tors": 384,
+        "arcs": 12288,
+        "links": 6144,
+        "meta": {
+          "generator": "networkx.random_regular_graph",
+          "n": 384,
+          "d": 32,
+          "seed": 1
+        }
+      }
+    },
+    "records": [
+      {
+        "fabric": "A-ft",
+        "seed": 1,
+        "pattern": "clique",
+        "f": 1.0,
+        "matrix": 0,
+        "traffic_seed": [
+          1,
+          0,
+          1000,
+          0
+        ],
+        "active": 288,
+        "pairs": 82656,
+        "lp": {
+          "r": 2.759490803738344,
+          "r_feasible": 2.759536935475457,
+          "status": "Optimal",
+          "dual_bound": 0.36239551381918317,
+          "size": {
+            "columns": 1769473,
+            "rows": 164064,
+            "nonzeros": 5386464,
+            "pointing_columns": 1769472,
+            "spray_columns": 0,
+            "conservation_rows": 151776,
+            "spray_rows": 0,
+            "capacity_rows": 12288
+          },
+          "wall_s": 33.440884166862816,
+          "build_s": 0.4298709810245782,
+          "solve_s": 32.913382642902434,
+          "peak_rss_mb": 1420.078125,
+          "ipm_iterations": 0,
+          "simplex_iterations": 0
+        },
+        "ecmp_r": 3.763066202090596,
+        "pod_cut_bound": 2.759581881533012
+      },
+      {
+        "fabric": "A-rng",
+        "seed": 1,
+        "pattern": "clique",
+        "f": 1.0,
+        "matrix": 0,
+        "traffic_seed": [
+          1,
+          0,
+          1000,
+          0
+        ],
+        "active": 288,
+        "pairs": 82656,
+        "lp": {
+          "r": 2.3305741633261268,
+          "r_feasible": 2.3305948831273273,
+          "status": "Optimal",
+          "dual_bound": 0.4290804973590996,
+          "size": {
+            "columns": 1452967,
+            "rows": 169920,
+            "nonzeros": 4432338,
+            "pointing_columns": 130470,
+            "spray_columns": 1322496,
+            "conservation_rows": 82656,
+            "spray_rows": 82656,
+            "capacity_rows": 4608
+          },
+          "wall_s": 32.868086685892195,
+          "build_s": 0.1774449369404465,
+          "solve_s": 32.591461807955056,
+          "peak_rss_mb": 1199.8828125,
+          "ipm_iterations": 0,
+          "simplex_iterations": 0
+        },
+        "ecmp_r": 4.536585365853657
+      },
+      {
+        "fabric": "B-ft",
+        "seed": 1,
+        "pattern": "clique",
+        "f": 1.0,
+        "matrix": 0,
+        "traffic_seed": [
+          1,
+          0,
+          1000,
+          0
+        ],
+        "active": 288,
+        "pairs": 82656,
+        "lp": {
+          "r": 2.7595910437681446,
+          "r_feasible": 2.75959278687883,
+          "status": "Optimal",
+          "dual_bound": 0.36238267047315553,
+          "size": {
+            "columns": 2211841,
+            "rows": 167136,
+            "nonzeros": 6713568,
+            "pointing_columns": 2211840,
+            "spray_columns": 0,
+            "conservation_rows": 151776,
+            "spray_rows": 0,
+            "capacity_rows": 15360
+          },
+          "wall_s": 41.29029036592692,
+          "build_s": 0.5130487231072038,
+          "solve_s": 40.660113378893584,
+          "peak_rss_mb": 1727.82421875,
+          "ipm_iterations": 0,
+          "simplex_iterations": 0
+        },
+        "ecmp_r": 2.9602787456446045,
+        "pod_cut_bound": 2.759581881533012
+      },
+      {
+        "fabric": "B-rng",
+        "seed": 1,
+        "pattern": "clique",
+        "f": 1.0,
+        "matrix": 0,
+        "traffic_seed": [
+          1,
+          0,
+          1000,
+          0
+        ],
+        "active": 288,
+        "pairs": 82656,
+        "lp": {
+          "r": 1.9057027072498662,
+          "r_feasible": 1.9057793830631427,
+          "status": "Optimal",
+          "dual_bound": 0.5247495970044123,
+          "size": {
+            "columns": 2798639,
+            "rows": 174528,
+            "nonzeros": 8460138,
+            "pointing_columns": 153646,
+            "spray_columns": 2644992,
+            "conservation_rows": 82656,
+            "spray_rows": 82656,
+            "capacity_rows": 9216
+          },
+          "wall_s": 56.19485835894011,
+          "build_s": 0.36194222909398377,
+          "solve_s": 55.69827802898362,
+          "peak_rss_mb": 2157.57421875,
+          "ipm_iterations": 0,
+          "simplex_iterations": 0
+        },
+        "ecmp_r": 4.480836236933796
+      },
+      {
+        "fabric": "C-ft",
+        "seed": 1,
+        "pattern": "clique",
+        "f": 1.0,
+        "matrix": 0,
+        "traffic_seed": [
+          1,
+          0,
+          1000,
+          0
+        ],
+        "active": 384,
+        "pairs": 147072,
+        "lp": {
+          "r": 2.8198075757144014,
+          "r_feasible": 2.819813487349953,
+          "status": "Optimal",
+          "dual_bound": 0.354621276314364,
+          "size": {
+            "columns": 3932161,
+            "rows": 290432,
+            "nonzeros": 11937408,
+            "pointing_columns": 3932160,
+            "spray_columns": 0,
+            "conservation_rows": 269952,
+            "spray_rows": 0,
+            "capacity_rows": 20480
+          },
+          "wall_s": 70.31169550213963,
+          "build_s": 0.8472725888714194,
+          "solve_s": 69.28344716108404,
+          "peak_rss_mb": 2974.95703125,
+          "ipm_iterations": 0,
+          "simplex_iterations": 0
+        },
+        "ecmp_r": 2.81984334203655,
+        "pod_cut_bound": 2.8198433420368345
+      },
+      {
+        "fabric": "C-rng",
+        "seed": 1,
+        "pattern": "clique",
+        "f": 1.0,
+        "matrix": 0,
+        "traffic_seed": [
+          1,
+          0,
+          1000,
+          0
+        ],
+        "active": 384,
+        "pairs": 147072,
+        "lp": {
+          "r": 1.9718470919015092,
+          "r_feasible": 1.9718470919015092,
+          "status": "Optimal",
+          "dual_bound": 0.5071486553232571,
+          "size": {
+            "columns": 4971860,
+            "rows": 306432,
+            "nonzeros": 15038073,
+            "pointing_columns": 265555,
+            "spray_columns": 4706304,
+            "conservation_rows": 147072,
+            "spray_rows": 147072,
+            "capacity_rows": 12288
+          },
+          "wall_s": 92.07022043899633,
+          "build_s": 0.5840721940621734,
+          "solve_s": 91.24676818796434,
+          "peak_rss_mb": 3746.8671875,
+          "ipm_iterations": 0,
+          "simplex_iterations": 0
+        },
+        "ecmp_r": 4.33942558746737
+      }
+    ]
+  }
+}

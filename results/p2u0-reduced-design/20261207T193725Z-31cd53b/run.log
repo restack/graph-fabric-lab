@@ -1,0 +1,16 @@
+2026-12-08 04:37:25,049 INFO experiment p2u0-reduced-design kind fabric_lp seeds [1]
+2026-12-08 04:37:25,049 INFO git commit 31cd53b00294e6eb647893b58157c4f3c799ed3b (dirty code tree)
+2026-12-08 04:37:26,109 INFO A-ft seed 1: 528 nodes, 288 ToRs, 6144 links, built 0.1 s, verify ok=True 
+2026-12-08 04:37:26,268 INFO A-rng seed 1: 288 nodes, 288 ToRs, 2304 links, built 0.1 s, verify ok=True 
+2026-12-08 04:37:26,711 INFO B-ft seed 1: 528 nodes, 288 ToRs, 12288 links, built 0.1 s, verify ok=True 
+2026-12-08 04:37:27,041 INFO B-rng seed 1: 288 nodes, 288 ToRs, 4608 links, built 0.2 s, verify ok=True 
+2026-12-08 04:37:27,889 INFO C-ft seed 1: 704 nodes, 384 ToRs, 16384 links, built 0.1 s, verify ok=True 
+2026-12-08 04:37:28,340 INFO C-rng seed 1: 384 nodes, 384 ToRs, 6144 links, built 0.2 s, verify ok=True 
+2026-12-08 04:37:28,340 INFO 6 LPs in 6 workers
+2026-12-08 04:38:02,423 INFO [1/6 34 s] A-rng seed 1 clique f=1.000 k=0: LP r 2.33057 (Optimal) 1452967 cols 169920 rows, wall 32.9 s, peak 1200 MB; ECMP r 4.5366
+2026-12-08 04:38:03,232 INFO [2/6 35 s] A-ft seed 1 clique f=1.000 k=0: LP r 2.75949 (Optimal) 1769473 cols 164064 rows, wall 33.4 s, peak 1420 MB; ECMP r 3.7631; pod cut bound 2.75958
+2026-12-08 04:38:11,101 INFO [3/6 43 s] B-ft seed 1 clique f=1.000 k=0: LP r 2.75959 (Optimal) 2211841 cols 167136 rows, wall 41.3 s, peak 1728 MB; ECMP r 2.9603; pod cut bound 2.75958
+2026-12-08 04:38:25,951 INFO [4/6 58 s] B-rng seed 1 clique f=1.000 k=0: LP r 1.90570 (Optimal) 2798639 cols 174528 rows, wall 56.2 s, peak 2158 MB; ECMP r 4.4808
+2026-12-08 04:38:40,288 INFO [5/6 72 s] C-ft seed 1 clique f=1.000 k=0: LP r 2.81981 (Optimal) 3932161 cols 290432 rows, wall 70.3 s, peak 2975 MB; ECMP r 2.8198; pod cut bound 2.81984
+2026-12-08 04:39:01,872 INFO [6/6 94 s] C-rng seed 1 clique f=1.000 k=0: LP r 1.97185 (Optimal) 4971860 cols 306432 rows, wall 92.1 s, peak 3747 MB; ECMP r 4.3394
+2026-12-08 04:39:02,087 INFO done in 96.4 s

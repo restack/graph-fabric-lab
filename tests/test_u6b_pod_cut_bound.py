@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from rnglab import fattree, oversub, traffic
+from rnglab import fattree, oversub, shortest, traffic
 
 LAYOUTS = [(4, 3, 2), (8, 3, 2), (8, 3, 4), (16, 3, 4), (16, 3, 8), (4, 1, 4)]
 
@@ -13,7 +13,7 @@ LAYOUTS = [(4, 3, 2), (8, 3, 2), (8, 3, 4), (16, 3, 4), (16, 3, 8), (4, 1, 4)]
 @pytest.mark.parametrize("f", [0.1, 0.3, 0.6, 1.0])
 def test_bound_equals_lp_and_ecmp(ports, ratio, pods, pattern, f):
     topo = fattree.topology(ports, ratio, pods)
-    routing = fattree.up_down(topo)
+    routing = shortest.build(topo)
     tr = traffic.PATTERNS[pattern](np.flatnonzero(topo.endpoint), f, (ports, pods, round(100 * f)))
     bound = fattree.pod_cut_bound(tr, topo.meta["tors_per_pod"], ratio)
     assert oversub.lp(topo, routing, tr).r == pytest.approx(bound, rel=1e-6)
@@ -24,7 +24,7 @@ def test_bound_equals_lp_and_ecmp(ports, ratio, pods, pattern, f):
 def test_bound_equals_lp_on_uneven_rates(seed):
     # Not one of the section 9.3 patterns: random pairs at random rates, some rows above 1.
     topo = fattree.topology(8, 3, 4)
-    routing = fattree.up_down(topo)
+    routing = shortest.build(topo)
     rng = np.random.default_rng(seed)
     src = rng.integers(0, 24, 40)
     dst = (src + rng.integers(1, 24, 40)) % 24

@@ -1,81 +1,82 @@
-"""Three-tier fat tree (Figure 13's comparison fabric) and its up-down shortest-path Routing.
+"""Three-tier fat tree (Figure 13's comparison fabric).
 
 Layout FT-A (phase0/paper-unknowns.md 4.2, the one `costs.fat_tree` counts): a ToR sends P/2
 ports to servers and P/2 up; an aggregation switch splits its P ports r:1 down:up, so the r:1
 oversubscription sits between aggregation and spine; a spine uses all P ports down.
 
-A pod is the complete bipartite graph of P r/(r+1) ToRs and P/2 aggregation switches, one link
-per pair. Across pods, aggregation index j belongs to group j // g with g = P / pods; every
-switch of a group connects to the P/(r+1) spines of that group, so a spine meets g switches in
-each pod and fills its P ports. Every aggregation switch then reaches every pod through every
-one of its spines, which needs pods to divide P and P/2 to be a multiple of g (pods even).
-There are no parallel links.
+A pod of a ToRs holds a(r+1)/(2r) aggregation switches and joins every ToR to every one of them
+with the same number of parallel links. The full pod, a = P r/(r+1), has P/2 aggregation switches
+and single links; the paper's Figure 13 tree fits pods of 24 ToRs, which at 128 ports means 16
+aggregation switches and 4 parallel links per ToR-aggregation pair (phase1/notes/u6.md section 4).
+
+Spines: aggregation index j belongs to group j // g, and each group owns sigma spines. Within a
+group the g * pods switches, pod-major, deal their P/(r+1) uplinks round-robin over the group's
+spines, one link per (switch, spine), so every spine fills its P ports. g is the smallest divisor
+of the pod's aggregation count that gives sigma >= P/(r+1), and every spine must reach every pod.
+When pods divide P (Phase 1's trees) this makes every switch of a group link to every spine of
+the group, so a spine meets each pod equally. At 128 ports and 40 pods a spine cannot (128/40 =
+3.2): it meets each pod over 3 or 4 links, meta["spine_pod_links"] gives the range, and
+`pod_cut_bound` is then a lower bound.
 
 Node ids run by tier: ToRs first (pod-major), then aggregation (pod-major), then spines
 (group-major). Only ToRs are endpoints; a ToR's capacity is its P/2 uplinks, so r = 1 is
 non-blocking.
 
-Every shortest path here climbs, then descends (ToR, agg, [spine, agg,] ToR), so routing over
-all shortest paths is up-down routing: a ToR spreads over all its aggregation switches, an
+Every shortest path here climbs, then descends (ToR, agg, [spine, agg,] ToR), so
+`rnglab.shortest.build` routes it up-down: a ToR spreads over all its aggregation switches, an
 aggregation switch outside t's pod over all its spines, a spine over its switches in t's pod.
 """
 
 import numpy as np
-import scipy.sparse.csgraph
 
-from rnglab.routing import Routing, freeze
-from rnglab.topology import Topology, adjacency, from_edges
+from rnglab.topology import Topology, from_edges
 from rnglab.traffic import Traffic
 
 
-def topology(ports: int, oversub: int, pods: int) -> Topology:
+def topology(ports: int, oversub: int, pods: int, *, tors_per_pod: int | None = None) -> Topology:
+    """FT-A with `pods` pods of `tors_per_pod` ToRs (default the full pod, P r/(r+1))."""
     if ports % 2 or (ports * oversub) % (oversub + 1):
         raise ValueError(f"{ports} ports do not split 1:1 at the ToR and {oversub}:1 at aggregation")
     half = ports // 2
-    down = ports * oversub // (oversub + 1)  # ToRs per pod
+    down = ports * oversub // (oversub + 1)  # aggregation ports facing ToRs
     up = ports - down  # spine links per aggregation switch
-    if pods < 2 or ports % pods or half % (ports // pods):
-        raise ValueError(f"{pods} pods do not divide {ports} ports into whole spine groups")
-    group = ports // pods
-    tors, aggs = pods * down, pods * half
-    spines = (half // group) * up
+    per_pod = down if tors_per_pod is None else tors_per_pod
+    if per_pod < 1 or (per_pod * half) % down or half % (per_pod * half // down):
+        raise ValueError(f"pods of {per_pod} ToRs do not fill whole aggregation switches with equal parallel links")
+    aggs_per_pod = per_pod * half // down
+    links = half // aggs_per_pod  # parallel links per ToR-aggregation pair
+    if pods < 2 or (pods * aggs_per_pod * up) % ports:
+        raise ValueError(f"{pods} pods do not fill whole spines")
+    spines = pods * aggs_per_pod * up // ports
+    group = next((g for g in range(1, aggs_per_pod + 1) if aggs_per_pod % g == 0 and (spines * g) % aggs_per_pod == 0
+                  and spines * g // aggs_per_pod >= up), None)
+    if group is None:
+        raise ValueError(f"no spine grouping gives every aggregation switch {up} distinct spines")
+    per_group = spines * group // aggs_per_pod
+    tors, aggs = pods * per_pod, pods * aggs_per_pod
 
-    pod_tor = np.repeat(np.arange(pods), down)
-    tor_ids = np.arange(tors)
-    agg_ids = tors + np.arange(aggs).reshape(pods, half)
-    tor_agg = [(t, a) for t in tor_ids for a in agg_ids[pod_tor[t]]]
-    agg_spine = [(int(agg_ids[q, j]), tors + aggs + (j // group) * up + m)
-                 for q in range(pods) for j in range(half) for m in range(up)]
+    tor_pod = np.repeat(np.arange(pods), per_pod)
+    agg_ids = tors + np.arange(aggs).reshape(pods, aggs_per_pod)
+    tor_agg = np.repeat(np.stack([np.repeat(np.arange(tors), aggs_per_pod), agg_ids[tor_pod].ravel()], axis=1),
+                        links, axis=0)
+    q, j = np.divmod(np.arange(aggs), aggs_per_pod)
+    dealt = (q * group + j % group)[:, None] * up + np.arange(up)  # position of each uplink in its group's deal
+    spine = tors + aggs + (j // group)[:, None] * per_group + dealt % per_group
+    agg_spine = np.stack([np.repeat(tors + np.arange(aggs), up), spine.ravel()], axis=1)
 
     n = tors + aggs + spines
     endpoint = np.arange(n) < tors
     capacity = np.where(endpoint, float(half), 0.0)
+    pod_links = np.zeros((pods, spines), dtype=np.int64)
+    np.add.at(pod_links, (np.repeat(q, up), spine.ravel() - tors - aggs), 1)
+    if pod_links.min() == 0:
+        raise ValueError(f"{pods} pods leave a spine without a link to some pod")
     meta = {"generator": "fat_tree", "ports": ports, "oversub": oversub, "pods": pods,
             "servers": tors * half, "tor": tors, "aggregation": aggs, "spine": spines,
-            "tors_per_pod": down}
-    return from_edges(n, tor_agg + agg_spine, endpoint=endpoint, capacity=capacity, meta=meta)
-
-
-def up_down(topo: Topology) -> Routing:
-    """Every shortest-path next hop toward each ToR; first hop from the source by next_hop.
-
-    level[t, u] is u's hop distance to t.
-    """
-    dsts = np.flatnonzero(topo.endpoint)
-    dist = scipy.sparse.csgraph.shortest_path(adjacency(topo), unweighted=True, indices=dsts).astype(np.int64)
-    src, dst = topo.arc_src, topo.nbr
-    closer = dist[:, dst] == dist[:, src] - 1  # [n_dst, A]
-    # Slot of each closer arc among its tail's closer arcs, in neighbour order.
-    before = np.cumsum(closer, axis=1) - closer
-    slot = before - before[:, topo.indptr[src]]
-    k = int(slot[closer].max()) + 1
-    next_hop = np.full((dsts.size, topo.n, k), -1, dtype=np.int32)
-    row, arc = np.nonzero(closer)
-    next_hop[row, src[arc], slot[row, arc]] = dst[arc]
-    dst_index = np.full(topo.n, -1, dtype=np.int32)
-    dst_index[dsts] = np.arange(dsts.size, dtype=np.int32)
-    return Routing(level=freeze(dist.astype(np.int8)), next_hop=freeze(next_hop), first_hop="next_hop",
-                   dst_index=freeze(dst_index), meta={"routing": "up_down", "topology": topo.meta})
+            "tors_per_pod": per_pod, "aggregation_per_pod": aggs_per_pod, "tor_agg_links": links,
+            "spine_groups": aggs_per_pod // group, "spines_per_group": per_group,
+            "spine_pod_links": [int(pod_links.min()), int(pod_links.max())]}
+    return from_edges(n, np.concatenate([tor_agg, agg_spine]), endpoint=endpoint, capacity=capacity, meta=meta)
 
 
 def pod_cut_bound(traffic: Traffic, tors_per_pod: int, oversub: float) -> float:

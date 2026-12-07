@@ -19,7 +19,7 @@ from rnglab.shufflebox import (
     audit,
     box_wiring,
     build_plant,
-    lost_arcs,
+    lost_links,
     trace,
 )
 
@@ -38,10 +38,9 @@ def visited(ports):
     return [int(p) for p in ports if p >= 0]
 
 
-def arcs_of(topo, pairs):
-    """bool[A] with both arcs of every (u, v) in pairs."""
-    want = {frozenset(p) for p in pairs}
-    return np.array([frozenset((int(u), int(v))) in want for u, v in zip(topo.arc_src, topo.nbr)])
+def pairs_of(topo, links):
+    """The (u, v), u < v, of each lost link, sorted; a pair repeats once per link."""
+    return sorted((int(topo.arc_src[a]), int(topo.nbr[a])) for a in links)
 
 
 def one_box(wiring):
@@ -124,21 +123,35 @@ def test_two_rports_of_one_router_bridged_in_a_box_make_a_self_loop():
     assert audit(topo)["idle_lanes_histogram"] == [0, 0, 0, 0, 1]
 
 
-def test_lost_arcs_by_port_box_and_panel():
+def test_lost_links_by_port_box_and_panel():
     topo = trace(two_rooms())
 
-    assert np.array_equal(lost_arcs(topo, boxes=[1]), arcs_of(topo, [(0, 2), (1, 3), (2, 3)]))
-    assert np.array_equal(lost_arcs(topo, ports=[4]), arcs_of(topo, [(0, 2), (1, 3)]))  # the trunk's c-port
-    assert np.array_equal(lost_arcs(topo, panels=[0]), arcs_of(topo, [(0, 2), (0, 1), (1, 3)]))
-    assert not lost_arcs(topo).any()
+    assert pairs_of(topo, lost_links(topo, boxes=[1])) == [(0, 2), (1, 3), (2, 3)]
+    assert pairs_of(topo, lost_links(topo, ports=[4])) == [(0, 2), (1, 3)]  # the trunk's c-port
+    assert pairs_of(topo, lost_links(topo, panels=[0])) == [(0, 1), (0, 2), (1, 3)]
+    assert lost_links(topo).size == 0
 
 
 def test_merged_link_survives_while_one_parallel_path_does():
     topo = trace(one_box("transpose"))  # 0-1 runs through c-port 0 (port 4) and c-port 1 (port 5)
 
-    assert not lost_arcs(topo, ports=[4]).any()
-    assert np.array_equal(lost_arcs(topo, ports=[4, 5]), arcs_of(topo, [(0, 1), (2, 3)]))
-    assert np.array_equal(lost_arcs(topo, ports=[0]), arcs_of(topo, [(0, 1)]))  # router 0's r-port
+    assert lost_links(topo, ports=[4]).size == 0
+    assert pairs_of(topo, lost_links(topo, ports=[4, 5])) == [(0, 1), (2, 3)]
+    assert pairs_of(topo, lost_links(topo, ports=[0])) == [(0, 1)]  # router 0's r-port
+
+
+def test_kept_parallel_paths_are_links_and_fail_one_by_one():
+    merged, kept = trace(one_box("transpose")), trace(one_box("transpose"), keep_parallel=True)
+
+    assert edges(kept) == edges(merged) == {(0, 1), (2, 3)}
+    assert kept.arc_capacity.tolist() == [2, 2, 2, 2]
+    assert kept.meta["paths"].kind.tolist() == [LINK] * 4
+    assert kept.link_degree.tolist() == [2, 2, 2, 2]
+    assert not any(audit(kept)["violations"].values())
+    assert audit(kept)["idle_lanes_histogram"] == [4]
+    # Each c-port carries one path of each pair: losing it costs one of two links.
+    assert pairs_of(kept, lost_links(kept, ports=[4])) == [(0, 1), (2, 3)]
+    assert pairs_of(kept, lost_links(kept, ports=[4, 5])) == [(0, 1), (0, 1), (2, 3), (2, 3)]
 
 
 def test_build_plant_counts_small_panels():

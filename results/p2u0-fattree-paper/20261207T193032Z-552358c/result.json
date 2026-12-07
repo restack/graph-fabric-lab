@@ -1,0 +1,413 @@
+{
+  "experiment": "p2u0-fattree-paper",
+  "kind": "fabric_lp",
+  "run": "20261207T193032Z-552358c",
+  "seeds": [
+    1
+  ],
+  "git": {
+    "commit": "552358cf866ef8e0c97d316d18ad0a5e1c5b4737",
+    "dirty": false
+  },
+  "started_utc": "2026-12-07T19:30:32+00:00",
+  "elapsed_s": 60.284,
+  "environment": {
+    "python": "3.13.9",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "networkx": "3.7"
+  },
+  "config": {
+    "experiment": "p2u0-fattree-paper",
+    "kind": "fabric_lp",
+    "seeds": [
+      1
+    ],
+    "workers": 6,
+    "lp": {
+      "solver": "pdlp",
+      "tolerance": 1e-05,
+      "threads": 1
+    },
+    "fabrics": {
+      "ft-128-40x24": {
+        "fat_tree": {
+          "ports": 128,
+          "oversub": 3,
+          "pods": 40,
+          "tors_per_pod": 24
+        }
+      }
+    },
+    "runs": [
+      {
+        "fabric": "ft-128-40x24",
+        "pattern": "matchings",
+        "f": [
+          0.1,
+          0.2,
+          0.5,
+          1.0
+        ],
+        "matrices": 2
+      }
+    ]
+  },
+  "result": {
+    "lp_options": {
+      "solver": "pdlp",
+      "tolerance": 1e-05,
+      "threads": 1
+    },
+    "checks": {
+      "ft-128-40x24/1": {
+        "verify_ok": true,
+        "violations": {},
+        "stats": {
+          "unreachable_nodes": 0,
+          "unreachable_endpoint_pairs": 0,
+          "max_pointing_hops": 4
+        },
+        "build_s": 1.2101968040224165,
+        "verify_s": 7.4007442109286785,
+        "nodes": 1760,
+        "tors": 960,
+        "arcs": 71680,
+        "links": 81920,
+        "meta": {
+          "generator": "fat_tree",
+          "ports": 128,
+          "oversub": 3,
+          "pods": 40,
+          "servers": 61440,
+          "tor": 960,
+          "aggregation": 640,
+          "spine": 160,
+          "tors_per_pod": 24,
+          "aggregation_per_pod": 16,
+          "tor_agg_links": 4,
+          "spine_groups": 4,
+          "spines_per_group": 40,
+          "spine_pod_links": [
+            3,
+            4
+          ]
+        }
+      }
+    },
+    "records": [
+      {
+        "fabric": "ft-128-40x24",
+        "seed": 1,
+        "pattern": "matchings",
+        "f": 0.1,
+        "matrix": 0,
+        "traffic_seed": [
+          1,
+          2,
+          100,
+          0
+        ],
+        "active": 96,
+        "pairs": 96,
+        "lp": {
+          "r": 1.000000000068788,
+          "r_feasible": 1.000000000068788,
+          "status": "Optimal",
+          "dual_bound": 0.9999999888259025,
+          "size": {
+            "columns": 100353,
+            "rows": 90032,
+            "nonzeros": 299616,
+            "pointing_columns": 100352,
+            "spray_columns": 0,
+            "conservation_rows": 18352,
+            "spray_rows": 0,
+            "capacity_rows": 71680
+          },
+          "wall_s": 5.534358412958682,
+          "build_s": 4.990881035104394,
+          "solve_s": 0.5315740609075874,
+          "peak_rss_mb": 2237.29296875,
+          "ipm_iterations": 0,
+          "simplex_iterations": 0
+        },
+        "ecmp_r": 1.0208333333333335,
+        "pod_cut_bound": 1.0
+      },
+      {
+        "fabric": "ft-128-40x24",
+        "seed": 1,
+        "pattern": "matchings",
+        "f": 0.1,
+        "matrix": 1,
+        "traffic_seed": [
+          1,
+          2,
+          100,
+          1
+        ],
+        "active": 96,
+        "pairs": 96,
+        "lp": {
+          "r": 0.9999999999587788,
+          "r_feasible": 0.9999999999587788,
+          "status": "Optimal",
+          "dual_bound": 0.9999999990852005,
+          "size": {
+            "columns": 99329,
+            "rows": 89856,
+            "nonzeros": 296544,
+            "pointing_columns": 99328,
+            "spray_columns": 0,
+            "conservation_rows": 18176,
+            "spray_rows": 0,
+            "capacity_rows": 71680
+          },
+          "wall_s": 5.225293964147568,
+          "build_s": 4.736842936137691,
+          "solve_s": 0.4780695750378072,
+          "peak_rss_mb": 2239.26171875,
+          "ipm_iterations": 0,
+          "simplex_iterations": 0
+        },
+        "ecmp_r": 1.0208333333333335,
+        "pod_cut_bound": 1.0
+      },
+      {
+        "fabric": "ft-128-40x24",
+        "seed": 1,
+        "pattern": "matchings",
+        "f": 0.2,
+        "matrix": 0,
+        "traffic_seed": [
+          1,
+          2,
+          200,
+          0
+        ],
+        "active": 192,
+        "pairs": 192,
+        "lp": {
+          "r": 1.125029338145476,
+          "r_feasible": 1.125029338145476,
+          "status": "Optimal",
+          "dual_bound": 0.8888342879617339,
+          "size": {
+            "columns": 196609,
+            "rows": 107680,
+            "nonzeros": 586944,
+            "pointing_columns": 196608,
+            "spray_columns": 0,
+            "conservation_rows": 36000,
+            "spray_rows": 0,
+            "capacity_rows": 71680
+          },
+          "wall_s": 8.730051097925752,
+          "build_s": 4.761514201993123,
+          "solve_s": 3.9501492478884757,
+          "peak_rss_mb": 2241.2265625,
+          "ipm_iterations": 0,
+          "simplex_iterations": 0
+        },
+        "ecmp_r": 1.2916666666666665,
+        "pod_cut_bound": 1.125
+      },
+      {
+        "fabric": "ft-128-40x24",
+        "seed": 1,
+        "pattern": "matchings",
+        "f": 0.2,
+        "matrix": 1,
+        "traffic_seed": [
+          1,
+          2,
+          200,
+          1
+        ],
+        "active": 192,
+        "pairs": 192,
+        "lp": {
+          "r": 1.249981607993253,
+          "r_feasible": 1.2499893641519126,
+          "status": "Optimal",
+          "dual_bound": 0.799972587760548,
+          "size": {
+            "columns": 199681,
+            "rows": 108208,
+            "nonzeros": 596160,
+            "pointing_columns": 199680,
+            "spray_columns": 0,
+            "conservation_rows": 36528,
+            "spray_rows": 0,
+            "capacity_rows": 71680
+          },
+          "wall_s": 14.920259149977937,
+          "build_s": 4.753071703016758,
+          "solve_s": 10.148301457054913,
+          "peak_rss_mb": 2236.625,
+          "ipm_iterations": 0,
+          "simplex_iterations": 0
+        },
+        "ecmp_r": 1.375,
+        "pod_cut_bound": 1.25
+      },
+      {
+        "fabric": "ft-128-40x24",
+        "seed": 1,
+        "pattern": "matchings",
+        "f": 0.5,
+        "matrix": 0,
+        "traffic_seed": [
+          1,
+          2,
+          500,
+          0
+        ],
+        "active": 480,
+        "pairs": 480,
+        "lp": {
+          "r": 2.00002442518664,
+          "r_feasible": 2.00002442518664,
+          "status": "Optimal",
+          "dual_bound": 0.5000092453407823,
+          "size": {
+            "columns": 493569,
+            "rows": 162032,
+            "nonzeros": 1473504,
+            "pointing_columns": 493568,
+            "spray_columns": 0,
+            "conservation_rows": 90352,
+            "spray_rows": 0,
+            "capacity_rows": 71680
+          },
+          "wall_s": 32.53243194404058,
+          "build_s": 5.120669902069494,
+          "solve_s": 27.38175694993697,
+          "peak_rss_mb": 2251.6015625,
+          "ipm_iterations": 0,
+          "simplex_iterations": 0
+        },
+        "ecmp_r": 2.2083333333333335,
+        "pod_cut_bound": 2.0
+      },
+      {
+        "fabric": "ft-128-40x24",
+        "seed": 1,
+        "pattern": "matchings",
+        "f": 0.5,
+        "matrix": 1,
+        "traffic_seed": [
+          1,
+          2,
+          500,
+          1
+        ],
+        "active": 480,
+        "pairs": 480,
+        "lp": {
+          "r": 2.2500570809719926,
+          "r_feasible": 2.2500570809719926,
+          "status": "Optimal",
+          "dual_bound": 0.4444426255570644,
+          "size": {
+            "columns": 495617,
+            "rows": 162384,
+            "nonzeros": 1479648,
+            "pointing_columns": 495616,
+            "spray_columns": 0,
+            "conservation_rows": 90704,
+            "spray_rows": 0,
+            "capacity_rows": 71680
+          },
+          "wall_s": 44.555973667884246,
+          "build_s": 5.033865617820993,
+          "solve_s": 39.50071816309355,
+          "peak_rss_mb": 2251.88671875,
+          "ipm_iterations": 0,
+          "simplex_iterations": 0
+        },
+        "ecmp_r": 2.5416666666666665,
+        "pod_cut_bound": 2.25
+      },
+      {
+        "fabric": "ft-128-40x24",
+        "seed": 1,
+        "pattern": "matchings",
+        "f": 1.0,
+        "matrix": 0,
+        "traffic_seed": [
+          1,
+          2,
+          1000,
+          0
+        ],
+        "active": 960,
+        "pairs": 960,
+        "lp": {
+          "r": 3.0000013226403577,
+          "r_feasible": 3.0000014481307664,
+          "status": "Optimal",
+          "dual_bound": 0.33333430900890615,
+          "size": {
+            "columns": 993281,
+            "rows": 253440,
+            "nonzeros": 2965440,
+            "pointing_columns": 993280,
+            "spray_columns": 0,
+            "conservation_rows": 181760,
+            "spray_rows": 0,
+            "capacity_rows": 71680
+          },
+          "wall_s": 29.996504263021052,
+          "build_s": 5.545638956828043,
+          "solve_s": 24.397342790151015,
+          "peak_rss_mb": 2229.8984375,
+          "ipm_iterations": 0,
+          "simplex_iterations": 0
+        },
+        "ecmp_r": 3.375,
+        "pod_cut_bound": 3.0
+      },
+      {
+        "fabric": "ft-128-40x24",
+        "seed": 1,
+        "pattern": "matchings",
+        "f": 1.0,
+        "matrix": 1,
+        "traffic_seed": [
+          1,
+          2,
+          1000,
+          1
+        ],
+        "active": 960,
+        "pairs": 960,
+        "lp": {
+          "r": 3.0000041739317234,
+          "r_feasible": 3.000005767287418,
+          "status": "Optimal",
+          "dual_bound": 0.3333359021536918,
+          "size": {
+            "columns": 1000449,
+            "rows": 254672,
+            "nonzeros": 2986944,
+            "pointing_columns": 1000448,
+            "spray_columns": 0,
+            "conservation_rows": 182992,
+            "spray_rows": 0,
+            "capacity_rows": 71680
+          },
+          "wall_s": 32.668694423977286,
+          "build_s": 5.57572623109445,
+          "solve_s": 27.043833660893142,
+          "peak_rss_mb": 2226.796875,
+          "ipm_iterations": 0,
+          "simplex_iterations": 0
+        },
+        "ecmp_r": 3.416666666666666,
+        "pod_cut_bound": 3.0
+      }
+    ]
+  }
+}

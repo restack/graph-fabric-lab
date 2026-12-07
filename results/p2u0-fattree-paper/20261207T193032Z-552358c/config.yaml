@@ -1,0 +1,13 @@
+# P2-U0: the paper's Figure 13 fat tree built as a graph, 128 ports, 3:1, 40 pods of 24 ToRs:
+# 960 + 640 + 160 switches with 4 parallel links per ToR-aggregation pair (phase1/notes/u6.md
+# section 4). Gate (scripts/gate_units/p2u0.py): verify passes and the no-failure matchings LP
+# equals fattree.pod_cut_bound on every matrix. Matrices are U6b's (seed 1, k = 0, 1).
+experiment: p2u0-fattree-paper
+kind: fabric_lp
+seeds: [1]
+workers: 6
+lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1}
+fabrics:
+  ft-128-40x24: {fat_tree: {ports: 128, oversub: 3, pods: 40, tors_per_pod: 24}}
+runs:
+  - {fabric: ft-128-40x24, pattern: matchings, f: [0.1, 0.2, 0.5, 1.0], matrices: 2}

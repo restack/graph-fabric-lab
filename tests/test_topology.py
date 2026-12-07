@@ -27,11 +27,22 @@ def test_from_edges_stores_sorted_neighbours_and_reverse_arcs():
     assert topo.endpoint.all()
 
 
-def test_from_edges_rejects_self_loops_and_repeated_edges():
+def test_from_edges_rejects_self_loops():
     with pytest.raises(ValueError, match="self-loop"):
         from_edges(3, [(0, 1), (1, 1)])
-    with pytest.raises(ValueError, match="repeated"):
-        from_edges(3, [(0, 1), (1, 0)])
+
+
+def test_repeated_edges_are_parallel_links_on_one_arc():
+    # 0-1 three times (either orientation), 1-2 once.
+    topo = from_edges(3, [(0, 1), (1, 0), (0, 1), (1, 2)])
+
+    assert topo.neighbors(1).tolist() == [0, 2]
+    assert topo.degree.tolist() == [1, 2, 1]
+    assert topo.arc_capacity.tolist() == [3, 3, 1, 1]  # arcs 0->1, 1->0, 1->2, 2->1
+    assert topo.link_degree.tolist() == [3, 4, 1]
+    assert topo.capacity.tolist() == [3.0, 4.0, 1.0]
+    assert not is_simple(topo)
+    assert is_simple(from_edges(6, PRISM))
 
 
 def test_topology_arrays_are_read_only():

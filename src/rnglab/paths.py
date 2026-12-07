@@ -2,9 +2,10 @@
 and the k-shortest-paths comparison (paper §3, §9.2, appendix F).
 
 Path length weighting: every ordered endpoint pair (s, t), s != t, counts once. Within a pair
-the first hop is uniform over the neighbours of s (first_hop="all_neighbors") or
-over next_hop[t, s] ("next_hop"), and every later hop is uniform over the node's
-next hops. Path length counts every hop, the spray hop included.
+the first hop is uniform over the links of s (first_hop="all_neighbors") or over the links to
+next_hop[t, s] ("next_hop"), and every later hop is uniform over the links to the node's next
+hops; a neighbour behind c parallel links counts c times. On a simple graph links and
+neighbours are the same. Path length counts every hop, the spray hop included.
 """
 
 import itertools
@@ -15,29 +16,31 @@ import scipy.sparse
 import scipy.sparse.csgraph
 
 from rnglab.routing import Routing
-from rnglab.topology import Topology, adjacency
+from rnglab.topology import Topology, adjacency, arc_index
 
 WEIGHTING = (
     "each ordered endpoint pair (s, t), s != t, weight 1; first hop uniform over the "
-    "neighbours of s (all_neighbors) or over next_hop[t, s] (next_hop); each later hop "
-    "uniform over the node's next hops"
+    "links of s (all_neighbors) or over the links to next_hop[t, s] (next_hop); each later hop "
+    "uniform over the links to the node's next hops"
 )
 
 
-def pointing_hop_pmf(routing: Routing) -> np.ndarray:
+def pointing_hop_pmf(topo: Topology, routing: Routing) -> np.ndarray:
     """float64[n_dst, n, H+1]: probability that a packet at node u reaches the
     destination of row r in exactly k pointing hops. Mass that never arrives (a dead
     end, or a cycle cut off after n hops) is missing from the sum."""
     rows, n, _ = routing.next_hop.shape
     valid = routing.next_hop >= 0
     targets = np.where(valid, routing.next_hop, n)
-    share = np.divide(1.0, valid.sum(axis=2), out=np.zeros((rows, n)), where=valid.any(axis=2))
+    links = np.where(valid, topo.arc_capacity[arc_index(topo, np.arange(n)[None, :, None], targets)], 0)
+    share = np.divide(links, links.sum(axis=2, keepdims=True), out=np.zeros(links.shape),
+                      where=valid.any(axis=2, keepdims=True))
     row_index = np.arange(rows)[:, None, None]
     current = np.zeros((rows, n + 1))
     current[np.arange(rows), routing.destinations] = 1.0
     steps = [current[:, :n].copy()]
     for _ in range(n):
-        current[:, :n] = current[row_index, targets].sum(axis=2) * share
+        current[:, :n] = (current[row_index, targets] * share).sum(axis=2)
         if not current.any():
             break
         steps.append(current[:, :n].copy())
@@ -47,14 +50,16 @@ def pointing_hop_pmf(routing: Routing) -> np.ndarray:
 def path_length_pmf(topo: Topology, routing: Routing) -> np.ndarray:
     """float64[L+1]: fraction of paths of each hop count, per the module's weighting.
     Sums to 1 unless some paths never arrive."""
-    pmf = pointing_hop_pmf(routing)
+    pmf = pointing_hop_pmf(topo, routing)
     rows = routing.destinations.size
     endpoint = topo.endpoint.astype(np.float64)
     if routing.first_hop == "all_neighbors":
-        # reach[x] = sum over endpoint sources s next to x of 1/deg(s); then drop s = t.
-        reach = adjacency(topo) @ (endpoint / topo.degree)
+        # reach[x] = sum over endpoint sources s next to x of links(s, x) / link_degree(s); then drop s = t.
+        spray = np.divide(1.0, topo.link_degree, out=np.zeros(topo.n), where=topo.link_degree > 0)
+        reach = adjacency(topo) @ (endpoint * spray)
         totals = np.einsum("x,rxk->rk", reach, pmf)
-        own = np.stack([pmf[r, topo.neighbors(t)].mean(axis=0) for r, t in enumerate(routing.destinations)])
+        own = np.stack([spray[t] * topo.arc_capacity[topo.indptr[t]:topo.indptr[t + 1]] @ pmf[r, topo.neighbors(t)]
+                        for r, t in enumerate(routing.destinations)])
         totals = np.concatenate([np.zeros((rows, 1)), totals - own], axis=1)
     else:
         totals = np.einsum("x,rxk->rk", endpoint, pmf)
@@ -64,13 +69,13 @@ def path_length_pmf(topo: Topology, routing: Routing) -> np.ndarray:
 
 
 def min_cut(topo: Topology, routing: Routing, sources, targets) -> np.ndarray:
-    """int64[m]: the s-t min cut of each pair's routing graph, the number of arc-disjoint
+    """int64[m]: the s-t min cut of each pair's routing graph, the number of link-disjoint
     paths the routing offers from s to t (paper §9.2; Definition F.2 for Spraypoint).
 
     The graph is the union of s's first-hop arcs (every neighbour under "all_neighbors",
     else next_hop[t, s]) and every node's next-hop arcs toward t, each distinct directed
-    arc with capacity 1. Arcs the source cannot reach add nothing. Every t must be a
-    destination of the routing, and s != t.
+    arc with its capacity, the parallel links it stands for (1 on a simple graph). Arcs the
+    source cannot reach add nothing. Every t must be a destination of the routing, and s != t.
     """
     sources = np.asarray(sources, dtype=np.int64)
     targets = np.asarray(targets, dtype=np.int64)
@@ -88,7 +93,7 @@ def min_cut(topo: Topology, routing: Routing, sources, targets) -> np.ndarray:
         for i in group:
             s = int(sources[i])
             first = topo.neighbors(s) if routing.first_hop == "all_neighbors" else hops[s][hops[s] >= 0]
-            out[i] = _max_flow(topo.n, np.concatenate([tails, np.full(first.size, s)]),
+            out[i] = _max_flow(topo, np.concatenate([tails, np.full(first.size, s)]),
                                np.concatenate([heads, first]), s, t)
     return out
 
@@ -103,7 +108,7 @@ def k_shortest(topo: Topology, sources, targets, ks, ties: str = "yen", seed: in
              of the paths of that length, drawn from (seed, s, t).
 
     Returns {k: {"min_cut", "routers", "paths"}}, int64[m] each: the s-t max flow over the
-    union of the paths' directed arcs (capacity 1 per arc), the routers summed over the
+    union of the paths' directed arcs (each with its parallel links), the routers summed over the
     paths (a path of L hops traverses L + 1 routers), and the number of paths found, which
     is below k only when fewer loopless paths exist.
     """
@@ -125,7 +130,7 @@ def k_shortest(topo: Topology, sources, targets, ks, ties: str = "yen", seed: in
         for k, chosen in chosen_by_k.items():
             tails = np.concatenate([p[:-1] for p in chosen])
             heads = np.concatenate([p[1:] for p in chosen])
-            out[k]["min_cut"][i] = _max_flow(topo.n, tails, heads, s, t)
+            out[k]["min_cut"][i] = _max_flow(topo, tails, heads, s, t)
             out[k]["routers"][i] = sum(len(p) for p in chosen)
             out[k]["paths"][i] = len(chosen)
     return out
@@ -192,8 +197,11 @@ def next_hop_entries(routing: Routing) -> np.ndarray:
     return (routing.next_hop >= 0).sum(axis=(1, 2))
 
 
-def _max_flow(n: int, tails: np.ndarray, heads: np.ndarray, s: int, t: int) -> int:
-    """s-t max flow with capacity 1 on each distinct arc (repeated arcs count once)."""
+def _max_flow(topo: Topology, tails: np.ndarray, heads: np.ndarray, s: int, t: int) -> int:
+    """s-t max flow over the distinct arcs (tails, heads), each with its capacity (repeated arcs count once)."""
+    n = topo.n
     keys = np.unique(np.asarray(tails, dtype=np.int64) * n + heads)
-    graph = scipy.sparse.csr_array((np.ones(keys.size, dtype=np.int32), (keys // n, keys % n)), shape=(n, n))
+    tail, head = np.divmod(keys, n)
+    capacity = topo.arc_capacity[arc_index(topo, tail, head)]
+    graph = scipy.sparse.csr_array((capacity, (tail, head)), shape=(n, n))
     return int(scipy.sparse.csgraph.maximum_flow(graph, s, t).flow_value)
