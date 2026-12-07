@@ -1,0 +1,6 @@
+2026-12-07 16:41:56,679 INFO experiment u5-path-models kind model_paths seeds [1]
+2026-12-07 16:41:56,679 INFO git commit c8a0539a6cce2ae0917832e7ce1a2eef3851c391
+2026-12-07 16:41:56,893 INFO L-p2: lengths [0.1, 6.4, 12.8, 80.67, 0.03] cdf [0.001, 0.065, 0.193, 0.9997, 1.0]; edge-disjoint paths 55.3 (s not adjacent), 54.8 (adjacent)
+2026-12-07 16:41:56,893 INFO L-p4: lengths [0.1, 6.4, 25.6, 67.9, 0.0] cdf [0.001, 0.065, 0.321, 1.0, 1.0]; edge-disjoint paths 55.3 (s not adjacent), 54.2 (adjacent)
+2026-12-07 16:41:56,893 INFO L-p16: lengths [0.1, 6.4, 93.5, 0.0, 0.0] cdf [0.001, 0.065, 1.0, 1.0, 1.0]; edge-disjoint paths 55.3 (s not adjacent), 48.0 (adjacent)
+2026-12-07 16:41:56,893 INFO done in 0.0 s
