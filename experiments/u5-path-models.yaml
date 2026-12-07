@@ -1,0 +1,10 @@
+# U5: Model 7.2 path lengths (Figure 7 model lines) and Model 7.1 edge-disjoint paths
+# (Figure 12 reference) at the U2 cases. Gates (scripts/gate_units/u5.py): Model 7.2 against
+# the U2 measurements at p=2 and p=4; p=16 is reported, not gated.
+experiment: u5-path-models
+kind: model_paths
+seeds: [1]  # closed form, nothing is random; the run record requires a seed list
+cases:
+  - {name: L-p2, n: 1000, d: 64, p: 2, h: 2}
+  - {name: L-p4, n: 1000, d: 64, p: 4, h: 2}
+  - {name: L-p16, n: 1000, d: 64, p: 16, h: 2}

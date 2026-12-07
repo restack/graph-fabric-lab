@@ -1,0 +1,13 @@
+# U5: Model 7.3 along Figure 11's one-at-a-time sweeps (x grids read from the figure, p.11).
+# Gates: 3.27 +-0.01 at the default point; d, p, h panels +-0.03 of the model-curve readings.
+# The n panel is reported, not gated (crosscheck E8).
+experiment: u5-figure11-model
+kind: model_oversub
+seeds: [1]  # closed form, nothing is random; the run record requires a seed list
+default: {n: 1000, d: 64, p: 4, h: 2}
+panels:
+  n: [500, 750, 1000, 1250, 1500, 1750, 2000, 2250, 2500, 2750, 3000, 3250, 3500, 3750, 4000]
+  d: [20, 24, 28, 32, 40, 48, 56, 64, 72, 80, 88, 96]
+  p: [1, 2, 4, 8, 16, 32]
+  h: [1, 2, 4, 8, 16]
+figure: phase1/figures/u5-figure11-model.svg
