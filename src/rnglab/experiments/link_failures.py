@@ -198,11 +198,9 @@ def _normalize(states: list[dict], regular: list[dict], config: dict) -> None:
         s["norm"] = {}
         for method in METHODS:
             base, r = r0[(s["panel"], s["fabric"])][method], _r(s, method)
-            if s["fabric"] == "rng":
-                b = float(np.interp(x, *ideal_b[(s["panel"], method)]))
-            else:
-                b = base / (1 - x)
-            s["norm"][method] = {"a": r * (1 - x) / base, "b": r / b, "c": r / base}
+            ideal = {"a": base / (1 - x), "c": base}
+            ideal["b"] = float(np.interp(x, *ideal_b[(s["panel"], method)])) if s["fabric"] == "rng" else ideal["a"]
+            s["norm"][method] = {c: r / ideal[c] for c in NORMALIZATIONS}
 
 
 def _r(record: dict, method: str) -> float:
@@ -237,7 +235,10 @@ def choose(curves: dict, x: float) -> dict:
         gaps[c] = {f"{panel}/{fabric}": next(p for p in pts if p["x"] == x)["lp"][c]["mean"] - SLIDE[panel][fabric][at]
                    for panel, by_fabric in curves.items() for fabric, pts in by_fabric.items()}
     distance = {c: max(abs(g) for g in gaps[c].values()) for c in NORMALIZATIONS}
-    return {"x": x, "normalization": min(NORMALIZATIONS, key=distance.get), "distance": distance,
+    # The fat tree's a and b are the same ideal, so a max set by a fat-tree gap ties exactly;
+    # rounding keeps float noise in other inputs from breaking the a, b, c order.
+    pick = min(NORMALIZATIONS, key=lambda c: round(distance[c], 9))
+    return {"x": x, "normalization": pick, "distance": distance,
             "ours_minus_slide": gaps}
 
 

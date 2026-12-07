@@ -70,4 +70,18 @@ def test_choice_is_the_candidate_closest_to_the_slide_at_the_last_fraction(resul
             point = next(p for p in result["curves"][panel][fabric] if p["x"] == 0.3)
             assert gap == pytest.approx(point["lp"][c]["mean"] - link_failures.SLIDE[panel][fabric][-1])
         assert choice["distance"][c] == pytest.approx(max(abs(g) for g in gaps.values()))
-    assert choice["distance"][choice["normalization"]] == min(choice["distance"].values())
+    assert choice["distance"][choice["normalization"]] == pytest.approx(min(choice["distance"].values()))
+
+
+def test_a_fat_tree_gap_that_sets_the_distance_ties_a_and_b_and_a_wins():
+    """Fat-tree a and b are one ideal; one ulp of float noise must not decide the choice."""
+    def point(a, b, c):
+        return [{"x": 0.3, "lp": {"a": {"mean": a}, "b": {"mean": b}, "c": {"mean": c}}}]
+
+    slide = link_failures.SLIDE
+    ft = {p: slide[p]["fat_tree"][-1] - 0.09 for p in slide}
+    curves = {p: {"fat_tree": point(ft[p], np.nextafter(ft[p], 2), 1.5), "rng": point(1.06, 1.01, 1.5)}
+              for p in slide}
+    choice = link_failures.choose(curves, 0.3)
+    assert choice["normalization"] == "a"
+    assert choice["distance"]["a"] == pytest.approx(choice["distance"]["b"])
