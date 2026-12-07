@@ -4,6 +4,8 @@ version = "0.1.0"
 description = "Reproduction of the AWS RNG fabric paper: random regular topology, Spraypoint routing, oversubscription"
 requires-python = ">=3.13"
 dependencies = [
+    "highspy>=1.16.1",
+    "matplotlib>=3.11.2",
     "networkx>=3.7",
     "numpy>=2.5.5",
     "pyyaml>=6.0.4",

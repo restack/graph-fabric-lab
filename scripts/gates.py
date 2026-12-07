@@ -11,6 +11,7 @@ result.json under results/<experiment>/, so run their configs first:
 Exit status is 1 when any gate fails.
 """
 
+import importlib.util
 import json
 import re
 import subprocess
@@ -120,10 +121,21 @@ def u2() -> None:
                          f"[{cdf3['min']:.4f}, {cdf3['max']:.4f}]; scripts/read_figure7.py reads p=16 as 0.925")
 
 
+def unit_modules() -> None:
+    """Run scripts/gate_units/u*.py. Each defines check(gate, newest_result, notes), so units
+    built in parallel add a file instead of editing this one."""
+    for path in sorted((REPO / "scripts" / "gate_units").glob("u*.py")):
+        spec = importlib.util.spec_from_file_location(path.stem, path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        module.check(gate, newest_result, notes)
+
+
 def main() -> int:
     u0()
     u1()
     u2()
+    unit_modules()
     width = max(len(r[1]) for r in rows)
     for unit, name, ok, measured, target in rows:
         print(f"{unit}  {name:<{width}}  {'PASS' if ok else 'FAIL'}  measured {measured}  |  target {target}")
