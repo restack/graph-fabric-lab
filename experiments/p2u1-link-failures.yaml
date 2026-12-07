@@ -12,7 +12,7 @@ experiment: p2u1-link-failures
 kind: link_failures
 seeds: [1]
 workers: 8
-trials: 8
+trials: 5
 fractions: [0, 0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3]
 lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1}
 panels:
