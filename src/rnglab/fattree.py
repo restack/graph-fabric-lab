@@ -25,6 +25,7 @@ import scipy.sparse.csgraph
 
 from rnglab.routing import Routing, freeze
 from rnglab.topology import Topology, adjacency, from_edges
+from rnglab.traffic import Traffic
 
 
 def topology(ports: int, oversub: int, pods: int) -> Topology:
@@ -75,3 +76,23 @@ def up_down(topo: Topology) -> Routing:
     dst_index[dsts] = np.arange(dsts.size, dtype=np.int32)
     return Routing(level=freeze(dist.astype(np.int8)), next_hop=freeze(next_hop), first_hop="next_hop",
                    dst_index=freeze(dst_index), meta={"routing": "up_down", "topology": topo.meta})
+
+
+def pod_cut_bound(traffic: Traffic, tors_per_pod: int, oversub: float) -> float:
+    """r of `traffic` on a fat tree, without building it: the largest load over four cuts.
+
+    ToRs are endpoints 0..T-1, pod-major in pods of `tors_per_pod`, all of one capacity c with c
+    uplinks; a pod has tors_per_pod * c / oversub aggregation-spine links. The cuts are a ToR's
+    uplinks (its row sum), its downlinks (its column sum), and a pod's links out of and into the
+    spine layer (the demand that leaves or enters the pod). No routing beats a cut, and up-down
+    ECMP splits each cut's traffic evenly over its links when every aggregation switch reaches
+    every spine of its group (`topology`), so LP r = ECMP r = this bound there. A spine layer
+    wired unevenly can only raise r above it. Rates are shares of c, so c cancels.
+    """
+    pod = traffic.src // tors_per_pod, traffic.dst // tors_per_pod
+    cross = pod[0] != pod[1]
+    rate = traffic.rate
+    pod_links = tors_per_pod / oversub  # in units of c
+    return float(max(np.bincount(traffic.src, rate).max(), np.bincount(traffic.dst, rate).max(),
+                     np.bincount(pod[0][cross], rate[cross]).max(initial=0) / pod_links,
+                     np.bincount(pod[1][cross], rate[cross]).max(initial=0) / pod_links))
