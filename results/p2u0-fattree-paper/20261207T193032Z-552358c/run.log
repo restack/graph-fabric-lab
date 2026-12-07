@@ -1,0 +1,13 @@
+2026-12-08 04:30:32,833 INFO experiment p2u0-fattree-paper kind fabric_lp seeds [1]
+2026-12-08 04:30:32,833 INFO git commit 552358cf866ef8e0c97d316d18ad0a5e1c5b4737
+2026-12-08 04:30:42,095 INFO ft-128-40x24 seed 1: 1760 nodes, 960 ToRs, 81920 links, built 1.2 s, verify ok=True 
+2026-12-08 04:30:42,095 INFO 8 LPs in 6 workers
+2026-12-08 04:31:01,074 INFO [1/8 19 s] ft-128-40x24 seed 1 matchings f=0.200 k=0: LP r 1.12503 (Optimal) 196609 cols 107680 rows, wall 8.7 s, peak 2241 MB; ECMP r 1.2917; pod cut bound 1.12500
+2026-12-08 04:31:07,574 INFO [2/8 25 s] ft-128-40x24 seed 1 matchings f=0.200 k=1: LP r 1.24998 (Optimal) 199681 cols 108208 rows, wall 14.9 s, peak 2237 MB; ECMP r 1.3750; pod cut bound 1.25000
+2026-12-08 04:31:13,107 INFO [3/8 31 s] ft-128-40x24 seed 1 matchings f=0.100 k=0: LP r 1.00000 (Optimal) 100353 cols 90032 rows, wall 5.5 s, peak 2237 MB; ECMP r 1.0208; pod cut bound 1.00000
+2026-12-08 04:31:18,297 INFO [4/8 36 s] ft-128-40x24 seed 1 matchings f=0.100 k=1: LP r 1.00000 (Optimal) 99329 cols 89856 rows, wall 5.2 s, peak 2239 MB; ECMP r 1.0208; pod cut bound 1.00000
+2026-12-08 04:31:21,446 INFO [5/8 39 s] ft-128-40x24 seed 1 matchings f=1.000 k=0: LP r 3.00000 (Optimal) 993281 cols 253440 rows, wall 30.0 s, peak 2230 MB; ECMP r 3.3750; pod cut bound 3.00000
+2026-12-08 04:31:22,570 INFO [6/8 40 s] ft-128-40x24 seed 1 matchings f=0.500 k=0: LP r 2.00002 (Optimal) 493569 cols 162032 rows, wall 32.5 s, peak 2252 MB; ECMP r 2.2083; pod cut bound 2.00000
+2026-12-08 04:31:23,392 INFO [7/8 41 s] ft-128-40x24 seed 1 matchings f=1.000 k=1: LP r 3.00000 (Optimal) 1000449 cols 254672 rows, wall 32.7 s, peak 2227 MB; ECMP r 3.4167; pod cut bound 3.00000
+2026-12-08 04:31:33,591 INFO [8/8 51 s] ft-128-40x24 seed 1 matchings f=0.500 k=1: LP r 2.25006 (Optimal) 495617 cols 162384 rows, wall 44.6 s, peak 2252 MB; ECMP r 2.5417; pod cut bound 2.25000
+2026-12-08 04:31:33,767 INFO done in 60.3 s

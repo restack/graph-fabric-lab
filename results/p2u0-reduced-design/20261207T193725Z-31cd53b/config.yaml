@@ -1,0 +1,27 @@
+# P2-U0: reduced-scale candidates for U1's clique and hubs panels, where the 960-ToR RNG LP has
+# about 59M columns. Every candidate keeps the paper's 24-ToR fat-tree pods and 3:1, gives RNG the
+# same ToRs (count and capacity d = P/2) and the smallest p whose Model 7.3 r is at most 3, and has
+# more pods than Phase 1's 8 (phase2/PLAN.md section 3). The run records each fabric's f = 1 clique
+# LP size and solve time; hubs(1) is the same matrix (every ordered pair at rate 1/(n-1)).
+#   A: 32 ports, 12 pods, 288 ToRs, d=16, p=16 (p = d is the only p that reaches 3:1)
+#   B: 64 ports, 12 pods, 288 ToRs, d=32, p=6 (p/d = 0.19, the paper's 13/64 = 0.20)
+#   C: 64 ports, 16 pods, 384 ToRs, d=32, p=10
+experiment: p2u0-reduced-design
+kind: fabric_lp
+seeds: [1]
+workers: 6
+lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1}
+fabrics:
+  A-ft: {fat_tree: {ports: 32, oversub: 3, pods: 12, tors_per_pod: 24}}
+  A-rng: {rng: {n: 288, d: 16, p: 16, h: 2, graph: random_regular}}
+  B-ft: {fat_tree: {ports: 64, oversub: 3, pods: 12, tors_per_pod: 24}}
+  B-rng: {rng: {n: 288, d: 32, p: 6, h: 2, graph: random_regular}}
+  C-ft: {fat_tree: {ports: 64, oversub: 3, pods: 16, tors_per_pod: 24}}
+  C-rng: {rng: {n: 384, d: 32, p: 10, h: 2, graph: random_regular}}
+runs:
+  - {fabric: A-ft, pattern: clique, f: [1.0], matrices: 1}
+  - {fabric: A-rng, pattern: clique, f: [1.0], matrices: 1}
+  - {fabric: B-ft, pattern: clique, f: [1.0], matrices: 1}
+  - {fabric: B-rng, pattern: clique, f: [1.0], matrices: 1}
+  - {fabric: C-ft, pattern: clique, f: [1.0], matrices: 1}
+  - {fabric: C-rng, pattern: clique, f: [1.0], matrices: 1}

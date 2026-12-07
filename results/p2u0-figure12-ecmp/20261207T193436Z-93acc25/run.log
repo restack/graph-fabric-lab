@@ -1,0 +1,6 @@
+2026-12-08 04:34:36,670 INFO experiment p2u0-figure12-ecmp kind min_cut seeds [1, 2, 3]
+2026-12-08 04:34:36,670 INFO git commit 93acc25531bb594facbc8952b9828268f770bf09
+2026-12-08 04:35:32,363 INFO L-rr shortest path seed 1: 999000 pairs, median adjacent 1.0 non-adjacent 4.0, verify True, build 0.5s cut 50.6s
+2026-12-08 04:36:27,788 INFO L-rr shortest path seed 2: 999000 pairs, median adjacent 1.0 non-adjacent 4.0, verify True, build 0.5s cut 50.5s
+2026-12-08 04:37:21,784 INFO L-rr shortest path seed 3: 999000 pairs, median adjacent 1.0 non-adjacent 4.0, verify True, build 0.4s cut 49.1s
+2026-12-08 04:37:21,868 INFO done in 165.0 s
