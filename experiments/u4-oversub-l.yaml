@@ -1,0 +1,15 @@
+# U4: LP (interpretation B) and ECMP (interpretation C) oversubscription of random
+# permutations at the paper's default point L (n=1000, d=64, p=4, h=2): paper 3.25
+# (section 9.1, worst of 100), external LP worst of 10 in [3.12, 3.30] and ECMP 10-12
+# (phase0/ext-spraypoint-flow-bypass.md 1.2, 2.4). Both graph generators, since the
+# choice is open (decisions.tsv 2026-12-07T07:28 U2 row). Matrix k of graph seed s uses
+# traffic seed (s, k). One HiGHS IPM LP is single-threaded, so workers = cores.
+experiment: u4-oversub-l
+kind: oversub
+seeds: [1, 2, 3]
+matrices: 10
+workers: 8
+lp: {solver: ipm, threads: 1}
+cases:
+  - {name: L, n: 1000, d: 64, p: 4, h: 2}
+  - {name: L-cm, n: 1000, d: 64, p: 4, h: 2, graph: configuration_model}

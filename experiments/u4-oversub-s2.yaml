@@ -1,0 +1,14 @@
+# U4: LP (interpretation B) and ECMP (interpretation C) oversubscription of random
+# permutations at S2 (n=256, d=16, p=4, h=2), where the external implementation
+# reports LP worst of 10 in [3.32, 3.48] and ECMP 9.9 (phase0/ext-spraypoint-flow-bypass.md).
+# Matrix k of graph seed s uses traffic seed (s, k). workers * lp.threads <= 8 cores.
+experiment: u4-oversub-s2
+kind: oversub
+seeds: [1, 2, 3, 4, 5]
+matrices: 10
+workers: 7
+lp: {solver: ipm, threads: 1}
+cases:
+  - {name: S2, n: 256, d: 16, p: 4, h: 2}
+  # Not a gate: the configuration-model generator (parallel edges merged, mean degree below d).
+  - {name: S2-cm, n: 256, d: 16, p: 4, h: 2, graph: configuration_model}
