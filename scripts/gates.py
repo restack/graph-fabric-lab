@@ -51,8 +51,33 @@ def u0() -> None:
          "config, seeds, commit, log")
 
 
+def pct(stat: dict) -> str:
+    return f"{100 * stat['mean']:.2f}% [{100 * stat['min']:.2f}, {100 * stat['max']:.2f}]"
+
+
+def within(stat: dict, target: float, tol: float) -> bool:
+    return abs(stat["min"] - target) <= tol and abs(stat["max"] - target) <= tol
+
+
+def u1() -> None:
+    record = newest_result("u1-topology")
+    if record is None:
+        gate("U1", "u1-topology run", False, "no result.json", "run experiments/u1-topology.yaml")
+        return
+    seeds = record["seeds"]
+    scales = record["result"]["scales"]
+    bad = [name for name, s in scales.items() if not s["all_simple_regular_connected"]]
+    gate("U1", "simple, d-regular, connected", not bad,
+         f"{len(scales)} scales x {len(seeds)} seeds, failing: {bad or 'none'}", "every scale and seed")
+    hops = scales["L"]["hop_fraction"]
+    for k, target in (("1", 0.064), ("2", 0.923), ("3", 0.012)):
+        gate("U1", f"L graph distance {k} hop", within(hops[k], target, 0.01),
+             f"{pct(hops[k])} mean [min, max], {len(seeds)} seeds", f"{100 * target:.1f}% +-1%p (external)")
+
+
 def main() -> int:
     u0()
+    u1()
     width = max(len(r[1]) for r in rows)
     for unit, name, ok, measured, target in rows:
         print(f"{unit}  {name:<{width}}  {'PASS' if ok else 'FAIL'}  measured {measured}  |  target {target}")
