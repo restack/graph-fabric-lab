@@ -15,3 +15,4 @@ models:
   rng: {tor: [1, 5], box: [1], trunk: [1, 4], panel: [1], room: [1]}
   fat_tree: {agg: [1, 4], spine: [1, 2], pod: [1]}
 figure: /tmp/rnglab-smoke/p2u2-smoke.svg
+checkpoint: /tmp/rnglab-smoke/p2u2-smoke.jsonl

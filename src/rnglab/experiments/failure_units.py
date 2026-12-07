@@ -24,9 +24,14 @@ routing, verifies it, splits the matrix into routable pairs and lost demand (dea
 failed; stranded: both ends alive, no route), and solves the LP and ECMP on the routable pairs. It
 also recounts the lost links from the unit's definition (fiber paths through the failed ports or
 ending at a failed router; links at a failed switch) and takes the min cut of a fixed pair sample.
+
+Each finished scenario is appended to `checkpoint` (JSON lines under a header of the commit and
+config). A run killed midway and restarted on the same clean commit and config solves only what is
+missing; a finished run deletes the file, since result.json then holds every record.
 """
 
 import dataclasses
+import json
 import multiprocessing
 import os
 import time
@@ -38,6 +43,7 @@ import numpy as np
 from matplotlib.figure import Figure
 
 from rnglab import fattree, oversub, shortest, shufflebox, traffic
+from rnglab.cli import _git_state, _to_json
 from rnglab.experiments import spread
 from rnglab.experiments.figure13 import PATTERN_CODE
 from rnglab.failures import fail, physical_links
@@ -69,15 +75,22 @@ def run(config: dict, log) -> dict:
         for model, ks in sizes.items():
             jobs += [(fabric, trial, model, k, twin) for k in ks for trial in config["seeds"] for twin in (False, True)]
     jobs.sort(key=lambda job: job[0] != "rng")  # RNG LPs are the long ones; start them first
-    log.info("%d scenarios in %d workers", len(jobs), config.get("workers", 1))
+    checkpoint = Path(config["checkpoint"])
+    kept = _resume(checkpoint, config)
+    pending = [job for job in jobs if job not in kept]
+    log.info("%d scenarios, %d from %s, %d to solve in %d workers", len(jobs), len(kept), checkpoint, len(pending),
+             config.get("workers", 1))
 
-    records = []
+    records = list(kept.values())
     t0 = time.perf_counter()
-    with ProcessPoolExecutor(config.get("workers", 1), mp_context=multiprocessing.get_context("spawn")) as pool:
-        futures = {pool.submit(scenario, config, *job): job for job in jobs}
-        for done, future in enumerate(as_completed(futures), start=1):
+    with (ProcessPoolExecutor(config.get("workers", 1), mp_context=multiprocessing.get_context("spawn")) as pool,
+          checkpoint.open("a") as saved):
+        futures = {pool.submit(scenario, config, *job): job for job in pending}
+        for done, future in enumerate(as_completed(futures), start=len(kept) + 1):
             rec = future.result()
             records.append(rec)
+            saved.write(json.dumps(rec, default=_to_json) + "\n")
+            saved.flush()
             log.info("[%d/%d %.0f s] %s %s%s k=%d trial %d: lost %d links (%.2f%%, expected %d), dead %.3f stranded "
                      "%.3f; LP r %.4f (%s, %.0f s, %d cols) ECMP r %.3f; verify %s; min cut median %s", done,
                      len(jobs), time.perf_counter() - t0, rec["fabric"], rec["model"],
@@ -91,6 +104,7 @@ def run(config: dict, log) -> dict:
     figure = Path(config["figure"])
     plot(table, figure)
     log.info("figure written to %s", figure.resolve())
+    checkpoint.unlink()
     walls = [r["lp"]["wall_s"] for r in records]
     return {
         "fabrics": {"rng": config["rng"], "fat_tree": config["fat_tree"]},
@@ -104,6 +118,26 @@ def run(config: dict, log) -> dict:
         "records": records,
         "figure": str(figure),
     }
+
+
+def _resume(path: Path, config: dict) -> dict:
+    """{job: record} that an unfinished run of this clean commit and config left in `path`. Anything
+    else starts the file over with a fresh header."""
+    commit, dirty = _git_state(Path.cwd())
+    header = json.dumps({"commit": commit, "config": {k: v for k, v in config.items() if k != "workers"}},
+                        default=_to_json)
+    kept = {}
+    lines = path.read_text().splitlines() if path.exists() else []
+    if not dirty and lines and lines[0] == header:
+        for line in lines[1:]:
+            try:
+                rec = json.loads(line)
+            except json.JSONDecodeError:  # the line a kill cut short
+                break
+            kept[(rec["fabric"], rec["trial"], rec["model"], rec["size"], rec["twin"])] = rec
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("".join(line + "\n" for line in [header, *(json.dumps(r, default=_to_json) for r in kept.values())]))
+    return kept
 
 
 def scenario(config: dict, fabric: str, trial: int, model: str, size: int, twin: bool) -> dict:

@@ -20,3 +20,5 @@ models:
   rng: {tor: [1, 10, 48, 96], box: [1, 5, 26, 52], trunk: [1, 19, 96, 192], panel: [1, 2], room: [1, 2]}
   fat_tree: {agg: [1, 13, 64, 128], spine: [1, 13, 64, 128], pod: [1, 4, 8]}
 figure: phase2/figures/p2u2-correlated-failures.svg
+# Records land here as scenarios finish; a killed run restarted on the same commit resumes from it.
+checkpoint: results/p2u2-correlated-failures/checkpoint.jsonl
