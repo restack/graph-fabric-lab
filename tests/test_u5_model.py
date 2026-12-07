@@ -8,7 +8,14 @@ import math
 
 import pytest
 
-from rnglab.model import design, edge_disjoint_paths, oversubscription, path_length_fractions, regime
+from rnglab.model import (
+    design,
+    edge_disjoint_paths,
+    oversubscription,
+    oversubscription_h2_approx,
+    path_length_fractions,
+    regime,
+)
 
 
 def cdf(fractions: dict[int, float]) -> list[float]:
@@ -37,6 +44,12 @@ def test_default_point_matches_figure11_model_curve():
 )
 def test_figure11_model_curve_points(n, d, p, h, reading):
     assert oversubscription(n, d, p, h).ratio == pytest.approx(reading, abs=0.03)
+
+
+@pytest.mark.parametrize(("n", "reading"), [(500, 3.16), (1000, 3.32), (2000, 3.50), (4000, 3.66)])
+def test_footnote7_matches_figure11_n_panel(n, reading):
+    # Figure 11's n panel model curve (d=64, p=4, h=2) follows footnote 7's log_d(n/p) + 2.
+    assert oversubscription_h2_approx(n, 64, 4) == pytest.approx(reading, abs=0.03)
 
 
 def test_two_hop_term_is_d_over_n():

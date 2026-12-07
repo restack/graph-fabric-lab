@@ -76,6 +76,15 @@ def oversubscription(n: int, d: int, p: float, h: int) -> Oversubscription:
     return Oversubscription(mu2, mu3, mu4, mu5)
 
 
+def oversubscription_h2_approx(n: int, d: int, p: float) -> float:
+    """Footnote 7 (p.8): for h = 2, log_d(n/p) + 2 approximates Model 7.3.
+
+    It meets Figure 11's n panel model curve within 0.008 at all seven readings, where Model 7.3
+    misses by up to 0.14 (crosscheck E8); the d and p panels follow Model 7.3 instead.
+    """
+    return math.log(n / p, d) + 2
+
+
 def regime(n: int, d: int, p: int, h: int, *, factor: float = 10.0) -> dict[str, bool]:
     """Section 7's validity conditions, l = 1, reading "a << b" as factor * a <= b.
 

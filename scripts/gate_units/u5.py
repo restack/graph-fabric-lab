@@ -35,8 +35,12 @@ def _figure11(gate, newest_result, notes) -> None:
         worst = max(diffs, key=lambda x: abs(diffs[x]))
         detail = f"max |model - reading| {abs(diffs[worst]):.3f} at {panel}={worst}, {len(diffs)} points"
         if panel == "n":
-            notes.append(f"U5 Figure 11 n panel (E8, not a gate): {detail}; model - reading "
-                         + ", ".join(f"{x}: {d:+.3f}" for x, d in diffs.items()))
+            approx = {row["x"]: row["footnote7"] for row in result["panels"]["n"]}
+            worst_approx = max(abs(approx[x] - y) for x, y in readings.items())
+            notes.append(f"U5 Figure 11 n panel (E8, not a gate): Model 7.3 {detail}; model - reading "
+                         + ", ".join(f"{x}: {d:+.3f}" for x, d in diffs.items())
+                         + f". Footnote 7's log_d(n/p) + 2 is within {worst_approx:.3f} of all {len(readings)} "
+                         "readings, so the n panel plots that approximation, not Model 7.3")
         else:
             gate("U5", f"Figure 11 {panel} panel model curve", abs(diffs[worst]) <= 0.03, detail,
                  "+-0.03 of each reading")

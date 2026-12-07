@@ -6,10 +6,10 @@ from pathlib import Path
 import matplotlib
 from matplotlib.figure import Figure
 
-from rnglab.model import oversubscription
+from rnglab.model import oversubscription, oversubscription_h2_approx
 
 # Figure 11 model curves (p.11) read at +-0.03, phase0/paper-unknowns.md section 10.
-# The n panel's curve does not follow the section 7.3 formula (crosscheck E8).
+# The n panel's curve is footnote 7's approximation, not Model 7.3 (crosscheck E8).
 FIGURE11_MODEL_READINGS = {
     "n": {500: 3.16, 750: 3.26, 1000: 3.32, 1500: 3.43, 2000: 3.50, 3000: 3.60, 4000: 3.66},
     "d": {20: 4.03, 24: 3.78, 32: 3.53, 48: 3.37, 64: 3.27, 80: 3.19, 96: 3.12},
@@ -27,9 +27,11 @@ def run(config: dict, log) -> dict:
     for name, xs in config["panels"].items():
         rows = []
         for x in xs:
-            terms = oversubscription(**{**default, name: x})
+            args = {**default, name: x}
+            terms = oversubscription(**args)
+            approx = oversubscription_h2_approx(args["n"], args["d"], args["p"]) if args["h"] == 2 else None
             rows.append({"x": x, "ratio": terms.ratio, "mu2": terms.mu2, "mu3": terms.mu3,
-                         "mu4": terms.mu4, "mu5": terms.mu5})
+                         "mu4": terms.mu4, "mu5": terms.mu5, "footnote7": approx})
         panels[name] = rows
         log.info("panel %s: %s", name, [(r["x"], round(r["ratio"], 3)) for r in rows])
     figure = Path(config["figure"])
@@ -46,13 +48,16 @@ def _plot(panels: dict, path: Path) -> None:
     for ax, (name, rows) in zip(axes, panels.items()):
         ax.plot([r["x"] for r in rows], [r["ratio"] for r in rows], color="#257de0", lw=2,
                 marker="o", ms=3, label="Model 7.3 (this code)")
+        if name == "n":
+            ax.plot([r["x"] for r in rows], [r["footnote7"] for r in rows], color="#666666", lw=1.2,
+                    ls="--", label="footnote 7: log_d(n/p) + 2")
         readings = FIGURE11_MODEL_READINGS[name]
         ax.plot(list(readings), list(readings.values()), ls="none", marker="o", ms=8, mfc="none",
                 mec="#191919", mew=1.2, label="paper model curve, read")
         if name in ("p", "h"):
             ax.set_xscale("log", base=2)
             ax.set_xticks([r["x"] for r in rows], [str(r["x"]) for r in rows])
-        ax.set_xlabel({"n": "n (E8: curve and formula differ)", "d": "d", "p": "p", "h": "h"}[name])
+        ax.set_xlabel(name)
         ax.grid(color="#e6e6e6", lw=0.8)
         ax.tick_params(colors="#666666")
         for side in ("top", "right"):
