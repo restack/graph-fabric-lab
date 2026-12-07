@@ -1,0 +1,9 @@
+2026-12-07 16:50:07,267 INFO experiment u7-path-length kind path_length seeds [1, 2, 3]
+2026-12-07 16:50:07,267 INFO git commit 72c5d8eacb6ae8c5f8417f160a52126d8ccaa404
+2026-12-07 16:50:12,417 INFO L-p16-shufflebox default seed 1: build 2.18s verify 2.36s ok=True levels {'WP0': 62.0, 'WP1': 862.2, 'IR': 74.9, 'OR': 0.0} lengths [0.0, 0.1, 6.1, 86.31, 7.48]
+2026-12-07 16:50:17,154 INFO L-p16-shufflebox default seed 2: build 2.21s verify 2.28s ok=True levels {'WP0': 62.0, 'WP1': 862.5, 'IR': 74.5, 'OR': 0.0} lengths [0.0, 0.1, 6.11, 86.34, 7.44]
+2026-12-07 16:50:21,852 INFO L-p16-shufflebox default seed 3: build 2.19s verify 2.26s ok=True levels {'WP0': 61.9, 'WP1': 862.2, 'IR': 74.9, 'OR': 0.0} lengths [0.0, 0.1, 6.1, 86.32, 7.48]
+2026-12-07 16:50:26,694 INFO L-p2-shufflebox default seed 1: build 2.33s verify 2.30s ok=True levels {'WP0': 62.0, 'WP1': 123.9, 'IR': 812.9, 'OR': 0.2} lengths [0.0, 0.1, 6.1, 12.41, 81.36, 0.02]
+2026-12-07 16:50:30,568 INFO L-p2-shufflebox default seed 2: build 1.90s verify 1.79s ok=True levels {'WP0': 62.0, 'WP1': 124.0, 'IR': 812.7, 'OR': 0.2} lengths [0.0, 0.1, 6.11, 12.42, 81.35, 0.02]
+2026-12-07 16:50:34,467 INFO L-p2-shufflebox default seed 3: build 1.90s verify 1.79s ok=True levels {'WP0': 61.9, 'WP1': 123.9, 'IR': 813.0, 'OR': 0.2} lengths [0.0, 0.1, 6.1, 12.41, 81.37, 0.02]
+2026-12-07 16:50:34,468 INFO done in 26.9 s
