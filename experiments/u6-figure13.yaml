@@ -1,0 +1,19 @@
+# U6: Figure 13 analogue, LP and ECMP oversubscription per traffic pattern against active
+# fraction f, RNG vs fat tree, both designed for a worst-case 3:1 (paper section 9.3, p.11-12).
+# Reduced scale: 32-port switches and 3072 servers, the one 32-port size where the fat tree's
+# switch counts are whole (costs.fat_tree: 192 ToRs + 128 aggregation + 32 spine) and the
+# section 7.4 RNG design keeps d = P/2, so both fabrics have 192 ToRs of capacity 16
+# (model.design: n=192, d=16, p_min=10, h=2; RNG saves 45.45%, the paper's 45%).
+# Per graph seed s the traffic seed is (s, pattern code, round(1000 f), k), shared by both
+# fabrics. PDLP at KKT tolerance 1e-5 solved every probed LP here in under a minute.
+experiment: u6-figure13
+kind: figure13
+seeds: [1, 2, 3]
+matrices: 5
+workers: 16
+fat_tree: {ports: 32, oversub: 3, pods: 8}
+rng: {n: 192, d: 16, p: 10, h: 2, graph: random_regular}
+patterns: [clique, hubs, matchings]
+f: [0.02, 0.05, 0.075, 0.1, 0.125, 0.15, 0.175, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1}
+figure: phase1/figures/u6-figure13.svg
