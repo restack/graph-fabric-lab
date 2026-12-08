@@ -1,10 +1,9 @@
-% Bibliographic details come from phase0/related-work.md (sections 2 and 3) and
-% phase0/talk-and-press.md (section 1). Entries there marked "partial" are flagged in a note.
-% First names are left out where the survey recorded only surnames.
+% Every entry was checked against the publisher, arXiv or project page on 2026-12-09.
+% The source of each entry is listed under "Bibliography" in CLAIMS.md.
 
 @misc{rng2026,
   title  = {{RNG}: Flat Datacenter Networks at Scale},
-  author = {Bernardi, Giacomo and Mahajan, Ratul and Seshadhri, C. and others},
+  author = {Bernardi, Giacomo and Mahajan, Ratul and Seshadhri, C. and Carlesso, Enrico and Joseph, Chinchu Merine and Kumar, Saurabh and Manikonda, Pavan and Popa, Luiza and Ram, Randy and Robinson, Steven and Tennent, Elizabeth},
   year   = {2026},
   eprint = {2604.15261},
   archivePrefix = {arXiv},
@@ -16,26 +15,30 @@
   title  = {{RNG}: Flat Datacenter Networks at Scale},
   author = {Mahajan, Ratul},
   year   = {2026},
-  howpublished = {Talk at NANOG 98, Miami, October 2026. \url{https://www.youtube.com/watch?v=AVKZmklWsAQ}}
+  howpublished = {Talk at NANOG 98, Miami, October 2026. Video posted 30 October 2026},
+  url    = {https://www.youtube.com/watch?v=AVKZmklWsAQ}
 }
 
 @misc{rngblog2026,
   title  = {How flat is replacing fat in {AWS} data center networks},
-  author = {Bernardi and Mahajan and Comandur},
+  author = {Bernardi, Giacomo and Mahajan, Ratul and Comandur, Seshadhri},
   year   = {2026},
-  howpublished = {Amazon Science blog, 28 May 2026. \url{https://www.amazon.science/blog/how-flat-is-replacing-fat-in-aws-data-center-networks}}
+  howpublished = {Amazon Science blog, 28 May 2026},
+  url    = {https://www.amazon.science/blog/how-flat-is-replacing-fat-in-aws-data-center-networks}
 }
 
 @inproceedings{jellyfish2012,
   title     = {Jellyfish: Networking Data Centers Randomly},
-  author    = {Singla and Hong and Popa and Godfrey},
+  author    = {Singla, Ankit and Hong, Chi-Yao and Popa, Lucian and Godfrey, P. Brighten},
   booktitle = {9th USENIX Symposium on Networked Systems Design and Implementation (NSDI)},
-  year      = {2012}
+  pages     = {225--238},
+  year      = {2012},
+  url       = {https://www.usenix.org/conference/nsdi12/technical-sessions/presentation/singla}
 }
 
 @inproceedings{xpander2016,
   title     = {Xpander: Towards Optimal-Performance Datacenters},
-  author    = {Valadarsky and Shahaf and Dinitz and Schapira},
+  author    = {Valadarsky, Asaf and Shahaf, Gal and Dinitz, Michael and Schapira, Michael},
   booktitle = {Proceedings of the 12th International Conference on emerging Networking EXperiments and Technologies (CoNEXT)},
   pages     = {205--219},
   year      = {2016},
@@ -44,7 +47,7 @@
 
 @inproceedings{kassing2017,
   title     = {Beyond fat-trees without antennae, mirrors, and disco-balls},
-  author    = {Kassing and Valadarsky and Shahaf and Schapira and Singla},
+  author    = {Kassing, Simon and Valadarsky, Asaf and Shahaf, Gal and Schapira, Michael and Singla, Ankit},
   booktitle = {Proceedings of ACM SIGCOMM},
   pages     = {281--294},
   year      = {2017},
@@ -53,30 +56,34 @@
 
 @misc{harsh2018,
   title  = {Expander Datacenters: From Theory to Practice},
-  author = {Harsh and Jyothi and Singh and Godfrey},
+  author = {Harsh, Vipul and Jyothi, Sangeetha Abdu and Singh, Inderdeep and Godfrey, P. Brighten},
   year   = {2018},
   eprint = {1811.00212},
-  archivePrefix = {arXiv}
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.NI}
 }
 
 @inproceedings{spineless2020,
   title     = {Spineless Data Centers},
-  author    = {Harsh and Jyothi and Godfrey},
+  author    = {Harsh, Vipul and Jyothi, Sangeetha Abdu and Godfrey, P. Brighten},
   booktitle = {Proceedings of the 19th ACM Workshop on Hot Topics in Networks (HotNets)},
+  pages     = {67--73},
   year      = {2020},
   doi       = {10.1145/3422604.3425945}
 }
 
 @inproceedings{starfish2026,
   title     = {Starfish: A Topology-Routing Co-Design for Small-Scale Data Centers},
-  author    = {Zhou and Harsh and Jyothi and Apostolaki and Godfrey},
+  author    = {Zhou, Anchengcheng and Harsh, Vipul and Jyothi, Sangeetha Abdu and Apostolaki, Maria and Godfrey, Brighten},
   booktitle = {23rd USENIX Symposium on Networked Systems Design and Implementation (NSDI)},
-  year      = {2026}
+  pages     = {1571--1589},
+  year      = {2026},
+  url       = {https://www.usenix.org/conference/nsdi26/presentation/zhou-starfish}
 }
 
 @inproceedings{namyar2021,
   title     = {A Throughput-Centric View of the Performance of Datacenter Topologies},
-  author    = {Namyar and Supittayapornpong and Zhang, M. and Yu, M. and Govindan},
+  author    = {Namyar, Pooria and Supittayapornpong, Sucha and Zhang, Mingyang and Yu, Minlan and Govindan, Ramesh},
   booktitle = {Proceedings of ACM SIGCOMM},
   pages     = {349--369},
   year      = {2021},
@@ -85,39 +92,43 @@
 
 @inproceedings{topoopt2023,
   title     = {{TopoOpt}: Co-optimizing Network Topology and Parallelization Strategy for Distributed Training Jobs},
-  author    = {Wang, W. and Khazraee and Zhong and Ghobadi and Jia and Mudigere and Zhang, Y. and Kewitsch},
+  author    = {Wang, Weiyang and Khazraee, Moein and Zhong, Zhizhen and Ghobadi, Manya and Jia, Zhihao and Mudigere, Dheevatsa and Zhang, Ying and Kewitsch, Anthony},
   booktitle = {20th USENIX Symposium on Networked Systems Design and Implementation (NSDI)},
+  pages     = {739--767},
   year      = {2023},
-  note      = {arXiv:2202.00433}
+  url       = {https://www.usenix.org/conference/nsdi23/presentation/wang-weiyang}
 }
 
 @misc{acos2026,
   title  = {{ACOS}: Arrays of Cheap Optical Switches},
-  author = {Amir and Cohen and Krebs and Silberstein},
+  author = {Amir, Daniel and Cohen, Ori and Krebs, Jakob and Silberstein, Mark},
   year   = {2026},
   eprint = {2602.17449},
-  archivePrefix = {arXiv}
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.NI}
 }
 
 @misc{mox2026,
   title  = {{MoX}: Efficient {MoE} Routing on Direct-Connect Topologies},
-  author = {Cohen and Krebs and Amir and Silberstein},
+  author = {Cohen, Ori and Krebs, Jakob and Amir, Daniel and Silberstein, Mark},
   year   = {2026},
   eprint = {2607.20220},
-  archivePrefix = {arXiv}
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.NI}
 }
 
 @misc{mose2026,
   title  = {{MoSE}: Mode-Switching Expander for Mixed {LLM} Training and Inference},
-  author = {Yang, F. and Zhou, Y. and Wang, B. and Zhou, Z. and Li, J.},
+  author = {Yang, Fan and Zhou, Ying and Wang, Binglei and Zhou, Zhenjie and Li, Jialong},
   year   = {2026},
   eprint = {2609.39138},
-  archivePrefix = {arXiv}
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.NI}
 }
 
 @inproceedings{meta2024,
   title     = {{RDMA} over {E}thernet for Distributed Training at {M}eta Scale},
-  author    = {Gangidi and others},
+  author    = {Gangidi, Adithya and Miao, Rui and Zheng, Shengbao and Bondu, Sai Jayesh and Goes, Guilherme and Morsy, Hany and Puri, Rohit and Riftadi, Mohammad and Shetty, Ashmitha Jeevaraj and Yang, Jingyi and Zhang, Shuqiang and Fernandez, Mikel Jimenez and Gandham, Shashidhar and Zeng, Hongyi},
   booktitle = {Proceedings of ACM SIGCOMM},
   pages     = {57--70},
   year      = {2024},
@@ -126,7 +137,7 @@
 
 @inproceedings{hpn2024,
   title     = {{Alibaba HPN}: A Data Center Network for Large Language Model Training},
-  author    = {Qian and others},
+  author    = {Qian, Kun and Xi, Yongqing and Cao, Jiamin and Gao, Jiaqi and Xu, Yichi and Guan, Yu and Fu, Binzhang and Shi, Xuemei and Zhu, Fangbo and Miao, Rui and Wang, Chao and Wang, Peng and Zhang, Pengcheng and Zeng, Xianlong and Ruan, Eddie and Yao, Zhiping and Zhai, Ennan and Cai, Dennis},
   booktitle = {Proceedings of ACM SIGCOMM},
   pages     = {691--706},
   year      = {2024},
@@ -135,46 +146,99 @@
 
 @inproceedings{railonly2024,
   title     = {Rail-only: A Low-Cost High-Performance Network for Training {LLMs} with Trillion Parameters},
-  author    = {Wang, W. and Ghobadi and Shakeri and Zhang, Y. and Hasani},
-  booktitle = {IEEE Symposium on High-Performance Interconnects (HotI)},
+  author    = {Wang, Weiyang and Ghobadi, Manya and Shakeri, Kayvon and Zhang, Ying and Hasani, Naader},
+  booktitle = {IEEE Symposium on High-Performance Interconnects (HOTI)},
+  pages     = {1--10},
   year      = {2024},
-  doi       = {10.1109/hoti63208.2024.00013},
-  note      = {arXiv:2307.12169}
+  doi       = {10.1109/hoti63208.2024.00013}
 }
 
 @inproceedings{zhao2025,
   title     = {Efficient Direct-Connect Topologies for Collective Communications},
-  author    = {Zhao, L. and Pal and Chugh and Wang, W. and Fantl and Basu and Khoury and Krishnamurthy},
+  author    = {Zhao, Liangyu and Pal, Siddharth and Chugh, Tapan and Wang, Weiyang and Fantl, Jason and Basu, Prithwish and Khoury, Joud and Krishnamurthy, Arvind},
   booktitle = {22nd USENIX Symposium on Networked Systems Design and Implementation (NSDI)},
+  pages     = {705--737},
   year      = {2025},
-  note      = {arXiv:2202.03356}
+  url       = {https://www.usenix.org/conference/nsdi25/presentation/zhao-liangyu}
 }
 
 @misc{cohen2025routing,
   title  = {Routing for Large {ML} Models},
-  author = {Cohen and Yallouz and Schapira and Belkar and Mizrahi},
+  author = {Cohen, Ofir and Yallouz, Jose and Schapira, Michael and Belkar, Shahar and Mizrahi, Tal},
   year   = {2025},
   eprint = {2503.05324},
-  archivePrefix = {arXiv}
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.NI}
 }
 
 @misc{uec2025,
-  title  = {Ultra {E}thernet Specification 1.0},
+  title  = {Ultra {E}thernet Specification v1.0},
   author = {{Ultra Ethernet Consortium}},
   year   = {2025},
-  note   = {June 2025}
+  howpublished = {11 June 2025},
+  url    = {https://ultraethernet.org/wp-content/uploads/sites/20/2025/06/UE-Specification-6.11.25.pdf}
+}
+
+@misc{ue2025overview,
+  title  = {Ultra {E}thernet's Design Principles and Architectural Innovations},
+  author = {Hoefler, Torsten and Schramm, Karen and Spada, Eric and Underwood, Keith and Alexander, Cedell and Alverson, Bob and Bottorff, Paul and Caulfield, Adrian and Handley, Mark and Huang, Cathy and Raiciu, Costin and Kabbani, Abdul and Opsasnick, Eugene and Pan, Rong and Ran, Adee and Sohan, Rip},
+  year   = {2025},
+  eprint = {2508.08906},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.NI}
+}
+
+@inproceedings{reps2026,
+  title     = {{REPS}: Recycled Entropy Packet Spraying for Adaptive Load Balancing and Failure Mitigation},
+  author    = {Bonato, Tommaso and Kabbani, Abdul and Ghalayini, Ahmad and Papamichael, Michael and Dohadwala, Mohammad and Gianinazzi, Lukas and Khalilov, Mikhail and Achermann, Elias and De Sensi, Daniele and Hoefler, Torsten},
+  booktitle = {Proceedings of the 21st European Conference on Computer Systems (EuroSys)},
+  pages     = {225--246},
+  year      = {2026},
+  doi       = {10.1145/3767295.3769320}
 }
 
 @misc{uethtsim,
   title  = {uet-htsim},
   author = {{Ultra Ethernet Consortium}},
   year   = {2026},
-  howpublished = {\url{https://github.com/ultraethernet/uet-htsim}, commit 65ea315b25725df9791a5b93b61cbd6938cba0a8 (11 February 2026)}
+  howpublished = {GitHub repository, commit 65ea315b25725df9791a5b93b61cbd6938cba0a8 (11 February 2026)},
+  url    = {https://github.com/ultraethernet/uet-htsim}
+}
+
+@article{highs2018,
+  title   = {Parallelizing the dual revised simplex method},
+  author  = {Huangfu, Qi and Hall, J. A. J.},
+  journal = {Mathematical Programming Computation},
+  volume  = {10},
+  number  = {1},
+  pages   = {119--142},
+  year    = {2018},
+  doi     = {10.1007/s12532-017-0130-5}
+}
+
+@inproceedings{pdlp2021,
+  title     = {Practical Large-Scale Linear Programming using Primal-Dual Hybrid Gradient},
+  author    = {Applegate, David and D{\'\i}az, Mateo and Hinder, Oliver and Lu, Haihao and Lubin, Miles and O'Donoghue, Brendan and Schudy, Warren},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  volume    = {34},
+  pages     = {20243--20257},
+  year      = {2021},
+  url       = {https://proceedings.neurips.cc/paper/2021/hash/a8fbbd3b11424ce032ba813493d95ad7-Abstract.html}
+}
+
+@misc{cupdlpc2023,
+  title  = {{cuPDLP-C}: A Strengthened Implementation of {cuPDLP} for Linear Programming by {C} language},
+  author = {Lu, Haihao and Yang, Jinwen and Hu, Haodong and Huangfu, Qi and Liu, Jinsong and Liu, Tianhao and Ye, Yinyu and Zhang, Chuwen and Ge, Dongdong},
+  year   = {2023},
+  eprint = {2312.14832},
+  archivePrefix = {arXiv},
+  primaryClass  = {math.OC}
 }
 
 @misc{ietfbench2026,
   title  = {Benchmarking Methodology for {AI} Training Network Fabrics},
-  author = {Calabria and Pignataro and Wu, Q. and Fioccola},
+  author = {Calabria, Fernando and Pignataro, Carlos and Wu, Qin and Fioccola, Giuseppe},
   year   = {2026},
-  howpublished = {IETF Internet-Draft draft-calabria-bmwg-ai-fabric-training-bench-01, 21 April 2026}
+  howpublished = {IETF Internet-Draft draft-calabria-bmwg-ai-fabric-training-bench-01, 21 April 2026},
+  url    = {https://datatracker.ietf.org/doc/draft-calabria-bmwg-ai-fabric-training-bench/01/}
 }

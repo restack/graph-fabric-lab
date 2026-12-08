@@ -1,6 +1,6 @@
 # Claims ledger
 
-Open bibliography items: most `refs.bib` entries carry surnames only, as recorded in `phase0/related-work.md`; the UEC 1.0 specification entry is marked "partial" there (rw:159); REPS and NSCC have no paper citation because the survey verified none.
+Every `refs.bib` entry was checked against its publisher, arXiv or project page on 2026-12-09. The sources are listed under "Bibliography" at the end of this file.
 
 Every number and factual claim in `main.tex` and `sections/*.tex`, with its source. Paths are relative to the repository root. A line number points into the file as of main `16b6311`. A result key reads `results/<experiment>/<run>/result.json` → `result.<key path>`, with `[...]` selecting a list entry by its fields. Claims tagged "inference" are written as inferences in the text.
 
@@ -249,3 +249,39 @@ The abstract repeats claims from sections 1, 4, 5, 6, 7 and 8. Their sources are
 ## 11 Conclusion
 
 Restates claims 5.4, 5.7, 8.11 and 8.15. No new numbers.
+
+## Bibliography
+
+Checked on 2026-12-09. "Crossref" is `api.crossref.org/works/<doi>`, which returns the publisher's record. "arXiv" is the arXiv API record (`export.arxiv.org/api/query?id_list=<id>`). "USENIX" is the paper's page on usenix.org, its `citation_*` meta tags and author line. DBLP's search API returned HTTP 202 with no body, so no entry relies on DBLP.
+
+| Key | Verified fields | Source |
+|---|---|---|
+| rng2026 | 11 authors, title, v3 of 21 May 2026, cs.NI | arXiv 2604.15261 |
+| rngtalk2026 | title, speaker, NANOG channel, posted 30 Oct 2026 | YouTube page and oEmbed for `AVKZmklWsAQ`; "NANOG 98, Miami, Oct 2026" from the title slide (`phase0/talk-and-press.md`:21), since nanog.org returns 403 |
+| rngblog2026 | authors, title, 28 May 2026 | amazon.science post, JSON-LD `author` and `datePublished`. Listed in `refs.bib` but cited nowhere, so it does not print |
+| jellyfish2012 | authors, NSDI 12, pp. 225–238 | USENIX nsdi12/technical-sessions/presentation/singla |
+| xpander2016 | authors, CoNEXT '16, pp. 205–219 | Crossref 10.1145/2999572.2999580 |
+| kassing2017 | authors, SIGCOMM '17, pp. 281–294 | Crossref 10.1145/3098822.3098836 |
+| harsh2018 | authors, cs.NI | arXiv 1811.00212. No venue found |
+| spineless2020 | authors, HotNets '20, pp. 67–73 | Crossref 10.1145/3422604.3425945 |
+| starfish2026 | five authors, NSDI 26, pp. 1571–1589 | USENIX nsdi26/presentation/zhou-starfish. The meta tags list four authors; the page's author line adds Brighten Godfrey, written as shown there |
+| namyar2021 | authors, SIGCOMM '21, pp. 349–369 | Crossref 10.1145/3452296.3472913 |
+| topoopt2023 | authors, NSDI 23, pp. 739–767 | USENIX nsdi23/presentation/wang-weiyang |
+| acos2026 | authors, cs.NI | arXiv 2602.17449 |
+| mox2026 | authors, cs.NI | arXiv 2607.20220 |
+| mose2026 | authors, cs.NI | arXiv 2609.39138 |
+| meta2024 | 14 authors, SIGCOMM '24, pp. 57–70 | Crossref 10.1145/3651890.3672233 |
+| hpn2024 | 18 authors, SIGCOMM '24, pp. 691–706 | Crossref 10.1145/3651890.3672265 |
+| railonly2024 | authors, HOTI 2024, pp. 1–10 | Crossref 10.1109/hoti63208.2024.00013 (also arXiv 2307.12169) |
+| zhao2025 | authors, NSDI 25, pp. 705–737 | USENIX nsdi25/presentation/zhao-liangyu |
+| cohen2025routing | authors | PDF of arXiv 2503.05324v1. The arXiv API merges two names ("Jose Yallouz Michael Schapira"); the PDF lists them separately |
+| uec2025 | title, version 1.0, 11 June 2025, PDF URL | ultraethernet.org/specification-history ("1.0, June 11, 2025, Initial public release") and the PDF's title page. NSCC is §3.6.13 of this version |
+| ue2025overview (added) | 16 authors, cs.NI; describes NSCC in §3.3.1 | arXiv 2508.08906 and its HTML full text |
+| reps2026 (added) | 10 authors, EuroSys '26, pp. 225–246 | Crossref 10.1145/3767295.3769320; arXiv 2407.21625 journal_ref agrees |
+| uethtsim | repository, commit 65ea315 dated 11 Feb 2026 | GitHub API `repos/ultraethernet/uet-htsim/commits/65ea315b…`. Its README names no paper for htsim itself, so htsim has no separate entry |
+| highs2018 (added) | authors, Math. Prog. Comp. 10(1), pp. 119–142, 2018 | Crossref 10.1007/s12532-017-0130-5; HiGHS docs name this article as the one to cite. "Qi" from highs.dev ("developed by Qi Huangfu"); Hall stays "J. A. J.", as the publisher prints it |
+| pdlp2021 (added) | 7 authors, NeurIPS 34, pp. 20243–20257 | proceedings.neurips.cc abstract page meta tags; arXiv 2106.04756 |
+| cupdlpc2023 (added) | 9 authors, math.OC | arXiv 2312.14832. HiGHS docs (ergo-code.github.io/HiGHS/dev/solvers): option `solver = "pdlp"` runs cuPDLP-C, and the installed highspy 1.16.1 lists the same option values |
+| ietfbench2026 | authors, -01 dated 21 April 2026 | IETF datatracker page and bibtex for -01, and the -01 text header. The draft has since been replaced by draft-calabria-bpm-ai-fabric-training-bench |
+
+Not verified, so left out: the NANOG 98 talk date within October (nanog.org blocked); publisher addresses, which `ACM-Reference-Format` warns about for 13 proceedings entries; a venue for harsh2018, acos2026, mox2026, mose2026, cohen2025routing, ue2025overview and cupdlpc2023, which have arXiv records only.

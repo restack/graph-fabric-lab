@@ -1,11 +1,11 @@
 \section{Cost at 1:1}\label{sec:cost}
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
-\includegraphics[width=0.64\textwidth]{figures/fig2-switches.pdf}
+\includegraphics[width=\columnwidth]{figures/fig2-switches.pdf}
 \caption{Switches of the smallest RNG that the LP confirms as 1:1, divided by the switches of a rail-optimized fat tree with the same GPUs. Filled markers search $h \in \{2,4\}$, open markers $h=2$ only. Below 1.0 the RNG is cheaper. The dashed line is the paper's 45\% saving at 3:1.}
 \label{fig:switches}
-\end{figure*}
+\end{figure}
 
 For each port count $P \in \{64, 128\}$, GPU count and NIC attachment, we searched for the fewest ToRs $n$ that make a 1:1 RNG (\S\ref{sec:method}). Servers spread evenly over the ToRs, and every ToR gets $d = \min(P - c_{\max}, n-1)$ fabric links, where $c_{\max}$ is the largest NIC count on a ToR. Each candidate was solved for $h \in \{2,4\}$, with $p$ set to the smallest value Model~7.3 accepts and to $d$. A bisection found the first passing $n$, and we confirmed that the next smaller size fails (418 LPs). Table~\ref{tab:cost} and Figure~\ref{fig:switches} show the answers.
 
