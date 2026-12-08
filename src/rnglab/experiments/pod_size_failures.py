@@ -150,8 +150,8 @@ def _sweep(config: dict, t: int, trial: int) -> list[dict]:
 
 
 def pod_cut(topo, tr) -> dict:
-    """`results/p2u1-limiter/limiter.py` pod_cut, plus the intra-pod pair cut (module docstring) and
-    the worst pod's surviving uplink share."""
+    """`results/p2u1-limiter/limiter.py` pod_cut, plus the intra-pod pair cut (module docstring), the
+    worst pod's surviving uplink share, and how many pods carry the largest cross-pod demand."""
     m = topo.meta["base"] if topo.meta["generator"] == "fail" else topo.meta
     tors, per_pod, aggs = m["tor"], m["tors_per_pod"], m["aggregation"]
     pods = tors // per_pod
@@ -162,6 +162,8 @@ def pod_cut(topo, tr) -> dict:
     up = (topo.arc_src >= tors) & (topo.arc_src < tors + aggs) & (topo.nbr >= tors + aggs)
     pod_links = np.bincount(pod_of[topo.arc_src[up]], weights=topo.arc_capacity[up], minlength=pods)
     cross = pod_of[tr.src] != pod_of[tr.dst]
+    demand = np.maximum(np.bincount(pod_of[tr.src[cross]], weights=want[cross], minlength=pods),
+                        np.bincount(pod_of[tr.dst[cross]], weights=want[cross], minlength=pods))
     out = np.bincount(pod_of[tr.src[cross]], weights=want[cross], minlength=pods) / pod_links
     into = np.bincount(pod_of[tr.dst[cross]], weights=want[cross], minlength=pods) / pod_links
     links = topo.link_degree[:tors]
@@ -174,7 +176,8 @@ def pod_cut(topo, tr) -> dict:
     paths = np.minimum(shared[tr.src[same]], shared[tr.dst[same]]).sum(axis=1)
     pool = m["aggregation_per_pod"] * (m["ports"] - m["ports"] * m["oversub"] // (m["oversub"] + 1))
     return {"pod": float(max(out.max(), into.max())), "tor": float(tor),
-            "pair": float((want[same] / paths).max(initial=0)), "worst_pod_share": float(pod_links.min() / pool)}
+            "pair": float((want[same] / paths).max(initial=0)), "worst_pod_share": float(pod_links.min() / pool),
+            "pods_at_max_demand": int((demand > demand.max() * (1 - 1e-12)).sum())}
 
 
 def _normalize(states: list[dict]) -> None:
@@ -188,7 +191,8 @@ def _curve(states: list[dict], t: int, xs: list[float]) -> list[dict]:
     for x in xs:
         here = [s for s in states if s["tors_per_pod"] == t and s["x"] == x]
         points.append({"x": x, "trials": len(here), **{k: spread([s[k] for s in here])
-                                                        for k in ("failed_fraction", "r", "a", "worst_pod_share")}})
+                                                        for k in ("failed_fraction", "r", "a", "worst_pod_share",
+                                                                  "pods_at_max_demand")}})
     return points
 
 
@@ -218,7 +222,7 @@ def fit_pool(config: dict) -> dict:
     worst = np.array([np.abs(gaps(n)).max() for n in grid])
     best = int(grid[worst.argmin()])
     last = optimize.brentq(lambda n: pool_model(n, total / n, SLIDE_X[-1]) - slide[-1], 32, 1024)
-    per_tor = config["ports"] // 2 // config["oversub"]
+    per_tor = config["ports"] / 2 / config["oversub"]  # 64 / 3 at 128 ports, 3:1
     return {"minimax_pool": best, "minimax_gap": float(worst.min()), "minimax_tors_per_pod": best / per_tor,
             "pool_at_last_x": float(last), "tors_per_pod_at_last_x": float(last) / per_tor,
             "uplinks_per_tor": per_tor}
