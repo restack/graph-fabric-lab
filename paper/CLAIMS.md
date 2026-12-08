@@ -186,7 +186,7 @@ The abstract repeats claims from sections 1, 2, 4, 5, 6, 7 and 8. Their sources 
 | 7.7 | Table 4 values (every cell) | P3:62–68; `results/p3u4-transport/20261208T052445Z-c4f3b90/result.json` → `result.summary[design,fabric,workload,mode].completion.t_over_nic.mean` |
 | 7.8 | QP 1: both 2–6× NIC bound; RNG/tree 1.12–1.21 | P3:70 |
 | 7.9 | Ring: hash puts 5–6 connections on one link | u4:157 |
-| 7.10 | Tree under spray 1.01–1.12; RNG oblivious near ECMP (2.75 vs 2.92, 1.83 vs 1.76); ratio 1.22–2.45 under oblivious | u4:158 |
+| 7.10 | Tree under spray 1.01–1.12 (abstract and contribution 4: "within 12% of its NIC bound"); RNG oblivious near ECMP (2.75 vs 2.92, 1.83 vs 1.76); ratio 1.22–2.45 under oblivious | u4:158 |
 | 7.11 | Mechanism: even split vs uneven LP shares (inference) | P3:71 |
 | 7.12 | Sparse ring max/mean link load: RNG oblivious 2.68, tree 1.25–1.28 | P3:71 |
 | 7.13 | REPS 2.12 on sparse ring closes 41% toward LP; 1.08 on dense all-to-all | u4:159, u4:171 |
