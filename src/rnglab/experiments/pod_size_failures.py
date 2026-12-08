@@ -9,7 +9,11 @@ the pod size on one fabric, 960 ToRs at 128 ports and 3:1, every `tors_per_pod` 
 - failures: `link_failures.failed_links` with P2-U1's seeds (fabric code fat_tree for every
   size), nested per trial. Every size has the same link count and order of tiers, so the trials
   share their random positions across sizes (common random numbers);
-- r: the pod cut bound, max(pod cut, ToR cut), on the failed graph, no routing;
+- r: a cut bound on the failed graph, no LP: the largest of the pod cut, the ToR cut and the
+  intra-pod pair cut. Shortest-path routing sends a pair inside one pod only through aggregation
+  switches both ToRs still reach, so that pair's demand over its shared ToR-aggregation links
+  bounds r too. With single ToR-aggregation links (96 ToRs per pod) it can exceed the pod cut;
+  the first run, which left it out, missed the LP by 5.5% on one state (.audit/p2u1b.tsv);
 - normalization (a): r / (r0 / (1 - x)), r0 the same size's bound with no failure and x the
   realized failed fraction;
 - check: the U1 pipeline (`link_failures._one`: shortest-path rebuild, verify, PDLP LP) on a few
@@ -91,7 +95,9 @@ def run(config: dict, log) -> dict:
     _plot(curves, model, sizes, u1, config, figure)
     return {"fractions": xs, "trials": config["trials"], "sizes": sizes, "curves": curves, "model": model,
             "model_fit": fit, "slide_distance": slide, "closest": closest, "lp_check": lp,
-            "lp_rel_gap_max": max(abs(c["rel_gap"]) for c in lp), "u1": u1, "states": states,
+            "lp_rel_gap_max": max(abs(c["rel_gap"]) for c in lp),
+            "pair_binds": [[s["tors_per_pod"], s["x"], s["trial"]] for s in states if s["pair"] > s["pod"]],
+            "u1": u1, "states": states,
             "figure": str(figure)}
 
 
@@ -139,12 +145,13 @@ def _sweep(config: dict, t: int, trial: int) -> list[dict]:
         lost = failed_links(base, seed, config["pattern"], "fat_tree", x, trial) if x else []
         cut = pod_cut(fail(base, links=lost) if x else base, tr)
         out.append({"tors_per_pod": t, "x": x, "trial": trial, "failed_fraction": len(lost) / links,
-                    "r": max(cut["pod"], cut["tor"]), **cut})
+                    "r": max(cut["pod"], cut["tor"], cut["pair"]), **cut})
     return out
 
 
 def pod_cut(topo, tr) -> dict:
-    """`results/p2u1-limiter/limiter.py` pod_cut, plus the worst pod's surviving uplink share."""
+    """`results/p2u1-limiter/limiter.py` pod_cut, plus the intra-pod pair cut (module docstring) and
+    the worst pod's surviving uplink share."""
     m = topo.meta["base"] if topo.meta["generator"] == "fail" else topo.meta
     tors, per_pod, aggs = m["tor"], m["tors_per_pod"], m["aggregation"]
     pods = tors // per_pod
@@ -160,9 +167,14 @@ def pod_cut(topo, tr) -> dict:
     links = topo.link_degree[:tors]
     tor = max((np.bincount(tr.src, weights=want, minlength=tors) / links).max(),
               (np.bincount(tr.dst, weights=want, minlength=tors) / links).max())
+    same = ~cross
+    down = (topo.arc_src < tors) & (topo.nbr >= tors) & (topo.nbr < tors + aggs)
+    shared = np.zeros((tors, aggs))
+    shared[topo.arc_src[down], topo.nbr[down] - tors] = topo.arc_capacity[down]
+    paths = np.minimum(shared[tr.src[same]], shared[tr.dst[same]]).sum(axis=1)
     pool = m["aggregation_per_pod"] * (m["ports"] - m["ports"] * m["oversub"] // (m["oversub"] + 1))
     return {"pod": float(max(out.max(), into.max())), "tor": float(tor),
-            "worst_pod_share": float(pod_links.min() / pool)}
+            "pair": float((want[same] / paths).max(initial=0)), "worst_pod_share": float(pod_links.min() / pool)}
 
 
 def _normalize(states: list[dict]) -> None:
@@ -224,7 +236,8 @@ def slide_distance(points: list[dict]) -> dict:
 
 def _u1_curves(path: str) -> dict:
     res = json.loads(Path(path).read_text())["result"]["curves"]["matchings"]
-    return {fabric: [{"x": p["x"], "trials": p["trials"], "a": p["lp"]["a"]} for p in pts] for fabric, pts in res.items()}
+    return {fabric: [{"x": p["x"], "trials": p["trials"], "a": p["lp"]["a"]} for p in pts]
+            for fabric, pts in res.items()}
 
 
 def _plot(curves: dict, model: dict, sizes: list[dict], u1: dict, config: dict, path: Path) -> None:
@@ -239,7 +252,7 @@ def _plot(curves: dict, model: dict, sizes: list[dict], u1: dict, config: dict, 
             ax.fill_between(x, [p["a"]["min"] for p in pts], [p["a"]["max"] for p in pts], color=color, alpha=0.15,
                             lw=0)
             ax.plot(x, [p["a"]["mean"] for p in pts], color=color, lw=2,
-                    label=f"Fat tree, {t} ToRs/pod ({pool[t]} uplinks): pod cut, mean, min-max over "
+                    label=f"Fat tree, {t} ToRs/pod ({pool[t]} uplinks): cut bound, mean, min-max over "
                           f"{pts[-1]['trials']}")
         ax.plot(config["fractions"], model[t], color=color, lw=1.2, ls="--",
                 label=f"Pool model, {pool[t]} uplinks" + ("" if t in curves else f" ({t} ToRs/pod, not buildable)"))

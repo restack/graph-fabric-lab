@@ -4,7 +4,8 @@ Run first:
     uv run rnglab run experiments/p2u1b-pod-size.yaml
 
 Fixed before the full run (.audit/p2u1b.tsv, phase "gates"):
-- the pod cut bound equals the LP: max |LP r / bound - 1| <= 1e-3 over the checked states;
+- the cut bound (pod_size_failures.pod_cut: pod, ToR and intra-pod pair cuts) equals the LP:
+  max |LP r / bound - 1| <= 1e-3 over the checked states;
 - the 512-uplink curve (24 ToRs per pod, P2-U1's fat tree) reproduces P2-U1's matchings fat-tree
   LP mean under (a) at x = 0.3 within 0.01;
 - the curves are ordered by pool size: at every x > 0 the (a) mean falls strictly as the pod's
@@ -26,7 +27,7 @@ def check(gate, newest_result, notes) -> None:
     lp = res["lp_check"]
     worst = max(lp, key=lambda c: abs(c["rel_gap"]))
     ok = abs(worst["rel_gap"]) <= LP_TOL and all(c["status"] == "Optimal" and c["verify_ok"] for c in lp)
-    gate("P2-U1b", "pod cut bound = LP", ok,
+    gate("P2-U1b", "cut bound = LP", ok,
          f"{len(lp)} states, max |LP/bound - 1| {abs(worst['rel_gap']):.1e} (t={worst['tors_per_pod']}, "
          f"x={worst['x']}, k={worst['trial']}), status {sorted({c['status'] for c in lp})}", f"<= {LP_TOL:g}, Optimal")
 
