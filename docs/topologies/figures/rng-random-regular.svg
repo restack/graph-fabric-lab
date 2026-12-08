@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-labelledby="title desc">
+  <title id="title">Random regular RNG</title>
+  <desc id="desc">A 10-ToR random 3-regular graph from networkx seed 3, each ToR with a server stub; ToR T0 and its three neighbours are highlighted. A ToR's P ports split into d mesh links to random ToRs and P - d server ports, with capacity d. Designs used: L n=1000 d=64, Figure 13 n=960 d=64 (P=128), reduced n=192 d=16 (P=32), S2 n=256 d=16.</desc>
+  <style>
+    /* Dark face by default; the light face re-points the same names. */
+    svg {
+      --bg: #101218; --panel: #15171f; --panel-raised: #1c1f29; --ink-strong: #f3f4f8; --ink: #e6e8ef;
+      --ink-muted: #9fa6b8; --line: #303545; --edge: #626a80; --accent: #b2e879; --accent-ground: #1f3316;
+      --info: #70c5d0; --warning: #ecc35f; --danger: #f2867a;
+    }
+    @media (prefers-color-scheme: light) {
+      svg {
+        --bg: #f6f7fa; --panel: #ffffff; --panel-raised: #f3f4f8; --ink-strong: #0c0d12; --ink: #15171f;
+        --ink-muted: #5a6175; --line: #d9dce5; --edge: #7b8296; --accent: #257a0c; --accent-ground: #ecfadc;
+        --info: #2b7f8a; --warning: #8a5a00; --danger: #b9473b;
+      }
+    }
+    text { font-family: 'DM Sans', Pretendard, 'Noto Sans CJK KR', 'Noto Sans KR', Arial, sans-serif; }
+    .bg { fill: var(--bg); }
+    .node { fill: var(--panel); stroke: var(--edge); stroke-width: 1; }
+    .group { fill: var(--panel-raised); stroke: var(--line); stroke-width: 1; }
+    .frame { fill: none; stroke: var(--line); stroke-width: 1; }
+    .node-selected { fill: var(--accent-ground); stroke: var(--accent); stroke-width: 1.5; }
+    .node-danger { fill: none; stroke: var(--danger); stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .label { fill: var(--ink); font-size: 17px; font-weight: 600; text-anchor: middle; }
+    .label-start { fill: var(--ink); font-size: 17px; font-weight: 600; }
+    .label-selected { fill: var(--accent); font-size: 17px; font-weight: 600; text-anchor: middle; }
+    .strong { fill: var(--ink-strong); font-size: 17px; font-weight: 600; }
+    .note { fill: var(--ink-muted); font-size: 15px; text-anchor: middle; }
+    .note-start { fill: var(--ink-muted); font-size: 15px; }
+    .note-end { fill: var(--ink-muted); font-size: 15px; text-anchor: end; }
+    .ink-start { fill: var(--ink); font-size: 15px; }
+    .accent-text { fill: var(--accent); font-size: 15px; font-weight: 600; }
+    .info-text { fill: var(--info); font-size: 15px; font-weight: 600; }
+    .danger-text { fill: var(--danger); font-size: 15px; font-weight: 600; }
+    .warning-text { fill: var(--warning); font-size: 15px; font-weight: 600; }
+    .mono { font-family: 'IBM Plex Mono', 'Courier New', monospace; }
+    .link { fill: none; stroke: var(--edge); stroke-width: 1.5; marker-end: url(#arrow); }
+    .wire { fill: none; stroke: var(--edge); stroke-width: 1.2; }
+    .wire-faint { fill: none; stroke: var(--line); stroke-width: 1; }
+    .wire-accent { fill: none; stroke: var(--accent); stroke-width: 2; }
+    .wire-info { fill: none; stroke: var(--info); stroke-width: 1.5; }
+    .wire-danger { fill: none; stroke: var(--danger); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .link-accent { fill: none; stroke: var(--accent); stroke-width: 2; marker-end: url(#arrow-accent); }
+    .link-info { fill: none; stroke: var(--info); stroke-width: 1.5; stroke-dasharray: 5 4; marker-end: url(#arrow-info); }
+    .head { fill: var(--edge); }
+    .head-accent { fill: var(--accent); }
+    .head-info { fill: var(--info); }
+    .dot { fill: var(--panel); stroke: var(--edge); stroke-width: 1.2; }
+    .dot-accent { fill: var(--accent-ground); stroke: var(--accent); stroke-width: 1.5; }
+    .dot-info { fill: var(--panel); stroke: var(--info); stroke-width: 1.5; }
+    .ring { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head" d="M0 0 L10 5 L0 10 Z"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-accent" d="M0 0 L10 5 L0 10 Z"/>
+    </marker>
+    <marker id="arrow-info" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-info" d="M0 0 L10 5 L0 10 Z"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="960" height="440"/>
+  <text class="note-start" x="20" y="30">ToR 10개, d = 3 (networkx, seed 3)</text>
+  <line class="wire-accent" x1="250.0" y1="90.0" x2="327.6" y2="115.2"/>
+  <line class="wire-accent" x1="250.0" y1="90.0" x2="124.5" y2="262.8"/>
+  <line class="wire-accent" x1="250.0" y1="90.0" x2="124.5" y2="181.2"/>
+  <line class="wire" x1="327.6" y1="115.2" x2="375.5" y2="181.2"/>
+  <line class="wire" x1="327.6" y1="115.2" x2="375.5" y2="262.8"/>
+  <line class="wire" x1="375.5" y1="181.2" x2="327.6" y2="328.8"/>
+  <line class="wire" x1="375.5" y1="181.2" x2="124.5" y2="262.8"/>
+  <line class="wire" x1="375.5" y1="262.8" x2="250.0" y2="354.0"/>
+  <line class="wire" x1="375.5" y1="262.8" x2="172.4" y2="328.8"/>
+  <line class="wire" x1="327.6" y1="328.8" x2="250.0" y2="354.0"/>
+  <line class="wire" x1="327.6" y1="328.8" x2="172.4" y2="328.8"/>
+  <line class="wire" x1="250.0" y1="354.0" x2="172.4" y2="115.2"/>
+  <line class="wire" x1="172.4" y1="328.8" x2="172.4" y2="115.2"/>
+  <line class="wire" x1="124.5" y1="262.8" x2="124.5" y2="181.2"/>
+  <line class="wire" x1="124.5" y1="181.2" x2="172.4" y2="115.2"/>
+  <line class="wire-faint" x1="250.0" y1="68.0" x2="250.0" y2="44.0"/>
+  <rect class="node" x="241.0" y="38.0" width="18" height="12" rx="3"/>
+  <line class="wire-faint" x1="340.5" y1="97.4" x2="354.6" y2="78.0"/>
+  <rect class="node" x="345.6" y="72.0" width="18" height="12" rx="3"/>
+  <line class="wire-faint" x1="396.5" y1="174.4" x2="419.3" y2="167.0"/>
+  <rect class="node" x="410.3" y="161.0" width="18" height="12" rx="3"/>
+  <line class="wire-faint" x1="396.5" y1="269.6" x2="419.3" y2="277.0"/>
+  <rect class="node" x="410.3" y="271.0" width="18" height="12" rx="3"/>
+  <line class="wire-faint" x1="340.5" y1="346.6" x2="354.6" y2="366.0"/>
+  <rect class="node" x="345.6" y="360.0" width="18" height="12" rx="3"/>
+  <line class="wire-faint" x1="250.0" y1="376.0" x2="250.0" y2="400.0"/>
+  <rect class="node" x="241.0" y="394.0" width="18" height="12" rx="3"/>
+  <line class="wire-faint" x1="159.5" y1="346.6" x2="145.4" y2="366.0"/>
+  <rect class="node" x="136.4" y="360.0" width="18" height="12" rx="3"/>
+  <line class="wire-faint" x1="103.5" y1="269.6" x2="80.7" y2="277.0"/>
+  <rect class="node" x="71.7" y="271.0" width="18" height="12" rx="3"/>
+  <line class="wire-faint" x1="103.5" y1="174.4" x2="80.7" y2="167.0"/>
+  <rect class="node" x="71.7" y="161.0" width="18" height="12" rx="3"/>
+  <line class="wire-faint" x1="159.5" y1="97.4" x2="145.4" y2="78.0"/>
+  <rect class="node" x="136.4" y="72.0" width="18" height="12" rx="3"/>
+  <circle class="dot-accent" cx="250.0" cy="90.0" r="20"/>
+  <text class="label-selected mono" x="250.0" y="95.0" style="font-size:15px">T0</text>
+  <circle class="dot" cx="327.6" cy="115.2" r="20"/>
+  <text class="label mono" x="327.6" y="120.2" style="font-size:15px">T1</text>
+  <circle class="dot" cx="375.5" cy="181.2" r="20"/>
+  <text class="label mono" x="375.5" y="186.2" style="font-size:15px">T2</text>
+  <circle class="dot" cx="375.5" cy="262.8" r="20"/>
+  <text class="label mono" x="375.5" y="267.8" style="font-size:15px">T3</text>
+  <circle class="dot" cx="327.6" cy="328.8" r="20"/>
+  <text class="label mono" x="327.6" y="333.8" style="font-size:15px">T4</text>
+  <circle class="dot" cx="250.0" cy="354.0" r="20"/>
+  <text class="label mono" x="250.0" y="359.0" style="font-size:15px">T5</text>
+  <circle class="dot" cx="172.4" cy="328.8" r="20"/>
+  <text class="label mono" x="172.4" y="333.8" style="font-size:15px">T6</text>
+  <circle class="dot" cx="124.5" cy="262.8" r="20"/>
+  <text class="label mono" x="124.5" y="267.8" style="font-size:15px">T7</text>
+  <circle class="dot" cx="124.5" cy="181.2" r="20"/>
+  <text class="label mono" x="124.5" y="186.2" style="font-size:15px">T8</text>
+  <circle class="dot" cx="172.4" cy="115.2" r="20"/>
+  <text class="label mono" x="172.4" y="120.2" style="font-size:15px">T9</text>
+  <text class="accent-text" x="284.0" y="50.0">T0의 이웃 d = 3개</text>
+  <rect class="node" x="20" y="410" width="18" height="12" rx="3"/>
+  <text class="note-start" x="46" y="421">ToR에 붙은 서버 P − d개</text>
+  <text class="label-start" x="520" y="62">ToR 하나의 포트 P</text>
+  <rect class="node-selected" x="520" y="80" width="200" height="56" rx="5"/>
+  <text class="label-selected" x="620" y="104">메시 링크 d</text>
+  <text class="note" x="620" y="126">무작위 ToR d개</text>
+  <rect class="node" x="730" y="80" width="200" height="56" rx="5"/>
+  <text class="label" x="830" y="104">서버 포트 P − d</text>
+  <text class="note" x="830" y="126">capacity = d</text>
+  <text class="note-start" x="520" y="184">실험에 쓰인 설계 (일부)</text>
+  <line class="wire-faint" x1="520" y1="192" x2="930" y2="192"/>
+  <text class="ink-start" x="520" y="214">L</text>
+  <text class="ink-start mono" x="590" y="214">n=1000</text>
+  <text class="ink-start mono" x="690" y="214">d=64</text>
+  <text class="note-start" x="770" y="214">Fig 7, 11, 12 기본점</text>
+  <line class="wire-faint" x1="520" y1="226" x2="930" y2="226"/>
+  <text class="ink-start" x="520" y="248">Fig 13</text>
+  <text class="ink-start mono" x="590" y="248">n=960</text>
+  <text class="ink-start mono" x="690" y="248">d=64</text>
+  <text class="note-start" x="770" y="248">P = 128, 서버 64</text>
+  <line class="wire-faint" x1="520" y1="260" x2="930" y2="260"/>
+  <text class="ink-start" x="520" y="282">축소</text>
+  <text class="ink-start mono" x="590" y="282">n=192</text>
+  <text class="ink-start mono" x="690" y="282">d=16</text>
+  <text class="note-start" x="770" y="282">P = 32, 서버 16</text>
+  <line class="wire-faint" x1="520" y1="294" x2="930" y2="294"/>
+  <text class="ink-start" x="520" y="316">S2</text>
+  <text class="ink-start mono" x="590" y="316">n=256</text>
+  <text class="ink-start mono" x="690" y="316">d=16</text>
+  <text class="note-start" x="770" y="316">외부 구현 대조</text>
+  <line class="wire-faint" x1="520" y1="328" x2="930" y2="328"/>
+  <text class="note-start" x="520" y="370">모든 노드가 ToR이고 endpoint다.</text>
+  <text class="note-start" x="520" y="394">병렬 링크와 자기 루프가 없다.</text>
+</svg>
