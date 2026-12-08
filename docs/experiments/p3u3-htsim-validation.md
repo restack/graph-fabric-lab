@@ -9,6 +9,8 @@
 
 연결마다 패킷이 지난 링크를 GraphSwitch가 세고, 실험이 그 기록을 라우팅 표와 대조한다. 정적 모델은 링크 부하를 예측하고 패킷 시뮬레이터는 링크가 그 부하로 차는지를 보여 준다. flow 사이 몫은 transport가 정하므로 flow별 속도와 max-min 모델의 차이, 연결 수와 spray에 따른 최대 부하 변화는 게이트가 아니라 노트로 낸다. 속도 측정은 풀이 끝난 뒤 n=32–256 random regular(호스트 8개씩)에서 하나씩 돈다.
 
+게이트 9개 중 7개가 PASS다. 규칙을 어긴 전달은 0이고 spray의 최대 링크 부하는 RNG에서 ECMP r의 [−0.7%, +1.1%] 안이다 [측정]. FAIL은 V3 fat-tree(동률 링크의 극값으로 +3.3%)와 V4 RNG single-1(seed 3의 가장 붐비는 링크가 86%만 참)이다 [측정, 추론]. 연결 하나가 경로 하나를 쓰면 최대 부하가 RNG에서 ECMP r의 1.37배이고, 연결 16개면 0.99배다. NSCC 아래 가장 느린 flow는 어느 모드에서도 LP λ 0.368의 절반에 못 미친다(가장 높은 것이 single-16의 0.176) [측정]. 자세한 표는 [P3-U3 노트 4절](../../phase3/notes/u3.md#4-검증)에 있다.
+
 <!-- generated:start -->
 
 ## 설정
@@ -67,6 +69,15 @@ uv run rnglab run experiments/p3u3-htsim-validation.yaml
 
 ## 최근 실행
 
-`results/`에 git이 무시하지 않는 실행 기록이 없다.
+| 항목 | 값 |
+| --- | --- |
+| 실행 | `20261208T033637Z-305afb2` |
+| commit | `305afb2` |
+| 시작 (UTC) | 2026-12-08T03:36:37+00:00 |
+| 걸린 시간 | 5분 40초 (340.181 s) |
+| seed | `[1, 2, 3]` |
+| 환경 | python 3.13.9, numpy 2.5.5, scipy 1.18.1, networkx 3.7. 기계 정보는 기록하지 않는다 |
+| 실행 config | 현재 yaml과 같다 |
+| 결과 | [`results/p3u3-htsim-validation/20261208T033637Z-305afb2/result.json`](../../results/p3u3-htsim-validation/20261208T033637Z-305afb2/result.json), [`run.log`](../../results/p3u3-htsim-validation/20261208T033637Z-305afb2/run.log) |
 
 <!-- generated:end -->
