@@ -59,7 +59,7 @@
 uv run rnglab run experiments/p2u1-link-failures.yaml
 ```
 
-이 실험의 `result.json`을 읽는 게이트: [`scripts/gate_units/p2u1.py`](../../scripts/gate_units/p2u1.py).
+이 실험의 `result.json`을 읽는 게이트: [`scripts/gate_units/p2u1.py`](../../scripts/gate_units/p2u1.py), [`scripts/gate_units/p2u1b.py`](../../scripts/gate_units/p2u1b.py).
 
 ## 최근 실행
 
