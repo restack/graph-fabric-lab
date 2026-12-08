@@ -1,0 +1,18 @@
+# P3-U5 small-graph check: GraphSwitch with weights from the LP of the very traffic it carries.
+# P3-U3's RNG (n=32, d=8, 8 hosts per ToR) at Spraypoint p=4 h=2 and at p=d=8 h=4, its ToR
+# permutation lifted to hosts, long-lived connections, per-packet spray over 32768 entropy values
+# on the LP weights. Realized link loads (traced link fractions times demand) against the LP's arc
+# flows; tolerances fixed in .audit/p3u5.tsv before the first run. Also checks that a weights file
+# with every candidate at weight 1 gives the same output as no file
+# (src/rnglab/experiments/htsim_weighted_check.py). About 1 minute.
+#   uv run rnglab run experiments/p3u5-lp-check.yaml
+experiment: p3u5-lp-check
+kind: htsim_weighted_check
+seeds: [1, 2, 3]
+workers: 6
+paths: 32768
+sim: {end_us: 2000, window_us: [1000, 2000]}  # UEC NSCC, 100 Gbps links, MTU 4096, 1 us hops
+lp: {solver: ipm, tolerance: 1.0e-7}
+fabrics:
+  rng-h2: {rng: {n: 32, d: 8, p: 4, h: 2}, hosts_per_switch: 8}
+  rng-h4: {rng: {n: 32, d: 8, p: 8, h: 4}, hosts_per_switch: 8}

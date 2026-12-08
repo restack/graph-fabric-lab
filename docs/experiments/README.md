@@ -22,9 +22,10 @@
 | `p3u4-figure` | Phase 3 P3-U4 | 없음 | - | - | 0.5초 | [p3u4-figure.md](p3u4-figure.md) |
 | `p3u4-steady-state` | Phase 3 P3-U4 | 없음 | - | - | 16분 23초 | [p3u4-steady-state.md](p3u4-steady-state.md) |
 | `p3u4-transport` | Phase 3 P3-U4 | 없음 | - | - | 3시간 1분 | [p3u4-transport.md](p3u4-transport.md) |
-| `p3u5-lp-check` | Phase 3 P3-U5 | 없음 | random regular | ToR 32 | 6.8초 | [p3u5-lp-check.md](p3u5-lp-check.md) |
-| `p3u5-regression-u3` | Phase 3 P3-U5 | 없음 | random regular, fat-tree | ToR 32 | - | [p3u5-regression-u3.md](p3u5-regression-u3.md) |
+| `p3u5-lp-check` | Phase 3 P3-U5 | 없음 | random regular | ToR 32 | 6.9초 | [p3u5-lp-check.md](p3u5-lp-check.md) |
+| `p3u5-regression-u3` | Phase 3 P3-U5 | 없음 | random regular, fat-tree | ToR 32 | 16초 | [p3u5-regression-u3.md](p3u5-regression-u3.md) |
 | `p3u5-regression-u4` | Phase 3 P3-U5 | 없음 | - | - | - | [p3u5-regression-u4.md](p3u5-regression-u4.md) |
+| `p3u5-weighted` | Phase 3 P3-U5 | 없음 | - | ToR 232 | - | [p3u5-weighted.md](p3u5-weighted.md) |
 | `u0-empty` | Phase 1 U0 | 없음 | - | - | - | [u0-empty.md](u0-empty.md) |
 | `u1-topology` | Phase 1 U1 | 없음 | random regular | ToR 64–1000 | 3.4초 | [u1-topology.md](u1-topology.md) |
 | `u2-path-length` | Phase 1 U2 | Figure 7 | random regular, configuration model | ToR 128–1000 | 4분 41초 | [u2-path-length.md](u2-path-length.md) |

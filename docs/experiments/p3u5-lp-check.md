@@ -43,19 +43,19 @@ LP 해는 목적지마다 단일 sink 흐름이므로, 각 노드가 지나는 �
 uv run rnglab run experiments/p3u5-lp-check.yaml
 ```
 
-이 실험의 `result.json`을 읽는 게이트: 없음.
+이 실험의 `result.json`을 읽는 게이트: [`scripts/gate_units/p3u5.py`](../../scripts/gate_units/p3u5.py).
 
 ## 최근 실행
 
 | 항목 | 값 |
 | --- | --- |
-| 실행 | `20261208T124832Z-ffe4329` |
-| commit | `ffe4329` (dirty) |
-| 시작 (UTC) | 2026-12-08T12:48:32+00:00 |
-| 걸린 시간 | 6.8초 (6.848 s) |
+| 실행 | `20261208T125059Z-7d1c5da` |
+| commit | `7d1c5da` |
+| 시작 (UTC) | 2026-12-08T12:50:59+00:00 |
+| 걸린 시간 | 6.9초 (6.935 s) |
 | seed | `[1, 2, 3]` |
 | 환경 | python 3.13.9, numpy 2.5.5, scipy 1.18.1, networkx 3.7. 기계 정보는 기록하지 않는다 |
 | 실행 config | 현재 yaml과 같다 |
-| 결과 | [`results/p3u5-lp-check/20261208T124832Z-ffe4329/result.json`](../../results/p3u5-lp-check/20261208T124832Z-ffe4329/result.json), [`run.log`](../../results/p3u5-lp-check/20261208T124832Z-ffe4329/run.log) |
+| 결과 | [`results/p3u5-lp-check/20261208T125059Z-7d1c5da/result.json`](../../results/p3u5-lp-check/20261208T125059Z-7d1c5da/result.json), [`run.log`](../../results/p3u5-lp-check/20261208T125059Z-7d1c5da/run.log) |
 
 <!-- generated:end -->
