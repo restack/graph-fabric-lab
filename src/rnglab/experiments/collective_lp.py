@@ -445,29 +445,40 @@ def _style(ax, title):
         ax.spines[side].set_visible(False)
 
 
+def _shown(curves, config) -> list[dict]:
+    """The uniform collectives that reach the fabric on the main design; skewed and NVLink-only
+    ones stay in the tables."""
+    design = curves[config["figure_design"]]
+    return [c for c in config["collectives"] if not c.get("skew") and label(c) in design
+            and any(p["lp"]["mean"] > 0 for by_mode in design[label(c)].values() for pts in by_mode["single"].values()
+                    for p in pts)]
+
+
 def _plot_collectives(curves, config, path: Path) -> None:
-    """The main design: one row per collective, contiguous and random job placement."""
+    """The main design: one row per shown collective, one column per job placement, one job alone."""
     design = config["figure_design"]
-    traffics = [label(c) for c in config["collectives"] if label(c) in curves[design]]
+    traffics = [label(c) for c in _shown(curves, config)]
     places = config["placements"]
-    fig = Figure(figsize=(8.5, 1.9 * len(traffics) + 0.6), layout="constrained")
-    axes = np.atleast_2d(fig.subplots(len(traffics), len(places), sharex=True))
+    fig = Figure(figsize=(8.5, 2.0 * len(traffics) + 0.6), layout="constrained")
+    axes = np.atleast_2d(fig.subplots(len(traffics), len(places), sharex=True, sharey="row"))
     for i, tr in enumerate(traffics):
+        top = 1.05 * max(max(p["lp"]["max"], p["ecmp"]["mean"]) for how in places
+                         for pts in curves[design][tr][how]["single"].values() for p in pts)
         for j, how in enumerate(places):
             ax = axes[i, j]
-            single = curves[design][tr][how]["single"]
-            for variant, pts in single.items():
+            for variant, pts in curves[design][tr][how]["single"].items():
                 f = [p["f"] for p in pts]
                 color = COLORS[variant]
                 ax.fill_between(f, [p["lp"]["min"] for p in pts], [p["lp"]["max"] for p in pts], color=color,
                                 alpha=0.2, lw=0)
                 ax.plot(f, [p["lp"]["mean"] for p in pts], color=color, lw=1.8, marker="o", ms=2.5,
-                        label=f"{LABELS[variant]}, LP")
+                        label=f"{LABELS[variant]}, LP" + (" = ECMP" if variant == FT else ""), zorder=3 if variant == FT
+                        else 2)
                 if variant != FT:
                     ax.plot(f, [p["ecmp"]["mean"] for p in pts], color=color, lw=1.2, ls=(0, (4, 2)),
                             label=f"{LABELS[variant]}, ECMP")
-            _style(ax, f"{tr}, {how} placement")
-            ax.set_ylim(bottom=0)
+            _style(ax, f"{tr}, {how}")
+            ax.set_ylim(0, max(top, 1.05))
             if j == 0:
                 ax.set_ylabel("r", fontsize=8)
     for ax in axes[-1]:
@@ -478,30 +489,31 @@ def _plot_collectives(curves, config, path: Path) -> None:
 
 
 def _plot_patterns(curves, config, path: Path) -> None:
-    """The main design: each paper pattern beside the collective it stands for, random placement."""
+    """The main design: each paper pattern beside the collective it stands for under shuffled
+    placement, the one without rank locality, as the paper's random active sets have none."""
     design = config["figure_design"]
-    pairs = []
-    for c in config["collectives"]:
-        pattern = APPROXIMATION[c["name"]]
-        if label(c) in curves[design] and pattern in curves[design] and pattern not in [p for p, _ in pairs]:
-            pairs.append((pattern, label(c)))
+    pairs = {}
+    for c in _shown(curves, config):
+        pairs.setdefault(APPROXIMATION[c["name"]], label(c))
+    how = "shuffled" if "shuffled" in config["placements"] else config["placements"][-1]
     rng0 = f"rng/{config['rng']['placements'][0]}"
-    fig = Figure(figsize=(8.5, 2.6), layout="constrained")
+    fig = Figure(figsize=(8.5, 2.8), layout="constrained")
     axes = np.atleast_1d(fig.subplots(1, len(pairs), sharey=True))
-    for ax, (pattern, tr) in zip(axes, pairs):
+    for ax, (pattern, tr) in zip(axes, pairs.items()):
         for variant in (FT, rng0):
             color = COLORS[variant]
-            pts = curves[design][tr]["random"]["single"][variant]
+            pts = curves[design][tr][how]["single"][variant]
             ax.plot([p["f"] for p in pts], [p["lp"]["mean"] for p in pts], color=color, lw=1.8, marker="o", ms=2.5,
-                    label=f"{LABELS[variant]}, {tr}")
+                    label=f"{LABELS[variant]}, collective")
             pts = curves[design][pattern]["random"]["single"][variant]
             ax.plot([p["f"] for p in pts], [p["lp"]["mean"] for p in pts], color=color, lw=1.2, ls=(0, (1, 1.5)),
-                    marker="s", ms=2.5, mfc="white", label=f"{LABELS[variant]}, {pattern}")
-        _style(ax, f"{tr} (random) vs {pattern}, LP")
-        ax.set_ylim(bottom=0)
+                    marker="s", ms=2.5, mfc="white", label=f"{LABELS[variant]}, paper pattern")
+        _style(ax, f"{tr} ({how}) vs {pattern}, LP")
+        ax.set_ylim(0, 1.1)
         ax.set_xlabel("f", fontsize=8)
-        ax.legend(frameon=False, fontsize=7)
     axes[0].set_ylabel("r", fontsize=8)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, frameon=False, fontsize=8, ncols=4, loc="outside lower center")
     _save(fig, path)
 
 
