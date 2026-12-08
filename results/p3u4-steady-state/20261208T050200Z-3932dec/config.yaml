@@ -1,0 +1,21 @@
+# P3-U4 size check, fixed in .audit/p3u4.tsv before the full run: do the collectives reach a steady
+# state? T / t_nic at half and full size, seed 1, sparse design, both fabrics. If any moves by more
+# than 10% the sizes of p3u4-transport double. Shares the checkpoint, so the full-size runs are
+# reused by p3u4-transport.
+#   uv run rnglab run experiments/p3u4-steady-state.yaml
+experiment: p3u4-steady-state
+kind: htsim_transport
+seeds: [1]
+workers: 8
+checkpoint: results/p3u4-checkpoint
+sim: {end_us: 100000}
+designs:
+  sparse: {gpus: 1024, ports: 32, nics: 8, p: 4, h: 2}
+workloads:
+  ring: {kind: ring, size: 100.0e+6}
+  ring-half: {kind: ring, size: 50.0e+6}
+  all_to_all: {kind: all_to_all, servers_per_group: 8, size: 16.0e+6}
+  all_to_all-half: {kind: all_to_all, servers_per_group: 8, size: 8.0e+6}
+modes:
+  single-4: {lb: single, connections: 4}
+  oblivious: {lb: oblivious, paths: 32768}
