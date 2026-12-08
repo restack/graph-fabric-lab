@@ -56,6 +56,15 @@ uv run rnglab run experiments/p3u5-regression-u4.yaml
 
 ## 최근 실행
 
-`results/`에 git이 무시하지 않는 실행 기록이 없다.
+| 항목 | 값 |
+| --- | --- |
+| 실행 | `20261208T125114Z-7d1c5da` |
+| commit | `7d1c5da` |
+| 시작 (UTC) | 2026-12-08T12:51:14+00:00 |
+| 걸린 시간 | 6분 49초 (408.907 s) |
+| seed | `[1]` |
+| 환경 | python 3.13.9, numpy 2.5.5, scipy 1.18.1, networkx 3.7. 기계 정보는 기록하지 않는다 |
+| 실행 config | 현재 yaml과 같다 |
+| 결과 | [`results/p3u5-regression-u4/20261208T125114Z-7d1c5da/result.json`](../../results/p3u5-regression-u4/20261208T125114Z-7d1c5da/result.json), [`run.log`](../../results/p3u5-regression-u4/20261208T125114Z-7d1c5da/run.log) |
 
 <!-- generated:end -->

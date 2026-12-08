@@ -1,0 +1,75 @@
+"""P3-U5 figure: completion time over the NIC bound per mode on the RNG and the rail fat tree, from the
+newest result of `source` (an htsim_weighted experiment). A separate kind so redrawing never touches
+the simulation checkpoints.
+
+Columns are the ring all-reduce, the MoE all-to-all and the long-lived permutation (1 / the slowest
+pair's rate). Bars are seed means with the min-max range, RNG modes first, then the tree's. On each
+bar a black tick is the max-min fluid on that run's own paths and a hollow diamond the fluid r of
+the split the mode applies (LP split for oracle, the all-to-all LP split for agnostic, the even
+split otherwise); the dashed line is the RNG's ECMP even split and the grey line at 1 the LP bound.
+"""
+
+import json
+from pathlib import Path
+
+import matplotlib
+import numpy as np
+from matplotlib.figure import Figure
+
+from rnglab.experiments.figure13 import COLORS, LABELS
+
+matplotlib.use("Agg")
+TITLES = {"ring": "ring all-reduce", "all_to_all": "MoE all-to-all", "permutation": "permutation (1 / slowest rate)"}
+SHADE = {"oracle": 1.0, "agnostic": 0.55, "single-16": 0.35, "oblivious": 0.85, "reps": 0.7}
+
+
+def run(config: dict, log) -> dict:
+    runs = sorted(Path("results", config["source"]).glob("*/result.json"))
+    if not runs:
+        raise FileNotFoundError(f"no results/{config['source']}/*/result.json")
+    record = json.loads(runs[-1].read_text())
+    src = record["config"]
+    path = Path(config["figure"])
+    _plot(record["result"]["summary"], list(src["workloads"]), src["modes"], path)
+    log.info("drew %s from %s", path, runs[-1])
+    return {"source_run": str(runs[-1].parent), "figure": str(path)}
+
+
+def _plot(summary: list[dict], workloads: list, modes: dict, path: Path) -> None:
+    row = {(s["fabric"], s["workload"], s["mode"]): s for s in summary}
+    bars = [("rng", m) for m in modes] + [("fat_tree", m) for m in modes
+                                           if "fat_tree" in modes[m].get("fabrics", ["rng", "fat_tree"])]
+    fig = Figure(figsize=(12, 4.2), layout="constrained")
+    axes = fig.subplots(1, len(workloads), sharey=True, squeeze=False)[0]
+    x = np.arange(len(bars))
+    for ax, workload in zip(axes, workloads):
+        for i, (fabric, mode) in enumerate(bars):
+            c = row[fabric, workload, mode]
+            t = c["completion.t_over_nic"]
+            ax.bar(x[i], t["mean"], 0.7, color=COLORS[fabric], alpha=SHADE.get(mode, 0.8),
+                   label=LABELS[fabric] if mode == "oblivious" else None)
+            ax.errorbar(x[i], t["mean"], yerr=[[t["mean"] - t["min"]], [t["max"] - t["mean"]]], fmt="none",
+                        ecolor="#333333", elinewidth=0.8, capsize=2)
+            ax.scatter(x[i], c["completion.fluid_over_nic"]["mean"], marker="_", s=160, color="black", zorder=3,
+                       label="max-min on its paths" if i == 0 else None)
+            ax.scatter(x[i], c["completion.split_over_nic"]["mean"], marker="D", s=22, facecolor="none",
+                       edgecolor="black", lw=0.8, zorder=3, label="fluid r of its split" if i == 0 else None)
+        ecmp = row["rng", workload, "oblivious"]["completion.ecmp_over_nic"]["mean"]
+        ax.axhline(ecmp, color=COLORS["rng"], ls="--", lw=1, label=f"{LABELS['rng']} ECMP even split")
+        ax.axhline(1.0, color="#888888", lw=1, label="LP bound (= NIC bound)")
+        ax.set_yscale("log")
+        ax.set_yticks([1, 1.5, 2, 3, 5, 10, 20], ["1", "1.5", "2", "3", "5", "10", "20"])
+        ax.set_xticks(x, [f"{m}" if f == "rng" else f"tree {m}" for f, m in bars], rotation=35, fontsize=8)
+        ax.set_title(TITLES.get(workload, workload), fontsize=10)
+        ax.tick_params(colors="#666666")
+        for side in ("top", "right"):
+            ax.spines[side].set_visible(False)
+    axes[0].set_ylabel("completion time / NIC bound")
+    legend = {}
+    for ax in axes:
+        for h, label in zip(*ax.get_legend_handles_labels()):
+            legend.setdefault(label, h)
+    fig.legend(list(legend.values()), list(legend), frameon=False, fontsize=8, ncols=6, loc="outside lower center")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with matplotlib.rc_context({"svg.fonttype": "none", "svg.hashsalt": "p3u5"}):
+        fig.savefig(path, metadata={"Date": None})
