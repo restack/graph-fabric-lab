@@ -6,6 +6,8 @@
 # A single job on an idle fabric is the paper's f and H1's case; `filled` packs 1/f such jobs.
 # Flows between servers leave on the receiver's rail (pxn). The paper's matchings, clique and hubs
 # run on the same fabrics for the approximation comparison. H1 rule: .audit/p3u2.tsv.
+# Fat-tree LPs are solved on the fat_tree_lp sample; elsewhere ECMP equal to the busiest-leaf
+# bound certifies the LP optimum, since the 3-tier 4K tree LPs alone would take hours.
 experiment: p3u2-collectives
 kind: collective_lp
 seeds: [1, 2, 3]
@@ -31,6 +33,7 @@ filled_f: [0.0625, 0.25]
 patterns: [matchings, clique, hubs]
 h1: {margin: 0.05}
 lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1, time_limit: 3600}
+fat_tree_lp: {seeds: [1], f: [0.03125, 0.25, 1.0]}
 figure_design: 64p-4096
 figures:
   collectives: phase3/figures/p3u2-collectives.svg

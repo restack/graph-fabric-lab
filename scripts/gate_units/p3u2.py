@@ -42,12 +42,15 @@ def check(gate, newest_result, notes) -> None:
          "verify ok, all Optimal, each under 1 h")
 
     ft = [r for r in records if r["fabric"] == "rail_fat_tree"]
-    lp_gap = max(abs(r["lp_r"] - r["closed_form"]) / max(r["closed_form"], 1e-9) for r in ft if r["lp"])
+    solved = [r for r in ft if r["lp"]]
+    lp_gap = max(abs(r["lp_r"] - r["closed_form"]) / max(r["closed_form"], 1e-9) for r in solved)
     ecmp_gap = max(abs(r["ecmp_r"] - r["closed_form"]) for r in ft)
     top = max(r["lp_r"] for r in ft)
+    certified = sum(bool(r.get("lp_certified")) for r in ft)
     gate("P3-U2", "rail fat tree r = busiest leaf, at most 1", lp_gap <= TOL and ecmp_gap <= 1e-9 and top <= 1 + TOL,
-         f"max relative |LP - closed| {lp_gap:.1e}, max |ECMP - closed| {ecmp_gap:.1e}, max r {top:.5f} over "
-         f"{len(ft)} points", f"LP within {TOL:g}, ECMP exact, r <= 1")
+         f"{len(solved)} solved LPs within {lp_gap:.1e} relative of the closed form; ECMP within {ecmp_gap:.1e} at all "
+         f"{len(ft)} points, so the other {certified} take the closed form as LP r; max r {top:.5f}",
+         f"solved LP within {TOL:g}, ECMP exact, r <= 1")
 
     below = [r for r in records if r["ecmp_r"] < r["lp_r"] * (1 - TOL)]
     gate("P3-U2", "ECMP r >= LP r at every point", not below, f"{len(below)} of {len(records)} points below",

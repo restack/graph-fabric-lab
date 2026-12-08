@@ -30,7 +30,9 @@ round(1e4 f), mode code), the same on every fabric so the curves are paired. A m
 on one fabric (contiguous uniform traffic on the fat tree, whose seed does not matter) is solved
 once. The fat tree's r also has a closed form, the busiest leaf's fabric send or receive over its
 NIC capacity, since even splitting over a uniformly wired non-blocking Clos loads no link above
-its leaves'; every fat-tree record carries it as a check on the LP and ECMP.
+its leaves'. That bound is below LP r and ECMP r is above it, so where ECMP equals it the LP
+optimum is known exactly. Fat-tree LPs are solved on the `fat_tree_lp` sample of seeds and f, as
+a check; every other fat-tree point takes the certified value (`lp_certified`).
 """
 
 import hashlib
@@ -160,8 +162,9 @@ def run(config: dict, log) -> dict:
                     "wall_s_total": sum(x["wall_s"] for x in runs),
                     "peak_rss_mb_max": max(x["peak_rss_mb"] for x in runs)}
     return {"gpus_per_server": g, "designs": designs, "checks": checks, "lp": lp,
-            "no_fabric_demand": sum(s["lp"] is None for s in solved.values()), "summary": summary, "curves": curves,
-            "records": records}
+            "no_fabric_demand": sum(bool(x.get("empty")) for x in solved.values()),
+            "fat_tree_certified": sum(bool(x.get("lp_certified")) for x in solved.values()), "summary": summary,
+            "curves": curves, "records": records}
 
 
 def _fabrics(config, log):
@@ -201,8 +204,11 @@ def _fabrics(config, log):
 
 def _plan(config, fabrics, designs, log):
     """One job per (design, traffic, placement, mode, f, seed, fabric); unique maps a matrix key
-    (fabric key, digest) to (Traffic, fat-tree closed form or None, a name for the log)."""
+    (fabric key, digest) to [Traffic, fat-tree closed form or None, a name for the log, solve the
+    LP]. Every RNG matrix gets an LP; a fat-tree matrix gets one when a job on it falls in the
+    fat_tree_lp sample, and otherwise the certificate in `_solve`."""
     g, pxn = config["gpus_per_server"], config.get("pxn", True)
+    sample = config.get("fat_tree_lp", {})
     jobs, unique = [], {}
 
     def add(base, flows_or_pattern, design, seed):
@@ -219,7 +225,9 @@ def _plan(config, fabrics, designs, log):
             key = (fkey, digest)
             if key not in unique:
                 name = f"{base['traffic']} {base['placement']} {base['mode']} f={base['f']:.4f} seed {seed}"
-                unique[key] = (tr, busiest_endpoint(topo, tr) if fkey[1] == FT else None, name)
+                unique[key] = [tr, busiest_endpoint(topo, tr) if fkey[1] == FT else None, name, fkey[1] != FT]
+            if fkey[1] == FT and seed in sample.get("seeds", []) and base["f"] in sample.get("f", []):
+                unique[key][3] = True
             jobs.append({**base, "fabric": fkey[1], "nic_placement": fkey[2] if fkey[1] == "rng" else "rail",
                          "pairs": int(tr.src.size), "peak_nic_bytes": tr.meta.get("peak_nic_bytes"),
                          "bytes": tr.meta.get("bytes"), "key": key})
@@ -259,35 +267,53 @@ def _solve(unique, fabrics, config, log) -> dict:
     lp_options = config.get("lp", {})
     work = {k: v for k, v in unique.items() if v[0].src.size}
     solved = {k: _empty(v[1]) for k, v in unique.items() if not v[0].src.size}
-    # Largest first: spray columns grow with pairs times degree.
-    order = sorted(work, key=lambda k: -work[k][0].src.size * fabrics[k[0]][0].degree.max())
+    log.info("%d LPs, %d fat-tree matrices certified, %d with no fabric demand", sum(v[3] for v in work.values()),
+             sum(not v[3] for v in work.values()), len(solved))
+    # LPs largest first (spray columns grow with pairs times degree), the ECMP-only checks last.
+    order = sorted(work, key=lambda k: (not work[k][3], -work[k][0].src.size * fabrics[k[0]][0].degree.max()))
     context = multiprocessing.get_context("spawn")
     t0 = time.perf_counter()
     lean = {k: v[:2] for k, v in fabrics.items()}
     with ProcessPoolExecutor(config.get("workers", 1), mp_context=context, initializer=_init_worker,
                              initargs=(lean,)) as pool:
-        futures = {pool.submit(_one, key[0], work[key][0], lp_options): key for key in order}
+        futures = {pool.submit(_one, key[0], work[key][0], lp_options if work[key][3] else None): key for key in order}
         for done, future in enumerate(as_completed(futures), start=1):
             key = futures[future]
             out = future.result()
-            _, closed, name = work[key]
+            _, closed, name, _ = work[key]
             out["closed_form"] = closed
+            where = f"[{done}/{len(futures)} {time.perf_counter() - t0:.0f} s] {'/'.join(map(str, key[0]))} {name}"
+            if out["lp"] is None:
+                _certify(out, closed, where)
+                log.info("%s: ECMP r %.4f = closed form, LP r certified", where, out["ecmp_r"])
+            else:
+                x = out["lp"]
+                log.info("%s: LP r %.4f (%s, %d cols, %.1f s, %.0f MB) ECMP r %.4f%s", where, x["r"], x["status"],
+                         x["columns"], x["wall_s"], x["peak_rss_mb"], out["ecmp_r"],
+                         "" if closed is None else f", closed form {closed:.4f}")
             solved[key] = out
-            x = out["lp"]
-            log.info("[%d/%d %.0f s] %s %s: LP r %.4f (%s, %d cols, %.1f s, %.0f MB) ECMP r %.4f%s", done,
-                     len(futures), time.perf_counter() - t0, "/".join(map(str, key[0])), name, x["r"], x["status"],
-                     x["columns"], x["wall_s"], x["peak_rss_mb"], out["ecmp_r"],
-                     "" if closed is None else f", closed form {closed:.4f}")
     return solved
+
+
+def _certify(out: dict, closed: float, where: str) -> None:
+    """A fat-tree matrix without an LP: the busiest leaf bounds LP r from below (all its traffic
+    crosses its NIC-sized uplinks or downlinks) and ECMP bounds it from above, so ECMP equal to that
+    bound is the LP optimum."""
+    if abs(out["ecmp_r"] - closed) > 1e-9 * max(1.0, closed):
+        raise ValueError(f"{where}: ECMP r {out['ecmp_r']} is above the leaf bound {closed}, LP r is not certified")
+    out["lp_r"], out["lp_certified"] = closed, True
 
 
 def _empty(closed_form) -> dict:
     """No pair crosses the fabric: every byte stays on NVLink or turns at its switch."""
-    return {"lp": None, "lp_r": 0.0, "ecmp_r": 0.0, "closed_form": closed_form}
+    return {"lp": None, "lp_r": 0.0, "ecmp_r": 0.0, "closed_form": closed_form, "empty": True}
 
 
-def _one(fkey, tr: Traffic, lp_options: dict) -> dict:
+def _one(fkey, tr: Traffic, lp_options: dict | None) -> dict:
+    """LP and ECMP r, or ECMP alone when lp_options is None."""
     topo, routing = _FABRICS[fkey]
+    if lp_options is None:
+        return {"lp": None, "lp_r": None, "ecmp_r": oversub.ecmp(topo, routing, tr).r}
     t0 = time.perf_counter()
     result = oversub.lp(topo, routing, tr, **lp_options)
     wall = time.perf_counter() - t0

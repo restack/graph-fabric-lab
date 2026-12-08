@@ -41,6 +41,8 @@ r는 가장 바쁜 NIC이 선로 속도로 돌 때 패브릭이 전송을 몇 �
 | `lp.tolerance` | `1e-05` |
 | `lp.threads` | `1` |
 | `lp.time_limit` | `3600` |
+| `fat_tree_lp.seeds` | `[1]` |
+| `fat_tree_lp.f` | `[0.03125, 0.25, 1.0]` |
 | `figure_design` | `64p-4096` |
 | `figures.collectives` | `phase3/figures/p3u2-collectives.svg` |
 | `figures.patterns` | `phase3/figures/p3u2-patterns.svg` |
