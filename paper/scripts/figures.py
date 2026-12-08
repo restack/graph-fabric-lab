@@ -125,10 +125,12 @@ def _bar(ax, x, t: dict, color: str, alpha: float, width: float, label=None) -> 
                 elinewidth=0.7, capsize=1.5)
 
 
-def _finish(fig, axes, yticks: list, path: Path, ncols: int) -> None:
+def _finish(fig, axes, yticks: list, path: Path, ncols: int, top: float | None = None) -> None:
     for ax in axes.ravel():
         ax.axhline(1.0, color="#888888", lw=0.8, label="LP bound (= NIC bound)")
         ax.set_yscale("log")
+        if top:
+            ax.set_ylim(top=top)
         ax.set_yticks(yticks, [f"{t:g}" for t in yticks])
         ax.minorticks_off()
         ax.tick_params(colors="#444444", length=2.5, pad=1.5)
@@ -204,7 +206,8 @@ def weighted(pdf: Path) -> None:
         ax.set_title(TITLES[workload])
         ax.set_xticks(x, [MODES[m] if f == "rng" else f"tree {MODES[m]}" for f, m in bars], rotation=40, ha="right",
                       rotation_mode="anchor")
-    _finish(fig, axes, [1, 1.5, 2, 3, 5, 10, 20, 50], pdf, ncols=6)
+    top = max(c["completion.t_over_nic"]["max"] for c in record["result"]["summary"])
+    _finish(fig, axes, [1, 1.5, 2, 3, 5, 10, 20, 50], pdf, ncols=6, top=1.4 * top)
 
 
 def main() -> None:

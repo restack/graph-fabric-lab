@@ -44,7 +44,7 @@ The abstract repeats claims from sections 1, 2, 4, 5, 6, 7 and 8. Their sources 
 | 2.5 | Pointing rules per level | sp:30–34; s2r:120–124 |
 | 2.6 | Path length 1, i+2, ℓ+3, ℓ+4 by sprayed neighbor's level | sp:36 (paper App. E.2, Thm E.4 p.21) |
 | 2.7 | Shared hash key, same tables on every node | s2r:128 |
-| 2.8 | Two VRFs, LPM and ECMP group tables, link-state protocol | s2r:129 |
+| 2.8 | Two VRFs (virtual routing and forwarding instances), LPM (longest-prefix-match) and ECMP group tables, link-state protocol | s2r:129 |
 | 2.9 | r = 1/λ, maximum concurrent flow | s2r:146–147 |
 | 2.10 | Worst case over doubly stochastic matrices is a permutation (Namyar Thm 2.1, cited by RNG) | s2r:151 |
 | 2.11 | LP takes hours per instance; Model 7.3; §7.4 design procedure | s2r:146; phase0/README.md:15; u0:62 |
@@ -56,8 +56,8 @@ The abstract repeats claims from sections 1, 2, 4, 5, 6, 7 and 8. Their sources 
 | 2.16 | Rail-only removes the spine | rft:13 (R14); rw:156 |
 | 2.17 | Meta: rack switches under a two-stage Clos; QP scaling and E-ECMP | rft:13 (R13 §3 p.5); rw:155 |
 | 2.18 | UEC sprays by changing per-packet entropy | rw:159 (R17) |
-| 2.19 | REPS reuses entropies whose feedback showed little congestion | u4:63; u5:134 |
-| 2.20 | All packet runs use NSCC | u4:56; u5:158 |
+| 2.19 | REPS (recycled entropy packet spraying, the reps2026 title) reuses entropies whose feedback showed little congestion | u4:63; u5:134; `paper/refs.bib` reps2026 |
+| 2.20 | All packet runs use NSCC (network signal-based congestion control) | u4:56; u5:158; ue2025overview §3.3 (expansion) |
 
 ## 3 Method
 
@@ -67,12 +67,12 @@ The abstract repeats claims from sections 1, 2, 4, 5, 6, 7 and 8. Their sources 
 | 3.2 | Generators: random regular (default), configuration model, ShuffleBox traces fiber paths | P1:92 (default graph decision); rng-shufflebox.md:30–40 |
 | 3.3 | Open Spraypoint choices S1–S6 fixed as defaults with flags | sp:41–53; phase0/README.md:16 (D6) |
 | 3.4 | Verifier checks levels and acyclic pointing graph | sp:70 |
-| 3.5 | LP formulation: per-destination DAG flow, spray variables at the source only, conservation and capacity rows | `src/rnglab/oversub.py`:1–15 |
+| 3.5 | LP formulation: per-destination DAG flow, spray variables at the source only, conservation and capacity rows (arc capacity written u_a so that c stays the NIC count) | `src/rnglab/oversub.py`:1–15 |
 | 3.6 | HiGHS; PDLP at tolerance 1e-5 for large LPs | P1:93 |
 | 3.7 | r reported after scaling flow to capacity (r_feasible) | u1:25; oversub.py `LPResult.r_feasible` |
 | 3.8 | ECMP split: 1/deg(s) per link at source, even over next-hop links; never below LP r | oversub.py:16–21 |
 | 3.9 | GPU→switch rules: NVLink pairs removed, same-switch pairs count for NIC not fabric, busiest NIC at line rate | rft:30–34 |
-| 3.10 | PXN assumption: inter-server traffic leaves on the receiver's rail | u2:40; rft:64 |
+| 3.10 | PXN (PCI × NVLink) assumption: inter-server traffic leaves on the receiver's rail | u2:40; rft:64 |
 | 3.11 | per_rack and rail attachment definitions | rft:25–26 |
 | 3.12 | 1:1 = some (p,h) with worst r ≤ 1+1e-4 over 3 graph seeds × 2 switch permutations; permutation among ToRs with equal NIC count | u1:24–25 |
 | 3.13 | uet-htsim commit 65ea315, no upstream file changed | u3:18, u3:21 |
@@ -83,12 +83,13 @@ The abstract repeats claims from sections 1, 2, 4, 5, 6, 7 and 8. Their sources 
 | 3.18 | 0 forwarding violations in 42 runs; single-entropy connections use one path | u3:93–94 |
 | 3.19 | RNG spray busiest link −0.7% to +1.1% of ECMP fluid | u3:95 |
 | 3.20 | Fat tree +3.3% vs 3% tolerance (ties bias the max); RNG single-1 busiest-flow link 86% (−15% vs ±10%) | u3:96–97, u3:103–104 |
-| 3.21 | 100 Gb/s, MTU 4,096, 1 µs per hop, 1-BDP queues, NSCC | u4:56 |
+| 3.21 | 100 Gb/s, MTU 4,096, 1 µs per hop, queues of one bandwidth-delay product (BDP), NSCC | u4:56 |
+| 3.30 | A QP here is one UEC connection with one entropy, standing for a RoCE queue pair | u4 §3.2 (single-N rows); u4 §3.1 (QP = connection) |
 | 3.28 | UEC queues trim an overflowing packet to a 64-byte header | `third_party/uet-htsim/overlay/main_graph.cpp`:221–227 (`trim_size = 64`, COMPOSITE queue for `uec`; only the lossy RoCE branch sets `disable_trim`) |
 | 3.29 | Trimming is optional in Ultra Ethernet (switches must support only ECMP and basic ECN) | ue2025overview §1 and §3 (arXiv 2508.08906 HTML, read 2026-12-09) |
 | 3.22 | Modes: single-N, flowlet 10 µs, oblivious 32,768 entropies, REPS 256 | u4:58–63 |
 | 3.23 | T / t_nic; permutation = 1 / slowest pair rate; seeds 1–3; LP, ECMP and path max-min references | u4:65–72, u4:88; u5:17 |
-| 3.24 | Table 1 designs: 64-port 4K RNG 256 ToRs, 16 NICs, d 48, p 4, h 2, tree 320 | u2:29; `results/p3u2-collectives/20261208T052419Z-eb6b6ec/config.yaml` (`rng.h: 2`) |
+| 3.24 | Table 1 §6 designs: 64-port 1K (tree 48, 2 tiers; RNG 64 ToRs, 16 NICs, d 48, p 1, h 2), 64-port 4K (tree 320, 3 tiers; RNG 256, 16, d 48, p 4, h 2), 128-port 4K (tree 96, 2 tiers; RNG 128, 32, d 96, p 1, h 2); Figure 3 shows the 64-port 4K design | u2:27–29; `results/p3u2-collectives/20261208T052419Z-eb6b6ec/config.yaml` (`designs`, `rng.h: 2`, `figure_design: 64p-4096`) |
 | 3.25 | Table 1 dense and sparse designs | u4:32–33 |
 | 3.26 | Table 1 weighted design: 232 ToRs, 17–18 NICs, d 46, p 46, h 4, tree 320 | u5:76 |
 | 3.27 | Decision rule committed to an audit log before each full run | u1:26 (`.audit/p3u1.tsv`), u2:55 (b9b05b3), u4:16 (ea6feed), u5:17 (9b522b2) |
@@ -137,7 +138,7 @@ The abstract repeats claims from sections 1, 2, 4, 5, 6, 7 and 8. Their sources 
 | 5.7 | Bound Σ(2c_i − a_i) ≤ nd ⇒ n ≥ 3G/(P+1); 41.8/40.9/40.5% vs three-tier; 1/(P+1) vs two-tier (inference, derivation) | u1:32, u1:79 |
 | 5.8 | H2 rule registered before the run; holds at 27.5%; could not fail given the bound | u1:14, u1:26; P3:23 |
 | 5.9 | r = G·L/(n·d); L_eff 2.57–3.02 at three-tier sizes; saving (4−L)/5, 28.4% at L=2.58 vs measured 27.5% (inference + measurement) | u1:80 |
-| 5.10 | Ratio (t+L)/(3t+2): 0.545 at t=3 (45%), 0.8 at t=1; tree oversubscribes above aggregation only (inference) | u1:82 |
+| 5.10 | Ratio (τ+L)/(3τ+2) with cL/d = τ: 0.545 at τ=3 (45%), 0.8 at τ=1; tree oversubscribes above aggregation only (inference). Written τ so that t stays the destination | u1:82 |
 | 5.11 | Fig 14 1:1 points by LP: 2,048 servers 1:1 (20.0%); 4,096 not 1:1 (r 1.036–1.143), 16.4% (h=4), 11.9% (h=2); 8,192 1:1 only at h=4, p=8 (8.4%), 2.8% at h=2; 20/11.9/2.8% at h=2 | u1:15, u1:67–69 |
 | 5.12 | These points outside or at the edge of Figure 11's LP range; LP exceeds model by −1% to +12% | u1:72 |
 | 5.13 | p = d = 25 at 8,192 servers: mean r 1.30, max 1.75; p = 8: 1.02; WP0 nodes take all neighbors into WP1 (inference) | u1:69, u1:73 |
@@ -146,7 +147,7 @@ The abstract repeats claims from sections 1, 2, 4, 5, 6, 7 and 8. Their sources 
 | 5.16 | 1:1 judged on 6 sampled permutations; pairwise max-flow check stronger | u1:86 |
 | 5.19 | Search tried p ∈ {smallest p Model 7.3 accepts, d} and h ∈ {2,4}; answers are the smallest the search found | u1:30–33 |
 | 5.20 | Whether the RNG saves depends on GPU count relative to radix (three tiers above P²/2) | 2.21 |
-| 5.17 | Worst matrix 8/7 = c/(c−1) at every p, h: adjacent pair with no common neighbor, other 23 neighbors in WP1 | u1:74 |
+| 5.17 | Worst matrix 8/7 = c/(c−1) at every p, h: adjacent pair with no common neighbor, other 23 neighbors in WP1; c = 8 single-NIC servers per ToR (32-port RNG Fig 14 setting) | u1:74 |
 | 5.18 | Next smaller candidate missed by 0.0003–0.0019 in five cases | u1:87 |
 
 ## 6 Collectives under LP and ECMP
@@ -154,7 +155,7 @@ The abstract repeats claims from sections 1, 2, 4, 5, 6, 7 and 8. Their sources 
 | # | Claim | Source |
 |---|---|---|
 | 6.1 | Paper patterns: clique, hubs, matchings over random active ToRs | s2r:160–166 |
-| 6.2 | Collectives: ring one channel per rail; MoE all-to-all groups 8, 64, 256 consecutive ranks; PS one shard server per 8 | u2:37–39; `results/p3u2-collectives/20261208T052419Z-eb6b6ec/config.yaml` |
+| 6.2 | Collectives: ring one channel per rail; MoE all-to-all groups 8, 64, 256 consecutive ranks, uniform, plus Zipf 0.5 skew for groups 64 and 256; PS one shard server per 8 | u2:37–39; `results/p3u2-collectives/20261208T052419Z-eb6b6ec/config.yaml`:21–28 |
 | 6.3 | f from 1/32 to 1; contiguous, random (host order), shuffled (random order) | u2:44–49 |
 | 6.4 | Three designs where both fabrics are 1:1 and LPs fit the budget; RNG at Model 7.3 size; 64-port 4K RNG 20% fewer switches | u2:24–33 |
 | 6.5 | H1 statement | docs/research-brief.md:133 |
@@ -169,7 +170,7 @@ The abstract repeats claims from sections 1, 2, 4, 5, 6, 7 and 8. Their sources 
 | 6.14 | ECMP: RNG 1.6–6.2× LP (median 2.8), r > 1 at 134 of 1,038 points (109 per_rack, 25 rail); tree LP = ECMP ≤ 1; H1 0/126 | u2:17 |
 | 6.15 | Filled fabric: 43 of 110 flip; shuffled 25/29, random 18/38 (17/32 per_rack + 1/6 rail), contiguous 0/43 | u2:19, u2:105–110 |
 | 6.16 | Patterns give tree r = 1.000 at every f, RNG 0.33–0.92, no crossing | u2:20, u2:118–119 |
-| 6.17 | Pattern minus collective for the tree: +0.50–0.68 shuffled uniform, +0.74–1.00 host order; shuffled collectives cross at 0.24–0.43 | u2:20, u2:120–121 |
+| 6.17 | Pattern minus collective for the tree: +0.50–0.68 for ring and uniform all-to-all under shuffled placement ("shuffled 균등"), +0.74–1.00 under contiguous or random ("호스트 순서"); shuffled ring and uniform all-to-all cross at 0.24–0.43 | u2:20, u2:120–121 |
 | 6.18 | Patterns send all NIC traffic out of the leaf; collectives keep much inside | u2:118, u2:120 |
 
 ## 7 Transport
@@ -191,7 +192,11 @@ The abstract repeats claims from sections 1, 2, 4, 5, 6, 7 and 8. Their sources 
 | 7.13 | REPS 2.12 on sparse ring closes 41% toward LP; 1.08 on dense all-to-all | u4:159, u4:171 |
 | 7.21 | Oblivious RNG below its ECMP even split in 3 of 4 Table 4 cells (sparse ring 2.75 < 2.92, dense ring 1.29 < 1.56, dense a2a 1.24 < 1.41; sparse a2a 1.83 > 1.76); heading "Adaptive modes go furthest below the even split" | u4 §4.2 tables; Table 4 (7.7) |
 | 7.14 | Flowlet sparse all-to-all 1.54 vs tree 1.58; ring at single-path level, long connections rarely pause | u4:159 |
-| 7.15 | QP 16 closes 76–84% (ring), 34–43% (all-to-all) | u4:160 |
+| 7.15 | QP 16 closes 76–84% (ring), 34–43% (all-to-all) of the single-path gap T(RNG, 1 QP) − B(RNG), B = best of flowlet, oblivious, REPS | u4:160; u4:19 (rule (c)) |
+| 7.22 | Fig 4 also shows 4 QPs: between 1 and 16 QPs in every collective cell except tree dense all-to-all (1.54 vs 1.58) | u4 §4.2 tables (single-4 rows) |
+| 7.23 | Permutation panels (1 / slowest rate): one QP 49–116 on both fabrics, slowest pair ≤ about 1/10 of its max-min rate (NSCC starving multi-bottleneck flows, attribution); tree spray 1.13–1.16; sparse RNG oblivious 8.3, REPS 4.1, 16 QPs 1.70; fast QPs send more while slow ones stall (inference) | `results/p3u4-transport/20261208T052445Z-c4f3b90/result.json` → `result.summary[workload=permutation].completion.t_over_nic.mean`; u4 §4.6 |
+| 7.24 | Fig 4 caption: dashed lines are each fabric's ECMP even-split bound; the tree's equals the LP bound 1 | u4 §4.2 (tree t_ecmp / t_nic = 1.00 in every cell) |
+| 7.25 | Fig 5 y axis extends to 1.4 × the largest seed maximum (agnostic permutation 51.7), so the 51.4 bar and its range are inside the axes | `paper/scripts/figures.py` `weighted()`; u5 §6 permutation table |
 | 7.16 | H3 statement and rule (a)(b)(c); REJECTED: (a) 1.21 and 1.14; sparse ring seed range 1.07–1.38; would be MIXED | u4:14–22, u4:164–171; P3:56 |
 | 7.17 | Single path is UEC with one entropy, not RoCE/DCQCN | P3:56 |
 | 7.18 | Ring within 1–2% (max 8%) of max-min; coupling changes nothing in 72 ring runs | u4:182 |
