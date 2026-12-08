@@ -1,0 +1,24 @@
+# P2-U1b: fat-tree pod-size sensitivity under P2-U1's random link failures
+# (src/rnglab/experiments/pod_size_failures.py). Matchings f = 1 on 960 ToRs, 128 ports, 3:1,
+# every tors_per_pod in [6, 96] that fattree.topology accepts. r is the cut bound (pod, ToR and
+# intra-pod pair cuts) on the failed graph, normalized by P2-U1's (a); lp_check reruns P2-U1's
+# pipeline (shortest-path rebuild, verify, PDLP LP) on a few states per size to confirm bound = LP.
+experiment: p2u1b-pod-size
+kind: pod_size_failures
+seeds: [1]
+workers: 12
+trials: 20
+fractions: [0, 0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3]
+pattern: matchings
+f: 1.0
+tors: 960
+ports: 128
+oversub: 3
+tors_per_pod: [6, 96]
+model_only: [6]  # pool 128, rejected by fattree.topology (160 pods > 128 spine ports)
+lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1}
+lp_check:
+  workers: 4
+  states: [[0, 0], [0.1, 0], [0.3, 0], [0.3, 1]]  # (x, trial)
+u1_result: results/p2u1-link-failures/20261207T202621Z-b36a6a5/result.json
+figure: phase2/figures/p2u1b-pod-size.svg
