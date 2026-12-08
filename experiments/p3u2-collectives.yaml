@@ -1,0 +1,40 @@
+# P3-U2: ring all-reduce, MoE all-to-all and parameter server on the 1:1 fabrics of P3-U0, LP and
+# ECMP r against the job's share f of the servers (src/rnglab/experiments/collective_lp.py).
+# Designs where both fabrics are 1:1 at the same GPU count and every LP fits the hour: 64-port 1K
+# and 4K, 128-port 4K. RNG: the P3-U0 Model 7.3 size (aifabric.rng_size), Spraypoint h = 2 at the
+# smallest feasible p, NICs per_rack or rail. Rail fat tree: aifabric.rail_fat_tree, up-down ECMP.
+# A single job on an idle fabric is the paper's f and H1's case; `filled` packs 1/f such jobs.
+# Flows between servers leave on the receiver's rail (pxn). The paper's matchings, clique and hubs
+# run on the same fabrics for the approximation comparison. H1 rule: .audit/p3u2.tsv.
+# Fat-tree LPs are solved on the fat_tree_lp sample; elsewhere ECMP equal to the busiest-leaf
+# bound certifies the LP optimum, since the 3-tier 4K tree LPs alone would take hours.
+experiment: p3u2-collectives
+kind: collective_lp
+seeds: [1, 2, 3]
+workers: 8
+gpus_per_server: 8
+designs:
+  - {ports: 64, gpus: 1024}
+  - {ports: 64, gpus: 4096}
+  - {ports: 128, gpus: 4096}
+rng: {placements: [per_rack, rail], h: 2, p: p_min}
+collectives:
+  - {name: ring}
+  - {name: all_to_all, group: 8}
+  - {name: all_to_all, group: 64}
+  - {name: all_to_all, group: 64, skew: 0.5}
+  - {name: all_to_all, group: 256}
+  - {name: all_to_all, group: 256, skew: 0.5}
+  - {name: parameter_server, ps_every: 8}
+placements: [contiguous, random, shuffled]
+pxn: true
+f: [0.03125, 0.0625, 0.125, 0.1875, 0.25, 0.375, 0.5, 0.75, 1.0]
+filled_f: [0.0625, 0.25]
+patterns: [matchings, clique, hubs]
+h1: {margin: 0.05}
+lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1, time_limit: 3600}
+fat_tree_lp: {seeds: [1], f: [0.03125, 0.25, 1.0]}
+figure_design: 64p-4096
+figures:
+  collectives: phase3/figures/p3u2-collectives.svg
+  patterns: phase3/figures/p3u2-patterns.svg

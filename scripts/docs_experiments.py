@@ -46,6 +46,7 @@ KIND_TOPOLOGIES = {
     "failure_units": ["shufflebox", "fat_tree"],
     "shufflebox_compare": ["random_regular", "shufflebox"],
     "ai_fabrics": ["random_regular", "rail_fat_tree"],
+    "collective_lp": ["random_regular", "rail_fat_tree"],
 }
 
 
