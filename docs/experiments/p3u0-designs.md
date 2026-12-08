@@ -39,7 +39,7 @@ rail fat tree는 여섯 설계 모두 스위치 순열 LP r = ECMP r = 1이다. 
 uv run rnglab run experiments/p3u0-designs.yaml
 ```
 
-이 실험의 `result.json`을 읽는 게이트: [`scripts/gate_units/p3u0.py`](../../scripts/gate_units/p3u0.py).
+이 실험의 `result.json`을 읽는 게이트: [`scripts/gate_units/p3u0.py`](../../scripts/gate_units/p3u0.py), [`scripts/gate_units/p3u1.py`](../../scripts/gate_units/p3u1.py).
 
 ## 최근 실행
 

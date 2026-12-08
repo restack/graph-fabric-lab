@@ -1,0 +1,20 @@
+# P3-U1 (RQ3, H2): the smallest RNG that is 1:1 by LP against the P3-U0 rail-optimized fat tree, at
+# 1K, 4K and 16K GPUs, 8 per server, one 400G NIC per 400G port, on 64- and 128-port switches, with
+# per_rack and rail NIC placement (src/rnglab/experiments/nonblocking_search.py). 1:1 is the PLAN's
+# definition: switch-permutation LP r <= 1, here the worst over 3 graph seeds x 2 permutations within
+# the LP's 1e-4 precision. Spraypoint at p in {p_lo, d} and every h of a set: [2, 4] is the full
+# search space, [2] the paper's default routing as a sensitivity. Candidates run up to 4x the tree's
+# switches; Model 7.3 above 1.1 at every h prunes (P3-U0 saw the model 7% above the LP at most).
+# The pre-registered H2 rule is in .audit/p3u1.tsv. Gates: scripts/gate_units/p3u1.py.
+experiment: p3u1-ai-search
+kind: nonblocking_search
+seeds: [1, 2, 3]
+matrices: 2
+workers: 4
+ai: {gpus: [1024, 4096, 16384], ports: [64, 128], placements: [per_rack, rail]}
+routing: {spraypoint: {h_sets: [[2, 4], [2]]}}
+prune_model_above: 1.1
+search_cap: 4
+pass_tolerance: 1.0e-4
+lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1, time_limit: 3600}
+figure: phase3/figures/p3u1-switches.svg
