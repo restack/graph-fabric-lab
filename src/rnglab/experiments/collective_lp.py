@@ -441,13 +441,14 @@ def _filled(case, ft, rng, fp, rp) -> dict:
 
 
 def _approximation(case, row, ft, rng, pat_ft, pat_rng, pattern) -> dict:
-    """The paper pattern at the same f against the collective, per fabric (LP), and the crossovers."""
-    out = {**case, "pattern": pattern}
+    """The paper pattern at the same f against the collective, per fabric (LP), and the crossovers.
+    error[fabric] is pattern r - collective r over the collective's f."""
+    out = {**case, "pattern": pattern, "error": {}}
     for name, coll, pat in ((FT, ft, pat_ft), ("rng", rng, pat_rng)):
         by_f = {p["f"]: p["lp"]["mean"] for p in pat}
         diffs = np.array([by_f[p["f"]] - p["lp"]["mean"] for p in coll if p["f"] in by_f])
-        out[name] = {"mean_error": float(diffs.mean()), "mean_abs_error": float(np.abs(diffs).mean()),
-                     "max_abs_error": float(np.abs(diffs).max())}
+        out["error"][name] = {"mean": float(diffs.mean()), "mean_abs": float(np.abs(diffs).mean()),
+                              "max_abs": float(np.abs(diffs).max())}
     out["pattern_crossing"] = crossing([p["f"] for p in pat_ft], [p["lp"]["mean"] for p in pat_ft],
                                        [p["lp"]["mean"] for p in pat_rng])
     out["collective_crossing"] = {k: row["lp"][k] for k in ("crossover_f", "low", "high")}

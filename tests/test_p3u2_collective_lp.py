@@ -4,8 +4,8 @@ import numpy as np
 import pytest
 
 from rnglab import aifabric, attachment, collectives, oversub, shortest
-from rnglab.experiments.collective_lp import (busiest_endpoint, collective_flows, crossing, h1_case, job_servers,
-                                              merge, rail_align)
+from rnglab.experiments.collective_lp import (_summary, busiest_endpoint, collective_flows, crossing, h1_case,
+                                              job_servers, merge, rail_align)
 
 
 def test_pxn_moves_the_sending_nic_to_the_receivers_rail():
@@ -110,3 +110,23 @@ def test_h1_fails_when_seed_ranges_overlap_or_the_margin_is_short():
 def test_crossing_reports_no_crossover_when_the_fat_tree_stays_lower():
     out = crossing([0.1, 0.5, 1.0], [0.0, 0.0, 0.03], [0.2, 0.3, 0.4])
     assert out["crossover_f"] == [] and out["low"] == out["high"] == "fat_tree_lower"
+
+
+def curve(values):
+    return [{"f": f, "lp": {"mean": v, "min": v, "max": v}, "ecmp": {"mean": v, "min": v, "max": v}}
+            for f, v in zip((0.25, 1.0), values)]
+
+
+def test_summary_keeps_the_rng_placement_beside_the_pattern_error():
+    curves = {"d": {"ring": {"shuffled": {"single": {"rail_fat_tree": curve([0.1, 0.9]),
+                                                      "rng/per_rack": curve([0.3, 0.6])}}},
+                    "matchings": {"random": {"single": {"rail_fat_tree": curve([1.0, 1.0]),
+                                                        "rng/per_rack": curve([0.4, 0.7])}}}}}
+    config = {"h1": {"margin": 0.05}, "rng": {"placements": ["per_rack"]}, "collectives": [{"name": "ring"}],
+              "placements": ["shuffled"]}
+    summary = _summary(curves, config)
+    assert summary["h1"]["lp"]["verdict"] == "holds"
+    (a,) = summary["approximation"]
+    assert (a["rng"], a["pattern"]) == ("rng/per_rack", "matchings")
+    assert a["error"]["rail_fat_tree"]["mean"] == pytest.approx((0.9 + 0.1) / 2)
+    assert a["error"]["rng"]["mean"] == pytest.approx((0.1 + 0.1) / 2)

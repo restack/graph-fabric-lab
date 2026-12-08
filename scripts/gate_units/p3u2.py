@@ -14,8 +14,10 @@ import subprocess
 import sys
 from pathlib import Path
 
+from rnglab.experiments import collective_lp
+
 REPO = Path(__file__).resolve().parents[2]
-TOL = 1e-4  # PDLP's 1e-5 KKT tolerance, relative
+TOL = 1e-4  # PDLP's 1e-5 KKT tolerance on unit-capacity links, as P3-U0 gates r = 1
 LP_HOUR = 3600.0
 
 
@@ -43,14 +45,15 @@ def check(gate, newest_result, notes) -> None:
 
     ft = [r for r in records if r["fabric"] == "rail_fat_tree"]
     solved = [r for r in ft if r["lp"]]
-    lp_gap = max(abs(r["lp_r"] - r["closed_form"]) / max(r["closed_form"], 1e-9) for r in solved)
+    lp_gap = max(abs(r["lp_r"] - r["closed_form"]) for r in solved)
+    rel_gap = max(abs(r["lp_r"] - r["closed_form"]) / max(r["closed_form"], 1e-9) for r in solved)
     ecmp_gap = max(abs(r["ecmp_r"] - r["closed_form"]) for r in ft)
     top = max(r["lp_r"] for r in ft)
     certified = sum(bool(r.get("lp_certified")) for r in ft)
     gate("P3-U2", "rail fat tree r = busiest leaf, at most 1", lp_gap <= TOL and ecmp_gap <= 1e-9 and top <= 1 + TOL,
-         f"{len(solved)} solved LPs within {lp_gap:.1e} relative of the closed form; ECMP within {ecmp_gap:.1e} at all "
-         f"{len(ft)} points, so the other {certified} take the closed form as LP r; max r {top:.5f}",
-         f"solved LP within {TOL:g}, ECMP exact, r <= 1")
+         f"{len(solved)} solved LPs within {lp_gap:.1e} of the closed form ({rel_gap:.1e} relative); ECMP within "
+         f"{ecmp_gap:.1e} at all {len(ft)} points, so the other {certified} take the closed form as LP r; max r "
+         f"{top:.5f}", f"solved LP within {TOL:g} absolute (PDLP KKT 1e-5 on unit links), ECMP exact, r <= 1")
 
     below = [r for r in records if r["ecmp_r"] < r["lp_r"] * (1 - TOL)]
     gate("P3-U2", "ECMP r >= LP r at every point", not below, f"{len(below)} of {len(records)} points below",
@@ -62,11 +65,19 @@ def check(gate, newest_result, notes) -> None:
     gate("P3-U2", "every point has every seed", not short, f"{len(short)} points short, e.g. {short[:2]}",
          f"{len(seeds)} matrices per point")
 
-    _notes(notes, res)
+    # The pre-registered rule, applied again by the current code to the stored curves. The stored
+    # approximation rows of run 20261208T052419Z lost the RNG placement name to a key collision
+    # that the code has since fixed; the H1 verdict did not depend on it.
+    summary = collective_lp._summary(res["curves"], record["config"])
+    same = summary["h1"] == res["summary"]["h1"] and summary["cases"] == res["summary"]["cases"]
+    gate("P3-U2", "H1 rule from stored curves = stored verdict", same,
+         f"LP {summary['h1']['lp']['verdict']} {summary['h1']['lp']['holds']}/{summary['h1']['lp']['cases']}, ECMP "
+         f"{summary['h1']['ecmp']['verdict']} {summary['h1']['ecmp']['holds']}/{summary['h1']['ecmp']['cases']}",
+         "the rule in .audit/p3u2.tsv gives the verdict the run stored")
+    _notes(notes, summary)
 
 
-def _notes(notes, res) -> None:
-    s = res["summary"]
+def _notes(notes, s) -> None:
     for split in ("lp", "ecmp"):
         v = s["h1"][split]
         notes.append(f"P3-U2 H1 under {split.upper()}: {v['verdict']} in {v['holds']} of {v['cases']} cases "
@@ -82,10 +93,10 @@ def _notes(notes, res) -> None:
                          f"{[round(x, 3) for x in c['lp']['crossover_f']]}, H1 {c['lp']['holds']}; ECMP RNG > 1 at "
                          f"{c['rng_ecmp_over_1']}/{c['points']} f")
     for a in s["approximation"]:
-        if a["placement"] == "shuffled":
+        if a["placement"] == "shuffled" and a["rng"] == "rng/per_rack":
             notes.append(f"P3-U2 approx {a['design']} {a['traffic']} vs {a['pattern']} ({a['rng']}): pattern - "
-                         f"collective LP r mean {a['rail_fat_tree']['mean_error']:+.3f} (FT), "
-                         f"{a['rng']['mean_error']:+.3f} (RNG); crossover pattern "
+                         f"collective LP r mean {a['error']['rail_fat_tree']['mean']:+.3f} (FT), "
+                         f"{a['error']['rng']['mean']:+.3f} (RNG); crossover pattern "
                          f"{[round(x, 3) for x in a['pattern_crossing']['crossover_f']]} "
                          f"({a['pattern_crossing']['low']}..{a['pattern_crossing']['high']}), collective "
                          f"{[round(x, 3) for x in a['collective_crossing']['crossover_f']]}")
