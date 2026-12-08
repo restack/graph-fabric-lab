@@ -27,6 +27,7 @@
 | `p3u5-regression-u3` | Phase 3 P3-U5 | 없음 | random regular, fat-tree | ToR 32 | 16초 | [p3u5-regression-u3.md](p3u5-regression-u3.md) |
 | `p3u5-regression-u4` | Phase 3 P3-U5 | 없음 | - | - | 6분 49초 | [p3u5-regression-u4.md](p3u5-regression-u4.md) |
 | `p3u5-weighted` | Phase 3 P3-U5 | 없음 | - | ToR 232 | 1시간 27분 | [p3u5-weighted.md](p3u5-weighted.md) |
+| `p3u6-figure` | Phase 3 P3-U6 | 없음 | - | - | - | [p3u6-figure.md](p3u6-figure.md) |
 | `p3u6-p-scan` | Phase 3 P3-U6 | 없음 | - | ToR 232 | 5분 11초 | [p3u6-p-scan.md](p3u6-p-scan.md) |
 | `p3u6-weighted` | Phase 3 P3-U6 | 없음 | - | ToR 232 | - | [p3u6-weighted.md](p3u6-weighted.md) |
 | `u0-empty` | Phase 1 U0 | 없음 | - | - | - | [u0-empty.md](u0-empty.md) |
