@@ -65,7 +65,7 @@ def _plot(summary: list[dict], designs: list, workloads: list, modes: list, path
                 ax.axhline(ecmp, color=COLORS[fabric], ls="--", lw=1, label=f"{LABELS[fabric]} ECMP even split")
             ax.axhline(1.0, color="#888888", lw=1, label="LP bound (= NIC bound)")
             ax.set_yscale("log")
-            ax.set_yticks([1, 2, 5, 10, 20], ["1", "2", "5", "10", "20"])
+            ax.set_yticks([1, 2, 5, 10, 20, 50, 100], ["1", "2", "5", "10", "20", "50", "100"])
             ax.set_xticks(x, modes, rotation=30, fontsize=8)
             ax.set_title(f"{design}: {TITLES.get(workload, workload)}", fontsize=10)
             ax.tick_params(colors="#666666")
