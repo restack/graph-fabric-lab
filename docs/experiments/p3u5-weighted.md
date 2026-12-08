@@ -69,6 +69,15 @@ uv run rnglab run experiments/p3u5-weighted.yaml
 
 ## 최근 실행
 
-`results/`에 git이 무시하지 않는 실행 기록이 없다.
+| 항목 | 값 |
+| --- | --- |
+| 실행 | `20261208T130616Z-dcb2f25` |
+| commit | `dcb2f25` |
+| 시작 (UTC) | 2026-12-08T13:06:16+00:00 |
+| 걸린 시간 | 1시간 27분 (5229.487 s) |
+| seed | `[1, 2, 3]` |
+| 환경 | python 3.13.9, numpy 2.5.5, scipy 1.18.1, networkx 3.7. 기계 정보는 기록하지 않는다 |
+| 실행 config | 현재 yaml과 같다 |
+| 결과 | [`results/p3u5-weighted/20261208T130616Z-dcb2f25/result.json`](../../results/p3u5-weighted/20261208T130616Z-dcb2f25/result.json), [`run.log`](../../results/p3u5-weighted/20261208T130616Z-dcb2f25/run.log) |
 
 <!-- generated:end -->
