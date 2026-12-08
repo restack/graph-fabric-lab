@@ -2,7 +2,7 @@
 
 - Target: arXiv, individual submission, primary cs.NI, cross-list cs.DC (see `docs/status.md`).
 - Format: acmart `sigconf,nonacm`, about 8 pages plus references. Built with `tectonic paper/main.tex`.
-- Author: one author, affiliation "Independent Researcher".
+- Author: Yeongpil Yoon, affiliation "Independent Researcher".
 - Rule for every claim: it cites a phase report section, a unit note, or a result file. Inferences are written as such.
 
 ## Working title
