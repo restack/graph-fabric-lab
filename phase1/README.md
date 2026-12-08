@@ -19,7 +19,7 @@
 | 완료 기준 | 상태 |
 |---|---|
 | Figure 7, 12가 논문과 같은 모양 | Figure 7 충족. Figure 12는 Spraypoint·8-shortest 충족, 64-shortest 불충족 |
-| F.3 (D1 단측 기준) | 12칸 모두 하한을 넘는다. 6칸은 표 값보다 0.05 넘게 높아, 브리프 원래의 양측 ±0.05였다면 FAIL이다 |
+| F.3 (D1 단측 기준) | 12칸 모두 하한을 넘는다. 8칸은 표 값보다 0.05 넘게 높고 ±0.05 안은 4칸이라, 브리프 원래의 양측 ±0.05였다면 8칸이 FAIL이다 |
 | Figure 13 축소 규모 방향 | clique·hubs 충족. matchings는 축소 규모에서 불충족, 운영자 결정으로 논문 규모에서 충족 |
 
 RNG의 모든 우위는 LP의 최적 분할을 가정한다. ECMP 균등 분할로 계산하면 RNG는 Figure 13의 세 패턴 모두에서 모든 f에 대해 fat-tree보다 나쁘다. 논문 규모 matchings에서 RNG의 ECMP r은 LP의 6.7–12.1배다 [측정, U6, U6b]. Phase 3의 RQ4가 이 차이를 다룬다.
@@ -65,7 +65,7 @@ RNG의 모든 우위는 LP의 최적 분할을 가정한다. ECMP 균등 분할�
 | Fig 12 | Spraypoint min cut 중앙값 | 58.6 | 59 | 일치 | configuration model은 57 | [u3-min-cut](../docs/experiments/u3-min-cut.md) |
 | Fig 12 | 8-shortest 사분위 | 4.4/4.9/5.5 | 4/5/5 | 일치 | 쌍 2만 개 표본 | [u3-min-cut](../docs/experiments/u3-min-cut.md) |
 | Fig 12 | 64-shortest 사분위 | 33.0/34.4/35.9 | 16/17/18.7 | 불일치 | k-shortest 동점 규칙 미상 | [u3-min-cut](../docs/experiments/u3-min-cut.md), [u3-k-ties](../docs/experiments/u3-k-ties.md) |
-| F.3 | 12칸, 재현 중앙값 ≥ 표 값 − 0.05 (D1) | 표 | 12/12 통과 | 하한 충족. 6칸은 표보다 0.05 넘게 높음 | p=0 행은 p=4의 비인접 쌍으로 측정. p>0 행은 L에서 모델 유효 구간 밖 | [u3-min-cut](../docs/experiments/u3-min-cut.md) |
+| F.3 | 12칸, 재현 중앙값 ≥ 표 값 − 0.05 (D1) | 표 | 12/12 통과 | 하한 충족. 8칸은 표보다 0.05 넘게 높음 | p=0 행은 p=4의 비인접 쌍으로 측정. p>0 행은 L에서 모델 유효 구간 밖 | [u3-min-cut](../docs/experiments/u3-min-cut.md) |
 | §3 | 8-shortest 라우터당 엔트리, n=10K | 약 320K | 315,712 | 일치 | 스위치 한도 4–16K의 20–80배 | [u3-table-size](../docs/experiments/u3-table-size.md) |
 | §5 | Spraypoint ECMP 그룹 메모리, n=10K, h=2 | 미리 정한 d^h 그룹이면 h·d^h ≈ 8K | 목적지별 그룹 방식으로 16,697 | 목적지별 방식은 16K 한도를 넘는다 | 논문은 n이 클 때 d^h 그룹 방식(2·64² = 8,192)을 쓴다고 쓴다 [논문 §5, p.5]. d^h 방식은 구현하지 않았다 | [u3-table-size](../docs/experiments/u3-table-size.md) |
 | Fig 13 | clique 교차 f | 0.171 (판독값 보간) | 0.351 | 방향 일치, 교차는 약 2배 늦음 | ToR 192, fat-tree pod 8개 | [u6-figure13](../docs/experiments/u6-figure13.md) |
