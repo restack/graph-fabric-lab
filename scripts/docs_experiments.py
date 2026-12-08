@@ -96,7 +96,8 @@ def tor_counts(config: dict) -> list[int]:
 
 
 def scale(config: dict) -> str:
-    counts = tor_counts(config)
+    """ToR counts in the config; Figure 14 sizes come from server counts in code, so it has none."""
+    counts = [] if config["kind"] == "figure14" else tor_counts(config)
     if not counts:
         return "-"
     lo, hi = min(counts), max(counts)
@@ -229,9 +230,11 @@ def hand_part(text: str) -> str:
 
 
 def target(text: str) -> str:
+    """The TARGET_PREFIX line's first sentence, source tags dropped, for the index."""
     for line in hand_part(text).splitlines():
         if line.startswith(TARGET_PREFIX):
-            return line[len(TARGET_PREFIX):].strip()
+            first = line[len(TARGET_PREFIX):].split(". ")[0]
+            return re.sub(r"\s*\[[^\]]*\]", "", first).strip().rstrip(".")
     return ""
 
 

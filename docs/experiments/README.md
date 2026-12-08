@@ -1,0 +1,32 @@
+# 실험 설정
+
+`experiments/*.yaml` 하나마다 설정 페이지가 하나 있다. 이 파일과 각 페이지의 생성 블록은 `uv run python scripts/docs_experiments.py`가 쓴다. 손으로 고치지 않는다.
+
+| 실험 | 단계·단위 | 논문 대상 | 토폴로지 | 규모 | 최근 실행 시간 | 페이지 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `p2u0-fattree-paper` | Phase 2 P2-U0 | Figure 13의 fat-tree | fat-tree | ToR 960 | 1분 0초 | [p2u0-fattree-paper.md](p2u0-fattree-paper.md) |
+| `p2u0-figure12-ecmp` | Phase 2 P2-U0 | Figure 12의 ECMP 최단 경로 비교군 | random regular | ToR 1000 | 2분 45초 | [p2u0-figure12-ecmp.md](p2u0-figure12-ecmp.md) |
+| `p2u0-reduced-design` | Phase 2 P2-U0 | Figure 13 clique·hubs의 축소 규모 후보 | random regular, fat-tree | ToR 288–384 | 1분 36초 | [p2u0-reduced-design.md](p2u0-reduced-design.md) |
+| `p2u2-correlated-failures` | Phase 2 P2-U2 | 브리프 3절 H5, 상관 장애 | ShuffleBox, fat-tree | ToR 960 | 2시간 15분 | [p2u2-correlated-failures.md](p2u2-correlated-failures.md) |
+| `p2u2-smoke` | Phase 2 P2-U2 | 없음 | ShuffleBox, fat-tree | ToR 96 | - | [p2u2-smoke.md](p2u2-smoke.md) |
+| `p2u3-curves` | Phase 2 P2-U3 | 부록 A의 Figure 15, 17, 18 | ShuffleBox | ToR 500 | 2분 31초 | [p2u3-curves.md](p2u3-curves.md) |
+| `p2u3-d16-probe` | Phase 2 P2-U3 | Figure 16의 평평한 구간 원인 탐침 | random regular | ToR 100–450 | 4분 28초 | [p2u3-d16-probe.md](p2u3-d16-probe.md) |
+| `p2u3-lp` | Phase 2 P2-U3 | 부록 A.1의 Figure 16과 재배치 비용 | ShuffleBox | ToR 500 | 2시간 37분 | [p2u3-lp.md](p2u3-lp.md) |
+| `u0-empty` | Phase 1 U0 | 없음 | - | - | - | [u0-empty.md](u0-empty.md) |
+| `u1-topology` | Phase 1 U1 | 없음 | random regular | ToR 64–1000 | 3.4초 | [u1-topology.md](u1-topology.md) |
+| `u2-path-length` | Phase 1 U2 | Figure 7 | random regular, configuration model | ToR 128–1000 | 4분 41초 | [u2-path-length.md](u2-path-length.md) |
+| `u3-k-ties` | Phase 1 U3 | Figure 12의 64-shortest 곡선 차이 원인 | random regular, configuration model | ToR 1000 | 47초 | [u3-k-ties.md](u3-k-ties.md) |
+| `u3-min-cut` | Phase 1 U3 | Figure 12와 부록 F.3 표 | random regular, configuration model | ToR 1000–8192 | 34분 20초 | [u3-min-cut.md](u3-min-cut.md) |
+| `u3-s2-crosscheck` | Phase 1 U3 | 없음 | random regular | ToR 256 | 7.0초 | [u3-s2-crosscheck.md](u3-s2-crosscheck.md) |
+| `u3-table-size` | Phase 1 U3 | §3의 포워딩 엔트리 수 | random regular | ToR 10000 | 42초 | [u3-table-size.md](u3-table-size.md) |
+| `u4-oversub-l` | Phase 1 U4 | §9.1 기본점 3.25 | random regular, configuration model | ToR 1000 | 41분 18초 | [u4-oversub-l.md](u4-oversub-l.md) |
+| `u4-oversub-s2` | Phase 1 U4 | 없음 | random regular, configuration model | ToR 256 | 40초 | [u4-oversub-s2.md](u4-oversub-s2.md) |
+| `u5-figure11-model` | Phase 1 U5 | Figure 11의 Model 곡선 | - | ToR 500–4000 | 0.1초 | [u5-figure11-model.md](u5-figure11-model.md) |
+| `u5-figure14` | Phase 1 U5 | Figure 14, RNG의 스위치 절감률 | - | - | 0.1초 | [u5-figure14.md](u5-figure14.md) |
+| `u5-path-models` | Phase 1 U5 | Figure 7 모델 선과 Figure 12 참조값 | - | ToR 1000 | 0.0초 | [u5-path-models.md](u5-path-models.md) |
+| `u6-figure13` | Phase 1 U6 | Figure 13, 축소 규모 | random regular, fat-tree | ToR 192 | 54분 4초 | [u6-figure13.md](u6-figure13.md) |
+| `u6-min-cut` | Phase 1 U6 | §9.3의 저-f 차이 설명 | random regular | ToR 192 | 1.5초 | [u6-min-cut.md](u6-min-cut.md) |
+| `u6b-matchings-paper` | Phase 1 U6b | Figure 13 matchings, 논문 규모 | random regular, fat-tree | ToR 960 | 1시간 19분 | [u6b-matchings-paper.md](u6b-matchings-paper.md) |
+| `u7-path-length` | Phase 1 U7 | Figure 7 p=16의 누적 3홉 비율 0.925 | ShuffleBox | ToR 1000 | 27초 | [u7-path-length.md](u7-path-length.md) |
+| `u7-shufflebox` | Phase 1 U7 | §6 ShuffleBox 그래프의 스펙트럴 갭 주장 | random regular, ShuffleBox | ToR 256–1000 | 2분 23초 | [u7-shufflebox.md](u7-shufflebox.md) |
+| `u8-figure11-lp` | Phase 1 U8 | Figure 11의 시뮬레이션("RNG") 곡선 | random regular | ToR 500–4000 | 2시간 3분 | [u8-figure11-lp.md](u8-figure11-lp.md) |
