@@ -1,0 +1,125 @@
+# Spraypoint 라우팅
+
+RNG의 라우팅이다. 출발 ToR은 목적지와 무관하게 이웃 아무 곳으로나 패킷을 뿌리고(spray), 그 뒤 모든 노드는 목적지별 레벨을 따라 목적지 쪽으로 가리킨다(point). 레벨은 공유 키의 해시로 정해지므로 모든 노드가 같은 테이블을 계산한다.
+
+- 코드: [`src/rnglab/spraypoint.py`](../../src/rnglab/spraypoint.py)(`SpraypointConfig`, `num_levels`, `build`, `level_sizes`), 결과 모양은 [`src/rnglab/routing.py`](../../src/rnglab/routing.py)의 `Routing`, 규칙 검사는 [`src/rnglab/verify.py`](../../src/rnglab/verify.py)
+- 쓰는 토폴로지: [random regular](../topologies/rng-random-regular.md), [configuration model](../topologies/rng-configuration-model.md), [ShuffleBox](../topologies/rng-shufflebox.md). 비교 라우팅은 [ECMP 최단 경로](shortest-path.md). 목록은 [토폴로지 README](../topologies/README.md)
+- 코드 동작을 설명하는 문장의 근거는 위에 링크한 소스 파일이다. 논문, 측정, 추론에는 태그를 단다.
+
+![목적지 t를 둘러싼 WP0, WP1, IR, OR 레벨과 스프레이, 포인팅 경로](figures/spraypoint-levels.svg)
+
+## 레벨
+
+목적지 t마다 나머지 노드를 레벨로 나눈다 [논문 §5, p.4].
+
+| 레벨 | 정의 | 코드 값 |
+|---|---|---|
+| DEST | t 자신 | −1 |
+| WP0 | t의 이웃 전부 | 0 |
+| WP l (l = 1..ℓ) | WP(l−1)의 각 노드가 아직 레벨이 없는 이웃 중 p개를 고른 것. 앞 레벨과 t는 후보에서 빠진다 | l |
+| IR (inner ring) | WPℓ 노드의 이웃 중 레벨이 없는 노드 전부 | −2 |
+| OR (outer ring) | 나머지 전부 | −3 |
+
+- ℓ = max(1, ⌈log_p(n / 2d²)⌉)이다. 이 ℓ이면 |WPℓ ∪ IR| ≥ n/2다 [논문 §5 p.5, 부록 E.1 p.20]. `num_levels(n, d, p)`가 계산한다.
+- n = 1000, d = 64에서는 p ≥ 1이면 ℓ = 1이다. d = 64, p = 4에서 ℓ = 2가 되려면 n > 2d²p = 32,768이어야 한다 [추론, `phase0/paper-unknowns.md` 1.1절]. 이 저장소의 실험 중 ℓ > 1인 것은 n = 1000, d = 8, p = 2(ℓ = 3) 하나다 [측정, `num_levels`].
+- 논문은 "ℓ = 1 suffices for n=10K and typical values of d and p"라고 쓴다 [논문 §7, p.7].
+
+## 스프레이와 포인팅
+
+- **스프레이**: 출발지 s는 목적지와 무관하게 이웃 d개 전부를 후보로 ECMP 해싱한다. s와 t가 이웃이어도 스프레이한다. 같은 라우터의 서버로 가는 트래픽만 예외다 [논문 §5, p.4–5]. 코드에서는 `Routing.first_hop = "all_neighbors"`다.
+- **포인팅**: 스프레이 뒤 모든 노드 u는 레벨에 따라 next hop을 최대 h개 갖는다 [논문 §5, p.4].
+  1. u ∈ WP0: t로 보낸다.
+  2. u ∈ WP l, l ≥ 1: WP(l−1) 이웃 중 h개. 후보는 u를 고른 노드 하나가 아니라 u의 WP(l−1) 이웃 전부다 [논문 부록 F, Definition F.1, p.22].
+  3. u ∈ IR: WPℓ 이웃 중 h개.
+  4. u ∈ OR: IR 노드까지 최단 경로를 가진 이웃 중 h개.
+- 스프레이된 패킷이 출발지로 돌아오면 출발지도 포인팅 규칙을 따른다. 패브릭 쪽 VRF 덕분에 출발지 재방문은 최대 한 번이다 [논문 §5, p.4–5].
+- **경로 길이**는 스프레이된 이웃의 레벨이 정한다. t면 1, WP i면 i + 2, IR이면 ℓ + 3, OR이면 ℓ + 4다 [논문 부록 E.2, Theorem E.4, p.21]. h는 길이에 영향이 없다 [논문 §7.2, p.8]. 그림의 굵은 경로는 IR 이웃으로 스프레이한 4홉 경로다.
+- 스프레이 뒤에는 레벨 구조를 거스를 수 없다. Figure 3의 o1은 WP0 노드 v2와 이웃이지만 r6, w5, v3를 거친다 [논문 Figure 3, p.4].
+
+## 논문이 열어 둔 선택 S1–S6과 플래그
+
+논문만으로 정해지지 않는 곳이다(`phase0/paper-unknowns.md` 1.3절). 운영자가 Phase 0에서 기본값을 정했다(결정 D6).
+
+| # | 질문 | 구현 | 바꿀 수 있나 |
+|---|---|---|---|
+| S1 | 서로 다른 WP(l−1) 노드가 같은 후보를 고를 수 있나 | 순차·비중복. 한 부모가 고른 노드는 다음 부모의 후보가 아니다. 그래서 \|WP l\| ≤ p·\|WP(l−1)\| | 고정 (`meta["s1"] = "sequential_disjoint"`) |
+| S2 | ℓ > 1에서 IR의 next hop 후보 | `s2="wp_last"`: WPℓ 이웃만(§5 규칙 3, 기본) | `s2="any_waypoint"`: WP1..WPℓ 이웃 아무나(Definition F.1) |
+| S3 | IR 이웃이 없는 OR 노드 | `s3_fallback=True`: IR 이웃, 없으면 IR까지 BFS로 한 걸음 가까운 이웃(§5 규칙 4, 기본) | `False`: IR 이웃만. 없으면 next hop이 없고 검증기가 `no_next_hop`으로 잡는다(Definition F.1을 글자대로) |
+| S3b | 그 BFS가 지나는 노드 | `s3b_bfs_domain="all_nodes"`(기본, 외부 구현) | `"outer_ring_only"`: IR과 OR 노드만 |
+| S4 | 해시 키 | splitmix64(seed, 용도, t, u, w). 용도는 부모 순서, waypoint, next hop 셋 | seed만 바꾼다 |
+| S5 | h개 선택의 복원 여부 | 서로 다른 이웃 h개(ECMP 그룹) | 고정. 논문 모델(Definition F.5)은 복원 추출이다 [논문 p.23] |
+| S6 | 비정규 그래프의 d | ℓ 식에 평균 차수 `topo.degree.mean()`(서로 다른 이웃 수) | 고정 |
+| 부모 순서 | WP(l−1) 노드가 고르는 순서 | `parent_order="random"`: 해시 순서(기본) | `"sorted"`: 노드 번호 순(외부 구현) |
+
+- 설정은 키워드 전용 `SpraypointConfig(p=, h=, seed=, s2=, s3_fallback=, s3b_bfs_domain=, parent_order=)` 하나다. p, h, seed에는 기본값이 없다. 실험은 그래프 seed를 해시 seed로 같이 쓴다 (`phase1/PLAN.md` 1절).
+- L 규모에서 플래그는 테이블을 바꾸지 않았다 [측정, `phase1/README.md` 결정 표 D6 행]. ℓ = 1이면 WP1..WPℓ가 WPℓ 하나뿐이라 S2의 두 해석이 같다 [추론]. 플래그 차이를 재려고 넣은 케이스는 S(n = 128, d = 16)와 sparse(n = 1000, d = 8, ℓ = 3)다 (`experiments/u2-path-length.yaml`).
+
+## 코드가 만드는 것
+
+`build(topo, cfg)`는 endpoint마다 한 행인 `Routing`을 돌려준다.
+
+| 필드 | 모양 | 값 |
+|---|---|---|
+| `level` | int8[n_dst, n] | 위 레벨 코드 |
+| `next_hop` | int32[n_dst, n, h] | 포인팅 next hop, −1로 채움 |
+| `first_hop` | `"all_neighbors"` | 출발지는 모든 이웃으로 스프레이 |
+| `dst_index` | int32[n] | 노드 → 행 번호, endpoint가 아니면 −1 |
+| `meta` | dict | `routing`, 설정 전부, `ell`, `d_for_ell`, `s1`, `s4`, `s5`, `s6`, `topology` |
+
+- `level_sizes(routing)`이 목적지마다 레벨 크기를 센다.
+- `verify`는 WP0 = N(t), WP l 노드의 WP(l−1) 이웃, \|WP l\| ≤ p·\|WP(l−1)\|, IR과 OR의 정의, 레벨이 허용하는 후보 안의 next hop과 그 개수 min(h, 후보 수), WP l 노드가 t에서 정확히 l + 1 포인팅 홉인지, 포인팅 그래프가 DAG인지를 다시 계산해 본다.
+- 병렬 링크가 있는 그래프(ShuffleBox `keep_parallel`)에서 스프레이와 ECMP는 링크마다 나눈다. 링크 c개 뒤의 이웃은 몫 c를 받는다(`paths.path_length_pmf`, `oversub.ecmp`) (`phase2/PLAN.md` 1절).
+- 장애 뒤에는 `failures.fail`이 준 그래프에 `build`를 다시 부른다. 링크 상태 프로토콜이 수렴한 뒤의 상태다. `s3_fallback=True`면 t와 이어진 모든 노드가 next hop을 갖는다 [추론, `phase2/notes/u0.md` 4절].
+
+## 실험에 쓰인 설정
+
+| n, d | 그래프 | p | h | 쓰인 곳 |
+|---|---|---|---|---|
+| 1000, 64 (L) | random regular, configuration model, ShuffleBox | 1, 2, 4, 16 | 2 | U2·U7 경로 길이, Figure 7 |
+| 1000, 64 | random regular, configuration model | 4, 16, 21, 32 | 1, 2, 4 | U3 min cut, F.3 표, Figure 12 (p = 4, h = 2) |
+| 1000, 64 | random regular, configuration model | 4 | 2 | U4 LP, U8 Figure 11 기본점 |
+| 500–4000, 20–96 | random regular | 1–32 | 1–16 | U8 Figure 11 훑기 |
+| 256, 16 (S2), 128, 16 (S) | random regular, configuration model, ShuffleBox | 4, 16 | 2 | U2, U3 교차 확인, U4, U7 |
+| 1000, 8 | random regular | 2 (ℓ = 3) | 2 | U2 플래그 |
+| 8192, 64 | random regular | 4, 16, 21, 32 | 1, 2, 4 | U3 참고값 |
+| 10000, 64 | random regular | 4 | 2 | U3 엔트리 수 |
+| 192, 16 | random regular | 10 | 2 | U6 Figure 13 축소 |
+| 960, 64 | random regular | 13, 64 | 2 | U6b Figure 13 matchings |
+| 960, 64 | ShuffleBox `keep_parallel` | 13 | 2 | P2-U2 상관 장애 |
+| 288, 16 / 288, 32 / 384, 32 | random regular | 16 / 6 / 10 | 2 | P2-U0 축소 설계 A, B, C |
+| 100–500, 64 | ShuffleBox 증설 그래프 | 4 | 2 | P2-U3 Figure 16 LP |
+
+p = 13은 n = 960, d = 64, 3:1 설계에서 §7.4 절차가 허용하는 가장 작은 p다. p = 64는 가장 큰 p다 [측정, `phase1/notes/u6b.md` 1절].
+
+## 측정한 레벨 크기와 경로
+
+목적지 평균이다. OR은 L 규모에서 비어 있다.
+
+| 그래프 | p | WP0 | WP1 | IR | OR | 근거 |
+|---|---|---|---|---|---|---|
+| random regular n = 1000, d = 64 | 4 | 64 | 256 | 679 | 0 | [측정, `phase1/notes/u7.md` 5.2절] |
+| random regular n = 1000, d = 64 | 16 | 64 | 873.1 | 61.9 | 0 | 같음 |
+| ShuffleBox n = 1000, d = 64 | 4 | 62.0 | 247.9 | 689.1 | 0 | 같음 |
+| random regular n = 256, d = 16 | 4 | 16 | 64 | 173.3 | 1.7 | 같음 |
+| random regular n = 960, d = 64, seed 1 | 13 | 64 | 795.7 | 99.3 | 0 | [측정, 이 페이지 작성 때 `build` 한 번] |
+
+- L, p = 4의 경로 1/2/3/4홉 비율은 0.10/6.31/25.63/67.97%이고 Model 7.2(0.1/6.4/25.6/67.9%)와 외부 구현이 같은 값이다 [측정, `phase1/README.md` 재현 표].
+- Figure 12의 Spraypoint min cut 중앙값은 59다(논문 58.6). 같은 그래프의 ECMP 최단 경로는 4다 [측정, `phase2/notes/u0.md` 5절].
+
+## 테이블 크기
+
+- 논문은 k-shortest-paths를 쓰지 못하는 이유로 엔트리 수를 든다. n = 10K, k = 8, 경로당 라우터 4개면 라우터마다 약 320K 엔트리가 필요한데 스위치는 4–16K를 지원한다 [논문 §3, p.3].
+- 같은 계산법으로 n = 10,000, d = 64, p = 4, h = 2의 Spraypoint는 라우터당 16,697 [16,693, 16,703] 엔트리다. (목적지, next hop)마다 하나 16,633과 스프레이 그룹 64의 합이다. 측정한 8-shortest 315,712보다 18.9배 적다 [측정, `phase1/notes/u3.md` 6절].
+- 16,697은 목적지별 ECMP 그룹을 쓸 때의 수라 n = 10K에서 16K를 넘는다. 논문은 큰 n에서 가능한 d^h개 그룹을 미리 정의하는 방식으로 바꾸고, 그때 메모리는 h·d^h = 8,192로 n과 무관하다 [논문 §5, p.5]. 그 방식은 구현하지 않았다 (`decisions.tsv` 2026-12-07T17:33).
+
+## 알려진 주의점
+
+- **LP는 최적 분할을 가정한다.** ECMP 균등 분할로 계산하면 L 기본점에서 r가 11.68로 LP의 3.57배다. 가장 부하가 큰 링크는 매번 어떤 목적지의 마지막 홉이다. 논문 규모 matchings에서는 6.7–12.1배, P2-U2의 ShuffleBox에서는 장애 없이 21.3으로 7.2배다 [측정, `phase1/README.md`, `phase2/notes/u2.md` 5절]. 논문의 RNG 우위는 LP 쪽 값이다.
+- **p/d가 크면 인접 쌍의 min cut이 줄어든다.** Figure 13 축소 설계(n = 192, d = 16, p = 10, p/d = 0.63)에서 인접 쌍 중앙값이 16 중 10이다 [측정, `phase1/notes/u6.md` 4절].
+- **ℓ의 d는 서로 다른 이웃 수의 평균이다.** 병렬 링크를 세지 않는다. ShuffleBox와 configuration model에서는 d보다 작다.
+
+## 관련 기록
+
+- `phase0/paper-unknowns.md` 1절(규칙, 의사코드, S1–S6), `phase0/section2-revised.md` 2.4절
+- `phase1/PLAN.md` 1절(`Routing`, 레벨 코드, 설정), `phase1/notes/u3.md`(min cut, 엔트리 수), `phase1/README.md`
+- `phase2/notes/u0.md`(링크마다 분할, 장애 뒤 재구성)
