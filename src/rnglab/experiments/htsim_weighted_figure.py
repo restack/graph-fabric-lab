@@ -58,7 +58,7 @@ def _plot(summary: list[dict], workloads: list, modes: dict, path: Path) -> None
         ax.axhline(ecmp, color=COLORS["rng"], ls="--", lw=1, label=f"{LABELS['rng']} ECMP even split")
         ax.axhline(1.0, color="#888888", lw=1, label="LP bound (= NIC bound)")
         ax.set_yscale("log")
-        ax.set_yticks([1, 1.5, 2, 3, 5, 10, 20], ["1", "1.5", "2", "3", "5", "10", "20"])
+        ax.set_yticks([1, 1.5, 2, 3, 5, 10, 20, 50], ["1", "1.5", "2", "3", "5", "10", "20", "50"])
         ax.set_xticks(x, [f"{m}" if f == "rng" else f"tree {m}" for f, m in bars], rotation=35, fontsize=8)
         ax.set_title(TITLES.get(workload, workload), fontsize=10)
         ax.tick_params(colors="#666666")
