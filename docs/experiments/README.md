@@ -7,6 +7,7 @@
 | `p2u0-fattree-paper` | Phase 2 P2-U0 | Figure 13의 fat-tree | fat-tree | ToR 960 | 1분 0초 | [p2u0-fattree-paper.md](p2u0-fattree-paper.md) |
 | `p2u0-figure12-ecmp` | Phase 2 P2-U0 | Figure 12의 ECMP 최단 경로 비교군 | random regular | ToR 1000 | 2분 45초 | [p2u0-figure12-ecmp.md](p2u0-figure12-ecmp.md) |
 | `p2u0-reduced-design` | Phase 2 P2-U0 | Figure 13 clique·hubs의 축소 규모 후보 | random regular, fat-tree | ToR 288–384 | 1분 36초 | [p2u0-reduced-design.md](p2u0-reduced-design.md) |
+| `p2u1-link-failures` | Phase 2 P2-U1 | NANOG 98 발표 슬라이드 "Failures degrade performance gracefully in RNG"(영상 24:55–25:57) | random regular, fat-tree | ToR 384–960 | 4시간 13분 | [p2u1-link-failures.md](p2u1-link-failures.md) |
 | `p2u2-correlated-failures` | Phase 2 P2-U2 | 브리프 3절 H5, 상관 장애 | ShuffleBox, fat-tree | ToR 960 | 2시간 15분 | [p2u2-correlated-failures.md](p2u2-correlated-failures.md) |
 | `p2u2-smoke` | Phase 2 P2-U2 | 없음 | ShuffleBox, fat-tree | ToR 96 | - | [p2u2-smoke.md](p2u2-smoke.md) |
 | `p2u3-curves` | Phase 2 P2-U3 | 부록 A의 Figure 15, 17, 18 | ShuffleBox | ToR 500 | 2분 31초 | [p2u3-curves.md](p2u3-curves.md) |
