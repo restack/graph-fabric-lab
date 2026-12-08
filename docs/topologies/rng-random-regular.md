@@ -46,8 +46,29 @@ networkx 생성기는 d = O(n^(1/3 − ε))에서만 점근적으로 균등하�
 | Figure 13 논문 규모 | 960 | 64 | 128 | Spraypoint p = 13, 64, h = 2 | U6b matchings (`experiments/u6b-matchings-paper.yaml`). 서버 61,440 |
 | 축소 설계 A, B, C | 288, 288, 384 | 16, 32, 32 | 32, 64, 64 | p = 16, 6, 10 | P2-U0 후보 (`experiments/p2u0-reduced-design.yaml`). C가 P2-U1 clique·hubs 설계로 정해졌다 (`decisions.tsv` 2026-12-07T19:46) |
 | d = 16 탐침 | 100–450 | 16 | | Spraypoint p = 4, h = 2 | P2-U3 Figure 16 평탄 구간 확인 |
+| Phase 3 1:1 (AI) | 64–1024 | 48–120 | 64, 128 | Spraypoint p = p_min, d, h = 2 | P3-U0 (`experiments/p3u0-designs.yaml`). GPU 1K, 4K, 16K, ToR마다 NIC 8–32개. 아래 "AI 패브릭 설계" |
 
 Figure 13의 두 설계는 §7.4 설계 절차(`model.design`)가 고른 값이다. n = 192, d = 16은 32포트에서 fat-tree 스위치 수가 정수가 되는 유일한 서버 수 3072에서 나오고, n = 960, d = 64, p = 13은 61,440 서버와 128포트에서 나온다 [측정, `phase1/notes/u6.md` 1절, `phase1/notes/u6b.md` 1절].
+
+## AI 패브릭 설계 (Phase 3)
+
+`aifabric.rng(gpus, ports, nics, *, placement, seed)`가 GPU 수로 non-blocking RNG를 짓는다. ToR은 포트 P를 NIC `nics`개와 메시 링크 d = P − nics로 나누고(d ≥ nics), ToR n = G / nics개를 random d-정규 그래프로 잇는다. NIC 배치는 [`Attachment`](rail-fat-tree.md#attachment와-스위치-수요)로 정한다. `per_rack`은 서버의 NIC 8개를 한 ToR에, `rail`은 ToR 8개 그룹에서 서버마다 NIC i를 ToR i에 붙인다. 그래프는 seed로만 정해지므로 두 배치가 같은 그래프를 쓴다.
+
+- **크기 고르기**: `aifabric.rng_sizes`가 서버를 쪼개지 않고(nics가 8의 배수이고 G를 나눔) 단순 그래프가 되는(d ≤ n − 1, n·d 짝수, n이 8의 배수) nics를 모두 내고, 각각 Model 7.3의 종단 비율 (nics/d)·ratio(n, d, p, h)가 1 이하인 p를 붙인다. `rng_size`는 그런 p가 있는 가장 적은 ToR을 고른다. §7.4 절차(`model.design`)를 서버 단위와 단순 그래프로 제한한 것이다. `model.design`은 64포트 GPU 1,024개에서 n = 32, d = 32를 고르는데 그런 단순 그래프는 없다 [측정].
+- **p와 h**: h = 2(논문 기본값)이고 p는 Model 7.3이 허용하는 가장 작은 p(`p_min`)와 p = d 둘 다 LP로 푼다. 1:1인지는 LP가 정한다. Phase 1의 정의대로 스위치 순열에서 LP r ≤ 1이다.
+- **조밀한 그래프**: d > (n − 1)/2면 networkx의 짝짓기가 멈춘다(n = 128, d = 120에서 2분 넘게 끝나지 않음). 그래서 random (n − 1 − d)-정규 그래프의 여그래프를 쓴다. 여그래프는 균등 분포를 균등 분포로 옮긴다 [측정, 추론]. `meta["graph"]["generator"]`에 남는다.
+- **조밀하면 p가 무의미하다.** WP0이 d개이고 남은 노드가 n − 1 − d개뿐이라 p = 1에서도 WP1이 나머지를 모두 덮는다. 포인팅 후보는 p와 무관하므로 p_min과 p = d가 같은 테이블을 만든다(64포트 GPU 1K, 128포트 4K에서 LP r가 같다) [측정, `experiments/p3u0-designs.yaml`].
+
+| 포트 | GPU | nics | n | d | p_min | 메시 링크 | 쓰인 곳 |
+|---|---|---|---|---|---|---|---|
+| 64 | 1,024 | 16 | 64 | 48 | 1 | 1,536 | P3-U0 |
+| 64 | 4,096 | 16 | 256 | 48 | 4 | 6,144 | P3-U0 |
+| 64 | 16,384 | 16 | 1,024 | 48 | 20 | 24,576 | P3-U0 |
+| 128 | 1,024 | 8 | 128 | 120 | 1 | 7,680 | P3-U0. 단순 그래프가 되는 유일한 크기 |
+| 128 | 4,096 | 32 | 128 | 96 | 1 | 6,144 | P3-U0 |
+| 128 | 16,384 | 32 | 512 | 96 | 4 | 24,576 | P3-U0 |
+
+스위치 순열 LP r는 64포트 16K에서만 1을 넘는다(1.003–1.009, seed 3개). 나머지는 0.14–0.92다. r는 (nics/d) × 평균 Spraypoint 경로 길이를 1–3% 아래에서 따른다. 스프레이 첫 홉 때문에 n ≫ d에서 경로가 3홉에 가까워지므로 1:1에는 d ≥ 약 3·nics가 필요하다 [측정, 추론, `phase3/notes/u0.md` 3절].
 
 ## 측정한 성질
 

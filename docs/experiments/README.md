@@ -14,6 +14,7 @@
 | `p2u3-curves` | Phase 2 P2-U3 | 부록 A의 Figure 15, 17, 18 | ShuffleBox | ToR 500 | 2분 31초 | [p2u3-curves.md](p2u3-curves.md) |
 | `p2u3-d16-probe` | Phase 2 P2-U3 | Figure 16의 평평한 구간 원인 탐침 | random regular | ToR 100–450 | 4분 28초 | [p2u3-d16-probe.md](p2u3-d16-probe.md) |
 | `p2u3-lp` | Phase 2 P2-U3 | 부록 A.1의 Figure 16과 재배치 비용 | ShuffleBox | ToR 500 | 2시간 37분 | [p2u3-lp.md](p2u3-lp.md) |
+| `p3u0-designs` | Phase 3 P3-U0 | RQ3 1:1 비용 비교에 쓸 설계 | random regular, rail-optimized fat-tree | - | 58분 6초 | [p3u0-designs.md](p3u0-designs.md) |
 | `p3u3-htsim-validation` | Phase 3 P3-U3 | 없음 | random regular, fat-tree | ToR 32 | 5분 40초 | [p3u3-htsim-validation.md](p3u3-htsim-validation.md) |
 | `u0-empty` | Phase 1 U0 | 없음 | - | - | - | [u0-empty.md](u0-empty.md) |
 | `u1-topology` | Phase 1 U1 | 없음 | random regular | ToR 64–1000 | 3.4초 | [u1-topology.md](u1-topology.md) |

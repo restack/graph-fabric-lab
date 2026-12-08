@@ -33,17 +33,19 @@ TOPOLOGY_PAGES = {
     "configuration_model": "../topologies/rng-configuration-model.md",
     "shufflebox": "../topologies/rng-shufflebox.md",
     "fat_tree": "../topologies/fat-tree.md",
+    "rail_fat_tree": "../topologies/rail-fat-tree.md",
 }
 SPRAYPOINT_PAGE = "../routing/spraypoint.md"
 SHORTEST_PAGE = "../routing/shortest-path.md"
 TOPOLOGY_NAMES = {"random_regular": "random regular", "configuration_model": "configuration model",
-                  "shufflebox": "ShuffleBox", "fat_tree": "fat-tree"}
+                  "shufflebox": "ShuffleBox", "fat_tree": "fat-tree", "rail_fat_tree": "rail-optimized fat-tree"}
 # Kinds whose graph is not named by an {n, d, graph} mapping in the config.
 KIND_TOPOLOGIES = {
     "empty": [], "model_oversub": [], "model_paths": [], "figure14": [],
     "expansion_curves": ["shufflebox"], "expansion_lp": ["shufflebox"],
     "failure_units": ["shufflebox", "fat_tree"],
     "shufflebox_compare": ["random_regular", "shufflebox"],
+    "ai_fabrics": ["random_regular", "rail_fat_tree"],
 }
 
 
@@ -72,7 +74,8 @@ def topologies(config: dict) -> list[str]:
 
 def routings(config: dict) -> list[str]:
     spray = any(m.get("spraypoint") or "p" in m or "ps" in m for m in walk(config))
-    shortest = "fat_tree" in topologies(config) or any("shortest_path" in m for m in walk(config))
+    trees = {"fat_tree", "rail_fat_tree"} & set(topologies(config))
+    shortest = bool(trees) or any("shortest_path" in m for m in walk(config))
     return [page for page, used in ((SPRAYPOINT_PAGE, spray), (SHORTEST_PAGE, shortest)) if used]
 
 

@@ -10,17 +10,18 @@ graph-fabric-lab의 시뮬레이션이 쓰는 네트워크 토폴로지와 그 �
 
 | 페이지 | 한 줄 | 코드 | 실험에 쓰인 설계 | 쓰인 곳 |
 |---|---|---|---|---|
-| [random regular](rng-random-regular.md) | ToR마다 무작위 ToR d개와 링크 하나씩인 단순 d-정규 그래프. 기본 RNG 그래프 | `topology.random_regular` | n = 1000, d = 64(L); n = 960, d = 64, P = 128; n = 192, d = 16, P = 32; n = 256, d = 16(S2); 축소 A, B, C(n = 288, 288, 384) | U1–U8, U6b, P2-U0 |
+| [random regular](rng-random-regular.md) | ToR마다 무작위 ToR d개와 링크 하나씩인 단순 d-정규 그래프. 기본 RNG 그래프. Phase 3 1:1 AI 설계도 여기 | `topology.random_regular`, `aifabric.rng` | n = 1000, d = 64(L); n = 960, d = 64, P = 128; n = 192, d = 16, P = 32; n = 256, d = 16(S2); 축소 A, B, C(n = 288, 288, 384) | U1–U8, U6b, P2-U0, P3-U0 |
 | [configuration model](rng-configuration-model.md) | 반쪽 간선 짝짓기에서 루프를 버리고 중복을 합친 그래프. 평균 차수 약 62 | `topology.configuration_model` | n = 1000, d = 64; n = 256, d = 16 | U2, U3, U4 비교 |
 | [ShuffleBox](rng-shufflebox.md) | 논문 §6의 방, 패널, ShuffleBox, 트렁크를 짓고 광섬유 경로를 따라간 그래프 | `shufflebox.generate`, `expansion.py` | n = 1000, d = 64, 방 10 × 100, 박스 500; n = 960, d = 64, 방 10 × 96, 박스 480, `keep_parallel`; n = 256, d = 16, 방 4; 증설 방 1–5 × 100 | U7, P2-U2, P2-U3 |
 | [fat tree](fat-tree.md) | 3계층 fat tree, 3:1은 agg–spine 사이, pod 안 ToR–agg 병렬 링크 | `fattree.topology`, `fattree.pod_cut_bound` | 32포트 pod 8 × 24(192 + 128 + 32); 128포트 pod 40 × 24(960 + 640 + 160, 링크 4개, spine–pod 3–4); 64포트 pod 16 × 24(축소 C) | U6, U6b, P2-U0, P2-U2 |
+| [rail-optimized fat tree](rail-fat-tree.md) | GPU NIC i를 rail leaf i에 꽂는 non-blocking 2·3계층 트리. GPU–스위치 연결(`Attachment`)과 GPU→스위치 수요 집계도 여기 | `aifabric.rail_fat_tree`, `attachment` | GPU 1K, 4K, 16K × 64·128포트(24–1,280 스위치) | P3-U0 |
 
 ## 라우팅
 
 | 페이지 | 한 줄 | 코드 | 쓰는 토폴로지 |
 |---|---|---|---|
 | [Spraypoint](../routing/spraypoint.md) | 출발지는 모든 이웃으로 스프레이하고, 그 뒤 목적지별 레벨 WP0..WPℓ, IR, OR을 따라 포인팅한다. p, h와 S1–S6 플래그 | `spraypoint.build` | random regular, configuration model, ShuffleBox |
-| [ECMP 최단 경로](../routing/shortest-path.md) | t에 한 홉 가까운 이웃 전부가 next hop. fat tree에서는 up-down, 장애 뒤에는 valley 경로가 섞일 수 있다 | `shortest.build` | fat tree, random regular(Figure 12 비교군) |
+| [ECMP 최단 경로](../routing/shortest-path.md) | t에 한 홉 가까운 이웃 전부가 next hop. fat tree에서는 up-down, 장애 뒤에는 valley 경로가 섞일 수 있다 | `shortest.build` | fat tree, rail-optimized fat tree, random regular(Figure 12 비교군) |
 
 ## 실험 설정별 토폴로지와 라우팅
 
@@ -43,6 +44,7 @@ graph-fabric-lab의 시뮬레이션이 쓰는 네트워크 토폴로지와 그 �
 | `p2u2-correlated-failures`, `p2u2-smoke` | ShuffleBox `keep_parallel`; fat tree 128포트 | Spraypoint p = 13; 최단 경로, 장애 뒤 다시 만듦 |
 | `p2u3-curves`, `p2u3-lp` | ShuffleBox 증설(`transpose` + `lane_pair`) | Spraypoint p = 4 |
 | `p2u3-d16-probe` | random regular d = 16 | Spraypoint p = 4 |
+| `p3u0-designs` | rail-optimized fat tree 6개; random regular n = 64–1024, d = 48–120 | 최단 경로; Spraypoint p = p_min, d |
 
 ## 그림과 도구
 
