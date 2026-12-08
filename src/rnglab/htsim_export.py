@@ -74,7 +74,8 @@ class SimResult:
     rx_window: np.ndarray  # int64[F][2], delivered wire bytes at the window's start and end
     rx_end: np.ndarray  # int64[F], delivered wire bytes when the run stopped
     link_bytes: np.ndarray  # int64[D], bytes that crossed each directed link inside the window
-    trace: np.ndarray  # int64[K, 3]: flow, directed link, data packets over the whole run (with -trace)
+    trace: np.ndarray  # int64[K, 4] over the whole run (with -trace): flow, directed link, data
+    # packets that crossed it (trimmed headers included, so counts follow paths), and untrimmed ones
 
     @property
     def window_s(self) -> float:
@@ -215,7 +216,7 @@ def parse(path: Path) -> SimResult:
     link_bytes = np.array(lines[pos + 1 : pos + 1 + count], dtype=np.int64)
     pos += 1 + count
     count = int(lines[pos].split()[1])
-    trace = np.array([line.split() for line in lines[pos + 1 : pos + 1 + count]], dtype=np.int64).reshape(-1, 3)
+    trace = np.array([line.split() for line in lines[pos + 1 : pos + 1 + count]], dtype=np.int64).reshape(-1, 4)
     return SimResult(header=header, src=flows[:, 1].astype(np.int32), dst=flows[:, 2].astype(np.int32),
                      size=flows[:, 3].astype(np.int64), start_us=flows[:, 4], finish_ps=flows[:, 5].astype(np.int64),
                      rx_window=flows[:, 6:8].astype(np.int64), rx_end=flows[:, 8].astype(np.int64),

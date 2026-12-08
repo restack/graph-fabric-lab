@@ -14,9 +14,11 @@ which links each connection's packets took, and the record holds:
                switch on more than one link (a Spraypoint source may use two: spray, then point
                after a return), the realized peak link load next to oversub.ecmp r, and the L1
                gap between realized and even-split link loads
-  most_loaded  on the realized hottest fabric link, the delivered rate of the connections on it
-               weighted by their share of it, per unit of demand, times that link's load: 1 when
-               the link the model makes hottest is full of the flows the model puts there
+  most_loaded  on the realized hottest fabric link, the goodput of the connections on it, each
+               weighted by the share of its delivered packets that came over the link (all of it
+               for one entropy), divided by the link's load to give a rate per unit of demand;
+               times the load (ratio) it is 1 when the link the model makes hottest is full of
+               the flows the model puts there
   rates        per host pair (its connections summed), in NIC units: min, p10, median, mean,
                Jain index, and the same for the max-min fluid model on the traced paths
   static       LP and ECMP r of the ToR permutation, and the max-min model on the even split
@@ -90,13 +92,16 @@ def _one(spec: dict, sim: dict, seed: int, mode_name: str, mode: dict, fabric_na
     lp, ecmp = oversub.lp(topo, routing, tr), oversub.ecmp(topo, routing, tr)
     weight = np.full(src.size, 1.0 / conns)  # each connection's demand in NIC units
     traced = fluid.traced_fractions(res.trace, src.size, exported, src)
+    carried = fluid.traced_fractions(res.trace, src.size, exported, src, dst)
     if mode["lb"] == "single":
+        # Every packet a sink delivers crossed each link of the one path whole.
         traced = scipy.sparse.csr_array((np.ones_like(traced.data), traced.indices, traced.indptr), shape=traced.shape)
+        carried = traced
     load = traced.T @ weight
     hot = int(np.argmax(load[: exported.fabric]))
-    on_hot = traced[:, [hot]].toarray().ravel()
     rate = res.rate()
-    per_demand = float((on_hot * rate).sum() / (on_hot * weight).sum())
+    on_hot = float(carried[:, [hot]].toarray().ravel() @ rate)
+    per_demand = on_hot / float(load[hot])
     even = fluid.ecmp_fractions(topo, routing, hosts, exported, pair_src, pair_dst)
     even_load = np.asarray(even.sum(axis=0)).ravel()[: exported.fabric]
     model_traced = fluid.maxmin(traced, exported.capacity)
@@ -114,9 +119,9 @@ def _one(spec: dict, sim: dict, seed: int, mode_name: str, mode: dict, fabric_na
             "load_l1_gap": float(np.abs(load[: exported.fabric] - even_load).sum() / even_load.sum()),
             "source_links_per_flow": _source_links(res.trace, exported, hosts, src),
         },
-        "most_loaded": {"link": hot, "load": float(load[hot]), "per_demand_rate": per_demand,
-                        "ratio": per_demand * float(load[hot]), "utilization": float(res.utilization(exported)[hot]),
-                        "flows": int((on_hot > 0).sum())},
+        "most_loaded": {"link": hot, "load": float(load[hot]), "per_demand_rate": per_demand, "ratio": on_hot,
+                        "utilization": float(res.utilization(exported)[hot]),
+                        "flows": int((traced[:, [hot]].toarray() > 0).sum())},
         "rates": {"sim": _stats(_per_pair(rate, conns)), "maxmin_traced": _stats(_per_pair(model_traced, conns))},
         "sim": {k: res.header[k] for k in ("events", "wall_s", "process_s", "rtt_ps", "bdp_pkt", "queue_bytes")}
                | {"simulated_s": res.header["end_ps"] * 1e-12, "window_s": res.window_s},

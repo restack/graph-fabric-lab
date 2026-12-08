@@ -76,13 +76,23 @@ def ecmp_fractions(topo: Topology, routing: Routing, hosts: Hosts, exported: Lin
     return scipy.sparse.csr_array((vals, (rows, cols)), shape=(src.size, exported.capacity.size))
 
 
-def traced_fractions(trace: np.ndarray, flows: int, exported: Links, src) -> scipy.sparse.csr_array:
-    """[F, D] fractions measured by htsim_graph -trace: data packets of the flow on each link over
-    the packets it sent up its host uplink. Trimmed headers count, since they keep their path."""
-    flow, link, data = trace[:, 0], trace[:, 1], trace[:, 2].astype(np.float64)
-    sent = np.zeros(flows)
-    up = link == exported.fabric + 2 * np.asarray(src)[flow]
-    np.add.at(sent, flow[up], data[up])
-    if np.any(sent == 0):
-        raise ValueError("a traced flow sent nothing up its uplink")
-    return scipy.sparse.csr_array((data / sent[flow], (flow, link)), shape=(flows, exported.capacity.size))
+def traced_fractions(trace: np.ndarray, flows: int, exported: Links, src, dst=None) -> scipy.sparse.csr_array:
+    """[F, D] fractions measured by htsim_graph -trace.
+
+    Without dst: a flow's data packets on each link, trimmed headers included, over the packets
+    it sent up its uplink. A header keeps its packet's path, so this is where the switches sent
+    the flow. With dst: its untrimmed packets on each link over the untrimmed packets that
+    reached its downlink, the share of what it delivered that came over each link (exact when no
+    packet is trimmed after crossing the link whole).
+    """
+    flow, link = trace[:, 0], trace[:, 1]
+    if dst is None:
+        data, ends = trace[:, 2], exported.fabric + 2 * np.asarray(src)
+    else:
+        data, ends = trace[:, 3], exported.fabric + 2 * np.asarray(dst) + 1
+    total = np.zeros(flows)
+    end = link == ends[flow]
+    np.add.at(total, flow[end], data[end])
+    if np.any(total == 0):
+        raise ValueError("a traced flow has no packets at its host link")
+    return scipy.sparse.csr_array((data / total[flow], (flow, link)), shape=(flows, exported.capacity.size))

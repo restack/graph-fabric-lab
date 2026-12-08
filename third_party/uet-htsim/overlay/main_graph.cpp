@@ -26,16 +26,16 @@
  *   -pfc_pkts LOW HIGH [lossless input thresholds, default 0.5 and 1 BDP]
  *   -dcqcn_k PKTS [BDP/5]        DCQCN marking threshold
  *   -lossy                       RoCE/DCQCN on drop-tail queues instead of PFC (lossless input)
- *   -trace                       write per-(flow, link) data packet counts
+ *   -trace                       write per-(flow, link) data packet counts, all and untrimmed
  *   -stdout FILE                 keep upstream's console output there; dropped by default
  *                                (DCQCN prints a line per rate update)
  *   -seed N [1]
  *
  * The output file lists, per flow, the wire bytes of the unique data packets its sink had
  * delivered in order at the window's start, at its end and when the run stopped, plus its
- * finish time; per directed link, the bytes that
- * crossed it inside the window; with -trace, the data packets of each flow on each link over the
- * whole run; and the event count and wall time of the run.
+ * finish time; per directed link, the bytes that crossed it inside the window; with -trace, the
+ * data packets of each flow on each link over the whole run, all and untrimmed; and the event
+ * count and wall time of the run.
  */
 
 #include <chrono>
@@ -251,7 +251,7 @@ int main(int argc, char** argv) {
     }
 
     GraphTopology topo(spec, linkspeed, queues, hop_latency, switch_latency, o.seed, eventlist);
-    std::unordered_map<uint64_t, uint64_t> trace;
+    std::unordered_map<uint64_t, std::array<uint64_t, 2>> trace;
     if (o.trace)
         GraphSwitch::trace = &trace;
 
@@ -376,10 +376,11 @@ int main(int argc, char** argv) {
     for (size_t i = 0; i < flows.size(); i++)
         index[flows[i].flow_id] = i;
     std::vector<std::string> rows;
-    for (const auto& [key, bytes] : trace) {
+    for (const auto& [key, counts] : trace) {
         auto it = index.find(key >> 32);
         if (it != index.end())
-            rows.push_back(std::to_string(it->second) + " " + std::to_string(key & 0xffffffff) + " " + std::to_string(bytes));
+            rows.push_back(std::to_string(it->second) + " " + std::to_string(key & 0xffffffff) + " "
+                           + std::to_string(counts[0]) + " " + std::to_string(counts[1]));
     }
     out << "trace " << rows.size() << "\n";
     for (const auto& r : rows)

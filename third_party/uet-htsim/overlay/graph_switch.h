@@ -23,6 +23,7 @@
  * trimmed size. Host downlinks count at the forwarding decision, before any trim there.
  */
 
+#include <array>
 #include <cstdint>
 #include <unordered_map>
 #include <unordered_set>
@@ -57,9 +58,10 @@ public:
 
     const std::vector<Port>& ports() const { return _fabric; }
 
-    // Optional per-(flow, link) count of data packets, trimmed headers included, keyed by
-    // (flow_id << 32 | link). A header follows its packet's path, so counts hold along a path.
-    static std::unordered_map<uint64_t, uint64_t>* trace;
+    // Optional per-(flow, link) data packet counts, keyed by (flow_id << 32 | link): [0] every
+    // data packet that crossed the link, trimmed headers included, so counts follow paths;
+    // [1] the ones that crossed it untrimmed, the data the link carried.
+    static std::unordered_map<uint64_t, std::array<uint64_t, 2>>* trace;
 
 private:
     struct Host {

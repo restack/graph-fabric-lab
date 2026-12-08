@@ -102,12 +102,12 @@ def test_matrix_and_result_round_trip(tmp_path):
         "linkspeed_bps 100000000000 mtu 4096 bdp_pkt 43 rtt_ps 13996800 queue_bytes 176128",
         "end_ps 2000000000 events 10 wall_s 0.5", "window_ps 1000000000 2000000000",
         "flows 2", "0 0 2 0 0 -1 0 6250000 6250000", "1 1 3 1000 5 1500000 1000 1000 1000",
-        "links 3", "7", "8", "9", "trace 1", "0 4 12"]) + "\n")
+        "links 3", "7", "8", "9", "trace 1", "0 4 12 11"]) + "\n")
     res = hx.parse(tmp_path / "out.txt")
     assert res.header["linkspeed_bps"] == 100_000_000_000 and res.header["window_ps"] == (10**9, 2 * 10**9)
     assert np.allclose(res.rate(), [0.5, 0.0])  # 50 Mbit in 1 ms on a 100 Gbps link
     assert res.finish_ps.tolist() == [-1, 1500000] and res.link_bytes.tolist() == [7, 8, 9]
-    assert res.trace.tolist() == [[0, 4, 12]]
+    assert res.trace.tolist() == [[0, 4, 12, 11]]
 
 
 @needs_binary

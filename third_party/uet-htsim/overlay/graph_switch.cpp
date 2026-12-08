@@ -5,7 +5,7 @@
 #include "fat_tree_switch.h"  // freeBSDHash, the hash FatTreeSwitch uses for ECMP
 #include "queue.h"
 
-std::unordered_map<uint64_t, uint64_t>* GraphSwitch::trace = nullptr;
+std::unordered_map<uint64_t, std::array<uint64_t, 2>>* GraphSwitch::trace = nullptr;
 
 GraphSwitch::GraphSwitch(EventList& eventlist, uint32_t id, simtime_picosec delay, uint32_t salt,
                          bool spray_from_hosts, const std::vector<uint32_t>& host_switch,
@@ -123,6 +123,9 @@ Route* GraphSwitch::getNextHop(Packet& pkt, BaseQueue*) {
 
 void GraphSwitch::count(const Packet& pkt, uint32_t link) {
     _link_bytes[link] += pkt.size();
-    if (trace && (pkt.type() == UECDATA || pkt.type() == ROCE))
-        (*trace)[(uint64_t)pkt.flow_id() << 32 | link]++;
+    if (trace && (pkt.type() == UECDATA || pkt.type() == ROCE)) {
+        auto& counts = (*trace)[(uint64_t)pkt.flow_id() << 32 | link];
+        counts[0]++;
+        counts[1] += !pkt.header_only();
+    }
 }
