@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="504" viewBox="0 0 960 504" role="img" aria-labelledby="title desc">
+  <title id="title">ECMP shortest path</title>
+  <desc id="desc">(a) On a small graph laid out by hop distance to t, every node's next hops are all neighbours one hop closer; source s at level 3 has two next hops, d and e, and links inside one level are unused. (b) In a fat tree after the s-A2 links and A1's spine links fail, every shortest path from s goes up, down, then up again, such as s, A1, x, A2, S1, A3, t: 6 hops instead of the 4-hop up-down path before the failure.</desc>
+  <style>
+    /* Dark face by default; the light face re-points the same names. */
+    svg {
+      --bg: #101218; --panel: #15171f; --panel-raised: #1c1f29; --ink-strong: #f3f4f8; --ink: #e6e8ef;
+      --ink-muted: #9fa6b8; --line: #303545; --edge: #626a80; --accent: #b2e879; --accent-ground: #1f3316;
+      --info: #70c5d0; --warning: #ecc35f; --danger: #f2867a;
+    }
+    @media (prefers-color-scheme: light) {
+      svg {
+        --bg: #f6f7fa; --panel: #ffffff; --panel-raised: #f3f4f8; --ink-strong: #0c0d12; --ink: #15171f;
+        --ink-muted: #5a6175; --line: #d9dce5; --edge: #7b8296; --accent: #257a0c; --accent-ground: #ecfadc;
+        --info: #2b7f8a; --warning: #8a5a00; --danger: #b9473b;
+      }
+    }
+    text { font-family: 'DM Sans', Pretendard, 'Noto Sans CJK KR', 'Noto Sans KR', Arial, sans-serif; }
+    .bg { fill: var(--bg); }
+    .node { fill: var(--panel); stroke: var(--edge); stroke-width: 1; }
+    .group { fill: var(--panel-raised); stroke: var(--line); stroke-width: 1; }
+    .frame { fill: none; stroke: var(--line); stroke-width: 1; }
+    .node-selected { fill: var(--accent-ground); stroke: var(--accent); stroke-width: 1.5; }
+    .node-danger { fill: none; stroke: var(--danger); stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .label { fill: var(--ink); font-size: 17px; font-weight: 600; text-anchor: middle; }
+    .label-start { fill: var(--ink); font-size: 17px; font-weight: 600; }
+    .label-selected { fill: var(--accent); font-size: 17px; font-weight: 600; text-anchor: middle; }
+    .strong { fill: var(--ink-strong); font-size: 17px; font-weight: 600; }
+    .note { fill: var(--ink-muted); font-size: 15px; text-anchor: middle; }
+    .note-start { fill: var(--ink-muted); font-size: 15px; }
+    .note-end { fill: var(--ink-muted); font-size: 15px; text-anchor: end; }
+    .ink-start { fill: var(--ink); font-size: 15px; }
+    .accent-text { fill: var(--accent); font-size: 15px; font-weight: 600; }
+    .info-text { fill: var(--info); font-size: 15px; font-weight: 600; }
+    .danger-text { fill: var(--danger); font-size: 15px; font-weight: 600; }
+    .warning-text { fill: var(--warning); font-size: 15px; font-weight: 600; }
+    .mono { font-family: 'IBM Plex Mono', 'Courier New', monospace; }
+    .link { fill: none; stroke: var(--edge); stroke-width: 1.5; marker-end: url(#arrow); }
+    .wire { fill: none; stroke: var(--edge); stroke-width: 1.2; }
+    .wire-faint { fill: none; stroke: var(--line); stroke-width: 1; }
+    .wire-accent { fill: none; stroke: var(--accent); stroke-width: 2; }
+    .wire-info { fill: none; stroke: var(--info); stroke-width: 1.5; }
+    .wire-danger { fill: none; stroke: var(--danger); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .link-accent { fill: none; stroke: var(--accent); stroke-width: 2; marker-end: url(#arrow-accent); }
+    .link-info { fill: none; stroke: var(--info); stroke-width: 1.5; stroke-dasharray: 5 4; marker-end: url(#arrow-info); }
+    .link-info-solid { fill: none; stroke: var(--info); stroke-width: 2; marker-end: url(#arrow-info); }
+    .head { fill: var(--edge); }
+    .head-accent { fill: var(--accent); }
+    .head-info { fill: var(--info); }
+    .dot { fill: var(--panel); stroke: var(--edge); stroke-width: 1.2; }
+    .dot-accent { fill: var(--accent-ground); stroke: var(--accent); stroke-width: 1.5; }
+    .dot-info { fill: var(--panel); stroke: var(--info); stroke-width: 1.5; }
+    .ring { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head" d="M0 0 L10 5 L0 10 Z"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-accent" d="M0 0 L10 5 L0 10 Z"/>
+    </marker>
+    <marker id="arrow-info" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-info" d="M0 0 L10 5 L0 10 Z"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="960" height="504"/>
+  <rect class="frame" x="16" y="16" width="440" height="380" rx="7"/>
+  <text class="label-start" x="32" y="44">(a) 임의 그래프: 한 홉 가까운 이웃 전부</text>
+  <line class="wire-faint" x1="300" y1="120" x2="300" y2="210"/>
+  <line class="wire-faint" x1="190" y1="170" x2="190" y2="250"/>
+  <line class="wire-faint" x1="80" y1="170" x2="80" y2="290"/>
+  <line class="wire-faint" x1="190" y1="90" x2="190" y2="170"/>
+  <path class="link-info-solid" d="M314.1 132.7 L385.9 197.3"/>
+  <path class="link-info-solid" d="M319.0 210.0 L381.0 210.0"/>
+  <path class="link" d="M314.1 287.3 L385.9 222.7"/>
+  <path class="link-info-solid" d="M208.3 95.0 L281.7 115.0"/>
+  <path class="link-info-solid" d="M207.3 162.1 L282.7 127.9"/>
+  <path class="link-info-solid" d="M207.9 176.5 L282.1 203.5"/>
+  <path class="link" d="M207.9 243.5 L282.1 216.5"/>
+  <path class="link" d="M207.3 257.9 L282.7 292.1"/>
+  <path class="link" d="M208.3 325.0 L281.7 305.0"/>
+  <path class="link-info-solid" d="M95.4 158.8 L174.6 101.2"/>
+  <path class="link-info-solid" d="M99.0 170.0 L171.0 170.0"/>
+  <path class="link" d="M97.9 283.5 L172.1 256.5"/>
+  <path class="link" d="M97.9 296.5 L172.1 323.5"/>
+  <circle class="dot" cx="400" cy="210" r="16"/>
+  <text class="label mono" x="400" y="215" style="font-size:15px;text-anchor:middle">t</text>
+  <circle class="dot" cx="300" cy="120" r="16"/>
+  <text class="label mono" x="300" y="125" style="font-size:15px;text-anchor:middle">a</text>
+  <circle class="dot" cx="300" cy="210" r="16"/>
+  <text class="label mono" x="300" y="215" style="font-size:15px;text-anchor:middle">b</text>
+  <circle class="dot" cx="300" cy="300" r="16"/>
+  <text class="label mono" x="300" y="305" style="font-size:15px;text-anchor:middle">c</text>
+  <circle class="dot" cx="190" cy="90" r="16"/>
+  <text class="label mono" x="190" y="95" style="font-size:15px;text-anchor:middle">d</text>
+  <circle class="dot" cx="190" cy="170" r="16"/>
+  <text class="label mono" x="190" y="175" style="font-size:15px;text-anchor:middle">e</text>
+  <circle class="dot" cx="190" cy="250" r="16"/>
+  <text class="label mono" x="190" y="255" style="font-size:15px;text-anchor:middle">f</text>
+  <circle class="dot" cx="190" cy="330" r="16"/>
+  <text class="label mono" x="190" y="335" style="font-size:15px;text-anchor:middle">g</text>
+  <circle class="dot-info" cx="80" cy="170" r="16"/>
+  <text class="info-text mono" x="80" y="175" style="font-size:15px;text-anchor:middle">s</text>
+  <circle class="dot" cx="80" cy="290" r="16"/>
+  <text class="label mono" x="80" y="295" style="font-size:15px;text-anchor:middle">h</text>
+  <text class="note mono" x="80" y="378">3</text>
+  <text class="note mono" x="190" y="378">2</text>
+  <text class="note mono" x="300" y="378">1</text>
+  <text class="note mono" x="400" y="378">0</text>
+  <text class="note-start" x="32" y="378">level</text>
+  <rect class="frame" x="480" y="16" width="464" height="380" rx="7"/>
+  <text class="label-start" x="496" y="44">(b) fat tree 장애 뒤: valley 경로</text>
+  <rect class="group" x="500" y="180" width="190" height="172" rx="5"/>
+  <rect class="group" x="760" y="180" width="170" height="172" rx="5"/>
+  <text class="note" x="595" y="374">pod P</text>
+  <text class="note" x="845" y="374">pod Q</text>
+  <line class="wire" x1="540" y1="320" x2="540" y2="210"/>
+  <line class="wire" x1="650" y1="320" x2="540" y2="210"/>
+  <line class="wire" x1="650" y1="320" x2="650" y2="210"/>
+  <line class="wire" x1="650" y1="210" x2="640" y2="100"/>
+  <line class="wire" x1="650" y1="210" x2="820" y2="100"/>
+  <line class="wire" x1="800" y1="210" x2="640" y2="100"/>
+  <line class="wire" x1="800" y1="210" x2="820" y2="100"/>
+  <line class="wire" x1="900" y1="210" x2="640" y2="100"/>
+  <line class="wire" x1="900" y1="210" x2="820" y2="100"/>
+  <line class="wire" x1="850" y1="320" x2="800" y2="210"/>
+  <line class="wire" x1="850" y1="320" x2="900" y2="210"/>
+  <line class="wire-danger" x1="553.4" y1="306.6" x2="636.6" y2="223.4"/>
+  <line class="wire-danger" x1="552.8" y1="195.9" x2="627.2" y2="114.1"/>
+  <line class="wire-danger" x1="557.7" y1="203.1" x2="802.3" y2="106.9"/>
+  <path class="link-accent" d="M540.0 301.0 L540.0 229.0"/>
+  <path class="link-accent" d="M553.4 223.4 L636.6 306.6"/>
+  <path class="link-accent" d="M650.0 301.0 L650.0 229.0"/>
+  <path class="link-accent" d="M648.3 191.1 L641.7 118.9"/>
+  <path class="link-accent" d="M655.7 110.8 L784.3 199.2"/>
+  <path class="link-accent" d="M807.9 227.3 L842.1 302.7"/>
+  <circle class="dot-accent" cx="640" cy="100" r="20"/>
+  <text class="label-selected mono" x="640" y="105" style="font-size:15px">S1</text>
+  <circle class="dot" cx="820" cy="100" r="20"/>
+  <text class="label mono" x="820" y="105" style="font-size:15px">S2</text>
+  <circle class="dot-accent" cx="540" cy="210" r="20"/>
+  <text class="label-selected mono" x="540" y="215" style="font-size:15px">A1</text>
+  <circle class="dot-accent" cx="650" cy="210" r="20"/>
+  <text class="label-selected mono" x="650" y="215" style="font-size:15px">A2</text>
+  <circle class="dot-accent" cx="800" cy="210" r="20"/>
+  <text class="label-selected mono" x="800" y="215" style="font-size:15px">A3</text>
+  <circle class="dot" cx="900" cy="210" r="20"/>
+  <text class="label mono" x="900" y="215" style="font-size:15px">A4</text>
+  <circle class="dot-accent" cx="540" cy="320" r="20"/>
+  <text class="label-selected mono" x="540" y="325" style="font-size:15px">s</text>
+  <circle class="dot-accent" cx="650" cy="320" r="20"/>
+  <text class="label-selected mono" x="650" y="325" style="font-size:15px">x</text>
+  <circle class="dot-accent" cx="850" cy="320" r="20"/>
+  <text class="label-selected mono" x="850" y="325" style="font-size:15px">t</text>
+  <text class="info-text" x="20" y="424">(a) s의 next hop은 d, e 둘이다. 같은 level 사이 링크는 쓰지 않는다.</text>
+  <text class="danger-text" x="20" y="450">(b) 점선은 끊긴 링크다. s–A2의 병렬 링크 전부와 A1의 spine 링크 전부.</text>
+  <text class="accent-text" x="20" y="476">(b) 그 뒤 s의 최단 경로는 모두 위, 아래, 다시 위로 가는 6홉이다. 장애 전에는 4홉이다.</text>
+</svg>
