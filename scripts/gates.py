@@ -122,11 +122,11 @@ def u2() -> None:
 
 
 def unit_modules() -> None:
-    """Run scripts/gate_units/u*.py (Phase 1), then p2u*.py (Phase 2). Each defines
-    check(gate, newest_result, notes), so units built in parallel add a file instead of
-    editing this one."""
+    """Run scripts/gate_units/u*.py (Phase 1), then p<phase>u*.py (Phase 2 on) in name order.
+    Each defines check(gate, newest_result, notes), so units built in parallel add a file
+    instead of editing this one."""
     units = REPO / "scripts" / "gate_units"
-    for path in sorted(units.glob("u*.py")) + sorted(units.glob("p2u*.py")):
+    for path in sorted(units.glob("u*.py")) + sorted(units.glob("p[2-9]u*.py")):
         spec = importlib.util.spec_from_file_location(path.stem, path)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
