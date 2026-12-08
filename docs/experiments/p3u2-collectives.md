@@ -9,6 +9,10 @@
 
 r는 가장 바쁜 NIC이 선로 속도로 돌 때 패브릭이 전송을 몇 배 늘리는지다(`attachment.switch_traffic`). r ≤ 1이면 NIC이 시간을 정하므로 두 패브릭의 완료 시간은 같고, r의 차이는 다른 트래픽에 남는 여유일 뿐이다. 완료 시간 배수는 max(1, r)로 따로 낸다. 1:1 rail fat tree는 어떤 collective에서도 r ≤ 1이다. 균일하게 배선된 non-blocking Clos에서 균등 분할은 어느 링크도 leaf 링크보다 많이 싣지 않기 때문이다 [추론, 게이트로 측정 확인].
 
+트리 LP는 seed 1의 f = 1/32, 1/4, 1에서만 풀고(`fat_tree_lp`), 나머지 점은 ECMP가 가장 바쁜 leaf의 하한과 같다는 인증으로 LP 최적값을 정한다. 3계층 64포트 4K 트리의 LP를 전부 풀면 4시간 예산을 넘었기 때문이다.
+
+결과(2026-12-08 실행): 사전 등록한 H1 규칙은 LP에서 126사례 중 19사례 성립, ECMP에서 0사례다. 성립한 사례는 모두 per_rack RNG이고 대부분 rank 순서가 토폴로지와 무관한 shuffled 배치다(교차 f 0.24–0.43). f = 1에서 두 패브릭 모두 r ≤ 1이라 완료 시간은 같다. 호스트 순서 배치에서는 rail 트리가 모든 f에서 낮고, rail NIC RNG는 저-f 열세가 없다. 논문의 clique/hubs/matchings는 1:1 트리를 모든 f에서 r = 1로 보아 트리 r를 평균 0.5–1.0 과대평가하고 교차를 놓친다 [측정]. 자세한 표는 [P3-U2 노트](../../phase3/notes/u2.md)다.
+
 ![P3-U2 collectives](../../phase3/figures/p3u2-collectives.svg)
 
 ![P3-U2 patterns](../../phase3/figures/p3u2-patterns.svg)
@@ -77,6 +81,15 @@ uv run rnglab run experiments/p3u2-collectives.yaml
 
 ## 최근 실행
 
-`results/`에 git이 무시하지 않는 실행 기록이 없다.
+| 항목 | 값 |
+| --- | --- |
+| 실행 | `20261208T052419Z-eb6b6ec` |
+| commit | `eb6b6ec` |
+| 시작 (UTC) | 2026-12-08T05:24:19+00:00 |
+| 걸린 시간 | 3시간 36분 (12983.489 s) |
+| seed | `[1, 2, 3]` |
+| 환경 | python 3.13.9, numpy 2.5.5, scipy 1.18.1, networkx 3.7. 기계 정보는 기록하지 않는다 |
+| 실행 config | 현재 yaml과 같다 |
+| 결과 | [`results/p3u2-collectives/20261208T052419Z-eb6b6ec/result.json`](../../results/p3u2-collectives/20261208T052419Z-eb6b6ec/result.json), [`run.log`](../../results/p3u2-collectives/20261208T052419Z-eb6b6ec/run.log) |
 
 <!-- generated:end -->
