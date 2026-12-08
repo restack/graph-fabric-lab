@@ -11,6 +11,8 @@
 
 탐색은 후보마다 LP를 다 풀지 않는다. 용량 한계(2E − n > n·d면 어떤 라우팅으로도 r > 1)와 Model 7.3 > 1.1로 걸러낸 뒤, 모델이 1이라고 보는 n에서 시작해 지수 탐색과 이분 탐색으로 첫 통과를 찾는다. 각 후보는 첫 그래프와 첫 순열에서 모든 라우팅을 풀어 거르고, 통과한 n은 6개 LP 전부로 확인한다. 찾은 n에서 d를 줄여 링크가 가장 적은 설계도 찾는다. 자세한 규칙은 [`nonblocking_search.py`](../../src/rnglab/experiments/nonblocking_search.py) 머리말이다.
 
+3계층 rail fat tree 크기(GPU 4K·16K × 64포트, 16K × 128포트)에서 가장 작은 1:1 RNG는 스위치를 19.4–27.5%, 링크를 16.3–23.3% 아낀다. 2계층 크기(GPU 1K, 4K × 128포트)에서는 스위치를 7.3–100% 더 쓴다. 가장 큰 절감 27.5%가 45% 아래라 사전 등록한 규칙으로 H2가 성립한다. 답의 ECMP r는 3계층 크기에서 3.2–9.7이라 이 1:1은 LP 분할에서만 성립한다 [측정]. 표와 원인은 [P3-U1 노트](../../phase3/notes/u1.md) 4·6절이다.
+
 ![가장 작은 1:1 RNG의 스위치 수를 rail fat tree로 나눈 값](../../phase3/figures/p3u1-switches.svg)
 
 <!-- generated:start -->
@@ -49,6 +51,15 @@ uv run rnglab run experiments/p3u1-ai-search.yaml
 
 ## 최근 실행
 
-`results/`에 git이 무시하지 않는 실행 기록이 없다.
+| 항목 | 값 |
+| --- | --- |
+| 실행 | `20261208T043159Z-55b1f9e` |
+| commit | `55b1f9e` |
+| 시작 (UTC) | 2026-12-08T04:31:59+00:00 |
+| 걸린 시간 | 2시간 13분 (8032.667 s) |
+| seed | `[1, 2, 3]` |
+| 환경 | python 3.13.9, numpy 2.5.5, scipy 1.18.1, networkx 3.7. 기계 정보는 기록하지 않는다 |
+| 실행 config | 현재 yaml과 같다 |
+| 결과 | [`results/p3u1-ai-search/20261208T043159Z-55b1f9e/result.json`](../../results/p3u1-ai-search/20261208T043159Z-55b1f9e/result.json), [`run.log`](../../results/p3u1-ai-search/20261208T043159Z-55b1f9e/run.log) |
 
 <!-- generated:end -->
