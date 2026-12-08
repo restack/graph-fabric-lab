@@ -30,6 +30,21 @@ class Attachment:
 - 스위치의 endpoint 용량은 붙은 NIC 용량의 합이다. 1:1은 모든 순열 수요에서 LP r ≤ 1이다.
 - htsim 쪽은 Python이 `Topology`, `Routing`, `Attachment`를 파일로 내보내고 C++ GraphSwitch가 읽는다. 형식은 P3-U3이 정하고 테스트로 고정한다.
 
+P3-U0에서 고정한 모양(2026-12-08). 위 초안과 다른 곳은 이유를 함께 적는다. 코드는 `src/rnglab/attachment.py`, `collectives.py`, `aifabric.py`, `traffic.py`의 `GpuTraffic`다.
+
+- **`Attachment`의 필드는 초안 그대로다.** 대신 GPU 번호를 서버 순서로 고정한다. GPU g는 서버 g // 8의 NIC g % 8이고 서버마다 NIC 수가 같다. 생성자가 `gpus`, `server`, `rail`의 일치를 검사한다. 그래서 collective 생성기는 서버 목록만으로 GPU 번호를 만든다. `gpus_per_server`, `servers`, `switch_capacity(n)`을 함께 쓴다. 생성자는 `per_rack(switches, servers_per_switch)`와 `rail(switches, servers_per_group)`이다.
+- **GPU 수준 트래픽은 `traffic.GpuTraffic(src, dst, bytes, meta)`다.** 스위치 수준 `Traffic` 옆에 둔다. collective 하나 전체의 바이트다.
+- **`attach(topo, att)`가 endpoint와 용량을 정한다.** NIC이 붙은 스위치가 endpoint이고 `capacity`는 NIC 용량의 합이다. 빌더(`aifabric.rail_fat_tree`, `aifabric.rng`)는 `(Topology, Attachment)`를 돌려주고 topology는 이미 attach된 상태다.
+- **`switch_traffic(att, flows)`는 같은 서버 안 쌍도 뺀다.** 초안은 같은 스위치 안 쌍만 뺐다. 서버 안 GPU는 NVLink로 이어져 NIC을 쓰지 않는다. 빼지 않으면 rail 배치에서 서버 안 ring 홉이 rail을 바꿔 spine까지 간다. 같은 스위치 안 쌍은 NIC 부하에는 넣고 패브릭 수요에서 뺀다.
+- **바이트는 가장 바쁜 NIC이 선로 속도로 돌도록 줄인다.** 송신과 수신 중 큰 쪽이고 NVLink 바이트는 넣지 않는다. 그래서 LP r는 패브릭이 전송을 NIC 한계보다 몇 배 늘리는지다. r ≤ 1이면 시간은 NIC이 정한다. GPU마다 같은 양을 보내는 순열에서는 스위치마다 NIC 용량 전부를 보내므로 `traffic.matchings(1)`과 같은 단위다. `meta["peak_nic_bytes"]`로 바이트와 시간을 되돌린다.
+- **NIC 하나는 포트 하나, 링크 1이다.** 400G NIC을 400G 포트에 꽂는 경우다. `nic_capacity`는 필드로 두지만 빌더는 1만 쓴다.
+- **1:1 시험 수요는 `collectives.switch_permutation`이다.** 스위치 순열을 GPU 순열로 펼친 것이다. 스위치 u의 j번째 NIC이 짝 스위치의 j번째 NIC으로 보낸다. 같은 rail 그룹의 leaf처럼 두 스위치가 서버를 공유하면 한 칸 돌려 NVLink 쌍을 피한다. 모으면 모든 스위치가 NIC 용량 전부를 다른 스위치 하나로 보낸다. 스위치 수준 수요가 배치와 무관하다.
+- **ring all-reduce는 모든 단계를 합친 값이다.** NIC마다 채널 하나, 채널 c는 서버 안에서 NVLink로 GPU c, c+1, …를 돌고 서버 사이에서는 NIC c에서 다음 서버의 NIC c로 간다(PXN을 가정한 rail 정렬 [추론]). 2(N−1) 단계가 모두 같은 쌍과 바이트라 합쳐도 r가 같다. 바이트 합은 2(N−1)·size다.
+- **MoE all-to-all은 expert 그룹 단위다.** `all_to_all(groups, size, skew, seed)`의 행 하나가 그룹 하나다. GPU 수만 개 전체를 한 그룹으로 두면 흐름이 N² 개라 메모리를 넘는다. skew = 0은 균등, skew = a는 그룹마다 무작위 순서의 Zipf 가중치 k^−a다. 그룹마다 바이트 합은 (E−1)·size로 skew와 무관하다. combine은 같은 흐름의 역방향이다.
+- **parameter server**는 모델을 서버 k개에 고르게 나누고 worker마다 push와 pull을 size/k씩 한다. 합은 2·worker·size다.
+- **잡 배치는 서버 단위다.** `place_job(servers, f, how, seed)`는 서버 round(f·S)개를 `contiguous`(0부터) 또는 `random`(seed 표본, 정렬)으로 고른다. GPU를 낱개로 흩지 않는다.
+- **RNG 크기는 Model 7.3으로 고르고 LP로 확인한다.** `aifabric.rng_size`는 서버를 쪼개지 않고 단순 그래프가 되는 nics 중 종단 비율 (nics/d)·Model 7.3 ≤ 1인 p가 있는 가장 적은 ToR을 고른다. h = 2이고 p는 그 가장 작은 값과 p = d 둘 다 푼다. `model.design`은 서버 단위와 단순 그래프를 보지 않아 64포트 GPU 1,024개에서 n = 32, d = 32를 고르는데 그런 그래프는 없다. 결과가 1:1인지는 LP가 정하고, LP r ≤ 1인 최소 설계 찾기는 P3-U1이 한다.
+
 ## 3. 단위와 통과 기준
 
 | 단위 | 만드는 것 | 통과 기준 |
