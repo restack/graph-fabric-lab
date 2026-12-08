@@ -5,11 +5,9 @@
 - Author: Yeongpil Yoon, affiliation "Independent Researcher".
 - Rule for every claim: it cites a phase report section, a unit note, or a result file. Inferences are written as such.
 
-## Working title
+## Title
 
-**Flat Random-Graph Fabrics for AI Training: Cheaper Only at Scale, Full Capacity Only with Traffic-Aware Weights**
-
-Alternative: *Can a Flat Random-Graph Datacenter Fabric Carry AI Training Traffic?*
+**Can a Flat Random-Graph Datacenter Fabric Carry AI Training Traffic?** (operator decision, 2026-12-08)
 
 ## Core claim
 
@@ -54,5 +52,5 @@ Tables: reproduction summary (section 4), 1:1 cost (section 5), transport (secti
 ## Open before submission
 
 - Endorser in cs.NI (operator).
-- Public repository link: remove third-party copies in `sources/` from history first, then decide public or a separate artifact repo.
+- Public repository: the paper cites https://github.com/restack/graph-fabric-lab. Remove third-party copies in `sources/` from history before it goes public.
 - A license for the code and the paper (the operator decides).

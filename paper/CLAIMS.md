@@ -23,6 +23,7 @@ The abstract repeats claims from sections 1, 4, 5, 6, 7 and 8. Their sources are
 | 1.7 | Contribution numbers (27.5%, 41%, 134 of 1,038, 1.14, 1.01, 1.60, 1.62) | see 5.x, 6.x, 8.x below |
 | 1.9 | RNG is the first random-graph fabric we know of in production at hyperscale (hedged; the survey found no other production deployment) | s2r:38; rw:72–80 |
 | 1.8 | Every experiment reruns from a config with explicit seeds; decision rules committed before the full run | CLAUDE.md "Code rules"; u1:26, u2:55, u4:16, u5:17 |
+| 1.10 | Code, configurations, seeds, result files and decision logs at github.com/restack/graph-fabric-lab | CLAUDE.md "Remote" (origin); decisions.tsv 2026-12-08T18:57:08Z (operator: prepare the repo for public release) |
 
 ## 2 Background
 
@@ -249,6 +250,18 @@ The abstract repeats claims from sections 1, 4, 5, 6, 7 and 8. Their sources are
 ## 11 Conclusion
 
 Restates claims 5.4, 5.7, 8.11 and 8.15. No new numbers.
+
+## Front matter, availability and acknowledgements
+
+| # | Claim | Source |
+|---|---|---|
+| F.1 | Title "Can a Flat Random-Graph Datacenter Fabric Carry AI Training Traffic?" | decisions.tsv 2026-12-08T18:57:08Z (operator) |
+| F.2 | Contact email yngpil.yoon@gmail.com | operator decision ("personal Gmail"), decisions.tsv 2026-12-08T18:57:08Z |
+| F.3 | Repository holds rnglab and tests, the uet-htsim overlay and `third_party/uet-htsim/build.sh` (fetches the pinned commit), one config per experiment with seeds | `src/rnglab/`, `tests/`, `third_party/uet-htsim/`, `experiments/*.yaml` |
+| F.4 | Each run keeps config, log and result file; raw simulator traces not kept | `.gitignore` "Run outputs" block (keeps `config.yaml`, `run.log`, `result.json`, figures) |
+| F.5 | Decision logs record each rule with its registering commit and each post-hoc change | `decisions.tsv`; `.audit/*.tsv` |
+| F.6 | Third-party copies (RNG paper, press text, talk recording) not included in the public repository | docs/status.md:12 (operator, 2026-12-07: strip `sources/` from history before release); decisions.tsv 2026-12-08T18:57:08Z |
+| F.7 | Acknowledgements: Claude via Claude Code helped implement, run and draft; the author designed, checked and is responsible | decisions.tsv 2026-12-08T18:57:08Z (operator: specific AI-assistance paragraph) |
 
 ## Bibliography
 
