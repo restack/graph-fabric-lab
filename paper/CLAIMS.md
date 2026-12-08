@@ -84,6 +84,8 @@ The abstract repeats claims from sections 1, 2, 4, 5, 6, 7 and 8. Their sources 
 | 3.19 | RNG spray busiest link −0.7% to +1.1% of ECMP fluid | u3:95 |
 | 3.20 | Fat tree +3.3% vs 3% tolerance (ties bias the max); RNG single-1 busiest-flow link 86% (−15% vs ±10%) | u3:96–97, u3:103–104 |
 | 3.21 | 100 Gb/s, MTU 4,096, 1 µs per hop, 1-BDP queues, NSCC | u4:56 |
+| 3.28 | UEC queues trim an overflowing packet to a 64-byte header | `third_party/uet-htsim/overlay/main_graph.cpp`:221–227 (`trim_size = 64`, COMPOSITE queue for `uec`; only the lossy RoCE branch sets `disable_trim`) |
+| 3.29 | Trimming is optional in Ultra Ethernet (switches must support only ECMP and basic ECN) | ue2025overview §1 and §3 (arXiv 2508.08906 HTML, read 2026-12-09) |
 | 3.22 | Modes: single-N, flowlet 10 µs, oblivious 32,768 entropies, REPS 256 | u4:58–63 |
 | 3.23 | T / t_nic; permutation = 1 / slowest pair rate; seeds 1–3; LP, ECMP and path max-min references | u4:65–72, u4:88; u5:17 |
 | 3.24 | Table 1 designs: 64-port 4K RNG 256 ToRs, 16 NICs, d 48, p 4, h 2, tree 320 | u2:29; `results/p3u2-collectives/20261208T052419Z-eb6b6ec/config.yaml` (`rng.h: 2`) |
@@ -187,13 +189,14 @@ The abstract repeats claims from sections 1, 2, 4, 5, 6, 7 and 8. Their sources 
 | 7.11 | Mechanism: even split vs uneven LP shares (inference) | P3:71 |
 | 7.12 | Sparse ring max/mean link load: RNG oblivious 2.68, tree 1.25–1.28 | P3:71 |
 | 7.13 | REPS 2.12 on sparse ring closes 41% toward LP; 1.08 on dense all-to-all | u4:159, u4:171 |
+| 7.21 | Oblivious RNG below its ECMP even split in 3 of 4 Table 4 cells (sparse ring 2.75 < 2.92, dense ring 1.29 < 1.56, dense a2a 1.24 < 1.41; sparse a2a 1.83 > 1.76); heading "Adaptive modes go furthest below the even split" | u4 §4.2 tables; Table 4 (7.7) |
 | 7.14 | Flowlet sparse all-to-all 1.54 vs tree 1.58; ring at single-path level, long connections rarely pause | u4:159 |
 | 7.15 | QP 16 closes 76–84% (ring), 34–43% (all-to-all) | u4:160 |
 | 7.16 | H3 statement and rule (a)(b)(c); REJECTED: (a) 1.21 and 1.14; sparse ring seed range 1.07–1.38; would be MIXED | u4:14–22, u4:164–171; P3:56 |
 | 7.17 | Single path is UEC with one entropy, not RoCE/DCQCN | P3:56 |
 | 7.18 | Ring within 1–2% (max 8%) of max-min; coupling changes nothing in 72 ring runs | u4:182 |
 | 7.19 | NSCC adds 20–37% on all-to-all single/flowlet; spray 0.98–1.01 | u4:179–183 |
-| 7.20 | RNG spray runs 5–19% faster than path bound; trimming makes oblivious spray partly load-adaptive (inference) | u4:184 |
+| 7.20 | RNG spray runs 5–19% faster than path bound; trimming makes oblivious spray partly load-adaptive and explains both this and 7.21 (inference) | u4:184; P3:71 |
 
 ## 8 Weighted splitting
 
@@ -229,7 +232,7 @@ The abstract repeats claims from sections 1, 2, 4, 5, 6, 7 and 8. Their sources 
 | 9.1 | Packet runs at 1,024 and 4,096 GPUs, three seeds | u4:237; u5:160 |
 | 9.2 | Sparse stand-in h=2, ECMP gap 2.86 on permutation vs cost-saving designs mostly h=4, ECMP 3.2–9.7; losses could be larger (inference) | P3:126 |
 | 9.3 | NSCC only; DCQCN memory leak; upstream example 4 GB in 57 s, 13 of 128 flows | u3:159; P3:127 |
-| 9.4 | Oracle residual 14% ring, 40% permutation; tree 10–17% | u5:158 |
+| 9.4 | Oracle residual 14% ring, 40% permutation; tree 10–17%; attributed to NSCC (inference) because max-min on each run's paths is 1.00–1.08 (oracle 1.00, 1.00, 1.03; tree spray 1.03–1.08) | u5:158; u5 §6 tables ("경로 max-min" column) |
 | 9.5 | Untested: hose-model LP, measured-load weights, REPS over weights | u5:156–157 |
 | 9.14 | Untested: RNG §8's flowlet transport (tens of flowlets, latency as a signal; parity on 127 flows); our flowlet mode redraws entropy after a 10 µs idle gap | 4.26; u4 §3.2 table (flowlet row) |
 | 9.6 | PFC: 232 of 256 flows (validation RNG); 215, 48, 4 of 1,024 pairs (sparse permutation); tree none; buffer-dependency cycle reading (inference) | u3:157; u4:224–229; P3:102 |
