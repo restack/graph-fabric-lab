@@ -13,7 +13,7 @@ Let arcs $a$ have capacity $c_a$, one per link direction, and let $D_{st}$ be th
 & \textstyle\sum_{a \in \delta^+(u) \cap N_t} x^t_a = \sum_{a \in \delta^-(u) \cap N_t} x^t_a + \sum_{s} y^t_{s,(s,u)} \quad \forall t,\ u \ne t,\\
 & \textstyle\sum_t \big( x^t_a + \sum_s y^t_{s,a} \big) \le c_a \quad \forall a,
 \end{align*}
-and $r = 1/\lambda$. Spraying happens only at the source. Traffic that later passes through $s$ follows $s$'s next hops. HiGHS solves the LP, with PDLP at a tolerance of $10^{-5}$ for large instances, and we scale the returned flow until no arc exceeds its capacity.
+and $r = 1/\lambda$. Spraying happens only at the source. Traffic that later passes through $s$ follows $s$'s next hops. HiGHS~\cite{highs2018} solves the LP, with PDLP~\cite{pdlp2021,cupdlpc2023} at a tolerance of $10^{-5}$ for large instances, and we scale the returned flow until no arc exceeds its capacity.
 
 The ECMP split fixes every share instead. A source sprays $1/\deg(s)$ of its demand on each link, and each node splits what it forwards evenly over the links to its next hops. Then $r_{\mathrm{ECMP}}$ is the largest arc utilization, never below the LP's $r$. The fat trees use the same code with up-down shortest paths.
 
