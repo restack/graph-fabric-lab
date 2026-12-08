@@ -3,6 +3,10 @@
 \renewcommand\footnotetextcopyrightpermission[1]{}
 \pagestyle{plain}
 
+\usepackage{amsmath}
+
+\newcommand{\tnic}{t_{\mathrm{nic}}}
+
 \begin{document}
 
 \title{Flat Random-Graph Fabrics for AI Training: Cheaper Only at Scale, Full Capacity Only with Traffic-Aware Weights}
@@ -11,22 +15,24 @@
 \affiliation{\institution{Independent Researcher}\country{}}
 
 \begin{abstract}
-TBD.
+\input{sections/00-abstract}
 \end{abstract}
+
+\keywords{datacenter networks, expander graphs, AI training fabrics, multipath routing, packet spraying}
 
 \maketitle
 
-\section{Introduction}\label{sec:intro}
-\section{Background}\label{sec:background}
-\section{Method}\label{sec:method}
-\section{Reproducing RNG}\label{sec:repro}
-\section{Cost at 1:1}\label{sec:cost}
-\section{Collectives under LP and ECMP}\label{sec:collectives}
-\section{Transport}\label{sec:transport}
-\section{Weighted Splitting}\label{sec:weighted}
-\section{Discussion and Limitations}\label{sec:discussion}
-\section{Related Work}\label{sec:related}
-\section{Conclusion}\label{sec:conclusion}
+\input{sections/01-intro}
+\input{sections/02-background}
+\input{sections/03-method}
+\input{sections/04-repro}
+\input{sections/05-cost}
+\input{sections/06-collectives}
+\input{sections/07-transport}
+\input{sections/08-weighted}
+\input{sections/09-discussion}
+\input{sections/10-related}
+\input{sections/11-conclusion}
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{refs}

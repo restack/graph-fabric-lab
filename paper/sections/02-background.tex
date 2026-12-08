@@ -1,0 +1,32 @@
+\section{Background}\label{sec:background}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig1-fabrics.pdf}
+\caption{The two fabrics. (a) An RNG is one layer of ToR switches joined by a random graph. Each ToR has $d$ fabric links plus the NICs of its servers. For one destination $t$, Spraypoint sorts the other ToRs into levels: WP0 holds $t$'s neighbors, each WP0 node picks $p$ neighbors for WP1, IR holds the remaining neighbors of WP1, and OR holds the rest. A source sprays to any neighbor and then follows the pointing next hops. The drawing uses $p=2$ and omits $h$. (b) A rail-optimized fat tree. NIC $i$ of every server attaches to rail leaf $i$, and the leaves connect to spines directly (two tiers) or through aggregation switches (three tiers).}
+\label{fig:fabrics}
+\end{figure*}
+
+\subsection{RNG and ShuffleBox}
+
+An RNG has $n$ ToR switches. Each ToR splits its $P$ ports between the NICs of its servers and $d$ fabric links to other ToRs. Logically the fabric links form a random graph. Physically each ToR uplink plugs into a ShuffleBox, a passive optical device in its room's shuffle panel, and panels in different rooms connect through trunks~\cite{rng2026}. Randomness enters in two places: which ShuffleBox port each uplink uses, and how the trunks pair panel ports. The adopted ShuffleBox has 32 router-side ports of 4 fiber pairs each and a full bipartite shuffle inside~\cite{rng2026}.
+
+\subsection{Spraypoint}
+
+Spraypoint builds a per-destination structure from a shared hash key, so every switch computes the same tables without coordination~\cite{rng2026}. For destination $t$, level WP0 is the set of $t$'s neighbors. Level WP$_l$ holds $p$ not-yet-placed neighbors picked by each node of WP$_{l-1}$, for $l = 1,\dots,\ell$. The inner ring IR holds the remaining neighbors of WP$_\ell$, and the outer ring OR holds the rest. The paper sets $\ell = \max(1, \lceil \log_p(n/2d^2) \rceil)$ and notes that $\ell = 1$ suffices for $n = 10\mathrm{K}$ and typical $d$ and $p$~\cite{rng2026}.
+
+A packet from a server enters its ToR $s$, which hashes it to any of its $d$ neighbors (the spray). Every later hop follows the pointing rule. A WP0 node forwards to $t$. A WP$_l$ node forwards to one of up to $h$ WP$_{l-1}$ neighbors, an IR node to one of up to $h$ WP$_\ell$ neighbors, and an OR node to a neighbor on a shortest path to IR. The path length is set by the level of the sprayed neighbor: 1 for $t$ itself, $i+2$ for WP$_i$, $\ell+3$ for IR and $\ell+4$ for OR~\cite{rng2026}. Figure~\ref{fig:fabrics}a shows a 4-hop path through an IR neighbor. Switches implement the rule with two VRFs, LPM tables and ECMP groups, and a link-state protocol keeps the tables current~\cite{rng2026}.
+
+\subsection{Oversubscription and its LP}
+
+RNG measures a fabric by its oversubscription ratio $r$ for a ToR-level traffic matrix. The ratio $r$ is $1/\lambda$, where $\lambda$ is the largest factor by which the matrix can be scaled and still fit the link capacities. This is a maximum concurrent flow. Each pair's traffic must use the pair's Spraypoint paths. Over doubly stochastic matrices the worst case is a permutation, a result the paper takes from Namyar et al.~\cite{rng2026,namyar2021}. The paper computes $r$ with an LP that takes hours per instance, and it also gives a closed-form model, Model~7.3, and a design procedure (\S7.4) that picks $n$, $d$, $p$ and $h$ for a target ratio~\cite{rng2026}.
+
+The paper does not say that the LP chooses the split across paths. We read it that way for two reasons. With a fixed even split, $r$ is the largest link load and needs no optimization. The model's lemmas also assume an optimal flow~\cite{rng2026}. So the paper's $r$ is the best any split over Spraypoint paths can do. The even split that ECMP hashing produces is a second, separate quantity. This paper computes both.
+
+\subsection{Rail-optimized fat tree}
+
+In a rail-optimized fat tree, NIC $i$ of each 8-GPU server attaches to rail leaf $i$ (Figure~\ref{fig:fabrics}b). In our construction a rail group is $P/2$ servers on 8 leaves, and each leaf uses $P/2$ ports down and $P/2$ up. Leaves join spines directly when there are at most $P$ leaves, and through a layer of aggregation switches otherwise. With $G$ GPUs this costs $3G/P$ switches for two tiers and $5G/P$ for three when the leaf count divides evenly. Every tier is non-blocking, so every switch-level permutation has $r = 1$ under both the LP and ECMP. Rail-only designs remove the spine entirely~\cite{railonly2024}. Meta's training fabric puts rack switches under a two-stage Clos~\cite{meta2024}, which is closer to the per-rack attachment we also test for RNG.
+
+\subsection{Transports}
+
+Flow hashing gives each connection, or queue pair (QP), one path. Operators raise the number of QPs per GPU pair and add QP fields to the hash to spread load~\cite{meta2024}. Flowlet switching moves a flow to a new path after an idle gap. Ultra Ethernet (UEC) transports spray packets by changing a per-packet entropy value that switches hash~\cite{uec2025}. In uet-htsim, the UEC simulator we use, the sender can pick entropies obliviously or with REPS, which reuses entropies whose feedback showed little congestion~\cite{uethtsim}. All our packet runs use uet-htsim's NSCC congestion control.

@@ -1,0 +1,50 @@
+\section{Method}\label{sec:method}
+
+\subsection{rnglab}
+
+We wrote rnglab, a Python package, from the paper, its appendices and the talk~\cite{rng2026,rngtalk2026}. Three data shapes carry every experiment. A \texttt{Topology} holds the switch graph as arcs with capacities, so parallel links and partial failures fit. A \texttt{Routing} holds, per destination, each node's level and up to $h$ next hops, plus the first-hop rule: spray to all neighbors for Spraypoint, or the next hop for shortest-path ECMP. An \texttt{Attachment} maps each GPU to its server, rail and switch. Graph generators build random regular graphs (our default), configuration-model graphs, and ShuffleBox graphs. The ShuffleBox generator lays out rooms, panels, boxes and trunks, then traces every fiber path to find the logical links. Where the paper leaves a Spraypoint choice open, such as whether two parents may pick the same WP$_l$ node, we fixed a default before the first experiment and made the alternatives flags. A verifier recomputes every level definition and checks that each pointing graph is acyclic. A gate script prints PASS or FAIL for every criterion we set in advance.
+
+\subsection{LP and ECMP split}
+
+Let arcs $a$ have capacity $c_a$, one per link direction, and let $D_{st}$ be the ToR-level demand. For each destination $t$, Spraypoint's next hops form a DAG $N_t$. The LP has a pointing flow $x^t_a$ on each arc of $N_t$ and a spray flow $y^{t}_{s,a}$ for each pair $(s,t)$ on each arc $a$ leaving $s$:
+\begin{align*}
+\max\ & \lambda \\
+\text{s.t.}\ & \textstyle\sum_{a \in \delta^+(s)} y^t_{s,a} = \lambda D_{st} \quad \forall (s,t),\\
+& \textstyle\sum_{a \in \delta^+(u) \cap N_t} x^t_a = \sum_{a \in \delta^-(u) \cap N_t} x^t_a + \sum_{s} y^t_{s,(s,u)} \quad \forall t,\ u \ne t,\\
+& \textstyle\sum_t \big( x^t_a + \sum_s y^t_{s,a} \big) \le c_a \quad \forall a,
+\end{align*}
+and $r = 1/\lambda$. Spraying happens only at the source. Traffic that later passes through $s$ follows $s$'s next hops. HiGHS solves the LP, with PDLP at a tolerance of $10^{-5}$ for large instances. We report $r$ after scaling the returned flow so that no arc exceeds its capacity.
+
+The ECMP split fixes every share instead of optimizing it. A source sprays $1/\deg(s)$ of its demand on each of its links, and each node splits what it forwards evenly over the links to its next hops. Then $r_{\mathrm{ECMP}}$ is the largest arc utilization at full demand, which is never below the LP's $r$. Both computations accept any \texttt{Routing}, so the fat trees use the same code with up-down shortest paths.
+
+\subsection{From GPU traffic to switch demand}
+
+Collectives are generated per GPU and mapped to switches through the \texttt{Attachment}. Pairs inside one server use NVLink and leave the demand. Pairs on the same switch count toward NIC load but not fabric load. The bytes are then scaled so that the busiest NIC, sending or receiving, runs at line rate. After this scaling, $r$ is the factor by which the fabric stretches a transfer beyond its NIC bound, and $r \le 1$ means the NICs set the completion time. We assume that traffic between servers leaves on the receiver's rail, as NCCL's PXN does on rail-optimized fabrics. RNG NICs attach in two ways. With \emph{per-rack} attachment all 8 NICs of a server share one ToR. With \emph{rail} attachment, NIC $i$ goes to switch $i$ of a group of 8.
+
+We call a design 1:1 when some Spraypoint setting $(p, h)$ keeps $r \le 1 + 10^{-4}$ on every one of 6 switch permutations: 3 graph seeds times 2 permutations. In a switch permutation each ToR sends its full NIC capacity to one other ToR with the same NIC count.
+
+\subsection{Packet simulation}
+
+We pinned uet-htsim at commit \texttt{65ea315}~\cite{uethtsim} and added, without changing any upstream file, a \texttt{GraphSwitch} class and a loader for arbitrary graphs. rnglab writes the graph, the hosts and the per-destination next-hop sets to a file. A packet whose destination host is attached locally is delivered. Otherwise a packet that arrived from a host port may use any fabric link (Spraypoint) or the next hops (shortest path), and a packet that arrived from a fabric port uses the next hops toward the destination switch. The switch picks a candidate by hashing the flow id, the packet's entropy and a per-switch salt. Whether the sender changes entropy per connection, per flowlet or per packet decides the transport mode, while the switch code stays the same. For \S\ref{sec:weighted} the switch can also read integer weights per (destination, switch, link) and pick the first link whose cumulative weight exceeds the hash modulo the total. With all weights equal to one, rerunning 42 validation runs and 32 transport runs gave outputs identical to the stored ones, event counts included.
+
+We validated the switch on a 32-ToR RNG ($d=8$, $p=4$, $h=2$) and an 8-port fat tree with long-lived ToR permutations. Across 42 runs no connection used a link its routing forbids, and every single-entropy connection used one path. Under packet spray the RNG's busiest link was within $-0.7\%$ to $+1.1\%$ of the ECMP fluid value. Two of nine pre-set checks failed. On the fat tree the busiest link was $+3.3\%$ against a 3\% tolerance, because many links tie for the maximum and sampling noise biases the largest upward. On the RNG with one entropy per connection, the link carrying the most flows ran at 86\% of capacity, outside the $\pm10\%$ tolerance, because NSCC throttled those flows at other bottlenecks. Neither failure is a forwarding error.
+
+All runs use 100~Gb/s links, 4,096-byte MTU, 1~$\mu$s per hop, one-BDP queues and NSCC. We test four transport modes. \emph{Single-$N$} opens $N$ connections per GPU pair with one entropy each. \emph{Flowlet} draws a new entropy after the sender idles for 10~$\mu$s. \emph{Oblivious} spray draws a new entropy per packet from 32,768 values, and \emph{REPS} works over 256. We report completion time $T$ divided by the NIC bound $\tnic$, the time the busiest NIC needs at line rate. For long-lived permutations we report the inverse of the slowest GPU pair's rate. Values are means over seeds 1--3. Beside each run we compute the LP bound, the ECMP even-split bound, and the max-min fluid completion time on the paths that the run actually used.
+
+Table~\ref{tab:designs} lists the designs of \S\ref{sec:collectives}--\S\ref{sec:weighted}. Before each full run we committed its decision rule to an audit log.
+
+\begin{table}[t]
+\caption{Designs compared in \S\ref{sec:collectives}--\S\ref{sec:weighted}. Servers have 8 GPUs. RNG ToRs list NICs per ToR, $d$, $p$ and $h$.}
+\label{tab:designs}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Use & GPUs, ports & Rail fat tree & RNG \\
+\midrule
+\S\ref{sec:collectives} & 4,096, 64 & 320, 3 tiers & 256 ToRs; 16, 48, 4, 2 \\
+\S\ref{sec:transport} dense & 1,024, 64 & 48, 2 tiers & 64 ToRs; 16, 48, 1, 2 \\
+\S\ref{sec:transport} sparse & 1,024, 32 & 160, 3 tiers & 128 ToRs; 8, 24, 4, 2 \\
+\S\ref{sec:weighted} & 4,096, 64 & 320, 3 tiers & 232 ToRs; 17--18, 46, 46, 4 \\
+\bottomrule
+\end{tabular}
+\end{table}
