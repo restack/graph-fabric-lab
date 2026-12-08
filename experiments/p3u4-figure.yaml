@@ -1,0 +1,9 @@
+# P3-U4 figure from the newest p3u4-transport result: completion time over the NIC bound per
+# transport mode, RNG against the rail fat tree, with the LP, ECMP and max-min references
+# (src/rnglab/experiments/htsim_transport_figure.py). Seconds; draws only.
+#   uv run rnglab run experiments/p3u4-figure.yaml
+experiment: p3u4-figure
+kind: htsim_transport_figure
+seeds: [1, 2, 3]
+source: p3u4-transport
+figure: phase3/figures/p3u4-completion.svg

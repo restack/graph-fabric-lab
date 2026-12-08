@@ -1,0 +1,29 @@
+# P3-U4: H3 on uet-htsim. RNG (Spraypoint) and the rail-optimized fat tree at 1,024 GPUs, per
+# transport mode: completion time of a ring all-reduce and a MoE all-to-all, and a long-lived switch
+# permutation, beside the LP bound, the ECMP even split and the max-min fluid on each run's paths
+# (src/rnglab/experiments/htsim_transport.py). The H3 rule and the seeds were fixed in
+# .audit/p3u4.tsv before this run; scripts/gate_units/p3u4.py applies it.
+# Needs third_party/uet-htsim/build.sh. About 1.5 h on 8 workers; a rerun resumes from the
+# checkpoint directory (one record per htsim input).
+#   uv run rnglab run experiments/p3u4-transport.yaml
+experiment: p3u4-transport
+kind: htsim_transport
+seeds: [1, 2, 3]
+workers: 8
+checkpoint: results/p3u4-checkpoint
+sim: {end_us: 100000}  # UEC NSCC, 100 Gbps links (one NIC), MTU 4096, 1 us hops (htsim_graph defaults)
+designs:
+  dense: {gpus: 1024, ports: 64, nics: 16, p: 1, h: 2}  # RNG 64 ToRs d=48 vs 2-tier tree 32+16
+  sparse: {gpus: 1024, ports: 32, nics: 8, p: 4, h: 2}  # RNG 128 ToRs d=24 vs 3-tier tree 64+64+32
+workloads:
+  ring: {kind: ring, size: 100.0e+6}  # 25 MB per ring edge
+  all_to_all: {kind: all_to_all, servers_per_group: 8, size: 16.0e+6}  # 2 MB per pair, dispatch + combine
+  permutation: {kind: permutation, end_us: 2000, window_us: [1000, 2000]}
+modes:
+  single-1: {lb: single, connections: 1}
+  single-4: {lb: single, connections: 4}
+  single-16: {lb: single, connections: 16}
+  flowlet: {lb: flowlet, connections: 1, extra: [-flowlet_gap_us, "10"]}
+  oblivious: {lb: oblivious, paths: 32768}
+  reps: {lb: reps, paths: 256}
+  roce-pfc: {transport: roce, lb: single, connections: 1, workloads: [permutation], designs: [sparse]}  # H4 side note
