@@ -27,6 +27,7 @@
  *   -dcqcn_k PKTS [BDP/5]        DCQCN marking threshold
  *   -lossy                       RoCE/DCQCN on drop-tail queues instead of PFC (lossless input)
  *   -trace                       write per-(flow, link) data packet counts, all and untrimmed
+ *   -weights FILE                per-link weights for the switches' pick (graph_topology.h)
  *   -stdout FILE                 keep upstream's console output there; dropped by default
  *                                (DCQCN prints a line per rate update)
  *   -seed N [1]
@@ -68,7 +69,7 @@ EventList eventlist;
 namespace {
 
 struct Options {
-    string graph, tm, out;
+    string graph, tm, out, weights;
     string transport = "uec";
     string lb = "single";
     uint32_t paths = 256;
@@ -119,6 +120,7 @@ Options parse(int argc, char** argv) {
         else if (a == "-pfc_pkts") { need(i, 2); o.pfc_pkts[0] = atof(argv[++i]); o.pfc_pkts[1] = atof(argv[++i]); }
         else if (a == "-dcqcn_k") { need(i, 1); o.dcqcn_k = atoi(argv[++i]); }
         else if (a == "-trace") { o.trace = true; }
+        else if (a == "-weights") { need(i, 1); o.weights = argv[++i]; }
         else if (a == "-lossy") { o.lossy = true; }
         else if (a == "-stdout") { need(i, 1); o.stdout_path = argv[++i]; }
         else if (a == "-seed") { need(i, 1); o.seed = atoi(argv[++i]); }
@@ -251,6 +253,8 @@ int main(int argc, char** argv) {
     }
 
     GraphTopology topo(spec, linkspeed, queues, hop_latency, switch_latency, o.seed, eventlist);
+    if (!o.weights.empty())
+        topo.loadWeights(o.weights);
     std::unordered_map<uint64_t, std::array<uint64_t, 2>> trace;
     if (o.trace)
         GraphSwitch::trace = &trace;

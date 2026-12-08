@@ -152,6 +152,37 @@ GraphTopology::GraphTopology(const GraphSpec& spec, linkspeed_bps linkspeed, con
         _switches[u]->setNextHops(spec.next_hops[u]);
 }
 
+void GraphTopology::loadWeights(const std::string& path) {
+    std::ifstream in(path);
+    if (!in)
+        fail(path, "cannot open");
+    std::istringstream line;
+    if (expect(in, line, path, "htsim-weights") != 1)
+        fail(path, "only weights format 1 is supported");
+    if (expect(in, line, path, "switches") != _spec.switches)
+        fail(path, "switch count differs from the graph's");
+    for (const std::string kind : {"spray", "point"}) {
+        uint64_t count = expect(in, line, path, kind);
+        for (uint64_t i = 0; i < count; i++) {
+            uint32_t t, u;
+            if (!next_line(in, line) || !(line >> t >> u) || t >= _spec.switches || u >= _spec.switches)
+                fail(path, "bad " + kind + " line " + std::to_string(i));
+            std::vector<std::pair<uint32_t, uint32_t>> weights;
+            std::string entry;
+            while (line >> entry) {
+                size_t colon = entry.find(':');
+                if (colon == std::string::npos)
+                    fail(path, "expected <neighbour>:<weight> on " + kind + " line " + std::to_string(i));
+                weights.emplace_back(std::stoul(entry.substr(0, colon)), std::stoul(entry.substr(colon + 1)));
+            }
+            if (kind == "spray")
+                _switches[u]->setSprayWeights(t, weights);
+            else
+                _switches[u]->setPointWeights(t, weights);
+        }
+    }
+}
+
 BaseQueue* GraphTopology::allocQueue(linkspeed_bps speed) {
     switch (_queues.qt) {
     case COMPOSITE: {

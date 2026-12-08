@@ -17,8 +17,16 @@ host. `hosts_per_switch` puts the same number of hosts on every endpoint, number
 a GPU attachment (phase3/PLAN.md section 2) maps to Hosts(switch=Attachment.switch, speed=
 nic_capacity) the same way.
 
-Switches pick among candidates by hash(flow id, packet entropy, switch salt); see
-overlay/graph_switch.h for the rule and `run` for the transport modes.
+Switches pick among candidates by hash(flow id, packet entropy, switch salt), weighted per link;
+see overlay/graph_switch.h for the rule and `run` for the transport modes. `write_weights` writes an
+oversub.Split as the weights file of overlay/graph_topology.h (format 1):
+
+  spray     "t s v:w..." for every pair whose shares are not the even split, at source switch s
+  point     "t u v:w..." for every (destination, node) likewise
+
+A row's integer weights are its shares per link times `scale`, rounded; a row whose nonzero shares
+are equal per link is written as weight 1 on each of those links, so an even row is exactly the
+unweighted hash mod the candidate count. Rows left out keep weight 1 everywhere.
 """
 
 import subprocess
@@ -28,10 +36,12 @@ from pathlib import Path
 
 import numpy as np
 
+from rnglab.oversub import Split, even_split
 from rnglab.routing import Routing
 from rnglab.topology import Topology
 
 FORMAT = 1
+WEIGHTS_FORMAT = 1
 HTSIM_DIR = Path(__file__).resolve().parents[2] / "third_party" / "uet-htsim"
 BINARY = HTSIM_DIR / "build" / "htsim_graph"
 
@@ -154,6 +164,59 @@ def write_graph(path: Path, topo: Topology, routing: Routing, hosts: Hosts) -> L
     return exported
 
 
+def write_weights(path: Path, topo: Topology, routing: Routing, split: Split, *, scale: int = 1 << 16,
+                  every_row: bool = False) -> dict:
+    """Write `split` as htsim_graph -weights input. every_row writes even rows too (as weight 1
+    per link), which exercises the weighted pick with the unweighted outcome. Returns row counts."""
+    even = even_split(topo, routing)
+    counts = {"spray": 0, "point": 0}
+    sections = {"spray": [], "point": []}
+    if routing.first_hop == "all_neighbors":
+        for s in range(topo.n):
+            if routing.dst_index[s] < 0:
+                continue
+            deg = int(topo.degree[s])
+            arcs = np.arange(topo.indptr[s], topo.indptr[s + 1])
+            for row, t in enumerate(routing.destinations.tolist()):
+                if t == s:
+                    continue
+                share = split.spray[s, row, :deg]
+                if every_row or not np.allclose(share, even.spray[s, row, :deg], rtol=0, atol=1e-12):
+                    sections["spray"].append(_weight_line(t, s, topo.nbr[arcs], share, topo.arc_capacity[arcs], scale))
+    for row, t in enumerate(routing.destinations.tolist()):
+        hops = routing.next_hop[row]
+        for u in np.flatnonzero((hops >= 0).any(axis=1)).tolist():
+            valid = hops[u] >= 0
+            share = split.point[row, u][valid]
+            if every_row or not np.allclose(share, even.point[row, u][valid], rtol=0, atol=1e-12):
+                links = topo.arc_capacity[_arcs(topo, u, hops[u][valid])]
+                sections["point"].append(_weight_line(t, u, hops[u][valid], share, links, scale))
+    lines = [f"# rnglab.htsim_export, split {split.meta.get('source')}", f"htsim-weights {WEIGHTS_FORMAT}",
+             f"switches {topo.n}"]
+    for kind in ("spray", "point"):
+        counts[kind] = len(sections[kind])
+        lines.append(f"{kind} {counts[kind]}")
+        lines += sections[kind]
+    Path(path).write_text("\n".join(lines) + "\n")
+    return counts
+
+
+def _arcs(topo: Topology, u: int, heads: np.ndarray) -> np.ndarray:
+    return topo.indptr[u] + np.searchsorted(topo.neighbors(u), heads)
+
+
+def _weight_line(t: int, u: int, heads: np.ndarray, share: np.ndarray, links: np.ndarray, scale: int) -> str:
+    """'t u v:w ...' with w the per-link weight; equal nonzero per-link shares become 1."""
+    per_link = share / links
+    used = per_link > 0
+    if np.allclose(per_link[used], per_link[used].max(), rtol=1e-9, atol=0):
+        weight = used.astype(np.int64)
+    else:
+        weight = np.rint(per_link * scale).astype(np.int64)
+    keep = weight > 0
+    return f"{t} {u} " + " ".join(f"{v}:{w}" for v, w in zip(heads[keep].tolist(), weight[keep].tolist()))
+
+
 def write_matrix(path: Path, hosts: int, src, dst, size, start_us=0) -> None:
     """Upstream's connection matrix; flow i gets id i + 1. size 0 never ends; start in whole
     microseconds (UecSrc truncates it)."""
@@ -172,10 +235,11 @@ def write_matrix(path: Path, hosts: int, src, dst, size, start_us=0) -> None:
 
 def run(graph: Path, matrix: Path, out: Path, *, transport: str = "uec", lb: str = "single", paths: int = 256,
         end_us: float = 1000, window_us: tuple[float, float] | None = None, trace: bool = False, seed: int = 1,
-        extra: tuple[str, ...] = (), binary: Path = BINARY) -> SimResult:
+        weights: Path | None = None, extra: tuple[str, ...] = (), binary: Path = BINARY) -> SimResult:
     """Run htsim_graph once and parse its output. lb: single (one entropy per connection, one
     path), flowlet (new entropy after an idle gap), oblivious / reps / bitmap / mixed (upstream's
-    per-packet sprayers over `paths` entropy values). RoCE and DCQCN take single only."""
+    per-packet sprayers over `paths` entropy values). RoCE and DCQCN take single only. weights: a
+    write_weights file; the entropy then draws links with those odds per flow, flowlet or packet."""
     if not binary.exists():
         raise FileNotFoundError(f"{binary} is missing; run {HTSIM_DIR / 'build.sh'}")
     args = [str(binary), "-graph", str(graph), "-tm", str(matrix), "-o", str(out), "-transport", transport,
@@ -184,6 +248,8 @@ def run(graph: Path, matrix: Path, out: Path, *, transport: str = "uec", lb: str
         args += ["-window_us", str(window_us[0]), str(window_us[1])]
     if trace:
         args.append("-trace")
+    if weights is not None:
+        args += ["-weights", str(weights)]
     args += list(extra)
     t0 = time.perf_counter()
     done = subprocess.run(args, capture_output=True, text=True)
