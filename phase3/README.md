@@ -75,6 +75,28 @@ LP 기준으로 H1은 126개 경우 중 19개에서 성립한다. 126개 중 18�
 
 ![transport 방식별 collective 완료 시간](figures/p3u4-completion.svg)
 
+## 가중 분할 (P3-U5)
+
+RQ4의 남은 질문은 "sparse RNG가 LP 용량에 닿으려면 무엇이 필요한가"였다. 실행 전에 정한 규칙으로 판정은 **가중치 필요**다 [측정, P3-U5, [실험 페이지](../docs/experiments/p3u5-weighted.md)].
+
+설계는 P3-U1의 실제 절감 설계다. 64포트, GPU 4,096개, rail 배치, ToR 232개, d=46, p=46, h=4이고 rail fat-tree(320) 대비 스위치를 27.5% 아낀다. 가중치는 두 가지다. oracle은 시뮬레이션하는 행렬 자체의 LP 해이고, 행렬 무관 가중치는 균등 all-to-all LP 해 하나다.
+
+| 작업 (RNG ECMP 계산) | RNG oblivious | REPS | oracle 가중 | 행렬 무관 가중 | QP 16 | fat-tree oblivious | fat-tree REPS |
+|---|---|---|---|---|---|---|---|
+| ring (1.58) | 1.95 | 1.60 | **1.14** | 4.84 | 2.33 | 1.17 | 1.16 |
+| all-to-all (1.49) | 1.75 | 1.62 | **1.01** | 2.62 | 2.02 | 1.17 | 1.10 |
+| 순열 (2.76) | 7.27 | 3.77 | **1.40** | 51.4 | 1.79 | 1.16 | 1.15 |
+
+완료 시간 / NIC 한계, seed 3개 평균. LP 한계는 모두 1.00이다.
+
+- **oracle 가중치로 ring과 all-to-all이 NIC 한계에 닿는다.** fat-tree 대비 0.98배, 0.92배다. REPS는 1.38배, 1.47배에 머문다. oracle 실행에서 링크 부하는 LP 해와 1.1% 안에서 맞고, 1.0을 넘는 나머지는 UEC 혼잡 제어 몫이다. fat-tree도 같은 7–13%를 낸다 [측정].
+- **순열에서는 어느 조항도 성립하지 않는다.** oracle이 1.40, REPS가 3.77이다 [측정].
+- **ring oracle은 기준에 걸쳐 있다.** seed 범위가 1.12–1.15로 기준 1.15에 닿는다 [측정].
+- **행렬 무관 가중치는 균등 spray보다 나쁘다.** 모든 작업에서 그렇다. 쌍마다 최단 경로에 무게를 두는데, 실제 잡이 그 쌍에 훨씬 많이 보내면 넘친다. 시험한 행렬 무관 가중치는 이 하나뿐이다 [측정].
+- **뜻**: 이 설계에서 RNG가 LP 용량에 닿으려면 잡의 트래픽에 맞춰 푼 가중치가 필요하다. 이것은 잡마다 가중치를 계산해 스위치에 내려 주는 제어가 필요하다는 뜻이다. 논문은 중앙 제어 없이 분산 라우팅으로 동작한다는 것을 RNG의 장점으로 내세운다. 이 점과 충돌한다 [추론].
+
+![가중 분할별 collective 완료 시간](figures/p3u5-completion.svg)
+
 ## H4 쪽 관찰 (분석은 미룸)
 
 PFC 위 RoCE를 쓰면 Spraypoint에서 flow가 멈춘다. P3-U3의 작은 그래프에서 256개 중 232개, P3-U4의 sparse 순열에서 seed별로 1,024쌍 중 215, 48, 4개가 멈췄다. fat-tree에서는 멈춘 쌍이 없었다 [측정]. buffer dependency graph 분석으로 원인을 확인하는 것은 미뤘다.
@@ -106,7 +128,7 @@ PFC 위 RoCE를 쓰면 Spraypoint에서 flow가 멈춘다. P3-U3의 작은 그�
 
 ## 다음 단계 후보
 
-- **논문 전에 필요한 실험: 가중 분할.** 지금 데이터가 보여 주는 것은 "균등 spray는 sparse RNG에서 LP에 못 미친다"이다. "가중치가 필요하다"는 아직 보이지 않았다. 같은 Spraypoint 경로 집합에 LP 해에서 나온 경로별 가중치를 넣는다. 절감이 나는 설계(h=4)에서 돌리고, NSCC 효과를 떼어 내려고 max-min 기준값을 옆에 둔다. 이 실험이 가중 분할이 LP에 닿는지, REPS 같은 부하 반응 분할로 충분한지를 가른다.
-- **논문 주제 후보**: 가중 분할 결과에 따라 "RNG가 LP 용량에 닿으려면 무엇이 필요한가"를 쓴다. 관련 연구(Jellyfish의 k-shortest와 MPTCP, Kassing 등의 HYB, MoX의 최적화 라우팅)가 이미 expander에는 ECMP가 아닌 라우팅이 필요하다고 보였으므로, 기여는 ToR 수준 RNG, AI collective, 실제 transport 방식(UEC spray, REPS, flowlet) 위의 측정이어야 한다. LP 대 ECMP 격차의 크기는 단계마다 다르다(Phase 1–2 정적 분석 3.6–12배, Phase 3 시뮬레이션의 oblivious spray는 ECMP 계산보다 대체로 낮음).
-- **H4**: Spraypoint 경로 집합의 buffer dependency graph에서 사이클을 찾는다. 위 PFC 관찰이 출발점이다.
+- **논문(arXiv 개인 제출)**: 중심 주장은 "비용 절감이 나는 sparse RNG가 AI collective에서 LP 용량에 닿으려면 잡 트래픽에 맞춘 가중 분할이 필요하다. 균등 spray, REPS, 행렬 무관 가중치로는 부족하다"이다. 한계도 함께 적는다. 순열에서는 oracle도 1.40이고, ring은 기준에 걸치며, 시험한 행렬 무관 가중치는 하나이고, 혼잡 제어는 UEC 기본 하나다. 관련 연구(Jellyfish, Kassing 등의 HYB, MoX)와의 차이는 ToR 수준 RNG, AI collective, 실제 transport 방식 위의 측정이다.
+- **H4**: Spraypoint 경로 집합의 buffer dependency graph에서 사이클을 찾는다. PFC 관찰이 출발점이다.
 - **RQ5 슬라이스**.
+- **공개 전 정리**: `sources/`의 제3자 자료를 git 이력에서 지운다.
