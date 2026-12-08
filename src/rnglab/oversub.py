@@ -20,6 +20,12 @@ ecmp(): interpretation C, not an LP. Every split is even over links: a source sp
   demand, never below the LP r. On a simple graph every split is even over arcs.
 
 Both accept any Routing (Spraypoint, shortest-path ECMP, fat-tree up-down).
+
+A Split is a per-hop split a switch can apply: shares per (source, destination) over the source's
+arcs for the spray, and per (destination, node) over the node's next hops. even_split() is ECMP's,
+lp_split() the LP optimum's (each destination's flow is one single-sink flow on its DAG, so splitting
+every node's through-traffic in proportion to the LP's arc flows reproduces those arc flows), and
+split_load() carries a traffic matrix through any Split, the fluid load a weighted switch realizes.
 """
 
 import resource
@@ -55,6 +61,16 @@ class LPResult:
 
 
 @dataclass(frozen=True, eq=False)
+class Split:
+    """Shares per hop. A pair's spray share on an arc covers its parallel links; so does a next hop's."""
+
+    spray: np.ndarray  # float64[n, n_dst, max degree]: pair (s, row t) on s's j-th arc (indptr order); empty
+    # (shape (0, 0, 0)) when the routing does not spray
+    point: np.ndarray  # float64[n_dst, n, k]: row t's traffic at u on next_hop[t, u, j]; 0 on -1 padding
+    meta: dict  # source: even, lp; for lp the traffic, r and which rows the LP set
+
+
+@dataclass(frozen=True, eq=False)
 class EcmpLoad:
     arc_load: np.ndarray  # float64[A] at full demand; spray_load included
     utilization: np.ndarray  # float64[A], arc_load / arc capacity
@@ -71,10 +87,93 @@ def lp(topo: Topology, routing: Routing, traffic: Traffic, *, solver: str = "ipm
     """tolerance sets HiGHS's KKT (feasibility and optimality) tolerances. Interior point
     (IPX) is fastest up to about 20K columns; above that its basis factorizations dominate
     and PDLP at tolerance 1e-5 is faster (phase1/notes/u4.md)."""
+    return _solve(topo, routing, traffic, solver=solver, tolerance=tolerance, threads=threads,
+                  time_limit=time_limit)[0]
+
+
+def lp_split(topo: Topology, routing: Routing, traffic: Traffic, **options) -> tuple[LPResult, Split]:
+    """lp() and the split of its optimal flow. A pair's spray shares are its spray flows over their
+    sum; a node's point shares toward t are row t's arc flows out of it over their sum. Pairs and
+    nodes the LP sends nothing through keep the even split. split_load(traffic, split) then gives the
+    LP's arc flows at full demand (arc_load / lam), up to the solver's tolerance."""
+    result, x, c, (r, u, j) = _solve(topo, routing, traffic, **options)
+    x = np.maximum(x, 0.0)
+    even = even_split(topo, routing)
+    flow = np.zeros_like(even.point)
+    flow[r, u, j] = x[1 : 1 + r.size]
+    total = flow.sum(axis=2, keepdims=True)
+    routed = total[..., 0] > 0
+    point = np.where(total > 0, flow / np.where(total > 0, total, 1.0), even.point)
+    spray = even.spray.copy()
+    pairs = 0
+    if c.spraying:
+        s_flow = np.zeros((c.pair_row.size, even.spray.shape[2]))
+        pair_src = c.pair_src[c.spray_pair]
+        np.add.at(s_flow, (c.spray_pair, c.spray_arc - topo.indptr[pair_src]), x[1 + r.size :])
+        by_key = np.zeros_like(spray)
+        np.add.at(by_key, (c.pair_src, c.pair_row), s_flow)
+        sums = by_key.sum(axis=2, keepdims=True)
+        spray = np.where(sums > 0, by_key / np.where(sums > 0, sums, 1.0), spray)
+        pairs = int((sums > 0).sum())
+    meta = {"source": "lp", "traffic": dict(traffic.meta), "r": result.r, "status": result.status,
+            "point_rows": int(routed.sum()), "spray_pairs": pairs}
+    return result, Split(spray=spray, point=point, meta=meta)
+
+
+def even_split(topo: Topology, routing: Routing) -> Split:
+    """ECMP's split: a source sprays per link over all its links, a node per link over its next hops."""
+    tails = np.broadcast_to(np.arange(topo.n)[None, :, None], routing.next_hop.shape)
+    links = _hop_links(topo, tails, routing.next_hop)
+    point = links / np.maximum(links.sum(axis=2, keepdims=True), 1.0)
+    if routing.first_hop != "all_neighbors":
+        return Split(spray=np.zeros((0, 0, 0)), point=point, meta={"source": "even"})
+    width = int(topo.degree.max())
+    slot = np.arange(width)
+    arcs = topo.indptr[:-1, None] + slot
+    per_arc = np.where(slot < topo.degree[:, None], topo.arc_capacity[np.minimum(arcs, topo.nbr.size - 1)], 0)
+    share = per_arc / topo.link_degree[:, None].clip(min=1)
+    spray = np.broadcast_to(share[:, None, :], (topo.n, routing.destinations.size, width)).copy()
+    return Split(spray=spray, point=point, meta={"source": "even"})
+
+
+def split_load(topo: Topology, routing: Routing, traffic: Traffic, split: Split) -> EcmpLoad:
+    """oversub.ecmp with the shares of `split`: the fluid load of a switch that splits by them."""
+    c = _Commodities(topo, routing, traffic)
+    rows, n = c.valid.shape[:2]
+    if c.spraying:
+        j = c.spray_arc - topo.indptr[c.pair_src[c.spray_pair]]
+        amount = c.pair_amount[c.spray_pair] * split.spray[c.pair_src[c.spray_pair], c.pair_row[c.spray_pair], j]
+        entry_row, entry_node = c.entry_row, c.entry_node
+    else:
+        amount, entry_row, entry_node = c.entry_amount, c.entry_row, c.entry_node
+    current = np.zeros(rows * n)
+    np.add.at(current, entry_row * n + entry_node, amount)
+    through = current.copy()
+    share_of = np.flatnonzero(c.valid.reshape(rows * n, -1).any(axis=1))
+    tail = np.repeat(np.arange(rows * n), c.valid.reshape(rows * n, -1).sum(axis=1))
+    head = (np.arange(rows)[:, None, None] * n + c.next_hop)[c.valid]
+    share = split.point[c.valid]
+    for _ in range(n + 1):
+        if not current[share_of].any():
+            break
+        current = np.bincount(head, weights=current[tail] * share, minlength=rows * n)
+        through += current
+    else:
+        raise ValueError("pointing graph has a cycle")
+    through = through.reshape(rows, n)
+    pointing = np.bincount(c.nh_arc[c.valid], weights=through[c.valid.nonzero()[:2]] * share, minlength=topo.nbr.size)
+    spray = np.bincount(c.spray_arc, weights=amount, minlength=topo.nbr.size) if c.spraying else np.zeros(topo.nbr.size)
+    load = pointing + spray
+    return EcmpLoad(arc_load=load, utilization=load / topo.arc_capacity, spray_load=spray, through=through)
+
+
+def _solve(topo: Topology, routing: Routing, traffic: Traffic, *, solver: str = "ipm", tolerance: float = 1e-7,
+           threads: int = 1, time_limit: float = float("inf")):
+    """(LPResult, column values, commodities, (row, node, slot) of each pointing column)."""
     _reset_peak_rss()
     t0 = time.perf_counter()
     c = _Commodities(topo, routing, traffic)
-    matrix, row_upper, var_arc, size = _lp_matrix(topo, c)
+    matrix, row_upper, var_arc, size, point_index = _lp_matrix(topo, c)
     t1 = time.perf_counter()
 
     model = highspy.HighsLp()
@@ -117,9 +216,10 @@ def lp(topo: Topology, routing: Routing, traffic: Traffic, *, solver: str = "ipm
         "ipm_iterations": int(info.ipm_iteration_count),
         "simplex_iterations": int(info.simplex_iteration_count),
     }
-    return LPResult(r=1 / lam if lam > 0 else float("inf"), lam=lam,
-                    dual_bound=float(abs(duals @ row_upper)) if duals.size else float("nan"),
-                    arc_load=arc_load, utilization=utilization, status=status, size=size, timing=timing)
+    result = LPResult(r=1 / lam if lam > 0 else float("inf"), lam=lam,
+                      dual_bound=float(abs(duals @ row_upper)) if duals.size else float("nan"),
+                      arc_load=arc_load, utilization=utilization, status=status, size=size, timing=timing)
+    return result, x, c, point_index
 
 
 def ecmp(topo: Topology, routing: Routing, traffic: Traffic) -> EcmpLoad:
@@ -364,7 +464,7 @@ def _lp_matrix(topo: Topology, c: _Commodities):
     size = {"columns": shape[1], "rows": shape[0], "nonzeros": int(matrix.nnz), "pointing_columns": int(r.size),
             "spray_columns": int(c.spray_arc.size), "conservation_rows": n_cons, "spray_rows": n_pairs,
             "capacity_rows": n_arcs}
-    return matrix, row_upper, var_arc, size
+    return matrix, row_upper, var_arc, size, (r, u, j)
 
 
 def _adjacent(topo: Topology, src: np.ndarray, dst: np.ndarray) -> np.ndarray:

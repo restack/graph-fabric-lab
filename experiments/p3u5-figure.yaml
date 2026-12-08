@@ -1,0 +1,9 @@
+# P3-U5 figure from the newest p3u5-weighted result: completion time over the NIC bound per mode, RNG
+# against the rail fat tree, with the LP, ECMP, split and max-min references
+# (src/rnglab/experiments/htsim_weighted_figure.py). Seconds; draws only.
+#   uv run rnglab run experiments/p3u5-figure.yaml
+experiment: p3u5-figure
+kind: htsim_weighted_figure
+seeds: [1, 2, 3]
+source: p3u5-weighted
+figure: phase3/figures/p3u5-completion.svg

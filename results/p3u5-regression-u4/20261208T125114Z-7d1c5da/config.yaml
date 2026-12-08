@@ -1,0 +1,23 @@
+# P3-U5 regression, part 2: the cheapest P3-U4 transport runs (seed 1, the long-lived permutation
+# and the ring all-reduce, four modes, both designs and fabrics; 32 of its 222 runs) on the
+# htsim_graph that picks links by weight, every weight 1. Each record must equal the stored one in
+# results/p3u4-transport/20261208T052445Z-c4f3b90 except wall time; scripts/gate_units/p3u5.py
+# compares them. About 25 minutes on 8 workers.
+#   uv run rnglab run experiments/p3u5-regression-u4.yaml
+experiment: p3u5-regression-u4
+kind: htsim_transport
+seeds: [1]
+workers: 8
+checkpoint: results/p3u5-regression-checkpoint
+sim: {end_us: 100000}
+designs:
+  dense: {gpus: 1024, ports: 64, nics: 16, p: 1, h: 2}
+  sparse: {gpus: 1024, ports: 32, nics: 8, p: 4, h: 2}
+workloads:
+  ring: {kind: ring, size: 100.0e+6}
+  permutation: {kind: permutation, end_us: 2000, window_us: [1000, 2000]}
+modes:
+  single-1: {lb: single, connections: 1}
+  flowlet: {lb: flowlet, connections: 1, extra: [-flowlet_gap_us, "10"]}
+  oblivious: {lb: oblivious, paths: 32768}
+  reps: {lb: reps, paths: 256}

@@ -1,0 +1,9 @@
+2026-12-08 21:50:59,303 INFO experiment p3u5-lp-check kind htsim_weighted_check seeds [1, 2, 3]
+2026-12-08 21:50:59,303 INFO git commit 7d1c5da886a25b91a4476e559d2f275ee2347ebe
+2026-12-08 21:51:06,872 INFO rng-h2 seed 1: LP r 2.7128, realized peak / LP peak - 1 +0.0266, L1 gap 0.0109 (written weights: +5.25e-05, 1.32e-05), illegal 0, ones == none True
+2026-12-08 21:51:06,872 INFO rng-h2 seed 2: LP r 2.8036, realized peak / LP peak - 1 +0.0269, L1 gap 0.0105 (written weights: +4.43e-05, 1.24e-05), illegal 0, ones == none True
+2026-12-08 21:51:06,872 INFO rng-h2 seed 3: LP r 2.6258, realized peak / LP peak - 1 +0.0272, L1 gap 0.0096 (written weights: +4.58e-05, 1.63e-05), illegal 0, ones == none True
+2026-12-08 21:51:06,872 INFO rng-h4 seed 1: LP r 2.6218, realized peak / LP peak - 1 +0.0237, L1 gap 0.0097 (written weights: +5.45e-05, 1.19e-05), illegal 0, ones == none True
+2026-12-08 21:51:06,872 INFO rng-h4 seed 2: LP r 2.7168, realized peak / LP peak - 1 +0.0227, L1 gap 0.0100 (written weights: +3.92e-05, 1.39e-05), illegal 0, ones == none True
+2026-12-08 21:51:06,872 INFO rng-h4 seed 3: LP r 2.5627, realized peak / LP peak - 1 +0.0189, L1 gap 0.0101 (written weights: +6.01e-05, 1.43e-05), illegal 0, ones == none True
+2026-12-08 21:51:06,872 INFO done in 6.9 s

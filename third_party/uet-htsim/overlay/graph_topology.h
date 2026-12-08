@@ -19,6 +19,18 @@
  *   <t> <u> <v>...               next-hop switches of u toward destination switch t.
  *
  * Lines starting with '#' are comments.
+ *
+ * An optional weights file (htsim_graph -weights) sets per-link weights over the same candidates:
+ *
+ *   htsim-weights 1
+ *   switches <n>
+ *   spray <S>
+ *   <t> <s> <v>:<w>...           at source switch s, for destination switch t: each link to
+ *                                neighbour v gets weight w, a neighbour left out 0
+ *   point <P>
+ *   <t> <u> <v>:<w>...           at u toward t, over u's next hops toward t
+ *
+ * A (t, switch) with no line keeps weight 1 on every candidate link.
  */
 
 #include <cstdint>
@@ -58,6 +70,9 @@ public:
     GraphTopology(const GraphSpec& spec, linkspeed_bps linkspeed, const GraphQueues& queues,
                   simtime_picosec hop_latency, simtime_picosec switch_latency, uint32_t seed,
                   EventList& eventlist);
+
+    // Reads a weights file (format above) into the switches; exits on a malformed one.
+    void loadWeights(const std::string& path);
 
     // [host queue, host pipe, switch (or its input queue)] for host h.
     Route* hostToSwitch(uint32_t h) const;

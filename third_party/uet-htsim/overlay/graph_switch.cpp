@@ -1,6 +1,7 @@
 // -*- c-basic-offset: 4; indent-tabs-mode: nil -*-
 #include "graph_switch.h"
 
+#include <algorithm>
 #include <cassert>
 #include "fat_tree_switch.h"  // freeBSDHash, the hash FatTreeSwitch uses for ECMP
 #include "queue.h"
@@ -32,6 +33,7 @@ void GraphSwitch::addFabricPort(uint32_t link, uint32_t neighbour, BaseQueue* qu
     route->push_back(pipe);
     route->push_back(queue->getRemoteEndpoint());
     _all_ports.push_back(_fabric.size());
+    _all_cum.push_back(_fabric.size() + 1);
     _fabric.push_back({link, neighbour, route});
 }
 
@@ -50,6 +52,7 @@ void GraphSwitch::setNextHops(const std::vector<std::vector<uint32_t>>& next_hop
         by_neighbour[_fabric[i].neighbour].push_back(i);
     _toward_start.assign(1, 0);
     _toward_ports.clear();
+    _toward_cum.clear();
     for (const auto& hops : next_hops) {
         for (uint32_t v : hops) {
             auto it = by_neighbour.find(v);
@@ -59,7 +62,45 @@ void GraphSwitch::setNextHops(const std::vector<std::vector<uint32_t>>& next_hop
             }
             _toward_ports.insert(_toward_ports.end(), it->second.begin(), it->second.end());
         }
+        for (uint32_t i = _toward_start.back(); i < _toward_ports.size(); i++)
+            _toward_cum.push_back(i - _toward_start.back() + 1);
         _toward_start.push_back(_toward_ports.size());
+    }
+    _spray_cum.assign(next_hops.size(), {});
+}
+
+bool GraphSwitch::cumulative(const uint32_t* ports, size_t k, const std::vector<std::pair<uint32_t, uint32_t>>& weights,
+                             uint32_t* out) const {
+    std::unordered_map<uint32_t, uint32_t> by_neighbour(weights.begin(), weights.end());
+    std::unordered_set<uint32_t> seen;
+    uint64_t total = 0;
+    for (size_t i = 0; i < k; i++) {
+        auto it = by_neighbour.find(_fabric[ports[i]].neighbour);
+        if (it != by_neighbour.end()) {
+            total += it->second;
+            seen.insert(it->first);
+        }
+        out[i] = total;
+    }
+    return seen.size() == by_neighbour.size() && total > 0 && total <= UINT32_MAX;
+}
+
+void GraphSwitch::setSprayWeights(uint32_t t, const std::vector<std::pair<uint32_t, uint32_t>>& weights) {
+    assert(t < _spray_cum.size());
+    std::vector<uint32_t> cum(_all_ports.size());
+    if (!cumulative(_all_ports.data(), _all_ports.size(), weights, cum.data())) {
+        cerr << "GraphSwitch " << _id << ": bad spray weights toward switch " << t << endl;
+        abort();
+    }
+    _spray_cum[t] = std::move(cum);
+}
+
+void GraphSwitch::setPointWeights(uint32_t t, const std::vector<std::pair<uint32_t, uint32_t>>& weights) {
+    assert(t + 1 < _toward_start.size());
+    uint32_t start = _toward_start[t], k = _toward_start[t + 1] - start;
+    if (!cumulative(_toward_ports.data() + start, k, weights, _toward_cum.data() + start)) {
+        cerr << "GraphSwitch " << _id << ": bad point weights toward switch " << t << endl;
+        abort();
     }
 }
 
@@ -104,20 +145,27 @@ Route* GraphSwitch::getNextHop(Packet& pkt, BaseQueue*) {
     }
 
     const uint32_t* candidates;
+    const uint32_t* cum;
     size_t k;
     if (from_host && _spray_from_hosts) {
         candidates = _all_ports.data();
         k = _all_ports.size();
+        cum = _spray_cum[target].empty() ? _all_cum.data() : _spray_cum[target].data();
     } else {
         assert(target + 1 < _toward_start.size());
         candidates = _toward_ports.data() + _toward_start[target];
         k = _toward_start[target + 1] - _toward_start[target];
+        cum = _toward_cum.data() + _toward_start[target];
     }
     if (k == 0) {
         cerr << "GraphSwitch " << _id << ": no next hop toward switch " << target << endl;
         abort();
     }
-    uint32_t pick = k == 1 ? 0 : freeBSDHash(pkt.flow_id(), pkt.pathid(), _salt) % k;
+    uint32_t pick = 0;
+    if (k > 1) {
+        uint32_t r = freeBSDHash(pkt.flow_id(), pkt.pathid(), _salt) % cum[k - 1];
+        pick = std::upper_bound(cum, cum + k, r) - cum;
+    }
     return _fabric[candidates[pick]].route;
 }
 

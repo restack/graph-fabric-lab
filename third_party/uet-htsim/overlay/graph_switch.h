@@ -12,10 +12,14 @@
  *     ECMP shortest path, and the first hop of a routing with first_hop "next_hop").
  * A neighbour behind c parallel links appears c times, once per link.
  *
- * The pick is hash(flow id, packet entropy, switch salt) mod the candidate count. A sender
- * that keeps one entropy pins the connection to one path, one that changes the entropy after
- * an idle gap moves it per flowlet, and one that changes it per packet sprays it, so the
- * switch serves all three transport modes with one rule.
+ * Every candidate link has an integer weight, 1 unless a weights file (graph_topology.h) sets
+ * it: per (destination switch) over the spray links, per (destination switch) over the links
+ * toward its next hops. The pick is the candidate whose cumulative weight first exceeds
+ * hash(flow id, packet entropy, switch salt) mod the total weight, so with every weight 1 it is
+ * the hash mod the candidate count. A sender that keeps one entropy pins the connection to one
+ * path, one that changes the entropy after an idle gap moves it per flowlet, and one that changes
+ * it per packet sprays it, so the switch serves all three transport modes with one rule; the
+ * weights set the odds of each link in all three.
  *
  * The ingress kind comes from the pipe that delivered the packet (Packet::previousHop()):
  * every route into a switch is [queue, pipe, switch or LosslessInputQueue]. The same lookup
@@ -55,6 +59,10 @@ public:
     void addHost(uint32_t addr, BaseQueue* down_queue, Pipe* down_pipe, uint32_t down_link);
     // next_hops[t] lists the switches toward destination switch t; empty for non-destinations.
     void setNextHops(const std::vector<std::vector<uint32_t>>& next_hops);
+    // Per-link weights toward destination switch t, keyed by neighbour; after setNextHops. Each
+    // link to a neighbour takes the neighbour's weight; a candidate neighbour left out takes 0.
+    void setSprayWeights(uint32_t t, const std::vector<std::pair<uint32_t, uint32_t>>& weights);
+    void setPointWeights(uint32_t t, const std::vector<std::pair<uint32_t, uint32_t>>& weights);
 
     const std::vector<Port>& ports() const { return _fabric; }
 
@@ -75,6 +83,10 @@ private:
     };
 
     void count(const Packet& pkt, uint32_t link);
+    // Cumulative weights over ports[0..k) from per-neighbour weights; false if a neighbour is not
+    // among the ports or every weight is 0.
+    bool cumulative(const uint32_t* ports, size_t k, const std::vector<std::pair<uint32_t, uint32_t>>& weights,
+                    uint32_t* out) const;
 
     CallbackPipe* _pipe;
     uint32_t _salt;
@@ -84,8 +96,11 @@ private:
 
     std::vector<Port> _fabric;
     std::vector<uint32_t> _all_ports;      // 0 .. _fabric.size()-1, the spray candidates
+    std::vector<uint32_t> _all_cum;        // 1 .. _fabric.size(), the spray's weights when unset
+    std::vector<std::vector<uint32_t>> _spray_cum;  // per destination switch, empty when unset
     std::vector<uint32_t> _toward_start;   // CSR over destination switch ids
     std::vector<uint32_t> _toward_ports;   // indices into _fabric
+    std::vector<uint32_t> _toward_cum;     // cumulative weights, restarting per destination
     std::unordered_map<uint32_t, Host> _hosts;               // address -> downlink
     std::unordered_map<PacketSink*, Ingress> _ingress;       // delivering pipe -> its link
     std::unordered_set<Packet*> _in_pipeline;
