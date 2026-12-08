@@ -1,0 +1,5259 @@
+{
+  "experiment": "p3u5-regression-u4",
+  "kind": "htsim_transport",
+  "run": "20261208T125114Z-7d1c5da",
+  "seeds": [
+    1
+  ],
+  "git": {
+    "commit": "7d1c5da886a25b91a4476e559d2f275ee2347ebe",
+    "dirty": false
+  },
+  "started_utc": "2026-12-08T12:51:14+00:00",
+  "elapsed_s": 408.907,
+  "environment": {
+    "python": "3.13.9",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "networkx": "3.7"
+  },
+  "config": {
+    "experiment": "p3u5-regression-u4",
+    "kind": "htsim_transport",
+    "seeds": [
+      1
+    ],
+    "workers": 8,
+    "checkpoint": "results/p3u5-regression-checkpoint",
+    "sim": {
+      "end_us": 100000
+    },
+    "designs": {
+      "dense": {
+        "gpus": 1024,
+        "ports": 64,
+        "nics": 16,
+        "p": 1,
+        "h": 2
+      },
+      "sparse": {
+        "gpus": 1024,
+        "ports": 32,
+        "nics": 8,
+        "p": 4,
+        "h": 2
+      }
+    },
+    "workloads": {
+      "ring": {
+        "kind": "ring",
+        "size": 100000000.0
+      },
+      "permutation": {
+        "kind": "permutation",
+        "end_us": 2000,
+        "window_us": [
+          1000,
+          2000
+        ]
+      }
+    },
+    "modes": {
+      "single-1": {
+        "lb": "single",
+        "connections": 1
+      },
+      "flowlet": {
+        "lb": "flowlet",
+        "connections": 1,
+        "extra": [
+          "-flowlet_gap_us",
+          "10"
+        ]
+      },
+      "oblivious": {
+        "lb": "oblivious",
+        "paths": 32768
+      },
+      "reps": {
+        "lb": "reps",
+        "paths": 256
+      }
+    }
+  },
+  "result": {
+    "htsim_commit": "65ea315b25725df9791a5b93b61cbd6938cba0a8",
+    "records": [
+      {
+        "design": "dense",
+        "fabric": "rng",
+        "workload": "ring",
+        "mode": "single-1",
+        "seed": 1,
+        "lb": "single",
+        "paths": 256,
+        "connections_per_pair": 1,
+        "connections": 1024,
+        "switches": 64,
+        "hosts": 1024,
+        "key": "035f262d935749f8f98b0db7",
+        "phases": [
+          {
+            "lp_r": 0.6414253983300645,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5833333333333333,
+            "peak_nic_bytes": 24975585.9375,
+            "t_nic_s": 0.0020299776,
+            "sim_s": 0.012189375359999999,
+            "fluid_s": 0.012179865599999997,
+            "sim_p50_s": 0.0038571764,
+            "sim_p99_s": 0.009160512756799999
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 2.2314453125
+        },
+        "completion": {
+          "t_s": 0.012189375359999999,
+          "t_nic_s": 0.0020299776,
+          "t_over_nic": 6.004684662530266,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.5833333333333333,
+          "paths_over_nic": 6.000000000000001,
+          "fluid_over_nic": 5.999999999999999,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 6.0
+        },
+        "slowest": {
+          "sim": 0.16653663867481394,
+          "sim_mean": 0.6275948772440061,
+          "lp": 1.0,
+          "ecmp": 0.6315789473684211,
+          "fluid": 0.16666666666666669,
+          "fluid_mean": 0.5483968098958333,
+          "fluid_start": 0.16666666666666666
+        },
+        "imbalance": {
+          "sim": 7.973160679961636,
+          "lp": 1.0002077593524716,
+          "ecmp": 2.1715901480764934
+        },
+        "sim": {
+          "events": 138455079,
+          "wall_s": 78.8444,
+          "process_s": 78.87915811198764,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": false
+      },
+      {
+        "design": "dense",
+        "fabric": "rng",
+        "workload": "ring",
+        "mode": "flowlet",
+        "seed": 1,
+        "lb": "flowlet",
+        "paths": 256,
+        "connections_per_pair": 1,
+        "connections": 1024,
+        "switches": 64,
+        "hosts": 1024,
+        "key": "ecef635fc8322b99b9bb4bf0",
+        "phases": [
+          {
+            "lp_r": 0.6414253983300645,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5833333333333333,
+            "peak_nic_bytes": 24975585.9375,
+            "t_nic_s": 0.0020299776,
+            "sim_s": 0.006146432,
+            "fluid_s": 0.006089932800000005,
+            "sim_p50_s": 0.00328273368,
+            "sim_p99_s": 0.005281344684799999
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 2.1586840262297766
+        },
+        "completion": {
+          "t_s": 0.006146432,
+          "t_nic_s": 0.0020299776,
+          "t_over_nic": 3.027832425343019,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.5833333333333333,
+          "paths_over_nic": 3.0000000000000004,
+          "fluid_over_nic": 3.0000000000000027,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 3.0
+        },
+        "slowest": {
+          "sim": 0.33026926841458587,
+          "sim_mean": 0.6970875299061295,
+          "lp": 1.0,
+          "ecmp": 0.6315789473684211,
+          "fluid": 0.33333333333333304,
+          "fluid_mean": 0.6642437366065731,
+          "fluid_start": 0.3333333333333333
+        },
+        "imbalance": {
+          "sim": 4.1513301224357075,
+          "lp": 1.0002077593524716,
+          "ecmp": 2.1715901480764934
+        },
+        "sim": {
+          "events": 132030237,
+          "wall_s": 83.608,
+          "process_s": 83.6461421311833,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": false
+      },
+      {
+        "design": "dense",
+        "fabric": "rng",
+        "workload": "ring",
+        "mode": "oblivious",
+        "seed": 1,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections_per_pair": 1,
+        "connections": 1024,
+        "switches": 64,
+        "hosts": 1024,
+        "key": "06d94e3bb105d92723cdaf4a",
+        "phases": [
+          {
+            "lp_r": 0.6414253983300645,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5833333333333333,
+            "peak_nic_bytes": 24975585.9375,
+            "t_nic_s": 0.0020299776,
+            "sim_s": 0.00262312976,
+            "fluid_s": 0.003249955951200127,
+            "sim_p50_s": 0.0022886038400000003,
+            "sim_p99_s": 0.0025322950447999996
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 2.187474297039933
+        },
+        "completion": {
+          "t_s": 0.00262312976,
+          "t_nic_s": 0.0020299776,
+          "t_over_nic": 1.2921964065022196,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.5833333333333333,
+          "paths_over_nic": 1.6009811887580074,
+          "fluid_over_nic": 1.6009811887580077,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 1.6009811887580072
+        },
+        "slowest": {
+          "sim": 0.7738761653941206,
+          "sim_mean": 0.8884124661327544,
+          "lp": 1.0,
+          "ecmp": 0.6315789473684211,
+          "fluid": 0.6246169580391944,
+          "fluid_mean": 0.7898670652514241,
+          "fluid_start": 0.6246169580391946
+        },
+        "imbalance": {
+          "sim": 1.6216627528970664,
+          "lp": 1.0002077593524716,
+          "ecmp": 2.1715901480764934
+        },
+        "sim": {
+          "events": 107996982,
+          "wall_s": 110.728,
+          "process_s": 110.95862471405417,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": false
+      },
+      {
+        "design": "dense",
+        "fabric": "rng",
+        "workload": "ring",
+        "mode": "reps",
+        "seed": 1,
+        "lb": "reps",
+        "paths": 256,
+        "connections_per_pair": 1,
+        "connections": 1024,
+        "switches": 64,
+        "hosts": 1024,
+        "key": "af3356591bcd122d59602ef3",
+        "phases": [
+          {
+            "lp_r": 0.6414253983300645,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5833333333333333,
+            "peak_nic_bytes": 24975585.9375,
+            "t_nic_s": 0.0020299776,
+            "sim_s": 0.0025781816,
+            "fluid_s": 0.002594460549593022,
+            "sim_p50_s": 0.00221393448,
+            "sim_p99_s": 0.0024630583504
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 2.1834785120318845
+        },
+        "completion": {
+          "t_s": 0.0025781816,
+          "t_nic_s": 0.0020299776,
+          "t_over_nic": 1.2700542114356337,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.5833333333333333,
+          "paths_over_nic": 1.2780734869158277,
+          "fluid_over_nic": 1.2780734869158272,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 1.2780734869158275
+        },
+        "slowest": {
+          "sim": 0.7873679650805048,
+          "sim_mean": 0.9183894516980966,
+          "lp": 1.0,
+          "ecmp": 0.6315789473684211,
+          "fluid": 0.7824276226973006,
+          "fluid_mean": 0.8985862482157998,
+          "fluid_start": 0.7824276226973004
+        },
+        "imbalance": {
+          "sim": 1.5752465318113602,
+          "lp": 1.0002077593524716,
+          "ecmp": 2.1715901480764934
+        },
+        "sim": {
+          "events": 104984574,
+          "wall_s": 105.754,
+          "process_s": 105.9761299721431,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": false
+      },
+      {
+        "design": "dense",
+        "fabric": "rng",
+        "workload": "permutation",
+        "mode": "single-1",
+        "seed": 1,
+        "lb": "single",
+        "paths": 256,
+        "connections_per_pair": 1,
+        "connections": 1024,
+        "switches": 64,
+        "hosts": 1024,
+        "key": "8d71c8dac0aba486c027160f",
+        "phases": [
+          {
+            "lp_r": 0.7201309653423098,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5,
+            "peak_nic_bytes": 1.0
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 2.2353515625
+        },
+        "completion": {
+          "t_over_nic": 84.77105034722223,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.5,
+          "paths_over_nic": 5.0,
+          "fluid_over_nic": 5.0,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.01179648,
+          "sim_mean": 0.5906870399999999,
+          "lp": 1.0,
+          "ecmp": 0.6666666666666666,
+          "fluid": 0.2,
+          "fluid_mean": 0.568017578125,
+          "stalled": 0
+        },
+        "imbalance": {
+          "sim": 2.3214250863275776,
+          "lp": 1.0429063728311279,
+          "ecmp": 2.0260882309834387
+        },
+        "sim": {
+          "events": 76408064,
+          "wall_s": 51.9683,
+          "process_s": 52.005969505989924,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        },
+        "from_checkpoint": false
+      },
+      {
+        "design": "dense",
+        "fabric": "rng",
+        "workload": "permutation",
+        "mode": "flowlet",
+        "seed": 1,
+        "lb": "flowlet",
+        "paths": 256,
+        "connections_per_pair": 1,
+        "connections": 1024,
+        "switches": 64,
+        "hosts": 1024,
+        "key": "33193f3ae0e935596628291a",
+        "phases": [
+          {
+            "lp_r": 0.7201309653423098,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5,
+            "peak_nic_bytes": 1.0
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 2.166337740701707
+        },
+        "completion": {
+          "t_over_nic": 7.968036063968669,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.5,
+          "paths_over_nic": 3.2198787891434657,
+          "fluid_over_nic": 3.2198787891434653,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.12550144,
+          "sim_mean": 0.66624544,
+          "lp": 1.0,
+          "ecmp": 0.6666666666666666,
+          "fluid": 0.3105706970621756,
+          "fluid_mean": 0.6367363974229393,
+          "stalled": 0
+        },
+        "imbalance": {
+          "sim": 2.0836795885744928,
+          "lp": 1.0429063728311279,
+          "ecmp": 2.0260882309834387
+        },
+        "sim": {
+          "events": 81547581,
+          "wall_s": 56.2679,
+          "process_s": 56.30485957511701,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        },
+        "from_checkpoint": false
+      },
+      {
+        "design": "dense",
+        "fabric": "rng",
+        "workload": "permutation",
+        "mode": "oblivious",
+        "seed": 1,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections_per_pair": 1,
+        "connections": 1024,
+        "switches": 64,
+        "hosts": 1024,
+        "key": "8381d9c618303eb7ec5d9989",
+        "phases": [
+          {
+            "lp_r": 0.7201309653423098,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5,
+            "peak_nic_bytes": 1.0
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 2.217188014986558
+        },
+        "completion": {
+          "t_over_nic": 1.4388297088637436,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.5,
+          "paths_over_nic": 1.5172222754549922,
+          "fluid_over_nic": 1.5172222754549922,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.69500928,
+          "sim_mean": 0.85529536,
+          "lp": 1.0,
+          "ecmp": 0.6666666666666666,
+          "fluid": 0.6590992079259547,
+          "fluid_mean": 0.7788092075956221,
+          "stalled": 0
+        },
+        "imbalance": {
+          "sim": 1.5682487186887069,
+          "lp": 1.0429063728311279,
+          "ecmp": 2.0260882309834387
+        },
+        "sim": {
+          "events": 93887484,
+          "wall_s": 96.1279,
+          "process_s": 96.34063387895003,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        },
+        "from_checkpoint": false
+      },
+      {
+        "design": "dense",
+        "fabric": "rng",
+        "workload": "permutation",
+        "mode": "reps",
+        "seed": 1,
+        "lb": "reps",
+        "paths": 256,
+        "connections_per_pair": 1,
+        "connections": 1024,
+        "switches": 64,
+        "hosts": 1024,
+        "key": "f381299662b1db61d8770780",
+        "phases": [
+          {
+            "lp_r": 0.7201309653423098,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5,
+            "peak_nic_bytes": 1.0
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 2.213419310839028
+        },
+        "completion": {
+          "t_over_nic": 1.3205356176979661,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.5,
+          "paths_over_nic": 1.1858239576338663,
+          "fluid_over_nic": 1.1858239576338663,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.75726848,
+          "sim_mean": 0.8905523200000001,
+          "lp": 1.0,
+          "ecmp": 0.6666666666666666,
+          "fluid": 0.8432954938736015,
+          "fluid_mean": 0.8942145718301576,
+          "stalled": 0
+        },
+        "imbalance": {
+          "sim": 1.512319338751371,
+          "lp": 1.0429063728311279,
+          "ecmp": 2.0260882309834387
+        },
+        "sim": {
+          "events": 94437562,
+          "wall_s": 95.9648,
+          "process_s": 96.17994409287348,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        },
+        "from_checkpoint": false
+      },
+      {
+        "design": "dense",
+        "fabric": "fat_tree",
+        "workload": "ring",
+        "mode": "single-1",
+        "seed": 1,
+        "lb": "single",
+        "paths": 256,
+        "connections_per_pair": 1,
+        "connections": 1024,
+        "switches": 48,
+        "hosts": 1024,
+        "key": "b45636a0d9f705410ca08150",
+        "phases": [
+          {
+            "lp_r": 0.8750000596868944,
+            "lp_status": "Optimal",
+            "ecmp_r": 0.875,
+            "peak_nic_bytes": 24975585.9375,
+            "t_nic_s": 0.0020299776,
+            "sim_s": 0.01022224192,
+            "fluid_s": 0.010149888,
+            "sim_p50_s": 0.0024761863199999996,
+            "sim_p99_s": 0.008166108185599999
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.546875
+        },
+        "completion": {
+          "t_s": 0.01022224192,
+          "t_nic_s": 0.0020299776,
+          "t_over_nic": 5.035642718422115,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.0,
+          "paths_over_nic": 5.0,
+          "fluid_over_nic": 5.0,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 5.0
+        },
+        "slowest": {
+          "sim": 0.19858438255392025,
+          "sim_mean": 0.7185217402130758,
+          "lp": 1.0,
+          "ecmp": 1.0,
+          "fluid": 0.2,
+          "fluid_mean": 0.6697021484375001,
+          "fluid_start": 0.2
+        },
+        "imbalance": {
+          "sim": 6.415065151098047,
+          "lp": 1.131313131312909,
+          "ecmp": 1.1313131313131313
+        },
+        "sim": {
+          "events": 112299972,
+          "wall_s": 60.5528,
+          "process_s": 60.58562956680544,
+          "rtt_ps": 9331200,
+          "bdp_pkt": 29,
+          "queue_bytes": 118784,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": false
+      },
+      {
+        "design": "dense",
+        "fabric": "fat_tree",
+        "workload": "ring",
+        "mode": "flowlet",
+        "seed": 1,
+        "lb": "flowlet",
+        "paths": 256,
+        "connections_per_pair": 1,
+        "connections": 1024,
+        "switches": 48,
+        "hosts": 1024,
+        "key": "0fce24b5a1f15dce4f190e5a",
+        "phases": [
+          {
+            "lp_r": 0.8750000596868944,
+            "lp_status": "Optimal",
+            "ecmp_r": 0.875,
+            "peak_nic_bytes": 24975585.9375,
+            "t_nic_s": 0.0020299776,
+            "sim_s": 0.0059355703999999995,
+            "fluid_s": 0.005919705180131187,
+            "sim_p50_s": 0.00234400544,
+            "sim_p99_s": 0.005106107312
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.546875
+        },
+        "completion": {
+          "t_s": 0.0059355703999999995,
+          "t_nic_s": 0.0020299776,
+          "t_over_nic": 2.9239585697891446,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.0,
+          "paths_over_nic": 2.916143104303805,
+          "fluid_over_nic": 2.9161431043038046,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 2.9161431043038046
+        },
+        "slowest": {
+          "sim": 0.3420021098561985,
+          "sim_mean": 0.770889471522846,
+          "lp": 1.0,
+          "ecmp": 1.0,
+          "fluid": 0.3429186991969444,
+          "fluid_mean": 0.7527615472302527,
+          "fluid_start": 0.3429186991969444
+        },
+        "imbalance": {
+          "sim": 3.7350049373384238,
+          "lp": 1.131313131312909,
+          "ecmp": 1.1313131313131313
+        },
+        "sim": {
+          "events": 107432400,
+          "wall_s": 62.2611,
+          "process_s": 62.29340828815475,
+          "rtt_ps": 9331200,
+          "bdp_pkt": 29,
+          "queue_bytes": 118784,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": false
+      },
+      {
+        "design": "dense",
+        "fabric": "fat_tree",
+        "workload": "ring",
+        "mode": "oblivious",
+        "seed": 1,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections_per_pair": 1,
+        "connections": 1024,
+        "switches": 48,
+        "hosts": 1024,
+        "key": "92f895efc7b7db0dc1bdcf3f",
+        "phases": [
+          {
+            "lp_r": 0.8750000596868944,
+            "lp_status": "Optimal",
+            "ecmp_r": 0.875,
+            "peak_nic_bytes": 24975585.9375,
+            "t_nic_s": 0.0020299776,
+            "sim_s": 0.00210244816,
+            "fluid_s": 0.0020299776,
+            "sim_p50_s": 0.0020517584,
+            "sim_p99_s": 0.0020698938944
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.546875
+        },
+        "completion": {
+          "t_s": 0.00210244816,
+          "t_nic_s": 0.0020299776,
+          "t_over_nic": 1.0357001771842211,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 1.0
+        },
+        "slowest": {
+          "sim": 0.9655303938623628,
+          "sim_mean": 0.9881539559116732,
+          "lp": 1.0,
+          "ecmp": 1.0,
+          "fluid": 1.0,
+          "fluid_mean": 1.0,
+          "fluid_start": 1.0
+        },
+        "imbalance": {
+          "sim": 1.172623144230508,
+          "lp": 1.131313131312909,
+          "ecmp": 1.1313131313131313
+        },
+        "sim": {
+          "events": 87087018,
+          "wall_s": 83.2858,
+          "process_s": 83.37792007508688,
+          "rtt_ps": 9331200,
+          "bdp_pkt": 29,
+          "queue_bytes": 118784,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": false
+      },
+      {
+        "design": "dense",
+        "fabric": "fat_tree",
+        "workload": "ring",
+        "mode": "reps",
+        "seed": 1,
+        "lb": "reps",
+        "paths": 256,
+        "connections_per_pair": 1,
+        "connections": 1024,
+        "switches": 48,
+        "hosts": 1024,
+        "key": "832a87164802b807e687c81c",
+        "phases": [
+          {
+            "lp_r": 0.8750000596868944,
+            "lp_status": "Optimal",
+            "ecmp_r": 0.875,
+            "peak_nic_bytes": 24975585.9375,
+            "t_nic_s": 0.0020299776,
+            "sim_s": 0.00212026,
+            "fluid_s": 0.0020299776,
+            "sim_p50_s": 0.00205367392,
+            "sim_p99_s": 0.0020838335488
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.546875
+        },
+        "completion": {
+          "t_s": 0.00212026,
+          "t_nic_s": 0.0020299776,
+          "t_over_nic": 1.0444745794239307,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 1.0
+        },
+        "slowest": {
+          "sim": 0.9574191844396441,
+          "sim_mean": 0.9860193034191701,
+          "lp": 1.0,
+          "ecmp": 1.0,
+          "fluid": 1.0,
+          "fluid_mean": 1.0,
+          "fluid_start": 1.0
+        },
+        "imbalance": {
+          "sim": 1.2801414412267322,
+          "lp": 1.131313131312909,
+          "ecmp": 1.1313131313131313
+        },
+        "sim": {
+          "events": 87706650,
+          "wall_s": 79.6348,
+          "process_s": 79.72769109299406,
+          "rtt_ps": 9331200,
+          "bdp_pkt": 29,
+          "queue_bytes": 118784,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": false
+      },
+      {
+        "design": "dense",
+        "fabric": "fat_tree",
+        "workload": "permutation",
+        "mode": "single-1",
+        "seed": 1,
+        "lb": "single",
+        "paths": 256,
+        "connections_per_pair": 1,
+        "connections": 1024,
+        "switches": 48,
+        "hosts": 1024,
+        "key": "381321b779fa2925084cf1ea",
+        "phases": [
+          {
+            "lp_r": 1.0,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.0,
+            "peak_nic_bytes": 1.0
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 2.0
+        },
+        "completion": {
+          "t_over_nic": 46.95012019230769,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.0,
+          "paths_over_nic": 5.0,
+          "fluid_over_nic": 5.0,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.0212992,
+          "sim_mean": 0.5720217599999999,
+          "lp": 1.0,
+          "ecmp": 1.0,
+          "fluid": 0.2,
+          "fluid_mean": 0.5496582031249999,
+          "stalled": 0
+        },
+        "imbalance": {
+          "sim": 1.7306305356931506,
+          "lp": 1.0,
+          "ecmp": 1.0
+        },
+        "sim": {
+          "events": 71222971,
+          "wall_s": 44.1997,
+          "process_s": 44.23366663279012,
+          "rtt_ps": 9331200,
+          "bdp_pkt": 29,
+          "queue_bytes": 118784,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        },
+        "from_checkpoint": false
+      },
+      {
+        "design": "dense",
+        "fabric": "fat_tree",
+        "workload": "permutation",
+        "mode": "flowlet",
+        "seed": 1,
+        "lb": "flowlet",
+        "paths": 256,
+        "connections_per_pair": 1,
+        "connections": 1024,
+        "switches": 48,
+        "hosts": 1024,
+        "key": "c5e541f2394cd1d790468683",
+        "phases": [
+          {
+            "lp_r": 1.0,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.0,
+            "peak_nic_bytes": 1.0
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.9937623922176773
+        },
+        "completion": {
+          "t_over_nic": 9.219812122356496,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.0,
+          "paths_over_nic": 3.2568052475775313,
+          "fluid_over_nic": 3.2568052475775313,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.10846208,
+          "sim_mean": 0.65068448,
+          "lp": 1.0,
+          "ecmp": 1.0,
+          "fluid": 0.3070493701592435,
+          "fluid_mean": 0.6156570200563722,
+          "stalled": 0
+        },
+        "imbalance": {
+          "sim": 1.5221546997442272,
+          "lp": 1.0,
+          "ecmp": 1.0
+        },
+        "sim": {
+          "events": 76595068,
+          "wall_s": 47.6921,
+          "process_s": 47.7237377979327,
+          "rtt_ps": 9331200,
+          "bdp_pkt": 29,
+          "queue_bytes": 118784,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        },
+        "from_checkpoint": false
+      },
+      {
+        "design": "dense",
+        "fabric": "fat_tree",
+        "workload": "permutation",
+        "mode": "oblivious",
+        "seed": 1,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections_per_pair": 1,
+        "connections": 1024,
+        "switches": 48,
+        "hosts": 1024,
+        "key": "7fad4cb9d8b2ed94d5e39c68",
+        "phases": [
+          {
+            "lp_r": 1.0,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.0,
+            "peak_nic_bytes": 1.0
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.9956340124103507
+        },
+        "completion": {
+          "t_over_nic": 1.1559688683712122,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.0,
+          "paths_over_nic": 1.0389670581020038,
+          "fluid_over_nic": 1.0389670581020038,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.8650752,
+          "sim_mean": 0.91589696,
+          "lp": 1.0,
+          "ecmp": 1.0,
+          "fluid": 0.9624944238624954,
+          "fluid_mean": 0.9718503311898614,
+          "stalled": 0
+        },
+        "imbalance": {
+          "sim": 1.0531118834518154,
+          "lp": 1.0,
+          "ecmp": 1.0
+        },
+        "sim": {
+          "events": 95880959,
+          "wall_s": 93.0715,
+          "process_s": 93.17908110795543,
+          "rtt_ps": 9331200,
+          "bdp_pkt": 29,
+          "queue_bytes": 118784,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        },
+        "from_checkpoint": false
+      },
+      {
+        "design": "dense",
+        "fabric": "fat_tree",
+        "workload": "permutation",
+        "mode": "reps",
+        "seed": 1,
+        "lb": "reps",
+        "paths": 256,
+        "connections_per_pair": 1,
+        "connections": 1024,
+        "switches": 48,
+        "hosts": 1024,
+        "key": "47336961c7aed401a7ebbc11",
+        "phases": [
+          {
+            "lp_r": 1.0,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.0,
+            "peak_nic_bytes": 1.0
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.9955670181705725
+        },
+        "completion": {
+          "t_over_nic": 1.146415406649136,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.0,
+          "paths_over_nic": 1.091663339196221,
+          "fluid_over_nic": 1.091663339196221,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.87228416,
+          "sim_mean": 0.9184214399999999,
+          "lp": 1.0,
+          "ecmp": 1.0,
+          "fluid": 0.9160333264798362,
+          "fluid_mean": 0.9353232324829492,
+          "stalled": 0
+        },
+        "imbalance": {
+          "sim": 1.0820393791004563,
+          "lp": 1.0,
+          "ecmp": 1.0
+        },
+        "sim": {
+          "events": 95979639,
+          "wall_s": 87.4858,
+          "process_s": 87.599429926835,
+          "rtt_ps": 9331200,
+          "bdp_pkt": 29,
+          "queue_bytes": 118784,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        },
+        "from_checkpoint": false
+      },
+      {
+        "design": "sparse",
+        "fabric": "rng",
+        "workload": "ring",
+        "mode": "single-1",
+        "seed": 1,
+        "lb": "single",
+        "paths": 256,
+        "connections_per_pair": 1,
+        "connections": 1024,
+        "switches": 128,
+        "hosts": 1024,
+        "key": "0526d774e62d73cea8a90e61",
+        "phases": [
+          {
+            "lp_r": 0.926081648718321,
+            "lp_status": "Optimal",
+            "ecmp_r": 2.6666666666666665,
+            "peak_nic_bytes": 24975585.9375,
+            "t_nic_s": 0.0020299776,
+            "sim_s": 0.012193658559999999,
+            "fluid_s": 0.012179865599999999,
+            "sim_p50_s": 0.00418880656,
+            "sim_p99_s": 0.0101850397536
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 2.890625
+        },
+        "completion": {
+          "t_s": 0.012193658559999999,
+          "t_nic_s": 0.0020299776,
+          "t_over_nic": 6.006794636551654,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 2.6666666666666665,
+          "paths_over_nic": 6.000000000000001,
+          "fluid_over_nic": 6.0,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 6.0
+        },
+        "slowest": {
+          "sim": 0.16647814025719285,
+          "sim_mean": 0.5346115889059347,
+          "lp": 1.0,
+          "ecmp": 0.375,
+          "fluid": 0.16666666666666669,
+          "fluid_mean": 0.4463134765625,
+          "fluid_start": 0.16666666666666666
+        },
+        "imbalance": {
+          "sim": 6.142708670053821,
+          "lp": 1.022587229944021,
+          "ecmp": 2.7529965273888206
+        },
+        "sim": {
+          "events": 170062221,
+          "wall_s": 96.3882,
+          "process_s": 96.43252747715451,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": false
+      },
+      {
+        "design": "sparse",
+        "fabric": "rng",
+        "workload": "ring",
+        "mode": "flowlet",
+        "seed": 1,
+        "lb": "flowlet",
+        "paths": 256,
+        "connections_per_pair": 1,
+        "connections": 1024,
+        "switches": 128,
+        "hosts": 1024,
+        "key": "b8ec955a7e29c4e8369c4fe9",
+        "phases": [
+          {
+            "lp_r": 0.926081648718321,
+            "lp_status": "Optimal",
+            "ecmp_r": 2.6666666666666665,
+            "peak_nic_bytes": 24975585.9375,
+            "t_nic_s": 0.0020299776,
+            "sim_s": 0.00621309152,
+            "fluid_s": 0.006089932800000001,
+            "sim_p50_s": 0.0036634464,
+            "sim_p99_s": 0.005427665056
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 2.8174563183585986
+        },
+        "completion": {
+          "t_s": 0.00621309152,
+          "t_nic_s": 0.0020299776,
+          "t_over_nic": 3.0606699896589995,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 2.6666666666666665,
+          "paths_over_nic": 3.0000000000000004,
+          "fluid_over_nic": 3.000000000000001,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 3.0
+        },
+        "slowest": {
+          "sim": 0.3267258487124297,
+          "sim_mean": 0.6210592381108749,
+          "lp": 1.0,
+          "ecmp": 0.375,
+          "fluid": 0.33333333333333326,
+          "fluid_mean": 0.5687805144080639,
+          "fluid_start": 0.3333333333333333
+        },
+        "imbalance": {
+          "sim": 3.1578863473717744,
+          "lp": 1.022587229944021,
+          "ecmp": 2.7529965273888206
+        },
+        "sim": {
+          "events": 162181131,
+          "wall_s": 106.453,
+          "process_s": 106.49831889686175,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": false
+      },
+      {
+        "design": "sparse",
+        "fabric": "rng",
+        "workload": "ring",
+        "mode": "oblivious",
+        "seed": 1,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections_per_pair": 1,
+        "connections": 1024,
+        "switches": 128,
+        "hosts": 1024,
+        "key": "8b1bdee4942dd199319e02de",
+        "phases": [
+          {
+            "lp_r": 0.926081648718321,
+            "lp_status": "Optimal",
+            "ecmp_r": 2.6666666666666665,
+            "peak_nic_bytes": 24975585.9375,
+            "t_nic_s": 0.0020299776,
+            "sim_s": 0.00529972912,
+            "fluid_s": 0.0054499360713477435,
+            "sim_p50_s": 0.00303806912,
+            "sim_p99_s": 0.00477291776
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 2.9061886205550023
+        },
+        "completion": {
+          "t_s": 0.00529972912,
+          "t_nic_s": 0.0020299776,
+          "t_over_nic": 2.6107328080861585,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 2.6666666666666665,
+          "paths_over_nic": 2.6847271966684483,
+          "fluid_over_nic": 2.684727196668448,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 2.6847271966684483
+        },
+        "slowest": {
+          "sim": 0.3830342181715129,
+          "sim_mean": 0.666853782828586,
+          "lp": 1.0,
+          "ecmp": 0.375,
+          "fluid": 0.3724773232978485,
+          "fluid_mean": 0.5415745101638848,
+          "fluid_start": 0.3724773232978484
+        },
+        "imbalance": {
+          "sim": 2.5181718785773057,
+          "lp": 1.022587229944021,
+          "ecmp": 2.7529965273888206
+        },
+        "sim": {
+          "events": 142647990,
+          "wall_s": 132.271,
+          "process_s": 132.48335006204434,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": false
+      },
+      {
+        "design": "sparse",
+        "fabric": "rng",
+        "workload": "ring",
+        "mode": "reps",
+        "seed": 1,
+        "lb": "reps",
+        "paths": 256,
+        "connections_per_pair": 1,
+        "connections": 1024,
+        "switches": 128,
+        "hosts": 1024,
+        "key": "93c9fbad32b5b705beeddc14",
+        "phases": [
+          {
+            "lp_r": 0.926081648718321,
+            "lp_status": "Optimal",
+            "ecmp_r": 2.6666666666666665,
+            "peak_nic_bytes": 24975585.9375,
+            "t_nic_s": 0.0020299776,
+            "sim_s": 0.0043268984,
+            "fluid_s": 0.004112174873368788,
+            "sim_p50_s": 0.0027364044800000003,
+            "sim_p99_s": 0.0037946661007999998
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 2.9028986626225315
+        },
+        "completion": {
+          "t_s": 0.0043268984,
+          "t_nic_s": 0.0020299776,
+          "t_over_nic": 2.1315005643412026,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 2.6666666666666665,
+          "paths_over_nic": 2.025724260882873,
+          "fluid_over_nic": 2.025724260882873,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 2.0257242608828725
+        },
+        "slowest": {
+          "sim": 0.4691530542986634,
+          "sim_mean": 0.7348116042871078,
+          "lp": 1.0,
+          "ecmp": 0.375,
+          "fluid": 0.4936506015701117,
+          "fluid_mean": 0.6490929319381367,
+          "fluid_start": 0.49365060157011187
+        },
+        "imbalance": {
+          "sim": 1.953924136397826,
+          "lp": 1.022587229944021,
+          "ecmp": 2.7529965273888206
+        },
+        "sim": {
+          "events": 138453021,
+          "wall_s": 127.026,
+          "process_s": 127.2297604570631,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": false
+      },
+      {
+        "design": "sparse",
+        "fabric": "rng",
+        "workload": "permutation",
+        "mode": "single-1",
+        "seed": 1,
+        "lb": "single",
+        "paths": 256,
+        "connections_per_pair": 1,
+        "connections": 1024,
+        "switches": 128,
+        "hosts": 1024,
+        "key": "0061d4e82dc9b311b9d4a99e",
+        "phases": [
+          {
+            "lp_r": 0.9207062047662069,
+            "lp_status": "Optimal",
+            "ecmp_r": 2.8333333333333335,
+            "peak_nic_bytes": 1.0
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 2.8955078125
+        },
+        "completion": {
+          "t_over_nic": 98.44380040322581,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 2.8333333333333335,
+          "paths_over_nic": 5.0,
+          "fluid_over_nic": 5.0,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.01015808,
+          "sim_mean": 0.49713984,
+          "lp": 1.0,
+          "ecmp": 0.3529411764705882,
+          "fluid": 0.2,
+          "fluid_mean": 0.4627278645833333,
+          "stalled": 0
+        },
+        "imbalance": {
+          "sim": 2.0997745709424915,
+          "lp": 1.0256278868017694,
+          "ecmp": 2.9445196211096074
+        },
+        "sim": {
+          "events": 80313446,
+          "wall_s": 53.6792,
+          "process_s": 53.7216982471291,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        },
+        "from_checkpoint": false
+      },
+      {
+        "design": "sparse",
+        "fabric": "rng",
+        "workload": "permutation",
+        "mode": "flowlet",
+        "seed": 1,
+        "lb": "flowlet",
+        "paths": 256,
+        "connections_per_pair": 1,
+        "connections": 1024,
+        "switches": 128,
+        "hosts": 1024,
+        "key": "9ce39bb65128e73064aae5ad",
+        "phases": [
+          {
+            "lp_r": 0.9207062047662069,
+            "lp_status": "Optimal",
+            "ecmp_r": 2.8333333333333335,
+            "peak_nic_bytes": 1.0
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 2.7994260257075947
+        },
+        "completion": {
+          "t_over_nic": 8.20365003360215,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 2.8333333333333335,
+          "paths_over_nic": 3.102262264773951,
+          "fluid_over_nic": 3.102262264773951,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.12189696,
+          "sim_mean": 0.58673664,
+          "lp": 1.0,
+          "ecmp": 0.3529411764705882,
+          "fluid": 0.32234540946294427,
+          "fluid_mean": 0.551021575446589,
+          "stalled": 0
+        },
+        "imbalance": {
+          "sim": 1.8300359052533357,
+          "lp": 1.0256278868017694,
+          "ecmp": 2.9445196211096074
+        },
+        "sim": {
+          "events": 88890582,
+          "wall_s": 62.2927,
+          "process_s": 62.334691169904545,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        },
+        "from_checkpoint": false
+      },
+      {
+        "design": "sparse",
+        "fabric": "rng",
+        "workload": "permutation",
+        "mode": "oblivious",
+        "seed": 1,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections_per_pair": 1,
+        "connections": 1024,
+        "switches": 128,
+        "hosts": 1024,
+        "key": "cba5b2db2324cbf3ff894319",
+        "phases": [
+          {
+            "lp_r": 0.9207062047662069,
+            "lp_status": "Optimal",
+            "ecmp_r": 2.8333333333333335,
+            "peak_nic_bytes": 1.0
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 2.879352412915038
+        },
+        "completion": {
+          "t_over_nic": 8.20365003360215,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 2.8333333333333335,
+          "paths_over_nic": 2.8644489116563303,
+          "fluid_over_nic": 2.8644489116563303,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.12189696,
+          "sim_mean": 0.6372892800000001,
+          "lp": 1.0,
+          "ecmp": 0.3529411764705882,
+          "fluid": 0.34910729108509847,
+          "fluid_mean": 0.5291342959969443,
+          "stalled": 0
+        },
+        "imbalance": {
+          "sim": 1.6035205849246716,
+          "lp": 1.0256278868017694,
+          "ecmp": 2.9445196211096074
+        },
+        "sim": {
+          "events": 90794863,
+          "wall_s": 82.6592,
+          "process_s": 82.8028503889218,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        },
+        "from_checkpoint": false
+      },
+      {
+        "design": "sparse",
+        "fabric": "rng",
+        "workload": "permutation",
+        "mode": "reps",
+        "seed": 1,
+        "lb": "reps",
+        "paths": 256,
+        "connections_per_pair": 1,
+        "connections": 1024,
+        "switches": 128,
+        "hosts": 1024,
+        "key": "b2cd654b76b45f46193dcb19",
+        "phases": [
+          {
+            "lp_r": 0.9207062047662069,
+            "lp_status": "Optimal",
+            "ecmp_r": 2.8333333333333335,
+            "peak_nic_bytes": 1.0
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 2.874114052841643
+        },
+        "completion": {
+          "t_over_nic": 4.455120894160584,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 2.8333333333333335,
+          "paths_over_nic": 2.1537012977315397,
+          "fluid_over_nic": 2.1537012977315397,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.2244608,
+          "sim_mean": 0.7134608,
+          "lp": 1.0,
+          "ecmp": 0.3529411764705882,
+          "fluid": 0.46431694174734656,
+          "fluid_mean": 0.6388749057099702,
+          "stalled": 0
+        },
+        "imbalance": {
+          "sim": 1.444414215644194,
+          "lp": 1.0256278868017694,
+          "ecmp": 2.9445196211096074
+        },
+        "sim": {
+          "events": 98031540,
+          "wall_s": 90.386,
+          "process_s": 90.5223358918447,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        },
+        "from_checkpoint": false
+      },
+      {
+        "design": "sparse",
+        "fabric": "fat_tree",
+        "workload": "ring",
+        "mode": "single-1",
+        "seed": 1,
+        "lb": "single",
+        "paths": 256,
+        "connections_per_pair": 1,
+        "connections": 1024,
+        "switches": 160,
+        "hosts": 1024,
+        "key": "3ff2fa8fb1a39b45e054eda6",
+        "phases": [
+          {
+            "lp_r": 1.0000000000008018,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.0,
+            "peak_nic_bytes": 24975585.9375,
+            "t_nic_s": 0.0020299776,
+            "sim_s": 0.010278065119999999,
+            "fluid_s": 0.010149888,
+            "sim_p50_s": 0.004075290319999999,
+            "sim_p99_s": 0.009717337270399997
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 3.296875
+        },
+        "completion": {
+          "t_s": 0.010278065119999999,
+          "t_nic_s": 0.0020299776,
+          "t_over_nic": 5.063142135164447,
+          "lp_over_nic": 1.0000000000008018,
+          "ecmp_over_nic": 1.0,
+          "paths_over_nic": 5.0,
+          "fluid_over_nic": 5.0,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 5.0
+        },
+        "slowest": {
+          "sim": 0.1975058122612868,
+          "sim_mean": 0.5928279619546315,
+          "lp": 0.9999999999991982,
+          "ecmp": 1.0,
+          "fluid": 0.2,
+          "fluid_mean": 0.5142252604166666,
+          "fluid_start": 0.2
+        },
+        "imbalance": {
+          "sim": 6.03516551552833,
+          "lp": 1.2132701421804142,
+          "ecmp": 1.2132701421800949
+        },
+        "sim": {
+          "events": 182503350,
+          "wall_s": 109.003,
+          "process_s": 109.05891990917735,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": false
+      },
+      {
+        "design": "sparse",
+        "fabric": "fat_tree",
+        "workload": "ring",
+        "mode": "flowlet",
+        "seed": 1,
+        "lb": "flowlet",
+        "paths": 256,
+        "connections_per_pair": 1,
+        "connections": 1024,
+        "switches": 160,
+        "hosts": 1024,
+        "key": "34aa9e49d3055ca0d2afa9cd",
+        "phases": [
+          {
+            "lp_r": 1.0000000000008018,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.0,
+            "peak_nic_bytes": 24975585.9375,
+            "t_nic_s": 0.0020299776,
+            "sim_s": 0.0059455248,
+            "fluid_s": 0.005931157927864026,
+            "sim_p50_s": 0.00342372224,
+            "sim_p99_s": 0.005417838879999999
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 3.296875
+        },
+        "completion": {
+          "t_s": 0.0059455248,
+          "t_nic_s": 0.0020299776,
+          "t_over_nic": 2.9288622692191284,
+          "lp_over_nic": 1.0000000000008018,
+          "ecmp_over_nic": 1.0,
+          "paths_over_nic": 2.9217849142099035,
+          "fluid_over_nic": 2.921784914209904,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 2.9217849142099035
+        },
+        "slowest": {
+          "sim": 0.34142950677793826,
+          "sim_mean": 0.6616171725679298,
+          "lp": 0.9999999999991982,
+          "ecmp": 1.0,
+          "fluid": 0.34225654158749585,
+          "fluid_mean": 0.6327464319034841,
+          "fluid_start": 0.3422565415874959
+        },
+        "imbalance": {
+          "sim": 3.4999630216333175,
+          "lp": 1.2132701421804142,
+          "ecmp": 1.2132701421800949
+        },
+        "sim": {
+          "events": 175448826,
+          "wall_s": 119.879,
+          "process_s": 119.92857412993908,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": false
+      },
+      {
+        "design": "sparse",
+        "fabric": "fat_tree",
+        "workload": "ring",
+        "mode": "oblivious",
+        "seed": 1,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections_per_pair": 1,
+        "connections": 1024,
+        "switches": 160,
+        "hosts": 1024,
+        "key": "ca164e8111833b53a7c9217c",
+        "phases": [
+          {
+            "lp_r": 1.0000000000008018,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.0,
+            "peak_nic_bytes": 24975585.9375,
+            "t_nic_s": 0.0020299776,
+            "sim_s": 0.0022520046399999998,
+            "fluid_s": 0.0021117400639187635,
+            "sim_p50_s": 0.00207906472,
+            "sim_p99_s": 0.0022244257408
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 3.296875
+        },
+        "completion": {
+          "t_s": 0.0022520046399999998,
+          "t_nic_s": 0.0020299776,
+          "t_over_nic": 1.109374132995359,
+          "lp_over_nic": 1.0000000000008018,
+          "ecmp_over_nic": 1.0,
+          "paths_over_nic": 1.040277520263654,
+          "fluid_over_nic": 1.040277520263654,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 1.0402775202636538
+        },
+        "slowest": {
+          "sim": 0.901409155178295,
+          "sim_mean": 0.9691864825811606,
+          "lp": 0.9999999999991982,
+          "ecmp": 1.0,
+          "fluid": 0.9612819469044706,
+          "fluid_mean": 0.9933757312503328,
+          "fluid_start": 0.9612819469044706
+        },
+        "imbalance": {
+          "sim": 1.256929005877531,
+          "lp": 1.2132701421804142,
+          "ecmp": 1.2132701421800949
+        },
+        "sim": {
+          "events": 132496656,
+          "wall_s": 118.578,
+          "process_s": 119.2058369917795,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": false
+      },
+      {
+        "design": "sparse",
+        "fabric": "fat_tree",
+        "workload": "ring",
+        "mode": "reps",
+        "seed": 1,
+        "lb": "reps",
+        "paths": 256,
+        "connections_per_pair": 1,
+        "connections": 1024,
+        "switches": 160,
+        "hosts": 1024,
+        "key": "e231e552f796614ae39674aa",
+        "phases": [
+          {
+            "lp_r": 1.0000000000008018,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.0,
+            "peak_nic_bytes": 24975585.9375,
+            "t_nic_s": 0.0020299776,
+            "sim_s": 0.00224853152,
+            "fluid_s": 0.0021528339579133626,
+            "sim_p50_s": 0.002092986,
+            "sim_p99_s": 0.0022241903551999996
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 3.296875
+        },
+        "completion": {
+          "t_s": 0.00224853152,
+          "t_nic_s": 0.0020299776,
+          "t_over_nic": 1.1076632175645682,
+          "lp_over_nic": 1.0000000000008018,
+          "ecmp_over_nic": 1.0,
+          "paths_over_nic": 1.0605210411747217,
+          "fluid_over_nic": 1.0605210411747217,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 1.0605210411747217
+        },
+        "slowest": {
+          "sim": 0.9028014870789981,
+          "sim_mean": 0.9664631464075248,
+          "lp": 0.9999999999991982,
+          "ecmp": 1.0,
+          "fluid": 0.9429327294556235,
+          "fluid_mean": 0.9824895802937039,
+          "fluid_start": 0.9429327294556236
+        },
+        "imbalance": {
+          "sim": 1.2860652362980824,
+          "lp": 1.2132701421804142,
+          "ecmp": 1.2132701421800949
+        },
+        "sim": {
+          "events": 133227696,
+          "wall_s": 121.391,
+          "process_s": 121.78371148207225,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": false
+      },
+      {
+        "design": "sparse",
+        "fabric": "fat_tree",
+        "workload": "permutation",
+        "mode": "single-1",
+        "seed": 1,
+        "lb": "single",
+        "paths": 256,
+        "connections_per_pair": 1,
+        "connections": 1024,
+        "switches": 160,
+        "hosts": 1024,
+        "key": "304f355ed40c2cf2c01d7794",
+        "phases": [
+          {
+            "lp_r": 1.000000001717701,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.0,
+            "peak_nic_bytes": 1.0
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 3.5
+        },
+        "completion": {
+          "t_over_nic": 113.02806712962962,
+          "lp_over_nic": 1.000000001717701,
+          "ecmp_over_nic": 1.0,
+          "paths_over_nic": 5.0,
+          "fluid_over_nic": 5.0,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.00884736,
+          "sim_mean": 0.50311936,
+          "lp": 0.9999999982822989,
+          "ecmp": 1.0,
+          "fluid": 0.2,
+          "fluid_mean": 0.4770589192708333,
+          "stalled": 0
+        },
+        "imbalance": {
+          "sim": 2.301765426391309,
+          "lp": 1.1428571448204872,
+          "ecmp": 1.1428571428571428
+        },
+        "sim": {
+          "events": 90757509,
+          "wall_s": 59.8536,
+          "process_s": 59.90138926799409,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        },
+        "from_checkpoint": false
+      },
+      {
+        "design": "sparse",
+        "fabric": "fat_tree",
+        "workload": "permutation",
+        "mode": "flowlet",
+        "seed": 1,
+        "lb": "flowlet",
+        "paths": 256,
+        "connections_per_pair": 1,
+        "connections": 1024,
+        "switches": 160,
+        "hosts": 1024,
+        "key": "8c33fbfb9610bf53a223ec76",
+        "phases": [
+          {
+            "lp_r": 1.000000001717701,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.0,
+            "peak_nic_bytes": 1.0
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 3.4837327590073626
+        },
+        "completion": {
+          "t_over_nic": 8.20365003360215,
+          "lp_over_nic": 1.000000001717701,
+          "ecmp_over_nic": 1.0,
+          "paths_over_nic": 3.301962951827595,
+          "fluid_over_nic": 3.301962951827595,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.12189696,
+          "sim_mean": 0.58790816,
+          "lp": 0.9999999982822989,
+          "ecmp": 1.0,
+          "fluid": 0.30285015749389693,
+          "fluid_mean": 0.5629336526116977,
+          "stalled": 0
+        },
+        "imbalance": {
+          "sim": 1.967923086100453,
+          "lp": 1.1428571448204872,
+          "ecmp": 1.1428571428571428
+        },
+        "sim": {
+          "events": 99665605,
+          "wall_s": 67.0114,
+          "process_s": 67.0572494380176,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        },
+        "from_checkpoint": false
+      },
+      {
+        "design": "sparse",
+        "fabric": "fat_tree",
+        "workload": "permutation",
+        "mode": "oblivious",
+        "seed": 1,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections_per_pair": 1,
+        "connections": 1024,
+        "switches": 160,
+        "hosts": 1024,
+        "key": "f3f8a90cf40fec656f1ee913",
+        "phases": [
+          {
+            "lp_r": 1.000000001717701,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.0,
+            "peak_nic_bytes": 1.0
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 3.488784202404357
+        },
+        "completion": {
+          "t_over_nic": 1.1332186455625695,
+          "lp_over_nic": 1.000000001717701,
+          "ecmp_over_nic": 1.0,
+          "paths_over_nic": 1.0460515758308015,
+          "fluid_over_nic": 1.0460515758308015,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.88244224,
+          "sim_mean": 0.93574464,
+          "lp": 0.9999999982822989,
+          "ecmp": 1.0,
+          "fluid": 0.9559758076037252,
+          "fluid_mean": 0.977816203773398,
+          "stalled": 0
+        },
+        "imbalance": {
+          "sim": 1.2086052783789663,
+          "lp": 1.1428571448204872,
+          "ecmp": 1.1428571428571428
+        },
+        "sim": {
+          "events": 132100928,
+          "wall_s": 103.368,
+          "process_s": 103.87290963996202,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        },
+        "from_checkpoint": false
+      },
+      {
+        "design": "sparse",
+        "fabric": "fat_tree",
+        "workload": "permutation",
+        "mode": "reps",
+        "seed": 1,
+        "lb": "reps",
+        "paths": 256,
+        "connections_per_pair": 1,
+        "connections": 1024,
+        "switches": 160,
+        "hosts": 1024,
+        "key": "b74da427f8d95a48d085b384",
+        "phases": [
+          {
+            "lp_r": 1.000000001717701,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.0,
+            "peak_nic_bytes": 1.0
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 3.4885376146721914
+        },
+        "completion": {
+          "t_over_nic": 1.1507382400075414,
+          "lp_over_nic": 1.000000001717701,
+          "ecmp_over_nic": 1.0,
+          "paths_over_nic": 1.0834387879405392,
+          "fluid_over_nic": 1.0834387879405392,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.86900736,
+          "sim_mean": 0.93538112,
+          "lp": 0.9999999982822989,
+          "ecmp": 1.0,
+          "fluid": 0.9229870770095426,
+          "fluid_mean": 0.9487069641713686,
+          "stalled": 0
+        },
+        "imbalance": {
+          "sim": 1.2179474038993894,
+          "lp": 1.1428571448204872,
+          "ecmp": 1.1428571428571428
+        },
+        "sim": {
+          "events": 132325242,
+          "wall_s": 103.633,
+          "process_s": 104.01674484298564,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        },
+        "from_checkpoint": false
+      }
+    ],
+    "summary": [
+      {
+        "design": "dense",
+        "fabric": "rng",
+        "workload": "ring",
+        "mode": "single-1",
+        "seeds": [
+          1
+        ],
+        "completion.t_s": {
+          "mean": 0.012189375359999999,
+          "min": 0.012189375359999999,
+          "max": 0.012189375359999999
+        },
+        "completion.t_nic_s": {
+          "mean": 0.0020299776,
+          "min": 0.0020299776,
+          "max": 0.0020299776
+        },
+        "completion.t_over_nic": {
+          "mean": 6.004684662530266,
+          "min": 6.004684662530266,
+          "max": 6.004684662530266
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 1.5833333333333333,
+          "min": 1.5833333333333333,
+          "max": 1.5833333333333333
+        },
+        "completion.paths_over_nic": {
+          "mean": 6.000000000000001,
+          "min": 6.000000000000001,
+          "max": 6.000000000000001
+        },
+        "completion.fluid_over_nic": {
+          "mean": 5.999999999999999,
+          "min": 5.999999999999999,
+          "max": 5.999999999999999
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "completion.fluid_coupled_over_nic": {
+          "mean": 6.0,
+          "min": 6.0,
+          "max": 6.0
+        },
+        "slowest.sim": {
+          "mean": 0.16653663867481394,
+          "min": 0.16653663867481394,
+          "max": 0.16653663867481394
+        },
+        "slowest.sim_mean": {
+          "mean": 0.6275948772440061,
+          "min": 0.6275948772440061,
+          "max": 0.6275948772440061
+        },
+        "slowest.lp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.ecmp": {
+          "mean": 0.6315789473684211,
+          "min": 0.6315789473684211,
+          "max": 0.6315789473684211
+        },
+        "slowest.fluid": {
+          "mean": 0.16666666666666669,
+          "min": 0.16666666666666669,
+          "max": 0.16666666666666669
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.5483968098958333,
+          "min": 0.5483968098958333,
+          "max": 0.5483968098958333
+        },
+        "slowest.fluid_start": {
+          "mean": 0.16666666666666666,
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666
+        },
+        "imbalance.sim": {
+          "mean": 7.973160679961636,
+          "min": 7.973160679961636,
+          "max": 7.973160679961636
+        },
+        "imbalance.lp": {
+          "mean": 1.0002077593524716,
+          "min": 1.0002077593524716,
+          "max": 1.0002077593524716
+        },
+        "imbalance.ecmp": {
+          "mean": 2.1715901480764934,
+          "min": 2.1715901480764934,
+          "max": 2.1715901480764934
+        }
+      },
+      {
+        "design": "dense",
+        "fabric": "rng",
+        "workload": "ring",
+        "mode": "flowlet",
+        "seeds": [
+          1
+        ],
+        "completion.t_s": {
+          "mean": 0.006146432,
+          "min": 0.006146432,
+          "max": 0.006146432
+        },
+        "completion.t_nic_s": {
+          "mean": 0.0020299776,
+          "min": 0.0020299776,
+          "max": 0.0020299776
+        },
+        "completion.t_over_nic": {
+          "mean": 3.027832425343019,
+          "min": 3.027832425343019,
+          "max": 3.027832425343019
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 1.5833333333333333,
+          "min": 1.5833333333333333,
+          "max": 1.5833333333333333
+        },
+        "completion.paths_over_nic": {
+          "mean": 3.0000000000000004,
+          "min": 3.0000000000000004,
+          "max": 3.0000000000000004
+        },
+        "completion.fluid_over_nic": {
+          "mean": 3.0000000000000027,
+          "min": 3.0000000000000027,
+          "max": 3.0000000000000027
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "completion.fluid_coupled_over_nic": {
+          "mean": 3.0,
+          "min": 3.0,
+          "max": 3.0
+        },
+        "slowest.sim": {
+          "mean": 0.33026926841458587,
+          "min": 0.33026926841458587,
+          "max": 0.33026926841458587
+        },
+        "slowest.sim_mean": {
+          "mean": 0.6970875299061295,
+          "min": 0.6970875299061295,
+          "max": 0.6970875299061295
+        },
+        "slowest.lp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.ecmp": {
+          "mean": 0.6315789473684211,
+          "min": 0.6315789473684211,
+          "max": 0.6315789473684211
+        },
+        "slowest.fluid": {
+          "mean": 0.33333333333333304,
+          "min": 0.33333333333333304,
+          "max": 0.33333333333333304
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.6642437366065731,
+          "min": 0.6642437366065731,
+          "max": 0.6642437366065731
+        },
+        "slowest.fluid_start": {
+          "mean": 0.3333333333333333,
+          "min": 0.3333333333333333,
+          "max": 0.3333333333333333
+        },
+        "imbalance.sim": {
+          "mean": 4.1513301224357075,
+          "min": 4.1513301224357075,
+          "max": 4.1513301224357075
+        },
+        "imbalance.lp": {
+          "mean": 1.0002077593524716,
+          "min": 1.0002077593524716,
+          "max": 1.0002077593524716
+        },
+        "imbalance.ecmp": {
+          "mean": 2.1715901480764934,
+          "min": 2.1715901480764934,
+          "max": 2.1715901480764934
+        }
+      },
+      {
+        "design": "dense",
+        "fabric": "rng",
+        "workload": "ring",
+        "mode": "oblivious",
+        "seeds": [
+          1
+        ],
+        "completion.t_s": {
+          "mean": 0.00262312976,
+          "min": 0.00262312976,
+          "max": 0.00262312976
+        },
+        "completion.t_nic_s": {
+          "mean": 0.0020299776,
+          "min": 0.0020299776,
+          "max": 0.0020299776
+        },
+        "completion.t_over_nic": {
+          "mean": 1.2921964065022196,
+          "min": 1.2921964065022196,
+          "max": 1.2921964065022196
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 1.5833333333333333,
+          "min": 1.5833333333333333,
+          "max": 1.5833333333333333
+        },
+        "completion.paths_over_nic": {
+          "mean": 1.6009811887580074,
+          "min": 1.6009811887580074,
+          "max": 1.6009811887580074
+        },
+        "completion.fluid_over_nic": {
+          "mean": 1.6009811887580077,
+          "min": 1.6009811887580077,
+          "max": 1.6009811887580077
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "completion.fluid_coupled_over_nic": {
+          "mean": 1.6009811887580072,
+          "min": 1.6009811887580072,
+          "max": 1.6009811887580072
+        },
+        "slowest.sim": {
+          "mean": 0.7738761653941206,
+          "min": 0.7738761653941206,
+          "max": 0.7738761653941206
+        },
+        "slowest.sim_mean": {
+          "mean": 0.8884124661327544,
+          "min": 0.8884124661327544,
+          "max": 0.8884124661327544
+        },
+        "slowest.lp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.ecmp": {
+          "mean": 0.6315789473684211,
+          "min": 0.6315789473684211,
+          "max": 0.6315789473684211
+        },
+        "slowest.fluid": {
+          "mean": 0.6246169580391944,
+          "min": 0.6246169580391944,
+          "max": 0.6246169580391944
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.7898670652514241,
+          "min": 0.7898670652514241,
+          "max": 0.7898670652514241
+        },
+        "slowest.fluid_start": {
+          "mean": 0.6246169580391946,
+          "min": 0.6246169580391946,
+          "max": 0.6246169580391946
+        },
+        "imbalance.sim": {
+          "mean": 1.6216627528970664,
+          "min": 1.6216627528970664,
+          "max": 1.6216627528970664
+        },
+        "imbalance.lp": {
+          "mean": 1.0002077593524716,
+          "min": 1.0002077593524716,
+          "max": 1.0002077593524716
+        },
+        "imbalance.ecmp": {
+          "mean": 2.1715901480764934,
+          "min": 2.1715901480764934,
+          "max": 2.1715901480764934
+        }
+      },
+      {
+        "design": "dense",
+        "fabric": "rng",
+        "workload": "ring",
+        "mode": "reps",
+        "seeds": [
+          1
+        ],
+        "completion.t_s": {
+          "mean": 0.0025781816,
+          "min": 0.0025781816,
+          "max": 0.0025781816
+        },
+        "completion.t_nic_s": {
+          "mean": 0.0020299776,
+          "min": 0.0020299776,
+          "max": 0.0020299776
+        },
+        "completion.t_over_nic": {
+          "mean": 1.2700542114356337,
+          "min": 1.2700542114356337,
+          "max": 1.2700542114356337
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 1.5833333333333333,
+          "min": 1.5833333333333333,
+          "max": 1.5833333333333333
+        },
+        "completion.paths_over_nic": {
+          "mean": 1.2780734869158277,
+          "min": 1.2780734869158277,
+          "max": 1.2780734869158277
+        },
+        "completion.fluid_over_nic": {
+          "mean": 1.2780734869158272,
+          "min": 1.2780734869158272,
+          "max": 1.2780734869158272
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "completion.fluid_coupled_over_nic": {
+          "mean": 1.2780734869158275,
+          "min": 1.2780734869158275,
+          "max": 1.2780734869158275
+        },
+        "slowest.sim": {
+          "mean": 0.7873679650805048,
+          "min": 0.7873679650805048,
+          "max": 0.7873679650805048
+        },
+        "slowest.sim_mean": {
+          "mean": 0.9183894516980966,
+          "min": 0.9183894516980966,
+          "max": 0.9183894516980966
+        },
+        "slowest.lp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.ecmp": {
+          "mean": 0.6315789473684211,
+          "min": 0.6315789473684211,
+          "max": 0.6315789473684211
+        },
+        "slowest.fluid": {
+          "mean": 0.7824276226973006,
+          "min": 0.7824276226973006,
+          "max": 0.7824276226973006
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.8985862482157998,
+          "min": 0.8985862482157998,
+          "max": 0.8985862482157998
+        },
+        "slowest.fluid_start": {
+          "mean": 0.7824276226973004,
+          "min": 0.7824276226973004,
+          "max": 0.7824276226973004
+        },
+        "imbalance.sim": {
+          "mean": 1.5752465318113602,
+          "min": 1.5752465318113602,
+          "max": 1.5752465318113602
+        },
+        "imbalance.lp": {
+          "mean": 1.0002077593524716,
+          "min": 1.0002077593524716,
+          "max": 1.0002077593524716
+        },
+        "imbalance.ecmp": {
+          "mean": 2.1715901480764934,
+          "min": 2.1715901480764934,
+          "max": 2.1715901480764934
+        }
+      },
+      {
+        "design": "dense",
+        "fabric": "rng",
+        "workload": "permutation",
+        "mode": "single-1",
+        "seeds": [
+          1
+        ],
+        "completion.t_over_nic": {
+          "mean": 84.77105034722223,
+          "min": 84.77105034722223,
+          "max": 84.77105034722223
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 1.5,
+          "min": 1.5,
+          "max": 1.5
+        },
+        "completion.paths_over_nic": {
+          "mean": 5.0,
+          "min": 5.0,
+          "max": 5.0
+        },
+        "completion.fluid_over_nic": {
+          "mean": 5.0,
+          "min": 5.0,
+          "max": 5.0
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "slowest.sim": {
+          "mean": 0.01179648,
+          "min": 0.01179648,
+          "max": 0.01179648
+        },
+        "slowest.sim_mean": {
+          "mean": 0.5906870399999999,
+          "min": 0.5906870399999999,
+          "max": 0.5906870399999999
+        },
+        "slowest.lp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.ecmp": {
+          "mean": 0.6666666666666666,
+          "min": 0.6666666666666666,
+          "max": 0.6666666666666666
+        },
+        "slowest.fluid": {
+          "mean": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.568017578125,
+          "min": 0.568017578125,
+          "max": 0.568017578125
+        },
+        "slowest.stalled": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "imbalance.sim": {
+          "mean": 2.3214250863275776,
+          "min": 2.3214250863275776,
+          "max": 2.3214250863275776
+        },
+        "imbalance.lp": {
+          "mean": 1.0429063728311279,
+          "min": 1.0429063728311279,
+          "max": 1.0429063728311279
+        },
+        "imbalance.ecmp": {
+          "mean": 2.0260882309834387,
+          "min": 2.0260882309834387,
+          "max": 2.0260882309834387
+        }
+      },
+      {
+        "design": "dense",
+        "fabric": "rng",
+        "workload": "permutation",
+        "mode": "flowlet",
+        "seeds": [
+          1
+        ],
+        "completion.t_over_nic": {
+          "mean": 7.968036063968669,
+          "min": 7.968036063968669,
+          "max": 7.968036063968669
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 1.5,
+          "min": 1.5,
+          "max": 1.5
+        },
+        "completion.paths_over_nic": {
+          "mean": 3.2198787891434657,
+          "min": 3.2198787891434657,
+          "max": 3.2198787891434657
+        },
+        "completion.fluid_over_nic": {
+          "mean": 3.2198787891434653,
+          "min": 3.2198787891434653,
+          "max": 3.2198787891434653
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "slowest.sim": {
+          "mean": 0.12550144,
+          "min": 0.12550144,
+          "max": 0.12550144
+        },
+        "slowest.sim_mean": {
+          "mean": 0.66624544,
+          "min": 0.66624544,
+          "max": 0.66624544
+        },
+        "slowest.lp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.ecmp": {
+          "mean": 0.6666666666666666,
+          "min": 0.6666666666666666,
+          "max": 0.6666666666666666
+        },
+        "slowest.fluid": {
+          "mean": 0.3105706970621756,
+          "min": 0.3105706970621756,
+          "max": 0.3105706970621756
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.6367363974229393,
+          "min": 0.6367363974229393,
+          "max": 0.6367363974229393
+        },
+        "slowest.stalled": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "imbalance.sim": {
+          "mean": 2.0836795885744928,
+          "min": 2.0836795885744928,
+          "max": 2.0836795885744928
+        },
+        "imbalance.lp": {
+          "mean": 1.0429063728311279,
+          "min": 1.0429063728311279,
+          "max": 1.0429063728311279
+        },
+        "imbalance.ecmp": {
+          "mean": 2.0260882309834387,
+          "min": 2.0260882309834387,
+          "max": 2.0260882309834387
+        }
+      },
+      {
+        "design": "dense",
+        "fabric": "rng",
+        "workload": "permutation",
+        "mode": "oblivious",
+        "seeds": [
+          1
+        ],
+        "completion.t_over_nic": {
+          "mean": 1.4388297088637436,
+          "min": 1.4388297088637436,
+          "max": 1.4388297088637436
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 1.5,
+          "min": 1.5,
+          "max": 1.5
+        },
+        "completion.paths_over_nic": {
+          "mean": 1.5172222754549922,
+          "min": 1.5172222754549922,
+          "max": 1.5172222754549922
+        },
+        "completion.fluid_over_nic": {
+          "mean": 1.5172222754549922,
+          "min": 1.5172222754549922,
+          "max": 1.5172222754549922
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "slowest.sim": {
+          "mean": 0.69500928,
+          "min": 0.69500928,
+          "max": 0.69500928
+        },
+        "slowest.sim_mean": {
+          "mean": 0.85529536,
+          "min": 0.85529536,
+          "max": 0.85529536
+        },
+        "slowest.lp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.ecmp": {
+          "mean": 0.6666666666666666,
+          "min": 0.6666666666666666,
+          "max": 0.6666666666666666
+        },
+        "slowest.fluid": {
+          "mean": 0.6590992079259547,
+          "min": 0.6590992079259547,
+          "max": 0.6590992079259547
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.7788092075956221,
+          "min": 0.7788092075956221,
+          "max": 0.7788092075956221
+        },
+        "slowest.stalled": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "imbalance.sim": {
+          "mean": 1.5682487186887069,
+          "min": 1.5682487186887069,
+          "max": 1.5682487186887069
+        },
+        "imbalance.lp": {
+          "mean": 1.0429063728311279,
+          "min": 1.0429063728311279,
+          "max": 1.0429063728311279
+        },
+        "imbalance.ecmp": {
+          "mean": 2.0260882309834387,
+          "min": 2.0260882309834387,
+          "max": 2.0260882309834387
+        }
+      },
+      {
+        "design": "dense",
+        "fabric": "rng",
+        "workload": "permutation",
+        "mode": "reps",
+        "seeds": [
+          1
+        ],
+        "completion.t_over_nic": {
+          "mean": 1.3205356176979661,
+          "min": 1.3205356176979661,
+          "max": 1.3205356176979661
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 1.5,
+          "min": 1.5,
+          "max": 1.5
+        },
+        "completion.paths_over_nic": {
+          "mean": 1.1858239576338663,
+          "min": 1.1858239576338663,
+          "max": 1.1858239576338663
+        },
+        "completion.fluid_over_nic": {
+          "mean": 1.1858239576338663,
+          "min": 1.1858239576338663,
+          "max": 1.1858239576338663
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "slowest.sim": {
+          "mean": 0.75726848,
+          "min": 0.75726848,
+          "max": 0.75726848
+        },
+        "slowest.sim_mean": {
+          "mean": 0.8905523200000001,
+          "min": 0.8905523200000001,
+          "max": 0.8905523200000001
+        },
+        "slowest.lp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.ecmp": {
+          "mean": 0.6666666666666666,
+          "min": 0.6666666666666666,
+          "max": 0.6666666666666666
+        },
+        "slowest.fluid": {
+          "mean": 0.8432954938736015,
+          "min": 0.8432954938736015,
+          "max": 0.8432954938736015
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.8942145718301576,
+          "min": 0.8942145718301576,
+          "max": 0.8942145718301576
+        },
+        "slowest.stalled": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "imbalance.sim": {
+          "mean": 1.512319338751371,
+          "min": 1.512319338751371,
+          "max": 1.512319338751371
+        },
+        "imbalance.lp": {
+          "mean": 1.0429063728311279,
+          "min": 1.0429063728311279,
+          "max": 1.0429063728311279
+        },
+        "imbalance.ecmp": {
+          "mean": 2.0260882309834387,
+          "min": 2.0260882309834387,
+          "max": 2.0260882309834387
+        }
+      },
+      {
+        "design": "dense",
+        "fabric": "fat_tree",
+        "workload": "ring",
+        "mode": "single-1",
+        "seeds": [
+          1
+        ],
+        "completion.t_s": {
+          "mean": 0.01022224192,
+          "min": 0.01022224192,
+          "max": 0.01022224192
+        },
+        "completion.t_nic_s": {
+          "mean": 0.0020299776,
+          "min": 0.0020299776,
+          "max": 0.0020299776
+        },
+        "completion.t_over_nic": {
+          "mean": 5.035642718422115,
+          "min": 5.035642718422115,
+          "max": 5.035642718422115
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.paths_over_nic": {
+          "mean": 5.0,
+          "min": 5.0,
+          "max": 5.0
+        },
+        "completion.fluid_over_nic": {
+          "mean": 5.0,
+          "min": 5.0,
+          "max": 5.0
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "completion.fluid_coupled_over_nic": {
+          "mean": 5.0,
+          "min": 5.0,
+          "max": 5.0
+        },
+        "slowest.sim": {
+          "mean": 0.19858438255392025,
+          "min": 0.19858438255392025,
+          "max": 0.19858438255392025
+        },
+        "slowest.sim_mean": {
+          "mean": 0.7185217402130758,
+          "min": 0.7185217402130758,
+          "max": 0.7185217402130758
+        },
+        "slowest.lp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.ecmp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.fluid": {
+          "mean": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.6697021484375001,
+          "min": 0.6697021484375001,
+          "max": 0.6697021484375001
+        },
+        "slowest.fluid_start": {
+          "mean": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "imbalance.sim": {
+          "mean": 6.415065151098047,
+          "min": 6.415065151098047,
+          "max": 6.415065151098047
+        },
+        "imbalance.lp": {
+          "mean": 1.131313131312909,
+          "min": 1.131313131312909,
+          "max": 1.131313131312909
+        },
+        "imbalance.ecmp": {
+          "mean": 1.1313131313131313,
+          "min": 1.1313131313131313,
+          "max": 1.1313131313131313
+        }
+      },
+      {
+        "design": "dense",
+        "fabric": "fat_tree",
+        "workload": "ring",
+        "mode": "flowlet",
+        "seeds": [
+          1
+        ],
+        "completion.t_s": {
+          "mean": 0.0059355703999999995,
+          "min": 0.0059355703999999995,
+          "max": 0.0059355703999999995
+        },
+        "completion.t_nic_s": {
+          "mean": 0.0020299776,
+          "min": 0.0020299776,
+          "max": 0.0020299776
+        },
+        "completion.t_over_nic": {
+          "mean": 2.9239585697891446,
+          "min": 2.9239585697891446,
+          "max": 2.9239585697891446
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.paths_over_nic": {
+          "mean": 2.916143104303805,
+          "min": 2.916143104303805,
+          "max": 2.916143104303805
+        },
+        "completion.fluid_over_nic": {
+          "mean": 2.9161431043038046,
+          "min": 2.9161431043038046,
+          "max": 2.9161431043038046
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "completion.fluid_coupled_over_nic": {
+          "mean": 2.9161431043038046,
+          "min": 2.9161431043038046,
+          "max": 2.9161431043038046
+        },
+        "slowest.sim": {
+          "mean": 0.3420021098561985,
+          "min": 0.3420021098561985,
+          "max": 0.3420021098561985
+        },
+        "slowest.sim_mean": {
+          "mean": 0.770889471522846,
+          "min": 0.770889471522846,
+          "max": 0.770889471522846
+        },
+        "slowest.lp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.ecmp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.fluid": {
+          "mean": 0.3429186991969444,
+          "min": 0.3429186991969444,
+          "max": 0.3429186991969444
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.7527615472302527,
+          "min": 0.7527615472302527,
+          "max": 0.7527615472302527
+        },
+        "slowest.fluid_start": {
+          "mean": 0.3429186991969444,
+          "min": 0.3429186991969444,
+          "max": 0.3429186991969444
+        },
+        "imbalance.sim": {
+          "mean": 3.7350049373384238,
+          "min": 3.7350049373384238,
+          "max": 3.7350049373384238
+        },
+        "imbalance.lp": {
+          "mean": 1.131313131312909,
+          "min": 1.131313131312909,
+          "max": 1.131313131312909
+        },
+        "imbalance.ecmp": {
+          "mean": 1.1313131313131313,
+          "min": 1.1313131313131313,
+          "max": 1.1313131313131313
+        }
+      },
+      {
+        "design": "dense",
+        "fabric": "fat_tree",
+        "workload": "ring",
+        "mode": "oblivious",
+        "seeds": [
+          1
+        ],
+        "completion.t_s": {
+          "mean": 0.00210244816,
+          "min": 0.00210244816,
+          "max": 0.00210244816
+        },
+        "completion.t_nic_s": {
+          "mean": 0.0020299776,
+          "min": 0.0020299776,
+          "max": 0.0020299776
+        },
+        "completion.t_over_nic": {
+          "mean": 1.0357001771842211,
+          "min": 1.0357001771842211,
+          "max": 1.0357001771842211
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.paths_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.fluid_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "completion.fluid_coupled_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.sim": {
+          "mean": 0.9655303938623628,
+          "min": 0.9655303938623628,
+          "max": 0.9655303938623628
+        },
+        "slowest.sim_mean": {
+          "mean": 0.9881539559116732,
+          "min": 0.9881539559116732,
+          "max": 0.9881539559116732
+        },
+        "slowest.lp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.ecmp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.fluid": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.fluid_mean": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.fluid_start": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "imbalance.sim": {
+          "mean": 1.172623144230508,
+          "min": 1.172623144230508,
+          "max": 1.172623144230508
+        },
+        "imbalance.lp": {
+          "mean": 1.131313131312909,
+          "min": 1.131313131312909,
+          "max": 1.131313131312909
+        },
+        "imbalance.ecmp": {
+          "mean": 1.1313131313131313,
+          "min": 1.1313131313131313,
+          "max": 1.1313131313131313
+        }
+      },
+      {
+        "design": "dense",
+        "fabric": "fat_tree",
+        "workload": "ring",
+        "mode": "reps",
+        "seeds": [
+          1
+        ],
+        "completion.t_s": {
+          "mean": 0.00212026,
+          "min": 0.00212026,
+          "max": 0.00212026
+        },
+        "completion.t_nic_s": {
+          "mean": 0.0020299776,
+          "min": 0.0020299776,
+          "max": 0.0020299776
+        },
+        "completion.t_over_nic": {
+          "mean": 1.0444745794239307,
+          "min": 1.0444745794239307,
+          "max": 1.0444745794239307
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.paths_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.fluid_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "completion.fluid_coupled_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.sim": {
+          "mean": 0.9574191844396441,
+          "min": 0.9574191844396441,
+          "max": 0.9574191844396441
+        },
+        "slowest.sim_mean": {
+          "mean": 0.9860193034191701,
+          "min": 0.9860193034191701,
+          "max": 0.9860193034191701
+        },
+        "slowest.lp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.ecmp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.fluid": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.fluid_mean": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.fluid_start": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "imbalance.sim": {
+          "mean": 1.2801414412267322,
+          "min": 1.2801414412267322,
+          "max": 1.2801414412267322
+        },
+        "imbalance.lp": {
+          "mean": 1.131313131312909,
+          "min": 1.131313131312909,
+          "max": 1.131313131312909
+        },
+        "imbalance.ecmp": {
+          "mean": 1.1313131313131313,
+          "min": 1.1313131313131313,
+          "max": 1.1313131313131313
+        }
+      },
+      {
+        "design": "dense",
+        "fabric": "fat_tree",
+        "workload": "permutation",
+        "mode": "single-1",
+        "seeds": [
+          1
+        ],
+        "completion.t_over_nic": {
+          "mean": 46.95012019230769,
+          "min": 46.95012019230769,
+          "max": 46.95012019230769
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.paths_over_nic": {
+          "mean": 5.0,
+          "min": 5.0,
+          "max": 5.0
+        },
+        "completion.fluid_over_nic": {
+          "mean": 5.0,
+          "min": 5.0,
+          "max": 5.0
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "slowest.sim": {
+          "mean": 0.0212992,
+          "min": 0.0212992,
+          "max": 0.0212992
+        },
+        "slowest.sim_mean": {
+          "mean": 0.5720217599999999,
+          "min": 0.5720217599999999,
+          "max": 0.5720217599999999
+        },
+        "slowest.lp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.ecmp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.fluid": {
+          "mean": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.5496582031249999,
+          "min": 0.5496582031249999,
+          "max": 0.5496582031249999
+        },
+        "slowest.stalled": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "imbalance.sim": {
+          "mean": 1.7306305356931506,
+          "min": 1.7306305356931506,
+          "max": 1.7306305356931506
+        },
+        "imbalance.lp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "imbalance.ecmp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        }
+      },
+      {
+        "design": "dense",
+        "fabric": "fat_tree",
+        "workload": "permutation",
+        "mode": "flowlet",
+        "seeds": [
+          1
+        ],
+        "completion.t_over_nic": {
+          "mean": 9.219812122356496,
+          "min": 9.219812122356496,
+          "max": 9.219812122356496
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.paths_over_nic": {
+          "mean": 3.2568052475775313,
+          "min": 3.2568052475775313,
+          "max": 3.2568052475775313
+        },
+        "completion.fluid_over_nic": {
+          "mean": 3.2568052475775313,
+          "min": 3.2568052475775313,
+          "max": 3.2568052475775313
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "slowest.sim": {
+          "mean": 0.10846208,
+          "min": 0.10846208,
+          "max": 0.10846208
+        },
+        "slowest.sim_mean": {
+          "mean": 0.65068448,
+          "min": 0.65068448,
+          "max": 0.65068448
+        },
+        "slowest.lp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.ecmp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.fluid": {
+          "mean": 0.3070493701592435,
+          "min": 0.3070493701592435,
+          "max": 0.3070493701592435
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.6156570200563722,
+          "min": 0.6156570200563722,
+          "max": 0.6156570200563722
+        },
+        "slowest.stalled": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "imbalance.sim": {
+          "mean": 1.5221546997442272,
+          "min": 1.5221546997442272,
+          "max": 1.5221546997442272
+        },
+        "imbalance.lp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "imbalance.ecmp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        }
+      },
+      {
+        "design": "dense",
+        "fabric": "fat_tree",
+        "workload": "permutation",
+        "mode": "oblivious",
+        "seeds": [
+          1
+        ],
+        "completion.t_over_nic": {
+          "mean": 1.1559688683712122,
+          "min": 1.1559688683712122,
+          "max": 1.1559688683712122
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.paths_over_nic": {
+          "mean": 1.0389670581020038,
+          "min": 1.0389670581020038,
+          "max": 1.0389670581020038
+        },
+        "completion.fluid_over_nic": {
+          "mean": 1.0389670581020038,
+          "min": 1.0389670581020038,
+          "max": 1.0389670581020038
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "slowest.sim": {
+          "mean": 0.8650752,
+          "min": 0.8650752,
+          "max": 0.8650752
+        },
+        "slowest.sim_mean": {
+          "mean": 0.91589696,
+          "min": 0.91589696,
+          "max": 0.91589696
+        },
+        "slowest.lp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.ecmp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.fluid": {
+          "mean": 0.9624944238624954,
+          "min": 0.9624944238624954,
+          "max": 0.9624944238624954
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.9718503311898614,
+          "min": 0.9718503311898614,
+          "max": 0.9718503311898614
+        },
+        "slowest.stalled": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "imbalance.sim": {
+          "mean": 1.0531118834518154,
+          "min": 1.0531118834518154,
+          "max": 1.0531118834518154
+        },
+        "imbalance.lp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "imbalance.ecmp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        }
+      },
+      {
+        "design": "dense",
+        "fabric": "fat_tree",
+        "workload": "permutation",
+        "mode": "reps",
+        "seeds": [
+          1
+        ],
+        "completion.t_over_nic": {
+          "mean": 1.146415406649136,
+          "min": 1.146415406649136,
+          "max": 1.146415406649136
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.paths_over_nic": {
+          "mean": 1.091663339196221,
+          "min": 1.091663339196221,
+          "max": 1.091663339196221
+        },
+        "completion.fluid_over_nic": {
+          "mean": 1.091663339196221,
+          "min": 1.091663339196221,
+          "max": 1.091663339196221
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "slowest.sim": {
+          "mean": 0.87228416,
+          "min": 0.87228416,
+          "max": 0.87228416
+        },
+        "slowest.sim_mean": {
+          "mean": 0.9184214399999999,
+          "min": 0.9184214399999999,
+          "max": 0.9184214399999999
+        },
+        "slowest.lp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.ecmp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.fluid": {
+          "mean": 0.9160333264798362,
+          "min": 0.9160333264798362,
+          "max": 0.9160333264798362
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.9353232324829492,
+          "min": 0.9353232324829492,
+          "max": 0.9353232324829492
+        },
+        "slowest.stalled": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "imbalance.sim": {
+          "mean": 1.0820393791004563,
+          "min": 1.0820393791004563,
+          "max": 1.0820393791004563
+        },
+        "imbalance.lp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "imbalance.ecmp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        }
+      },
+      {
+        "design": "sparse",
+        "fabric": "rng",
+        "workload": "ring",
+        "mode": "single-1",
+        "seeds": [
+          1
+        ],
+        "completion.t_s": {
+          "mean": 0.012193658559999999,
+          "min": 0.012193658559999999,
+          "max": 0.012193658559999999
+        },
+        "completion.t_nic_s": {
+          "mean": 0.0020299776,
+          "min": 0.0020299776,
+          "max": 0.0020299776
+        },
+        "completion.t_over_nic": {
+          "mean": 6.006794636551654,
+          "min": 6.006794636551654,
+          "max": 6.006794636551654
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 2.6666666666666665,
+          "min": 2.6666666666666665,
+          "max": 2.6666666666666665
+        },
+        "completion.paths_over_nic": {
+          "mean": 6.000000000000001,
+          "min": 6.000000000000001,
+          "max": 6.000000000000001
+        },
+        "completion.fluid_over_nic": {
+          "mean": 6.0,
+          "min": 6.0,
+          "max": 6.0
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "completion.fluid_coupled_over_nic": {
+          "mean": 6.0,
+          "min": 6.0,
+          "max": 6.0
+        },
+        "slowest.sim": {
+          "mean": 0.16647814025719285,
+          "min": 0.16647814025719285,
+          "max": 0.16647814025719285
+        },
+        "slowest.sim_mean": {
+          "mean": 0.5346115889059347,
+          "min": 0.5346115889059347,
+          "max": 0.5346115889059347
+        },
+        "slowest.lp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.ecmp": {
+          "mean": 0.375,
+          "min": 0.375,
+          "max": 0.375
+        },
+        "slowest.fluid": {
+          "mean": 0.16666666666666669,
+          "min": 0.16666666666666669,
+          "max": 0.16666666666666669
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.4463134765625,
+          "min": 0.4463134765625,
+          "max": 0.4463134765625
+        },
+        "slowest.fluid_start": {
+          "mean": 0.16666666666666666,
+          "min": 0.16666666666666666,
+          "max": 0.16666666666666666
+        },
+        "imbalance.sim": {
+          "mean": 6.142708670053821,
+          "min": 6.142708670053821,
+          "max": 6.142708670053821
+        },
+        "imbalance.lp": {
+          "mean": 1.022587229944021,
+          "min": 1.022587229944021,
+          "max": 1.022587229944021
+        },
+        "imbalance.ecmp": {
+          "mean": 2.7529965273888206,
+          "min": 2.7529965273888206,
+          "max": 2.7529965273888206
+        }
+      },
+      {
+        "design": "sparse",
+        "fabric": "rng",
+        "workload": "ring",
+        "mode": "flowlet",
+        "seeds": [
+          1
+        ],
+        "completion.t_s": {
+          "mean": 0.00621309152,
+          "min": 0.00621309152,
+          "max": 0.00621309152
+        },
+        "completion.t_nic_s": {
+          "mean": 0.0020299776,
+          "min": 0.0020299776,
+          "max": 0.0020299776
+        },
+        "completion.t_over_nic": {
+          "mean": 3.0606699896589995,
+          "min": 3.0606699896589995,
+          "max": 3.0606699896589995
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 2.6666666666666665,
+          "min": 2.6666666666666665,
+          "max": 2.6666666666666665
+        },
+        "completion.paths_over_nic": {
+          "mean": 3.0000000000000004,
+          "min": 3.0000000000000004,
+          "max": 3.0000000000000004
+        },
+        "completion.fluid_over_nic": {
+          "mean": 3.000000000000001,
+          "min": 3.000000000000001,
+          "max": 3.000000000000001
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "completion.fluid_coupled_over_nic": {
+          "mean": 3.0,
+          "min": 3.0,
+          "max": 3.0
+        },
+        "slowest.sim": {
+          "mean": 0.3267258487124297,
+          "min": 0.3267258487124297,
+          "max": 0.3267258487124297
+        },
+        "slowest.sim_mean": {
+          "mean": 0.6210592381108749,
+          "min": 0.6210592381108749,
+          "max": 0.6210592381108749
+        },
+        "slowest.lp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.ecmp": {
+          "mean": 0.375,
+          "min": 0.375,
+          "max": 0.375
+        },
+        "slowest.fluid": {
+          "mean": 0.33333333333333326,
+          "min": 0.33333333333333326,
+          "max": 0.33333333333333326
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.5687805144080639,
+          "min": 0.5687805144080639,
+          "max": 0.5687805144080639
+        },
+        "slowest.fluid_start": {
+          "mean": 0.3333333333333333,
+          "min": 0.3333333333333333,
+          "max": 0.3333333333333333
+        },
+        "imbalance.sim": {
+          "mean": 3.1578863473717744,
+          "min": 3.1578863473717744,
+          "max": 3.1578863473717744
+        },
+        "imbalance.lp": {
+          "mean": 1.022587229944021,
+          "min": 1.022587229944021,
+          "max": 1.022587229944021
+        },
+        "imbalance.ecmp": {
+          "mean": 2.7529965273888206,
+          "min": 2.7529965273888206,
+          "max": 2.7529965273888206
+        }
+      },
+      {
+        "design": "sparse",
+        "fabric": "rng",
+        "workload": "ring",
+        "mode": "oblivious",
+        "seeds": [
+          1
+        ],
+        "completion.t_s": {
+          "mean": 0.00529972912,
+          "min": 0.00529972912,
+          "max": 0.00529972912
+        },
+        "completion.t_nic_s": {
+          "mean": 0.0020299776,
+          "min": 0.0020299776,
+          "max": 0.0020299776
+        },
+        "completion.t_over_nic": {
+          "mean": 2.6107328080861585,
+          "min": 2.6107328080861585,
+          "max": 2.6107328080861585
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 2.6666666666666665,
+          "min": 2.6666666666666665,
+          "max": 2.6666666666666665
+        },
+        "completion.paths_over_nic": {
+          "mean": 2.6847271966684483,
+          "min": 2.6847271966684483,
+          "max": 2.6847271966684483
+        },
+        "completion.fluid_over_nic": {
+          "mean": 2.684727196668448,
+          "min": 2.684727196668448,
+          "max": 2.684727196668448
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "completion.fluid_coupled_over_nic": {
+          "mean": 2.6847271966684483,
+          "min": 2.6847271966684483,
+          "max": 2.6847271966684483
+        },
+        "slowest.sim": {
+          "mean": 0.3830342181715129,
+          "min": 0.3830342181715129,
+          "max": 0.3830342181715129
+        },
+        "slowest.sim_mean": {
+          "mean": 0.666853782828586,
+          "min": 0.666853782828586,
+          "max": 0.666853782828586
+        },
+        "slowest.lp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.ecmp": {
+          "mean": 0.375,
+          "min": 0.375,
+          "max": 0.375
+        },
+        "slowest.fluid": {
+          "mean": 0.3724773232978485,
+          "min": 0.3724773232978485,
+          "max": 0.3724773232978485
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.5415745101638848,
+          "min": 0.5415745101638848,
+          "max": 0.5415745101638848
+        },
+        "slowest.fluid_start": {
+          "mean": 0.3724773232978484,
+          "min": 0.3724773232978484,
+          "max": 0.3724773232978484
+        },
+        "imbalance.sim": {
+          "mean": 2.5181718785773057,
+          "min": 2.5181718785773057,
+          "max": 2.5181718785773057
+        },
+        "imbalance.lp": {
+          "mean": 1.022587229944021,
+          "min": 1.022587229944021,
+          "max": 1.022587229944021
+        },
+        "imbalance.ecmp": {
+          "mean": 2.7529965273888206,
+          "min": 2.7529965273888206,
+          "max": 2.7529965273888206
+        }
+      },
+      {
+        "design": "sparse",
+        "fabric": "rng",
+        "workload": "ring",
+        "mode": "reps",
+        "seeds": [
+          1
+        ],
+        "completion.t_s": {
+          "mean": 0.0043268984,
+          "min": 0.0043268984,
+          "max": 0.0043268984
+        },
+        "completion.t_nic_s": {
+          "mean": 0.0020299776,
+          "min": 0.0020299776,
+          "max": 0.0020299776
+        },
+        "completion.t_over_nic": {
+          "mean": 2.1315005643412026,
+          "min": 2.1315005643412026,
+          "max": 2.1315005643412026
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 2.6666666666666665,
+          "min": 2.6666666666666665,
+          "max": 2.6666666666666665
+        },
+        "completion.paths_over_nic": {
+          "mean": 2.025724260882873,
+          "min": 2.025724260882873,
+          "max": 2.025724260882873
+        },
+        "completion.fluid_over_nic": {
+          "mean": 2.025724260882873,
+          "min": 2.025724260882873,
+          "max": 2.025724260882873
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "completion.fluid_coupled_over_nic": {
+          "mean": 2.0257242608828725,
+          "min": 2.0257242608828725,
+          "max": 2.0257242608828725
+        },
+        "slowest.sim": {
+          "mean": 0.4691530542986634,
+          "min": 0.4691530542986634,
+          "max": 0.4691530542986634
+        },
+        "slowest.sim_mean": {
+          "mean": 0.7348116042871078,
+          "min": 0.7348116042871078,
+          "max": 0.7348116042871078
+        },
+        "slowest.lp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.ecmp": {
+          "mean": 0.375,
+          "min": 0.375,
+          "max": 0.375
+        },
+        "slowest.fluid": {
+          "mean": 0.4936506015701117,
+          "min": 0.4936506015701117,
+          "max": 0.4936506015701117
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.6490929319381367,
+          "min": 0.6490929319381367,
+          "max": 0.6490929319381367
+        },
+        "slowest.fluid_start": {
+          "mean": 0.49365060157011187,
+          "min": 0.49365060157011187,
+          "max": 0.49365060157011187
+        },
+        "imbalance.sim": {
+          "mean": 1.953924136397826,
+          "min": 1.953924136397826,
+          "max": 1.953924136397826
+        },
+        "imbalance.lp": {
+          "mean": 1.022587229944021,
+          "min": 1.022587229944021,
+          "max": 1.022587229944021
+        },
+        "imbalance.ecmp": {
+          "mean": 2.7529965273888206,
+          "min": 2.7529965273888206,
+          "max": 2.7529965273888206
+        }
+      },
+      {
+        "design": "sparse",
+        "fabric": "rng",
+        "workload": "permutation",
+        "mode": "single-1",
+        "seeds": [
+          1
+        ],
+        "completion.t_over_nic": {
+          "mean": 98.44380040322581,
+          "min": 98.44380040322581,
+          "max": 98.44380040322581
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 2.8333333333333335,
+          "min": 2.8333333333333335,
+          "max": 2.8333333333333335
+        },
+        "completion.paths_over_nic": {
+          "mean": 5.0,
+          "min": 5.0,
+          "max": 5.0
+        },
+        "completion.fluid_over_nic": {
+          "mean": 5.0,
+          "min": 5.0,
+          "max": 5.0
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "slowest.sim": {
+          "mean": 0.01015808,
+          "min": 0.01015808,
+          "max": 0.01015808
+        },
+        "slowest.sim_mean": {
+          "mean": 0.49713984,
+          "min": 0.49713984,
+          "max": 0.49713984
+        },
+        "slowest.lp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.ecmp": {
+          "mean": 0.3529411764705882,
+          "min": 0.3529411764705882,
+          "max": 0.3529411764705882
+        },
+        "slowest.fluid": {
+          "mean": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.4627278645833333,
+          "min": 0.4627278645833333,
+          "max": 0.4627278645833333
+        },
+        "slowest.stalled": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "imbalance.sim": {
+          "mean": 2.0997745709424915,
+          "min": 2.0997745709424915,
+          "max": 2.0997745709424915
+        },
+        "imbalance.lp": {
+          "mean": 1.0256278868017694,
+          "min": 1.0256278868017694,
+          "max": 1.0256278868017694
+        },
+        "imbalance.ecmp": {
+          "mean": 2.9445196211096074,
+          "min": 2.9445196211096074,
+          "max": 2.9445196211096074
+        }
+      },
+      {
+        "design": "sparse",
+        "fabric": "rng",
+        "workload": "permutation",
+        "mode": "flowlet",
+        "seeds": [
+          1
+        ],
+        "completion.t_over_nic": {
+          "mean": 8.20365003360215,
+          "min": 8.20365003360215,
+          "max": 8.20365003360215
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 2.8333333333333335,
+          "min": 2.8333333333333335,
+          "max": 2.8333333333333335
+        },
+        "completion.paths_over_nic": {
+          "mean": 3.102262264773951,
+          "min": 3.102262264773951,
+          "max": 3.102262264773951
+        },
+        "completion.fluid_over_nic": {
+          "mean": 3.102262264773951,
+          "min": 3.102262264773951,
+          "max": 3.102262264773951
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "slowest.sim": {
+          "mean": 0.12189696,
+          "min": 0.12189696,
+          "max": 0.12189696
+        },
+        "slowest.sim_mean": {
+          "mean": 0.58673664,
+          "min": 0.58673664,
+          "max": 0.58673664
+        },
+        "slowest.lp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.ecmp": {
+          "mean": 0.3529411764705882,
+          "min": 0.3529411764705882,
+          "max": 0.3529411764705882
+        },
+        "slowest.fluid": {
+          "mean": 0.32234540946294427,
+          "min": 0.32234540946294427,
+          "max": 0.32234540946294427
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.551021575446589,
+          "min": 0.551021575446589,
+          "max": 0.551021575446589
+        },
+        "slowest.stalled": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "imbalance.sim": {
+          "mean": 1.8300359052533357,
+          "min": 1.8300359052533357,
+          "max": 1.8300359052533357
+        },
+        "imbalance.lp": {
+          "mean": 1.0256278868017694,
+          "min": 1.0256278868017694,
+          "max": 1.0256278868017694
+        },
+        "imbalance.ecmp": {
+          "mean": 2.9445196211096074,
+          "min": 2.9445196211096074,
+          "max": 2.9445196211096074
+        }
+      },
+      {
+        "design": "sparse",
+        "fabric": "rng",
+        "workload": "permutation",
+        "mode": "oblivious",
+        "seeds": [
+          1
+        ],
+        "completion.t_over_nic": {
+          "mean": 8.20365003360215,
+          "min": 8.20365003360215,
+          "max": 8.20365003360215
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 2.8333333333333335,
+          "min": 2.8333333333333335,
+          "max": 2.8333333333333335
+        },
+        "completion.paths_over_nic": {
+          "mean": 2.8644489116563303,
+          "min": 2.8644489116563303,
+          "max": 2.8644489116563303
+        },
+        "completion.fluid_over_nic": {
+          "mean": 2.8644489116563303,
+          "min": 2.8644489116563303,
+          "max": 2.8644489116563303
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "slowest.sim": {
+          "mean": 0.12189696,
+          "min": 0.12189696,
+          "max": 0.12189696
+        },
+        "slowest.sim_mean": {
+          "mean": 0.6372892800000001,
+          "min": 0.6372892800000001,
+          "max": 0.6372892800000001
+        },
+        "slowest.lp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.ecmp": {
+          "mean": 0.3529411764705882,
+          "min": 0.3529411764705882,
+          "max": 0.3529411764705882
+        },
+        "slowest.fluid": {
+          "mean": 0.34910729108509847,
+          "min": 0.34910729108509847,
+          "max": 0.34910729108509847
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.5291342959969443,
+          "min": 0.5291342959969443,
+          "max": 0.5291342959969443
+        },
+        "slowest.stalled": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "imbalance.sim": {
+          "mean": 1.6035205849246716,
+          "min": 1.6035205849246716,
+          "max": 1.6035205849246716
+        },
+        "imbalance.lp": {
+          "mean": 1.0256278868017694,
+          "min": 1.0256278868017694,
+          "max": 1.0256278868017694
+        },
+        "imbalance.ecmp": {
+          "mean": 2.9445196211096074,
+          "min": 2.9445196211096074,
+          "max": 2.9445196211096074
+        }
+      },
+      {
+        "design": "sparse",
+        "fabric": "rng",
+        "workload": "permutation",
+        "mode": "reps",
+        "seeds": [
+          1
+        ],
+        "completion.t_over_nic": {
+          "mean": 4.455120894160584,
+          "min": 4.455120894160584,
+          "max": 4.455120894160584
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 2.8333333333333335,
+          "min": 2.8333333333333335,
+          "max": 2.8333333333333335
+        },
+        "completion.paths_over_nic": {
+          "mean": 2.1537012977315397,
+          "min": 2.1537012977315397,
+          "max": 2.1537012977315397
+        },
+        "completion.fluid_over_nic": {
+          "mean": 2.1537012977315397,
+          "min": 2.1537012977315397,
+          "max": 2.1537012977315397
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "slowest.sim": {
+          "mean": 0.2244608,
+          "min": 0.2244608,
+          "max": 0.2244608
+        },
+        "slowest.sim_mean": {
+          "mean": 0.7134608,
+          "min": 0.7134608,
+          "max": 0.7134608
+        },
+        "slowest.lp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.ecmp": {
+          "mean": 0.3529411764705882,
+          "min": 0.3529411764705882,
+          "max": 0.3529411764705882
+        },
+        "slowest.fluid": {
+          "mean": 0.46431694174734656,
+          "min": 0.46431694174734656,
+          "max": 0.46431694174734656
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.6388749057099702,
+          "min": 0.6388749057099702,
+          "max": 0.6388749057099702
+        },
+        "slowest.stalled": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "imbalance.sim": {
+          "mean": 1.444414215644194,
+          "min": 1.444414215644194,
+          "max": 1.444414215644194
+        },
+        "imbalance.lp": {
+          "mean": 1.0256278868017694,
+          "min": 1.0256278868017694,
+          "max": 1.0256278868017694
+        },
+        "imbalance.ecmp": {
+          "mean": 2.9445196211096074,
+          "min": 2.9445196211096074,
+          "max": 2.9445196211096074
+        }
+      },
+      {
+        "design": "sparse",
+        "fabric": "fat_tree",
+        "workload": "ring",
+        "mode": "single-1",
+        "seeds": [
+          1
+        ],
+        "completion.t_s": {
+          "mean": 0.010278065119999999,
+          "min": 0.010278065119999999,
+          "max": 0.010278065119999999
+        },
+        "completion.t_nic_s": {
+          "mean": 0.0020299776,
+          "min": 0.0020299776,
+          "max": 0.0020299776
+        },
+        "completion.t_over_nic": {
+          "mean": 5.063142135164447,
+          "min": 5.063142135164447,
+          "max": 5.063142135164447
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0000000000008018,
+          "min": 1.0000000000008018,
+          "max": 1.0000000000008018
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.paths_over_nic": {
+          "mean": 5.0,
+          "min": 5.0,
+          "max": 5.0
+        },
+        "completion.fluid_over_nic": {
+          "mean": 5.0,
+          "min": 5.0,
+          "max": 5.0
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "completion.fluid_coupled_over_nic": {
+          "mean": 5.0,
+          "min": 5.0,
+          "max": 5.0
+        },
+        "slowest.sim": {
+          "mean": 0.1975058122612868,
+          "min": 0.1975058122612868,
+          "max": 0.1975058122612868
+        },
+        "slowest.sim_mean": {
+          "mean": 0.5928279619546315,
+          "min": 0.5928279619546315,
+          "max": 0.5928279619546315
+        },
+        "slowest.lp": {
+          "mean": 0.9999999999991982,
+          "min": 0.9999999999991982,
+          "max": 0.9999999999991982
+        },
+        "slowest.ecmp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.fluid": {
+          "mean": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.5142252604166666,
+          "min": 0.5142252604166666,
+          "max": 0.5142252604166666
+        },
+        "slowest.fluid_start": {
+          "mean": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "imbalance.sim": {
+          "mean": 6.03516551552833,
+          "min": 6.03516551552833,
+          "max": 6.03516551552833
+        },
+        "imbalance.lp": {
+          "mean": 1.2132701421804142,
+          "min": 1.2132701421804142,
+          "max": 1.2132701421804142
+        },
+        "imbalance.ecmp": {
+          "mean": 1.2132701421800949,
+          "min": 1.2132701421800949,
+          "max": 1.2132701421800949
+        }
+      },
+      {
+        "design": "sparse",
+        "fabric": "fat_tree",
+        "workload": "ring",
+        "mode": "flowlet",
+        "seeds": [
+          1
+        ],
+        "completion.t_s": {
+          "mean": 0.0059455248,
+          "min": 0.0059455248,
+          "max": 0.0059455248
+        },
+        "completion.t_nic_s": {
+          "mean": 0.0020299776,
+          "min": 0.0020299776,
+          "max": 0.0020299776
+        },
+        "completion.t_over_nic": {
+          "mean": 2.9288622692191284,
+          "min": 2.9288622692191284,
+          "max": 2.9288622692191284
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0000000000008018,
+          "min": 1.0000000000008018,
+          "max": 1.0000000000008018
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.paths_over_nic": {
+          "mean": 2.9217849142099035,
+          "min": 2.9217849142099035,
+          "max": 2.9217849142099035
+        },
+        "completion.fluid_over_nic": {
+          "mean": 2.921784914209904,
+          "min": 2.921784914209904,
+          "max": 2.921784914209904
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "completion.fluid_coupled_over_nic": {
+          "mean": 2.9217849142099035,
+          "min": 2.9217849142099035,
+          "max": 2.9217849142099035
+        },
+        "slowest.sim": {
+          "mean": 0.34142950677793826,
+          "min": 0.34142950677793826,
+          "max": 0.34142950677793826
+        },
+        "slowest.sim_mean": {
+          "mean": 0.6616171725679298,
+          "min": 0.6616171725679298,
+          "max": 0.6616171725679298
+        },
+        "slowest.lp": {
+          "mean": 0.9999999999991982,
+          "min": 0.9999999999991982,
+          "max": 0.9999999999991982
+        },
+        "slowest.ecmp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.fluid": {
+          "mean": 0.34225654158749585,
+          "min": 0.34225654158749585,
+          "max": 0.34225654158749585
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.6327464319034841,
+          "min": 0.6327464319034841,
+          "max": 0.6327464319034841
+        },
+        "slowest.fluid_start": {
+          "mean": 0.3422565415874959,
+          "min": 0.3422565415874959,
+          "max": 0.3422565415874959
+        },
+        "imbalance.sim": {
+          "mean": 3.4999630216333175,
+          "min": 3.4999630216333175,
+          "max": 3.4999630216333175
+        },
+        "imbalance.lp": {
+          "mean": 1.2132701421804142,
+          "min": 1.2132701421804142,
+          "max": 1.2132701421804142
+        },
+        "imbalance.ecmp": {
+          "mean": 1.2132701421800949,
+          "min": 1.2132701421800949,
+          "max": 1.2132701421800949
+        }
+      },
+      {
+        "design": "sparse",
+        "fabric": "fat_tree",
+        "workload": "ring",
+        "mode": "oblivious",
+        "seeds": [
+          1
+        ],
+        "completion.t_s": {
+          "mean": 0.0022520046399999998,
+          "min": 0.0022520046399999998,
+          "max": 0.0022520046399999998
+        },
+        "completion.t_nic_s": {
+          "mean": 0.0020299776,
+          "min": 0.0020299776,
+          "max": 0.0020299776
+        },
+        "completion.t_over_nic": {
+          "mean": 1.109374132995359,
+          "min": 1.109374132995359,
+          "max": 1.109374132995359
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0000000000008018,
+          "min": 1.0000000000008018,
+          "max": 1.0000000000008018
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.paths_over_nic": {
+          "mean": 1.040277520263654,
+          "min": 1.040277520263654,
+          "max": 1.040277520263654
+        },
+        "completion.fluid_over_nic": {
+          "mean": 1.040277520263654,
+          "min": 1.040277520263654,
+          "max": 1.040277520263654
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "completion.fluid_coupled_over_nic": {
+          "mean": 1.0402775202636538,
+          "min": 1.0402775202636538,
+          "max": 1.0402775202636538
+        },
+        "slowest.sim": {
+          "mean": 0.901409155178295,
+          "min": 0.901409155178295,
+          "max": 0.901409155178295
+        },
+        "slowest.sim_mean": {
+          "mean": 0.9691864825811606,
+          "min": 0.9691864825811606,
+          "max": 0.9691864825811606
+        },
+        "slowest.lp": {
+          "mean": 0.9999999999991982,
+          "min": 0.9999999999991982,
+          "max": 0.9999999999991982
+        },
+        "slowest.ecmp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.fluid": {
+          "mean": 0.9612819469044706,
+          "min": 0.9612819469044706,
+          "max": 0.9612819469044706
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.9933757312503328,
+          "min": 0.9933757312503328,
+          "max": 0.9933757312503328
+        },
+        "slowest.fluid_start": {
+          "mean": 0.9612819469044706,
+          "min": 0.9612819469044706,
+          "max": 0.9612819469044706
+        },
+        "imbalance.sim": {
+          "mean": 1.256929005877531,
+          "min": 1.256929005877531,
+          "max": 1.256929005877531
+        },
+        "imbalance.lp": {
+          "mean": 1.2132701421804142,
+          "min": 1.2132701421804142,
+          "max": 1.2132701421804142
+        },
+        "imbalance.ecmp": {
+          "mean": 1.2132701421800949,
+          "min": 1.2132701421800949,
+          "max": 1.2132701421800949
+        }
+      },
+      {
+        "design": "sparse",
+        "fabric": "fat_tree",
+        "workload": "ring",
+        "mode": "reps",
+        "seeds": [
+          1
+        ],
+        "completion.t_s": {
+          "mean": 0.00224853152,
+          "min": 0.00224853152,
+          "max": 0.00224853152
+        },
+        "completion.t_nic_s": {
+          "mean": 0.0020299776,
+          "min": 0.0020299776,
+          "max": 0.0020299776
+        },
+        "completion.t_over_nic": {
+          "mean": 1.1076632175645682,
+          "min": 1.1076632175645682,
+          "max": 1.1076632175645682
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0000000000008018,
+          "min": 1.0000000000008018,
+          "max": 1.0000000000008018
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.paths_over_nic": {
+          "mean": 1.0605210411747217,
+          "min": 1.0605210411747217,
+          "max": 1.0605210411747217
+        },
+        "completion.fluid_over_nic": {
+          "mean": 1.0605210411747217,
+          "min": 1.0605210411747217,
+          "max": 1.0605210411747217
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "completion.fluid_coupled_over_nic": {
+          "mean": 1.0605210411747217,
+          "min": 1.0605210411747217,
+          "max": 1.0605210411747217
+        },
+        "slowest.sim": {
+          "mean": 0.9028014870789981,
+          "min": 0.9028014870789981,
+          "max": 0.9028014870789981
+        },
+        "slowest.sim_mean": {
+          "mean": 0.9664631464075248,
+          "min": 0.9664631464075248,
+          "max": 0.9664631464075248
+        },
+        "slowest.lp": {
+          "mean": 0.9999999999991982,
+          "min": 0.9999999999991982,
+          "max": 0.9999999999991982
+        },
+        "slowest.ecmp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.fluid": {
+          "mean": 0.9429327294556235,
+          "min": 0.9429327294556235,
+          "max": 0.9429327294556235
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.9824895802937039,
+          "min": 0.9824895802937039,
+          "max": 0.9824895802937039
+        },
+        "slowest.fluid_start": {
+          "mean": 0.9429327294556236,
+          "min": 0.9429327294556236,
+          "max": 0.9429327294556236
+        },
+        "imbalance.sim": {
+          "mean": 1.2860652362980824,
+          "min": 1.2860652362980824,
+          "max": 1.2860652362980824
+        },
+        "imbalance.lp": {
+          "mean": 1.2132701421804142,
+          "min": 1.2132701421804142,
+          "max": 1.2132701421804142
+        },
+        "imbalance.ecmp": {
+          "mean": 1.2132701421800949,
+          "min": 1.2132701421800949,
+          "max": 1.2132701421800949
+        }
+      },
+      {
+        "design": "sparse",
+        "fabric": "fat_tree",
+        "workload": "permutation",
+        "mode": "single-1",
+        "seeds": [
+          1
+        ],
+        "completion.t_over_nic": {
+          "mean": 113.02806712962962,
+          "min": 113.02806712962962,
+          "max": 113.02806712962962
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.000000001717701,
+          "min": 1.000000001717701,
+          "max": 1.000000001717701
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.paths_over_nic": {
+          "mean": 5.0,
+          "min": 5.0,
+          "max": 5.0
+        },
+        "completion.fluid_over_nic": {
+          "mean": 5.0,
+          "min": 5.0,
+          "max": 5.0
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "slowest.sim": {
+          "mean": 0.00884736,
+          "min": 0.00884736,
+          "max": 0.00884736
+        },
+        "slowest.sim_mean": {
+          "mean": 0.50311936,
+          "min": 0.50311936,
+          "max": 0.50311936
+        },
+        "slowest.lp": {
+          "mean": 0.9999999982822989,
+          "min": 0.9999999982822989,
+          "max": 0.9999999982822989
+        },
+        "slowest.ecmp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.fluid": {
+          "mean": 0.2,
+          "min": 0.2,
+          "max": 0.2
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.4770589192708333,
+          "min": 0.4770589192708333,
+          "max": 0.4770589192708333
+        },
+        "slowest.stalled": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "imbalance.sim": {
+          "mean": 2.301765426391309,
+          "min": 2.301765426391309,
+          "max": 2.301765426391309
+        },
+        "imbalance.lp": {
+          "mean": 1.1428571448204872,
+          "min": 1.1428571448204872,
+          "max": 1.1428571448204872
+        },
+        "imbalance.ecmp": {
+          "mean": 1.1428571428571428,
+          "min": 1.1428571428571428,
+          "max": 1.1428571428571428
+        }
+      },
+      {
+        "design": "sparse",
+        "fabric": "fat_tree",
+        "workload": "permutation",
+        "mode": "flowlet",
+        "seeds": [
+          1
+        ],
+        "completion.t_over_nic": {
+          "mean": 8.20365003360215,
+          "min": 8.20365003360215,
+          "max": 8.20365003360215
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.000000001717701,
+          "min": 1.000000001717701,
+          "max": 1.000000001717701
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.paths_over_nic": {
+          "mean": 3.301962951827595,
+          "min": 3.301962951827595,
+          "max": 3.301962951827595
+        },
+        "completion.fluid_over_nic": {
+          "mean": 3.301962951827595,
+          "min": 3.301962951827595,
+          "max": 3.301962951827595
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "slowest.sim": {
+          "mean": 0.12189696,
+          "min": 0.12189696,
+          "max": 0.12189696
+        },
+        "slowest.sim_mean": {
+          "mean": 0.58790816,
+          "min": 0.58790816,
+          "max": 0.58790816
+        },
+        "slowest.lp": {
+          "mean": 0.9999999982822989,
+          "min": 0.9999999982822989,
+          "max": 0.9999999982822989
+        },
+        "slowest.ecmp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.fluid": {
+          "mean": 0.30285015749389693,
+          "min": 0.30285015749389693,
+          "max": 0.30285015749389693
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.5629336526116977,
+          "min": 0.5629336526116977,
+          "max": 0.5629336526116977
+        },
+        "slowest.stalled": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "imbalance.sim": {
+          "mean": 1.967923086100453,
+          "min": 1.967923086100453,
+          "max": 1.967923086100453
+        },
+        "imbalance.lp": {
+          "mean": 1.1428571448204872,
+          "min": 1.1428571448204872,
+          "max": 1.1428571448204872
+        },
+        "imbalance.ecmp": {
+          "mean": 1.1428571428571428,
+          "min": 1.1428571428571428,
+          "max": 1.1428571428571428
+        }
+      },
+      {
+        "design": "sparse",
+        "fabric": "fat_tree",
+        "workload": "permutation",
+        "mode": "oblivious",
+        "seeds": [
+          1
+        ],
+        "completion.t_over_nic": {
+          "mean": 1.1332186455625695,
+          "min": 1.1332186455625695,
+          "max": 1.1332186455625695
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.000000001717701,
+          "min": 1.000000001717701,
+          "max": 1.000000001717701
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.paths_over_nic": {
+          "mean": 1.0460515758308015,
+          "min": 1.0460515758308015,
+          "max": 1.0460515758308015
+        },
+        "completion.fluid_over_nic": {
+          "mean": 1.0460515758308015,
+          "min": 1.0460515758308015,
+          "max": 1.0460515758308015
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "slowest.sim": {
+          "mean": 0.88244224,
+          "min": 0.88244224,
+          "max": 0.88244224
+        },
+        "slowest.sim_mean": {
+          "mean": 0.93574464,
+          "min": 0.93574464,
+          "max": 0.93574464
+        },
+        "slowest.lp": {
+          "mean": 0.9999999982822989,
+          "min": 0.9999999982822989,
+          "max": 0.9999999982822989
+        },
+        "slowest.ecmp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.fluid": {
+          "mean": 0.9559758076037252,
+          "min": 0.9559758076037252,
+          "max": 0.9559758076037252
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.977816203773398,
+          "min": 0.977816203773398,
+          "max": 0.977816203773398
+        },
+        "slowest.stalled": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "imbalance.sim": {
+          "mean": 1.2086052783789663,
+          "min": 1.2086052783789663,
+          "max": 1.2086052783789663
+        },
+        "imbalance.lp": {
+          "mean": 1.1428571448204872,
+          "min": 1.1428571448204872,
+          "max": 1.1428571448204872
+        },
+        "imbalance.ecmp": {
+          "mean": 1.1428571428571428,
+          "min": 1.1428571428571428,
+          "max": 1.1428571428571428
+        }
+      },
+      {
+        "design": "sparse",
+        "fabric": "fat_tree",
+        "workload": "permutation",
+        "mode": "reps",
+        "seeds": [
+          1
+        ],
+        "completion.t_over_nic": {
+          "mean": 1.1507382400075414,
+          "min": 1.1507382400075414,
+          "max": 1.1507382400075414
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.000000001717701,
+          "min": 1.000000001717701,
+          "max": 1.000000001717701
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.paths_over_nic": {
+          "mean": 1.0834387879405392,
+          "min": 1.0834387879405392,
+          "max": 1.0834387879405392
+        },
+        "completion.fluid_over_nic": {
+          "mean": 1.0834387879405392,
+          "min": 1.0834387879405392,
+          "max": 1.0834387879405392
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "slowest.sim": {
+          "mean": 0.86900736,
+          "min": 0.86900736,
+          "max": 0.86900736
+        },
+        "slowest.sim_mean": {
+          "mean": 0.93538112,
+          "min": 0.93538112,
+          "max": 0.93538112
+        },
+        "slowest.lp": {
+          "mean": 0.9999999982822989,
+          "min": 0.9999999982822989,
+          "max": 0.9999999982822989
+        },
+        "slowest.ecmp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.fluid": {
+          "mean": 0.9229870770095426,
+          "min": 0.9229870770095426,
+          "max": 0.9229870770095426
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.9487069641713686,
+          "min": 0.9487069641713686,
+          "max": 0.9487069641713686
+        },
+        "slowest.stalled": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "imbalance.sim": {
+          "mean": 1.2179474038993894,
+          "min": 1.2179474038993894,
+          "max": 1.2179474038993894
+        },
+        "imbalance.lp": {
+          "mean": 1.1428571448204872,
+          "min": 1.1428571448204872,
+          "max": 1.1428571448204872
+        },
+        "imbalance.ecmp": {
+          "mean": 1.1428571428571428,
+          "min": 1.1428571428571428,
+          "max": 1.1428571428571428
+        }
+      }
+    ]
+  }
+}
