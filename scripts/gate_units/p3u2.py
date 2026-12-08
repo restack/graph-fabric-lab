@@ -1,0 +1,88 @@
+"""P3-U2 gates (phase3/PLAN.md section 3): collective LP and ECMP r against job share f on the
+1:1 fabrics, the H1 crossover and the clique/hubs/matchings approximation.
+
+Run first:
+    uv run rnglab run experiments/p3u2-collectives.yaml
+
+Gates check that the numbers are what they claim: routings verify, every LP solves inside the
+hour, the rail fat tree's LP and ECMP r equal its closed form (the busiest leaf) and never pass 1,
+no ECMP r sits below its LP r, and every point has every seed. The H1 verdict under the
+pre-registered rule (.audit/p3u2.tsv) and the approximation error are notes, not gates.
+"""
+
+import subprocess
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[2]
+TOL = 1e-4  # PDLP's 1e-5 KKT tolerance, relative
+LP_HOUR = 3600.0
+
+
+def check(gate, newest_result, notes) -> None:
+    tests = subprocess.run([sys.executable, "-m", "pytest", "-q", "tests/test_p3u2_collective_lp.py"], cwd=REPO,
+                           capture_output=True, text=True)
+    summary = tests.stdout.strip().splitlines()[-1] if tests.stdout.strip() else tests.stderr.strip()
+    gate("P3-U2", "job layouts, PXN, closed form, H1 rule by hand", tests.returncode == 0, summary,
+         "exit 0: tests/test_p3u2_collective_lp.py")
+    record = newest_result("p3u2-collectives")
+    if record is None:
+        gate("P3-U2", "p3u2-collectives run", False, "no result.json", "run experiments/p3u2-collectives.yaml")
+        return
+    res, seeds = record["result"], record["seeds"]
+    records = res["records"]
+
+    verified = all(c["verify_ok"] for c in res["checks"].values())
+    statuses = sorted({s for kind in res["lp"].values() for s in kind["status"]})
+    slowest = max(kind["wall_s"]["max"] for kind in res["lp"].values())
+    count = sum(kind["count"] for kind in res["lp"].values())
+    gate("P3-U2", "routings verify, every LP solves inside the hour", verified and statuses == ["Optimal"]
+         and slowest < LP_HOUR, f"{len(res['checks'])} fabrics verify ok={verified}; {count} LPs, status {statuses}, "
+         f"slowest {slowest:.0f} s; {res['no_fabric_demand']} matrices never reach the fabric",
+         "verify ok, all Optimal, each under 1 h")
+
+    ft = [r for r in records if r["fabric"] == "rail_fat_tree"]
+    lp_gap = max(abs(r["lp_r"] - r["closed_form"]) / max(r["closed_form"], 1e-9) for r in ft if r["lp"])
+    ecmp_gap = max(abs(r["ecmp_r"] - r["closed_form"]) for r in ft)
+    top = max(r["lp_r"] for r in ft)
+    gate("P3-U2", "rail fat tree r = busiest leaf, at most 1", lp_gap <= TOL and ecmp_gap <= 1e-9 and top <= 1 + TOL,
+         f"max relative |LP - closed| {lp_gap:.1e}, max |ECMP - closed| {ecmp_gap:.1e}, max r {top:.5f} over "
+         f"{len(ft)} points", f"LP within {TOL:g}, ECMP exact, r <= 1")
+
+    below = [r for r in records if r["ecmp_r"] < r["lp_r"] * (1 - TOL)]
+    gate("P3-U2", "ECMP r >= LP r at every point", not below, f"{len(below)} of {len(records)} points below",
+         "none: LP is the best split over the same paths")
+
+    short = [(d, t, how, mode, v, p["f"]) for d, by_t in res["curves"].items() for t, by_p in by_t.items()
+             for how, by_m in by_p.items() for mode, by_v in by_m.items() for v, pts in by_v.items() for p in pts
+             if p["count"] != len(seeds)]
+    gate("P3-U2", "every point has every seed", not short, f"{len(short)} points short, e.g. {short[:2]}",
+         f"{len(seeds)} matrices per point")
+
+    _notes(notes, res)
+
+
+def _notes(notes, res) -> None:
+    s = res["summary"]
+    for split in ("lp", "ecmp"):
+        v = s["h1"][split]
+        notes.append(f"P3-U2 H1 under {split.upper()}: {v['verdict']} in {v['holds']} of {v['cases']} cases "
+                     f"({v['headroom_only']} with both r <= 1 at f = 1); by placement "
+                     + ", ".join(f"{k} {a}/{b}" for k, (a, b) in v["by_placement"].items())
+                     + "; by collective " + ", ".join(f"{k} {a}/{b}" for k, (a, b) in v["by_traffic"].items())
+                     + f"; clause 1 (filling flips a fat-tree win) {v['clause1'][0]}/{v['clause1'][1]}")
+    for c in s["cases"]:
+        if c["lp"]["holds"] or c["lp"]["crossover_f"]:
+            notes.append(f"P3-U2 {c['design']} {c['traffic']} {c['placement']} {c['rng']}: LP ends FT "
+                         f"{c['lp']['ends']['fat_tree'][0]:.3f}->{c['lp']['ends']['fat_tree'][1]:.3f}, RNG "
+                         f"{c['lp']['ends']['rng'][0]:.3f}->{c['lp']['ends']['rng'][1]:.3f}, crossover "
+                         f"{[round(x, 3) for x in c['lp']['crossover_f']]}, H1 {c['lp']['holds']}; ECMP RNG > 1 at "
+                         f"{c['rng_ecmp_over_1']}/{c['points']} f")
+    for a in s["approximation"]:
+        if a["placement"] == "shuffled":
+            notes.append(f"P3-U2 approx {a['design']} {a['traffic']} vs {a['pattern']} ({a['rng']}): pattern - "
+                         f"collective LP r mean {a['rail_fat_tree']['mean_error']:+.3f} (FT), "
+                         f"{a['rng']['mean_error']:+.3f} (RNG); crossover pattern "
+                         f"{[round(x, 3) for x in a['pattern_crossing']['crossover_f']]} "
+                         f"({a['pattern_crossing']['low']}..{a['pattern_crossing']['high']}), collective "
+                         f"{[round(x, 3) for x in a['collective_crossing']['crossover_f']]}")
