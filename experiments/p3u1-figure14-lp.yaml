@@ -3,9 +3,9 @@
 # budget. Each point's section 7.4 design (n, d; p_lo = the section 7.4 p_min, and p = d) is LP'd at
 # every routing on 3 graph seeds x 2 switch permutations, then the search finds the smallest 1:1 RNG,
 # whose saving is the corrected one (src/rnglab/experiments/nonblocking_search.py). 8,192 servers take
-# n = 1,172 since 1,171 x 25 is odd. 131,072 servers (n = 4,096, one LP 511 s alone) search n in steps
-# of 16 with h in {2, 4} only. The larger 128-port points are not here: one 262,144-server LP has about
-# twice the columns, and an LP that hits the 1 h limit stops the whole run.
+# n = 1,172 since 1,171 x 25 is odd. 131,072 servers (n = 4,096; one LP 511 s alone, over 20 min on the
+# loaded machine) get the check without the search. The larger 128-port points are not here: one
+# 262,144-server LP has about twice the columns, and an LP that hits the 1 h limit stops the whole run.
 experiment: p3u1-figure14-lp
 kind: nonblocking_search
 seeds: [1, 2, 3]
@@ -13,7 +13,7 @@ matrices: 2
 workers: 4
 figure14:
   - {servers: [2048, 4096, 8192], ports: 32}
-  - {servers: [131072], ports: 128, n_step: 16, h_sets: [[2, 4]]}
+  - {servers: [131072], ports: 128, check_only: true, h_sets: [[2, 4]]}
 routing: {spraypoint: {h_sets: [[2, 4], [2]]}}
 prune_model_above: 1.1
 search_cap: 2

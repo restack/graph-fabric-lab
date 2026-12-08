@@ -129,7 +129,7 @@ def _u0_key(case: dict) -> str:
 
 def _figure14(gate, notes, res: dict, pairs: int) -> None:
     checks = [c for c in res["cases"] if c["check"] is not None and c["case"]["hs"] == FULL_H]
-    full = all(r["lps"] == pairs for c in checks if not c["case"]["check_only"] for r in c["check"]["routings"])
+    full = all(r["lps"] == pairs for c in checks for r in c["check"]["routings"])
     gate("P3-U1", "Figure 14 section 7.4 points LP'd at every routing", bool(checks) and full,
          ", ".join(f"{c['case']['name']} n={c['check']['n']}: {_verdict(c['check']['one_to_one'])}" for c in checks),
          "each point: every routing on every graph and permutation")
@@ -147,8 +147,8 @@ def _figure14(gate, notes, res: dict, pairs: int) -> None:
         notes.append(line)
 
 
-def _verdict(one_to_one) -> str:
-    return {True: "1:1", False: "not 1:1", None: "inconclusive"}[one_to_one]
+def _verdict(one_to_one: bool) -> str:
+    return "1:1" if one_to_one else "not 1:1"
 
 
 def _h2(gate, results: dict) -> None:

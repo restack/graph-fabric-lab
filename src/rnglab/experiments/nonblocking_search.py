@@ -5,9 +5,9 @@ a 400G port) on P-port switches and compare with aifabric.rail_fat_tree(G, P). `
 servers (one port each) on P-port ToRs and compare with the 3-tier fat tree of costs.fat_tree(s, P, 1),
 5s/P switches with s links at every tier boundary; their search starts at the section 7.4 design
 (model.design(s, P, 1)), whose every routing is LP'd on every graph and matrix as the Figure 14 check.
-A figure14 group may set n_step (search n in its multiples), h_sets (a subset of the run's), or
-check_only (LP that design on the first graph and matrix only and skip the search, for points where
-only a few LPs fit the budget). An LP that ends other than Optimal, a time limit included, stops the run.
+A figure14 group may set h_sets (a subset of the run's) or check_only (the check without the search,
+for points whose LPs are too slow to search). An LP that ends other than Optimal, a time limit
+included, stops the run.
 
 A candidate RNG has n ToRs. The case's servers split over them as evenly as whole servers allow:
   per_rack: a ToR holds whole servers, 8m NICs with m in {floor(S/n), ceil(S/n)};
@@ -80,8 +80,7 @@ class Case:
     hs: tuple[int, ...]
     baseline: dict  # the tree: switches, fabric_links, nic_links, links, ports_used, tiers
     start_n: int | None = None  # figure14: the section 7.4 n
-    step: int = 1  # search n in multiples of step * block (and start_n)
-    check_only: bool = False  # figure14: LP the section 7.4 design on the first graph and matrix only, no search
+    check_only: bool = False  # figure14: the section 7.4 check without the search
 
     @property
     def servers(self) -> int:
@@ -296,7 +295,7 @@ class Search:
         cap = math.ceil(config["search_cap"] * case.baseline["switches"])
         self.table, self.cands = [], []  # every n with its fate; the LP candidates in ascending n
         for n in range(2, cap + 1):
-            if (n % (case.block * case.step) and n != case.start_n) or (case.check_only and n < case.start_n):
+            if case.check_only and n < case.start_n:
                 continue
             cand = candidate(case, n)
             if isinstance(cand, str):
@@ -321,10 +320,9 @@ class Search:
             return out
         if case.start_n is not None:
             start = next(i for i, c in enumerate(self.cands) if c.n >= case.start_n)
+            out["check"] = self._check(self.cands[start])
             if case.check_only:
-                out["check"] = self._check(self.cands[start], [(self.seeds[0], 0)])
                 return out | {"candidates": [], "trail": self.trail, "found": None}
-            out["check"] = self._check(self.cands[start], self._all_pairs())
         else:
             start = next((i for i, c in enumerate(self.cands)
                           if min(model_ratio(c, c.d, h) for h in case.hs) <= 1), len(self.cands) - 1)
@@ -393,8 +391,8 @@ class Search:
                           "pass" if ok else "fail")
         return min(r["r_feasible"] for r in self.screens[i]) <= self.limit
 
-    def _worst(self, cand: Candidate, routing: dict, pairs=None) -> dict:
-        recs = self.jobs.run(self._specs(cand, routing, pairs or self._all_pairs()))
+    def _worst(self, cand: Candidate, routing: dict) -> dict:
+        recs = self.jobs.run(self._specs(cand, routing, self._all_pairs()))
         return {**routing, "lps": len(recs), "r_feasible": spread([r["r_feasible"] for r in recs]),
                 "ecmp_r": spread([r["ecmp_r"] for r in recs]), "status": sorted({r["status"] for r in recs}),
                 "verify_ok": all(r["verify_ok"] for r in recs)}
@@ -414,19 +412,15 @@ class Search:
                 return worst
         return None
 
-    def _check(self, cand: Candidate, pairs: list) -> dict:
-        """Figure 14: every routing of the section 7.4 design on these graphs and matrices. With fewer
-        than all of them a pass is inconclusive (None), a fail is not."""
-        rows = [self._worst(cand, r, pairs) for r in routings(self.case, cand)]
+    def _check(self, cand: Candidate) -> dict:
+        """Figure 14: every routing of the section 7.4 design on every graph and matrix."""
+        rows = [self._worst(cand, r) for r in routings(self.case, cand)]
         for row in rows:
             self.log.info("%s: section 7.4 check n=%d d=%d p=%d h=%d: r %s, model %.3f", self.case.name, cand.n,
                           cand.d, row["p"], row["h"], _fmt(row["r_feasible"]), model_ratio(cand, row["p"], row["h"]))
         return {**_cand_fields(cand), "counts": counts(self.case, cand),
                 "routings": [{**row, "model": model_ratio(cand, row["p"], row["h"])} for row in rows],
-                "lps_per_routing": len(pairs),
-                "one_to_one": (any(row["r_feasible"]["max"] <= self.limit for row in rows)
-                               if len(pairs) == len(self._all_pairs()) else
-                               False if all(row["r_feasible"]["min"] > self.limit for row in rows) else None)}
+                "one_to_one": any(row["r_feasible"]["max"] <= self.limit for row in rows)}
 
     def _below(self, found: int, below: int) -> dict:
         """What rules out the next smaller candidate: its screen or confirmation, or a skip or prune (a
@@ -531,7 +525,7 @@ def _cases(config: dict) -> list[Case]:
                             "tiers": {"tor": ft.tor, "aggregation": ft.aggregation, "spine": ft.spine}}
                 start = design(servers, ports, 1, h=2).n
                 cases.append(Case(f"{ports}p-{servers}srv-{tag}", "figure14", servers, ports, tuple(hs), baseline,
-                                  start_n=start, step=f14.get("n_step", 1), check_only=f14.get("check_only", False)))
+                                  start_n=start, check_only=f14.get("check_only", False)))
     return cases
 
 

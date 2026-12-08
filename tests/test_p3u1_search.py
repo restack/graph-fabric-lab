@@ -114,3 +114,16 @@ def test_small_search_finds_a_confirmed_one_to_one_rng():
     final = out["trimmed"] or found
     assert out["saving"]["switches"] == pytest.approx(1 - final["n"] / 40)
     assert final["n"] * final["d"] >= 2 * 64 - final["n"]  # the capacity bound holds at the answer
+
+
+def test_check_only_runs_the_section_7_4_design_and_no_search():
+    case = ns.Case("8p-64srv", "figure14", 64, 8, (2,), TREE, start_n=35, check_only=True)
+    config = {"seeds": [1, 2], "matrices": 1, "prune_model_above": 1.1, "search_cap": 1, "pass_tolerance": 1e-4}
+    log = logging.getLogger("test_p3u1")
+    with ThreadPoolExecutor(1) as pool:
+        out = ns.Search(case, config, ns.Jobs(pool, {}, log), log).run()
+
+    check = out["check"]
+    assert out["found"] is None and out["trail"] == []
+    assert check["n"] == 35 and all(r["lps"] == 2 for r in check["routings"])
+    assert check["one_to_one"] == any(r["r_feasible"]["max"] <= 1 + 1e-4 for r in check["routings"])
