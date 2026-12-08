@@ -331,3 +331,13 @@ Checked on 2026-12-09. "Crossref" is `api.crossref.org/works/<doi>`, which retur
 | ietfbench2026 | authors, -01 dated 21 April 2026 | IETF datatracker page and bibtex for -01, and the -01 text header. The draft has since been replaced by draft-calabria-bpm-ai-fabric-training-bench |
 
 Not verified, so left out: the NANOG 98 talk date within October (nanog.org blocked); publisher addresses, which `ACM-Reference-Format` warns about for 13 proceedings entries; a venue for harsh2018, acos2026, mox2026, mose2026, cohen2025routing, ue2025overview and cupdlpc2023, which have arXiv records only.
+
+## P3-U6 (smallest-p weighted split), added 2026-12-09
+
+| Claim | Section | Source |
+|---|---|---|
+| Smallest 1:1 p is 4 (worst LP r 0.991); p = 3 fails at 1.007; same 232 ToRs, d = 46, h = 4 | §8 | phase3/notes/u6.md; scripts/gate_units/p3u6.py P0 |
+| n/2d^2 = 0.055, one waypoint level; p changes pointing for about 8 of 231 nodes per destination | §8 | .audit/p3u6.tsv 2026-12-08T19:02:52Z explain row; phase3/notes/u6.md |
+| Oracle/tree 0.99, 0.92, 1.23; REPS/tree 1.33, 1.46, 3.23 (p = d: 0.98, 0.92, 1.22; 1.38, 1.47, 3.28) | §8 | phase3/notes/u6.md result table |
+| Permutation even spray 7.27 to 5.12, traced to the slowest pair; mean rate, max-min and split r unchanged | §8 | phase3/notes/u6.md |
+| Verdict WEIGHTS NEEDED unchanged; ring REPS/tree 1.33 is the closest cell to 1.30; 13 of 15 RNG cells within 5%, exceptions permutation oblivious (0.704) and agnostic (58.7 vs 51.4) | §8, §9 | scripts/gate_units/p3u6.py rule rows |
