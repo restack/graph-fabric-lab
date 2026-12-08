@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="524" viewBox="0 0 960 524" role="img" aria-labelledby="title desc">
+  <title id="title">Inside one ShuffleBox</title>
+  <desc id="desc">One ShuffleBox has 32 r-ports of 4 fiber pairs and 4 c-ports of 32 fiber pairs. Lane j of r-port i runs to c-port j, so r-port 0's four lanes reach four different c-ports. A c-port ShuffleBack bridges slots 2k and 2k+1: under xor wiring c-port j pairs r-ports that differ in bit j (c0 0-1, c1 0-2, c2 0-4, c3 0-8); under transpose every c-port pairs 0-1, 2-3, so two ShuffleBacked c-ports in one box join the same routers twice. An r-port ShuffleBack bridges lanes 2k and 2k+1.</desc>
+  <style>
+    /* Dark face by default; the light face re-points the same names. */
+    svg {
+      --bg: #101218; --panel: #15171f; --panel-raised: #1c1f29; --ink-strong: #f3f4f8; --ink: #e6e8ef;
+      --ink-muted: #9fa6b8; --line: #303545; --edge: #626a80; --accent: #b2e879; --accent-ground: #1f3316;
+      --info: #70c5d0; --warning: #ecc35f; --danger: #f2867a;
+    }
+    @media (prefers-color-scheme: light) {
+      svg {
+        --bg: #f6f7fa; --panel: #ffffff; --panel-raised: #f3f4f8; --ink-strong: #0c0d12; --ink: #15171f;
+        --ink-muted: #5a6175; --line: #d9dce5; --edge: #7b8296; --accent: #257a0c; --accent-ground: #ecfadc;
+        --info: #2b7f8a; --warning: #8a5a00; --danger: #b9473b;
+      }
+    }
+    text { font-family: 'DM Sans', Pretendard, 'Noto Sans CJK KR', 'Noto Sans KR', Arial, sans-serif; }
+    .bg { fill: var(--bg); }
+    .node { fill: var(--panel); stroke: var(--edge); stroke-width: 1; }
+    .group { fill: var(--panel-raised); stroke: var(--line); stroke-width: 1; }
+    .frame { fill: none; stroke: var(--line); stroke-width: 1; }
+    .node-selected { fill: var(--accent-ground); stroke: var(--accent); stroke-width: 1.5; }
+    .node-danger { fill: none; stroke: var(--danger); stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .label { fill: var(--ink); font-size: 17px; font-weight: 600; text-anchor: middle; }
+    .label-start { fill: var(--ink); font-size: 17px; font-weight: 600; }
+    .label-selected { fill: var(--accent); font-size: 17px; font-weight: 600; text-anchor: middle; }
+    .strong { fill: var(--ink-strong); font-size: 17px; font-weight: 600; }
+    .note { fill: var(--ink-muted); font-size: 15px; text-anchor: middle; }
+    .note-start { fill: var(--ink-muted); font-size: 15px; }
+    .note-end { fill: var(--ink-muted); font-size: 15px; text-anchor: end; }
+    .ink-start { fill: var(--ink); font-size: 15px; }
+    .accent-text { fill: var(--accent); font-size: 15px; font-weight: 600; }
+    .info-text { fill: var(--info); font-size: 15px; font-weight: 600; }
+    .danger-text { fill: var(--danger); font-size: 15px; font-weight: 600; }
+    .warning-text { fill: var(--warning); font-size: 15px; font-weight: 600; }
+    .mono { font-family: 'IBM Plex Mono', 'Courier New', monospace; }
+    .link { fill: none; stroke: var(--edge); stroke-width: 1.5; marker-end: url(#arrow); }
+    .wire { fill: none; stroke: var(--edge); stroke-width: 1.2; }
+    .wire-faint { fill: none; stroke: var(--line); stroke-width: 1; }
+    .wire-accent { fill: none; stroke: var(--accent); stroke-width: 2; }
+    .wire-info { fill: none; stroke: var(--info); stroke-width: 1.5; }
+    .wire-danger { fill: none; stroke: var(--danger); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .link-accent { fill: none; stroke: var(--accent); stroke-width: 2; marker-end: url(#arrow-accent); }
+    .link-info { fill: none; stroke: var(--info); stroke-width: 1.5; stroke-dasharray: 5 4; marker-end: url(#arrow-info); }
+    .head { fill: var(--edge); }
+    .head-accent { fill: var(--accent); }
+    .head-info { fill: var(--info); }
+    .dot { fill: var(--panel); stroke: var(--edge); stroke-width: 1.2; }
+    .dot-accent { fill: var(--accent-ground); stroke: var(--accent); stroke-width: 1.5; }
+    .dot-info { fill: var(--panel); stroke: var(--info); stroke-width: 1.5; }
+    .ring { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head" d="M0 0 L10 5 L0 10 Z"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-accent" d="M0 0 L10 5 L0 10 Z"/>
+    </marker>
+    <marker id="arrow-info" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-info" d="M0 0 L10 5 L0 10 Z"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="960" height="524"/>
+  <text class="note-start" x="20" y="26">ShuffleBox 하나: r-port d_r = 32개 × FP f_r = 4, c-port d_c = 4개 × FP f_c = 32</text>
+  <path class="wire-faint" d="M140 128 C 280 128, 290 95, 430 95"/>
+  <path class="wire-faint" d="M140 136 C 280 136, 290 191, 430 191"/>
+  <path class="wire-faint" d="M140 144 C 280 144, 290 287, 430 287"/>
+  <path class="wire-faint" d="M140 152 C 280 152, 290 383, 430 383"/>
+  <path class="wire-faint" d="M140 174 C 280 174, 290 104, 430 104"/>
+  <path class="wire-faint" d="M140 182 C 280 182, 290 200, 430 200"/>
+  <path class="wire-faint" d="M140 190 C 280 190, 290 296, 430 296"/>
+  <path class="wire-faint" d="M140 198 C 280 198, 290 392, 430 392"/>
+  <path class="wire-faint" d="M140 220 C 280 220, 290 113, 430 113"/>
+  <path class="wire-faint" d="M140 228 C 280 228, 290 209, 430 209"/>
+  <path class="wire-faint" d="M140 236 C 280 236, 290 305, 430 305"/>
+  <path class="wire-faint" d="M140 244 C 280 244, 290 401, 430 401"/>
+  <path class="wire-faint" d="M140 266 C 280 266, 290 122, 430 122"/>
+  <path class="wire-faint" d="M140 274 C 280 274, 290 218, 430 218"/>
+  <path class="wire-faint" d="M140 282 C 280 282, 290 314, 430 314"/>
+  <path class="wire-faint" d="M140 290 C 280 290, 290 410, 430 410"/>
+  <path class="wire-faint" d="M140 312 C 280 312, 290 131, 430 131"/>
+  <path class="wire-faint" d="M140 320 C 280 320, 290 227, 430 227"/>
+  <path class="wire-faint" d="M140 328 C 280 328, 290 323, 430 323"/>
+  <path class="wire-faint" d="M140 336 C 280 336, 290 419, 430 419"/>
+  <path class="wire-faint" d="M140 358 C 280 358, 290 140, 430 140"/>
+  <path class="wire-faint" d="M140 366 C 280 366, 290 236, 430 236"/>
+  <path class="wire-faint" d="M140 374 C 280 374, 290 332, 430 332"/>
+  <path class="wire-faint" d="M140 382 C 280 382, 290 428, 430 428"/>
+  <path class="wire-faint" d="M140 404 C 280 404, 290 149, 430 149"/>
+  <path class="wire-faint" d="M140 412 C 280 412, 290 245, 430 245"/>
+  <path class="wire-faint" d="M140 420 C 280 420, 290 341, 430 341"/>
+  <path class="wire-faint" d="M140 428 C 280 428, 290 437, 430 437"/>
+  <path class="wire-accent" d="M140 82 C 280 82, 290 86, 430 86"/>
+  <path class="wire-accent" d="M140 90 C 280 90, 290 182, 430 182"/>
+  <path class="wire-accent" d="M140 98 C 280 98, 290 278, 430 278"/>
+  <path class="wire-accent" d="M140 106 C 280 106, 290 374, 430 374"/>
+  <rect class="node-selected" x="40" y="76" width="86" height="36" rx="3"/>
+  <text class="label-selected mono" x="83.0" y="100" style="font-size:15px">r0</text>
+  <line class="wire" x1="126" y1="82" x2="140" y2="82"/>
+  <line class="wire" x1="126" y1="90" x2="140" y2="90"/>
+  <line class="wire" x1="126" y1="98" x2="140" y2="98"/>
+  <line class="wire" x1="126" y1="106" x2="140" y2="106"/>
+  <rect class="node" x="40" y="122" width="86" height="36" rx="3"/>
+  <text class="label mono" x="83.0" y="146" style="font-size:15px">r1</text>
+  <line class="wire" x1="126" y1="128" x2="140" y2="128"/>
+  <line class="wire" x1="126" y1="136" x2="140" y2="136"/>
+  <line class="wire" x1="126" y1="144" x2="140" y2="144"/>
+  <line class="wire" x1="126" y1="152" x2="140" y2="152"/>
+  <rect class="node" x="40" y="168" width="86" height="36" rx="3"/>
+  <text class="label mono" x="83.0" y="192" style="font-size:15px">r2</text>
+  <line class="wire" x1="126" y1="174" x2="140" y2="174"/>
+  <line class="wire" x1="126" y1="182" x2="140" y2="182"/>
+  <line class="wire" x1="126" y1="190" x2="140" y2="190"/>
+  <line class="wire" x1="126" y1="198" x2="140" y2="198"/>
+  <rect class="node" x="40" y="214" width="86" height="36" rx="3"/>
+  <text class="label mono" x="83.0" y="238" style="font-size:15px">r3</text>
+  <line class="wire" x1="126" y1="220" x2="140" y2="220"/>
+  <line class="wire" x1="126" y1="228" x2="140" y2="228"/>
+  <line class="wire" x1="126" y1="236" x2="140" y2="236"/>
+  <line class="wire" x1="126" y1="244" x2="140" y2="244"/>
+  <rect class="node" x="40" y="260" width="86" height="36" rx="3"/>
+  <text class="label mono" x="83.0" y="284" style="font-size:15px">r4</text>
+  <line class="wire" x1="126" y1="266" x2="140" y2="266"/>
+  <line class="wire" x1="126" y1="274" x2="140" y2="274"/>
+  <line class="wire" x1="126" y1="282" x2="140" y2="282"/>
+  <line class="wire" x1="126" y1="290" x2="140" y2="290"/>
+  <rect class="node" x="40" y="306" width="86" height="36" rx="3"/>
+  <text class="label mono" x="83.0" y="330" style="font-size:15px">r5</text>
+  <line class="wire" x1="126" y1="312" x2="140" y2="312"/>
+  <line class="wire" x1="126" y1="320" x2="140" y2="320"/>
+  <line class="wire" x1="126" y1="328" x2="140" y2="328"/>
+  <line class="wire" x1="126" y1="336" x2="140" y2="336"/>
+  <rect class="node" x="40" y="352" width="86" height="36" rx="3"/>
+  <text class="label mono" x="83.0" y="376" style="font-size:15px">r6</text>
+  <line class="wire" x1="126" y1="358" x2="140" y2="358"/>
+  <line class="wire" x1="126" y1="366" x2="140" y2="366"/>
+  <line class="wire" x1="126" y1="374" x2="140" y2="374"/>
+  <line class="wire" x1="126" y1="382" x2="140" y2="382"/>
+  <rect class="node" x="40" y="398" width="86" height="36" rx="3"/>
+  <text class="label mono" x="83.0" y="422" style="font-size:15px">r7</text>
+  <line class="wire" x1="126" y1="404" x2="140" y2="404"/>
+  <line class="wire" x1="126" y1="412" x2="140" y2="412"/>
+  <line class="wire" x1="126" y1="420" x2="140" y2="420"/>
+  <line class="wire" x1="126" y1="428" x2="140" y2="428"/>
+  <text class="note" x="83.0" y="464">⋮ r31까지</text>
+  <text class="note-start" x="148" y="464">lane 0–3</text>
+  <rect class="node" x="430" y="76" width="120" height="84" rx="5"/>
+  <text class="label mono" x="490.0" y="112" style="font-size:15px">c0</text>
+  <text class="note" x="490.0" y="136">슬롯 32</text>
+  <rect class="node" x="430" y="172" width="120" height="84" rx="5"/>
+  <text class="label mono" x="490.0" y="208" style="font-size:15px">c1</text>
+  <text class="note" x="490.0" y="232">슬롯 32</text>
+  <rect class="node" x="430" y="268" width="120" height="84" rx="5"/>
+  <text class="label mono" x="490.0" y="304" style="font-size:15px">c2</text>
+  <text class="note" x="490.0" y="328">슬롯 32</text>
+  <rect class="node" x="430" y="364" width="120" height="84" rx="5"/>
+  <text class="label mono" x="490.0" y="400" style="font-size:15px">c3</text>
+  <text class="note" x="490.0" y="424">슬롯 32</text>
+  <text class="accent-text" x="40" y="64">r0의 lane 4개는 c0–c3로 하나씩</text>
+  <text class="note" x="490.0" y="478">c-port 끝: 트렁크</text>
+  <text class="note" x="490.0" y="500">또는 ShuffleBack</text>
+  <text class="label-start" x="610" y="72">c-port ShuffleBack이 잇는 r-port 쌍</text>
+  <text class="note-start" x="610" y="96">슬롯 2k와 2k+1을 잇는다</text>
+  <text class="note-start" x="610" y="134">c-port</text>
+  <text class="note-start mono" x="680" y="134">xor (기본)</text>
+  <text class="note-start mono" x="810" y="134">transpose</text>
+  <line class="wire-faint" x1="610" y1="144" x2="940" y2="144"/>
+  <text class="ink-start mono" x="610" y="168">c0</text>
+  <text class="ink-start mono" x="680" y="168">0–1, 2–3, …</text>
+  <text class="ink-start mono" x="810" y="168">0–1, 2–3, …</text>
+  <line class="wire-faint" x1="610" y1="180" x2="940" y2="180"/>
+  <text class="ink-start mono" x="610" y="204">c1</text>
+  <text class="ink-start mono" x="680" y="204">0–2, 1–3, …</text>
+  <text class="ink-start mono" x="810" y="204">0–1, 2–3, …</text>
+  <line class="wire-faint" x1="610" y1="216" x2="940" y2="216"/>
+  <text class="ink-start mono" x="610" y="240">c2</text>
+  <text class="ink-start mono" x="680" y="240">0–4, 1–5, …</text>
+  <text class="ink-start mono" x="810" y="240">0–1, 2–3, …</text>
+  <line class="wire-faint" x1="610" y1="252" x2="940" y2="252"/>
+  <text class="ink-start mono" x="610" y="276">c3</text>
+  <text class="ink-start mono" x="680" y="276">0–8, 1–9, …</text>
+  <text class="ink-start mono" x="810" y="276">0–1, 2–3, …</text>
+  <line class="wire-faint" x1="610" y1="288" x2="940" y2="288"/>
+  <text class="note-start" x="610" y="332">r-port i의 lane j는 c-port j로 간다.</text>
+  <text class="note-start" x="610" y="356">xor: c-port j는 bit j만 다른 r-port를 잇는다.</text>
+  <text class="note-start" x="610" y="380">transpose: 모든 c-port가 같은 쌍을 잇는다.</text>
+  <text class="note-start" x="610" y="404">한 박스에 ShuffleBack c-port가 둘이면</text>
+  <text class="note-start" x="610" y="428">같은 두 라우터가 두 번 이어진다.</text>
+  <text class="note-start" x="610" y="452">r-port ShuffleBack은 lane 2k와 2k+1을 잇는다.</text>
+</svg>

@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">ShuffleBox fiber path shapes</title>
+  <desc id="desc">The three logical link shapes of paper Figure 6 as the tracer counts connectors (ports visited). (a) Two routers on one box joined by a c-port ShuffleBack: r-port, c-port, r-port, 3 connectors. (b) A trunk between c-ports of two rooms: 4 connectors. (c) A path that enters another room's box, turns at an empty r-port's ShuffleBack and leaves over a second trunk: 7 connectors, the limit. Longer paths are disabled; with no spare r-ports (c) never occurs.</desc>
+  <style>
+    /* Dark face by default; the light face re-points the same names. */
+    svg {
+      --bg: #101218; --panel: #15171f; --panel-raised: #1c1f29; --ink-strong: #f3f4f8; --ink: #e6e8ef;
+      --ink-muted: #9fa6b8; --line: #303545; --edge: #626a80; --accent: #b2e879; --accent-ground: #1f3316;
+      --info: #70c5d0; --warning: #ecc35f; --danger: #f2867a;
+    }
+    @media (prefers-color-scheme: light) {
+      svg {
+        --bg: #f6f7fa; --panel: #ffffff; --panel-raised: #f3f4f8; --ink-strong: #0c0d12; --ink: #15171f;
+        --ink-muted: #5a6175; --line: #d9dce5; --edge: #7b8296; --accent: #257a0c; --accent-ground: #ecfadc;
+        --info: #2b7f8a; --warning: #8a5a00; --danger: #b9473b;
+      }
+    }
+    text { font-family: 'DM Sans', Pretendard, 'Noto Sans CJK KR', 'Noto Sans KR', Arial, sans-serif; }
+    .bg { fill: var(--bg); }
+    .node { fill: var(--panel); stroke: var(--edge); stroke-width: 1; }
+    .group { fill: var(--panel-raised); stroke: var(--line); stroke-width: 1; }
+    .frame { fill: none; stroke: var(--line); stroke-width: 1; }
+    .node-selected { fill: var(--accent-ground); stroke: var(--accent); stroke-width: 1.5; }
+    .node-danger { fill: none; stroke: var(--danger); stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .label { fill: var(--ink); font-size: 17px; font-weight: 600; text-anchor: middle; }
+    .label-start { fill: var(--ink); font-size: 17px; font-weight: 600; }
+    .label-selected { fill: var(--accent); font-size: 17px; font-weight: 600; text-anchor: middle; }
+    .strong { fill: var(--ink-strong); font-size: 17px; font-weight: 600; }
+    .note { fill: var(--ink-muted); font-size: 15px; text-anchor: middle; }
+    .note-start { fill: var(--ink-muted); font-size: 15px; }
+    .note-end { fill: var(--ink-muted); font-size: 15px; text-anchor: end; }
+    .ink-start { fill: var(--ink); font-size: 15px; }
+    .accent-text { fill: var(--accent); font-size: 15px; font-weight: 600; }
+    .info-text { fill: var(--info); font-size: 15px; font-weight: 600; }
+    .danger-text { fill: var(--danger); font-size: 15px; font-weight: 600; }
+    .warning-text { fill: var(--warning); font-size: 15px; font-weight: 600; }
+    .mono { font-family: 'IBM Plex Mono', 'Courier New', monospace; }
+    .link { fill: none; stroke: var(--edge); stroke-width: 1.5; marker-end: url(#arrow); }
+    .wire { fill: none; stroke: var(--edge); stroke-width: 1.2; }
+    .wire-faint { fill: none; stroke: var(--line); stroke-width: 1; }
+    .wire-accent { fill: none; stroke: var(--accent); stroke-width: 2; }
+    .wire-info { fill: none; stroke: var(--info); stroke-width: 1.5; }
+    .wire-danger { fill: none; stroke: var(--danger); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .link-accent { fill: none; stroke: var(--accent); stroke-width: 2; marker-end: url(#arrow-accent); }
+    .link-info { fill: none; stroke: var(--info); stroke-width: 1.5; stroke-dasharray: 5 4; marker-end: url(#arrow-info); }
+    .head { fill: var(--edge); }
+    .head-accent { fill: var(--accent); }
+    .head-info { fill: var(--info); }
+    .dot { fill: var(--panel); stroke: var(--edge); stroke-width: 1.2; }
+    .dot-accent { fill: var(--accent-ground); stroke: var(--accent); stroke-width: 1.5; }
+    .dot-info { fill: var(--panel); stroke: var(--info); stroke-width: 1.5; }
+    .ring { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head" d="M0 0 L10 5 L0 10 Z"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-accent" d="M0 0 L10 5 L0 10 Z"/>
+    </marker>
+    <marker id="arrow-info" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-info" d="M0 0 L10 5 L0 10 Z"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="960" height="540"/>
+  <text class="label-start" x="20" y="60">(a) 같은 박스, c-port ShuffleBack: 커넥터 3</text>
+  <rect class="group" x="106.0" y="85.0" width="308.0" height="90" rx="5"/>
+  <text class="note" x="260.0" y="168.0">박스 1, 방 X</text>
+  <line class="wire" x1="94.0" y1="112" x2="114.0" y2="112"/>
+  <line class="wire" x1="198.0" y1="112" x2="218.0" y2="112"/>
+  <line class="wire" x1="302.0" y1="112" x2="322.0" y2="112"/>
+  <line class="wire" x1="406.0" y1="112" x2="426.0" y2="112"/>
+  <rect class="node" x="10.0" y="93.0" width="84" height="38" rx="19"/>
+  <text class="label" x="52" y="118" style="font-size:15px">ToR A</text>
+  <rect class="node" x="114.0" y="93.0" width="84" height="38" rx="3"/>
+  <text class="label mono" x="156" y="117" style="font-size:15px">r-port</text>
+  <text class="note mono" x="156" y="85.0">1</text>
+  <rect class="node" x="218.0" y="93.0" width="84" height="38" rx="3"/>
+  <text class="label mono" x="260" y="117" style="font-size:15px">c-port</text>
+  <text class="note mono" x="260" y="85.0">2</text>
+  <path class="wire" d="M250 131.0 C 250 149.0, 270 149.0, 270 131.0"/>
+  <rect class="node" x="322.0" y="93.0" width="84" height="38" rx="3"/>
+  <text class="label mono" x="364" y="117" style="font-size:15px">r-port</text>
+  <text class="note mono" x="364" y="85.0">3</text>
+  <rect class="node" x="426.0" y="93.0" width="84" height="38" rx="19"/>
+  <text class="label" x="468" y="118" style="font-size:15px">ToR B</text>
+  <text class="label-start" x="20" y="224">(b) 트렁크로 이어진 c-port: 커넥터 4</text>
+  <rect class="group" x="106.0" y="249.0" width="204.0" height="90" rx="5"/>
+  <text class="note" x="208.0" y="332.0">박스 1, 방 X</text>
+  <rect class="group" x="314.0" y="249.0" width="204.0" height="90" rx="5"/>
+  <text class="note" x="416.0" y="332.0">박스 2, 방 Y</text>
+  <line class="wire" x1="94.0" y1="276" x2="114.0" y2="276"/>
+  <line class="wire" x1="198.0" y1="276" x2="218.0" y2="276"/>
+  <line class="wire-info" x1="302.0" y1="276" x2="322.0" y2="276"/>
+  <line class="wire-info" x1="302.0" y1="280" x2="322.0" y2="280"/>
+  <line class="wire" x1="406.0" y1="276" x2="426.0" y2="276"/>
+  <line class="wire" x1="510.0" y1="276" x2="530.0" y2="276"/>
+  <rect class="node" x="10.0" y="257.0" width="84" height="38" rx="19"/>
+  <text class="label" x="52" y="282" style="font-size:15px">ToR A</text>
+  <rect class="node" x="114.0" y="257.0" width="84" height="38" rx="3"/>
+  <text class="label mono" x="156" y="281" style="font-size:15px">r-port</text>
+  <text class="note mono" x="156" y="249.0">1</text>
+  <rect class="node" x="218.0" y="257.0" width="84" height="38" rx="3"/>
+  <text class="label mono" x="260" y="281" style="font-size:15px">c-port</text>
+  <text class="note mono" x="260" y="249.0">2</text>
+  <rect class="node" x="322.0" y="257.0" width="84" height="38" rx="3"/>
+  <text class="label mono" x="364" y="281" style="font-size:15px">c-port</text>
+  <text class="note mono" x="364" y="249.0">3</text>
+  <rect class="node" x="426.0" y="257.0" width="84" height="38" rx="3"/>
+  <text class="label mono" x="468" y="281" style="font-size:15px">r-port</text>
+  <text class="note mono" x="468" y="249.0">4</text>
+  <rect class="node" x="530.0" y="257.0" width="84" height="38" rx="19"/>
+  <text class="label" x="572" y="282" style="font-size:15px">ToR B</text>
+  <text class="label-start" x="20" y="388">(c) 다른 방의 빈 r-port에서 되돌아옴: 커넥터 7</text>
+  <rect class="group" x="106.0" y="413.0" width="204.0" height="90" rx="5"/>
+  <text class="note" x="208.0" y="496.0">박스 1, 방 X</text>
+  <rect class="group" x="314.0" y="413.0" width="308.0" height="90" rx="5"/>
+  <text class="note" x="468.0" y="496.0">박스 2, 방 Y</text>
+  <rect class="group" x="626.0" y="413.0" width="204.0" height="90" rx="5"/>
+  <text class="note" x="728.0" y="496.0">박스 3, 방 Z</text>
+  <line class="wire" x1="94.0" y1="440" x2="114.0" y2="440"/>
+  <line class="wire" x1="198.0" y1="440" x2="218.0" y2="440"/>
+  <line class="wire-info" x1="302.0" y1="440" x2="322.0" y2="440"/>
+  <line class="wire-info" x1="302.0" y1="444" x2="322.0" y2="444"/>
+  <line class="wire" x1="406.0" y1="440" x2="426.0" y2="440"/>
+  <line class="wire" x1="510.0" y1="440" x2="530.0" y2="440"/>
+  <line class="wire-info" x1="614.0" y1="440" x2="634.0" y2="440"/>
+  <line class="wire-info" x1="614.0" y1="444" x2="634.0" y2="444"/>
+  <line class="wire" x1="718.0" y1="440" x2="738.0" y2="440"/>
+  <line class="wire" x1="822.0" y1="440" x2="842.0" y2="440"/>
+  <rect class="node" x="10.0" y="421.0" width="84" height="38" rx="19"/>
+  <text class="label" x="52" y="446" style="font-size:15px">ToR A</text>
+  <rect class="node" x="114.0" y="421.0" width="84" height="38" rx="3"/>
+  <text class="label mono" x="156" y="445" style="font-size:15px">r-port</text>
+  <text class="note mono" x="156" y="413.0">1</text>
+  <rect class="node" x="218.0" y="421.0" width="84" height="38" rx="3"/>
+  <text class="label mono" x="260" y="445" style="font-size:15px">c-port</text>
+  <text class="note mono" x="260" y="413.0">2</text>
+  <rect class="node" x="322.0" y="421.0" width="84" height="38" rx="3"/>
+  <text class="label mono" x="364" y="445" style="font-size:15px">c-port</text>
+  <text class="note mono" x="364" y="413.0">3</text>
+  <rect class="node" x="426.0" y="421.0" width="84" height="38" rx="3"/>
+  <text class="label mono" x="468" y="445" style="font-size:15px">r-port</text>
+  <text class="note mono" x="468" y="413.0">4</text>
+  <path class="wire" d="M458 459.0 C 458 477.0, 478 477.0, 478 459.0"/>
+  <rect class="node" x="530.0" y="421.0" width="84" height="38" rx="3"/>
+  <text class="label mono" x="572" y="445" style="font-size:15px">c-port</text>
+  <text class="note mono" x="572" y="413.0">5</text>
+  <rect class="node" x="634.0" y="421.0" width="84" height="38" rx="3"/>
+  <text class="label mono" x="676" y="445" style="font-size:15px">c-port</text>
+  <text class="note mono" x="676" y="413.0">6</text>
+  <rect class="node" x="738.0" y="421.0" width="84" height="38" rx="3"/>
+  <text class="label mono" x="780" y="445" style="font-size:15px">r-port</text>
+  <text class="note mono" x="780" y="413.0">7</text>
+  <rect class="node" x="842.0" y="421.0" width="84" height="38" rx="19"/>
+  <text class="label" x="884" y="446" style="font-size:15px">ToR B</text>
+  <text class="note-end" x="940" y="60">숫자 = 지나간 포트 수</text>
+  <text class="note-end" x="940" y="84">이중선 = 트렁크</text>
+  <text class="note-end" x="940" y="108">반원 = ShuffleBack</text>
+  <text class="accent-text" x="20" y="532">7을 넘는 경로는 꺼진다(TOO_LONG). 여유 r-port가 없으면(spare 0) (c)는 생기지 않는다.</text>
+</svg>

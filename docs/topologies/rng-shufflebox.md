@@ -1,0 +1,123 @@
+# RNG: ShuffleBox 그래프
+
+논문 §6의 물리 배선을 그대로 짓고, 광섬유 경로를 하나씩 따라가 라우터 그래프를 얻는다. 무작위성은 ToR uplink가 꽂히는 r-port와 패널 사이 트렁크 두 곳에서만 나온다. 방, 패널, 박스, 포트가 실제로 있으므로 상관 장애와 증설을 이 그래프에서만 잴 수 있다.
+
+- 코드: [`src/rnglab/shufflebox.py`](../../src/rnglab/shufflebox.py)(`build_plant`, `trace`, `generate`, `lost_links`, `audit`), 증설은 [`src/rnglab/expansion.py`](../../src/rnglab/expansion.py)
+- 라우팅: [Spraypoint](../routing/spraypoint.md)
+- 같은 자리의 다른 생성기: [random regular](rng-random-regular.md), [configuration model](rng-configuration-model.md). 목록은 [README](README.md)
+- 코드 동작을 설명하는 문장의 근거는 위에 링크한 소스 파일이다. 논문, 측정, 추론에는 태그를 단다.
+
+## 구조
+
+![ShuffleBox 하나의 r-port, c-port, 내부 배선과 ShuffleBack 쌍](figures/shufflebox-box.svg)
+
+- ShuffleBox는 전원이 없는 수동 광학 장치다. r-port d_r개(FP f_r개씩)와 c-port d_c개(FP f_c개씩)가 있고 d_r·f_r = d_c·f_c다. 채택값은 d_r = 32, f_r = 4, d_c = 4, f_c = 32다 [논문 §6, Figure 4, p.5–6].
+- 내부는 full bipartite다. r-port의 FP 4개는 서로 다른 c-port 4개로 가고, c-port의 FP 32개는 서로 다른 r-port 32개에서 온다 [논문 §6, p.6]. 코드는 r-port i의 lane j를 c-port j로 잇는다.
+- f_r = 4는 400G 포트의 breakout lane 수다. 라우터 uplink 하나가 lane 하나이고 FP 하나다 [논문 §4 p.3, §6 p.6]. 코드는 라우터의 400G 포트 하나를 r-port 하나로 보고, 라우터마다 d/4개의 r-port를 쓴다 [추론, `phase1/notes/u7.md` 3절 선택 4].
+- 방마다 shuffle panel이 하나 있다. 패널은 ShuffleBox의 줄이다. 라우터 uplink는 자기 방 패널의 무작위 r-port에 꽂는다 [논문 §6, p.6].
+- 다른 방 패널의 c-port끼리 트렁크로 잇는다. 패널마다 약 (R − 1)·C·d_c/R개를 다른 패널에 잇고 나머지 c-port에는 ShuffleBack을 꽂는다 [논문 §6, p.6]. 편향 배선은 패널 쌍마다 α·(1/R)·C·d_c개를 잇고 기본은 α = 1이다 [논문 부록 B, p.18].
+- ShuffleBack은 FP1–FP2, FP3–FP4처럼 짝을 잇는다 [논문 §6, p.6]. c-port ShuffleBack은 같은 박스의 두 r-port를 다리 놓고, r-port ShuffleBack은 다른 방에서 들어온 경로를 되돌려 보낸다 [논문 §6, Figure 6, p.6].
+- 같은 §6의 "Resulting graphs" 문단은 "deterministic router-to-ShuffleBox connections"라고 써서 무작위 r-port 배정과 충돌한다. 생성기는 무작위 r-port를 따른다 [논문 §6, p.6–7] [추론].
+
+![방 세 개의 패널, ToR uplink, 트렁크와 장애 단위](figures/shufflebox-plant.svg)
+
+## 코드가 만드는 법
+
+생성기는 물리 배선(`Plant`)과 논리 그래프를 나눈다. `build_plant`가 배선을 무작위로 만들고, `trace`가 FP 경로를 하나씩 따라가 `Topology`를 만든다. `generate`는 둘을 차례로 부르고, `graphs.make("shufflebox", n, d, seed, **kwargs)`가 `generate`를 부른다.
+
+| 인자 | 기본값 | 뜻 |
+|---|---|---|
+| `n`, `d`, `seed` | 없음 | 라우터 수, 라우터당 uplink(FP) 수, 난수 seed. d는 f_r = 4의 배수여야 한다 |
+| `rooms` | 10 | 방 수 R. 방 크기는 n/R이고 차이는 1 이하다 |
+| `alpha` | 1.0 | 트렁크 배율. 0.5가 부록 B의 편향 배선이다 |
+| `spare` | 0.0 | 패널의 여유 r-port 비율. 패널은 ceil(방의 uplink × (1 + spare) / 32)개 박스다 |
+| `wiring` | `"xor"` | c-port 슬롯 순서. `"xor"` 또는 `"transpose"` |
+| `max_connectors` | 7 | 이보다 긴 경로는 끈다 [논문 §6, p.6] |
+| `keep_parallel` | False | 같은 두 라우터 사이 두 번째 경로부터를 링크로 둘지(True) 쉬게 할지(False) |
+
+- **트렁크 수**: 패널 쌍 (a, b)마다 round(α·c_a·c_b / Σc)개다. c는 패널의 c-port 수다. 같은 크기 패널이면 α·C·d_c/R이다. 합이 패널의 c-port 수를 넘으면 오류를 낸다. 트렁크는 슬롯 s를 슬롯 s에 잇는다.
+- **경로 추적**: 경로는 라우터 lane에서 시작해 r-port → c-port → (트렁크 → c-port) → r-port로 가고, 만나는 ShuffleBack마다 돌아 다른 라우터 lane에서 끝난다. c-port ShuffleBack은 슬롯 s를 s^1로, r-port ShuffleBack은 lane j를 j^1로 돌린다. 커넥터 수는 지나간 포트 수다.
+- **경로 종류**(`FiberPaths.kind`): `LINK`(링크 하나), `PARALLEL`(같은 두 라우터의 두 번째 경로, 쉰다), `SELF_LOOP`(자기 라우터로 돌아옴, 쉰다), `TOO_LONG`(커넥터 초과, 쉰다). 경로 수는 n·d/2다. `keep_parallel=True`면 `PARALLEL`이 없어지고 모두 `LINK`가 되어 arc의 `arc_capacity`가 늘어난다.
+- **용량**: `capacity`는 `from_edges` 기본값인 라우터의 링크 수다. P2-U2는 서버 포트 수 64로 바꿔 쓴다(`server_links: 64`).
+- **`meta`**: `generator`, `n`, `d`, `seed`, `rooms`, `alpha`, `spare`, `wiring`, `d_r`, `f_r`, `d_c`, `f_c`에 더해 `plant`(Plant), `paths`(FiberPaths), `max_connectors`, `keep_parallel`.
+- **검증**: `audit(topo)`가 plant와 추적 결과를 다시 센다. 위반 항목 10개(c-port full bipartite, 라우터당 r-port 수, 방 밖 r-port, 트렁크 대칭, 방 안 트렁크, 한도 초과 경로, lane마다 경로 하나, arc와 경로의 라우터, 링크 수, 차수 = d − 쉬는 lane)가 모두 0이어야 한다.
+
+### 경로의 세 모양
+
+![Figure 6의 세 경로 모양과 커넥터 수 3, 4, 7](figures/shufflebox-paths.svg)
+
+논리 링크의 모양은 (a) 같은 박스의 c-port ShuffleBack, (b) 트렁크로 이어진 c-port, (c) 다른 방에서 ShuffleBack된 r-port 세 가지다 [논문 §6, Figure 6, p.6]. 커넥터를 지나간 포트 수로 세면 3, 4, 7이다. 라우터 쪽 커넥터까지 세면 (c)가 9가 되어 꺼지는데, 논문은 (c)를 유효한 연결로 보이므로 그 해석은 버렸다 [추론, `phase1/notes/u7.md` 3절 선택 7].
+
+### c-port 슬롯 순서
+
+Figure 4는 r-port마다 c-port 4개로 선을 그릴 뿐 슬롯 순서를 그리지 않는다 [논문 Figure 4, p.5]. 두 해석을 둔다.
+
+- `xor`(기본): c-port j의 슬롯 2k와 2k+1이 j번째 비트만 다른 r-port 둘이다. c-port마다 ShuffleBack 짝이 겹치지 않는다.
+- `transpose`: 모든 c-port에서 슬롯 s가 r-port s다. 한 박스에 ShuffleBack된 c-port가 둘이면 같은 두 라우터가 두 번 이어진다. 논문은 d_c = f_r로 정한 이유를 "r-port의 FP가 서로 다른 곳에 닿도록"이라고 쓴다. `transpose`는 이 의도를 어긴다 [논문 §6, p.6] [추론].
+
+## 실험에 쓰인 설계
+
+| 이름 | n | d | 방 × ToR | 패널 박스 | 방 쌍 트렁크 | 옵션 | 라우팅 | 쓰인 곳 |
+|---|---|---|---|---|---|---|---|---|
+| L | 1000 | 64 | 10 × 100 | 50 | 20 | `xor`, 여유 0 | Spraypoint p = 4, 16 | U7 비교 (`experiments/u7-shufflebox.yaml`) |
+| L-transpose | 1000 | 64 | 10 × 100 | 50 | 20 | `transpose` | p = 4, 16 | U7 |
+| L-spare25 | 1000 | 64 | 10 × 100 | 63 | 25 | `spare` 0.25 | p = 4, 16 | U7. 7커넥터 한도가 실제로 작동한다 |
+| L-alpha05 | 1000 | 64 | 10 × 100 | 50 | 10 | `alpha` 0.5 | p = 4, 16 | U7 편향 배선 |
+| S2 | 256 | 16 | 4 × 64 | 8 | 8 | `xor` | p = 4, 16 | U7 |
+| S2-transpose | 256 | 16 | 4 × 64 | 8 | 8 | `transpose` | p = 4, 16 | U7 |
+| L-p16, L-p2 | 1000 | 64 | 10 × 100 | 50 | 20 | 기본값 | p = 16, 2 | U7 Figure 7 (`experiments/u7-path-length.yaml`) |
+| P2-U2 | 960 | 64 | 10 × 96 | 48 (모두 480) | 19 (모두 855) | `xor`, `keep_parallel` | p = 13, h = 2 | 상관 장애 (`experiments/p2u2-correlated-failures.yaml`) |
+| P2-U2 smoke | 96 | 16 | 4 × 24 | 3 | 3 | `keep_parallel` | p = 4, h = 2 | 코드 확인용, 결과 아님 |
+| P2-U3 증설 | 100–500 | 64 | 방 1–5 × 100 | 50 | 비례 | `transpose` + `lane_pair`(주), `xor`·`port`(민감도) | p = 4, h = 2 | Figure 15–18 (`experiments/p2u3-curves.yaml`, `p2u3-lp.yaml`) |
+
+- P2-U2 seed 1 그래프는 링크 30,685개, 병렬 링크가 둘 이상인 arc 960개, 자기 루프 35개다. 링크 수 평균 63.93, 서로 다른 이웃 평균 61.88이다 [측정, 이 페이지 작성 때 `generate(960, 64, 1, keep_parallel=True)`, `phase2/notes/u2.md` 1절].
+- P2-U3의 증설은 `generate`를 부르지 않는다. `expansion.py`가 패널 도착과 랙 도착 사건마다 `Plant`를 직접 고치고 `trace(keep_parallel=True)`를 다시 부른다. 방 1은 30% 크기의 1단계로 나누는 변형이 있다 [추론, `phase2/notes/u3.md` 1–2절].
+
+## 측정한 성질
+
+L(n = 1000, d = 64), seed 3개의 평균 [최소, 최대]다 [측정, `phase1/notes/u7.md` 5절].
+
+| 지표 | ShuffleBox `xor` | random regular |
+|---|---|---|
+| 평균 차수 | 61.97 [61.94, 62.02], 최소 56 | 64 |
+| 쉬는 경로/seed | 병렬 984, 자기 루프 31 | 0 |
+| 스펙트럴 갭 | 46.88 [46.86, 46.91] | 48.62 [48.49, 48.71] |
+| λ / 2√(d̄ − 1) | 0.968 | 0.969 |
+| 지름, 평균 거리 | 3, 1.955 | 3, 1.948 |
+| p = 4 WP0/WP1/IR/OR | 62.0 / 247.9 / 689.1 / 0 | 64 / 256 / 679 / 0 |
+| Figure 7 p = 16 CDF(3) | 0.9253 (논문 0.925) | 0.9380 |
+
+![n = 1000, d = 64에서 configuration model과 ShuffleBox 두 배선의 차수 분포](figures/degree-histogram.svg)
+
+- 논문은 ShuffleBox 그래프의 스펙트럴 갭이 제약 없는 랜덤 그래프와 같다고 쓴다 [논문 §6, p.7]. 차수로 나눈 비율은 0.968 대 0.969로 같고, 갭 자체는 평균 차수 차이만큼 3.6% 작다 [측정, 추론].
+- 여유가 없으면 r-port ShuffleBack이 없어서 (c) 모양이 생기지 않고 켜진 경로의 커넥터는 최대 4개다. `spare` 0.25에서는 r-port의 20.6%가 ShuffleBack이고 seed마다 경로 1343개(4.2%)가 7커넥터 한도로 꺼진다 [측정, `phase1/notes/u7.md` 5.1절].
+- α = 0.5는 갭을 48.6에서 29.5로 39% 줄인다. 방 단위로 뭉친 구조가 두 번째 고유벡터를 만든다 [측정, 추론, `phase1/notes/u7.md` 5.3절].
+
+## 알려진 주의점
+
+- **평균 차수가 약 62다.** uplink의 약 3%가 병렬 경로나 자기 루프로 쉰다. `transpose`는 61.17로 더 낮다. 그래서 이 그래프는 d-정규가 아니고, 레벨 크기, 경로 길이, 갭이 모두 이 차이 방향으로 움직인다 [측정, `phase1/notes/u7.md` 5.2절].
+- **패널 하나가 방 하나를 고립시킨다.** 라우터의 r-port가 모두 제 방 패널에 있으므로, 패널이 끊기면 그 방의 ToR 96개가 링크를 모두 잃는다. P2-U2에서 패널 하나가 살아 있는 수요의 19.3%를, 패널 둘이 36.2%를 고립시켰다 [측정, `phase2/notes/u2.md` 4절]. 논문에는 이 단일 장애점을 피하는 배선이 없다 [추론].
+- **`keep_parallel`이 장애 손실을 바꾼다.** 기본값(병렬 경로를 합침)에서는 트렁크 하나가 링크 25–32개, r-port 하나가 1–4개를 잃어 손실이 숨는다. `keep_parallel=True`면 끊긴 FP 경로 하나가 정확히 링크 하나이고, ToR 링크 수가 57–64에서 62–64로 오른다 [측정, `phase2/notes/u2.md` 1절].
+- **기본 슬롯 순서가 아직 열려 있다.** 기본값 `xor`는 두 배선을 측정한 뒤 골랐으므로 Figure 7의 0.925 일치는 독립 증거가 아니다 (`decisions.tsv` 2026-12-07T07:53). P2-U3는 Figure 15의 방 1이 선형이려면 `transpose`가 필요함을 보였고, `decisions.tsv` 2026-12-07T23:12 행이 P2-U2 병합 뒤 기본값을 `transpose`로 바꾸기로 했다. main의 코드는 아직 `xor`다. P2-U2는 `xor`로 돌았고, trial 하나를 `transpose`로 다시 풀어 판정이 바뀌지 않음을 확인했다 [측정, `phase2/notes/u2.md` 8절].
+- **ToR 용량의 기본값은 링크 수다.** 장애 실험은 서버 포트 수(d)로 바꿔 써야 random regular, fat-tree와 수요가 같다. P2-U2가 그렇게 했다.
+
+## 지원하는 장애 단위
+
+`lost_links(topo, ports=, boxes=, panels=)`가 물리 단위를 끊기는 링크 목록으로 바꾸고, 그 목록을 `failures.fail(topo, links=..., nodes=...)`에 넘긴다. `topo`는 `trace`가 만든 그래프여야 한다. arc는 min(용량, 끊기지 않은 LINK·PARALLEL 경로 수)를 남긴다.
+
+| 단위 | 호출 | 끊는 것 (P2-U2, `keep_parallel`) |
+|---|---|---|
+| r-port | `ports=[r-port id]` | FP 경로 4개, 링크 4 |
+| 트렁크 | 한쪽 끝 c-port를 `ports=`로 | FP 경로 32개, 링크 32 |
+| ShuffleBox | `boxes=[b]` | 박스의 포트 36개, 링크 78–128 |
+| 패널 | `panels=[방 번호]` | 방의 박스 전부(48), 링크 약 5,805, 방 ToR 96개 고립 |
+| 방 | 패널 링크 + `fail(nodes=방의 라우터)` | 패널과 같은 링크, ToR은 죽은 노드 |
+| ToR | `fail(nodes=...)` | 링크 62–64 |
+| 랜덤 링크 | `failures.physical_links`에서 추출 | P2-U2의 대조군 |
+
+포트 번호는 박스 b의 r-port i가 `b·36 + i`, c-port j가 `b·36 + 32 + j`다 (`Plant.rport_id`, `Plant.cport_id`). 증설 중 재배치는 같은 `lost_links`로 drain할 링크를 센다(P2-U3).
+
+## 관련 기록
+
+- `phase1/notes/u7.md`(생성기, 열린 구성 선택 11개, L·S2 비교), `phase0/section2-revised.md` 2.3절, `phase0/paper-unknowns.md` 6.2절
+- `phase2/PLAN.md` 1절(`keep_parallel`, `lost_links`), `phase2/notes/u0.md` 4절, `phase2/notes/u2.md`(상관 장애, H5), `phase2/notes/u3.md`(증설, 재배치)

@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="652" viewBox="0 0 960 652" role="img" aria-labelledby="title desc">
+  <title id="title">ShuffleBox plant</title>
+  <desc id="desc">Rooms 1, 2 and 10 of the P2-U2 plant: 10 rooms of 96 ToRs, each room with one shuffle panel of 48 ShuffleBoxes. Every ToR puts its 16 r-ports in random boxes of its own room's panel. Trunks join c-ports of different panels, 19 per room pair and 855 in all; unused c-ports hold ShuffleBacks. Because every uplink starts in its own panel, a panel failure isolates the room's 96 ToRs. Failure units with keep_parallel: an r-port cuts 4 links, a trunk c-port 32, a ShuffleBox 78-128, a panel about 5,805; a room is its panel plus its ToRs as nodes.</desc>
+  <style>
+    /* Dark face by default; the light face re-points the same names. */
+    svg {
+      --bg: #101218; --panel: #15171f; --panel-raised: #1c1f29; --ink-strong: #f3f4f8; --ink: #e6e8ef;
+      --ink-muted: #9fa6b8; --line: #303545; --edge: #626a80; --accent: #b2e879; --accent-ground: #1f3316;
+      --info: #70c5d0; --warning: #ecc35f; --danger: #f2867a;
+    }
+    @media (prefers-color-scheme: light) {
+      svg {
+        --bg: #f6f7fa; --panel: #ffffff; --panel-raised: #f3f4f8; --ink-strong: #0c0d12; --ink: #15171f;
+        --ink-muted: #5a6175; --line: #d9dce5; --edge: #7b8296; --accent: #257a0c; --accent-ground: #ecfadc;
+        --info: #2b7f8a; --warning: #8a5a00; --danger: #b9473b;
+      }
+    }
+    text { font-family: 'DM Sans', Pretendard, 'Noto Sans CJK KR', 'Noto Sans KR', Arial, sans-serif; }
+    .bg { fill: var(--bg); }
+    .node { fill: var(--panel); stroke: var(--edge); stroke-width: 1; }
+    .group { fill: var(--panel-raised); stroke: var(--line); stroke-width: 1; }
+    .frame { fill: none; stroke: var(--line); stroke-width: 1; }
+    .node-selected { fill: var(--accent-ground); stroke: var(--accent); stroke-width: 1.5; }
+    .node-danger { fill: none; stroke: var(--danger); stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .label { fill: var(--ink); font-size: 17px; font-weight: 600; text-anchor: middle; }
+    .label-start { fill: var(--ink); font-size: 17px; font-weight: 600; }
+    .label-selected { fill: var(--accent); font-size: 17px; font-weight: 600; text-anchor: middle; }
+    .strong { fill: var(--ink-strong); font-size: 17px; font-weight: 600; }
+    .note { fill: var(--ink-muted); font-size: 15px; text-anchor: middle; }
+    .note-start { fill: var(--ink-muted); font-size: 15px; }
+    .note-end { fill: var(--ink-muted); font-size: 15px; text-anchor: end; }
+    .ink-start { fill: var(--ink); font-size: 15px; }
+    .accent-text { fill: var(--accent); font-size: 15px; font-weight: 600; }
+    .info-text { fill: var(--info); font-size: 15px; font-weight: 600; }
+    .danger-text { fill: var(--danger); font-size: 15px; font-weight: 600; }
+    .warning-text { fill: var(--warning); font-size: 15px; font-weight: 600; }
+    .mono { font-family: 'IBM Plex Mono', 'Courier New', monospace; }
+    .link { fill: none; stroke: var(--edge); stroke-width: 1.5; marker-end: url(#arrow); }
+    .wire { fill: none; stroke: var(--edge); stroke-width: 1.2; }
+    .wire-faint { fill: none; stroke: var(--line); stroke-width: 1; }
+    .wire-accent { fill: none; stroke: var(--accent); stroke-width: 2; }
+    .wire-info { fill: none; stroke: var(--info); stroke-width: 1.5; }
+    .wire-danger { fill: none; stroke: var(--danger); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .link-accent { fill: none; stroke: var(--accent); stroke-width: 2; marker-end: url(#arrow-accent); }
+    .link-info { fill: none; stroke: var(--info); stroke-width: 1.5; stroke-dasharray: 5 4; marker-end: url(#arrow-info); }
+    .head { fill: var(--edge); }
+    .head-accent { fill: var(--accent); }
+    .head-info { fill: var(--info); }
+    .dot { fill: var(--panel); stroke: var(--edge); stroke-width: 1.2; }
+    .dot-accent { fill: var(--accent-ground); stroke: var(--accent); stroke-width: 1.5; }
+    .dot-info { fill: var(--panel); stroke: var(--info); stroke-width: 1.5; }
+    .ring { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head" d="M0 0 L10 5 L0 10 Z"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-accent" d="M0 0 L10 5 L0 10 Z"/>
+    </marker>
+    <marker id="arrow-info" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-info" d="M0 0 L10 5 L0 10 Z"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="960" height="652"/>
+  <text class="note-start" x="20" y="28">P2-U2 설계: n = 960, d = 64, 방 10개 × ToR 96, 패널마다 ShuffleBox 48개</text>
+  <rect class="frame" x="20" y="44" width="250" height="260" rx="7"/>
+  <text class="label-start" x="34" y="70">방 1</text>
+  <text class="note-end" x="256" y="70">ToR 96 · 박스 48</text>
+  <rect class="node" x="34" y="82" width="42" height="34" rx="3"/>
+  <rect class="node-selected" x="86" y="82" width="42" height="34" rx="3"/>
+  <rect class="node" x="138" y="82" width="42" height="34" rx="3"/>
+  <rect class="node" x="190" y="82" width="42" height="34" rx="3"/>
+  <text class="note" x="256" y="105">…</text>
+  <rect class="group" x="28" y="192" width="234" height="64" rx="5"/>
+  <text class="note-start" x="34" y="184">패널</text>
+  <rect class="node" x="36" y="200" width="42" height="44" rx="3"/>
+  <text class="note mono" x="57" y="228">box</text>
+  <rect class="node" x="88" y="200" width="42" height="44" rx="3"/>
+  <text class="note mono" x="109" y="228">box</text>
+  <rect class="node" x="140" y="200" width="42" height="44" rx="3"/>
+  <text class="note mono" x="161" y="228">box</text>
+  <rect class="node" x="192" y="200" width="42" height="44" rx="3"/>
+  <text class="note mono" x="213" y="228">box</text>
+  <text class="note" x="256" y="228">…</text>
+  <rect class="frame" x="330" y="44" width="250" height="260" rx="7"/>
+  <text class="label-start" x="344" y="70">방 2</text>
+  <text class="note-end" x="566" y="70">ToR 96 · 박스 48</text>
+  <rect class="node" x="344" y="82" width="42" height="34" rx="3"/>
+  <rect class="node" x="396" y="82" width="42" height="34" rx="3"/>
+  <rect class="node" x="448" y="82" width="42" height="34" rx="3"/>
+  <rect class="node" x="500" y="82" width="42" height="34" rx="3"/>
+  <text class="note" x="566" y="105">…</text>
+  <rect class="group" x="338" y="192" width="234" height="64" rx="5"/>
+  <text class="note-start" x="344" y="184">패널</text>
+  <rect class="node" x="346" y="200" width="42" height="44" rx="3"/>
+  <text class="note mono" x="367" y="228">box</text>
+  <rect class="node" x="398" y="200" width="42" height="44" rx="3"/>
+  <text class="note mono" x="419" y="228">box</text>
+  <rect class="node" x="450" y="200" width="42" height="44" rx="3"/>
+  <text class="note mono" x="471" y="228">box</text>
+  <rect class="node" x="502" y="200" width="42" height="44" rx="3"/>
+  <text class="note mono" x="523" y="228">box</text>
+  <text class="note" x="566" y="228">…</text>
+  <rect class="frame" x="690" y="44" width="250" height="260" rx="7"/>
+  <text class="label-start" x="704" y="70">방 10</text>
+  <text class="note-end" x="926" y="70">ToR 96 · 박스 48</text>
+  <rect class="node" x="704" y="82" width="42" height="34" rx="3"/>
+  <rect class="node" x="756" y="82" width="42" height="34" rx="3"/>
+  <rect class="node" x="808" y="82" width="42" height="34" rx="3"/>
+  <rect class="node" x="860" y="82" width="42" height="34" rx="3"/>
+  <text class="note" x="926" y="105">…</text>
+  <rect class="group" x="698" y="192" width="234" height="64" rx="5"/>
+  <text class="note-start" x="704" y="184">패널</text>
+  <rect class="node" x="706" y="200" width="42" height="44" rx="3"/>
+  <text class="note mono" x="727" y="228">box</text>
+  <rect class="node" x="758" y="200" width="42" height="44" rx="3"/>
+  <text class="note mono" x="779" y="228">box</text>
+  <rect class="node" x="810" y="200" width="42" height="44" rx="3"/>
+  <text class="note mono" x="831" y="228">box</text>
+  <rect class="node" x="862" y="200" width="42" height="44" rx="3"/>
+  <text class="note mono" x="883" y="228">box</text>
+  <text class="note" x="926" y="228">…</text>
+  <line class="wire" x1="55" y1="116" x2="161" y2="200"/>
+  <line class="wire" x1="159" y1="116" x2="213" y2="200"/>
+  <line class="wire" x1="211" y1="116" x2="109" y2="200"/>
+  <line class="wire" x1="365" y1="116" x2="419" y2="200"/>
+  <line class="wire" x1="417" y1="116" x2="523" y2="200"/>
+  <line class="wire" x1="469" y1="116" x2="367" y2="200"/>
+  <line class="wire" x1="521" y1="116" x2="471" y2="200"/>
+  <line class="wire" x1="725" y1="116" x2="883" y2="200"/>
+  <line class="wire" x1="777" y1="116" x2="779" y2="200"/>
+  <line class="wire" x1="829" y1="116" x2="831" y2="200"/>
+  <line class="wire" x1="881" y1="116" x2="727" y2="200"/>
+  <line class="wire-accent" x1="107" y1="116" x2="57" y2="200"/>
+  <line class="wire-accent" x1="107" y1="116" x2="109" y2="200"/>
+  <line class="wire-accent" x1="107" y1="116" x2="161" y2="200"/>
+  <line class="wire-accent" x1="107" y1="116" x2="213" y2="200"/>
+  <text class="accent-text" x="20" y="430">ToR 하나의 r-port 16개는 모두 제 방 패널에 있다.</text>
+  <path class="wire-info" d="M213 244 C 213 334, 367 334, 367 244"/>
+  <path class="wire-info" d="M161 244 C 161 394, 779 394, 779 244"/>
+  <path class="wire-info" d="M471 244 C 471 334, 727 334, 727 244"/>
+  <path class="wire" d="M411 244 C 411 270, 427 270, 427 244"/>
+  <text class="note" x="419" y="290">ShuffleBack</text>
+  <text class="info-text" x="20" y="406">트렁크(곡선): 다른 방 패널의 c-port끼리, 방 쌍마다 19개, 모두 855개.</text>
+  <rect class="node-danger" x="334" y="166" width="242" height="92" rx="7"/>
+  <text class="danger-text" x="20" y="454">패널 장애(점선): 방 2의 ToR 96개가 링크를 모두 잃고 고립된다.</text>
+  <text class="label-start" x="20" y="500">장애 단위 (keep_parallel, 링크 = FP 경로 하나)</text>
+  <text class="ink-start" x="20" y="530">r-port</text>
+  <text class="note-start" x="200" y="530">FP 4개</text>
+  <text class="note-start" x="400" y="530">링크 4</text>
+  <text class="ink-start" x="20" y="556">c-port, 트렁크</text>
+  <text class="note-start" x="200" y="556">FP 32개</text>
+  <text class="note-start" x="400" y="556">링크 32</text>
+  <text class="ink-start" x="20" y="582">ShuffleBox</text>
+  <text class="note-start" x="200" y="582">포트 36개</text>
+  <text class="note-start" x="400" y="582">링크 78–128</text>
+  <text class="ink-start" x="20" y="608">패널</text>
+  <text class="note-start" x="200" y="608">방의 박스 48개</text>
+  <text class="note-start" x="400" y="608">링크 약 5,805, 방 ToR 96개 고립</text>
+  <text class="ink-start" x="20" y="634">방</text>
+  <text class="note-start" x="200" y="634">패널 + ToR 96개</text>
+  <text class="note-start" x="400" y="634">패널과 같은 링크, ToR은 노드 장애</text>
+</svg>
