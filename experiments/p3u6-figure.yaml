@@ -1,0 +1,10 @@
+# P3-U6 figure from the newest p3u6-weighted result: completion time over the NIC bound per mode on
+# the RNG at Spraypoint p = 4, a hollow circle on each RNG bar at P3-U5's p = 46 value, and P3-U5's
+# rail fat tree bars (src/rnglab/experiments/htsim_weighted_figure.py). Seconds; draws only.
+#   uv run rnglab run experiments/p3u6-figure.yaml
+experiment: p3u6-figure
+kind: htsim_weighted_figure
+seeds: [1, 2, 3]
+source: p3u6-weighted
+baseline: p3u5-weighted
+figure: phase3/figures/p3u6-completion.svg
