@@ -71,8 +71,8 @@ class SimResult:
     size: np.ndarray  # int64[F] bytes, 0 for a flow that never ends
     start_us: np.ndarray  # float64[F], -1 when a trigger starts it
     finish_ps: np.ndarray  # int64[F], -1 if it did not finish
-    rx_window: np.ndarray  # int64[F][2], sink bytes at the window's start and end
-    rx_end: np.ndarray  # int64[F], sink bytes when the run stopped
+    rx_window: np.ndarray  # int64[F][2], delivered wire bytes at the window's start and end
+    rx_end: np.ndarray  # int64[F], delivered wire bytes when the run stopped
     link_bytes: np.ndarray  # int64[D], bytes that crossed each directed link inside the window
     trace: np.ndarray  # int64[K, 3]: flow, directed link, data packets over the whole run (with -trace)
 
@@ -82,8 +82,8 @@ class SimResult:
         return (b - a) * 1e-12
 
     def rate(self) -> np.ndarray:
-        """float64[F], each flow's receive rate inside the window in link units: wire bits of
-        the data packets its sink took in, over the link speed."""
+        """float64[F], each flow's goodput inside the window in link units: wire bits of the
+        unique data packets its sink delivered in order, over the link speed."""
         bits = 8.0 * (self.rx_window[:, 1] - self.rx_window[:, 0])
         return bits / self.window_s / self.header["linkspeed_bps"]
 

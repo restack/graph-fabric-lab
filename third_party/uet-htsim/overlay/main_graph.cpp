@@ -31,8 +31,9 @@
  *                                (DCQCN prints a line per rate update)
  *   -seed N [1]
  *
- * The output file lists, per flow, the wire bytes of data its sink had received at the window's start,
- * at its end and when the run stopped, plus its finish time; per directed link, the bytes that
+ * The output file lists, per flow, the wire bytes of the unique data packets its sink had
+ * delivered in order at the window's start, at its end and when the run stopped, plus its
+ * finish time; per directed link, the bytes that
  * crossed it inside the window; with -trace, the data packets of each flow on each link over the
  * whole run; and the event count and wall time of the run.
  */
@@ -304,7 +305,10 @@ int main(int argc, char** argv) {
             topo.switchOf(c->src)->addHostPort(c->src, snk->flowId(), src->getPort(0));
             topo.switchOf(c->dst)->addHostPort(c->dst, src->flowId(), snk->getPort(0));
             f.flow_id = src->flowId();
-            f.received = [snk] { return (uint64_t)snk->total_received(); };
+            // Unique data packets delivered in order; total_received() also counts trimmed headers
+            // and duplicates.
+            uint64_t wire = Packet::data_packet_size();
+            f.received = [snk, wire] { return snk->cumulative_ack() * wire; };
         } else {
             RoceSrc* src = o.transport == "dcqcn"
                 ? new DCQCNSrc(nullptr, nullptr, eventlist, topo.hostSpeed(c->src))
@@ -326,7 +330,7 @@ int main(int argc, char** argv) {
             topo.switchOf(c->src)->addHostPort(c->src, src->flow_id(), src);
             topo.switchOf(c->dst)->addHostPort(c->dst, src->flow_id(), snk);
             f.flow_id = src->flow_id();
-            // RoceSink counts packets; report wire bytes like UecSink does.
+            // In-order packets delivered, as wire bytes.
             uint64_t wire = Packet::data_packet_size() + RocePacket::ACKSIZE;
             f.received = [snk, wire] { return (uint64_t)snk->total_received() * wire; };
         }
