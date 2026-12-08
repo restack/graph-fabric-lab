@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="384" viewBox="0 0 960 384" role="img" aria-labelledby="title desc">
+  <title id="title">Topology and routing pipeline</title>
+  <desc id="desc">Four generators (random_regular, configuration_model, shufflebox.generate, fattree.topology) build one Topology shape: CSR arcs with arc_capacity, endpoint flags and capacity. failures.fail maps a Topology to a degraded Topology. spraypoint.build and shortest.build turn a Topology into one Routing shape (level, next_hop, first_hop, dst_index), which the path length, min cut, LP and ECMP code reads.</desc>
+  <style>
+    /* Dark face by default; the light face re-points the same names. */
+    svg {
+      --bg: #101218; --panel: #15171f; --panel-raised: #1c1f29; --ink-strong: #f3f4f8; --ink: #e6e8ef;
+      --ink-muted: #9fa6b8; --line: #303545; --edge: #626a80; --accent: #b2e879; --accent-ground: #1f3316;
+      --info: #70c5d0; --warning: #ecc35f; --danger: #f2867a;
+    }
+    @media (prefers-color-scheme: light) {
+      svg {
+        --bg: #f6f7fa; --panel: #ffffff; --panel-raised: #f3f4f8; --ink-strong: #0c0d12; --ink: #15171f;
+        --ink-muted: #5a6175; --line: #d9dce5; --edge: #7b8296; --accent: #257a0c; --accent-ground: #ecfadc;
+        --info: #2b7f8a; --warning: #8a5a00; --danger: #b9473b;
+      }
+    }
+    text { font-family: 'DM Sans', Pretendard, 'Noto Sans CJK KR', 'Noto Sans KR', Arial, sans-serif; }
+    .bg { fill: var(--bg); }
+    .node { fill: var(--panel); stroke: var(--edge); stroke-width: 1; }
+    .group { fill: var(--panel-raised); stroke: var(--line); stroke-width: 1; }
+    .frame { fill: none; stroke: var(--line); stroke-width: 1; }
+    .node-selected { fill: var(--accent-ground); stroke: var(--accent); stroke-width: 1.5; }
+    .node-danger { fill: none; stroke: var(--danger); stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .label { fill: var(--ink); font-size: 17px; font-weight: 600; text-anchor: middle; }
+    .label-start { fill: var(--ink); font-size: 17px; font-weight: 600; }
+    .label-selected { fill: var(--accent); font-size: 17px; font-weight: 600; text-anchor: middle; }
+    .strong { fill: var(--ink-strong); font-size: 17px; font-weight: 600; }
+    .note { fill: var(--ink-muted); font-size: 15px; text-anchor: middle; }
+    .note-start { fill: var(--ink-muted); font-size: 15px; }
+    .note-end { fill: var(--ink-muted); font-size: 15px; text-anchor: end; }
+    .ink-start { fill: var(--ink); font-size: 15px; }
+    .accent-text { fill: var(--accent); font-size: 15px; font-weight: 600; }
+    .info-text { fill: var(--info); font-size: 15px; font-weight: 600; }
+    .danger-text { fill: var(--danger); font-size: 15px; font-weight: 600; }
+    .warning-text { fill: var(--warning); font-size: 15px; font-weight: 600; }
+    .mono { font-family: 'IBM Plex Mono', 'Courier New', monospace; }
+    .link { fill: none; stroke: var(--edge); stroke-width: 1.5; marker-end: url(#arrow); }
+    .wire { fill: none; stroke: var(--edge); stroke-width: 1.2; }
+    .wire-faint { fill: none; stroke: var(--line); stroke-width: 1; }
+    .wire-accent { fill: none; stroke: var(--accent); stroke-width: 2; }
+    .wire-info { fill: none; stroke: var(--info); stroke-width: 1.5; }
+    .wire-danger { fill: none; stroke: var(--danger); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .link-accent { fill: none; stroke: var(--accent); stroke-width: 2; marker-end: url(#arrow-accent); }
+    .link-info { fill: none; stroke: var(--info); stroke-width: 1.5; stroke-dasharray: 5 4; marker-end: url(#arrow-info); }
+    .head { fill: var(--edge); }
+    .head-accent { fill: var(--accent); }
+    .head-info { fill: var(--info); }
+    .dot { fill: var(--panel); stroke: var(--edge); stroke-width: 1.2; }
+    .dot-accent { fill: var(--accent-ground); stroke: var(--accent); stroke-width: 1.5; }
+    .dot-info { fill: var(--panel); stroke: var(--info); stroke-width: 1.5; }
+    .ring { fill: none; stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 4; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head" d="M0 0 L10 5 L0 10 Z"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-accent" d="M0 0 L10 5 L0 10 Z"/>
+    </marker>
+    <marker id="arrow-info" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path class="head-info" d="M0 0 L10 5 L0 10 Z"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="960" height="384"/>
+  <rect class="node" x="20" y="24" width="240" height="64" rx="5"/>
+  <text class="label mono" x="140" y="51" style="font-size:15px">random_regular</text>
+  <text class="note" x="140" y="74">단순 d-정규</text>
+  <path class="link" d="M260 56 C 285 56, 285 176, 318 176"/>
+  <rect class="node" x="20" y="104" width="240" height="64" rx="5"/>
+  <text class="label mono" x="140" y="131" style="font-size:15px">configuration_model</text>
+  <text class="note" x="140" y="154">짝짓기, 루프·중복 제거</text>
+  <path class="link" d="M260 136 C 285 136, 285 176, 318 176"/>
+  <rect class="node" x="20" y="184" width="240" height="64" rx="5"/>
+  <text class="label mono" x="140" y="211" style="font-size:15px">shufflebox.generate</text>
+  <text class="note" x="140" y="234">plant → FP 경로 추적</text>
+  <path class="link" d="M260 216 C 285 216, 285 176, 318 176"/>
+  <rect class="node" x="20" y="264" width="240" height="64" rx="5"/>
+  <text class="label mono" x="140" y="291" style="font-size:15px">fattree.topology</text>
+  <text class="note" x="140" y="314">3계층, pod, 병렬 링크</text>
+  <path class="link" d="M260 296 C 285 296, 285 176, 318 176"/>
+  <rect class="node-selected" x="320" y="96" width="170" height="160" rx="7"/>
+  <text class="label-selected" x="405" y="132">Topology</text>
+  <text class="note mono" x="405" y="162">CSR arc</text>
+  <text class="note mono" x="405" y="184">arc_capacity</text>
+  <text class="note mono" x="405" y="206">endpoint</text>
+  <text class="note mono" x="405" y="228">capacity</text>
+  <rect class="node" x="330" y="304" width="150" height="60" rx="5"/>
+  <text class="label mono" x="405" y="330" style="font-size:15px">failures.fail</text>
+  <text class="note" x="405" y="352">링크·노드 제거</text>
+  <path class="link" d="M380 256 V 302"/>
+  <path class="link" d="M430 304 V 258"/>
+  <rect class="node" x="540" y="112" width="200" height="64" rx="5"/>
+  <text class="label mono" x="640" y="139" style="font-size:15px">spraypoint.build</text>
+  <text class="note" x="640" y="162">RNG 세 그래프</text>
+  <path class="link" d="M490 176 C 515 176, 515 144, 538 144"/>
+  <path class="link" d="M740 144 C 765 144, 765 176, 788 176"/>
+  <rect class="node" x="540" y="196" width="200" height="64" rx="5"/>
+  <text class="label mono" x="640" y="223" style="font-size:15px">shortest.build</text>
+  <text class="note" x="640" y="246">fat tree, 비교군</text>
+  <path class="link" d="M490 176 C 515 176, 515 228, 538 228"/>
+  <path class="link" d="M740 228 C 765 228, 765 176, 788 176"/>
+  <rect class="node" x="790" y="96" width="150" height="160" rx="7"/>
+  <text class="label" x="865" y="132">Routing</text>
+  <text class="note mono" x="865" y="162">level</text>
+  <text class="note mono" x="865" y="184">next_hop</text>
+  <text class="note mono" x="865" y="206">first_hop</text>
+  <text class="note mono" x="865" y="228">dst_index</text>
+  <text class="note" x="865" y="300">경로 길이, min cut,</text>
+  <text class="note" x="865" y="322">LP, ECMP 부하</text>
+  <path class="link" d="M865 256 V 280"/>
+</svg>
