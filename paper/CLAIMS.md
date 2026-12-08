@@ -65,7 +65,7 @@ The abstract repeats claims from sections 1, 4, 5, 6, 7 and 8. Their sources are
 | 3.13 | uet-htsim commit 65ea315, no upstream file changed | u3:18, u3:21 |
 | 3.14 | GraphSwitch forwarding: host port → spray or next hop, fabric port → next hops; hash of flow id, entropy, salt | u3:41–51 |
 | 3.15 | Weighted pick: first link whose cumulative weight exceeds hash mod total; weights × 2^16 | u5:39–41 |
-| 3.16 | All-ones weights reproduce 42 validation runs and 32 transport runs exactly, event counts included | u5:61 |
+| 3.16 | All-ones weights reproduce 74 earlier runs (42 validation, 32 transport) exactly, event counts included | u5:61 |
 | 3.17 | Validation graph: RNG n=32, d=8, p=4, h=2; 8-port fat tree; ToR permutation | u3:80 |
 | 3.18 | 0 forwarding violations in 42 runs; single-entropy connections use one path | u3:93–94 |
 | 3.19 | RNG spray busiest link −0.7% to +1.1% of ECMP fluid | u3:95 |
@@ -97,7 +97,7 @@ The abstract repeats claims from sections 1, 4, 5, 6, 7 and 8. Their sources are
 | 4.13 | Fig 13 clique/hubs at 192 ToRs: 0.171/0.123 vs 0.351/0.205, about twice as late | P1:71–72 |
 | 4.14 | Fig 14: 30 bars within 0.13 points, model arithmetic | P1:76; phase0/README.md:15 |
 | 4.15 | Four of six 1:1 design points outside Figure 11's n range | P1:81 |
-| 4.16 | Talk slide, matchings, 30% failed links: RNG 1.06, tree mean 1.15 | s2r:226–232 (table row 0.30) |
+| 4.16 | Talk slide, matchings, 30% failed links: RNG 1.06, tree mean 1.15 | s2r:234 (row 0.30, matchings columns) |
 | 4.17 | Ours at 30%: RNG 1.067, tree 1.06 | P2:24 |
 | 4.18 | Normalization (a)/(b) tied at 0.0958; rule order picked (a); clique flip seen in an exploratory run at the same time; under (b) RNG 0.06–0.07 below the slide | P2:28 |
 | 4.19 | Tree r set by the worst pod's remaining uplinks in all 164 states; probability model fits within 0.009 at 8–9 ToRs per pod, not buildable at 960 ToRs, 128 ports, 3:1 (inference) | P2:31 |
@@ -113,7 +113,7 @@ The abstract repeats claims from sections 1, 4, 5, 6, 7 and 8. Their sources are
 | 5.3 | Table 3 rows (tree switches, RNG ToRs, savings, bound) | u1:42–53 |
 | 5.4 | Three-tier sizes: switches 20.0–27.5%, links 16.3–23.3%, ports 19.5–28.0%; two-tier sizes use more of all three | u1:42–53 (switches), u1:13 (links, ports), P3:34 |
 | 5.5 | Rail needs 8–24 fewer ToRs at three-tier sizes; per-NIC vs per-server balancing | u1:56 |
-| 5.6 | h=4 adds 0–5 points; h=2 only: 64-port 4K rail 248 ToRs (22.5%) | u1:57 |
+| 5.6 | h=4 adds 0–5 points of saving at three-tier sizes | u1:57 |
 | 5.7 | Bound Σ(2c_i − a_i) ≤ nd ⇒ n ≥ 3G/(P+1); 41.8/40.9/40.5% vs three-tier; 1/(P+1) vs two-tier (inference, derivation) | u1:32, u1:79 |
 | 5.8 | H2 rule registered before the run; holds at 27.5%; could not fail given the bound | u1:14, u1:26; P3:23 |
 | 5.9 | r = G·L/(n·d); L_eff 2.57–3.02 at three-tier sizes; saving (4−L)/5, 28.4% at L=2.58 vs measured 27.5% (inference + measurement) | u1:80 |
@@ -121,8 +121,128 @@ The abstract repeats claims from sections 1, 4, 5, 6, 7 and 8. Their sources are
 | 5.11 | Fig 14 1:1 points by LP: 2,048 servers 1:1 (20.0%); 4,096 not 1:1 (r 1.036–1.143), 16.4% (h=4), 11.9% (h=2); 8,192 1:1 only at h=4, p=8 (8.4%), 2.8% at h=2; 20/11.9/2.8% at h=2 | u1:15, u1:67–69 |
 | 5.12 | These points outside or at the edge of Figure 11's LP range; LP exceeds model by −1% to +12% | u1:72 |
 | 5.13 | p = d = 25 at 8,192 servers: mean r 1.30, max 1.75; p = 8: 1.02; WP0 nodes take all neighbors into WP1 (inference) | u1:69, u1:73 |
-| 5.14 | 131K servers at 128 ports: not 1:1 at h=2 (1.0135–1.0201); h=4 and larger points over budget | u1:75 |
+| 5.14 | 131K servers at 128 ports: not 1:1 at h=2 (1.0135–1.0201); h=4 and larger points over the LP budget | u1:75 |
 | 5.15 | ECMP r 3.2–9.7 at three-tier sizes | u1:59 |
 | 5.16 | 1:1 judged on 6 sampled permutations; pairwise max-flow check stronger | u1:86 |
 | 5.17 | Worst matrix 8/7 = c/(c−1) at every p, h: adjacent pair with no common neighbor, other 23 neighbors in WP1 | u1:74 |
 | 5.18 | Next smaller candidate missed by 0.0003–0.0019 in five cases | u1:87 |
+
+## 6 Collectives under LP and ECMP
+
+| # | Claim | Source |
+|---|---|---|
+| 6.1 | Paper patterns: clique, hubs, matchings over random active ToRs | s2r:160–166 |
+| 6.2 | Collectives: ring one channel per rail; MoE all-to-all groups 8, 64, 256 consecutive ranks; PS one shard server per 8 | u2:37–39; `results/p3u2-collectives/20261208T052419Z-eb6b6ec/config.yaml` |
+| 6.3 | f from 1/32 to 1; contiguous, random (host order), shuffled (random order) | u2:44–49 |
+| 6.4 | Three designs where both fabrics are 1:1 and LPs fit the budget; RNG at Model 7.3 size; 64-port 4K RNG 20% fewer switches | u2:24–33 |
+| 6.5 | H1 statement | docs/research-brief.md:133 |
+| 6.6 | H1 rule: 0.95 margins at smallest f and f=1, non-overlapping seed ranges | u2:58 |
+| 6.7 | H1 holds in 19 of 126 (LP), all per_rack; all 19 have both r ≤ 1 at f=1 | u2:4, u2:13–14; P3:44 |
+| 6.8 | Rail fat tree r ≤ 1 for every collective (max 1.00001) | u2:14 |
+| 6.9 | 15 of 19 shuffled; shuffled added after a pilot showed random = contiguous; a second exploration before registration showed H1 only under shuffled; not independent | P3:47; u2:45 |
+| 6.10 | 64-port 1K was the pilot; the two 4K designs are the independent tests | u2:55 |
+| 6.11 | per_rack: 8 NICs on one ToR with 48 links; tree spreads them over 8 leaves | u2:16 |
+| 6.12 | Host order with PXN: tree r 0.00–0.03 at f=1, per_rack RNG 0.46–0.65 (64-port 4K) | u2:15 |
+| 6.13 | Rail-attached RNG lighter at every f in 17 of 18 shuffled cases; exception differs by 0.001 | u2:16 |
+| 6.14 | ECMP: RNG 1.6–6.2× LP (median 2.8), r > 1 at 134 of 1,038 points (109 per_rack, 25 rail); tree LP = ECMP ≤ 1; H1 0/126 | u2:17 |
+| 6.15 | Filled fabric: 43 of 110 flip; shuffled 25/29, random 18/38 (17/32 per_rack + 1/6 rail), contiguous 0/43 | u2:19, u2:105–110 |
+| 6.16 | Patterns give tree r = 1.000 at every f, RNG 0.33–0.92, no crossing | u2:20, u2:118–119 |
+| 6.17 | Pattern minus collective for the tree: +0.50–0.68 shuffled uniform, +0.74–1.00 host order; shuffled collectives cross at 0.24–0.43 | u2:20, u2:120–121 |
+| 6.18 | Patterns send all NIC traffic out of the leaf; collectives keep much inside | u2:118, u2:120 |
+
+## 7 Transport
+
+| # | Claim | Source |
+|---|---|---|
+| 7.1 | 1,024 GPUs to keep cost down; 4K costs about 4× | u4:35 |
+| 7.2 | Sparse RNG 128 vs tree 160; nics/d, d/n and permutation LP r (0.919) match the 64-port 4K RNG of P3-U0 | u4:33, u4:35 |
+| 7.3 | Dense: short paths, RNG 64 vs tree 48 | u4:32, u4:35 |
+| 7.4 | RNG per_rack, tree rail | u4:36 |
+| 7.5 | Ring 100 MB, 25 MB per edge; all-to-all 16 MB per GPU; combine at GPU e starts when dispatch into e has been sent; long-lived permutation | u4:46–50 |
+| 7.6 | All workloads LP r ≤ 1, LP predicts t_nic | u4:14, u4:69 |
+| 7.7 | Table 4 values | P3:62–68; `results/p3u4-transport/20261208T052445Z-c4f3b90/result.json` → `result.summary[design,fabric,workload,mode].completion.t_over_nic.mean` |
+| 7.8 | QP 1: both 2–6× NIC bound; RNG/tree 1.12–1.21 | P3:70 |
+| 7.9 | Ring: hash puts 5–6 connections on one link | u4:157 |
+| 7.10 | Tree under spray 1.01–1.12; RNG oblivious near ECMP (2.75 vs 2.92, 1.83 vs 1.76); ratio 1.22–2.45 under oblivious | u4:158 |
+| 7.11 | Mechanism: even split vs uneven LP shares (inference) | P3:71 |
+| 7.12 | Sparse ring max/mean link load: RNG oblivious 2.68, tree 1.25–1.28 | P3:71 |
+| 7.13 | REPS 2.12 on sparse ring closes 41% toward LP; 1.08 on dense all-to-all | u4:159, u4:171 |
+| 7.14 | Flowlet sparse all-to-all 1.54 vs tree 1.58; ring at single-path level, long connections rarely pause | u4:159 |
+| 7.15 | QP 16 closes 76–84% (ring), 34–43% (all-to-all) | u4:160 |
+| 7.16 | H3 statement and rule (a)(b)(c); REJECTED: (a) 1.21 and 1.14; sparse ring seed range 1.07–1.38; would be MIXED | u4:14–22, u4:164–171; P3:56 |
+| 7.17 | Single path is UEC with one entropy, not RoCE/DCQCN | P3:56 |
+| 7.18 | Ring within 1–2% (max 8%) of max-min; coupling changes nothing in 72 ring runs | u4:182 |
+| 7.19 | NSCC adds 20–37% on all-to-all single/flowlet; spray 0.98–1.01 | u4:179–183 |
+| 7.20 | RNG spray runs 5–19% faster than path bound; trimming makes oblivious spray partly load-adaptive (inference) | u4:184 |
+
+## 8 Weighted splitting
+
+| # | Claim | Source |
+|---|---|---|
+| 8.1 | Design: 64-port, 4,096 GPUs, rail, 232 ToRs, d=46, p=46, h=4; 27.5% fewer than tree 320; full size, no stand-in | u5:76–78 |
+| 8.2 | Spray and pointing weights from LP flows; single-sink DAG argument (inference) | u5:30–35 |
+| 8.3 | Fluid check within relative 5e-16 | u5:35 |
+| 8.4 | Small-graph realized L1 0.96–1.09%, same level as even spray vs ECMP | u5:67–72 |
+| 8.5 | Oracle: LP of the simulated matrix; one matrix per workload in every phase | u5:52 |
+| 8.6 | Agnostic: uniform switch all-to-all LP per graph seed | u5:53 |
+| 8.7 | Weighted modes use per-packet spray, 32,768 entropies | u5:47 |
+| 8.8 | Rule W/R/N, tree correction, verdict thresholds | u5:19–24 |
+| 8.9 | Tree best spray 1.157, 1.105, 1.148 | u5:141 |
+| 8.10 | Table 5 values | P3:86–88; u5:99–129; `results/p3u5-weighted/20261208T130616Z-dcb2f25/result.json` → `result.summary[fabric,workload,mode].completion.t_over_nic.mean` (checked) |
+| 8.11 | Verdict WEIGHTS NEEDED; oracle/tree 0.98, 0.92; REPS/tree 1.38, 1.47 | u5:143–149 |
+| 8.12 | Oracle realized link loads within 1.0–1.1% of LP | u5:131 |
+| 8.13 | RNG LP r 0.70, 0.68 (about 30% headroom); tree 0.97–1.00 | u5:137, u5:82–85 |
+| 8.14 | Raw-time reading same verdict; ring oracle 1.14 [1.12, 1.15] at threshold | u5:149 |
+| 8.15 | Permutation: oracle 1.40, REPS 3.77, tree 1.15–1.16; oracle max-min 1.03; mean pair 0.898, slowest 0.712; tree spray 1.06–1.14× max-min | u5:125–133, u5:147 |
+| 8.16 | Spray hops 2.69–2.79; oracle 1.77–1.84 (collectives), 2.56 (permutation); ECMP r 2.1–2.8× LP | u5:132 |
+| 8.17 | REPS path max-min below ECMP (1.38 vs 1.58 on ring); LP link difference 22–52% | u5:134 |
+| 8.18 | Agnostic slower than oblivious everywhere; static fluid 4.84, 2.35, 18.0; demand 1/231 of a NIC; 18 NICs on a direct link | u5:55, u5:135 |
+| 8.19 | Only one agnostic weighting tested | u5:156 |
+| 8.20 | LP per matrix 10–82 s with PDLP | u5:155 |
+| 8.21 | Ring and MoE all-to-all fix matrices at job start; changing matrices need new weights | u5:155 |
+| 8.22 | Tension with RNG's distributed routing, which the paper presents as a strength (inference) | P3:96; s2r:129 |
+
+## 9 Discussion and limitations
+
+| # | Claim | Source |
+|---|---|---|
+| 9.1 | Packet runs at 1,024 and 4,096 GPUs, three seeds | u4:237; u5:160 |
+| 9.2 | Sparse stand-in h=2, ECMP gap 2.86 on permutation vs cost-saving designs mostly h=4, ECMP 3.2–9.7; losses could be larger (inference) | P3:126 |
+| 9.3 | NSCC only; DCQCN memory leak; upstream example 4 GB in 57 s, 13 of 128 flows | u3:159; P3:127 |
+| 9.4 | Oracle residual 14% ring, 40% permutation; tree 10–17% | u5:158 |
+| 9.5 | Untested: hose-model LP, measured-load weights, REPS over weights | u5:156–157 |
+| 9.6 | PFC: 232 of 256 flows (validation RNG); 215, 48, 4 of 1,024 pairs (sparse permutation); tree none; buffer-dependency cycle reading (inference) | u3:157; u4:224–229; P3:102 |
+| 9.7 | ShuffleBox and trunk failures ≈ random links (+0.2 points at most); tree aggregation and spine +20.6–382.6 points | P2:33; P2 table rows 60–72 |
+| 9.8 | Panel failure: 96 live ToRs lose all links, 19.3% of live demand isolated; fat-tree pod 4.9% | P2:35 |
+| 9.9 | AI job across rooms could stop (inference) | P2:144 |
+| 9.10 | ECMP: RNG 20.25 with no failures vs tree 13.19 at 30% | P2:37 |
+| 9.11 | All-to-all 32 → 16 MB after two probes | u4:24; P3:121 |
+| 9.12 | Tree LP check relative → absolute 1e-4 after failing at 1.4e-4 | u2:126 |
+| 9.13 | Two measurement bugs fixed after first validation run, tolerances unchanged | u3:89, u3:106–111 |
+
+## 10 Related work
+
+| # | Claim | Source |
+|---|---|---|
+| 10.1 | Jellyfish: more servers than fat tree with same equipment; 55% of links on ≤ 2 paths under 8-way ECMP; k-shortest + MPTCP | rw:142; rw:37 |
+| 10.2 | Xpander deterministic expanders | rw:143 |
+| 10.3 | Kassing: full-bandwidth fat-tree performance at 2/3 cost; HYB = ECMP for first 100 KB then flowlet VLB | rw:144 |
+| 10.4 | Harsh: gains only when oversubscribed | rw:145 |
+| 10.5 | Spineless and Starfish: standard hardware and protocols | rw:146–147 |
+| 10.6 | Namyar: uni-regular can't reach full throughput beyond some scale even with full bisection, at 10K–15K servers | rw:148 |
+| 10.7 | TopoOpt: degree-4 expander of 128 servers, cheapest and slowest on six models, except ResNet50 at ≥ 100 Gb/s | rw:133 |
+| 10.8 | ACOS, MoX: 16–64 GPU direct-connect random expanders, MoE all-to-all | rw:134–135 |
+| 10.9 | MoX: min-hop 42–96% slower, offline-weighted routing within 0.5–7% | rw:135 |
+| 10.10 | MoSE: 1,024 groups, OCS modes, flow-level, one shortest path | rw:136 |
+| 10.11 | Zhao: collective schedules on degree-bounded direct-connect | rw:160 |
+| 10.12 | None puts ToRs in a random graph, compares to rail fat tree at equal GPUs, or varies transport (as far as the survey searched) | rw:27–30, rw:72–74 |
+| 10.13 | Meta: ECMP → path pinning → QP scaling + E-ECMP (AllReduce up to 40% faster) → central TE | rw:155 |
+| 10.14 | HPN: dual-plane to avoid hash polarization | rw:157 |
+| 10.15 | Rail-only: 38–77% lower network cost | rw:156 |
+| 10.16 | Cohen et al.: periodically globally optimized paths | rw:161 |
+| 10.17 | UEC packet spraying | rw:159 |
+| 10.18 | IETF draft JCT ratio vs roofline | rw:163 |
+
+## 11 Conclusion
+
+Restates claims 5.4, 5.7, 8.11 and 8.15. No new numbers.

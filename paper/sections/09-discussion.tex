@@ -1,3 +1,13 @@
 \section{Discussion and limitations}\label{sec:discussion}
 
-TBD.
+\paragraph{LP and simulation only.} No result comes from switches or NICs. Packet runs cover 1,024 GPUs (\S\ref{sec:transport}) and 4,096 GPUs (\S\ref{sec:weighted}) with three seeds. The sparse design of \S\ref{sec:transport} uses $h=2$, and its ECMP gap on the permutation (2.86) is smaller than that of most cost-saving designs, which use $h=4$ and have ECMP $r$ of 3.2--9.7. We infer that multipath losses on designs that save money could be larger than \S\ref{sec:transport} shows.
+
+\paragraph{One congestion control.} Every packet run uses NSCC. RoCE over PFC stalls on Spraypoint (below), and DCQCN grew its memory without bound at the pinned commit. Upstream's own DCQCN example used 4~GB in 57~s and finished 13 of 128 flows. The oracle's residual (14\% on the ring, 40\% on the permutation) and the tree's 10--17\% belong to NSCC, and another congestion control could move both.
+
+\paragraph{Untested alternatives.} We judged 1:1 on six permutations per design (\S\ref{sec:cost}) and tried one traffic-agnostic weighting. We did not try a hose-model LP that spreads each pair over at least a NIC's worth of paths, weights from measured load, or REPS over a weighted table.
+
+\paragraph{PFC stalls.} With RoCE over PFC and one path per flow, Spraypoint flows stop: 232 of 256 flows on the 32-ToR validation RNG, and 215, 48 and 4 of 1,024 pairs in the three seeds of \S\ref{sec:transport}'s sparse permutation. The up-down fat trees had none. We read this as buffer-dependency cycles formed by pointing paths after a spray, but a static cycle search is future work.
+
+\paragraph{Correlated failures.} Under the LP split, failing a ShuffleBox or a trunk raises the RNG's $r$ no more than failing as many random links (within 0.2 points), while fat-tree aggregation and spine failures add 20.6--382.6 points over random. One unit hurts the RNG in a way $r$ hides. A failed shuffle panel cuts every fabric link of its room's 96 live ToRs and isolates 19.3\% of the live demand, against 4.9\% lost with a fat-tree pod and its servers. We infer that one panel failure could stop an AI job spread across rooms. Under the ECMP split the RNG is worse at every failure level: 20.25 with no failures against the tree's 13.19 with 30\% of links failed.
+
+\paragraph{Changes after seeing data.} Besides those noted in earlier sections, we shrank \S\ref{sec:transport}'s all-to-all from 32 to 16~MB per GPU after two probes, relaxed one tree LP check in \S\ref{sec:collectives} from a relative to an absolute $10^{-4}$, and fixed two measurement bugs in the switch validation, keeping its tolerances. Each change is logged with its time and commit.

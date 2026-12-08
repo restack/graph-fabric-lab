@@ -1,12 +1,12 @@
 \section{Reproducing RNG}\label{sec:repro}
 
-Before using rnglab on AI traffic we checked it against the RNG paper. We read target values from the paper's figures and text, fixed tolerances, and ran each figure's setting (Table~\ref{tab:repro}). Of the 113 criteria set for this step, 107 passed. The reproduction is evidence that the tooling is sound. Where it disagrees with the paper, the cause is usually a parameter the paper does not state.
+Before using rnglab on AI traffic we checked it against the RNG paper. We read targets from the paper's figures and text, fixed tolerances, and ran each figure's setting (Table~\ref{tab:repro}). Of 113 criteria, 107 passed. Where we disagree with the paper, the cause is usually a parameter the paper does not state.
 
 \begin{table}[t]
 \caption{RNG paper versus rnglab. Paper values are read from figures unless marked ``text''. Ours are seed means.}
 \label{tab:repro}
 \footnotesize
-\begin{tabular}{@{}lp{2.55cm}ll@{}}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.55cm}ll@{}}
 \toprule
 Target & Metric & Paper & Ours \\
 \midrule
@@ -28,17 +28,17 @@ Talk & matchings, 30\% links failed, RNG/tree & 1.06/1.15 & 1.067/1.06 \\
 \end{tabular}
 \end{table}
 
-\paragraph{What matches.} Path lengths at $p=2$ match to the precision of the reading. Our LP at Figure~11's default point ($n=1000$, $d=64$, $p=4$, $h=2$) gives 3.274 against the paper's 3.25. The closed-form model matches the $d$, $p$ and $h$ panels within 0.014. Its $n$ panel matches the paper's footnote approximation within 0.008 but the \S7.3 model only within 0.136, so we infer that the panel plots the footnote formula. Our LP curves run 0.05 below the read values on average, and one $h$ point misses the $\pm0.1$ tolerance by 0.0001. Spraypoint's min cut and the 8-shortest-path curve of Figure~12 match. All 30 bars of Figure~14 match within 0.13 percentage points.
+\paragraph{What matches.} Path lengths at $p=2$ match to the precision of the reading. Our LP at Figure~11's default point ($n=1000$, $d=64$, $p=4$, $h=2$) gives 3.274 against the paper's 3.25. The closed-form model matches the $d$, $p$ and $h$ panels within 0.014. The $n$ panel matches the paper's footnote approximation (0.008) better than the \S7.3 model (0.136), so we infer that it plots the footnote formula. Our LP curves run 0.05 below the read values on average, and one $h$ point misses its tolerance by 0.0001.
 
 \paragraph{Parameters the paper does not state.} Three choices that the paper leaves open decide a figure.
 \begin{itemize}
-\item \emph{Distinct neighbors.} At $p=16$ the share of paths within 3 hops equals $(|\mathrm{WP0}|+|\mathrm{WP1}|)/(n-1)$, so the number of distinct neighbors per node sets it. Our random regular graph gives 0.938. ShuffleBox and configuration-model graphs, which lose some links to merged parallel paths, give 0.9253 and 0.9256 against the paper's 0.925. We infer that the paper's graph had about 62 distinct neighbors per node. We chose the ShuffleBox's internal wiring after measuring two options, so its match is not independent evidence.
-\item \emph{Figure~14 is model arithmetic.} The paper sizes the RNG with its \S7.4 procedure, and Model~7.3 with switch counts reproduces every bar. Four of the six 1:1 design points lie outside the $n$ range that Figure~11 validates by LP. Section~\ref{sec:cost} checks them by LP.
-\item \emph{Fat-tree pod size.} Figure~13's matchings curve depends on the fat tree's pod size. At the paper's scale, 24-ToR pods give a crossing at $f = 0.343$. With 96-ToR pods the RNG never wins. We chose the 24-ToR pod and the curve tolerance after a diagnostic run, so this row is not an independent test. At a reduced scale of 192 ToRs, clique and hubs keep the paper's direction but cross about twice as late.
+\item \emph{Distinct neighbors.} At $p=16$ the share of paths within 3 hops equals $(|\mathrm{WP0}|+|\mathrm{WP1}|)/(n-1)$, so the number of distinct neighbors per node sets it. ShuffleBox and configuration-model graphs, which lose some links to merged parallel paths, give 0.9253 and 0.9256, so we infer about 62 distinct neighbors per node in the paper's graph. We chose the ShuffleBox wiring after measuring two options, so that match is not independent evidence.
+\item \emph{Figure~14 is model arithmetic.} The paper sizes the RNG with its \S7.4 procedure, and Model~7.3 reproduces every bar. Four of its six 1:1 points lie outside the $n$ range that Figure~11 checks by LP. Section~\ref{sec:cost} checks them.
+\item \emph{Fat-tree pod size.} At the paper's scale, 24-ToR pods give a matchings crossing at $f = 0.343$, and with 96-ToR pods the RNG never wins. We chose the pod size and tolerance after a diagnostic run, so this row is not an independent test. At 192 ToRs, clique and hubs keep the paper's direction but cross about twice as late.
 \end{itemize}
 
-The NANOG talk shows random link failures, where the RNG degrades smoothly and the fat tree's mean rises faster~\cite{rngtalk2026}. Our RNG curve matches the slide. Our fat-tree mean does not reach the slide's value at large failure fractions. Two candidate definitions of the slide's ``ideal'' tied under the selection rule we fixed beforehand, and the rule's order picked the one shown. An exploratory run had already shown that clique flips under it. Under the other definition the direction matches the slide, but our RNG sits 0.06--0.07 below it. Pod size also moves the curve, because the remaining uplinks of the worst pod set the tree's $r$ in all 164 measured states. A probability model fits the slide within 0.009 at 8--9 ToRs per pod. That size cannot be built with 960 ToRs, 128 ports and 3:1, the setting we infer for the slide.
+The NANOG talk shows the RNG degrading more gently than the fat tree under random link failures~\cite{rngtalk2026}. Our RNG curve matches the slide, but our fat-tree mean stays below it at large failure fractions. Two definitions of the slide's ``ideal'' tied under our pre-set selection rule, whose order picked the one shown, and an exploratory run had already shown clique flipping under it. Under the other definition the direction matches, with our RNG 0.06--0.07 below the slide. Pod size also moves the tree's curve, since the worst pod's remaining uplinks set its $r$ in all 164 states. A probability model fits the slide within 0.009 at 8--9 ToRs per pod, a size that cannot be built in the setting we infer for the slide.
 
 \paragraph{Not reproduced.} Figure~12's 64-shortest-path curve has median 17 in our runs and 34.4 in the paper. Yen's algorithm concentrates the first hops on about 17 neighbors. A uniform tie rule gives 35 but breaks the 8-shortest curve, and we found no rule that fits both.
 
-\paragraph{Beyond the paper.} Under ECMP's even split, the default RNG has $r = 11.68$, 3.57 times its LP value. The most loaded link is always some destination's last hop, and three quarters of its load comes from adjacent ToR pairs. In Figure~13's matchings at paper scale, the RNG's ECMP $r$ is 6.7--12.1 times its LP value, while the fat tree's LP and ECMP values agree. Every RNG advantage in the paper's evaluation assumes the LP split. The rest of this paper asks what that assumption is worth for AI traffic.
+\paragraph{Beyond the paper.} Under ECMP's even split, the default RNG has $r = 11.68$, 3.57 times its LP value. The most loaded link is always a destination's last hop, with three quarters of its load from adjacent ToR pairs. In Figure~13's matchings at paper scale the ratio is 6.7--12.1, while the fat tree's LP and ECMP values agree. Every RNG advantage in the paper's evaluation assumes the LP split.
