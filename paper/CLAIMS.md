@@ -1,5 +1,7 @@
 # Claims ledger
 
+Open bibliography items: most `refs.bib` entries carry surnames only, as recorded in `phase0/related-work.md`; the UEC 1.0 specification entry is marked "partial" there (rw:159); REPS and NSCC have no paper citation because the survey verified none.
+
 Every number and factual claim in `main.tex` and `sections/*.tex`, with its source. Paths are relative to the repository root. A line number points into the file as of main `16b6311`. A result key reads `results/<experiment>/<run>/result.json` → `result.<key path>`, with `[...]` selecting a list entry by its fields. Claims tagged "inference" are written as inferences in the text.
 
 Abbreviations: `s2r` = `phase0/section2-revised.md`, `rw` = `phase0/related-work.md`, `P1` = `phase1/README.md`, `P2` = `phase2/README.md`, `P3` = `phase3/README.md`, `u0`–`u5` = `phase3/notes/u0.md`–`u5.md`, `sp` = `docs/routing/spraypoint.md`, `rft` = `docs/topologies/rail-fat-tree.md`.
@@ -19,6 +21,7 @@ The abstract repeats claims from sections 1, 4, 5, 6, 7 and 8. Their sources are
 | 1.5 | Published AI fabrics attach NICs to rail switches or a two-tier fabric | rw:155 (R13 Meta, 2-stage Clos), rw:157 (R15 HPN, 2-tier dual-plane), rw:156 (R14 rail-only) |
 | 1.6 | The LP chooses the split across Spraypoint paths (inference) | s2r:148–150 |
 | 1.7 | Contribution numbers (27.5%, 41%, 134 of 1,038, 1.14, 1.01, 1.60, 1.62) | see 5.x, 6.x, 8.x below |
+| 1.9 | RNG is the first random-graph fabric we know of in production at hyperscale (hedged; the survey found no other production deployment) | s2r:38; rw:72–80 |
 | 1.8 | Every experiment reruns from a config with explicit seeds; decision rules committed before the full run | CLAUDE.md "Code rules"; u1:26, u2:55, u4:16, u5:17 |
 
 ## 2 Background
