@@ -73,3 +73,9 @@ P3-U0에서 고정한 모양(2026-12-08). 위 초안과 다른 곳은 이유를 
 - deadlock 분석(H4)과 슬라이스(RQ5). 이번 범위 다음에 한다.
 - 실제 RDMA 스택, NCCL 구현 세부. collective는 알고리즘 수준의 흐름으로 만든다.
 - rail-only(Meta), OCS 재구성 패브릭, GPU 수준 direct-connect expander.
+
+## 7. 추가 단위: 가중 분할 (2026-12-08, 운영자 결정)
+
+| 단위 | 만드는 것 | 통과 기준 |
+|---|---|---|
+| P3-U5 | GraphSwitch에 가중 next-hop 선택을 더하고, LP 해에서 경로별 가중치(출발지 spray 분할과 목적지별 pointing 분할)를 뽑아 내보낸다. 행렬마다 LP를 푸는 oracle 가중치와, 행렬과 무관한 가중치 하나(예: 균등 all-to-all LP의 해)를 둔다 | 가중치 0/1이면 기존 GraphSwitch와 같은 결과(U3·U4 회귀). 작은 그래프에서 oracle 가중 분할의 링크 부하가 LP 해와 맞음. 비용 절감이 나는 설계(h=4)에서 oblivious, REPS, oracle 가중, 행렬 무관 가중의 완료 시간과 max-min 기준값. 판정 규칙(가중치가 필요한가, 부하 반응 분할로 충분한가)은 실행 전에 기록 |
