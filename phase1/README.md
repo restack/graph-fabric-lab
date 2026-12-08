@@ -4,6 +4,12 @@
 - 범위: 브리프 4절 Phase 1의 1–6번. 계획은 `PLAN.md`, 단위별 기록은 `notes/u*.md`.
 - 상태: 완료. 통과 기준 107/113 PASS. FAIL 6건과 그 원인은 "남은 차이"에 있다. 원인을 측정한 것과 추론한 것, 풀지 못한 것을 나눠 적었다. Phase 2 전 운영자 확인 대기.
 
+## 설정과 토폴로지
+
+실험별 설정(설정 파일 전체, 재실행 명령, 실행 기록)은 [실험 페이지](../docs/experiments/README.md)에 있다. 그래프 구조와 라우팅은 [토폴로지 페이지](../docs/topologies/README.md)에 있다. 이 보고서에 쓰인 것은 [random regular RNG](../docs/topologies/rng-random-regular.md), [configuration model RNG](../docs/topologies/rng-configuration-model.md), [ShuffleBox RNG](../docs/topologies/rng-shufflebox.md), [fat-tree](../docs/topologies/fat-tree.md)와 라우팅 [Spraypoint](../docs/routing/spraypoint.md), [ECMP 최단 경로](../docs/routing/shortest-path.md)다. 아래 재현 표의 "실험" 열이 각 행의 실험 페이지로 이어진다.
+
+![RNG 토폴로지 개요](../docs/topologies/figures/overview.svg)
+
 ## RQ1 답
 
 대부분 재현된다. 공개 설명만으로 다시 만든 그래프 생성기, Spraypoint, LP가 Figure 7, 11, 14와 Figure 12의 Spraypoint·8-shortest 곡선을 재현한다. Figure 13은 clique와 hubs가 축소 규모(ToR 192)에서 방향을 재현하고, matchings는 논문 규모(ToR 960)에서만 방향을 재현한다 [측정]. 재현되지 않은 것은 Figure 12의 64-shortest 곡선이다.
@@ -46,28 +52,28 @@ RNG의 모든 우위는 LP의 최적 분할을 가정한다. ECMP 균등 분할�
 
 값은 seed 평균이고 대괄호는 [최소, 최대]다. 논문 값은 그림 판독(`phase0/paper-unknowns.md` 10절)이거나 본문이다.
 
-| 그림 | 지표 | 논문 | 재현 | 판정 | 설정 차이 |
-|---|---|---|---|---|---|
-| Fig 7 | p=2 경로 길이 누적 1/2/3/4홉 | 0.00/0.06/0.19/1.00 | 0.001/0.064/0.192/1.000 | 일치 | 없음 |
-| Fig 7 | p=16 경로 길이 누적 3홉 | 0.925 (픽셀 판독) | 0.938, ShuffleBox 0.9253, configuration model 0.9256 | 0.013 차이, 원인 측정 | 그래프 생성기 |
-| Fig 7 보조 | p=4 경로 길이 1/2/3/4홉 | 모델 0.1/6.4/25.6/67.9% | 0.10/6.31/25.63/67.97% | 일치 | 외부 구현도 같은 값 |
-| Fig 11 | 기본점 LP, matching 10개 최악값 | 본문 3.25, 그림 약 3.3 | 3.274 [3.270, 3.278] | 일치 | 논문은 matching 100개 |
-| Fig 11 | 모델 곡선 d/p/h 패널 | 판독값 | 최대 오차 0.004/0.008/0.014 | 일치 | §7.3의 σ5, 음수 항 0 처리 |
-| Fig 11 | 모델 곡선 n 패널 | 판독값 | §7.3 모델은 최대 0.136 어긋남, 각주 7 근사식은 0.008 | 근사식과 일치 | 그림의 n 패널은 각주 7 근사식으로 보임 [추론] |
-| Fig 11 | LP 곡선 n/d/p/h 패널 최대 편차 | 판독값 | 0.093/0.070/0.056/0.100 | 방향 일치, h 패널 FAIL 0.0001 초과 | matching 점당 2개, n 2000·h 8까지 |
-| Fig 11 | 모델 7.3 대 LP 최대 오차 n/d/p/h | 논문 자신의 모델 대 RNG 차이 0.10/0.09/0.08/0.21 | 0.056/0.068/0.093/0.167 | 논문과 같은 수준 | h에서 모델이 3.19로 평평해지고 LP는 3.03까지 내려간다 |
-| Fig 12 | Spraypoint min cut 중앙값 | 58.6 | 59 | 일치 | configuration model은 57 |
-| Fig 12 | 8-shortest 사분위 | 4.4/4.9/5.5 | 4/5/5 | 일치 | 쌍 2만 개 표본 |
-| Fig 12 | 64-shortest 사분위 | 33.0/34.4/35.9 | 16/17/18.7 | 불일치 | k-shortest 동점 규칙 미상 |
-| F.3 | 12칸, 재현 중앙값 ≥ 표 값 − 0.05 (D1) | 표 | 12/12 통과 | 하한 충족. 6칸은 표보다 0.05 넘게 높음 | p=0 행은 p=4의 비인접 쌍으로 측정. p>0 행은 L에서 모델 유효 구간 밖 |
-| §3 | 8-shortest 라우터당 엔트리, n=10K | 약 320K | 315,712 | 일치 | 스위치 한도 4–16K의 20–80배 |
-| §5 | Spraypoint ECMP 그룹 메모리, n=10K, h=2 | 미리 정한 d^h 그룹이면 h·d^h ≈ 8K | 목적지별 그룹 방식으로 16,697 | 목적지별 방식은 16K 한도를 넘는다 | 논문은 n이 클 때 d^h 그룹 방식(2·64² = 8,192)을 쓴다고 쓴다 [논문 §5, p.5]. d^h 방식은 구현하지 않았다 |
-| Fig 13 | clique 교차 f | 0.171 (판독값 보간) | 0.351 | 방향 일치, 교차는 약 2배 늦음 | ToR 192, fat-tree pod 8개 |
-| Fig 13 | hubs 교차 f | 0.123 (판독값 보간) | 0.205 | 방향 일치, 교차는 약 2배 늦음 | 같음 |
-| Fig 13 | matchings 교차 f, 축소 규모 | 약 0.39 | 교차 없음 | 역전, 원인 측정 | ToR 192, fat-tree pod 8개 |
-| Fig 13 | matchings 교차 f, 논문 규모 | 약 0.39 | 0.343 | 일치 | ToR 960, RNG p=13 LP, fat-tree 24-ToR pod 경계 하한식. 곡선 최대 편차 fat-tree 0.050, RNG 0.102 |
-| Fig 13 | clique에서 RNG가 낮은 폭, 최대 / f=1 | 41.5% / 29.5% ("최대 30%") | 29.1% / 18.5% | 작음 | fat-tree pod 8개라 fat-tree f=1이 2.64 (논문 2.92) |
-| Fig 14 | 막대 30개 | 판독값 | 최대 오차 0.13%p | 일치 | 모델 산술, LP 아님 |
+| 그림 | 지표 | 논문 | 재현 | 판정 | 설정 차이 | 실험 |
+|---|---|---|---|---|---|---|
+| Fig 7 | p=2 경로 길이 누적 1/2/3/4홉 | 0.00/0.06/0.19/1.00 | 0.001/0.064/0.192/1.000 | 일치 | 없음 | [u2-path-length](../docs/experiments/u2-path-length.md) |
+| Fig 7 | p=16 경로 길이 누적 3홉 | 0.925 (픽셀 판독) | 0.938, ShuffleBox 0.9253, configuration model 0.9256 | 0.013 차이, 원인 측정 | 그래프 생성기 | [u2-path-length](../docs/experiments/u2-path-length.md), [u7-path-length](../docs/experiments/u7-path-length.md) |
+| Fig 7 보조 | p=4 경로 길이 1/2/3/4홉 | 모델 0.1/6.4/25.6/67.9% | 0.10/6.31/25.63/67.97% | 일치 | 외부 구현도 같은 값 | [u2-path-length](../docs/experiments/u2-path-length.md) |
+| Fig 11 | 기본점 LP, matching 10개 최악값 | 본문 3.25, 그림 약 3.3 | 3.274 [3.270, 3.278] | 일치 | 논문은 matching 100개 | [u4-oversub-l](../docs/experiments/u4-oversub-l.md) |
+| Fig 11 | 모델 곡선 d/p/h 패널 | 판독값 | 최대 오차 0.004/0.008/0.014 | 일치 | §7.3의 σ5, 음수 항 0 처리 | [u5-figure11-model](../docs/experiments/u5-figure11-model.md) |
+| Fig 11 | 모델 곡선 n 패널 | 판독값 | §7.3 모델은 최대 0.136 어긋남, 각주 7 근사식은 0.008 | 근사식과 일치 | 그림의 n 패널은 각주 7 근사식으로 보임 [추론] | [u5-figure11-model](../docs/experiments/u5-figure11-model.md) |
+| Fig 11 | LP 곡선 n/d/p/h 패널 최대 편차 | 판독값 | 0.093/0.070/0.056/0.100 | 방향 일치, h 패널 FAIL 0.0001 초과 | matching 점당 2개, n 2000·h 8까지 | [u8-figure11-lp](../docs/experiments/u8-figure11-lp.md) |
+| Fig 11 | 모델 7.3 대 LP 최대 오차 n/d/p/h | 논문 자신의 모델 대 RNG 차이 0.10/0.09/0.08/0.21 | 0.056/0.068/0.093/0.167 | 논문과 같은 수준 | h에서 모델이 3.19로 평평해지고 LP는 3.03까지 내려간다 | [u8-figure11-lp](../docs/experiments/u8-figure11-lp.md) |
+| Fig 12 | Spraypoint min cut 중앙값 | 58.6 | 59 | 일치 | configuration model은 57 | [u3-min-cut](../docs/experiments/u3-min-cut.md) |
+| Fig 12 | 8-shortest 사분위 | 4.4/4.9/5.5 | 4/5/5 | 일치 | 쌍 2만 개 표본 | [u3-min-cut](../docs/experiments/u3-min-cut.md) |
+| Fig 12 | 64-shortest 사분위 | 33.0/34.4/35.9 | 16/17/18.7 | 불일치 | k-shortest 동점 규칙 미상 | [u3-min-cut](../docs/experiments/u3-min-cut.md), [u3-k-ties](../docs/experiments/u3-k-ties.md) |
+| F.3 | 12칸, 재현 중앙값 ≥ 표 값 − 0.05 (D1) | 표 | 12/12 통과 | 하한 충족. 6칸은 표보다 0.05 넘게 높음 | p=0 행은 p=4의 비인접 쌍으로 측정. p>0 행은 L에서 모델 유효 구간 밖 | [u3-min-cut](../docs/experiments/u3-min-cut.md) |
+| §3 | 8-shortest 라우터당 엔트리, n=10K | 약 320K | 315,712 | 일치 | 스위치 한도 4–16K의 20–80배 | [u3-table-size](../docs/experiments/u3-table-size.md) |
+| §5 | Spraypoint ECMP 그룹 메모리, n=10K, h=2 | 미리 정한 d^h 그룹이면 h·d^h ≈ 8K | 목적지별 그룹 방식으로 16,697 | 목적지별 방식은 16K 한도를 넘는다 | 논문은 n이 클 때 d^h 그룹 방식(2·64² = 8,192)을 쓴다고 쓴다 [논문 §5, p.5]. d^h 방식은 구현하지 않았다 | [u3-table-size](../docs/experiments/u3-table-size.md) |
+| Fig 13 | clique 교차 f | 0.171 (판독값 보간) | 0.351 | 방향 일치, 교차는 약 2배 늦음 | ToR 192, fat-tree pod 8개 | [u6-figure13](../docs/experiments/u6-figure13.md) |
+| Fig 13 | hubs 교차 f | 0.123 (판독값 보간) | 0.205 | 방향 일치, 교차는 약 2배 늦음 | 같음 | [u6-figure13](../docs/experiments/u6-figure13.md) |
+| Fig 13 | matchings 교차 f, 축소 규모 | 약 0.39 | 교차 없음 | 역전, 원인 측정 | ToR 192, fat-tree pod 8개 | [u6-figure13](../docs/experiments/u6-figure13.md) |
+| Fig 13 | matchings 교차 f, 논문 규모 | 약 0.39 | 0.343 | 일치 | ToR 960, RNG p=13 LP, fat-tree 24-ToR pod 경계 하한식. 곡선 최대 편차 fat-tree 0.050, RNG 0.102 | [u6b-matchings-paper](../docs/experiments/u6b-matchings-paper.md) |
+| Fig 13 | clique에서 RNG가 낮은 폭, 최대 / f=1 | 41.5% / 29.5% ("최대 30%") | 29.1% / 18.5% | 작음 | fat-tree pod 8개라 fat-tree f=1이 2.64 (논문 2.92) | [u6-figure13](../docs/experiments/u6-figure13.md) |
+| Fig 14 | 막대 30개 | 판독값 | 최대 오차 0.13%p | 일치 | 모델 산술, LP 아님 | [u5-figure14](../docs/experiments/u5-figure14.md) |
 
 ## 논문에 없는 발견
 
@@ -89,13 +95,33 @@ RNG의 모든 우위는 LP의 최적 분할을 가정한다. ECMP 균등 분할�
 
 ## 그림
 
-| 파일 | 내용 |
-|---|---|
-| `figures/u5-figure11-model.svg` | Figure 11 모델 곡선과 각주 7 근사식 |
-| `figures/u8-figure11.svg` | Figure 11 LP 곡선, 모델, 논문 판독값 |
-| `figures/u5-figure14.svg` | Figure 14 막대 30개와 논문 판독값 |
-| `figures/u6-figure13.svg` | Figure 13 축소 규모(ToR 192), LP와 ECMP |
-| `figures/u6b-matchings-paper.svg` | Figure 13 matchings 논문 규모(ToR 960), pod 크기와 p 민감도 |
+### Figure 7: 경로 길이와 Spraypoint 레벨
+
+Figure 7은 숫자 표로만 재현했다. 레벨 구조는 [Spraypoint 페이지](../docs/routing/spraypoint.md)의 그림에 있다. p=16 차이를 만드는 노드당 이웃 수 분포는 아래와 같다.
+
+![그래프 생성기별 노드당 이웃 수](../docs/topologies/figures/degree-histogram.svg)
+
+### Figure 11: oversubscription, 모델과 LP
+
+실험: [u5-figure11-model](../docs/experiments/u5-figure11-model.md), [u8-figure11-lp](../docs/experiments/u8-figure11-lp.md)
+
+![Figure 11 모델 곡선과 각주 7 근사식](figures/u5-figure11-model.svg)
+
+![Figure 11 LP 곡선, 모델, 논문 판독값](figures/u8-figure11.svg)
+
+### Figure 13: 트래픽 패턴별 RNG 대 fat-tree
+
+실험: [u6-figure13](../docs/experiments/u6-figure13.md)(ToR 192), [u6b-matchings-paper](../docs/experiments/u6b-matchings-paper.md)(ToR 960)
+
+![Figure 13 축소 규모, LP와 ECMP](figures/u6-figure13.svg)
+
+![Figure 13 matchings 논문 규모, pod 크기와 p 민감도](figures/u6b-matchings-paper.svg)
+
+### Figure 14: 3-tier fat-tree 대비 스위치 절감
+
+실험: [u5-figure14](../docs/experiments/u5-figure14.md)
+
+![Figure 14 막대 30개와 논문 판독값](figures/u5-figure14.svg)
 
 ## 다시 돌리는 법
 
