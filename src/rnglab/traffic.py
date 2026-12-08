@@ -28,6 +28,17 @@ class Traffic:
     meta: dict  # pattern, f, active count, seed
 
 
+@dataclass(frozen=True, eq=False)
+class GpuTraffic:
+    """Bytes between GPUs over one whole transfer (phase3/PLAN.md section 2). GPU ids follow an
+    `rnglab.attachment.Attachment`; `attachment.switch_traffic` turns this into a Traffic."""
+
+    src: np.ndarray  # int32[m], sending GPU
+    dst: np.ndarray  # int32[m], receiving GPU, never equal to src
+    bytes: np.ndarray  # float64[m]
+    meta: dict  # collective, its parameters, seed
+
+
 def matchings(endpoints, f: float, seed) -> Traffic:
     nodes = _active(endpoints, f, 2, seed)
     rng = np.random.default_rng(seed)
