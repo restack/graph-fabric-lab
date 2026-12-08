@@ -34,3 +34,7 @@ Every claim in a phase output ends with one tag from brief section 0: `[논문]`
 ## Stop gates
 
 Stop and report to the operator at each gate in brief section 7. Phase 0 ends at a gate. Do not start Phase 1 without the operator's go.
+
+## Docs
+
+`docs/experiments/` has one Korean settings page per `experiments/*.yaml`, plus an index. Phase reports link to these pages instead of repeating settings. Text above `<!-- generated:start -->` is hand-written. The block below it and `docs/experiments/README.md` come from `uv run python scripts/docs_experiments.py`. Run it after adding or changing a config or committing a new run, then fill the placeholder in any new page. `tests/test_docs_experiments.py` runs the script's `--check`, so pytest fails while a page is missing, unfinished or stale.
