@@ -41,7 +41,7 @@ from rnglab.experiments.figure13 import COLORS, PATTERN_CODE
 from rnglab.experiments.link_failures import SLIDE, SLIDE_X, _one, failed_links
 from rnglab.failures import fail, physical_links
 
-SIZE_COLORS = ["#7b2cbf", "#257de0", "#1b9e77", "#8c8c8c", "#b5b5b5"]  # pool small to large
+SIZE_COLORS = ["#7b2cbf", "#257de0", "#1b9e77", "#c2185b", "#555555"]  # pool small to large
 
 
 def run(config: dict, log) -> dict:
@@ -245,7 +245,7 @@ def _u1_curves(path: str) -> dict:
 
 
 def _plot(curves: dict, model: dict, sizes: list[dict], u1: dict, config: dict, path: Path) -> None:
-    fig = Figure(figsize=(7.2, 4.8), layout="constrained")
+    fig = Figure(figsize=(8, 5.6), layout="constrained")
     ax = fig.subplots()
     pool = {str(s["tors_per_pod"]): s["uplinks_per_pod"] for s in sizes}
     order = sorted(model, key=lambda t: pool[t])
@@ -253,16 +253,15 @@ def _plot(curves: dict, model: dict, sizes: list[dict], u1: dict, config: dict, 
         if t in curves:
             pts = curves[t]
             x = [p["x"] for p in pts]
-            ax.fill_between(x, [p["a"]["min"] for p in pts], [p["a"]["max"] for p in pts], color=color, alpha=0.15,
+            ax.fill_between(x, [p["a"]["min"] for p in pts], [p["a"]["max"] for p in pts], color=color, alpha=0.12,
                             lw=0)
             ax.plot(x, [p["a"]["mean"] for p in pts], color=color, lw=2,
-                    label=f"Fat tree, {t} ToRs/pod ({pool[t]} uplinks): cut bound, mean, min-max over "
-                          f"{pts[-1]['trials']}")
+                    label=f"{t} ToRs/pod, {pool[t]} uplinks: cut bound, mean, min-max of {pts[-1]['trials']}")
         ax.plot(config["fractions"], model[t], color=color, lw=1.2, ls="--",
-                label=f"Pool model, {pool[t]} uplinks" + ("" if t in curves else f" ({t} ToRs/pod, not buildable)"))
+                label=f"pool model, {pool[t]} uplinks" + ("" if t in curves else f" ({t} ToRs/pod, not buildable)"))
     rng = u1["rng"]
     ax.plot([p["x"] for p in rng], [p["a"]["mean"] for p in rng], color=COLORS["rng"], lw=2,
-            label=f"RNG (P2-U1): LP, mean over {rng[-1]['trials']}")
+            label=f"RNG (P2-U1): LP, mean of {rng[-1]['trials']}")
     ref = SLIDE["matchings"]
     ax.plot(SLIDE_X, ref["fat_tree"], ls="none", marker="o", ms=5, mew=1.3, mfc="white", mec="#191919",
             label="Fat tree: talk slide mean (read)")
@@ -271,8 +270,7 @@ def _plot(curves: dict, model: dict, sizes: list[dict], u1: dict, config: dict, 
                 label="Fat tree: slide band edges (read)" if edge == "fat_tree_low" else None)
     ax.plot(SLIDE_X, ref["rng"], ls="none", marker="o", ms=5, mew=1.3, mfc="white", mec=COLORS["rng"],
             label="RNG: talk slide mean (read)")
-    ax.set_title("Matchings, f = 1, 960 ToRs, 128 ports, 3:1: random link failures by pod size", fontsize=10,
-                 color="#191919")
+    ax.set_title("Fat tree by pod size, matchings f = 1, 960 ToRs, 128 ports, 3:1", fontsize=10, color="#191919")
     ax.set_xlabel("Fraction failed links")
     ax.set_ylabel("Oversub. ratio / ideal (a)")
     ax.set_xlim(0, max(config["fractions"]))
@@ -282,7 +280,7 @@ def _plot(curves: dict, model: dict, sizes: list[dict], u1: dict, config: dict, 
     ax.tick_params(colors="#666666")
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
-    fig.legend(*ax.get_legend_handles_labels(), frameon=False, fontsize=7.5, ncols=2, loc="outside lower center")
+    fig.legend(*ax.get_legend_handles_labels(), frameon=False, fontsize=8, ncols=2, loc="outside lower center")
     path.parent.mkdir(parents=True, exist_ok=True)
     with matplotlib.rc_context({"svg.fonttype": "none", "svg.hashsalt": "p2u1b"}):
         fig.savefig(path, metadata={"Date": None})
