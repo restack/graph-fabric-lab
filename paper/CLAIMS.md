@@ -20,6 +20,7 @@ The abstract repeats claims from sections 1, 4, 5, 6, 7 and 8. Their sources are
 | 1.4 | The paper cites Meta's RoCE fabric and Alibaba HPN as evidence of oversubscription risk | s2r:257 (paper §1 p.1, §7.4 p.8) |
 | 1.5 | Published AI fabrics attach NICs to rail switches or a two-tier fabric | rw:155 (R13 Meta, 2-stage Clos), rw:157 (R15 HPN, 2-tier dual-plane), rw:156 (R14 rail-only) |
 | 1.6 | The LP chooses the split across Spraypoint paths (inference) | s2r:148–150 |
+| 1.11 | Contribution 1 and abstract: matches RNG Figs 11 and 14, parts of Figs 7 and 12, Fig 13 only in direction | 4.22, 4.25 |
 | 1.7 | Contribution numbers (27.5%, 41%, 134 of 1,038, 1.14, 1.01, 1.60, 1.62) | see 5.x, 6.x, 8.x below |
 | 1.9 | RNG is the first random-graph fabric we know of in production at hyperscale (hedged; the survey found no other production deployment) | s2r:38; rw:72–80 |
 | 1.8 | Every experiment reruns from a config with explicit seeds; decision rules committed before the full run | CLAUDE.md "Code rules"; u1:26, u2:55, u4:16, u5:17 |
@@ -95,7 +96,7 @@ The abstract repeats claims from sections 1, 4, 5, 6, 7 and 8. Their sources are
 | 4.7 | LP curves max deviation n/d/p/h 0.093/0.070/0.056/0.100; h panel misses ±0.1 by 0.0001; LP runs 0.05 below readings on average | P1:63, P1:35 |
 | 4.8 | Fig 12 Spraypoint median 59 vs 58.6; 8-shortest 4/5/5 vs 4.4/4.9/5.5; 64-shortest 16/17/18.7 vs 33.0/34.4/35.9 | P1:65–67 |
 | 4.9 | 64-shortest: Yen concentrates first hops on about 17; uniform ties give 35 but break 8-shortest | P1:32 |
-| 4.10 | App. F.3: 12/12 cells pass the one-sided criterion | P1:68 |
+| 4.10 | App. F.3: 12/12 cells reach table − 0.05 (one-sided criterion, because F.3 tabulates the RNG Lemma F.7 bound); on the default random regular graph 4 cells lie within ±0.05 and 8 lie higher by up to 0.42. P1:68 says 6 cells are more than 0.05 above; that count is the configuration-model column, recomputed from the u3 table | P1:68; `phase1/notes/u3.md`:42–55 (random_regular column); phase0/README.md:11 (D1 and the Lemma F.7 reason); decisions.tsv 2026-12-07T06:36:42Z |
 | 4.11 | 8-shortest entries per router at n=10K: about 320K (paper), 315,712 (ours) | P1:69 |
 | 4.12 | Fig 13 matchings crossing at 960 ToRs: about 0.39 vs 0.343, 24-ToR pods; 96-ToR pods never cross; chosen after a diagnostic run | P1:34, P1:47, P1:74 |
 | 4.13 | Fig 13 clique/hubs at 192 ToRs: 0.171/0.123 vs 0.351/0.205, about twice as late | P1:71–72 |
@@ -107,6 +108,10 @@ The abstract repeats claims from sections 1, 4, 5, 6, 7 and 8. Their sources are
 | 4.19 | Tree r set by the worst pod's remaining uplinks in all 164 states; probability model fits within 0.009 at 8–9 ToRs per pod, not buildable at 960 ToRs, 128 ports, 3:1 (inference) | P2:31 |
 | 4.20 | Default point ECMP r 11.68 = 3.57× LP; hottest link is a last hop, 3/4 of its load from adjacent pairs | P1:80 |
 | 4.21 | Paper-scale matchings ECMP r 6.7–12.1× LP; fat tree LP = ECMP | P1:25, P1:80 |
+| 4.22 | Result column of Table 2: yes / part / dir. / no per row. Fig 7 p=16 is a recorded FAIL (0.013 off); Fig 11 LP h panel misses ±0.1 by 0.0001 (part); Fig 13 matchings at 960 ToRs uses a post-hoc pod size and tolerance (dir.); talk fat tree 1.06 vs 1.15 (no) | P1 "남은 차이" and 재현 표; P1 "결과를 본 뒤 정하거나 바꾼 기준"; P2:24 |
+| 4.23 | Fig 13 matchings at 192 ToRs: no crossing (direction reversed) | P1:22, P1 재현 표 row "matchings 교차 f, 축소 규모" |
+| 4.24 | RNG Fig 13 f = active fraction of ToRs in the pattern; fat tree lighter below the crossing | s2r:160–166; RNG §9.3 p.11 (`sources/rng-2604.15261v3.txt`:1215, 1277) |
+| 4.25 | Summary: RNG Figs 11 and 14 match, Figs 7 and 12 in part, Fig 13 only in direction | Table 2 Result column (4.22) |
 
 ## 5 Cost at 1:1
 

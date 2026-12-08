@@ -10,7 +10,7 @@ One observation ties the parts together. RNG's oversubscription ratio $r$ comes 
 
 We make five contributions.
 \begin{enumerate}
-\item An independent, open reimplementation of RNG's graph generator, Spraypoint, oversubscription LP and closed-form model. It reproduces Figures 7, 11, 13 and 14 and two of three curves in Figure 12, and identifies unstated parameters that decide some of them (\S\ref{sec:repro}).
+\item An independent, open reimplementation of RNG's graph generator, Spraypoint, oversubscription LP and closed-form model. It matches RNG Figures 11 and 14 and parts of RNG Figures 7 and 12, matches RNG Figure 13 only in direction, and identifies unstated parameters that decide some of these results (\S\ref{sec:repro}).
 \item A 1:1 cost comparison against a rail-optimized fat tree at 1,024--16,384 GPUs. The smallest RNG that the LP confirms as 1:1 saves at most 27.5\% of switches, and only where the tree needs three tiers. A capacity bound caps the saving near 41\% (\S\ref{sec:cost}).
 \item Collective traffic under the LP and ECMP splits. Under ECMP the RNG's $r$ exceeds 1 at 134 of 1,038 points and the tree's never does. NIC placement, not topology, decides small jobs (\S\ref{sec:collectives}).
 \item Packet-level results on uet-htsim with a Spraypoint switch. Single-path transport hurts both fabrics alike. Under packet spray the tree reaches its NIC bound, while a sparse RNG stays near its ECMP even split (\S\ref{sec:transport}).
