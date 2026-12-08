@@ -5,9 +5,7 @@ a 400G port) on P-port switches and compare with aifabric.rail_fat_tree(G, P). `
 servers (one port each) on P-port ToRs and compare with the 3-tier fat tree of costs.fat_tree(s, P, 1),
 5s/P switches with s links at every tier boundary; their search starts at the section 7.4 design
 (model.design(s, P, 1)), whose every routing is LP'd on every graph and matrix as the Figure 14 check.
-A figure14 group may set h_sets (a subset of the run's) or check_only (the check without the search,
-for points whose LPs are too slow to search). An LP that ends other than Optimal, a time limit
-included, stops the run.
+An LP that ends other than Optimal, a time limit included, stops the run.
 
 A candidate RNG has n ToRs. The case's servers split over them as evenly as whole servers allow:
   per_rack: a ToR holds whole servers, 8m NICs with m in {floor(S/n), ceil(S/n)};
@@ -80,7 +78,6 @@ class Case:
     hs: tuple[int, ...]
     baseline: dict  # the tree: switches, fabric_links, nic_links, links, ports_used, tiers
     start_n: int | None = None  # figure14: the section 7.4 n
-    check_only: bool = False  # figure14: the section 7.4 check without the search
 
     @property
     def servers(self) -> int:
@@ -295,8 +292,6 @@ class Search:
         cap = math.ceil(config["search_cap"] * case.baseline["switches"])
         self.table, self.cands = [], []  # every n with its fate; the LP candidates in ascending n
         for n in range(2, cap + 1):
-            if case.check_only and n < case.start_n:
-                continue
             cand = candidate(case, n)
             if isinstance(cand, str):
                 if n % case.block == 0 and cand != "fewer servers than ToRs":
@@ -307,8 +302,6 @@ class Search:
             self.table.append({**row, "skip": reason} if reason else row)
             if reason is None:
                 self.cands.append(cand)
-                if case.check_only:
-                    break
         self.screens: dict[int, dict] = {}  # candidate index -> {routing key: record}
         self.trail: list[dict] = []
 
@@ -321,8 +314,6 @@ class Search:
         if case.start_n is not None:
             start = next(i for i, c in enumerate(self.cands) if c.n >= case.start_n)
             out["check"] = self._check(self.cands[start])
-            if case.check_only:
-                return out | {"candidates": [], "trail": self.trail, "found": None}
         else:
             start = next((i for i, c in enumerate(self.cands)
                           if min(model_ratio(c, c.d, h) for h in case.hs) <= 1), len(self.cands) - 1)
@@ -515,8 +506,6 @@ def _cases(config: dict) -> list[Case]:
                     cases += [Case(f"{ports}p-{gpus}-{placement}-{tag}", placement, gpus, ports, tuple(hs), baseline)
                               for placement in ai["placements"]]
         for f14 in config.get("figure14", []):
-            if hs not in f14.get("h_sets", [hs]):
-                continue
             for servers in f14["servers"]:
                 ports = f14["ports"]
                 ft = fat_tree(servers, ports, 1)
@@ -525,7 +514,7 @@ def _cases(config: dict) -> list[Case]:
                             "tiers": {"tor": ft.tor, "aggregation": ft.aggregation, "spine": ft.spine}}
                 start = design(servers, ports, 1, h=2).n
                 cases.append(Case(f"{ports}p-{servers}srv-{tag}", "figure14", servers, ports, tuple(hs), baseline,
-                                  start_n=start, check_only=f14.get("check_only", False)))
+                                  start_n=start))
     return cases
 
 

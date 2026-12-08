@@ -71,8 +71,6 @@ def _searches(gate, run: str, res: dict, pairs: int) -> None:
     bad, rows = [], []
     for case in res["cases"]:
         name, found = case["case"]["name"], case["found"]
-        if case["case"]["check_only"]:
-            continue
         if found is None:
             rows.append(f"{name} none")
             continue
@@ -155,7 +153,7 @@ def _h2(gate, results: dict) -> None:
     savings = []
     for res in results.values():
         for c in res["cases"]:
-            if c["case"]["hs"] != FULL_H or c["case"]["check_only"]:
+            if c["case"]["hs"] != FULL_H:
                 continue
             savings.append((c["saving"]["switches"] if c["found"] else -np.inf, c["case"]["name"]))
     best, where = max(savings)
