@@ -1,0 +1,19 @@
+# P3-U1: LP check of the Phase 1 section 7.4 1:1 design points (phase1/notes/u5.md section 5) against
+# the 3-tier fat tree of Figure 14 at 1:1 (costs.fat_tree, 5s/P switches), where the LP fits the 1 h
+# budget. Each point's section 7.4 design (n, d; p_lo = the section 7.4 p_min, and p = d) is LP'd at
+# every routing on 3 graph seeds x 2 switch permutations, then the search finds the smallest 1:1 RNG,
+# whose saving is the corrected one (src/rnglab/experiments/nonblocking_search.py). 8,192 servers take
+# n = 1,172 since 1,171 x 25 is odd. The 128-port points are not here: on the shared machine one
+# 131,072-server LP (n = 4,096) took 3,418-3,486 s, at the 1 h budget (phase3/notes/u1.md section 5).
+experiment: p3u1-figure14-lp
+kind: nonblocking_search
+seeds: [1, 2, 3]
+matrices: 2
+workers: 4
+figure14:
+  - {servers: [2048, 4096, 8192], ports: 32}
+routing: {spraypoint: {h_sets: [[2, 4], [2]]}}
+prune_model_above: 1.1
+search_cap: 2
+pass_tolerance: 1.0e-4
+lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1, time_limit: 3600}

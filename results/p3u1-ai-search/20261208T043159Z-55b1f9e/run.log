@@ -1,0 +1,571 @@
+2026-12-08 13:31:59,051 INFO experiment p3u1-ai-search kind nonblocking_search seeds [1, 2, 3]
+2026-12-08 13:31:59,051 INFO git commit 55b1f9e64fbd6b963a4742ec6265be133f1b5808
+2026-12-08 13:31:59,821 INFO 24 cases, 4 workers: 64p-1024-per_rack-h24, 64p-1024-rail-h24, 64p-4096-per_rack-h24, 64p-4096-rail-h24, 64p-16384-per_rack-h24, 64p-16384-rail-h24, 128p-1024-per_rack-h24, 128p-1024-rail-h24, 128p-4096-per_rack-h24, 128p-4096-rail-h24, 128p-16384-per_rack-h24, 128p-16384-rail-h24, 64p-1024-per_rack-h2, 64p-1024-rail-h2, 64p-4096-per_rack-h2, 64p-4096-rail-h2, 64p-16384-per_rack-h2, 64p-16384-rail-h2, 128p-1024-per_rack-h2, 128p-1024-rail-h2, 128p-4096-per_rack-h2, 128p-4096-rail-h2, 128p-16384-per_rack-h2, 128p-16384-rail-h2
+2026-12-08 13:32:01,570 INFO [46 LPs, 2 s] n=50 d=40 c=16..24 p=1 h=2 seed 1 matrix 0: LP r 1.08094 (Optimal, 4467 cols, 0 s) ECMP r 2.600 verify True
+2026-12-08 13:32:01,881 INFO [46 LPs, 2 s] n=48 d=42 c=21..22 p=1 h=2 seed 1 matrix 0: LP r 1.03934 (Optimal, 4264 cols, 0 s) ECMP r 2.024 verify True
+2026-12-08 13:32:01,937 INFO [46 LPs, 2 s] n=50 d=40 c=16..24 p=40 h=2 seed 1 matrix 0: LP r 1.08094 (Optimal, 4467 cols, 1 s) ECMP r 2.600 verify True
+2026-12-08 13:32:01,937 INFO 64p-1024-per_rack-h2: screen n=50 d=40 c=16..24: p=1 h=2 1.0809, p=40 h=2 1.0809 -> fail
+2026-12-08 13:32:01,945 INFO [48 LPs, 2 s] n=50 d=40 c=16..24 p=40 h=4 seed 1 matrix 0: LP r 1.06939 (Optimal, 5288 cols, 1 s) ECMP r 2.050 verify True
+2026-12-08 13:32:01,953 INFO [48 LPs, 2 s] n=50 d=40 c=16..24 p=1 h=4 seed 1 matrix 0: LP r 1.06939 (Optimal, 5288 cols, 1 s) ECMP r 2.050 verify True
+2026-12-08 13:32:01,953 INFO 64p-1024-per_rack-h24: screen n=50 d=40 c=16..24: p=1 h=2 1.0809, p=40 h=2 1.0809, p=1 h=4 1.0694, p=40 h=4 1.0694 -> fail
+2026-12-08 13:32:02,188 INFO [50 LPs, 2 s] n=48 d=42 c=21..22 p=42 h=2 seed 1 matrix 0: LP r 1.03934 (Optimal, 4264 cols, 0 s) ECMP r 2.024 verify True
+2026-12-08 13:32:02,188 INFO 64p-1024-rail-h2: screen n=48 d=42 c=21..22: p=1 h=2 1.0393, p=42 h=2 1.0393 -> fail
+2026-12-08 13:32:02,346 INFO [52 LPs, 3 s] n=48 d=42 c=21..22 p=1 h=4 seed 1 matrix 0: LP r 1.03134 (Optimal, 4729 cols, 0 s) ECMP r 1.649 verify True
+2026-12-08 13:32:02,353 INFO [52 LPs, 3 s] n=48 d=42 c=21..22 p=42 h=4 seed 1 matrix 0: LP r 1.03134 (Optimal, 4729 cols, 0 s) ECMP r 1.649 verify True
+2026-12-08 13:32:02,353 INFO 64p-1024-rail-h24: screen n=48 d=42 c=21..22: p=1 h=2 1.0393, p=42 h=2 1.0393, p=1 h=4 1.0313, p=42 h=4 1.0313 -> fail
+2026-12-08 13:32:03,922 INFO [54 LPs, 4 s] n=256 d=48 c=16..16 p=48 h=4 seed 1 matrix 0: LP r 0.86071 (Optimal, 63978 cols, 1 s) ECMP r 2.667 verify True
+2026-12-08 13:32:08,274 INFO [54 LPs, 8 s] n=256 d=48 c=16..16 p=48 h=2 seed 1 matrix 0: LP r 0.90714 (Optimal, 42614 cols, 6 s) ECMP r 3.167 verify True
+2026-12-08 13:32:12,583 INFO [54 LPs, 13 s] n=240 d=46 c=17..18 p=46 h=2 seed 1 matrix 0: LP r 1.01169 (Optimal, 38269 cols, 8 s) ECMP r 3.511 verify True
+2026-12-08 13:32:15,760 INFO [54 LPs, 16 s] n=256 d=48 c=16..16 p=4 h=2 seed 1 matrix 0: LP r 0.91619 (Optimal, 45419 cols, 13 s) ECMP r 3.083 verify True
+2026-12-08 13:32:15,761 INFO 64p-4096-per_rack-h2: screen n=256 d=48 c=16..16: p=4 h=2 0.9162, p=48 h=2 0.9071 -> pass
+2026-12-08 13:32:15,761 INFO 64p-4096-rail-h2: screen n=256 d=48 c=16..16: p=4 h=2 0.9162, p=48 h=2 0.9071 -> pass
+2026-12-08 13:32:19,986 INFO [60 LPs, 20 s] n=240 d=46 c=17..18 p=46 h=4 seed 1 matrix 0: LP r 0.95570 (Optimal, 57527 cols, 7 s) ECMP r 2.864 verify True
+2026-12-08 13:32:21,539 INFO [60 LPs, 22 s] n=256 d=48 c=16..16 p=1 h=4 seed 1 matrix 0: LP r 0.94033 (Optimal, 101299 cols, 19 s) ECMP r 2.604 verify True
+2026-12-08 13:32:21,539 INFO 64p-4096-per_rack-h24: screen n=256 d=48 c=16..16: p=4 h=2 0.9162, p=48 h=2 0.9071, p=1 h=4 0.9403, p=48 h=4 0.8607 -> pass
+2026-12-08 13:32:24,515 INFO [62 LPs, 25 s] n=240 d=46 c=17..18 p=3 h=4 seed 1 matrix 0: LP r 0.97621 (Optimal, 86587 cols, 16 s) ECMP r 2.772 verify True
+2026-12-08 13:32:24,515 INFO 64p-4096-rail-h24: screen n=240 d=46 c=17..18: p=46 h=2 1.0117, p=3 h=4 0.9762, p=46 h=4 0.9557 -> pass
+2026-12-08 13:33:17,728 INFO [64 LPs, 78 s] n=1024 d=48 c=16..16 p=48 h=2 seed 1 matrix 0: LP r 1.00345 (Optimal, 188396 cols, 54 s) ECMP r 8.333 verify True
+2026-12-08 13:33:17,754 INFO [64 LPs, 78 s] n=46 d=45 c=16..24 p=1 h=2 seed 1 matrix 0: LP r 0.96786 (Optimal, 4095 cols, 0 s) ECMP r 1.067 verify True
+2026-12-08 13:33:17,794 INFO [64 LPs, 78 s] n=46 d=45 c=16..24 p=45 h=2 seed 1 matrix 0: LP r 0.96786 (Optimal, 4095 cols, 0 s) ECMP r 1.067 verify True
+2026-12-08 13:33:17,794 INFO 128p-1024-per_rack-h2: screen n=46 d=45 c=16..24: p=1 h=2 0.9679, p=45 h=2 0.9679 -> pass
+2026-12-08 13:33:17,820 INFO [69 LPs, 78 s] n=46 d=45 c=16..24 p=1 h=4 seed 1 matrix 0: LP r 0.96786 (Optimal, 4095 cols, 0 s) ECMP r 1.067 verify True
+2026-12-08 13:33:17,846 INFO [69 LPs, 78 s] n=46 d=45 c=16..24 p=45 h=4 seed 1 matrix 0: LP r 0.96786 (Optimal, 4095 cols, 0 s) ECMP r 1.067 verify True
+2026-12-08 13:33:17,847 INFO 128p-1024-per_rack-h24: screen n=46 d=45 c=16..24: p=1 h=2 0.9679, p=45 h=2 0.9679, p=1 h=4 0.9679, p=45 h=4 0.9679 -> pass
+2026-12-08 13:33:36,752 INFO [69 LPs, 97 s] n=1024 d=48 c=16..16 p=19 h=4 seed 1 matrix 0: LP r 0.97257 (Optimal, 299816 cols, 71 s) ECMP r 7.681 verify True
+2026-12-08 13:33:41,948 INFO [69 LPs, 102 s] n=1024 d=48 c=16..16 p=20 h=2 seed 1 matrix 0: LP r 1.00883 (Optimal, 202258 cols, 81 s) ECMP r 8.333 verify True
+2026-12-08 13:33:41,948 INFO 64p-16384-per_rack-h2: screen n=1024 d=48 c=16..16: p=20 h=2 1.0088, p=48 h=2 1.0034 -> fail
+2026-12-08 13:33:41,948 INFO 64p-16384-rail-h2: screen n=1024 d=48 c=16..16: p=20 h=2 1.0088, p=48 h=2 1.0034 -> fail
+2026-12-08 13:34:29,239 INFO [73 LPs, 149 s] n=1000 d=47 c=16..17 p=47 h=2 seed 1 matrix 0: LP r 1.05058 (Optimal, 179977 cols, 68 s) ECMP r 9.553 verify True
+2026-12-08 13:34:29,270 INFO [73 LPs, 149 s] n=48 d=47 c=21..22 p=1 h=2 seed 1 matrix 0: LP r 0.88889 (Optimal, 4465 cols, 0 s) ECMP r 0.936 verify True
+2026-12-08 13:34:29,300 INFO [73 LPs, 149 s] n=48 d=47 c=21..22 p=47 h=2 seed 1 matrix 0: LP r 0.88889 (Optimal, 4465 cols, 0 s) ECMP r 0.936 verify True
+2026-12-08 13:34:29,300 INFO 128p-1024-rail-h2: screen n=48 d=47 c=21..22: p=1 h=2 0.8889, p=47 h=2 0.8889 -> pass
+2026-12-08 13:34:29,330 INFO [78 LPs, 150 s] n=48 d=47 c=21..22 p=1 h=4 seed 1 matrix 0: LP r 0.88889 (Optimal, 4465 cols, 0 s) ECMP r 0.936 verify True
+2026-12-08 13:34:29,361 INFO [78 LPs, 150 s] n=48 d=47 c=21..22 p=47 h=4 seed 1 matrix 0: LP r 0.88889 (Optimal, 4465 cols, 0 s) ECMP r 0.936 verify True
+2026-12-08 13:34:29,361 INFO 128p-1024-rail-h24: screen n=48 d=47 c=21..22: p=1 h=2 0.8889, p=47 h=2 0.8889, p=1 h=4 0.8889, p=47 h=4 0.8889 -> pass
+2026-12-08 13:34:32,251 INFO [78 LPs, 152 s] n=102 d=80 c=40..48 p=1 h=2 seed 1 matrix 0: LP r 1.07766 (Optimal, 18583 cols, 3 s) ECMP r 2.800 verify True
+2026-12-08 13:34:35,119 INFO [78 LPs, 155 s] n=102 d=80 c=40..48 p=80 h=2 seed 1 matrix 0: LP r 1.07766 (Optimal, 18583 cols, 3 s) ECMP r 2.800 verify True
+2026-12-08 13:34:35,119 INFO 128p-4096-per_rack-h2: screen n=102 d=80 c=40..48: p=1 h=2 1.0777, p=80 h=2 1.0777 -> fail
+2026-12-08 13:34:40,069 INFO [80 LPs, 160 s] n=102 d=80 c=40..48 p=1 h=4 seed 1 matrix 0: LP r 1.05890 (Optimal, 22420 cols, 5 s) ECMP r 2.025 verify True
+2026-12-08 13:34:44,988 INFO [80 LPs, 165 s] n=102 d=80 c=40..48 p=80 h=4 seed 1 matrix 0: LP r 1.05890 (Optimal, 22420 cols, 5 s) ECMP r 2.025 verify True
+2026-12-08 13:34:44,988 INFO 128p-4096-per_rack-h24: screen n=102 d=80 c=40..48: p=1 h=2 1.0777, p=80 h=2 1.0777, p=1 h=4 1.0589, p=80 h=4 1.0589 -> fail
+2026-12-08 13:34:47,058 INFO [82 LPs, 167 s] n=96 d=85 c=42..43 p=1 h=2 seed 1 matrix 0: LP r 1.03324 (Optimal, 17265 cols, 2 s) ECMP r 2.018 verify True
+2026-12-08 13:34:49,123 INFO [82 LPs, 169 s] n=96 d=85 c=42..43 p=85 h=2 seed 1 matrix 0: LP r 1.03324 (Optimal, 17265 cols, 2 s) ECMP r 2.018 verify True
+2026-12-08 13:34:49,123 INFO 128p-4096-rail-h2: screen n=96 d=85 c=42..43: p=1 h=2 1.0332, p=85 h=2 1.0332 -> fail
+2026-12-08 13:34:52,144 INFO [84 LPs, 172 s] n=96 d=85 c=42..43 p=1 h=4 seed 1 matrix 0: LP r 1.02527 (Optimal, 19142 cols, 3 s) ECMP r 1.638 verify True
+2026-12-08 13:34:55,127 INFO [84 LPs, 175 s] n=96 d=85 c=42..43 p=85 h=4 seed 1 matrix 0: LP r 1.02527 (Optimal, 19142 cols, 3 s) ECMP r 1.638 verify True
+2026-12-08 13:34:55,127 INFO 128p-4096-rail-h24: screen n=96 d=85 c=42..43: p=1 h=2 1.0332, p=85 h=2 1.0332, p=1 h=4 1.0253, p=85 h=4 1.0253 -> fail
+2026-12-08 13:36:00,642 INFO [86 LPs, 241 s] n=1000 d=47 c=16..17 p=21 h=4 seed 1 matrix 0: LP r 1.01628 (Optimal, 271376 cols, 139 s) ECMP r 8.281 verify True
+2026-12-08 13:36:13,343 INFO [86 LPs, 254 s] n=1024 d=48 c=16..16 p=48 h=4 seed 1 matrix 0: LP r 0.96761 (Optimal, 254406 cols, 224 s) ECMP r 8.333 verify True
+2026-12-08 13:36:13,343 INFO 64p-16384-per_rack-h24: screen n=1024 d=48 c=16..16: p=20 h=2 1.0088, p=48 h=2 1.0034, p=19 h=4 0.9726, p=48 h=4 0.9676 -> pass
+2026-12-08 13:36:15,919 INFO [91 LPs, 256 s] n=486 d=88 c=32..40 p=5 h=4 seed 1 matrix 0: LP r 0.99468 (Optimal, 226039 cols, 13 s) ECMP r 3.591 verify True
+2026-12-08 13:36:23,387 INFO [91 LPs, 264 s] n=486 d=88 c=32..40 p=88 h=4 seed 1 matrix 0: LP r 0.99467 (Optimal, 224241 cols, 9 s) ECMP r 3.591 verify True
+2026-12-08 13:36:26,651 INFO [91 LPs, 267 s] n=486 d=88 c=32..40 p=88 h=2 seed 1 matrix 0: LP r 1.05039 (Optimal, 148792 cols, 90 s) ECMP r 4.045 verify True
+2026-12-08 13:36:26,651 INFO 128p-16384-per_rack-h24: screen n=486 d=88 c=32..40: p=88 h=2 1.0504, p=5 h=4 0.9947, p=88 h=4 0.9947 -> pass
+2026-12-08 13:37:59,011 INFO [93 LPs, 359 s] n=472 d=93 c=34..35 p=93 h=4 seed 1 matrix 0: LP r 0.95983 (Optimal, 227166 cols, 91 s) ECMP r 3.290 verify True
+2026-12-08 13:38:05,302 INFO [93 LPs, 365 s] n=472 d=93 c=34..35 p=93 h=2 seed 1 matrix 0: LP r 1.01491 (Optimal, 151169 cols, 108 s) ECMP r 3.946 verify True
+2026-12-08 13:38:12,335 INFO [93 LPs, 373 s] n=1000 d=47 c=16..17 p=47 h=4 seed 1 matrix 0: LP r 1.01295 (Optimal, 241975 cols, 266 s) ECMP r 9.543 verify True
+2026-12-08 13:38:12,335 INFO 64p-16384-rail-h24: screen n=1000 d=47 c=16..17: p=47 h=2 1.0506, p=21 h=4 1.0163, p=47 h=4 1.0129 -> fail
+2026-12-08 13:38:12,715 INFO [96 LPs, 373 s] n=51 d=40 c=16..24 p=1 h=2 seed 1 matrix 0: LP r 1.06590 (Optimal, 4612 cols, 0 s) ECMP r 2.400 verify True
+2026-12-08 13:38:13,076 INFO [96 LPs, 373 s] n=51 d=40 c=16..24 p=40 h=2 seed 1 matrix 0: LP r 1.06590 (Optimal, 4612 cols, 0 s) ECMP r 2.400 verify True
+2026-12-08 13:38:13,076 INFO 64p-1024-per_rack-h2: screen n=51 d=40 c=16..24: p=1 h=2 1.0659, p=40 h=2 1.0659 -> fail
+2026-12-08 13:38:13,566 INFO [98 LPs, 374 s] n=51 d=40 c=16..24 p=1 h=4 seed 1 matrix 0: LP r 1.04972 (Optimal, 5518 cols, 0 s) ECMP r 1.850 verify True
+2026-12-08 13:38:14,051 INFO [98 LPs, 374 s] n=51 d=40 c=16..24 p=40 h=4 seed 1 matrix 0: LP r 1.04972 (Optimal, 5518 cols, 0 s) ECMP r 1.850 verify True
+2026-12-08 13:38:14,052 INFO 64p-1024-per_rack-h24: screen n=51 d=40 c=16..24: p=1 h=2 1.0659, p=40 h=2 1.0659, p=1 h=4 1.0497, p=40 h=4 1.0497 -> fail
+2026-12-08 13:38:14,348 INFO [100 LPs, 375 s] n=56 d=45 c=18..19 p=1 h=2 seed 1 matrix 0: LP r 0.85540 (Optimal, 5604 cols, 0 s) ECMP r 2.011 verify True
+2026-12-08 13:38:14,637 INFO [100 LPs, 375 s] n=56 d=45 c=18..19 p=45 h=2 seed 1 matrix 0: LP r 0.85540 (Optimal, 5604 cols, 0 s) ECMP r 2.011 verify True
+2026-12-08 13:38:14,637 INFO 64p-1024-rail-h2: screen n=56 d=45 c=18..19: p=1 h=2 0.8554, p=45 h=2 0.8554 -> pass
+2026-12-08 13:38:15,245 INFO [105 LPs, 375 s] n=56 d=45 c=18..19 p=1 h=4 seed 1 matrix 0: LP r 0.84380 (Optimal, 6639 cols, 1 s) ECMP r 1.606 verify True
+2026-12-08 13:38:15,842 INFO [105 LPs, 376 s] n=56 d=45 c=18..19 p=45 h=4 seed 1 matrix 0: LP r 0.84380 (Optimal, 6639 cols, 1 s) ECMP r 1.606 verify True
+2026-12-08 13:38:15,843 INFO 64p-1024-rail-h24: screen n=56 d=45 c=18..19: p=1 h=2 0.8554, p=45 h=2 0.8554, p=1 h=4 0.8438, p=45 h=4 0.8438 -> pass
+2026-12-08 13:38:21,607 INFO [110 LPs, 382 s] n=256 d=48 c=16..16 p=48 h=2 seed 1 matrix 1: LP r 0.90938 (Optimal, 42531 cols, 6 s) ECMP r 3.167 verify True
+2026-12-08 13:38:27,193 INFO [110 LPs, 387 s] n=256 d=48 c=16..16 p=48 h=2 seed 2 matrix 0: LP r 0.91006 (Optimal, 42673 cols, 5 s) ECMP r 3.167 verify True
+2026-12-08 13:38:32,933 INFO [110 LPs, 393 s] n=256 d=48 c=16..16 p=48 h=2 seed 2 matrix 1: LP r 0.90875 (Optimal, 42559 cols, 5 s) ECMP r 3.000 verify True
+2026-12-08 13:38:40,091 INFO [110 LPs, 400 s] n=256 d=48 c=16..16 p=48 h=2 seed 3 matrix 0: LP r 0.91172 (Optimal, 42632 cols, 7 s) ECMP r 3.333 verify True
+2026-12-08 13:38:45,470 INFO [110 LPs, 406 s] n=256 d=48 c=16..16 p=48 h=2 seed 3 matrix 1: LP r 0.90804 (Optimal, 42676 cols, 5 s) ECMP r 3.000 verify True
+2026-12-08 13:38:45,470 INFO 64p-4096-per_rack-h2: confirm n=256 p=48 h=2 over 6 LPs: r 0.9092 [0.9071, 0.9117] -> pass
+2026-12-08 13:38:50,835 INFO [110 LPs, 411 s] n=248 d=47 c=16..17 p=47 h=2 seed 1 matrix 0: LP r 0.95869 (Optimal, 40405 cols, 5 s) ECMP r 3.426 verify True
+2026-12-08 13:38:50,835 INFO 64p-4096-rail-h2: screen n=248 d=47 c=16..17: p=47 h=2 0.9587 -> pass
+2026-12-08 13:38:50,836 INFO 64p-4096-rail-h2: screen n=240 d=46 c=17..18: p=46 h=2 1.0117 -> fail
+2026-12-08 13:38:53,716 INFO [115 LPs, 414 s] n=472 d=93 c=34..35 p=4 h=4 seed 1 matrix 0: LP r 0.96138 (Optimal, 240409 cols, 148 s) ECMP r 3.196 verify True
+2026-12-08 13:38:53,716 INFO 128p-16384-rail-h24: screen n=472 d=93 c=34..35: p=93 h=2 1.0149, p=4 h=4 0.9614, p=93 h=4 0.9598 -> pass
+2026-12-08 13:38:54,874 INFO [117 LPs, 415 s] n=255 d=40 c=16..24 p=40 h=4 seed 1 matrix 0: LP r 1.05615 (Optimal, 53462 cols, 1 s) ECMP r 4.200 verify True
+2026-12-08 13:38:56,210 INFO [117 LPs, 416 s] n=255 d=40 c=16..24 p=40 h=2 seed 1 matrix 0: LP r 1.10928 (Optimal, 35969 cols, 5 s) ECMP r 4.600 verify True
+2026-12-08 13:38:56,210 INFO 64p-4096-per_rack-h2: prune check n=255: best screen r 1.1093 -> prune holds
+2026-12-08 13:38:56,210 INFO 64p-4096-per_rack-h24: screen n=255 d=40 c=16..24: p=40 h=2 1.1093, p=40 h=4 1.0562 -> fail
+2026-12-08 13:38:59,915 INFO [128 LPs, 420 s] n=232 d=46 c=17..18 p=46 h=2 seed 1 matrix 0: LP r 1.04181 (Optimal, 36834 cols, 5 s) ECMP r 2.935 verify True
+2026-12-08 13:38:59,944 INFO [128 LPs, 420 s] n=46 d=45 c=16..24 p=1 h=2 seed 1 matrix 1: LP r 0.96786 (Optimal, 4095 cols, 0 s) ECMP r 1.067 verify True
+2026-12-08 13:38:59,971 INFO [128 LPs, 420 s] n=46 d=45 c=16..24 p=1 h=2 seed 2 matrix 0: LP r 0.96786 (Optimal, 4095 cols, 0 s) ECMP r 1.067 verify True
+2026-12-08 13:38:59,999 INFO [128 LPs, 420 s] n=46 d=45 c=16..24 p=1 h=2 seed 2 matrix 1: LP r 0.96786 (Optimal, 4095 cols, 0 s) ECMP r 1.067 verify True
+2026-12-08 13:39:00,026 INFO [128 LPs, 420 s] n=46 d=45 c=16..24 p=1 h=2 seed 3 matrix 0: LP r 0.96786 (Optimal, 4095 cols, 0 s) ECMP r 1.067 verify True
+2026-12-08 13:39:00,054 INFO [128 LPs, 420 s] n=46 d=45 c=16..24 p=1 h=2 seed 3 matrix 1: LP r 0.96786 (Optimal, 4095 cols, 0 s) ECMP r 1.067 verify True
+2026-12-08 13:39:00,054 INFO 128p-1024-per_rack-h24: confirm n=46 p=1 h=2 over 6 LPs: r 0.9679 [0.9679, 0.9679] -> pass
+2026-12-08 13:39:00,054 INFO 128p-1024-per_rack-h2: confirm n=46 p=1 h=2 over 6 LPs: r 0.9679 [0.9679, 0.9679] -> pass
+2026-12-08 13:39:16,712 INFO [134 LPs, 437 s] n=232 d=46 c=17..18 p=46 h=4 seed 1 matrix 0: LP r 0.98524 (Optimal, 55232 cols, 20 s) ECMP r 2.734 verify True
+2026-12-08 13:39:16,713 INFO 64p-4096-rail-h24: screen n=232 d=46 c=17..18: p=46 h=2 1.0418, p=46 h=4 0.9852 -> pass
+2026-12-08 13:41:26,296 INFO [136 LPs, 566 s] n=512 d=96 c=32..32 p=4 h=2 seed 1 matrix 0: LP r 0.91729 (Optimal, 180057 cols, 205 s) ECMP r 3.667 verify True
+2026-12-08 13:42:42,085 INFO [136 LPs, 642 s] n=512 d=96 c=32..32 p=96 h=2 seed 1 matrix 0: LP r 0.90918 (Optimal, 170123 cols, 274 s) ECMP r 3.667 verify True
+2026-12-08 13:42:42,086 INFO 128p-16384-per_rack-h2: screen n=512 d=96 c=32..32: p=4 h=2 0.9173, p=96 h=2 0.9092 -> pass
+2026-12-08 13:42:42,086 INFO 128p-16384-rail-h2: screen n=512 d=96 c=32..32: p=4 h=2 0.9173, p=96 h=2 0.9092 -> pass
+2026-12-08 13:43:10,957 INFO [138 LPs, 671 s] n=1025 d=48 c=8..16 p=20 h=2 seed 1 matrix 0: LP r 1.00745 (Optimal, 202546 cols, 246 s) ECMP r 8.667 verify True
+2026-12-08 13:43:10,990 INFO [138 LPs, 671 s] n=48 d=47 c=21..22 p=1 h=2 seed 1 matrix 1: LP r 0.88889 (Optimal, 4465 cols, 0 s) ECMP r 0.936 verify True
+2026-12-08 13:43:11,021 INFO [138 LPs, 671 s] n=48 d=47 c=21..22 p=1 h=2 seed 2 matrix 0: LP r 0.88889 (Optimal, 4465 cols, 0 s) ECMP r 0.936 verify True
+2026-12-08 13:43:11,053 INFO [138 LPs, 671 s] n=48 d=47 c=21..22 p=1 h=2 seed 2 matrix 1: LP r 0.88889 (Optimal, 4465 cols, 0 s) ECMP r 0.936 verify True
+2026-12-08 13:43:11,084 INFO [138 LPs, 671 s] n=48 d=47 c=21..22 p=1 h=2 seed 3 matrix 0: LP r 0.88889 (Optimal, 4465 cols, 0 s) ECMP r 0.936 verify True
+2026-12-08 13:43:11,117 INFO [138 LPs, 671 s] n=48 d=47 c=21..22 p=1 h=2 seed 3 matrix 1: LP r 0.88889 (Optimal, 4465 cols, 0 s) ECMP r 0.936 verify True
+2026-12-08 13:43:11,117 INFO 128p-1024-rail-h2: confirm n=48 p=1 h=2 over 6 LPs: r 0.8889 [0.8889, 0.8889] -> pass
+2026-12-08 13:43:11,123 INFO 128p-1024-rail-h24: confirm n=48 p=1 h=2 over 6 LPs: r 0.8889 [0.8889, 0.8889] -> pass
+2026-12-08 13:43:12,460 INFO [144 LPs, 673 s] n=103 d=88 c=32..40 p=1 h=2 seed 1 matrix 0: LP r 0.94698 (Optimal, 19608 cols, 1 s) ECMP r 2.045 verify True
+2026-12-08 13:43:13,772 INFO [144 LPs, 674 s] n=103 d=88 c=32..40 p=88 h=2 seed 1 matrix 0: LP r 0.94698 (Optimal, 19608 cols, 1 s) ECMP r 2.045 verify True
+2026-12-08 13:43:13,773 INFO 128p-4096-per_rack-h2: screen n=103 d=88 c=32..40: p=1 h=2 0.9470, p=88 h=2 0.9470 -> pass
+2026-12-08 13:43:18,198 INFO [149 LPs, 678 s] n=1025 d=48 c=8..16 p=48 h=2 seed 1 matrix 0: LP r 1.00202 (Optimal, 188525 cols, 235 s) ECMP r 8.417 verify True
+2026-12-08 13:43:18,201 INFO 64p-16384-per_rack-h2: screen n=1025 d=48 c=8..16: p=20 h=2 1.0074, p=48 h=2 1.0020 -> fail
+2026-12-08 13:43:20,569 INFO [151 LPs, 681 s] n=103 d=88 c=32..40 p=1 h=4 seed 1 matrix 0: LP r 0.93665 (Optimal, 22357 cols, 7 s) ECMP r 1.591 verify True
+2026-12-08 13:43:23,314 INFO [151 LPs, 683 s] n=104 d=88 c=39..40 p=1 h=2 seed 1 matrix 0: LP r 0.93896 (Optimal, 19927 cols, 3 s) ECMP r 2.011 verify True
+2026-12-08 13:43:25,750 INFO [151 LPs, 686 s] n=104 d=88 c=39..40 p=88 h=2 seed 1 matrix 0: LP r 0.93896 (Optimal, 19927 cols, 2 s) ECMP r 2.011 verify True
+2026-12-08 13:43:25,750 INFO 128p-4096-rail-h2: screen n=104 d=88 c=39..40: p=1 h=2 0.9390, p=88 h=2 0.9390 -> pass
+2026-12-08 13:43:25,915 INFO [156 LPs, 686 s] n=103 d=88 c=32..40 p=88 h=4 seed 1 matrix 0: LP r 0.93665 (Optimal, 22357 cols, 8 s) ECMP r 1.591 verify True
+2026-12-08 13:43:25,915 INFO 128p-4096-per_rack-h24: screen n=103 d=88 c=32..40: p=1 h=2 0.9470, p=88 h=2 0.9470, p=1 h=4 0.9367, p=88 h=4 0.9367 -> pass
+2026-12-08 13:43:30,039 INFO [161 LPs, 690 s] n=104 d=88 c=39..40 p=88 h=4 seed 1 matrix 0: LP r 0.92862 (Optimal, 22855 cols, 4 s) ECMP r 1.571 verify True
+2026-12-08 13:43:32,927 INFO [161 LPs, 693 s] n=104 d=88 c=39..40 p=1 h=4 seed 1 matrix 0: LP r 0.92862 (Optimal, 22855 cols, 7 s) ECMP r 1.571 verify True
+2026-12-08 13:43:32,927 INFO 128p-4096-rail-h24: screen n=104 d=88 c=39..40: p=1 h=2 0.9390, p=88 h=2 0.9390, p=1 h=4 0.9286, p=88 h=4 0.9286 -> pass
+2026-12-08 13:45:52,951 INFO [166 LPs, 833 s] n=1032 d=48 c=15..16 p=20 h=2 seed 1 matrix 0: LP r 1.00313 (Optimal, 203577 cols, 260 s) ECMP r 8.323 verify True
+2026-12-08 13:47:01,735 INFO [166 LPs, 902 s] n=1032 d=48 c=15..16 p=48 h=2 seed 1 matrix 0: LP r 0.99752 (Optimal, 189255 cols, 254 s) ECMP r 8.323 verify True
+2026-12-08 13:47:01,735 INFO 64p-16384-rail-h2: screen n=1032 d=48 c=15..16: p=20 h=2 1.0031, p=48 h=2 0.9975 -> pass
+2026-12-08 13:51:11,015 INFO [171 LPs, 1151 s] n=1024 d=48 c=16..16 p=48 h=4 seed 1 matrix 1: LP r 0.96825 (Optimal, 253950 cols, 455 s) ECMP r 8.625 verify True
+2026-12-08 13:54:20,215 INFO [171 LPs, 1340 s] n=1024 d=48 c=16..16 p=48 h=4 seed 2 matrix 1: LP r 0.96827 (Optimal, 254302 cols, 501 s) ECMP r 8.278 verify True
+2026-12-08 13:55:01,066 INFO [171 LPs, 1381 s] n=1024 d=48 c=16..16 p=48 h=4 seed 2 matrix 0: LP r 0.96603 (Optimal, 253814 cols, 680 s) ECMP r 8.167 verify True
+2026-12-08 13:55:49,994 INFO [171 LPs, 1430 s] n=485 d=88 c=32..40 p=88 h=4 seed 1 matrix 0: LP r 0.99616 (Optimal, 223795 cols, 47 s) ECMP r 3.727 verify True
+2026-12-08 13:56:45,043 INFO [171 LPs, 1485 s] n=485 d=88 c=32..40 p=88 h=2 seed 1 matrix 0: LP r 1.05267 (Optimal, 148433 cols, 143 s) ECMP r 4.591 verify True
+2026-12-08 13:56:45,043 INFO 128p-16384-per_rack-h24: screen n=485 d=88 c=32..40: p=88 h=2 1.0527, p=88 h=4 0.9962 -> pass
+2026-12-08 13:58:06,607 INFO [173 LPs, 1567 s] n=1008 d=47 c=16..17 p=47 h=2 seed 1 matrix 0: LP r 1.04444 (Optimal, 181558 cols, 132 s) ECMP r 9.021 verify True
+2026-12-08 13:58:56,713 INFO [173 LPs, 1617 s] n=1024 d=48 c=16..16 p=48 h=4 seed 3 matrix 0: LP r 0.96783 (Optimal, 255322 cols, 710 s) ECMP r 8.000 verify True
+2026-12-08 13:58:57,282 INFO [173 LPs, 1617 s] n=53 d=40 c=16..24 p=1 h=2 seed 1 matrix 0: LP r 1.04858 (Optimal, 4887 cols, 1 s) ECMP r 2.500 verify True
+2026-12-08 13:58:57,931 INFO [173 LPs, 1618 s] n=53 d=40 c=16..24 p=40 h=2 seed 1 matrix 0: LP r 1.04858 (Optimal, 4887 cols, 1 s) ECMP r 2.500 verify True
+2026-12-08 13:58:57,932 INFO 64p-1024-per_rack-h2: screen n=53 d=40 c=16..24: p=1 h=2 1.0486, p=40 h=2 1.0486 -> fail
+2026-12-08 13:58:58,583 INFO [175 LPs, 1619 s] n=53 d=40 c=16..24 p=1 h=4 seed 1 matrix 0: LP r 1.02359 (Optimal, 5996 cols, 1 s) ECMP r 2.050 verify True
+2026-12-08 13:58:59,215 INFO [175 LPs, 1619 s] n=53 d=40 c=16..24 p=40 h=4 seed 1 matrix 0: LP r 1.02359 (Optimal, 5996 cols, 1 s) ECMP r 2.050 verify True
+2026-12-08 13:58:59,216 INFO 64p-1024-per_rack-h24: screen n=53 d=40 c=16..24: p=1 h=2 1.0486, p=40 h=2 1.0486, p=1 h=4 1.0236, p=40 h=4 1.0236 -> fail
+2026-12-08 13:58:59,612 INFO [177 LPs, 1620 s] n=56 d=45 c=18..19 p=1 h=2 seed 1 matrix 1: LP r 0.85963 (Optimal, 5653 cols, 0 s) ECMP r 1.667 verify True
+2026-12-08 13:58:59,920 INFO [177 LPs, 1620 s] n=56 d=45 c=18..19 p=1 h=2 seed 2 matrix 0: LP r 0.85854 (Optimal, 5641 cols, 0 s) ECMP r 1.867 verify True
+2026-12-08 13:59:00,467 INFO [177 LPs, 1621 s] n=56 d=45 c=18..19 p=1 h=2 seed 2 matrix 1: LP r 0.85960 (Optimal, 5607 cols, 1 s) ECMP r 1.856 verify True
+2026-12-08 13:59:00,887 INFO [177 LPs, 1621 s] n=56 d=45 c=18..19 p=1 h=2 seed 3 matrix 0: LP r 0.85545 (Optimal, 5609 cols, 0 s) ECMP r 1.811 verify True
+2026-12-08 13:59:01,280 INFO [177 LPs, 1621 s] n=56 d=45 c=18..19 p=1 h=2 seed 3 matrix 1: LP r 0.85773 (Optimal, 5591 cols, 0 s) ECMP r 2.011 verify True
+2026-12-08 13:59:01,285 INFO 64p-1024-rail-h2: confirm n=56 p=1 h=2 over 6 LPs: r 0.8577 [0.8554, 0.8596] -> pass
+2026-12-08 13:59:02,374 INFO [183 LPs, 1623 s] n=56 d=45 c=18..19 p=1 h=4 seed 1 matrix 1: LP r 0.84658 (Optimal, 6730 cols, 1 s) ECMP r 1.444 verify True
+2026-12-08 13:59:03,357 INFO [183 LPs, 1624 s] n=56 d=45 c=18..19 p=1 h=4 seed 2 matrix 0: LP r 0.84572 (Optimal, 6713 cols, 1 s) ECMP r 1.506 verify True
+2026-12-08 13:59:04,132 INFO [183 LPs, 1624 s] n=56 d=45 c=18..19 p=1 h=4 seed 2 matrix 1: LP r 0.84567 (Optimal, 6628 cols, 1 s) ECMP r 1.461 verify True
+2026-12-08 13:59:04,855 INFO [183 LPs, 1625 s] n=56 d=45 c=18..19 p=1 h=4 seed 3 matrix 0: LP r 0.84433 (Optimal, 6654 cols, 1 s) ECMP r 1.539 verify True
+2026-12-08 13:59:06,278 INFO [183 LPs, 1626 s] n=56 d=45 c=18..19 p=1 h=4 seed 3 matrix 1: LP r 0.84522 (Optimal, 6596 cols, 1 s) ECMP r 1.539 verify True
+2026-12-08 13:59:06,279 INFO 64p-1024-rail-h24: confirm n=56 p=1 h=4 over 6 LPs: r 0.8452 [0.8438, 0.8466] -> pass
+2026-12-08 13:59:46,236 INFO [189 LPs, 1666 s] n=248 d=47 c=16..17 p=47 h=2 seed 1 matrix 1: LP r 0.95720 (Optimal, 40517 cols, 40 s) ECMP r 3.053 verify True
+2026-12-08 13:59:52,608 INFO [189 LPs, 1673 s] n=248 d=47 c=16..17 p=47 h=2 seed 2 matrix 0: LP r 0.95694 (Optimal, 40326 cols, 6 s) ECMP r 3.457 verify True
+2026-12-08 14:00:02,937 INFO [189 LPs, 1683 s] n=248 d=47 c=16..17 p=47 h=2 seed 2 matrix 1: LP r 0.95870 (Optimal, 40438 cols, 10 s) ECMP r 3.606 verify True
+2026-12-08 14:00:09,982 INFO [189 LPs, 1690 s] n=248 d=47 c=16..17 p=47 h=2 seed 3 matrix 0: LP r 0.96009 (Optimal, 40527 cols, 7 s) ECMP r 3.266 verify True
+2026-12-08 14:00:13,838 INFO [189 LPs, 1694 s] n=1024 d=48 c=16..16 p=48 h=4 seed 3 matrix 1: LP r 0.96661 (Optimal, 254058 cols, 538 s) ECMP r 8.750 verify True
+2026-12-08 14:00:13,838 INFO 64p-16384-per_rack-h24: confirm n=1024 p=48 h=4 over 6 LPs: r 0.9674 [0.9660, 0.9683] -> pass
+2026-12-08 14:00:17,223 INFO [191 LPs, 1697 s] n=248 d=47 c=16..17 p=47 h=2 seed 3 matrix 1: LP r 0.95817 (Optimal, 40344 cols, 7 s) ECMP r 3.596 verify True
+2026-12-08 14:00:17,223 INFO 64p-4096-rail-h2: confirm n=248 p=47 h=2 over 6 LPs: r 0.9583 [0.9569, 0.9601] -> pass
+2026-12-08 14:01:21,399 INFO [197 LPs, 1762 s] n=1008 d=47 c=16..17 p=20 h=4 seed 1 matrix 0: LP r 1.01086 (Optimal, 280952 cols, 271 s) ECMP r 8.278 verify True
+2026-12-08 14:01:45,052 INFO [197 LPs, 1785 s] n=256 d=48 c=16..16 p=48 h=4 seed 1 matrix 1: LP r 0.85906 (Optimal, 64036 cols, 23 s) ECMP r 2.750 verify True
+2026-12-08 14:02:07,369 INFO [197 LPs, 1808 s] n=256 d=48 c=16..16 p=48 h=4 seed 2 matrix 0: LP r 0.86021 (Optimal, 64040 cols, 22 s) ECMP r 2.833 verify True
+2026-12-08 14:02:46,875 INFO [197 LPs, 1847 s] n=256 d=48 c=16..16 p=48 h=4 seed 2 matrix 1: LP r 0.85860 (Optimal, 63826 cols, 39 s) ECMP r 2.694 verify True
+2026-12-08 14:03:19,128 INFO [197 LPs, 1879 s] n=256 d=48 c=16..16 p=48 h=4 seed 3 matrix 0: LP r 0.86173 (Optimal, 64153 cols, 32 s) ECMP r 3.083 verify True
+2026-12-08 14:03:22,457 INFO [197 LPs, 1883 s] n=256 d=48 c=16..16 p=48 h=4 seed 3 matrix 1: LP r 0.86121 (Optimal, 64057 cols, 3 s) ECMP r 2.750 verify True
+2026-12-08 14:03:22,457 INFO 64p-4096-per_rack-h24: confirm n=256 p=48 h=4 over 6 LPs: r 0.8603 [0.8586, 0.8617] -> pass
+2026-12-08 14:03:39,799 INFO [203 LPs, 1900 s] n=464 d=92 c=35..36 p=92 h=2 seed 1 matrix 0: LP r 1.04279 (Optimal, 147009 cols, 204 s) ECMP r 4.103 verify True
+2026-12-08 14:03:41,456 INFO [203 LPs, 1902 s] n=256 d=45 c=16..16 p=45 h=2 seed 1 matrix 0: LP r 0.97163 (Optimal, 40068 cols, 19 s) ECMP r 3.911 verify True
+2026-12-08 14:03:44,439 INFO [203 LPs, 1905 s] n=464 d=92 c=35..36 p=92 h=4 seed 1 matrix 0: LP r 0.98642 (Optimal, 220883 cols, 205 s) ECMP r 3.220 verify True
+2026-12-08 14:03:44,440 INFO 128p-16384-rail-h24: screen n=464 d=92 c=35..36: p=92 h=2 1.0428, p=92 h=4 0.9864 -> pass
+2026-12-08 14:03:55,645 INFO [205 LPs, 1916 s] n=256 d=45 c=16..16 p=45 h=2 seed 2 matrix 0: LP r 0.97102 (Optimal, 40164 cols, 14 s) ECMP r 3.733 verify True
+2026-12-08 14:04:03,279 INFO [205 LPs, 1923 s] n=256 d=45 c=16..16 p=45 h=2 seed 3 matrix 0: LP r 0.97088 (Optimal, 40107 cols, 7 s) ECMP r 3.022 verify True
+2026-12-08 14:04:05,255 INFO [205 LPs, 1925 s] n=256 d=45 c=16..16 p=45 h=2 seed 2 matrix 1: LP r 0.97468 (Optimal, 40324 cols, 20 s) ECMP r 3.378 verify True
+2026-12-08 14:04:05,311 INFO [205 LPs, 1925 s] n=46 d=44 c=16..24 p=1 h=2 seed 1 matrix 0: LP r 1.00098 (Optimal, 4055 cols, 0 s) ECMP r 1.636 verify True
+2026-12-08 14:04:05,462 INFO [205 LPs, 1926 s] n=46 d=44 c=16..24 p=1 h=2 seed 1 matrix 1: LP r 1.00006 (Optimal, 4052 cols, 0 s) ECMP r 1.636 verify True
+2026-12-08 14:04:05,676 INFO [205 LPs, 1926 s] n=46 d=44 c=16..24 p=1 h=2 seed 2 matrix 0: LP r 0.99810 (Optimal, 4054 cols, 0 s) ECMP r 1.636 verify True
+2026-12-08 14:04:05,748 INFO [205 LPs, 1926 s] n=46 d=44 c=16..24 p=1 h=2 seed 2 matrix 1: LP r 1.00098 (Optimal, 4055 cols, 0 s) ECMP r 1.636 verify True
+2026-12-08 14:04:05,852 INFO [205 LPs, 1926 s] n=46 d=44 c=16..24 p=1 h=2 seed 3 matrix 0: LP r 0.99822 (Optimal, 4051 cols, 0 s) ECMP r 1.636 verify True
+2026-12-08 14:04:05,943 INFO [205 LPs, 1926 s] n=46 d=44 c=16..24 p=1 h=2 seed 3 matrix 1: LP r 0.99953 (Optimal, 4054 cols, 0 s) ECMP r 1.636 verify True
+2026-12-08 14:04:05,944 INFO 128p-1024-per_rack-h24: trim n=46 d=44 p=1 h=2: r 0.9996 [0.9981, 1.0010] -> fail
+2026-12-08 14:04:05,945 INFO 128p-1024-per_rack-h24: smallest 1:1 RNG n=46 d=45 (c 16..24) at p=1 h=2, worst r 0.96786; tree 24 switches; switch saving -91.7%
+2026-12-08 14:04:05,944 INFO 128p-1024-per_rack-h2: trim n=46 d=44 p=1 h=2: r 0.9996 [0.9981, 1.0010] -> fail
+2026-12-08 14:04:05,945 INFO 128p-1024-per_rack-h2: smallest 1:1 RNG n=46 d=45 (c 16..24) at p=1 h=2, worst r 0.96786; tree 24 switches; switch saving -91.7%
+2026-12-08 14:04:07,907 INFO [205 LPs, 1928 s] n=256 d=45 c=16..16 p=45 h=2 seed 1 matrix 1: LP r 0.97151 (Optimal, 40234 cols, 28 s) ECMP r 3.556 verify True
+2026-12-08 14:04:12,611 INFO [205 LPs, 1933 s] n=224 d=45 c=18..19 p=45 h=2 seed 1 matrix 0: LP r 1.09959 (Optimal, 34550 cols, 6 s) ECMP r 3.800 verify True
+2026-12-08 14:04:24,224 INFO [205 LPs, 1944 s] n=256 d=45 c=16..16 p=45 h=2 seed 3 matrix 1: LP r 0.97658 (Optimal, 40284 cols, 21 s) ECMP r 3.556 verify True
+2026-12-08 14:04:24,227 INFO 64p-4096-per_rack-h2: trim n=256 d=45 p=45 h=2: r 0.9727 [0.9709, 0.9766] -> pass
+2026-12-08 14:04:39,081 INFO [211 LPs, 1959 s] n=224 d=45 c=18..19 p=45 h=4 seed 1 matrix 0: LP r 1.03749 (Optimal, 51783 cols, 31 s) ECMP r 3.150 verify True
+2026-12-08 14:04:39,082 INFO 64p-4096-rail-h24: screen n=224 d=45 c=18..19: p=45 h=2 1.0996, p=45 h=4 1.0375 -> fail
+2026-12-08 14:04:39,151 INFO [216 LPs, 1959 s] n=48 d=44 c=21..22 p=1 h=2 seed 1 matrix 0: LP r 0.97341 (Optimal, 4326 cols, 0 s) ECMP r 1.500 verify True
+2026-12-08 14:04:39,214 INFO [216 LPs, 1959 s] n=48 d=44 c=21..22 p=1 h=2 seed 1 matrix 1: LP r 0.97572 (Optimal, 4331 cols, 0 s) ECMP r 1.693 verify True
+2026-12-08 14:04:39,314 INFO [216 LPs, 1959 s] n=48 d=44 c=21..22 p=1 h=2 seed 2 matrix 0: LP r 0.97316 (Optimal, 4344 cols, 0 s) ECMP r 1.943 verify True
+2026-12-08 14:04:39,378 INFO [216 LPs, 1960 s] n=48 d=44 c=21..22 p=1 h=2 seed 2 matrix 1: LP r 0.98085 (Optimal, 4334 cols, 0 s) ECMP r 1.943 verify True
+2026-12-08 14:04:39,488 INFO [216 LPs, 1960 s] n=48 d=44 c=21..22 p=1 h=2 seed 3 matrix 0: LP r 0.97646 (Optimal, 4335 cols, 0 s) ECMP r 1.693 verify True
+2026-12-08 14:04:40,242 INFO [216 LPs, 1960 s] n=48 d=44 c=21..22 p=1 h=2 seed 3 matrix 1: LP r 0.97325 (Optimal, 4342 cols, 1 s) ECMP r 1.682 verify True
+2026-12-08 14:04:40,245 INFO 128p-1024-rail-h24: trim n=48 d=44 p=1 h=2: r 0.9755 [0.9732, 0.9808] -> pass
+2026-12-08 14:04:40,247 INFO 128p-1024-rail-h2: trim n=48 d=44 p=1 h=2: r 0.9755 [0.9732, 0.9808] -> pass
+2026-12-08 14:04:44,939 INFO [221 LPs, 1965 s] n=103 d=88 c=32..40 p=1 h=2 seed 1 matrix 1: LP r 0.94476 (Optimal, 19635 cols, 5 s) ECMP r 2.045 verify True
+2026-12-08 14:04:47,758 INFO [221 LPs, 1968 s] n=103 d=88 c=32..40 p=1 h=2 seed 2 matrix 0: LP r 0.94469 (Optimal, 19590 cols, 3 s) ECMP r 2.045 verify True
+2026-12-08 14:04:48,736 INFO [221 LPs, 1969 s] n=103 d=88 c=32..40 p=1 h=2 seed 2 matrix 1: LP r 0.94412 (Optimal, 19621 cols, 1 s) ECMP r 2.045 verify True
+2026-12-08 14:04:50,425 INFO [221 LPs, 1971 s] n=103 d=88 c=32..40 p=1 h=2 seed 3 matrix 0: LP r 0.94375 (Optimal, 19640 cols, 2 s) ECMP r 2.045 verify True
+2026-12-08 14:04:51,510 INFO [221 LPs, 1972 s] n=103 d=88 c=32..40 p=1 h=2 seed 3 matrix 1: LP r 0.94496 (Optimal, 19656 cols, 1 s) ECMP r 2.045 verify True
+2026-12-08 14:04:51,511 INFO 128p-4096-per_rack-h2: confirm n=103 p=1 h=2 over 6 LPs: r 0.9449 [0.9438, 0.9470] -> pass
+2026-12-08 14:07:02,267 INFO [227 LPs, 2102 s] n=1008 d=47 c=16..17 p=47 h=4 seed 1 matrix 0: LP r 1.00695 (Optimal, 244848 cols, 531 s) ECMP r 8.358 verify True
+2026-12-08 14:07:02,267 INFO 64p-16384-rail-h24: screen n=1008 d=47 c=16..17: p=47 h=2 1.0444, p=20 h=4 1.0109, p=47 h=4 1.0070 -> fail
+2026-12-08 14:07:02,268 INFO 64p-16384-rail-h24: screen n=1024 d=48 c=16..16: p=20 h=2 1.0088, p=48 h=2 1.0034, p=19 h=4 0.9726, p=48 h=4 0.9676 -> pass
+2026-12-08 14:08:14,098 INFO [230 LPs, 2174 s] n=511 d=88 c=32..40 p=88 h=2 seed 1 matrix 0: LP r 1.00138 (Optimal, 157424 cols, 240 s) ECMP r 3.636 verify True
+2026-12-08 14:08:14,099 INFO 128p-16384-per_rack-h2: screen n=511 d=88 c=32..40: p=88 h=2 1.0014 -> fail
+2026-12-08 14:08:16,576 INFO [235 LPs, 2177 s] n=104 d=88 c=39..40 p=1 h=2 seed 1 matrix 1: LP r 0.93860 (Optimal, 19908 cols, 2 s) ECMP r 2.011 verify True
+2026-12-08 14:08:18,420 INFO [235 LPs, 2179 s] n=104 d=88 c=39..40 p=1 h=2 seed 2 matrix 0: LP r 0.93819 (Optimal, 19887 cols, 2 s) ECMP r 2.017 verify True
+2026-12-08 14:08:22,823 INFO [235 LPs, 2183 s] n=104 d=88 c=39..40 p=1 h=2 seed 2 matrix 1: LP r 0.93702 (Optimal, 19887 cols, 4 s) ECMP r 2.023 verify True
+2026-12-08 14:08:31,587 INFO [235 LPs, 2192 s] n=104 d=88 c=39..40 p=1 h=2 seed 3 matrix 0: LP r 0.93823 (Optimal, 19902 cols, 8 s) ECMP r 2.011 verify True
+2026-12-08 14:08:35,161 INFO [235 LPs, 2195 s] n=104 d=88 c=39..40 p=1 h=2 seed 3 matrix 1: LP r 0.93819 (Optimal, 19913 cols, 3 s) ECMP r 2.011 verify True
+2026-12-08 14:08:35,161 INFO 128p-4096-rail-h2: confirm n=104 p=1 h=2 over 6 LPs: r 0.9382 [0.9370, 0.9390] -> pass
+2026-12-08 14:08:38,630 INFO [241 LPs, 2199 s] n=103 d=88 c=32..40 p=1 h=4 seed 1 matrix 1: LP r 0.93462 (Optimal, 22416 cols, 3 s) ECMP r 1.591 verify True
+2026-12-08 14:08:46,792 INFO [241 LPs, 2207 s] n=103 d=88 c=32..40 p=1 h=4 seed 2 matrix 0: LP r 0.93464 (Optimal, 22359 cols, 8 s) ECMP r 1.705 verify True
+2026-12-08 14:08:51,689 INFO [241 LPs, 2212 s] n=103 d=88 c=32..40 p=1 h=4 seed 2 matrix 1: LP r 0.93462 (Optimal, 22391 cols, 5 s) ECMP r 1.705 verify True
+2026-12-08 14:08:59,618 INFO [241 LPs, 2220 s] n=103 d=88 c=32..40 p=1 h=4 seed 3 matrix 0: LP r 0.93379 (Optimal, 22398 cols, 8 s) ECMP r 1.705 verify True
+2026-12-08 14:09:01,621 INFO [241 LPs, 2222 s] n=504 d=95 c=32..33 p=95 h=2 seed 1 matrix 0: LP r 0.93360 (Optimal, 165987 cols, 274 s) ECMP r 3.468 verify True
+2026-12-08 14:09:01,623 INFO 128p-16384-rail-h2: screen n=504 d=95 c=32..33: p=95 h=2 0.9336 -> pass
+2026-12-08 14:09:04,132 INFO [242 LPs, 2224 s] n=103 d=88 c=32..40 p=1 h=4 seed 3 matrix 1: LP r 0.93422 (Optimal, 22400 cols, 4 s) ECMP r 1.591 verify True
+2026-12-08 14:09:04,134 INFO 128p-4096-per_rack-h24: confirm n=103 p=1 h=4 over 6 LPs: r 0.9348 [0.9338, 0.9367] -> pass
+2026-12-08 14:09:07,568 INFO [248 LPs, 2228 s] n=104 d=88 c=39..40 p=1 h=4 seed 1 matrix 1: LP r 0.92813 (Optimal, 22870 cols, 6 s) ECMP r 1.568 verify True
+2026-12-08 14:09:08,215 INFO [248 LPs, 2228 s] n=104 d=88 c=39..40 p=1 h=4 seed 2 matrix 0: LP r 0.92763 (Optimal, 22780 cols, 4 s) ECMP r 1.699 verify True
+2026-12-08 14:09:14,852 INFO [248 LPs, 2235 s] n=104 d=88 c=39..40 p=1 h=4 seed 2 matrix 1: LP r 0.92706 (Optimal, 22812 cols, 7 s) ECMP r 1.705 verify True
+2026-12-08 14:09:17,795 INFO [248 LPs, 2238 s] n=104 d=88 c=39..40 p=1 h=4 seed 3 matrix 0: LP r 0.92668 (Optimal, 22864 cols, 9 s) ECMP r 1.688 verify True
+2026-12-08 14:09:22,177 INFO [248 LPs, 2242 s] n=104 d=88 c=39..40 p=1 h=4 seed 3 matrix 1: LP r 0.92757 (Optimal, 22843 cols, 7 s) ECMP r 1.778 verify True
+2026-12-08 14:09:22,178 INFO 128p-4096-rail-h24: confirm n=104 p=1 h=4 over 6 LPs: r 0.9276 [0.9267, 0.9286] -> pass
+2026-12-08 14:09:59,588 INFO [254 LPs, 2280 s] n=1027 d=48 c=8..16 p=20 h=2 seed 1 matrix 0: LP r 1.00629 (Optimal, 202805 cols, 301 s) ECMP r 7.833 verify True
+2026-12-08 14:11:18,617 INFO [254 LPs, 2359 s] n=1027 d=48 c=8..16 p=48 h=2 seed 1 matrix 0: LP r 1.00073 (Optimal, 188571 cols, 252 s) ECMP r 8.333 verify True
+2026-12-08 14:11:18,617 INFO 64p-16384-per_rack-h2: screen n=1027 d=48 c=8..16: p=20 h=2 1.0063, p=48 h=2 1.0007 -> fail
+2026-12-08 14:12:32,497 INFO [256 LPs, 2433 s] n=1032 d=48 c=15..16 p=48 h=2 seed 1 matrix 1: LP r 0.99750 (Optimal, 189666 cols, 188 s) ECMP r 8.333 verify True
+2026-12-08 14:12:57,409 INFO [256 LPs, 2458 s] n=1032 d=48 c=15..16 p=48 h=2 seed 2 matrix 0: LP r 0.99634 (Optimal, 190377 cols, 205 s) ECMP r 9.229 verify True
+2026-12-08 14:13:29,500 INFO [256 LPs, 2490 s] n=1032 d=48 c=15..16 p=48 h=2 seed 2 matrix 1: LP r 0.99661 (Optimal, 189953 cols, 202 s) ECMP r 8.833 verify True
+2026-12-08 14:13:34,739 INFO [256 LPs, 2495 s] n=1032 d=48 c=15..16 p=48 h=2 seed 3 matrix 0: LP r 0.99748 (Optimal, 190068 cols, 131 s) ECMP r 9.000 verify True
+2026-12-08 14:13:35,205 INFO [256 LPs, 2495 s] n=57 d=40 c=16..24 p=1 h=2 seed 1 matrix 0: LP r 0.98368 (Optimal, 5445 cols, 0 s) ECMP r 2.400 verify True
+2026-12-08 14:13:35,659 INFO [256 LPs, 2496 s] n=57 d=40 c=16..24 p=40 h=2 seed 1 matrix 0: LP r 0.98368 (Optimal, 5445 cols, 0 s) ECMP r 2.400 verify True
+2026-12-08 14:13:35,660 INFO 64p-1024-per_rack-h2: screen n=57 d=40 c=16..24: p=1 h=2 0.9837, p=40 h=2 0.9837 -> pass
+2026-12-08 14:13:36,493 INFO [258 LPs, 2497 s] n=57 d=40 c=16..24 p=1 h=4 seed 1 matrix 0: LP r 0.96097 (Optimal, 6849 cols, 1 s) ECMP r 1.900 verify True
+2026-12-08 14:13:37,325 INFO [258 LPs, 2498 s] n=57 d=40 c=16..24 p=40 h=4 seed 1 matrix 0: LP r 0.96097 (Optimal, 6849 cols, 1 s) ECMP r 1.900 verify True
+2026-12-08 14:13:37,326 INFO 64p-1024-per_rack-h24: screen n=57 d=40 c=16..24: p=1 h=2 0.9837, p=40 h=2 0.9837, p=1 h=4 0.9610, p=40 h=4 0.9610 -> pass
+2026-12-08 14:13:37,949 INFO [260 LPs, 2498 s] n=56 d=41 c=18..19 p=1 h=2 seed 1 matrix 0: LP r 0.96954 (Optimal, 5415 cols, 1 s) ECMP r 2.037 verify True
+2026-12-08 14:13:38,456 INFO [260 LPs, 2499 s] n=56 d=41 c=18..19 p=1 h=2 seed 1 matrix 1: LP r 0.96720 (Optimal, 5414 cols, 0 s) ECMP r 2.256 verify True
+2026-12-08 14:13:38,897 INFO [260 LPs, 2499 s] n=56 d=41 c=18..19 p=1 h=2 seed 2 matrix 0: LP r 0.96623 (Optimal, 5413 cols, 0 s) ECMP r 2.280 verify True
+2026-12-08 14:13:39,440 INFO [260 LPs, 2500 s] n=56 d=41 c=18..19 p=1 h=2 seed 2 matrix 1: LP r 0.96952 (Optimal, 5382 cols, 1 s) ECMP r 2.049 verify True
+2026-12-08 14:13:39,857 INFO [260 LPs, 2500 s] n=56 d=41 c=18..19 p=1 h=2 seed 3 matrix 0: LP r 0.96479 (Optimal, 5375 cols, 0 s) ECMP r 2.256 verify True
+2026-12-08 14:13:40,454 INFO [260 LPs, 2501 s] n=56 d=41 c=18..19 p=1 h=2 seed 3 matrix 1: LP r 0.96590 (Optimal, 5392 cols, 1 s) ECMP r 2.049 verify True
+2026-12-08 14:13:40,454 INFO 64p-1024-rail-h2: trim n=56 d=41 p=1 h=2: r 0.9672 [0.9648, 0.9695] -> pass
+2026-12-08 14:13:41,318 INFO [266 LPs, 2501 s] n=56 d=41 c=18..19 p=1 h=4 seed 1 matrix 0: LP r 0.94948 (Optimal, 6740 cols, 1 s) ECMP r 1.768 verify True
+2026-12-08 14:13:42,387 INFO [266 LPs, 2503 s] n=56 d=41 c=18..19 p=1 h=4 seed 1 matrix 1: LP r 0.94567 (Optimal, 6776 cols, 1 s) ECMP r 1.890 verify True
+2026-12-08 14:13:43,273 INFO [266 LPs, 2503 s] n=56 d=41 c=18..19 p=1 h=4 seed 2 matrix 0: LP r 0.94454 (Optimal, 6772 cols, 1 s) ECMP r 1.787 verify True
+2026-12-08 14:13:43,969 INFO [266 LPs, 2504 s] n=56 d=41 c=18..19 p=1 h=4 seed 2 matrix 1: LP r 0.94798 (Optimal, 6685 cols, 1 s) ECMP r 1.713 verify True
+2026-12-08 14:13:44,705 INFO [266 LPs, 2505 s] n=56 d=41 c=18..19 p=1 h=4 seed 3 matrix 0: LP r 0.94344 (Optimal, 6702 cols, 1 s) ECMP r 1.707 verify True
+2026-12-08 14:13:45,624 INFO [266 LPs, 2506 s] n=56 d=41 c=18..19 p=1 h=4 seed 3 matrix 1: LP r 0.94572 (Optimal, 6684 cols, 1 s) ECMP r 1.659 verify True
+2026-12-08 14:13:45,625 INFO 64p-1024-rail-h24: trim n=56 d=41 p=1 h=4: r 0.9461 [0.9434, 0.9495] -> pass
+2026-12-08 14:13:55,688 INFO [272 LPs, 2516 s] n=483 d=88 c=32..40 p=88 h=4 seed 1 matrix 0: LP r 1.00088 (Optimal, 222970 cols, 24 s) ECMP r 4.068 verify True
+2026-12-08 14:15:21,984 INFO [272 LPs, 2602 s] n=483 d=88 c=32..40 p=88 h=2 seed 1 matrix 0: LP r 1.05768 (Optimal, 147956 cols, 143 s) ECMP r 4.909 verify True
+2026-12-08 14:15:21,985 INFO 128p-16384-per_rack-h24: screen n=483 d=88 c=32..40: p=88 h=2 1.0577, p=88 h=4 1.0009 -> fail
+2026-12-08 14:15:34,257 INFO [274 LPs, 2614 s] n=1032 d=48 c=15..16 p=48 h=2 seed 3 matrix 1: LP r 0.99681 (Optimal, 190264 cols, 177 s) ECMP r 8.802 verify True
+2026-12-08 14:15:34,258 INFO 64p-16384-rail-h2: confirm n=1032 p=48 h=2 over 6 LPs: r 0.9970 [0.9963, 0.9975] -> pass
+2026-12-08 14:15:34,260 INFO 64p-16384-rail-h2: smallest 1:1 RNG n=1032 d=48 (c 15..16) at p=48 h=2, worst r 0.99752; tree 1280 switches; switch saving 19.4%
+2026-12-08 14:15:42,152 INFO [274 LPs, 2622 s] n=248 d=46 c=16..17 p=46 h=2 seed 1 matrix 0: LP r 0.98352 (Optimal, 39826 cols, 20 s) ECMP r 2.793 verify True
+2026-12-08 14:15:58,083 INFO [274 LPs, 2638 s] n=248 d=46 c=16..17 p=46 h=2 seed 1 matrix 1: LP r 0.97882 (Optimal, 39516 cols, 24 s) ECMP r 3.130 verify True
+2026-12-08 14:16:01,490 INFO [274 LPs, 2642 s] n=248 d=46 c=16..17 p=46 h=2 seed 2 matrix 0: LP r 0.98047 (Optimal, 39548 cols, 19 s) ECMP r 3.130 verify True
+2026-12-08 14:16:04,197 INFO [274 LPs, 2644 s] n=1023 d=40 c=16..24 p=40 h=2 seed 1 matrix 0: LP r 1.25257 (Optimal, 165114 cols, 133 s) ECMP r 10.200 verify True
+2026-12-08 14:16:20,411 INFO [274 LPs, 2661 s] n=248 d=46 c=16..17 p=46 h=2 seed 2 matrix 1: LP r 0.98220 (Optimal, 39717 cols, 22 s) ECMP r 4.000 verify True
+2026-12-08 14:16:22,501 INFO [274 LPs, 2663 s] n=248 d=46 c=16..17 p=46 h=2 seed 3 matrix 0: LP r 0.97940 (Optimal, 39599 cols, 21 s) ECMP r 3.130 verify True
+2026-12-08 14:16:22,574 INFO [274 LPs, 2663 s] n=256 d=44 c=16..16 p=44 h=4 seed 1 matrix 0: LP r 0.94948 (Optimal, 59177 cols, 2 s) ECMP r 3.212 verify True
+2026-12-08 14:16:22,958 INFO [274 LPs, 2663 s] n=248 d=46 c=16..17 p=46 h=2 seed 3 matrix 1: LP r 0.98334 (Optimal, 39673 cols, 18 s) ECMP r 2.978 verify True
+2026-12-08 14:16:22,959 INFO 64p-4096-rail-h2: trim n=248 d=46 p=46 h=2: r 0.9813 [0.9788, 0.9835] -> pass
+2026-12-08 14:16:22,959 INFO 64p-4096-rail-h2: smallest 1:1 RNG n=248 d=46 (c 16..17) at p=46 h=2, worst r 0.98352; tree 320 switches; switch saving 22.5%
+2026-12-08 14:16:25,207 INFO [274 LPs, 2665 s] n=256 d=44 c=16..16 p=44 h=4 seed 2 matrix 1: LP r 0.94532 (Optimal, 59071 cols, 2 s) ECMP r 2.939 verify True
+2026-12-08 14:16:25,273 INFO [274 LPs, 2665 s] n=256 d=44 c=16..16 p=44 h=4 seed 1 matrix 1: LP r 0.94903 (Optimal, 59150 cols, 2 s) ECMP r 3.000 verify True
+2026-12-08 14:16:25,340 INFO [274 LPs, 2666 s] n=256 d=44 c=16..16 p=44 h=4 seed 2 matrix 0: LP r 0.94744 (Optimal, 59121 cols, 2 s) ECMP r 2.909 verify True
+2026-12-08 14:16:27,223 INFO [274 LPs, 2667 s] n=256 d=44 c=16..16 p=44 h=4 seed 3 matrix 0: LP r 0.94807 (Optimal, 59280 cols, 2 s) ECMP r 3.152 verify True
+2026-12-08 14:16:27,457 INFO [274 LPs, 2668 s] n=256 d=44 c=16..16 p=44 h=4 seed 3 matrix 1: LP r 0.94782 (Optimal, 59231 cols, 2 s) ECMP r 3.030 verify True
+2026-12-08 14:16:27,457 INFO 64p-4096-per_rack-h24: trim n=256 d=44 p=44 h=4: r 0.9479 [0.9453, 0.9495] -> pass
+2026-12-08 14:16:43,636 INFO [280 LPs, 2684 s] n=256 d=44 c=16..16 p=44 h=2 seed 1 matrix 0: LP r 0.99885 (Optimal, 39426 cols, 16 s) ECMP r 3.636 verify True
+2026-12-08 14:16:53,618 INFO [280 LPs, 2694 s] n=256 d=44 c=16..16 p=44 h=2 seed 1 matrix 1: LP r 0.99797 (Optimal, 39414 cols, 10 s) ECMP r 3.455 verify True
+2026-12-08 14:17:00,231 INFO [280 LPs, 2700 s] n=256 d=44 c=16..16 p=44 h=2 seed 2 matrix 0: LP r 0.99565 (Optimal, 39495 cols, 6 s) ECMP r 3.455 verify True
+2026-12-08 14:17:05,833 INFO [280 LPs, 2706 s] n=256 d=44 c=16..16 p=44 h=2 seed 2 matrix 1: LP r 0.99804 (Optimal, 39348 cols, 5 s) ECMP r 3.636 verify True
+2026-12-08 14:17:11,373 INFO [280 LPs, 2712 s] n=256 d=44 c=16..16 p=44 h=2 seed 3 matrix 0: LP r 0.99725 (Optimal, 39508 cols, 5 s) ECMP r 3.636 verify True
+2026-12-08 14:17:16,217 INFO [280 LPs, 2716 s] n=256 d=44 c=16..16 p=44 h=2 seed 3 matrix 1: LP r 0.99675 (Optimal, 39479 cols, 5 s) ECMP r 3.818 verify True
+2026-12-08 14:17:16,217 INFO 64p-4096-per_rack-h2: trim n=256 d=44 p=44 h=2: r 0.9974 [0.9956, 0.9989] -> pass
+2026-12-08 14:17:16,217 INFO 64p-4096-per_rack-h2: smallest 1:1 RNG n=256 d=44 (c 16..16) at p=44 h=2, worst r 0.99885; tree 320 switches; switch saving 20.0%
+2026-12-08 14:17:26,951 INFO [280 LPs, 2727 s] n=232 d=46 c=17..18 p=46 h=4 seed 1 matrix 1: LP r 0.98558 (Optimal, 55266 cols, 11 s) ECMP r 3.188 verify True
+2026-12-08 14:17:33,169 INFO [280 LPs, 2733 s] n=448 d=91 c=36..37 p=91 h=4 seed 1 matrix 0: LP r 1.03051 (Optimal, 209910 cols, 64 s) ECMP r 3.253 verify True
+2026-12-08 14:17:33,507 INFO [280 LPs, 2734 s] n=1023 d=40 c=16..24 p=40 h=4 seed 1 matrix 0: LP r 1.20779 (Optimal, 228194 cols, 211 s) ECMP r 10.617 verify True
+2026-12-08 14:17:33,508 INFO 64p-16384-per_rack-h24: prune check n=1023: best screen r 1.2078 -> prune holds
+2026-12-08 14:17:36,797 INFO [286 LPs, 2737 s] n=232 d=46 c=17..18 p=46 h=4 seed 2 matrix 0: LP r 0.98769 (Optimal, 55396 cols, 10 s) ECMP r 2.821 verify True
+2026-12-08 14:17:42,322 INFO [286 LPs, 2742 s] n=232 d=46 c=17..18 p=46 h=4 seed 2 matrix 1: LP r 0.98874 (Optimal, 55294 cols, 9 s) ECMP r 2.924 verify True
+2026-12-08 14:17:42,385 INFO [286 LPs, 2743 s] n=48 d=42 c=21..22 p=1 h=2 seed 1 matrix 1: LP r 1.04171 (Optimal, 4257 cols, 0 s) ECMP r 2.036 verify True
+2026-12-08 14:17:42,478 INFO [286 LPs, 2743 s] n=48 d=42 c=21..22 p=1 h=2 seed 2 matrix 0: LP r 1.03315 (Optimal, 4250 cols, 0 s) ECMP r 1.810 verify True
+2026-12-08 14:17:42,527 INFO [286 LPs, 2743 s] n=48 d=42 c=21..22 p=1 h=2 seed 2 matrix 1: LP r 1.03539 (Optimal, 4267 cols, 0 s) ECMP r 1.810 verify True
+2026-12-08 14:17:42,781 INFO [286 LPs, 2743 s] n=48 d=42 c=21..22 p=1 h=2 seed 3 matrix 0: LP r 1.03414 (Optimal, 4250 cols, 0 s) ECMP r 2.048 verify True
+2026-12-08 14:17:42,935 INFO [286 LPs, 2743 s] n=232 d=46 c=17..18 p=46 h=4 seed 3 matrix 0: LP r 0.98528 (Optimal, 55085 cols, 9 s) ECMP r 2.728 verify True
+2026-12-08 14:17:42,957 INFO [286 LPs, 2743 s] n=48 d=42 c=21..22 p=1 h=2 seed 3 matrix 1: LP r 1.03855 (Optimal, 4249 cols, 0 s) ECMP r 2.071 verify True
+2026-12-08 14:17:42,957 INFO 128p-1024-rail-h24: trim n=48 d=42 p=1 h=2: r 1.0370 [1.0331, 1.0417] -> fail
+2026-12-08 14:17:42,957 INFO 128p-1024-rail-h2: trim n=48 d=42 p=1 h=2: r 1.0370 [1.0331, 1.0417] -> fail
+2026-12-08 14:17:44,568 INFO [292 LPs, 2745 s] n=232 d=46 c=17..18 p=46 h=4 seed 3 matrix 1: LP r 0.98647 (Optimal, 55120 cols, 8 s) ECMP r 3.136 verify True
+2026-12-08 14:17:44,569 INFO 64p-4096-rail-h24: confirm n=232 p=46 h=4 over 6 LPs: r 0.9865 [0.9852, 0.9887] -> pass
+2026-12-08 14:17:44,569 INFO 64p-4096-rail-h24: smallest 1:1 RNG n=232 d=46 (c 17..18) at p=46 h=4, worst r 0.98874; tree 320 switches; switch saving 27.5%
+2026-12-08 14:17:44,989 INFO [292 LPs, 2745 s] n=103 d=84 c=32..40 p=1 h=2 seed 1 matrix 1: LP r 1.00396 (Optimal, 19244 cols, 2 s) ECMP r 2.381 verify True
+2026-12-08 14:17:45,852 INFO [292 LPs, 2746 s] n=103 d=84 c=32..40 p=1 h=2 seed 1 matrix 0: LP r 1.00491 (Optimal, 19231 cols, 3 s) ECMP r 2.143 verify True
+2026-12-08 14:17:46,421 INFO [292 LPs, 2747 s] n=103 d=84 c=32..40 p=1 h=2 seed 2 matrix 1: LP r 1.00455 (Optimal, 19236 cols, 1 s) ECMP r 2.143 verify True
+2026-12-08 14:17:47,531 INFO [292 LPs, 2748 s] n=103 d=84 c=32..40 p=1 h=2 seed 2 matrix 0: LP r 1.00393 (Optimal, 19262 cols, 3 s) ECMP r 2.381 verify True
+2026-12-08 14:17:47,843 INFO [292 LPs, 2748 s] n=103 d=84 c=32..40 p=1 h=2 seed 3 matrix 1: LP r 1.00737 (Optimal, 19241 cols, 1 s) ECMP r 2.143 verify True
+2026-12-08 14:17:48,216 INFO [292 LPs, 2748 s] n=103 d=84 c=32..40 p=1 h=2 seed 3 matrix 0: LP r 1.00328 (Optimal, 19210 cols, 2 s) ECMP r 2.381 verify True
+2026-12-08 14:17:48,217 INFO [292 LPs, 2748 s] n=448 d=91 c=36..37 p=91 h=2 seed 1 matrix 0: LP r 1.09071 (Optimal, 139800 cols, 81 s) ECMP r 3.643 verify True
+2026-12-08 14:17:48,217 INFO 128p-16384-rail-h24: screen n=448 d=91 c=36..37: p=91 h=2 1.0907, p=91 h=4 1.0305 -> fail
+2026-12-08 14:17:48,219 INFO 128p-4096-per_rack-h2: trim n=103 d=84 p=1 h=2: r 1.0047 [1.0033, 1.0074] -> fail
+2026-12-08 14:19:13,903 INFO [300 LPs, 2834 s] n=1016 d=47 c=16..17 p=47 h=2 seed 1 matrix 0: LP r 1.03732 (Optimal, 184111 cols, 83 s) ECMP r 8.872 verify True
+2026-12-08 14:20:00,610 INFO [300 LPs, 2881 s] n=512 d=96 c=32..32 p=96 h=2 seed 1 matrix 1: LP r 0.91221 (Optimal, 170931 cols, 131 s) ECMP r 3.333 verify True
+2026-12-08 14:21:40,663 INFO [300 LPs, 2981 s] n=512 d=96 c=32..32 p=96 h=2 seed 2 matrix 1: LP r 0.90935 (Optimal, 170148 cols, 98 s) ECMP r 3.333 verify True
+2026-12-08 14:21:41,816 INFO [300 LPs, 2982 s] n=512 d=96 c=32..32 p=96 h=2 seed 2 matrix 0: LP r 0.91040 (Optimal, 170483 cols, 146 s) ECMP r 3.500 verify True
+2026-12-08 14:21:48,919 INFO [300 LPs, 2989 s] n=1016 d=47 c=16..17 p=20 h=4 seed 1 matrix 0: LP r 1.00402 (Optimal, 285285 cols, 236 s) ECMP r 8.571 verify True
+2026-12-08 14:21:50,741 INFO [300 LPs, 2991 s] n=104 d=85 c=39..40 p=1 h=2 seed 1 matrix 0: LP r 0.98454 (Optimal, 19667 cols, 2 s) ECMP r 2.306 verify True
+2026-12-08 14:21:52,502 INFO [300 LPs, 2993 s] n=104 d=85 c=39..40 p=1 h=2 seed 1 matrix 1: LP r 0.98136 (Optimal, 19638 cols, 2 s) ECMP r 2.112 verify True
+2026-12-08 14:21:54,930 INFO [300 LPs, 2995 s] n=104 d=85 c=39..40 p=1 h=2 seed 2 matrix 0: LP r 0.98217 (Optimal, 19673 cols, 2 s) ECMP r 2.118 verify True
+2026-12-08 14:21:56,860 INFO [300 LPs, 2997 s] n=104 d=85 c=39..40 p=1 h=2 seed 2 matrix 1: LP r 0.98448 (Optimal, 19593 cols, 2 s) ECMP r 2.329 verify True
+2026-12-08 14:21:58,653 INFO [300 LPs, 2999 s] n=104 d=85 c=39..40 p=1 h=2 seed 3 matrix 0: LP r 0.98044 (Optimal, 19648 cols, 2 s) ECMP r 2.100 verify True
+2026-12-08 14:21:59,843 INFO [300 LPs, 3000 s] n=104 d=85 c=39..40 p=1 h=2 seed 3 matrix 1: LP r 0.98286 (Optimal, 19653 cols, 1 s) ECMP r 2.318 verify True
+2026-12-08 14:21:59,844 INFO 128p-4096-rail-h2: trim n=104 d=85 p=1 h=2: r 0.9826 [0.9804, 0.9845] -> pass
+2026-12-08 14:22:30,076 INFO [306 LPs, 3030 s] n=1016 d=47 c=16..17 p=47 h=4 seed 1 matrix 0: LP r 0.99980 (Optimal, 249022 cols, 278 s) ECMP r 8.571 verify True
+2026-12-08 14:22:30,076 INFO 64p-16384-rail-h24: screen n=1016 d=47 c=16..17: p=47 h=2 1.0373, p=20 h=4 1.0040, p=47 h=4 0.9998 -> pass
+2026-12-08 14:22:33,985 INFO [311 LPs, 3034 s] n=103 d=84 c=32..40 p=1 h=4 seed 1 matrix 0: LP r 0.99080 (Optimal, 22628 cols, 4 s) ECMP r 1.786 verify True
+2026-12-08 14:22:39,133 INFO [311 LPs, 3039 s] n=103 d=84 c=32..40 p=1 h=4 seed 1 matrix 1: LP r 0.98847 (Optimal, 22676 cols, 5 s) ECMP r 1.786 verify True
+2026-12-08 14:22:42,937 INFO [311 LPs, 3043 s] n=103 d=84 c=32..40 p=1 h=4 seed 2 matrix 0: LP r 0.99105 (Optimal, 22651 cols, 4 s) ECMP r 1.786 verify True
+2026-12-08 14:22:46,051 INFO [311 LPs, 3046 s] n=103 d=84 c=32..40 p=1 h=4 seed 2 matrix 1: LP r 0.98848 (Optimal, 22671 cols, 3 s) ECMP r 1.786 verify True
+2026-12-08 14:22:49,986 INFO [311 LPs, 3050 s] n=103 d=84 c=32..40 p=1 h=4 seed 3 matrix 0: LP r 0.98908 (Optimal, 22621 cols, 4 s) ECMP r 1.786 verify True
+2026-12-08 14:22:53,745 INFO [311 LPs, 3054 s] n=103 d=84 c=32..40 p=1 h=4 seed 3 matrix 1: LP r 0.99308 (Optimal, 22636 cols, 4 s) ECMP r 1.786 verify True
+2026-12-08 14:22:53,745 INFO 128p-4096-per_rack-h24: trim n=103 d=84 p=1 h=4: r 0.9902 [0.9885, 0.9931] -> pass
+2026-12-08 14:22:53,746 INFO 128p-4096-per_rack-h24: smallest 1:1 RNG n=103 d=84 (c 32..40) at p=1 h=4, worst r 0.99308; tree 96 switches; switch saving -7.3%
+2026-12-08 14:22:57,747 INFO [311 LPs, 3058 s] n=104 d=84 c=39..40 p=1 h=4 seed 1 matrix 0: LP r 0.98173 (Optimal, 22952 cols, 4 s) ECMP r 1.744 verify True
+2026-12-08 14:23:02,145 INFO [311 LPs, 3062 s] n=104 d=84 c=39..40 p=1 h=4 seed 1 matrix 1: LP r 0.98137 (Optimal, 23052 cols, 4 s) ECMP r 1.747 verify True
+2026-12-08 14:23:05,520 INFO [311 LPs, 3066 s] n=512 d=96 c=32..32 p=96 h=2 seed 3 matrix 0: LP r 0.91004 (Optimal, 170371 cols, 83 s) ECMP r 3.500 verify True
+2026-12-08 14:23:06,703 INFO [311 LPs, 3067 s] n=104 d=84 c=39..40 p=1 h=4 seed 2 matrix 0: LP r 0.98144 (Optimal, 23154 cols, 4 s) ECMP r 1.893 verify True
+2026-12-08 14:23:09,117 INFO [311 LPs, 3069 s] n=104 d=84 c=39..40 p=1 h=4 seed 2 matrix 1: LP r 0.98449 (Optimal, 23147 cols, 4 s) ECMP r 1.878 verify True
+2026-12-08 14:23:10,675 INFO [311 LPs, 3071 s] n=104 d=84 c=39..40 p=1 h=4 seed 3 matrix 0: LP r 0.98260 (Optimal, 23125 cols, 4 s) ECMP r 1.777 verify True
+2026-12-08 14:23:11,770 INFO [311 LPs, 3072 s] n=512 d=96 c=32..32 p=96 h=2 seed 3 matrix 1: LP r 0.91050 (Optimal, 170254 cols, 88 s) ECMP r 3.667 verify True
+2026-12-08 14:23:11,770 INFO 128p-16384-per_rack-h2: confirm n=512 p=96 h=2 over 6 LPs: r 0.9103 [0.9092, 0.9122] -> pass
+2026-12-08 14:23:13,182 INFO [317 LPs, 3073 s] n=104 d=84 c=39..40 p=1 h=4 seed 3 matrix 1: LP r 0.98263 (Optimal, 23054 cols, 4 s) ECMP r 1.863 verify True
+2026-12-08 14:23:13,182 INFO 128p-4096-rail-h24: trim n=104 d=84 p=1 h=4: r 0.9824 [0.9814, 0.9845] -> pass
+2026-12-08 14:23:13,506 INFO [323 LPs, 3074 s] n=55 d=40 c=16..24 p=1 h=2 seed 1 matrix 0: LP r 1.00985 (Optimal, 5216 cols, 0 s) ECMP r 2.500 verify True
+2026-12-08 14:23:13,821 INFO [323 LPs, 3074 s] n=55 d=40 c=16..24 p=40 h=2 seed 1 matrix 0: LP r 1.00985 (Optimal, 5216 cols, 0 s) ECMP r 2.500 verify True
+2026-12-08 14:23:13,821 INFO 64p-1024-per_rack-h2: screen n=55 d=40 c=16..24: p=1 h=2 1.0098, p=40 h=2 1.0098 -> fail
+2026-12-08 14:23:14,541 INFO [325 LPs, 3075 s] n=55 d=40 c=16..24 p=1 h=4 seed 1 matrix 0: LP r 0.98945 (Optimal, 6519 cols, 1 s) ECMP r 2.250 verify True
+2026-12-08 14:23:15,266 INFO [325 LPs, 3075 s] n=55 d=40 c=16..24 p=40 h=4 seed 1 matrix 0: LP r 0.98945 (Optimal, 6519 cols, 1 s) ECMP r 2.250 verify True
+2026-12-08 14:23:15,267 INFO 64p-1024-per_rack-h24: screen n=55 d=40 c=16..24: p=1 h=2 1.0098, p=40 h=2 1.0098, p=1 h=4 0.9894, p=40 h=4 0.9894 -> pass
+2026-12-08 14:23:15,731 INFO [329 LPs, 3076 s] n=56 d=39 c=18..19 p=1 h=2 seed 1 matrix 0: LP r 1.03980 (Optimal, 5257 cols, 0 s) ECMP r 2.167 verify True
+2026-12-08 14:23:16,247 INFO [329 LPs, 3076 s] n=56 d=39 c=18..19 p=1 h=2 seed 1 matrix 1: LP r 1.03608 (Optimal, 5318 cols, 0 s) ECMP r 2.179 verify True
+2026-12-08 14:23:16,517 INFO [329 LPs, 3077 s] n=56 d=39 c=18..19 p=1 h=2 seed 2 matrix 0: LP r 1.03457 (Optimal, 5267 cols, 0 s) ECMP r 2.333 verify True
+2026-12-08 14:23:16,929 INFO [329 LPs, 3077 s] n=56 d=39 c=18..19 p=1 h=2 seed 2 matrix 1: LP r 1.03356 (Optimal, 5277 cols, 0 s) ECMP r 2.346 verify True
+2026-12-08 14:23:17,187 INFO [329 LPs, 3077 s] n=56 d=39 c=18..19 p=1 h=2 seed 3 matrix 0: LP r 1.03615 (Optimal, 5294 cols, 0 s) ECMP r 2.564 verify True
+2026-12-08 14:23:17,642 INFO [329 LPs, 3078 s] n=56 d=39 c=18..19 p=1 h=2 seed 3 matrix 1: LP r 1.02682 (Optimal, 5233 cols, 0 s) ECMP r 2.321 verify True
+2026-12-08 14:23:17,642 INFO 64p-1024-rail-h2: trim n=56 d=39 p=1 h=2: r 1.0345 [1.0268, 1.0398] -> fail
+2026-12-08 14:23:18,128 INFO [335 LPs, 3078 s] n=56 d=39 c=18..19 p=1 h=4 seed 1 matrix 0: LP r 1.01158 (Optimal, 6695 cols, 0 s) ECMP r 1.917 verify True
+2026-12-08 14:23:18,652 INFO [335 LPs, 3079 s] n=56 d=39 c=18..19 p=1 h=4 seed 1 matrix 1: LP r 1.00854 (Optimal, 6787 cols, 0 s) ECMP r 1.929 verify True
+2026-12-08 14:23:19,483 INFO [335 LPs, 3080 s] n=56 d=39 c=18..19 p=1 h=4 seed 2 matrix 0: LP r 1.00910 (Optimal, 6718 cols, 1 s) ECMP r 2.000 verify True
+2026-12-08 14:23:20,049 INFO [335 LPs, 3080 s] n=56 d=39 c=18..19 p=1 h=4 seed 2 matrix 1: LP r 1.00695 (Optimal, 6732 cols, 1 s) ECMP r 1.897 verify True
+2026-12-08 14:23:20,962 INFO [335 LPs, 3081 s] n=56 d=39 c=18..19 p=1 h=4 seed 3 matrix 0: LP r 1.00540 (Optimal, 6749 cols, 1 s) ECMP r 1.974 verify True
+2026-12-08 14:23:21,640 INFO [335 LPs, 3082 s] n=56 d=39 c=18..19 p=1 h=4 seed 3 matrix 1: LP r 1.00122 (Optimal, 6619 cols, 1 s) ECMP r 1.853 verify True
+2026-12-08 14:23:21,641 INFO 64p-1024-rail-h24: trim n=56 d=39 p=1 h=4: r 1.0071 [1.0012, 1.0116] -> fail
+2026-12-08 14:23:28,882 INFO [341 LPs, 3089 s] n=488 d=94 c=33..34 p=94 h=2 seed 1 matrix 0: LP r 0.97164 (Optimal, 158474 cols, 88 s) ECMP r 4.043 verify True
+2026-12-08 14:23:28,882 INFO 128p-16384-rail-h2: screen n=488 d=94 c=33..34: p=94 h=2 0.9716 -> pass
+2026-12-08 14:23:41,509 INFO [342 LPs, 3102 s] n=484 d=88 c=32..40 p=88 h=4 seed 1 matrix 0: LP r 0.99914 (Optimal, 223505 cols, 11 s) ECMP r 3.409 verify True
+2026-12-08 14:23:43,411 INFO [342 LPs, 3104 s] n=256 d=42 c=16..16 p=42 h=4 seed 1 matrix 0: LP r 0.99656 (Optimal, 56574 cols, 2 s) ECMP r 3.651 verify True
+2026-12-08 14:23:44,972 INFO [342 LPs, 3105 s] n=256 d=42 c=16..16 p=42 h=4 seed 1 matrix 1: LP r 1.00181 (Optimal, 56775 cols, 1 s) ECMP r 3.492 verify True
+2026-12-08 14:23:46,615 INFO [342 LPs, 3107 s] n=256 d=42 c=16..16 p=42 h=4 seed 2 matrix 0: LP r 0.99435 (Optimal, 56338 cols, 1 s) ECMP r 3.302 verify True
+2026-12-08 14:23:48,315 INFO [342 LPs, 3108 s] n=256 d=42 c=16..16 p=42 h=4 seed 2 matrix 1: LP r 0.99880 (Optimal, 56628 cols, 1 s) ECMP r 3.397 verify True
+2026-12-08 14:23:50,078 INFO [342 LPs, 3110 s] n=256 d=42 c=16..16 p=42 h=4 seed 3 matrix 0: LP r 0.99702 (Optimal, 56501 cols, 1 s) ECMP r 3.651 verify True
+2026-12-08 14:23:52,005 INFO [342 LPs, 3112 s] n=256 d=42 c=16..16 p=42 h=4 seed 3 matrix 1: LP r 1.00137 (Optimal, 56613 cols, 2 s) ECMP r 3.460 verify True
+2026-12-08 14:23:52,005 INFO 64p-4096-per_rack-h24: trim n=256 d=42 p=42 h=4: r 0.9983 [0.9943, 1.0018] -> fail
+2026-12-08 14:24:33,197 INFO [348 LPs, 3153 s] n=1031 d=48 c=8..16 p=48 h=2 seed 1 matrix 0: LP r 0.99757 (Optimal, 189563 cols, 78 s) ECMP r 8.333 verify True
+2026-12-08 14:24:47,234 INFO [348 LPs, 3167 s] n=484 d=88 c=32..40 p=88 h=2 seed 1 matrix 0: LP r 1.05528 (Optimal, 148339 cols, 84 s) ECMP r 4.273 verify True
+2026-12-08 14:24:47,234 INFO 128p-16384-per_rack-h24: screen n=484 d=88 c=32..40: p=88 h=2 1.0553, p=88 h=4 0.9991 -> pass
+2026-12-08 14:24:54,833 INFO [353 LPs, 3175 s] n=1031 d=48 c=8..16 p=20 h=2 seed 1 matrix 0: LP r 1.00333 (Optimal, 203580 cols, 100 s) ECMP r 8.333 verify True
+2026-12-08 14:24:54,833 INFO 64p-16384-per_rack-h2: screen n=1031 d=48 c=8..16: p=20 h=2 1.0033, p=48 h=2 0.9976 -> pass
+2026-12-08 14:31:11,317 INFO [355 LPs, 3551 s] n=1024 d=47 c=16..16 p=47 h=4 seed 1 matrix 1: LP r 0.99182 (Optimal, 249688 cols, 393 s) ECMP r 7.922 verify True
+2026-12-08 14:32:00,785 INFO [355 LPs, 3601 s] n=1024 d=47 c=16..16 p=47 h=4 seed 1 matrix 0: LP r 0.99115 (Optimal, 249389 cols, 483 s) ECMP r 9.688 verify True
+2026-12-08 14:33:23,358 INFO [355 LPs, 3684 s] n=1024 d=47 c=16..16 p=47 h=4 seed 2 matrix 1: LP r 0.99153 (Optimal, 250110 cols, 504 s) ECMP r 8.645 verify True
+2026-12-08 14:33:23,474 INFO [355 LPs, 3684 s] n=48 d=43 c=21..22 p=1 h=2 seed 1 matrix 0: LP r 1.00248 (Optimal, 4290 cols, 0 s) ECMP r 2.035 verify True
+2026-12-08 14:33:23,576 INFO [355 LPs, 3684 s] n=48 d=43 c=21..22 p=1 h=2 seed 1 matrix 1: LP r 1.00759 (Optimal, 4300 cols, 0 s) ECMP r 2.035 verify True
+2026-12-08 14:33:23,831 INFO [355 LPs, 3684 s] n=48 d=43 c=21..22 p=1 h=2 seed 2 matrix 0: LP r 1.00266 (Optimal, 4301 cols, 0 s) ECMP r 1.791 verify True
+2026-12-08 14:33:23,873 INFO [355 LPs, 3684 s] n=48 d=43 c=21..22 p=1 h=2 seed 2 matrix 1: LP r 1.00343 (Optimal, 4284 cols, 0 s) ECMP r 1.791 verify True
+2026-12-08 14:33:24,224 INFO [355 LPs, 3684 s] n=48 d=43 c=21..22 p=1 h=2 seed 3 matrix 0: LP r 1.00260 (Optimal, 4309 cols, 0 s) ECMP r 1.767 verify True
+2026-12-08 14:33:24,497 INFO [355 LPs, 3685 s] n=48 d=43 c=21..22 p=1 h=2 seed 3 matrix 1: LP r 1.00572 (Optimal, 4305 cols, 0 s) ECMP r 1.779 verify True
+2026-12-08 14:33:24,497 INFO 128p-1024-rail-h24: trim n=48 d=43 p=1 h=2: r 1.0041 [1.0025, 1.0076] -> fail
+2026-12-08 14:33:24,497 INFO 128p-1024-rail-h2: trim n=48 d=43 p=1 h=2: r 1.0041 [1.0025, 1.0076] -> fail
+2026-12-08 14:33:24,498 INFO 128p-1024-rail-h24: smallest 1:1 RNG n=48 d=44 (c 21..22) at p=1 h=2, worst r 0.98085; tree 24 switches; switch saving -100.0%
+2026-12-08 14:33:24,498 INFO 128p-1024-rail-h2: smallest 1:1 RNG n=48 d=44 (c 21..22) at p=1 h=2, worst r 0.98085; tree 24 switches; switch saving -100.0%
+2026-12-08 14:36:36,536 INFO [355 LPs, 3877 s] n=1024 d=47 c=16..16 p=47 h=4 seed 2 matrix 0: LP r 0.99107 (Optimal, 249251 cols, 701 s) ECMP r 8.482 verify True
+2026-12-08 14:37:13,569 INFO [355 LPs, 3914 s] n=456 d=92 c=35..36 p=92 h=2 seed 1 matrix 0: LP r 1.06001 (Optimal, 143955 cols, 227 s) ECMP r 4.500 verify True
+2026-12-08 14:37:15,977 INFO [355 LPs, 3916 s] n=103 d=86 c=32..40 p=1 h=2 seed 1 matrix 0: LP r 0.97275 (Optimal, 19459 cols, 2 s) ECMP r 2.093 verify True
+2026-12-08 14:37:17,452 INFO [355 LPs, 3918 s] n=103 d=86 c=32..40 p=1 h=2 seed 1 matrix 1: LP r 0.97205 (Optimal, 19416 cols, 1 s) ECMP r 1.860 verify True
+2026-12-08 14:37:18,942 INFO [355 LPs, 3919 s] n=103 d=86 c=32..40 p=1 h=2 seed 2 matrix 0: LP r 0.97156 (Optimal, 19405 cols, 1 s) ECMP r 2.093 verify True
+2026-12-08 14:37:21,456 INFO [355 LPs, 3922 s] n=103 d=86 c=32..40 p=1 h=2 seed 2 matrix 1: LP r 0.97268 (Optimal, 19446 cols, 2 s) ECMP r 2.093 verify True
+2026-12-08 14:37:25,668 INFO [355 LPs, 3926 s] n=103 d=86 c=32..40 p=1 h=2 seed 3 matrix 0: LP r 0.97322 (Optimal, 19431 cols, 4 s) ECMP r 2.093 verify True
+2026-12-08 14:37:27,864 INFO [355 LPs, 3928 s] n=103 d=86 c=32..40 p=1 h=2 seed 3 matrix 1: LP r 0.97601 (Optimal, 19409 cols, 2 s) ECMP r 2.093 verify True
+2026-12-08 14:37:27,865 INFO 128p-4096-per_rack-h2: trim n=103 d=86 p=1 h=2: r 0.9730 [0.9716, 0.9760] -> pass
+2026-12-08 14:37:27,866 INFO 128p-4096-per_rack-h2: smallest 1:1 RNG n=103 d=86 (c 32..40) at p=1 h=2, worst r 0.97601; tree 96 switches; switch saving -7.3%
+2026-12-08 14:37:30,842 INFO [355 LPs, 3931 s] n=104 d=83 c=39..40 p=1 h=2 seed 1 matrix 0: LP r 1.01501 (Optimal, 19431 cols, 3 s) ECMP r 2.386 verify True
+2026-12-08 14:37:33,260 INFO [355 LPs, 3933 s] n=104 d=83 c=39..40 p=1 h=2 seed 1 matrix 1: LP r 1.01550 (Optimal, 19452 cols, 2 s) ECMP r 2.584 verify True
+2026-12-08 14:37:37,582 INFO [355 LPs, 3938 s] n=104 d=83 c=39..40 p=1 h=2 seed 2 matrix 0: LP r 1.01623 (Optimal, 19397 cols, 4 s) ECMP r 2.163 verify True
+2026-12-08 14:37:39,920 INFO [355 LPs, 3940 s] n=104 d=83 c=39..40 p=1 h=2 seed 2 matrix 1: LP r 1.01104 (Optimal, 19409 cols, 2 s) ECMP r 2.163 verify True
+2026-12-08 14:37:42,777 INFO [355 LPs, 3943 s] n=104 d=83 c=39..40 p=1 h=2 seed 3 matrix 0: LP r 1.01533 (Optimal, 19442 cols, 3 s) ECMP r 2.373 verify True
+2026-12-08 14:37:45,558 INFO [355 LPs, 3946 s] n=104 d=83 c=39..40 p=1 h=2 seed 3 matrix 1: LP r 1.01600 (Optimal, 19509 cols, 3 s) ECMP r 2.355 verify True
+2026-12-08 14:37:45,559 INFO 128p-4096-rail-h2: trim n=104 d=83 p=1 h=2: r 1.0149 [1.0110, 1.0162] -> fail
+2026-12-08 14:40:26,353 INFO [361 LPs, 4107 s] n=456 d=92 c=35..36 p=92 h=4 seed 1 matrix 0: LP r 1.00190 (Optimal, 216132 cols, 227 s) ECMP r 3.617 verify True
+2026-12-08 14:40:26,354 INFO 128p-16384-rail-h24: screen n=456 d=92 c=35..36: p=92 h=2 1.0600, p=92 h=4 1.0019 -> fail
+2026-12-08 14:42:39,828 INFO [366 LPs, 4240 s] n=1024 d=47 c=16..16 p=47 h=4 seed 3 matrix 0: LP r 0.99242 (Optimal, 250939 cols, 683 s) ECMP r 8.496 verify True
+2026-12-08 14:43:26,433 INFO [366 LPs, 4287 s] n=1024 d=47 c=16..16 p=47 h=4 seed 3 matrix 1: LP r 0.99137 (Optimal, 250325 cols, 680 s) ECMP r 8.652 verify True
+2026-12-08 14:43:26,434 INFO 64p-16384-per_rack-h24: trim n=1024 d=47 p=47 h=4: r 0.9916 [0.9911, 0.9924] -> pass
+2026-12-08 14:43:26,435 INFO 64p-16384-per_rack-h24: smallest 1:1 RNG n=1024 d=47 (c 16..16) at p=47 h=4, worst r 0.99242; tree 1280 switches; switch saving 20.0%
+2026-12-08 14:47:59,944 INFO [366 LPs, 4560 s] n=1016 d=47 c=16..17 p=47 h=4 seed 1 matrix 1: LP r 0.99962 (Optimal, 246955 cols, 609 s) ECMP r 8.128 verify True
+2026-12-08 14:51:08,295 INFO [366 LPs, 4748 s] n=1016 d=47 c=16..17 p=47 h=4 seed 3 matrix 0: LP r 0.99714 (Optimal, 247392 cols, 454 s) ECMP r 8.509 verify True
+2026-12-08 14:52:33,362 INFO [366 LPs, 4834 s] n=1016 d=47 c=16..17 p=47 h=4 seed 2 matrix 0: LP r 0.99924 (Optimal, 247012 cols, 721 s) ECMP r 8.190 verify True
+2026-12-08 14:53:20,395 INFO [366 LPs, 4881 s] n=1016 d=47 c=16..17 p=47 h=4 seed 2 matrix 1: LP r 0.99808 (Optimal, 247901 cols, 635 s) ECMP r 9.394 verify True
+2026-12-08 14:55:26,464 INFO [366 LPs, 5007 s] n=512 d=91 c=32..32 p=91 h=2 seed 1 matrix 0: LP r 0.96504 (Optimal, 162641 cols, 255 s) ECMP r 3.868 verify True
+2026-12-08 14:56:45,435 INFO [366 LPs, 5086 s] n=512 d=91 c=32..32 p=91 h=2 seed 1 matrix 1: LP r 0.96389 (Optimal, 162535 cols, 250 s) ECMP r 4.220 verify True
+2026-12-08 14:57:53,879 INFO [366 LPs, 5154 s] n=512 d=91 c=32..32 p=91 h=2 seed 2 matrix 0: LP r 0.96266 (Optimal, 162098 cols, 271 s) ECMP r 3.692 verify True
+2026-12-08 14:59:56,743 INFO [366 LPs, 5277 s] n=512 d=91 c=32..32 p=91 h=2 seed 2 matrix 1: LP r 0.96342 (Optimal, 162428 cols, 268 s) ECMP r 4.396 verify True
+2026-12-08 15:00:09,195 INFO [366 LPs, 5289 s] n=104 d=82 c=39..40 p=1 h=4 seed 1 matrix 0: LP r 1.01275 (Optimal, 23222 cols, 12 s) ECMP r 1.915 verify True
+2026-12-08 15:00:11,160 INFO [366 LPs, 5291 s] n=1016 d=47 c=16..17 p=47 h=4 seed 3 matrix 1: LP r 0.99861 (Optimal, 247006 cols, 724 s) ECMP r 8.707 verify True
+2026-12-08 15:00:11,161 INFO 64p-16384-rail-h24: confirm n=1016 p=47 h=4 over 6 LPs: r 0.9987 [0.9971, 0.9998] -> pass
+2026-12-08 15:00:11,163 INFO 64p-16384-rail-h24: smallest 1:1 RNG n=1016 d=47 (c 16..17) at p=47 h=4, worst r 0.99980; tree 1280 switches; switch saving 20.6%
+2026-12-08 15:00:16,733 INFO [366 LPs, 5297 s] n=104 d=82 c=39..40 p=1 h=4 seed 2 matrix 0: LP r 1.01274 (Optimal, 23160 cols, 5 s) ECMP r 1.933 verify True
+2026-12-08 15:00:17,185 INFO [366 LPs, 5297 s] n=104 d=82 c=39..40 p=1 h=4 seed 1 matrix 1: LP r 1.01334 (Optimal, 23312 cols, 8 s) ECMP r 1.915 verify True
+2026-12-08 15:00:23,456 INFO [366 LPs, 5304 s] n=104 d=82 c=39..40 p=1 h=4 seed 2 matrix 1: LP r 1.01231 (Optimal, 23168 cols, 7 s) ECMP r 1.936 verify True
+2026-12-08 15:00:24,305 INFO [366 LPs, 5304 s] n=104 d=82 c=39..40 p=1 h=4 seed 3 matrix 0: LP r 1.01252 (Optimal, 23148 cols, 7 s) ECMP r 1.930 verify True
+2026-12-08 15:00:24,994 INFO [366 LPs, 5305 s] n=56 d=40 c=16..24 p=1 h=2 seed 1 matrix 0: LP r 1.00978 (Optimal, 5327 cols, 1 s) ECMP r 2.600 verify True
+2026-12-08 15:00:25,467 INFO [366 LPs, 5306 s] n=56 d=40 c=16..24 p=40 h=2 seed 1 matrix 0: LP r 1.00978 (Optimal, 5327 cols, 0 s) ECMP r 2.600 verify True
+2026-12-08 15:00:25,468 INFO 64p-1024-per_rack-h2: screen n=56 d=40 c=16..24: p=1 h=2 1.0098, p=40 h=2 1.0098 -> fail
+2026-12-08 15:00:26,294 INFO [371 LPs, 5306 s] n=54 d=40 c=16..24 p=1 h=2 seed 1 matrix 0: LP r 1.03124 (Optimal, 5044 cols, 1 s) ECMP r 2.400 verify True
+2026-12-08 15:00:27,388 INFO [371 LPs, 5308 s] n=54 d=40 c=16..24 p=40 h=2 seed 1 matrix 0: LP r 1.03124 (Optimal, 5044 cols, 1 s) ECMP r 2.400 verify True
+2026-12-08 15:00:28,211 INFO [371 LPs, 5308 s] n=54 d=40 c=16..24 p=1 h=4 seed 1 matrix 0: LP r 1.00994 (Optimal, 6256 cols, 1 s) ECMP r 2.050 verify True
+2026-12-08 15:00:29,096 INFO [371 LPs, 5309 s] n=54 d=40 c=16..24 p=40 h=4 seed 1 matrix 0: LP r 1.00994 (Optimal, 6256 cols, 1 s) ECMP r 2.050 verify True
+2026-12-08 15:00:29,098 INFO 64p-1024-per_rack-h24: screen n=54 d=40 c=16..24: p=1 h=2 1.0312, p=40 h=2 1.0312, p=1 h=4 1.0099, p=40 h=4 1.0099 -> fail
+2026-12-08 15:00:29,940 INFO [376 LPs, 5310 s] n=56 d=40 c=18..19 p=1 h=2 seed 1 matrix 0: LP r 1.00043 (Optimal, 5327 cols, 1 s) ECMP r 2.125 verify True
+2026-12-08 15:00:30,496 INFO [376 LPs, 5311 s] n=56 d=40 c=18..19 p=1 h=2 seed 1 matrix 1: LP r 1.00392 (Optimal, 5319 cols, 1 s) ECMP r 2.113 verify True
+2026-12-08 15:00:31,293 INFO [376 LPs, 5311 s] n=56 d=40 c=18..19 p=1 h=2 seed 2 matrix 0: LP r 1.00204 (Optimal, 5343 cols, 1 s) ECMP r 2.113 verify True
+2026-12-08 15:00:31,460 INFO [376 LPs, 5312 s] n=104 d=82 c=39..40 p=1 h=4 seed 3 matrix 1: LP r 1.01269 (Optimal, 23340 cols, 8 s) ECMP r 1.921 verify True
+2026-12-08 15:00:31,461 INFO 128p-4096-rail-h24: trim n=104 d=82 p=1 h=4: r 1.0127 [1.0123, 1.0133] -> fail
+2026-12-08 15:00:31,716 INFO [382 LPs, 5312 s] n=56 d=40 c=18..19 p=1 h=2 seed 2 matrix 1: LP r 1.00062 (Optimal, 5343 cols, 0 s) ECMP r 2.125 verify True
+2026-12-08 15:00:32,122 INFO [382 LPs, 5312 s] n=56 d=40 c=18..19 p=1 h=2 seed 3 matrix 0: LP r 0.99778 (Optimal, 5332 cols, 1 s) ECMP r 2.288 verify True
+2026-12-08 15:00:32,401 INFO [382 LPs, 5313 s] n=56 d=40 c=18..19 p=1 h=2 seed 3 matrix 1: LP r 1.00144 (Optimal, 5368 cols, 1 s) ECMP r 2.112 verify True
+2026-12-08 15:00:32,402 INFO 64p-1024-rail-h2: trim n=56 d=40 p=1 h=2: r 1.0010 [0.9978, 1.0039] -> fail
+2026-12-08 15:00:32,403 INFO 64p-1024-rail-h2: smallest 1:1 RNG n=56 d=41 (c 18..19) at p=1 h=2, worst r 0.96954; tree 48 switches; switch saving -16.7%
+2026-12-08 15:00:33,058 INFO [382 LPs, 5313 s] n=56 d=40 c=18..19 p=1 h=4 seed 1 matrix 0: LP r 0.97887 (Optimal, 6709 cols, 1 s) ECMP r 1.725 verify True
+2026-12-08 15:00:33,501 INFO [382 LPs, 5314 s] n=56 d=40 c=18..19 p=1 h=4 seed 1 matrix 1: LP r 0.97765 (Optimal, 6707 cols, 1 s) ECMP r 1.944 verify True
+2026-12-08 15:00:33,693 INFO [382 LPs, 5314 s] n=56 d=40 c=18..19 p=1 h=4 seed 2 matrix 0: LP r 0.97470 (Optimal, 6762 cols, 1 s) ECMP r 1.800 verify True
+2026-12-08 15:00:34,322 INFO [382 LPs, 5314 s] n=56 d=40 c=18..19 p=1 h=4 seed 2 matrix 1: LP r 0.97771 (Optimal, 6764 cols, 1 s) ECMP r 1.750 verify True
+2026-12-08 15:00:34,445 INFO [382 LPs, 5315 s] n=56 d=40 c=18..19 p=1 h=4 seed 3 matrix 0: LP r 0.97626 (Optimal, 6712 cols, 1 s) ECMP r 1.919 verify True
+2026-12-08 15:00:35,063 INFO [382 LPs, 5315 s] n=56 d=40 c=18..19 p=1 h=4 seed 3 matrix 1: LP r 0.97514 (Optimal, 6759 cols, 1 s) ECMP r 1.806 verify True
+2026-12-08 15:00:35,064 INFO 64p-1024-rail-h24: trim n=56 d=40 p=1 h=4: r 0.9767 [0.9747, 0.9789] -> pass
+2026-12-08 15:00:35,065 INFO 64p-1024-rail-h24: smallest 1:1 RNG n=56 d=40 (c 18..19) at p=1 h=4, worst r 0.97887; tree 48 switches; switch saving -16.7%
+2026-12-08 15:00:39,546 INFO [382 LPs, 5320 s] n=256 d=43 c=16..16 p=43 h=4 seed 1 matrix 0: LP r 0.97371 (Optimal, 57988 cols, 4 s) ECMP r 3.194 verify True
+2026-12-08 15:00:44,392 INFO [382 LPs, 5325 s] n=256 d=43 c=16..16 p=43 h=4 seed 1 matrix 1: LP r 0.97410 (Optimal, 57987 cols, 4 s) ECMP r 3.535 verify True
+2026-12-08 15:00:47,153 INFO [382 LPs, 5327 s] n=256 d=43 c=16..16 p=43 h=4 seed 2 matrix 0: LP r 0.97016 (Optimal, 57827 cols, 2 s) ECMP r 3.349 verify True
+2026-12-08 15:00:52,908 INFO [382 LPs, 5333 s] n=256 d=43 c=16..16 p=43 h=4 seed 2 matrix 1: LP r 0.96887 (Optimal, 57612 cols, 5 s) ECMP r 3.380 verify True
+2026-12-08 15:00:57,399 INFO [382 LPs, 5338 s] n=256 d=43 c=16..16 p=43 h=4 seed 3 matrix 0: LP r 0.96959 (Optimal, 57697 cols, 4 s) ECMP r 3.411 verify True
+2026-12-08 15:01:00,735 INFO [382 LPs, 5341 s] n=256 d=43 c=16..16 p=43 h=4 seed 3 matrix 1: LP r 0.97193 (Optimal, 57931 cols, 3 s) ECMP r 3.256 verify True
+2026-12-08 15:01:00,735 INFO 64p-4096-per_rack-h24: trim n=256 d=43 p=43 h=4: r 0.9714 [0.9689, 0.9741] -> pass
+2026-12-08 15:01:00,738 INFO 64p-4096-per_rack-h24: smallest 1:1 RNG n=256 d=43 (c 16..16) at p=43 h=4, worst r 0.97410; tree 320 switches; switch saving 20.0%
+2026-12-08 15:01:26,525 INFO [382 LPs, 5367 s] n=484 d=88 c=32..40 p=88 h=4 seed 1 matrix 1: LP r 0.99855 (Optimal, 223083 cols, 24 s) ECMP r 3.682 verify True
+2026-12-08 15:01:35,989 INFO [382 LPs, 5376 s] n=512 d=91 c=32..32 p=91 h=2 seed 3 matrix 0: LP r 0.96469 (Optimal, 162308 cols, 289 s) ECMP r 4.044 verify True
+2026-12-08 15:02:08,537 INFO [382 LPs, 5409 s] n=484 d=88 c=32..40 p=88 h=4 seed 2 matrix 0: LP r 0.99792 (Optimal, 222904 cols, 40 s) ECMP r 4.545 verify True
+2026-12-08 15:02:24,215 INFO [382 LPs, 5424 s] n=512 d=91 c=32..32 p=91 h=2 seed 3 matrix 1: LP r 0.96366 (Optimal, 162696 cols, 267 s) ECMP r 3.516 verify True
+2026-12-08 15:02:24,215 INFO 128p-16384-per_rack-h2: trim n=512 d=91 p=91 h=2: r 0.9639 [0.9627, 0.9650] -> pass
+2026-12-08 15:02:33,449 INFO [388 LPs, 5434 s] n=484 d=88 c=32..40 p=88 h=4 seed 2 matrix 1: LP r 0.99994 (Optimal, 223734 cols, 55 s) ECMP r 3.750 verify True
+2026-12-08 15:02:43,662 INFO [388 LPs, 5444 s] n=484 d=88 c=32..40 p=88 h=4 seed 3 matrix 0: LP r 0.99865 (Optimal, 223226 cols, 32 s) ECMP r 3.455 verify True
+2026-12-08 15:03:11,787 INFO [388 LPs, 5472 s] n=484 d=88 c=32..40 p=88 h=4 seed 3 matrix 1: LP r 0.99817 (Optimal, 223043 cols, 45 s) ECMP r 3.818 verify True
+2026-12-08 15:03:11,787 INFO 128p-16384-per_rack-h24: confirm n=484 p=88 h=4 over 6 LPs: r 0.9987 [0.9979, 0.9999] -> pass
+2026-12-08 15:03:11,791 INFO 128p-16384-per_rack-h24: smallest 1:1 RNG n=484 d=88 (c 32..40) at p=88 h=4, worst r 0.99994; tree 640 switches; switch saving 24.4%
+2026-12-08 15:03:15,255 INFO [388 LPs, 5475 s] n=104 d=84 c=39..40 p=1 h=2 seed 1 matrix 0: LP r 0.99532 (Optimal, 19480 cols, 3 s) ECMP r 2.107 verify True
+2026-12-08 15:03:19,992 INFO [388 LPs, 5480 s] n=104 d=84 c=39..40 p=1 h=2 seed 1 matrix 1: LP r 0.99458 (Optimal, 19491 cols, 5 s) ECMP r 2.339 verify True
+2026-12-08 15:03:24,058 INFO [388 LPs, 5484 s] n=104 d=84 c=39..40 p=1 h=2 seed 2 matrix 0: LP r 0.99560 (Optimal, 19551 cols, 4 s) ECMP r 2.327 verify True
+2026-12-08 15:03:27,459 INFO [388 LPs, 5488 s] n=104 d=84 c=39..40 p=1 h=2 seed 2 matrix 1: LP r 1.00031 (Optimal, 19543 cols, 3 s) ECMP r 2.137 verify True
+2026-12-08 15:03:28,466 INFO [388 LPs, 5489 s] n=104 d=84 c=39..40 p=1 h=2 seed 3 matrix 0: LP r 0.99553 (Optimal, 19548 cols, 1 s) ECMP r 2.131 verify True
+2026-12-08 15:03:31,049 INFO [388 LPs, 5491 s] n=104 d=84 c=39..40 p=1 h=2 seed 3 matrix 1: LP r 0.99699 (Optimal, 19490 cols, 2 s) ECMP r 2.327 verify True
+2026-12-08 15:03:31,050 INFO 128p-4096-rail-h2: trim n=104 d=84 p=1 h=2: r 0.9964 [0.9946, 1.0003] -> fail
+2026-12-08 15:03:31,050 INFO 128p-4096-rail-h2: smallest 1:1 RNG n=104 d=85 (c 39..40) at p=1 h=2, worst r 0.98454; tree 96 switches; switch saving -8.3%
+2026-12-08 15:04:24,662 INFO [388 LPs, 5545 s] n=480 d=93 c=34..35 p=93 h=2 seed 1 matrix 0: LP r 1.00033 (Optimal, 154035 cols, 228 s) ECMP r 4.022 verify True
+2026-12-08 15:04:24,662 INFO 128p-16384-rail-h2: screen n=480 d=93 c=34..35: p=93 h=2 1.0003 -> fail
+2026-12-08 15:06:05,855 INFO [393 LPs, 5646 s] n=1029 d=48 c=8..16 p=48 h=2 seed 1 matrix 0: LP r 0.99915 (Optimal, 189767 cols, 197 s) ECMP r 8.500 verify True
+2026-12-08 15:06:22,881 INFO [393 LPs, 5663 s] n=1029 d=48 c=8..16 p=20 h=2 seed 1 matrix 0: LP r 1.00427 (Optimal, 203544 cols, 224 s) ECMP r 7.583 verify True
+2026-12-08 15:06:22,882 INFO 64p-16384-per_rack-h2: screen n=1029 d=48 c=8..16: p=20 h=2 1.0043, p=48 h=2 0.9991 -> pass
+2026-12-08 15:06:36,658 INFO [395 LPs, 5677 s] n=464 d=92 c=35..36 p=92 h=4 seed 1 matrix 1: LP r 0.98818 (Optimal, 221128 cols, 184 s) ECMP r 3.234 verify True
+2026-12-08 15:07:46,480 INFO [395 LPs, 5747 s] n=464 d=92 c=35..36 p=92 h=4 seed 2 matrix 0: LP r 0.98541 (Optimal, 220575 cols, 200 s) ECMP r 3.049 verify True
+2026-12-08 15:07:46,823 INFO [395 LPs, 5747 s] n=57 d=40 c=16..24 p=1 h=2 seed 1 matrix 1: LP r 0.99930 (Optimal, 5485 cols, 0 s) ECMP r 2.600 verify True
+2026-12-08 15:07:47,275 INFO [395 LPs, 5747 s] n=57 d=40 c=16..24 p=1 h=2 seed 2 matrix 0: LP r 0.99452 (Optimal, 5499 cols, 0 s) ECMP r 2.400 verify True
+2026-12-08 15:07:47,796 INFO [395 LPs, 5748 s] n=57 d=40 c=16..24 p=1 h=2 seed 2 matrix 1: LP r 0.99733 (Optimal, 5490 cols, 0 s) ECMP r 2.400 verify True
+2026-12-08 15:07:48,089 INFO [395 LPs, 5748 s] n=57 d=40 c=16..24 p=1 h=2 seed 3 matrix 0: LP r 0.99622 (Optimal, 5507 cols, 0 s) ECMP r 2.500 verify True
+2026-12-08 15:07:48,433 INFO [395 LPs, 5749 s] n=57 d=40 c=16..24 p=1 h=2 seed 3 matrix 1: LP r 0.99626 (Optimal, 5511 cols, 0 s) ECMP r 2.400 verify True
+2026-12-08 15:07:48,434 INFO 64p-1024-per_rack-h2: confirm n=57 p=1 h=2 over 6 LPs: r 0.9946 [0.9837, 0.9993] -> pass
+2026-12-08 15:07:48,435 INFO 64p-1024-per_rack-h2: smallest 1:1 RNG n=57 d=40 (c 16..24) at p=1 h=2, worst r 0.99930; tree 48 switches; switch saving -18.8%
+2026-12-08 15:07:48,946 INFO [395 LPs, 5749 s] n=55 d=40 c=16..24 p=1 h=4 seed 1 matrix 1: LP r 0.99645 (Optimal, 6495 cols, 0 s) ECMP r 2.250 verify True
+2026-12-08 15:07:49,681 INFO [395 LPs, 5750 s] n=55 d=40 c=16..24 p=1 h=4 seed 2 matrix 0: LP r 0.99027 (Optimal, 6415 cols, 1 s) ECMP r 2.150 verify True
+2026-12-08 15:07:50,175 INFO [395 LPs, 5750 s] n=55 d=40 c=16..24 p=1 h=4 seed 2 matrix 1: LP r 0.99400 (Optimal, 6491 cols, 0 s) ECMP r 2.200 verify True
+2026-12-08 15:07:50,887 INFO [395 LPs, 5751 s] n=55 d=40 c=16..24 p=1 h=4 seed 3 matrix 0: LP r 0.99967 (Optimal, 6456 cols, 1 s) ECMP r 2.100 verify True
+2026-12-08 15:07:51,347 INFO [395 LPs, 5752 s] n=55 d=40 c=16..24 p=1 h=4 seed 3 matrix 1: LP r 0.99980 (Optimal, 6524 cols, 0 s) ECMP r 2.150 verify True
+2026-12-08 15:07:51,347 INFO 64p-1024-per_rack-h24: confirm n=55 p=1 h=4 over 6 LPs: r 0.9949 [0.9894, 0.9998] -> pass
+2026-12-08 15:07:51,349 INFO 64p-1024-per_rack-h24: smallest 1:1 RNG n=55 d=40 (c 16..24) at p=1 h=4, worst r 0.99980; tree 48 switches; switch saving -14.6%
+2026-12-08 15:07:56,050 INFO [395 LPs, 5756 s] n=104 d=83 c=39..40 p=1 h=4 seed 1 matrix 0: LP r 0.99733 (Optimal, 23208 cols, 5 s) ECMP r 2.015 verify True
+2026-12-08 15:08:02,520 INFO [395 LPs, 5763 s] n=104 d=83 c=39..40 p=1 h=4 seed 1 matrix 1: LP r 0.99924 (Optimal, 23192 cols, 6 s) ECMP r 1.997 verify True
+2026-12-08 15:08:07,925 INFO [395 LPs, 5768 s] n=104 d=83 c=39..40 p=1 h=4 seed 2 matrix 0: LP r 0.99865 (Optimal, 23098 cols, 5 s) ECMP r 2.033 verify True
+2026-12-08 15:08:12,484 INFO [395 LPs, 5773 s] n=104 d=83 c=39..40 p=1 h=4 seed 2 matrix 1: LP r 0.99725 (Optimal, 23147 cols, 4 s) ECMP r 1.919 verify True
+2026-12-08 15:08:19,808 INFO [395 LPs, 5780 s] n=104 d=83 c=39..40 p=1 h=4 seed 3 matrix 0: LP r 0.99893 (Optimal, 23156 cols, 7 s) ECMP r 1.898 verify True
+2026-12-08 15:08:28,971 INFO [395 LPs, 5789 s] n=104 d=83 c=39..40 p=1 h=4 seed 3 matrix 1: LP r 0.99895 (Optimal, 23305 cols, 9 s) ECMP r 1.910 verify True
+2026-12-08 15:08:28,972 INFO 128p-4096-rail-h24: trim n=104 d=83 p=1 h=4: r 0.9984 [0.9973, 0.9992] -> pass
+2026-12-08 15:08:28,972 INFO 128p-4096-rail-h24: smallest 1:1 RNG n=104 d=83 (c 39..40) at p=1 h=4, worst r 0.99924; tree 96 switches; switch saving -8.3%
+2026-12-08 15:09:21,484 INFO [395 LPs, 5842 s] n=464 d=92 c=35..36 p=92 h=4 seed 3 matrix 1: LP r 0.98777 (Optimal, 221110 cols, 163 s) ECMP r 3.511 verify True
+2026-12-08 15:09:47,311 INFO [395 LPs, 5867 s] n=464 d=92 c=35..36 p=92 h=4 seed 3 matrix 0: LP r 0.98683 (Optimal, 220847 cols, 202 s) ECMP r 3.696 verify True
+2026-12-08 15:11:09,498 INFO [395 LPs, 5950 s] n=464 d=92 c=35..36 p=92 h=4 seed 2 matrix 1: LP r 0.98706 (Optimal, 220737 cols, 301 s) ECMP r 3.514 verify True
+2026-12-08 15:11:09,500 INFO 128p-16384-rail-h24: confirm n=464 p=92 h=4 over 6 LPs: r 0.9869 [0.9854, 0.9882] -> pass
+2026-12-08 15:12:14,016 INFO [401 LPs, 6014 s] n=512 d=89 c=32..32 p=89 h=2 seed 1 matrix 0: LP r 0.98602 (Optimal, 159115 cols, 223 s) ECMP r 3.955 verify True
+2026-12-08 15:14:06,382 INFO [401 LPs, 6127 s] n=512 d=89 c=32..32 p=89 h=2 seed 1 matrix 1: LP r 0.98621 (Optimal, 159161 cols, 282 s) ECMP r 3.775 verify True
+2026-12-08 15:14:11,760 INFO [401 LPs, 6132 s] n=512 d=89 c=32..32 p=89 h=2 seed 2 matrix 0: LP r 0.98614 (Optimal, 159426 cols, 262 s) ECMP r 3.955 verify True
+2026-12-08 15:14:53,628 INFO [401 LPs, 6174 s] n=512 d=89 c=32..32 p=89 h=2 seed 2 matrix 1: LP r 0.98645 (Optimal, 159221 cols, 221 s) ECMP r 4.135 verify True
+2026-12-08 15:16:26,248 INFO [401 LPs, 6266 s] n=512 d=89 c=32..32 p=89 h=2 seed 3 matrix 0: LP r 0.98619 (Optimal, 158979 cols, 249 s) ECMP r 3.596 verify True
+2026-12-08 15:18:42,230 INFO [401 LPs, 6402 s] n=488 d=94 c=33..34 p=94 h=2 seed 1 matrix 1: LP r 0.97262 (Optimal, 158642 cols, 269 s) ECMP r 4.043 verify True
+2026-12-08 15:18:57,771 INFO [401 LPs, 6418 s] n=488 d=94 c=33..34 p=94 h=2 seed 2 matrix 0: LP r 0.97198 (Optimal, 158573 cols, 241 s) ECMP r 3.250 verify True
+2026-12-08 15:19:05,275 INFO [401 LPs, 6425 s] n=512 d=89 c=32..32 p=89 h=2 seed 3 matrix 1: LP r 0.98644 (Optimal, 159346 cols, 296 s) ECMP r 4.315 verify True
+2026-12-08 15:19:05,278 INFO 128p-16384-per_rack-h2: trim n=512 d=89 p=89 h=2: r 0.9862 [0.9860, 0.9865] -> pass
+2026-12-08 15:20:16,832 INFO [407 LPs, 6497 s] n=488 d=94 c=33..34 p=94 h=2 seed 2 matrix 1: LP r 0.97339 (Optimal, 158622 cols, 228 s) ECMP r 4.335 verify True
+2026-12-08 15:23:26,611 INFO [407 LPs, 6687 s] n=488 d=94 c=33..34 p=94 h=2 seed 3 matrix 0: LP r 0.97491 (Optimal, 158575 cols, 283 s) ECMP r 3.601 verify True
+2026-12-08 15:23:27,195 INFO [407 LPs, 6687 s] n=488 d=94 c=33..34 p=94 h=2 seed 3 matrix 1: LP r 0.97388 (Optimal, 158547 cols, 267 s) ECMP r 3.798 verify True
+2026-12-08 15:23:27,195 INFO 128p-16384-rail-h2: confirm n=488 p=94 h=2 over 6 LPs: r 0.9731 [0.9716, 0.9749] -> pass
+2026-12-08 15:23:27,697 INFO [413 LPs, 6688 s] n=1028 d=48 c=8..16 p=20 h=2 seed 1 matrix 0: LP r 1.00600 (Optimal, 203121 cols, 251 s) ECMP r 8.083 verify True
+2026-12-08 15:24:04,315 INFO [413 LPs, 6724 s] n=1028 d=48 c=8..16 p=48 h=2 seed 1 matrix 0: LP r 1.00049 (Optimal, 188869 cols, 220 s) ECMP r 8.333 verify True
+2026-12-08 15:24:04,316 INFO 64p-16384-per_rack-h2: screen n=1028 d=48 c=8..16: p=20 h=2 1.0060, p=48 h=2 1.0005 -> fail
+2026-12-08 15:26:24,523 INFO [418 LPs, 6865 s] n=464 d=91 c=35..36 p=91 h=4 seed 1 matrix 1: LP r 1.00069 (Optimal, 219337 cols, 175 s) ECMP r 3.371 verify True
+2026-12-08 15:26:55,693 INFO [418 LPs, 6896 s] n=464 d=91 c=35..36 p=91 h=4 seed 1 matrix 0: LP r 0.99859 (Optimal, 218914 cols, 207 s) ECMP r 3.154 verify True
+2026-12-08 15:26:59,399 INFO [418 LPs, 6900 s] n=464 d=91 c=35..36 p=91 h=4 seed 2 matrix 1: LP r 1.00158 (Optimal, 219623 cols, 172 s) ECMP r 3.659 verify True
+2026-12-08 15:27:10,463 INFO [418 LPs, 6911 s] n=464 d=91 c=35..36 p=91 h=4 seed 2 matrix 0: LP r 1.00015 (Optimal, 219206 cols, 221 s) ECMP r 3.179 verify True
+2026-12-08 15:29:34,293 INFO [418 LPs, 7054 s] n=464 d=91 c=35..36 p=91 h=4 seed 3 matrix 0: LP r 0.99860 (Optimal, 218807 cols, 188 s) ECMP r 3.464 verify True
+2026-12-08 15:30:32,128 INFO [418 LPs, 7112 s] n=512 d=88 c=32..32 p=88 h=2 seed 1 matrix 0: LP r 0.99967 (Optimal, 157867 cols, 211 s) ECMP r 4.000 verify True
+2026-12-08 15:30:34,580 INFO [418 LPs, 7115 s] n=464 d=91 c=35..36 p=91 h=4 seed 3 matrix 1: LP r 0.99957 (Optimal, 219170 cols, 217 s) ECMP r 3.157 verify True
+2026-12-08 15:30:34,581 INFO 128p-16384-rail-h24: trim n=464 d=91 p=91 h=4: r 0.9999 [0.9986, 1.0016] -> fail
+2026-12-08 15:30:34,581 INFO 128p-16384-rail-h24: smallest 1:1 RNG n=464 d=92 (c 35..36) at p=92 h=4, worst r 0.98818; tree 640 switches; switch saving 27.5%
+2026-12-08 15:31:48,340 INFO [418 LPs, 7189 s] n=512 d=88 c=32..32 p=88 h=2 seed 1 matrix 1: LP r 0.99775 (Optimal, 157608 cols, 276 s) ECMP r 3.636 verify True
+2026-12-08 15:33:26,056 INFO [418 LPs, 7286 s] n=512 d=88 c=32..32 p=88 h=2 seed 2 matrix 0: LP r 0.99742 (Optimal, 157452 cols, 230 s) ECMP r 3.636 verify True
+2026-12-08 15:34:08,248 INFO [418 LPs, 7328 s] n=512 d=88 c=32..32 p=88 h=2 seed 3 matrix 0: LP r 0.99835 (Optimal, 157469 cols, 212 s) ECMP r 3.636 verify True
+2026-12-08 15:34:19,811 INFO [418 LPs, 7340 s] n=512 d=88 c=32..32 p=88 h=2 seed 2 matrix 1: LP r 0.99873 (Optimal, 157738 cols, 225 s) ECMP r 4.545 verify True
+2026-12-08 15:36:13,682 INFO [418 LPs, 7454 s] n=512 d=88 c=32..32 p=88 h=2 seed 3 matrix 1: LP r 0.99908 (Optimal, 157739 cols, 263 s) ECMP r 4.545 verify True
+2026-12-08 15:36:13,682 INFO 128p-16384-per_rack-h2: trim n=512 d=88 p=88 h=2: r 0.9985 [0.9974, 0.9997] -> pass
+2026-12-08 15:36:13,683 INFO 128p-16384-per_rack-h2: smallest 1:1 RNG n=512 d=88 (c 32..32) at p=88 h=2, worst r 0.99967; tree 640 switches; switch saving 20.0%
+2026-12-08 15:37:26,081 INFO [418 LPs, 7526 s] n=488 d=92 c=33..34 p=92 h=2 seed 1 matrix 0: LP r 0.99504 (Optimal, 155121 cols, 238 s) ECMP r 4.065 verify True
+2026-12-08 15:38:18,103 INFO [418 LPs, 7578 s] n=488 d=92 c=33..34 p=92 h=2 seed 2 matrix 0: LP r 0.99563 (Optimal, 155562 cols, 235 s) ECMP r 3.957 verify True
+2026-12-08 15:38:19,705 INFO [418 LPs, 7580 s] n=488 d=92 c=33..34 p=92 h=2 seed 1 matrix 1: LP r 0.99735 (Optimal, 155640 cols, 250 s) ECMP r 3.592 verify True
+2026-12-08 15:40:24,145 INFO [418 LPs, 7704 s] n=488 d=92 c=33..34 p=92 h=2 seed 2 matrix 1: LP r 0.99522 (Optimal, 155457 cols, 248 s) ECMP r 3.603 verify True
+2026-12-08 15:42:03,351 INFO [418 LPs, 7804 s] n=488 d=92 c=33..34 p=92 h=2 seed 3 matrix 0: LP r 0.99718 (Optimal, 155618 cols, 274 s) ECMP r 3.875 verify True
+2026-12-08 15:42:41,539 INFO [418 LPs, 7842 s] n=488 d=92 c=33..34 p=92 h=2 seed 3 matrix 1: LP r 0.99698 (Optimal, 155687 cols, 261 s) ECMP r 3.772 verify True
+2026-12-08 15:42:41,540 INFO 128p-16384-rail-h2: trim n=488 d=92 p=92 h=2: r 0.9962 [0.9950, 0.9974] -> pass
+2026-12-08 15:42:41,540 INFO 128p-16384-rail-h2: smallest 1:1 RNG n=488 d=92 (c 33..34) at p=92 h=2, worst r 0.99735; tree 640 switches; switch saving 23.8%
+2026-12-08 15:42:47,516 INFO [418 LPs, 7848 s] n=1029 d=48 c=8..16 p=48 h=2 seed 1 matrix 1: LP r 0.99998 (Optimal, 189213 cols, 259 s) ECMP r 9.083 verify True
+2026-12-08 15:44:14,846 INFO [418 LPs, 7935 s] n=1029 d=48 c=8..16 p=48 h=2 seed 2 matrix 0: LP r 0.99899 (Optimal, 189490 cols, 226 s) ECMP r 8.667 verify True
+2026-12-08 15:45:04,610 INFO [418 LPs, 7985 s] n=1029 d=48 c=8..16 p=48 h=2 seed 2 matrix 1: LP r 0.99915 (Optimal, 189538 cols, 175 s) ECMP r 8.667 verify True
+2026-12-08 15:45:47,392 INFO [418 LPs, 8028 s] n=1029 d=48 c=8..16 p=48 h=2 seed 3 matrix 0: LP r 0.99964 (Optimal, 189597 cols, 178 s) ECMP r 8.083 verify True
+2026-12-08 15:45:51,170 INFO [418 LPs, 8031 s] n=1029 d=48 c=8..16 p=48 h=2 seed 3 matrix 1: LP r 0.99879 (Optimal, 189866 cols, 179 s) ECMP r 8.167 verify True
+2026-12-08 15:45:51,170 INFO 64p-16384-per_rack-h2: confirm n=1029 p=48 h=2 over 6 LPs: r 0.9993 [0.9988, 1.0000] -> pass
+2026-12-08 15:45:51,175 INFO 64p-16384-per_rack-h2: smallest 1:1 RNG n=1029 d=48 (c 8..16) at p=48 h=2, worst r 0.99998; tree 1280 switches; switch saving 19.6%
+2026-12-08 15:45:52,471 INFO done in 8032.7 s

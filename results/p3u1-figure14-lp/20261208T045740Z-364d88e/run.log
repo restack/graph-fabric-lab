@@ -1,0 +1,23 @@
+2026-12-08 13:57:40,617 INFO experiment p3u1-figure14-lp kind nonblocking_search seeds [1, 2, 3]
+2026-12-08 13:57:40,617 INFO git commit 364d88ea14e198178f1ed57c09590ef1e6daa18e
+2026-12-08 13:57:43,088 INFO 7 cases, 4 workers: 32p-2048srv-h24, 32p-4096srv-h24, 32p-8192srv-h24, 128p-131072srv-h24, 32p-2048srv-h2, 32p-4096srv-h2, 32p-8192srv-h2
+2026-12-08 13:57:50,380 INFO [24 LPs, 7 s] n=256 d=24 c=8..8 p=8 h=2 seed 1 matrix 1: LP r 0.99449 (Optimal, 25718 cols, 4 s) ECMP r 4.083 verify True
+2026-12-08 13:57:52,487 INFO [24 LPs, 9 s] n=256 d=24 c=8..8 p=8 h=2 seed 1 matrix 0: LP r 0.99357 (Optimal, 25685 cols, 6 s) ECMP r 4.417 verify True
+2026-12-08 13:57:52,667 INFO [24 LPs, 10 s] n=256 d=24 c=8..8 p=8 h=2 seed 2 matrix 0: LP r 0.99031 (Optimal, 25604 cols, 6 s) ECMP r 4.333 verify True
+2026-12-08 13:57:52,890 INFO [24 LPs, 10 s] n=256 d=24 c=8..8 p=8 h=2 seed 3 matrix 0: LP r 0.99528 (Optimal, 25670 cols, 2 s) ECMP r 4.000 verify True
+2026-12-08 13:57:53,482 INFO [24 LPs, 10 s] n=256 d=24 c=8..8 p=8 h=2 seed 2 matrix 1: LP r 0.98919 (Optimal, 25241 cols, 6 s) ECMP r 4.417 verify True
+2026-12-08 13:57:55,282 INFO [24 LPs, 12 s] n=256 d=24 c=8..8 p=8 h=2 seed 3 matrix 1: LP r 0.99676 (Optimal, 25548 cols, 3 s) ECMP r 4.583 verify True
+2026-12-08 13:58:08,983 INFO [30 LPs, 26 s] n=512 d=24 c=8..8 p=20 h=2 seed 2 matrix 1: LP r 1.07790 (Optimal, 51467 cols, 13 s) ECMP r 6.250 verify True
+2026-12-08 13:58:14,700 INFO [30 LPs, 32 s] n=512 d=24 c=8..8 p=20 h=2 seed 1 matrix 0: LP r 1.07956 (Optimal, 51234 cols, 21 s) ECMP r 6.083 verify True
+2026-12-08 13:58:15,222 INFO [30 LPs, 32 s] n=512 d=24 c=8..8 p=20 h=2 seed 1 matrix 1: LP r 1.08377 (Optimal, 51395 cols, 21 s) ECMP r 6.167 verify True
+2026-12-08 13:58:22,347 INFO [30 LPs, 39 s] n=512 d=24 c=8..8 p=20 h=2 seed 2 matrix 0: LP r 1.07838 (Optimal, 51460 cols, 28 s) ECMP r 7.167 verify True
+2026-12-08 13:58:28,089 INFO [30 LPs, 45 s] n=512 d=24 c=8..8 p=20 h=2 seed 3 matrix 0: LP r 1.08551 (Optimal, 51419 cols, 18 s) ECMP r 6.333 verify True
+2026-12-08 13:58:39,996 INFO [30 LPs, 57 s] n=512 d=24 c=8..8 p=20 h=2 seed 3 matrix 1: LP r 1.14290 (Optimal, 51546 cols, 24 s) ECMP r 7.167 verify True
+2026-12-08 13:59:43,236 INFO [36 LPs, 120 s] n=1172 d=25 c=6..7 p=8 h=2 seed 1 matrix 0: LP r 1.02118 (Optimal, 162228 cols, 82 s) ECMP r 5.320 verify True
+2026-12-08 14:00:01,684 INFO [36 LPs, 139 s] n=1172 d=25 c=6..7 p=8 h=2 seed 1 matrix 1: LP r 1.02061 (Optimal, 161918 cols, 93 s) ECMP r 3.955 verify True
+2026-12-08 14:00:33,257 INFO [36 LPs, 170 s] n=1172 d=25 c=6..7 p=8 h=2 seed 2 matrix 1: LP r 1.01919 (Optimal, 161829 cols, 109 s) ECMP r 3.850 verify True
+2026-12-08 14:00:39,012 INFO [36 LPs, 176 s] n=1172 d=25 c=6..7 p=8 h=2 seed 2 matrix 0: LP r 1.02079 (Optimal, 161947 cols, 124 s) ECMP r 4.200 verify True
+2026-12-08 14:01:25,020 INFO [36 LPs, 222 s] n=1172 d=25 c=6..7 p=8 h=2 seed 3 matrix 0: LP r 1.01837 (Optimal, 161986 cols, 97 s) ECMP r 4.550 verify True
+2026-12-08 14:01:34,560 INFO [36 LPs, 231 s] n=1172 d=25 c=6..7 p=8 h=2 seed 3 matrix 1: LP r 1.01975 (Optimal, 162153 cols, 87 s) ECMP r 4.200 verify True
+2026-12-08 15:03:43,068 INFO [42 LPs, 3960 s] n=4096 d=96 c=32..32 p=41 h=2 seed 1 matrix 1: LP r 1.02014 (Optimal, 1650039 cols, 3418 s) ECMP r 15.000 verify True
+2026-12-08 15:04:08,967 INFO [42 LPs, 3986 s] n=4096 d=96 c=32..32 p=41 h=2 seed 1 matrix 0: LP r 1.01938 (Optimal, 1647845 cols, 3486 s) ECMP r 15.250 verify True
