@@ -10,7 +10,7 @@ split otherwise); the dashed line is the RNG's ECMP even split and the grey line
 
 With `baseline` (another htsim_weighted experiment on the same tree, P3-U6 against P3-U5), the tree
 bars come from the baseline's newest result and a hollow circle on each RNG bar marks the
-baseline's seed mean for that mode, labelled with its Spraypoint p.
+baseline's seed mean for that mode; both RNGs are labelled with their Spraypoint p.
 """
 
 import json
@@ -40,7 +40,7 @@ def run(config: dict, log) -> dict:
         modes = {m: spec | {"fabrics": base_record["config"]["modes"][m].get("fabrics", ["rng", "fat_tree"])}
                  for m, spec in modes.items()}
         base = ({(s["workload"], s["mode"]): s for s in base_rows if s["fabric"] == "rng"},
-                f"RNG p = {base_record['config']['design']['p']}")
+                f"RNG p = {base_record['config']['design']['p']}", f"RNG p = {src['design']['p']}")
         out["baseline_run"] = str(base_dir)
     _plot(summary, list(src["workloads"]), modes, path, base)
     log.info("drew %s from %s", path, out)
@@ -66,7 +66,7 @@ def _plot(summary: list[dict], workloads: list, modes: dict, path: Path, base=No
             c = row[fabric, workload, mode]
             t = c["completion.t_over_nic"]
             ax.bar(x[i], t["mean"], 0.7, color=COLORS[fabric], alpha=SHADE.get(mode, 0.8),
-                   label=LABELS[fabric] if mode == "oblivious" else None)
+                   label=(base[2] if base and fabric == "rng" else LABELS[fabric]) if mode == "oblivious" else None)
             ax.errorbar(x[i], t["mean"], yerr=[[t["mean"] - t["min"]], [t["max"] - t["mean"]]], fmt="none",
                         ecolor="#333333", elinewidth=0.8, capsize=2)
             ax.scatter(x[i], c["completion.fluid_over_nic"]["mean"], marker="_", s=160, color="black", zorder=3,
