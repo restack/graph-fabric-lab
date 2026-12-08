@@ -10,6 +10,8 @@
 
 방향 게이트가 두 패널 모두 FAIL이다. x=0.3에서 fat-tree 띠는 RNG보다 8.5–15배 넓지만 평균은 RNG보다 낮다(matchings 1.060 대 1.067, clique/hubs 1.064 대 1.112). RNG matchings는 슬라이드와 0.009 안에서 맞는다 [측정]. LP 기준 fat-tree의 r는 가장 나쁜 pod에 남은 aggregation–spine uplink가 정한다. 상태 164개 모두에서 그렇다 [측정]. pod 하나가 uplink 512개를 묶어서 무작위 장애가 고르게 퍼진다. 슬라이드의 fat-tree는 병목 묶음이 약 130–200개인 구조로 보인다 [추론]. pod 크기 민감도는 P2-U1b가 잰다.
 
+![P2-U1 랜덤 링크 장애와 발표 슬라이드](../../phase2/figures/p2u1-link-failures.svg)
+
 <!-- generated:start -->
 
 ## 설정
