@@ -121,10 +121,14 @@ def test_job_on_small_fabrics_forwards_legally_and_finishes(tmp_path, workload):
         for mode in config["modes"]:
             job = {"design": "tiny", "fabric": fabric, "workload": workload, "mode": mode, "seed": 1}
             r = htsim_transport._job(config, job, str(tmp_path))
-            assert r["forwarding"] == {"illegal": 0, "multipath": 0, "untraced": 0}
-            assert r["completion"]["unfinished"] == 0
-            assert r["completion"]["t_over_nic"] >= 0.95  # nothing beats its busiest NIC
-            assert r["completion"]["lp_over_nic"] <= r["completion"]["ecmp_over_nic"] + 1e-9
+            f, c = r["forwarding"], r["completion"]
+            assert (f["illegal"], f["multipath"], f["untraced"]) == (0, 0, 0) and f["fabric_hops"] >= 0
+            assert c["unfinished"] == 0
+            assert c["t_over_nic"] >= 0.95  # nothing beats its busiest NIC
+            assert c["lp_over_nic"] <= c["ecmp_over_nic"] + 1e-9
+            # Nothing on these paths beats their busiest link: not the simulation, the fluid, or the coupled ring.
+            assert min(c["t_over_nic"], c["fluid_over_nic"]) >= 0.95 * c["paths_over_nic"]
+            assert c.get("fluid_coupled_over_nic", np.inf) >= c["paths_over_nic"] - 1e-9
             again = htsim_transport._job(config, job, str(tmp_path))
             assert again["from_checkpoint"] and again["key"] == r["key"]
             json.dumps(again)

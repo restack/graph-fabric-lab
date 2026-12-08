@@ -27,8 +27,11 @@ once with -trace and records:
                permutation)
   refs         beside each number: LP and ECMP r per phase (`oversub.lp`, `oversub.ecmp` on
                `attachment.switch_traffic`), t_lp = sum t_nic * max(1, r_lp), t_ecmp likewise,
-               their link-load imbalance, and the max-min fluid on the paths the run traced
-               (`htsim_collectives.fluid_finish`; `fluid.maxmin` rates for the permutation)
+               their link-load imbalance; on the paths the run traced, the work bound (the
+               busiest link's bytes at line rate), the max-min fluid (`htsim_collectives.
+               fluid_finish`; `htsim_collectives.maxmin` rates for the permutation), its slowest
+               pair at t = 0, and for the ring the fully pipelined, step-coupled fluid
+               (`_coupled_ring`), which brackets what the persistent-QP ring leaves out
   forwarding   illegal (connection, link) entries and multi-path single-entropy connections, the
                P3-U3 V1 and V2 checks on every run
 
@@ -119,7 +122,6 @@ def _job(config: dict, job: dict, checkpoint: str) -> dict:
     topo, att, routing = _fabric(json.dumps(design, sort_keys=True), job["fabric"], job["seed"])
     hosts = hx.Hosts(switch=att.switch, speed=np.full(att.gpus, att.nic_capacity))
     phases, schedule = _workload(att, workload, mode.get("connections", 1), job["seed"])
-    long_lived = workload["kind"] == "permutation"
     end_us = workload.get("end_us", sim["end_us"])
     window = tuple(workload.get("window_us", (0, end_us)))
     args = {"transport": mode.get("transport", "uec"), "lb": mode["lb"], "paths": mode.get("paths", 256),
@@ -138,7 +140,7 @@ def _job(config: dict, job: dict, checkpoint: str) -> dict:
 
     record = {**job, "lb": mode["lb"], "paths": args["paths"], "connections_per_pair": mode.get("connections", 1),
               "connections": int(schedule.src.size), "switches": int(topo.n), "hosts": int(att.gpus), "key": key}
-    record |= _measure(topo, routing, att, hosts, exported, phases, schedule, res, long_lived, mode["lb"])
+    record |= _measure(topo, routing, att, hosts, exported, phases, schedule, res, workload["kind"], mode["lb"])
     record["sim"] = {k: res.header[k] for k in ("events", "wall_s", "process_s", "rtt_ps", "bdp_pkt", "queue_bytes")} | {
         "simulated_s": res.header["end_ps"] * 1e-12, "window_s": res.window_s}
     tmp_path = path.with_suffix(".tmp")
@@ -147,7 +149,7 @@ def _job(config: dict, job: dict, checkpoint: str) -> dict:
     return record | {"from_checkpoint": False}
 
 
-def _measure(topo, routing, att, hosts, exported, phases, s: hc.Schedule, res: hx.SimResult, long_lived: bool,
+def _measure(topo, routing, att, hosts, exported, phases, s: hc.Schedule, res: hx.SimResult, kind: str,
              lb: str) -> dict:
     linkspeed, mtu = res.header["linkspeed_bps"], res.header["mtu"]
     fabric = exported.fabric
@@ -155,23 +157,26 @@ def _measure(topo, routing, att, hosts, exported, phases, s: hc.Schedule, res: h
                   "multipath": _multipath(res.trace, exported, routing, hosts, s.src) if lb == "single" else 0}
     paths, untraced = _paths(res.trace, s, exported, lb)
     forwarding["untraced"] = untraced
+    forwarding["fabric_hops"] = float(np.asarray(paths[:, :fabric].sum(axis=1)).mean())
     static = [_static(topo, routing, att, flows) for flows in phases]
     link_load_lp = sum(x["lp_link"] for x in static)[exported.arc]
     link_load_ecmp = sum(x["ecmp_link"] for x in static)[exported.arc]
     refs_imbalance = {"lp": _imbalance(link_load_lp), "ecmp": _imbalance(link_load_ecmp)}
     phase_meta = [{k: v for k, v in x.items() if not k.endswith("_link")} for x in static]
 
-    if long_lived:
+    if kind == "permutation":
         rate = res.rate()
         pair_rate = np.bincount(s.pair, rate)[np.unique(s.pair)]
         model = hc.maxmin(paths, exported.capacity)
         model_pair = np.bincount(s.pair, model)[np.unique(s.pair)]
         lp_lam, ecmp_lam = 1 / static[0]["lp_r"], 1 / static[0]["ecmp_r"]
+        conns = np.bincount(s.pair)[s.pair]  # a connection's demand is 1 / its pair's connections
+        path_r = float((paths.T @ (1.0 / conns) / exported.capacity).max())
         return {
             "phases": phase_meta, "forwarding": forwarding,
             "completion": {"t_over_nic": float(1 / pair_rate.min()), "lp_over_nic": max(1.0, static[0]["lp_r"]),
-                           "ecmp_over_nic": max(1.0, static[0]["ecmp_r"]), "fluid_over_nic": float(1 / model_pair.min()),
-                           "unfinished": 0},
+                           "ecmp_over_nic": max(1.0, static[0]["ecmp_r"]), "paths_over_nic": max(1.0, path_r),
+                           "fluid_over_nic": float(1 / model_pair.min()), "unfinished": 0},
             "slowest": {"sim": float(pair_rate.min()), "sim_mean": float(pair_rate.mean()), "lp": min(1.0, lp_lam),
                         "ecmp": min(1.0, ecmp_lam), "fluid": float(model_pair.min()),
                         "fluid_mean": float(model_pair.mean()), "stalled": int((pair_rate < STALLED).sum())},
@@ -183,12 +188,18 @@ def _measure(topo, routing, att, hosts, exported, phases, s: hc.Schedule, res: h
     t_nic = np.array([_nic_time(s, wire, p, att.gpus, linkspeed) for p in range(len(phases))])
     lp_t = float((t_nic * np.maximum(1, [x["lp_r"] for x in static])).sum())
     ecmp_t = float((t_nic * np.maximum(1, [x["ecmp_r"] for x in static])).sum())
-    model = hc.fluid_finish(s, paths, exported.capacity * linkspeed / 8, wire)
+    capacity = exported.capacity * linkspeed / 8  # bytes per second
+    model = hc.fluid_finish(s, paths, capacity, wire)
     first = s.phase == 0
     pairs, inverse = np.unique(s.pair[first], return_inverse=True)
     sim_pair = _pair_rate(wire[first], finish[first], inverse, pairs.size, linkspeed)
     model_pair = _pair_rate(wire[first], model[first], inverse, pairs.size, linkspeed)
+    start = hc.maxmin(paths[np.flatnonzero(first)], exported.capacity)  # NIC units, every first-phase QP active
+    start_pair = np.bincount(inverse, start, minlength=pairs.size)
     nic = float(t_nic.sum())
+    # Work bound of the realized paths: no schedule beats its busiest link's bytes at line rate.
+    path_t = float((paths.T @ wire / capacity).max())
+    coupled = _coupled_ring(paths, s, att, exported.capacity) if kind == "ring" else None
     per_phase = [{"t_nic_s": float(t_nic[p]), "sim_s": float(finish[s.phase == p].max()),
                   "fluid_s": float(model[s.phase == p].max()),
                   "sim_p50_s": float(np.median(finish[s.phase == p])),
@@ -196,11 +207,13 @@ def _measure(topo, routing, att, hosts, exported, phases, s: hc.Schedule, res: h
     return {
         "phases": [m | q for m, q in zip(phase_meta, per_phase)], "forwarding": forwarding,
         "completion": {"t_s": float(finish.max()), "t_nic_s": nic, "t_over_nic": float(finish.max()) / nic,
-                       "lp_over_nic": lp_t / nic, "ecmp_over_nic": ecmp_t / nic,
-                       "fluid_over_nic": float(model.max()) / nic, "unfinished": int(np.isinf(finish).sum())},
+                       "lp_over_nic": lp_t / nic, "ecmp_over_nic": ecmp_t / nic, "paths_over_nic": path_t / nic,
+                       "fluid_over_nic": float(model.max()) / nic, "unfinished": int(np.isinf(finish).sum())}
+                      | ({"fluid_coupled_over_nic": coupled} if coupled is not None else {}),
         "slowest": {"sim": float(sim_pair.min()), "sim_mean": float(sim_pair.mean()),
                     "lp": min(1.0, 1 / static[0]["lp_r"]), "ecmp": min(1.0, 1 / static[0]["ecmp_r"]),
-                    "fluid": float(model_pair.min()), "fluid_mean": float(model_pair.mean())},
+                    "fluid": float(model_pair.min()), "fluid_mean": float(model_pair.mean()),
+                    "fluid_start": float(start_pair.min())},
         "imbalance": {"sim": _imbalance(res.link_bytes[:fabric].astype(float))} | refs_imbalance,
     }
 
@@ -227,6 +240,19 @@ def _paths(trace: np.ndarray, s: hc.Schedule, exported: hx.Links, lb: str) -> tu
         shape=(missing.size, exported.capacity.size))
     stacked = scipy.sparse.vstack([traced, hosts_only]).tocsr()
     return scipy.sparse.csr_array(stacked[np.argsort(np.concatenate([np.flatnonzero(seen), missing]))]), int(missing.size)
+
+
+def _coupled_ring(paths: scipy.sparse.csr_array, s: hc.Schedule, att, capacity: np.ndarray) -> float:
+    """1 / the slowest channel's rate, NIC units, when every ring edge of a channel moves at one
+    rate (a fully pipelined ring: an edge forwards what it receives) and channels share links
+    max-min fairly. Channel c is rail c; a QP carries 1 / Q of its edge, so channel c's row is the
+    sum of its QPs' path shares over Q. The ring's edges carry equal bytes, so this is its
+    completion time over the NIC bound under that model."""
+    channel = att.rail[s.src]
+    per_pair = np.bincount(s.pair)[s.pair]
+    weights = scipy.sparse.csr_array((1.0 / per_pair, (channel, np.arange(s.src.size))),
+                                     shape=(att.gpus_per_server, s.src.size))
+    return float(1 / hc.maxmin(weights @ paths, capacity).min())
 
 
 def _static(topo, routing, att, flows: GpuTraffic) -> dict:
