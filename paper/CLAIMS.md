@@ -203,7 +203,7 @@ The abstract repeats claims from sections 1, 2, 4, 5, 6, 7 and 8. Their sources 
 | # | Claim | Source |
 |---|---|---|
 | 8.1 | Design: 64-port, 4,096 GPUs, rail, 232 ToRs, d=46, p=46, h=4; 27.5% fewer than tree 320; full size, no stand-in | u5:76–78 |
-| 8.2 | Spray and pointing weights from LP flows; single-sink DAG argument (inference) | u5:30–35 |
+| 8.2 | Spray and pointing weights from LP flows; single-sink DAG argument gives exact realization in the fluid model (inference) | u5:30–35 |
 | 8.3 | Fluid check within relative 5e-16 | u5:35 |
 | 8.4 | Small-graph realized L1 0.96–1.09%, same level as even spray vs ECMP | u5:67–72 |
 | 8.5 | Oracle: LP of the simulated matrix; one matrix per workload in every phase | u5:52 |
@@ -223,7 +223,14 @@ The abstract repeats claims from sections 1, 2, 4, 5, 6, 7 and 8. Their sources 
 | 8.19 | Only one agnostic weighting tested | u5:156 |
 | 8.20 | LP per matrix 10–82 s with PDLP | u5:155 |
 | 8.21 | Ring and MoE all-to-all fix matrices at job start; changing matrices need new weights | u5:155 |
-| 8.22 | Tension with RNG's distributed routing, which the paper presents as a strength (inference) | P3:96; s2r:129 |
+| 8.22 | Conflict with RNG's distributed routing, which the paper presents as a strength (inference) | P3:96; s2r:129 |
+| 8.23 | The design has p = d because Model 7.3 accepted no smaller p at 232 ToRs (best model ratio 1.0166 > 1), so the search tried only p = d there; §5 found p = d worst at RNG Fig 14's 8,192-server point | `results/p3u1-ai-search/20261208T043159Z-55b1f9e/result.json` → `result.cases[ports=64,endpoints=4096,placement=rail,hs=[2,4]]` (`candidates[n=232].model_best`, `trail[step=screen,n=232].routings` all `p_rule: d`); u1:31 (p_lo falls back to d); 5.13 |
+| 8.24 | P3-U6 (small-p weighted split) is a follow-up; its results are TODO markers in §8 and §9 | decisions.tsv 2026-12-08T18:57:08Z (operator: run the smallest-p design weighted-split simulation) |
+| 8.25 | Weighted spray needs a group per destination: up to n − 1 = 231 spray groups of d = 46 links and 231 pointing groups of up to h = 4 next hops per ToR; plain Spraypoint sprays over one group of all neighbors (derivation) | u5 §2.2 (`spray` lines per (t, s), `point` lines per (t, u)); s2r:129 (VRF and ECMP groups); 3.1 (up to h next hops) |
+| 8.26 | Weights stored as integers of 2^16 levels; coarser weights not tested | u5 §2.2 (ratio × 2^16); u5 §4.2 (integer weights fluid L1 ≈ 1e-5) |
+| 8.27 | Spray weights per (source, destination ToR), pointing per (switch, destination ToR); rail ToR serves NICs of 17–18 servers; one job on the whole fabric | u5 §2.2; u5:76; 3.11 (rail: NIC i on switch i of a group of 8) |
+| 8.28 | Tree correction (read RNG/tree ratios when the tree's better spray mode exceeds 1.10) registered with the rule before the run | u5:19–24; `.audit/p3u5.tsv`, commit 9b522b2 |
+| 8.29 | Realized link loads within about 1% of LP in packet simulation | 8.12 |
 
 ## 9 Discussion and limitations
 
@@ -234,6 +241,7 @@ The abstract repeats claims from sections 1, 2, 4, 5, 6, 7 and 8. Their sources 
 | 9.3 | NSCC only; DCQCN memory leak; upstream example 4 GB in 57 s, 13 of 128 flows | u3:159; P3:127 |
 | 9.4 | Oracle residual 14% ring, 40% permutation; tree 10–17%; attributed to NSCC (inference) because max-min on each run's paths is 1.00–1.08 (oracle 1.00, 1.00, 1.03; tree spray 1.03–1.08) | u5:158; u5 §6 tables ("경로 max-min" column) |
 | 9.5 | Untested: hose-model LP, measured-load weights, REPS over weights | u5:156–157 |
+| 9.15 | One weighted design, p = d by the search rule; small-p follow-up pending (TODO) | 8.23, 8.24 |
 | 9.14 | Untested: RNG §8's flowlet transport (tens of flowlets, latency as a signal; parity on 127 flows); our flowlet mode redraws entropy after a 10 µs idle gap | 4.26; u4 §3.2 table (flowlet row) |
 | 9.6 | PFC: 232 of 256 flows (validation RNG); 215, 48, 4 of 1,024 pairs (sparse permutation); tree none; buffer-dependency cycle reading (inference) | u3:157; u4:224–229; P3:102 |
 | 9.7 | ShuffleBox and trunk failures ≈ random links (+0.2 points at most); tree aggregation and spine +20.6–382.6 points | P2:33; P2 table rows 60–72 |
