@@ -89,7 +89,7 @@ The abstract repeats claims from sections 1, 4, 5, 6, 7 and 8. Their sources are
 | 4.2 | Fig 7 p=2: paper 0.00/0.06/0.19/1.00, ours 0.001/0.064/0.192/1.000 | P1:57 |
 | 4.3 | Fig 7 p=16 within 3 hops: paper 0.925 (pixel read), ours 0.938; ShuffleBox 0.9253, configuration model 0.9256 | P1:58 |
 | 4.4 | Share within 3 hops = (\|WP0\|+\|WP1\|)/(n−1), set by distinct neighbors; about 62 neighbors in the paper's graph (inference); ShuffleBox wiring chosen after measuring transpose 0.919 and xor 0.925 | P1:31, P1:49 |
-| 4.5 | Fig 11 default point LP 3.274 vs text 3.25 | P1:60 |
+| 4.5 | Fig 11 default point (n=1000, d=64, p=4, h=2) LP 3.274 vs text 3.25 | P1:60; s2r:143 |
 | 4.6 | Model curves d/p/h max error 0.004/0.008/0.014; n panel: §7.3 model off by up to 0.136, footnote 7 approximation within 0.008 (inference that the panel plots the footnote) | P1:61–62 |
 | 4.7 | LP curves max deviation n/d/p/h 0.093/0.070/0.056/0.100; h panel misses ±0.1 by 0.0001; LP runs 0.05 below readings on average | P1:63, P1:35 |
 | 4.8 | Fig 12 Spraypoint median 59 vs 58.6; 8-shortest 4/5/5 vs 4.4/4.9/5.5; 64-shortest 16/17/18.7 vs 33.0/34.4/35.9 | P1:65–67 |
@@ -113,7 +113,7 @@ The abstract repeats claims from sections 1, 4, 5, 6, 7 and 8. Their sources are
 |---|---|---|
 | 5.1 | Search: servers spread evenly, d = min(P − max load, n − 1), h ∈ {2,4}, p ∈ {p_lo, d}, bisection, next smaller confirmed failing | u1:30–33, u1:55 |
 | 5.2 | 418 LPs for the AI cases | u1:34 |
-| 5.3 | Table 3 rows (tree switches, RNG ToRs, savings, bound) | u1:42–53 |
+| 5.3 | Table 3 rows (tree switches, RNG ToRs, savings, bound) for 1,024, 4,096 and 16,384 GPUs; every cell is in the cited table | u1:42–53 |
 | 5.4 | Three-tier sizes: switches 20.0–27.5%, links 16.3–23.3%, ports 19.5–28.0%; two-tier sizes use more of all three | u1:42–53 (switches), u1:13 (links, ports), P3:34 |
 | 5.5 | Rail needs 8–24 fewer ToRs at three-tier sizes; per-NIC vs per-server balancing | u1:56 |
 | 5.6 | h=4 adds 0–5 points of saving at three-tier sizes | u1:57 |
@@ -163,7 +163,7 @@ The abstract repeats claims from sections 1, 4, 5, 6, 7 and 8. Their sources are
 | 7.4 | RNG per_rack, tree rail | u4:36 |
 | 7.5 | Ring 100 MB, 25 MB per edge; all-to-all 16 MB per GPU; combine at GPU e starts when dispatch into e has been sent; long-lived permutation | u4:46–50 |
 | 7.6 | All workloads LP r ≤ 1, LP predicts t_nic | u4:14, u4:69 |
-| 7.7 | Table 4 values | P3:62–68; `results/p3u4-transport/20261208T052445Z-c4f3b90/result.json` → `result.summary[design,fabric,workload,mode].completion.t_over_nic.mean` |
+| 7.7 | Table 4 values (every cell) | P3:62–68; `results/p3u4-transport/20261208T052445Z-c4f3b90/result.json` → `result.summary[design,fabric,workload,mode].completion.t_over_nic.mean` |
 | 7.8 | QP 1: both 2–6× NIC bound; RNG/tree 1.12–1.21 | P3:70 |
 | 7.9 | Ring: hash puts 5–6 connections on one link | u4:157 |
 | 7.10 | Tree under spray 1.01–1.12; RNG oblivious near ECMP (2.75 vs 2.92, 1.83 vs 1.76); ratio 1.22–2.45 under oblivious | u4:158 |
@@ -191,7 +191,7 @@ The abstract repeats claims from sections 1, 4, 5, 6, 7 and 8. Their sources are
 | 8.7 | Weighted modes use per-packet spray, 32,768 entropies | u5:47 |
 | 8.8 | Rule W/R/N, tree correction, verdict thresholds | u5:19–24 |
 | 8.9 | Tree best spray 1.157, 1.105, 1.148 | u5:141 |
-| 8.10 | Table 5 values | P3:86–88; u5:99–129; `results/p3u5-weighted/20261208T130616Z-dcb2f25/result.json` → `result.summary[fabric,workload,mode].completion.t_over_nic.mean` (checked) |
+| 8.10 | Table 5 values (every cell) | P3:86–88; u5:99–129; `results/p3u5-weighted/20261208T130616Z-dcb2f25/result.json` → `result.summary[fabric,workload,mode].completion.t_over_nic.mean` (checked) |
 | 8.11 | Verdict WEIGHTS NEEDED; oracle/tree 0.98, 0.92; REPS/tree 1.38, 1.47 | u5:143–149 |
 | 8.12 | Oracle realized link loads within 1.0–1.1% of LP | u5:131 |
 | 8.13 | RNG LP r 0.70, 0.68 (about 30% headroom); tree 0.97–1.00 | u5:137, u5:82–85 |
