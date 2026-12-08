@@ -89,7 +89,7 @@ The abstract repeats claims from sections 1, 4, 5, 6, 7 and 8. Their sources are
 | 4.2 | Fig 7 p=2: paper 0.00/0.06/0.19/1.00, ours 0.001/0.064/0.192/1.000 | P1:57 |
 | 4.3 | Fig 7 p=16 within 3 hops: paper 0.925 (pixel read), ours 0.938; ShuffleBox 0.9253, configuration model 0.9256 | P1:58 |
 | 4.4 | Share within 3 hops = (\|WP0\|+\|WP1\|)/(n−1), set by distinct neighbors; about 62 neighbors in the paper's graph (inference); ShuffleBox wiring chosen after measuring transpose 0.919 and xor 0.925 | P1:31, P1:49 |
-| 4.5 | Fig 11 default point (n=1000, d=64, p=4, h=2) LP 3.274 vs text 3.25 | P1:60; s2r:143 |
+| 4.5 | Fig 11 default point (n=1000, d=64, p=4, h=2) LP 3.274 vs text 3.25 | P1:60; s2r:144 |
 | 4.6 | Model curves d/p/h max error 0.004/0.008/0.014; n panel: §7.3 model off by up to 0.136, footnote 7 approximation within 0.008 (inference that the panel plots the footnote) | P1:61–62 |
 | 4.7 | LP curves max deviation n/d/p/h 0.093/0.070/0.056/0.100; h panel misses ±0.1 by 0.0001; LP runs 0.05 below readings on average | P1:63, P1:35 |
 | 4.8 | Fig 12 Spraypoint median 59 vs 58.6; 8-shortest 4/5/5 vs 4.4/4.9/5.5; 64-shortest 16/17/18.7 vs 33.0/34.4/35.9 | P1:65–67 |
