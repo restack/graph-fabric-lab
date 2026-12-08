@@ -1,0 +1,31 @@
+# P3-U3: uet-htsim with GraphSwitch on a small RNG and a small fat tree, long-lived flows of a ToR
+# permutation lifted to hosts, against oversub.lp and oversub.ecmp; then simulation speed.
+# Needs third_party/uet-htsim/build.sh first. About 2 minutes on 8 workers, speed runs serial.
+#   uv run rnglab run experiments/p3u3-htsim-validation.yaml
+experiment: p3u3-htsim-validation
+kind: htsim_validation
+seeds: [1, 2, 3]
+workers: 8
+sim: {end_us: 2000, window_us: [1000, 2000]}  # UEC NSCC, 100 Gbps links, MTU 4096, 1 us hops (htsim_graph defaults)
+fabrics:
+  rng: {rng: {n: 32, d: 8, p: 4, h: 2}, hosts_per_switch: 8}
+  fat_tree: {fat_tree: {ports: 8, oversub: 3, pods: 4}, hosts_per_switch: 4}
+modes:
+  single-1: {lb: single, connections: 1}
+  single-4: {lb: single, connections: 4}
+  single-16: {lb: single, connections: 16}
+  flowlet: {lb: flowlet, connections: 1}
+  oblivious-32768: {lb: oblivious, paths: 32768}
+  oblivious-256: {lb: oblivious, paths: 256}
+  reps-256: {lb: reps, paths: 256}
+speed:
+  sizes: [32, 64, 128, 256]
+  d: 8
+  p: 4
+  h: 2
+  seed: 1
+  hosts_per_switch: 8
+  end_us: 1000
+  modes:
+    single-1: {lb: single}
+    oblivious-256: {lb: oblivious, paths: 256}
