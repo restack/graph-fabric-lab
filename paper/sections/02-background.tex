@@ -2,7 +2,7 @@
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.86\textwidth]{figures/fig1-fabrics.pdf}
+\includegraphics[width=0.9\textwidth]{figures/fig1-fabrics.pdf}
 \caption{The two fabrics. (a) An RNG is one layer of ToR switches joined by a random graph. Each ToR has $d$ fabric links plus the NICs of its servers. For one destination $t$, Spraypoint sorts the other ToRs into levels: WP0 holds $t$'s neighbors, each WP0 node picks $p$ neighbors for WP1, IR holds the remaining neighbors of WP1, and OR holds the rest. A source sprays to any neighbor and then follows the pointing next hops. The drawing uses $p=2$ and omits $h$. (b) A rail-optimized fat tree. NIC $i$ of every server attaches to rail leaf $i$, and the leaves connect to spines directly (two tiers) or through aggregation switches (three tiers).}
 \label{fig:fabrics}
 \end{figure*}
