@@ -40,10 +40,19 @@ P3-U1은 이 크기에서 p ∈ {p_lo, d}만 풀었고, Model 7.3이 어떤 p에
 uv run rnglab run experiments/p3u6-p-scan.yaml
 ```
 
-이 실험의 `result.json`을 읽는 게이트: 없음.
+이 실험의 `result.json`을 읽는 게이트: [`scripts/gate_units/p3u6.py`](../../scripts/gate_units/p3u6.py).
 
 ## 최근 실행
 
-`results/`에 git이 무시하지 않는 실행 기록이 없다.
+| 항목 | 값 |
+| --- | --- |
+| 실행 | `20261208T190259Z-25156b6` |
+| commit | `25156b6` |
+| 시작 (UTC) | 2026-12-08T19:02:59+00:00 |
+| 걸린 시간 | 5분 11초 (311.096 s) |
+| seed | `[1, 2, 3]` |
+| 환경 | python 3.13.9, numpy 2.5.5, scipy 1.18.1, networkx 3.7. 기계 정보는 기록하지 않는다 |
+| 실행 config | 현재 yaml과 같다 |
+| 결과 | [`results/p3u6-p-scan/20261208T190259Z-25156b6/result.json`](../../results/p3u6-p-scan/20261208T190259Z-25156b6/result.json), [`run.log`](../../results/p3u6-p-scan/20261208T190259Z-25156b6/run.log) |
 
 <!-- generated:end -->
