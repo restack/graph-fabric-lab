@@ -3,14 +3,14 @@
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig2-switches.pdf}
-\caption{Switches of the smallest RNG that the LP confirms as 1:1, divided by the switches of a rail-optimized fat tree with the same GPUs. Filled markers search $h \in \{2,4\}$, open markers $h=2$ only. Below 1.0 the RNG is cheaper. The dashed line is the paper's 45\% saving at 3:1.}
+\caption{Switches of the smallest RNG our search found that the LP judges 1:1 on six sampled permutations, divided by the switches of a rail-optimized fat tree with the same GPUs. Filled markers search $h \in \{2,4\}$, open markers $h=2$ only. Below 1.0 the RNG is cheaper. The dashed line is the paper's 45\% saving at 3:1.}
 \label{fig:switches}
 \end{figure}
 
 For each port count $P \in \{64, 128\}$, GPU count and NIC attachment, we searched for the fewest ToRs $n$ that make a 1:1 RNG (\S\ref{sec:method}). Servers spread evenly over the ToRs, and every ToR gets $d = \min(P - c_{\max}, n-1)$ fabric links, where $c_{\max}$ is the largest NIC count on a ToR. Each candidate was solved for $h \in \{2,4\}$, with $p$ set to the smallest value Model~7.3 accepts and to $d$. A bisection found the first passing $n$, and we confirmed that the next smaller size fails (418 LPs). Table~\ref{tab:cost} and Figure~\ref{fig:switches} show the answers.
 
 \begin{table}[t]
-\caption{Smallest LP-confirmed 1:1 RNG versus the rail-optimized fat tree, $h \in \{2,4\}$. Saving is in switches, and a negative value means the RNG needs more. The bound is $n \ge 3G/(P+1)$.}
+\caption{Smallest 1:1 RNG our search found, judged by the LP on six sampled permutations with $h \in \{2,4\}$ and $p$ either the smallest value Model 7.3 accepts or $d$, versus the rail-optimized fat tree. Saving is in switches, and a negative value means the RNG needs more. The bound is $n \ge 3G/(P+1)$.}
 \label{tab:cost}
 \small
 \setlength{\tabcolsep}{4pt}
@@ -28,7 +28,7 @@ $P$ & GPUs & Tree (tiers) & RNG rack / rail & Saving rack / rail & Bound \\
 \end{tabular}
 \end{table}
 
-\paragraph{The RNG is cheaper only where the tree needs three tiers.} At three-tier sizes the RNG saves 20.0--27.5\% of switches, 16.3--23.3\% of links and 19.5--28.0\% of used ports. At two-tier sizes it needs more switches, links and ports. Rail attachment needs 8--24 fewer ToRs than per-rack attachment there, because it balances load one NIC at a time instead of one server at a time. Allowing $h=4$ adds up to 5 points of saving.
+\paragraph{The RNG is cheaper only where the tree needs three tiers.} The tree needs three tiers above $P^2/2$ GPUs, so whether the RNG saves depends on the GPU count relative to the switch radix. At three-tier sizes the RNG saves 20.0--27.5\% of switches, 16.3--23.3\% of links and 19.5--28.0\% of used ports. At two-tier sizes it needs more switches, links and ports. Rail attachment needs 8--24 fewer ToRs than per-rack attachment there, because it balances load one NIC at a time instead of one server at a time. Allowing $h=4$ adds up to 5 points of saving.
 
 \paragraph{A capacity bound caps the saving.} In a switch permutation, ToR $i$ sends its $c_i$ NICs' worth of traffic to one partner. The flow of a non-adjacent pair crosses at least two links, and an adjacent pair has one direct link of capacity 1. So 1:1 requires $\sum_i (2c_i - a_i) \le nd$, where $a_i = 1$ if $i$'s partner is adjacent. With $d \le P - G/n$ this gives $n \ge 3G/(P+1)$. Against a three-tier tree's $5G/P$ switches the saving is at most $1 - 3P/(5(P+1))$: 41.8\%, 40.9\% and 40.5\% at 32, 64 and 128 ports. Against a two-tier tree's $3G/P$ it is at most $1/(P+1)$: 1.5\% and 0.8\% at 64 and 128 ports. The bound holds for any routing on a simple graph.
 

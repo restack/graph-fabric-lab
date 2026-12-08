@@ -25,7 +25,7 @@ The paper does not say that the LP chooses the split across paths. We read it th
 
 \subsection{Rail-optimized fat tree}
 
-In a rail-optimized fat tree, NIC $i$ of each 8-GPU server attaches to rail leaf $i$ (Figure~\ref{fig:fabrics}b). In our construction a rail group is $P/2$ servers on 8 leaves, and each leaf uses $P/2$ ports down and $P/2$ up. Leaves join spines directly when there are at most $P$ leaves, and through a layer of aggregation switches otherwise. With $G$ GPUs this costs $3G/P$ switches for two tiers and $5G/P$ for three when the leaf count divides evenly. Every tier is non-blocking, so every switch-level permutation has $r = 1$ under both the LP and ECMP. Rail-only designs remove the spine entirely~\cite{railonly2024}. Meta's training fabric puts rack switches under a two-stage Clos~\cite{meta2024}, which is closer to the per-rack attachment we also test for RNG.
+In a rail-optimized fat tree, NIC $i$ of each 8-GPU server attaches to rail leaf $i$ (Figure~\ref{fig:fabrics}b). In our construction a rail group is $P/2$ servers on 8 leaves, and each leaf uses $P/2$ ports down and $P/2$ up. Leaves join spines directly when there are at most $P$ leaves, which holds up to $P^2/2$ GPUs, and through a layer of aggregation switches otherwise. With $G$ GPUs this costs $3G/P$ switches for two tiers and $5G/P$ for three when the leaf count divides evenly. Every tier is non-blocking, so every switch-level permutation has $r = 1$ under both the LP and ECMP. Rail-only designs remove the spine entirely~\cite{railonly2024}. Meta's training fabric puts rack switches under a two-stage Clos~\cite{meta2024}, which is closer to the per-rack attachment we also test for RNG.
 
 \subsection{Transports}
 

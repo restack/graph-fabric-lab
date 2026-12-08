@@ -8,7 +8,14 @@ Abbreviations: `s2r` = `phase0/section2-revised.md`, `rw` = `phase0/related-work
 
 ## Abstract
 
-The abstract repeats claims from sections 1, 4, 5, 6, 7 and 8. Their sources are listed there.
+The abstract repeats claims from sections 1, 2, 4, 5, 6, 7 and 8. Their sources are listed there. Wording that limits a claim:
+
+| # | Claim | Source |
+|---|---|---|
+| A.1 | "the smallest RNG our search found that an LP judges non-blocking on six sampled permutations" | 5.1, 5.16 |
+| A.2 | Saves only where the tree needs three tiers, more than P²/2 GPUs with P-port switches | 2.21, 5.3 |
+| A.3 | "We infer that RNG's capacity figures assume the LP's split" (inference) | 1.6, 2.12, 4.20 |
+| A.4 | Weights from the job's own matrix: 1.14 and 1.01 on the two collectives, at or below the tree; permutation 1.40; REPS 1.60, 1.62; one agnostic weighting tried, worse than even spray | 8.10, 8.11, 8.15, 8.18, 8.19 |
 
 ## 1 Introduction
 
@@ -44,6 +51,7 @@ The abstract repeats claims from sections 1, 4, 5, 6, 7 and 8. Their sources are
 | 2.12 | The paper does not say the LP chooses the split; even split needs no LP; Lemma G.2 assumes optimal flow (inference) | s2r:148–150 |
 | 2.13 | Rail group P/2 servers on 8 leaves; P/2 down, P/2 up; 2 tiers when leaves ≤ P | rft:13–15 |
 | 2.14 | 3G/P (2 tiers), 5G/P (3 tiers) switches | rft:17; u0:30 |
+| 2.21 | Two tiers hold up to P²/2 GPUs: 2G/P leaves (8 per P/2 servers) ≤ P. 2,048 GPUs at 64 ports, 8,192 at 128; matches the tier column of Table 3 (derivation) | rft:13–15; u1:42–53 |
 | 2.15 | Every switch permutation has LP r = ECMP r = 1 on the rail fat tree (measured) | rft:16; u0:50 |
 | 2.16 | Rail-only removes the spine | rft:13 (R14); rw:156 |
 | 2.17 | Meta: rack switches under a two-stage Clos; QP scaling and E-ECMP | rft:13 (R13 §3 p.5); rw:155 |
@@ -107,7 +115,8 @@ The abstract repeats claims from sections 1, 4, 5, 6, 7 and 8. Their sources are
 | 4.18 | Normalization (a)/(b) tied at 0.0958; rule order picked (a); clique flip seen in an exploratory run at the same time; under (b) RNG 0.06–0.07 below the slide | P2:28 |
 | 4.19 | Tree r set by the worst pod's remaining uplinks in all 164 states; probability model fits within 0.009 at 8–9 ToRs per pod, not buildable at 960 ToRs, 128 ports, 3:1 (inference) | P2:31 |
 | 4.20 | Default point ECMP r 11.68 = 3.57× LP; hottest link is a last hop, 3/4 of its load from adjacent pairs | P1:80 |
-| 4.21 | Paper-scale matchings ECMP r 6.7–12.1× LP; fat tree LP = ECMP | P1:25, P1:80 |
+| 4.21 | Paper-scale matchings ECMP r 6.7–12.1× LP; fat tree LP = ECMP; every RNG advantage in the paper's simulations assumes the LP split (inference) | P1:25, P1:80; P1 "논문에 없는 발견" |
+| 4.26 | RNG §8 production benchmark: multipath transport splits data over tens of flowlets, latency is one signal for picking a flowlet; 127 concurrent flows between random server pairs, throughput identical to a production fat tree with identical oversubscription; not tested here | phase0/paper-unknowns.md:350–351 (RNG §8, p.9–10) |
 | 4.22 | Result column of Table 2: yes / part / dir. / no per row. Fig 7 p=16 is a recorded FAIL (0.013 off); Fig 11 LP h panel misses ±0.1 by 0.0001 (part); Fig 13 matchings at 960 ToRs uses a post-hoc pod size and tolerance (dir.); talk fat tree 1.06 vs 1.15 (no) | P1 "남은 차이" and 재현 표; P1 "결과를 본 뒤 정하거나 바꾼 기준"; P2:24 |
 | 4.23 | Fig 13 matchings at 192 ToRs: no crossing (direction reversed) | P1:22, P1 재현 표 row "matchings 교차 f, 축소 규모" |
 | 4.24 | RNG Fig 13 f = active fraction of ToRs in the pattern; fat tree lighter below the crossing | s2r:160–166; RNG §9.3 p.11 (`sources/rng-2604.15261v3.txt`:1215, 1277) |
@@ -133,6 +142,8 @@ The abstract repeats claims from sections 1, 4, 5, 6, 7 and 8. Their sources are
 | 5.14 | 131K servers at 128 ports: not 1:1 at h=2 (1.0135–1.0201); h=4 and larger points over the LP budget | u1:75 |
 | 5.15 | ECMP r 3.2–9.7 at three-tier sizes | u1:59 |
 | 5.16 | 1:1 judged on 6 sampled permutations; pairwise max-flow check stronger | u1:86 |
+| 5.19 | Search tried p ∈ {smallest p Model 7.3 accepts, d} and h ∈ {2,4}; answers are the smallest the search found | u1:30–33 |
+| 5.20 | Whether the RNG saves depends on GPU count relative to radix (three tiers above P²/2) | 2.21 |
 | 5.17 | Worst matrix 8/7 = c/(c−1) at every p, h: adjacent pair with no common neighbor, other 23 neighbors in WP1 | u1:74 |
 | 5.18 | Next smaller candidate missed by 0.0003–0.0019 in five cases | u1:87 |
 
@@ -220,6 +231,7 @@ The abstract repeats claims from sections 1, 4, 5, 6, 7 and 8. Their sources are
 | 9.3 | NSCC only; DCQCN memory leak; upstream example 4 GB in 57 s, 13 of 128 flows | u3:159; P3:127 |
 | 9.4 | Oracle residual 14% ring, 40% permutation; tree 10–17% | u5:158 |
 | 9.5 | Untested: hose-model LP, measured-load weights, REPS over weights | u5:156–157 |
+| 9.14 | Untested: RNG §8's flowlet transport (tens of flowlets, latency as a signal; parity on 127 flows); our flowlet mode redraws entropy after a 10 µs idle gap | 4.26; u4 §3.2 table (flowlet row) |
 | 9.6 | PFC: 232 of 256 flows (validation RNG); 215, 48, 4 of 1,024 pairs (sparse permutation); tree none; buffer-dependency cycle reading (inference) | u3:157; u4:224–229; P3:102 |
 | 9.7 | ShuffleBox and trunk failures ≈ random links (+0.2 points at most); tree aggregation and spine +20.6–382.6 points | P2:33; P2 table rows 60–72 |
 | 9.8 | Panel failure: 96 live ToRs lose all links, 19.3% of live demand isolated; fat-tree pod 4.9% | P2:35 |
@@ -254,7 +266,7 @@ The abstract repeats claims from sections 1, 4, 5, 6, 7 and 8. Their sources are
 
 ## 11 Conclusion
 
-Restates claims 5.4, 5.7, 8.11 and 8.15. No new numbers.
+Restates claims 2.21, 5.4, 5.7, 5.16, 8.11 and 8.15. No new numbers.
 
 ## Front matter, availability and acknowledgements
 
