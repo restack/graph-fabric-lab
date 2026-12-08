@@ -1,0 +1,4 @@
+2026-12-08 17:32:21,529 INFO experiment p3u4-figure kind htsim_transport_figure seeds [1, 2, 3]
+2026-12-08 17:32:21,529 INFO git commit c7565607176898c2b1824010d84c10552773fd91
+2026-12-08 17:32:23,321 INFO drew phase3/figures/p3u4-completion.svg from results/p3u4-transport/20261208T052445Z-c4f3b90/result.json
+2026-12-08 17:32:23,323 INFO done in 0.5 s

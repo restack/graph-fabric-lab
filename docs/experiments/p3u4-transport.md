@@ -10,6 +10,8 @@
 
 완료 시간은 모든 연결이 송신을 마친 시각이고, 가장 바쁜 NIC이 선로 속도로 보낼 때의 시간 t_nic으로 나눠 쓴다. 두 패브릭 모두 LP r ≤ 1이라 LP가 예측하는 값은 둘 다 1이다. 그 옆에 ECMP 균등 분할(t_nic × max(1, ECMP r)), 같은 경로 위 max-min 유체 완료 시간을 둔다. 앞의 둘은 라우팅이 정하는 값이고, 셋째와 시뮬레이션의 차이가 NSCC의 몫이다. 링크 부하 불균형은 패브릭 방향 링크의 바이트 최대/평균이다. 실행마다 기록은 htsim 입력(그래프, 연결 행렬, 인자, 고정 커밋, overlay와 측정 코드)의 해시로 `results/p3u4-checkpoint/`에 남아, 끊긴 실행을 다시 부르면 남은 것만 돈다.
 
+게이트 5개가 모두 PASS이고, 사전 등록한 규칙의 H3 판정은 REJECTED다. 단일 경로 QP 하나에서 RNG 완료 시간은 트리의 1.12–1.21배라 문턱 1.25배에 못 미친다. 두 패브릭 모두 NIC 한계의 2.1–6.1배로 무너지기 때문이다. RNG만의 손실은 multipath에서 드러난다. 트리는 spray로 NIC 한계의 1.01–1.12배에 닿고 RNG는 ECMP 균등 분할 근처에 남는다(sparse ring oblivious 2.75, 균등 분할 2.92). REPS와 flowlet만 그 아래로 내려간다 [측정]. 표와 해석은 [P3-U4 노트 4절](../../phase3/notes/u4.md#4-결과)에 있다.
+
 <!-- generated:start -->
 
 ## 설정
@@ -71,6 +73,15 @@ uv run rnglab run experiments/p3u4-transport.yaml
 
 ## 최근 실행
 
-`results/`에 git이 무시하지 않는 실행 기록이 없다.
+| 항목 | 값 |
+| --- | --- |
+| 실행 | `20261208T052445Z-c4f3b90` |
+| commit | `c4f3b90` |
+| 시작 (UTC) | 2026-12-08T05:24:45+00:00 |
+| 걸린 시간 | 3시간 1분 (10900.702 s) |
+| seed | `[1, 2, 3]` |
+| 환경 | python 3.13.9, numpy 2.5.5, scipy 1.18.1, networkx 3.7. 기계 정보는 기록하지 않는다 |
+| 실행 config | 현재 yaml과 같다 |
+| 결과 | [`results/p3u4-transport/20261208T052445Z-c4f3b90/result.json`](../../results/p3u4-transport/20261208T052445Z-c4f3b90/result.json), [`run.log`](../../results/p3u4-transport/20261208T052445Z-c4f3b90/run.log) |
 
 <!-- generated:end -->

@@ -1,0 +1,37 @@
+{
+  "experiment": "p3u4-figure",
+  "kind": "htsim_transport_figure",
+  "run": "20261208T083221Z-c756560",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "git": {
+    "commit": "c7565607176898c2b1824010d84c10552773fd91",
+    "dirty": false
+  },
+  "started_utc": "2026-12-08T08:32:21+00:00",
+  "elapsed_s": 0.534,
+  "environment": {
+    "python": "3.13.9",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "networkx": "3.7"
+  },
+  "config": {
+    "experiment": "p3u4-figure",
+    "kind": "htsim_transport_figure",
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "source": "p3u4-transport",
+    "figure": "phase3/figures/p3u4-completion.svg"
+  },
+  "result": {
+    "source_run": "results/p3u4-transport/20261208T052445Z-c4f3b90",
+    "figure": "phase3/figures/p3u4-completion.svg"
+  }
+}
