@@ -6,12 +6,12 @@ We wrote rnglab, a Python package, from the paper, its appendices and the talk~\
 
 \subsection{LP and ECMP split}
 
-Let arcs $a$ have capacity $c_a$, one per link direction, and let $D_{st}$ be the ToR-level demand. For each destination $t$, Spraypoint's next hops form a DAG $N_t$. The LP has a pointing flow $x^t_a$ on each arc of $N_t$ and a spray flow $y^{t}_{s,a}$ for each pair $(s,t)$ on each arc $a$ leaving $s$:
+Let arcs $a$ have capacity $u_a$, one per link direction, and let $D_{st}$ be the ToR-level demand. For each destination $t$, Spraypoint's next hops form a directed acyclic graph $N_t$. The LP has a pointing flow $x^t_a$ on each arc of $N_t$ and a spray flow $y^{t}_{s,a}$ for each pair $(s,t)$ on each arc $a$ leaving $s$:
 \begin{align*}
 \max\ & \lambda \\
 \text{s.t.}\ & \textstyle\sum_{a \in \delta^+(s)} y^t_{s,a} = \lambda D_{st} \quad \forall (s,t),\\
 & \textstyle\sum_{a \in \delta^+(u) \cap N_t} x^t_a = \sum_{a \in \delta^-(u) \cap N_t} x^t_a + \sum_{s} y^t_{s,(s,u)} \quad \forall t,\ u \ne t,\\
-& \textstyle\sum_t \big( x^t_a + \sum_s y^t_{s,a} \big) \le c_a \quad \forall a,
+& \textstyle\sum_t \big( x^t_a + \sum_s y^t_{s,a} \big) \le u_a \quad \forall a,
 \end{align*}
 and $r = 1/\lambda$. Spraying happens only at the source. Traffic that later passes through $s$ follows $s$'s next hops. HiGHS~\cite{highs2018} solves the LP, with PDLP~\cite{pdlp2021,cupdlpc2023} at a tolerance of $10^{-5}$ for large instances, and we scale the returned flow until no arc exceeds its capacity.
 
@@ -19,7 +19,7 @@ The ECMP split fixes every share instead. A source sprays $1/\deg(s)$ of its dem
 
 \subsection{From GPU traffic to switch demand}
 
-Collectives are generated per GPU and mapped to switches through the \texttt{Attachment}. Pairs inside a server use NVLink and leave the demand. Pairs on one switch load NICs but not the fabric. The bytes are scaled so that the busiest NIC runs at line rate, so $r$ is the factor by which the fabric stretches a transfer beyond its NIC bound, and $r \le 1$ means the NICs set the time. We assume that traffic between servers leaves on the receiver's rail, as NCCL's PXN does. RNG NICs attach \emph{per rack}, all 8 NICs of a server on one ToR, or by \emph{rail}, NIC $i$ on switch $i$ of a group of 8.
+Collectives are generated per GPU and mapped to switches through the \texttt{Attachment}. Pairs inside a server use NVLink and leave the demand. Pairs on one switch load NICs but not the fabric. The bytes are scaled so that the busiest NIC runs at line rate, so $r$ is the factor by which the fabric stretches a transfer beyond its NIC bound, and $r \le 1$ means the NICs set the time. We assume that traffic between servers leaves on the receiver's rail, as NCCL's PXN (PCI $\times$ NVLink) feature does. RNG NICs attach \emph{per rack}, all 8 NICs of a server on one ToR, or by \emph{rail}, NIC $i$ on switch $i$ of a group of 8.
 
 A design is 1:1 when some Spraypoint setting $(p, h)$ keeps $r \le 1 + 10^{-4}$ on 6 switch permutations (3 graph seeds times 2 permutations). In a switch permutation each ToR sends its full NIC capacity to one other ToR with the same NIC count.
 
@@ -29,17 +29,19 @@ We pinned uet-htsim at commit \texttt{65ea315}~\cite{uethtsim} and added, withou
 
 On a 32-ToR RNG ($d=8$, $p=4$, $h=2$) and an 8-port fat tree, 42 validation runs had no forbidden link use, and every single-entropy connection kept one path. Under spray the RNG's busiest link was within $-0.7\%$ to $+1.1\%$ of the ECMP fluid value. Two of nine pre-set checks failed, neither a forwarding error. The fat tree's busiest link was $+3.3\%$ against a 3\% tolerance, because many links tie for the maximum. On the RNG with one entropy per connection, the link carrying the most flows ran at 86\% of capacity, because NSCC throttled those flows elsewhere.
 
-All runs use 100~Gb/s links, 4,096-byte MTU, 1~$\mu$s per hop, one-BDP queues and NSCC. \emph{Single-$N$} opens $N$ connections per GPU pair with one entropy each. \emph{Flowlet} draws a new entropy after the sender idles for 10~$\mu$s. \emph{Oblivious} spray draws a new entropy per packet from 32,768 values, and \emph{REPS} works over 256. We report completion time $T$ over the NIC bound $\tnic$, the time the busiest NIC needs at line rate, and for long-lived permutations the inverse of the slowest GPU pair's rate. Values are means over seeds 1--3. Beside each run we compute the LP bound, the ECMP bound, and the max-min fluid time on the paths the run used. Table~\ref{tab:designs} lists the designs. Before each full run we committed its decision rule to an audit log.
+All runs use 100~Gb/s links, 4,096-byte MTU, 1~$\mu$s per hop, queues of one bandwidth-delay product (BDP) and NSCC. A queue that overflows trims the packet to a 64-byte header instead of dropping it. Trimming is optional in Ultra Ethernet~\cite{ue2025overview}, so a deployed fabric's switches may lack it, and \S\ref{sec:transport} notes the results it affects. \emph{Single-$N$} opens $N$ connections per GPU pair with one entropy each. We call each such UEC connection a QP, after the queue pair of RDMA over Converged Ethernet (RoCE) that it stands for. \emph{Flowlet} draws a new entropy after the sender idles for 10~$\mu$s. \emph{Oblivious} spray draws a new entropy per packet from 32,768 values, and \emph{REPS} works over 256. We report completion time $T$ over the NIC bound $\tnic$, the time the busiest NIC needs at line rate, and for long-lived permutations the inverse of the slowest GPU pair's rate. Values are means over seeds 1--3. Beside each run we compute the LP bound, the ECMP bound, and the max-min fluid time on the paths the run used. Table~\ref{tab:designs} lists the designs. Before each full run we committed its decision rule to an audit log.
 
 \begin{table}[t]
-\caption{Designs in \S\ref{sec:collectives}--\S\ref{sec:weighted}, 8 GPUs per server.}
+\caption{Designs in \S\ref{sec:collectives}--\S\ref{sec:weighted}, 8 GPUs per server. Figure~\ref{fig:collectives} shows the second \S\ref{sec:collectives} design.}
 \label{tab:designs}
 \footnotesize
 \begin{tabular}{@{}llllll@{}}
 \toprule
 Use & GPUs, ports & Rail fat tree & RNG ToRs & NICs/ToR & $d$, $p$, $h$ \\
 \midrule
+\S\ref{sec:collectives} & 1,024, 64 & 48, 2 tiers & 64 & 16 & 48, 1, 2 \\
 \S\ref{sec:collectives} & 4,096, 64 & 320, 3 tiers & 256 & 16 & 48, 4, 2 \\
+\S\ref{sec:collectives} & 4,096, 128 & 96, 2 tiers & 128 & 32 & 96, 1, 2 \\
 \S\ref{sec:transport} dense & 1,024, 64 & 48, 2 tiers & 64 & 16 & 48, 1, 2 \\
 \S\ref{sec:transport} sparse & 1,024, 32 & 160, 3 tiers & 128 & 8 & 24, 4, 2 \\
 \S\ref{sec:weighted} & 4,096, 64 & 320, 3 tiers & 232 & 17--18 & 46, 46, 4 \\
