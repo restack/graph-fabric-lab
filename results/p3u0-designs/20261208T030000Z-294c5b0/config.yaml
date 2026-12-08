@@ -1,0 +1,17 @@
+# P3-U0: the AI fabrics U1 compares (src/rnglab/experiments/ai_fabrics.py). 1K, 4K and 16K GPUs,
+# 8 per server, 400G NICs on 400G ports of 64- and 128-port switches. Rail-optimized fat tree:
+# 2 tiers while the leaves fit under one spine layer, else 3. RNG: the fewest ToRs of whole
+# servers with a Model 7.3 end-to-end ratio <= 1 (aifabric.rng_size), Spraypoint h = 2 at the
+# smallest feasible p and at p = d, per_rack and rail NIC placement on one graph per seed.
+# Gate (scripts/gate_units/p3u0.py): rail fat trees verify, match the closed-form counts and give
+# switch-permutation LP r = 1; RNG routings verify and every LP solves. RNG r is reported for U1.
+experiment: p3u0-designs
+kind: ai_fabrics
+seeds: [1, 2, 3]
+workers: 12
+gpus: [1024, 4096, 16384]
+ports: [64, 128]
+gpus_per_server: 8
+routing: {spraypoint: {h: 2, p: [p_min, d]}}
+patterns: [switch_permutation, gpu_permutation]
+lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1}

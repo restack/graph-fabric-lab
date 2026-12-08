@@ -9,6 +9,8 @@
 
 P3-U1이 비교할 설계를 짓고 스위치·링크 수와 무장애 순열 LP r를 낸다. RNG 크기는 `aifabric.rng_size`가 Model 7.3으로 고른다. 서버를 쪼개지 않고 단순 그래프가 되는 nics 중 종단 비율 1 이하인 p가 있는 가장 적은 ToR이다. Spraypoint는 h = 2에서 그 p 중 가장 작은 값과 p = d를 둘 다 푼다. 한 seed의 그래프를 `per_rack`과 `rail` 배치가 함께 쓴다. 스위치 순열은 스위치 수준 수요가 배치와 무관하므로 그래프마다 한 번(`placement: any`) 푼다.
 
+rail fat tree는 여섯 설계 모두 스위치 순열 LP r = ECMP r = 1이다. RNG의 스위치 순열 LP r는 0.14–0.92인데, 64포트 GPU 16K(ToR 1,024개, nics 16, d 48)만 1.003–1.009로 1을 넘는다. Model 7.3은 0.978–0.986이었다. r는 (nics/d) × 평균 Spraypoint 경로 길이를 따르고 이 크기에서 경로가 3홉을 넘는다 [측정, 추론]. 자세한 표는 [P3-U0 노트](../../phase3/notes/u0.md) 3절이다.
+
 <!-- generated:start -->
 
 ## 설정
@@ -41,6 +43,15 @@ uv run rnglab run experiments/p3u0-designs.yaml
 
 ## 최근 실행
 
-`results/`에 git이 무시하지 않는 실행 기록이 없다.
+| 항목 | 값 |
+| --- | --- |
+| 실행 | `20261208T030000Z-294c5b0` |
+| commit | `294c5b0` |
+| 시작 (UTC) | 2026-12-08T03:00:00+00:00 |
+| 걸린 시간 | 58분 6초 (3486.479 s) |
+| seed | `[1, 2, 3]` |
+| 환경 | python 3.13.9, numpy 2.5.5, scipy 1.18.1, networkx 3.7. 기계 정보는 기록하지 않는다 |
+| 실행 config | 현재 yaml과 같다 |
+| 결과 | [`results/p3u0-designs/20261208T030000Z-294c5b0/result.json`](../../results/p3u0-designs/20261208T030000Z-294c5b0/result.json), [`run.log`](../../results/p3u0-designs/20261208T030000Z-294c5b0/run.log) |
 
 <!-- generated:end -->
