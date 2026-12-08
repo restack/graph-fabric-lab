@@ -4,8 +4,9 @@ simulation checkpoints, whose keys cover htsim_transport's code.
 
 Rows are designs, columns the ring all-reduce, the all-to-all and the long-lived permutation (for
 which the stretch is 1 / the slowest pair's rate). Bars are seed means with the min-max range; a
-black tick on each bar is the max-min fluid on that run's own paths, the dashed line per fabric
-the ECMP even split, and the grey line at 1 the LP bound (LP r <= 1 everywhere here).
+black tick on each bar is the max-min fluid on that run's own paths (an x on the ring: the same
+with every edge of a channel at one rate), the dashed line per fabric the ECMP even split, and
+the grey line at 1 the LP bound (LP r <= 1 everywhere here).
 """
 
 import json
@@ -56,6 +57,10 @@ def _plot(summary: list[dict], designs: list, workloads: list, modes: list, path
                 fluid = [c["completion.fluid_over_nic"]["mean"] for c in cells]
                 ax.scatter(pos, fluid, marker="_", s=120, color="black", zorder=3,
                            label="max-min on its paths" if k == 0 else None)
+                if "completion.fluid_coupled_over_nic" in cells[0]:
+                    coupled = [c["completion.fluid_coupled_over_nic"]["mean"] for c in cells]
+                    ax.scatter(pos, coupled, marker="x", s=18, color="black", lw=0.8, zorder=3,
+                               label="step-coupled max-min (ring)" if k == 0 else None)
                 ecmp = np.mean([c["completion.ecmp_over_nic"]["mean"] for c in cells])
                 ax.axhline(ecmp, color=COLORS[fabric], ls="--", lw=1, label=f"{LABELS[fabric]} ECMP even split")
             ax.axhline(1.0, color="#888888", lw=1, label="LP bound (= NIC bound)")
@@ -67,8 +72,11 @@ def _plot(summary: list[dict], designs: list, workloads: list, modes: list, path
             for side in ("top", "right"):
                 ax.spines[side].set_visible(False)
         axes[i, 0].set_ylabel("completion time / NIC bound")
-    handles, labels = axes[0, 0].get_legend_handles_labels()
-    fig.legend(handles, labels, frameon=False, fontsize=8, ncols=6, loc="outside lower center")
+    legend = {}  # label -> first handle, over every panel
+    for ax in axes.ravel():
+        for h, label in zip(*ax.get_legend_handles_labels()):
+            legend.setdefault(label, h)
+    fig.legend(list(legend.values()), list(legend), frameon=False, fontsize=8, ncols=5, loc="outside lower center")
     path.parent.mkdir(parents=True, exist_ok=True)
     with matplotlib.rc_context({"svg.fonttype": "none", "svg.hashsalt": "p3u4"}):
         fig.savefig(path, metadata={"Date": None})

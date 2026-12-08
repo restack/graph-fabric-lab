@@ -116,10 +116,12 @@ def _notes(runs: list[dict], notes: list) -> None:
         c = lambda k: _mmm([r["completion"][k] for r in rs])  # noqa: E731
         s = lambda k: _mmm([r["slowest"][k] for r in rs])  # noqa: E731
         i = lambda k: _mmm([r["imbalance"][k] for r in rs])  # noqa: E731
+        coupled = f", step-coupled {c('fluid_coupled_over_nic')}" if "fluid_coupled_over_nic" in rs[0]["completion"] else ""
+        stalled = f", stalled pairs {s('stalled')}" if "stalled" in rs[0]["slowest"] else ""
         notes.append(f"P3-U4 {design} {fabric} {workload} {mode}: T/t_nic {c('t_over_nic')} (LP {c('lp_over_nic')}, "
-                     f"ECMP {c('ecmp_over_nic')}, max-min on its paths {c('fluid_over_nic')}); slowest pair "
-                     f"{s('sim')} (LP {s('lp')}, ECMP {s('ecmp')}, max-min {s('fluid')}); link max/mean {i('sim')} "
-                     f"(LP {i('lp')}, ECMP {i('ecmp')})")
+                     f"ECMP {c('ecmp_over_nic')}, its paths' busiest link {c('paths_over_nic')}, max-min on its paths "
+                     f"{c('fluid_over_nic')}{coupled}); slowest pair {s('sim')} (LP {s('lp')}, ECMP {s('ecmp')}, "
+                     f"max-min {s('fluid')}{stalled}); link max/mean {i('sim')} (LP {i('lp')}, ECMP {i('ecmp')})")
 
 
 def _mmm(values) -> str:
