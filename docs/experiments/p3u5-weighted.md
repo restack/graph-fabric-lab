@@ -20,9 +20,9 @@ LP 해를 스위치 가중치로 옮긴다. 출발 스위치는 (출발, 목적�
 | `experiment` | `p3u5-weighted` |
 | `kind` | `htsim_weighted` |
 | `seeds` | `[1, 2, 3]` |
-| `workers` | `14` |
+| `workers` | `12` |
 | `lp_workers` | `9` |
-| `heavy_workers` | `2` |
+| `heavy_workers` | `1` |
 | `checkpoint` | `results/p3u5-checkpoint` |
 | `sim.end_us` | `100000` |
 | `lp.solver` | `pdlp` |

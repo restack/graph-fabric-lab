@@ -5,14 +5,14 @@
 # Oracle weights solve the LP of the simulated matrix; agnostic weights one LP of the uniform
 # all-to-all per graph seed. The decision rule and these settings were fixed in .audit/p3u5.tsv
 # before this run; scripts/gate_units/p3u5.py applies it. Needs third_party/uet-htsim/build.sh.
-# About 2-3 h on 14 workers; a rerun resumes from the checkpoint directory.
+# About 2-3 h on 12 workers; a rerun resumes from the checkpoint directory.
 #   uv run rnglab run experiments/p3u5-weighted.yaml
 experiment: p3u5-weighted
 kind: htsim_weighted
 seeds: [1, 2, 3]
-workers: 14
+workers: 12
 lp_workers: 9
-heavy_workers: 2  # all-to-all with 16 QPs: about 920K connections each
+heavy_workers: 1  # all-to-all with 16 QPs: about 920K connections, 17.4 GB each
 checkpoint: results/p3u5-checkpoint
 sim: {end_us: 100000}  # UEC NSCC, 100 Gbps links (one NIC), MTU 4096, 1 us hops (htsim_graph defaults)
 lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1, time_limit: 3600}
