@@ -1,0 +1,20 @@
+\section{Introduction}\label{sec:intro}
+
+Datacenter fabrics built from random or expander graphs have been studied for more than a decade~\cite{jellyfish2012,xpander2016,kassing2017,namyar2021}. RNG is the first such fabric we know of in production at hyperscale. Its authors write that RNG ``is now the default datacenter network for most workloads at Amazon''~\cite{rng2026}. RNG joins top-of-rack (ToR) switches directly in a quasi-random graph with no aggregation or spine tier. Passive optical ShuffleBoxes do the wiring. Spraypoint routes the graph without central control. The source ToR sprays to any neighbor, and every later hop points toward the destination. The paper reports 9--45\% fewer switches than a three-tier fat tree at the same oversubscription~\cite{rng2026}.
+
+The RNG paper targets multitenant datacenters with mixed workloads. It leaves large AI training to future work and notes that such training may need a dedicated topology such as a rail-optimized fat tree~\cite{rng2026}. Published AI training fabrics are Clos networks that attach each server's NICs to rail switches or to a two-tier fabric~\cite{meta2024,hpn2024,railonly2024}, and the RNG paper cites two of them as evidence that oversubscription is a risk for training~\cite{rng2026}. This paper asks one question. Can a non-blocking RNG carry AI training traffic at lower cost than a rail-optimized fat tree with the same number of GPUs?
+
+The question has three parts. The first is cost. How many switches does an RNG need to be non-blocking (1:1)? The second is static capacity. How do ring all-reduce, mixture-of-experts (MoE) all-to-all and parameter-server traffic load each fabric? The third is transport. Do the multipath transports in use today reach that capacity?
+
+One observation ties the parts together. RNG's oversubscription ratio $r$ comes from a multi-commodity flow LP over Spraypoint's paths. We infer that the LP also chooses how each pair's traffic splits across those paths, because an even split needs no LP~\cite{rng2026}. A switch does not see the LP's split. ECMP hashing, packet spraying and adaptive load balancing each produce their own split. The gap between the LP split and ECMP's even split is the capacity that a transport must recover. We measure that gap and test which transports close it.
+
+We make five contributions.
+\begin{enumerate}
+\item An independent, open reimplementation of RNG's graph generator, Spraypoint, oversubscription LP and closed-form model. It reproduces Figures 7, 11, 13 and 14 and two of three curves in Figure 12, and identifies unstated parameters that decide some of them (\S\ref{sec:repro}).
+\item A 1:1 cost comparison against a rail-optimized fat tree at 1,024--16,384 GPUs. The smallest RNG that the LP confirms as 1:1 saves at most 27.5\% of switches, and only where the tree needs three tiers. A capacity bound caps the saving near 41\% (\S\ref{sec:cost}).
+\item Collective traffic under the LP and ECMP splits. Under ECMP the RNG's $r$ exceeds 1 at 134 of 1,038 points and the tree's never does. NIC placement, not topology, decides small jobs (\S\ref{sec:collectives}).
+\item Packet-level results on uet-htsim with a Spraypoint switch. Single-path transport hurts both fabrics alike. Under packet spray the tree reaches its NIC bound, while a sparse RNG stays near its ECMP even split (\S\ref{sec:transport}).
+\item A weighted-splitting experiment. LP weights solved for the job bring a cost-saving RNG to 1.14 and 1.01 times the NIC bound on ring all-reduce and MoE all-to-all. REPS stays at 1.60 and 1.62, and traffic-agnostic weights are worse than even spray (\S\ref{sec:weighted}).
+\end{enumerate}
+
+All results come from LPs and packet simulation, not hardware. Each experiment reruns from a configuration file with explicit seeds, each hypothesis had a decision rule committed before its full run, and we report every rule or setting changed after seeing data. The code, configurations and result files will be released with this paper [repository link to be added].

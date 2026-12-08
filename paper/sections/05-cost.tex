@@ -1,0 +1,41 @@
+\section{Cost at 1:1}\label{sec:cost}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.64\textwidth]{figures/fig2-switches.pdf}
+\caption{Switches of the smallest RNG that the LP confirms as 1:1, divided by the switches of a rail-optimized fat tree with the same GPUs. Filled markers search $h \in \{2,4\}$, open markers $h=2$ only. Below 1.0 the RNG is cheaper. The dashed line is the paper's 45\% saving at 3:1.}
+\label{fig:switches}
+\end{figure*}
+
+For each port count $P \in \{64, 128\}$, GPU count and NIC attachment, we searched for the fewest ToRs $n$ that make a 1:1 RNG (\S\ref{sec:method}). Servers spread evenly over the ToRs, and every ToR gets $d = \min(P - c_{\max}, n-1)$ fabric links, where $c_{\max}$ is the largest NIC count on a ToR. Each candidate was solved for $h \in \{2,4\}$, with $p$ set to the smallest value Model~7.3 accepts and to $d$. A bisection found the first passing $n$, and we confirmed that the next smaller size fails (418 LPs). Table~\ref{tab:cost} and Figure~\ref{fig:switches} show the answers.
+
+\begin{table}[t]
+\caption{Smallest LP-confirmed 1:1 RNG versus the rail-optimized fat tree, $h \in \{2,4\}$. Saving is in switches, and a negative value means the RNG needs more. The bound is $n \ge 3G/(P+1)$.}
+\label{tab:cost}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$P$ & GPUs & Tree (tiers) & RNG rack / rail & Saving rack / rail & Bound \\
+\midrule
+64 & 1,024 & 48 (2) & 55 / 56 & $-$14.6 / $-$16.7\% & 48 \\
+64 & 4,096 & 320 (3) & 256 / 232 & 20.0 / 27.5\% & 190 \\
+64 & 16,384 & 1,280 (3) & 1,024 / 1,016 & 20.0 / 20.6\% & 757 \\
+128 & 1,024 & 24 (2) & 46 / 48 & $-$91.7 / $-$100\% & 24 \\
+128 & 4,096 & 96 (2) & 103 / 104 & $-$7.3 / $-$8.3\% & 96 \\
+128 & 16,384 & 640 (3) & 484 / 464 & 24.4 / 27.5\% & 382 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The RNG is cheaper only where the tree needs three tiers.} At three-tier sizes the RNG saves 20.0--27.5\% of switches, 16.3--23.3\% of links and 19.5--28.0\% of used ports. At two-tier sizes it needs more switches, links and ports. Rail attachment needs 8--24 fewer ToRs than per-rack attachment there, because it balances load one NIC at a time instead of one server at a time. Allowing $h=4$ adds up to 5 points of saving.
+
+\paragraph{A capacity bound caps the saving.} In a switch permutation, ToR $i$ sends its $c_i$ NICs' worth of traffic to one partner. The flow of a non-adjacent pair crosses at least two links, and an adjacent pair has one direct link of capacity 1. So 1:1 requires $\sum_i (2c_i - a_i) \le nd$, where $a_i = 1$ if $i$'s partner is adjacent. With $d \le P - G/n$ this gives $n \ge 3G/(P+1)$. Against a three-tier tree's $5G/P$ switches the saving is at most $1 - 3P/(5(P+1))$: 41.8\%, 40.9\% and 40.5\% at 32, 64 and 128 ports. Against a two-tier tree's $3G/P$ it is at most $1/(P+1)$: 1.5\% and 0.8\% at 64 and 128 ports. The bound holds for any routing on a simple graph.
+
+Before the run we registered hypothesis H2: the smallest 1:1 RNG saves less than the paper's 45\% at 3:1. H2 holds, with a largest saving of 27.5\%. Because the bound sits near 41\%, H2 could not have failed. The informative numbers are the measured savings and the two-tier loss.
+
+\paragraph{Why 1:1 costs the RNG more than 3:1.} If the LP fills every link near $r=1$, then $r = GL/(nd)$, where $L$ is the mean path length the LP uses. The answers give $L$ = 2.57--3.02 at three-tier sizes. With $c$ NICs per ToR and $cL = d = P - c$, the saving against a three-tier tree is $(4-L)/5$: 28.4\% at $L = 2.58$, against 27.5\% measured. At a terminal ratio $t$ the RNG-to-tree switch ratio becomes $(t+L)/(3t+2)$, which for $L=3$ is 0.545 at $t=3$ (the paper's 45\%) and 0.8 at $t=1$. We infer the reason. The tree oversubscribes only above its aggregation layer, while the RNG gains from oversubscription in every ToR's port split.
+
+\paragraph{The paper's 1:1 points under the LP\@.} With 32-port switches, Figure~14's 2,048-server point is 1:1 under the LP and keeps its 20\% saving. The 4,096-server point is not 1:1 under any routing we tried ($r$ = 1.036--1.143), and the smallest 1:1 RNG there saves 16.4\% with $h=4$ or 11.9\% with the paper's $h=2$. The 8,192-server point is 1:1 only with $h=4$ and $p=8$ (8.4\%), or saves 2.8\% with $h=2$. At $h=2$ the model's 20/20/8.5\% become 20/11.9/2.8\%. These points lie at or beyond the edge of the range where the paper checked the model by LP, and here the LP's $r$ exceeds the model's by up to 12\%. The \S7.4 rule of taking the largest $p$ is the worst choice at 8,192 servers ($r$ up to 1.75 at $p=d=25$, 1.02 at $p=8$). We infer that with $p=d$ each WP0 node takes all its other neighbors into WP1, leaving sources adjacent to the destination few paths. At 128 ports, the 131K-server point is not 1:1 with $h=2$. Larger LPs exceeded our budget.
+
+\paragraph{Caveats.} This 1:1 holds only under the LP split. The same designs have ECMP $r$ of 3.2--9.7 at three-tier sizes. We judged 1:1 on six sampled permutations. In one, a single adjacent pair with no common neighbor forced $r = 8/7 = c/(c-1)$ at every $p$ and $h$, with $c=8$ servers per ToR. An adversarial permutation can pick such pairs, so a pairwise max-flow check would be a stronger test. Where the next smaller size missed by 0.0003--0.0019, other seeds could move an answer by one step.

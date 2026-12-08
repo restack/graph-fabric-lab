@@ -1,0 +1,5 @@
+\section{Conclusion}\label{sec:conclusion}
+
+A non-blocking RNG is cheaper than a rail-optimized fat tree for AI training only where the tree needs three tiers. Our search found savings of at most 27.5\% of switches, and a capacity bound rules out more than about 41\%. At two-tier sizes the RNG costs more. The capacity behind those savings is real under the LP's split, and weights solved from a job's own traffic realize it in packet simulation. With those weights, a cost-saving RNG finishes ring all-reduce and MoE all-to-all as fast as or faster than the tree. Even spray, REPS and the one traffic-agnostic weighting we tried do not reach it, and neither do the oracle weights on a long-lived permutation (1.40 times the NIC bound).
+
+Four questions follow. Can weights computed from measured load, or from a scheduler's description of the job, replace the oracle? Does REPS over a weighted table close the remaining gap? Do other congestion controls change the oracle's residual? Does Spraypoint's buffer dependency graph contain cycles that make PFC unsafe?

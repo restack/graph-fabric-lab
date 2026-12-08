@@ -1,3 +1,7 @@
+% Bibliographic details come from phase0/related-work.md (sections 2 and 3) and
+% phase0/talk-and-press.md (section 1). Entries there marked "partial" are flagged in a note.
+% First names are left out where the survey recorded only surnames.
+
 @misc{rng2026,
   title  = {{RNG}: Flat Datacenter Networks at Scale},
   author = {Bernardi, Giacomo and Mahajan, Ratul and Seshadhri, C. and others},
@@ -6,4 +10,171 @@
   archivePrefix = {arXiv},
   primaryClass  = {cs.NI},
   note   = {v3, 21 May 2026}
+}
+
+@misc{rngtalk2026,
+  title  = {{RNG}: Flat Datacenter Networks at Scale},
+  author = {Mahajan, Ratul},
+  year   = {2026},
+  howpublished = {Talk at NANOG 98, Miami, October 2026. \url{https://www.youtube.com/watch?v=AVKZmklWsAQ}}
+}
+
+@misc{rngblog2026,
+  title  = {How flat is replacing fat in {AWS} data center networks},
+  author = {Bernardi and Mahajan and Comandur},
+  year   = {2026},
+  howpublished = {Amazon Science blog, 28 May 2026. \url{https://www.amazon.science/blog/how-flat-is-replacing-fat-in-aws-data-center-networks}}
+}
+
+@inproceedings{jellyfish2012,
+  title     = {Jellyfish: Networking Data Centers Randomly},
+  author    = {Singla and Hong and Popa and Godfrey},
+  booktitle = {9th USENIX Symposium on Networked Systems Design and Implementation (NSDI)},
+  year      = {2012}
+}
+
+@inproceedings{xpander2016,
+  title     = {Xpander: Towards Optimal-Performance Datacenters},
+  author    = {Valadarsky and Shahaf and Dinitz and Schapira},
+  booktitle = {Proceedings of the 12th International Conference on emerging Networking EXperiments and Technologies (CoNEXT)},
+  pages     = {205--219},
+  year      = {2016},
+  doi       = {10.1145/2999572.2999580}
+}
+
+@inproceedings{kassing2017,
+  title     = {Beyond fat-trees without antennae, mirrors, and disco-balls},
+  author    = {Kassing and Valadarsky and Shahaf and Schapira and Singla},
+  booktitle = {Proceedings of ACM SIGCOMM},
+  pages     = {281--294},
+  year      = {2017},
+  doi       = {10.1145/3098822.3098836}
+}
+
+@misc{harsh2018,
+  title  = {Expander Datacenters: From Theory to Practice},
+  author = {Harsh and Jyothi and Singh and Godfrey},
+  year   = {2018},
+  eprint = {1811.00212},
+  archivePrefix = {arXiv}
+}
+
+@inproceedings{spineless2020,
+  title     = {Spineless Data Centers},
+  author    = {Harsh and Jyothi and Godfrey},
+  booktitle = {Proceedings of the 19th ACM Workshop on Hot Topics in Networks (HotNets)},
+  year      = {2020},
+  doi       = {10.1145/3422604.3425945}
+}
+
+@inproceedings{starfish2026,
+  title     = {Starfish: A Topology-Routing Co-Design for Small-Scale Data Centers},
+  author    = {Zhou and Harsh and Jyothi and Apostolaki and Godfrey},
+  booktitle = {23rd USENIX Symposium on Networked Systems Design and Implementation (NSDI)},
+  year      = {2026}
+}
+
+@inproceedings{namyar2021,
+  title     = {A Throughput-Centric View of the Performance of Datacenter Topologies},
+  author    = {Namyar and Supittayapornpong and Zhang, M. and Yu, M. and Govindan},
+  booktitle = {Proceedings of ACM SIGCOMM},
+  pages     = {349--369},
+  year      = {2021},
+  doi       = {10.1145/3452296.3472913}
+}
+
+@inproceedings{topoopt2023,
+  title     = {{TopoOpt}: Co-optimizing Network Topology and Parallelization Strategy for Distributed Training Jobs},
+  author    = {Wang, W. and Khazraee and Zhong and Ghobadi and Jia and Mudigere and Zhang, Y. and Kewitsch},
+  booktitle = {20th USENIX Symposium on Networked Systems Design and Implementation (NSDI)},
+  year      = {2023},
+  note      = {arXiv:2202.00433}
+}
+
+@misc{acos2026,
+  title  = {{ACOS}: Arrays of Cheap Optical Switches},
+  author = {Amir and Cohen and Krebs and Silberstein},
+  year   = {2026},
+  eprint = {2602.17449},
+  archivePrefix = {arXiv}
+}
+
+@misc{mox2026,
+  title  = {{MoX}: Efficient {MoE} Routing on Direct-Connect Topologies},
+  author = {Cohen and Krebs and Amir and Silberstein},
+  year   = {2026},
+  eprint = {2607.20220},
+  archivePrefix = {arXiv}
+}
+
+@misc{mose2026,
+  title  = {{MoSE}: Mode-Switching Expander for Mixed {LLM} Training and Inference},
+  author = {Yang, F. and Zhou, Y. and Wang, B. and Zhou, Z. and Li, J.},
+  year   = {2026},
+  eprint = {2609.39138},
+  archivePrefix = {arXiv}
+}
+
+@inproceedings{meta2024,
+  title     = {{RDMA} over {E}thernet for Distributed Training at {M}eta Scale},
+  author    = {Gangidi and others},
+  booktitle = {Proceedings of ACM SIGCOMM},
+  pages     = {57--70},
+  year      = {2024},
+  doi       = {10.1145/3651890.3672233}
+}
+
+@inproceedings{hpn2024,
+  title     = {{Alibaba HPN}: A Data Center Network for Large Language Model Training},
+  author    = {Qian and others},
+  booktitle = {Proceedings of ACM SIGCOMM},
+  pages     = {691--706},
+  year      = {2024},
+  doi       = {10.1145/3651890.3672265}
+}
+
+@inproceedings{railonly2024,
+  title     = {Rail-only: A Low-Cost High-Performance Network for Training {LLMs} with Trillion Parameters},
+  author    = {Wang, W. and Ghobadi and Shakeri and Zhang, Y. and Hasani},
+  booktitle = {IEEE Symposium on High-Performance Interconnects (HotI)},
+  year      = {2024},
+  doi       = {10.1109/hoti63208.2024.00013},
+  note      = {arXiv:2307.12169}
+}
+
+@inproceedings{zhao2025,
+  title     = {Efficient Direct-Connect Topologies for Collective Communications},
+  author    = {Zhao, L. and Pal and Chugh and Wang, W. and Fantl and Basu and Khoury and Krishnamurthy},
+  booktitle = {22nd USENIX Symposium on Networked Systems Design and Implementation (NSDI)},
+  year      = {2025},
+  note      = {arXiv:2202.03356}
+}
+
+@misc{cohen2025routing,
+  title  = {Routing for Large {ML} Models},
+  author = {Cohen and Yallouz and Schapira and Belkar and Mizrahi},
+  year   = {2025},
+  eprint = {2503.05324},
+  archivePrefix = {arXiv}
+}
+
+@misc{uec2025,
+  title  = {Ultra {E}thernet Specification 1.0},
+  author = {{Ultra Ethernet Consortium}},
+  year   = {2025},
+  note   = {June 2025}
+}
+
+@misc{uethtsim,
+  title  = {uet-htsim},
+  author = {{Ultra Ethernet Consortium}},
+  year   = {2026},
+  howpublished = {\url{https://github.com/ultraethernet/uet-htsim}, commit 65ea315b25725df9791a5b93b61cbd6938cba0a8 (11 February 2026)}
+}
+
+@misc{ietfbench2026,
+  title  = {Benchmarking Methodology for {AI} Training Network Fabrics},
+  author = {Calabria and Pignataro and Wu, Q. and Fioccola},
+  year   = {2026},
+  howpublished = {IETF Internet-Draft draft-calabria-bmwg-ai-fabric-training-bench-01, 21 April 2026}
 }

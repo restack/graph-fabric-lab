@@ -1,0 +1,46 @@
+\section{Weighted splitting}\label{sec:weighted}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig5-weighted.pdf}
+\caption{Completion time over the NIC bound on the cost-saving RNG (232 ToRs, $h=4$) and the rail fat tree (320 switches), 4,096 GPUs, log scale. Oracle weights come from the LP of the simulated matrix, agnostic weights from the LP of a uniform all-to-all. Diamonds mark the fluid $r$ of each mode's split and black dashes the max-min time on the run's paths. The permutation panel plots the inverse of the slowest pair's rate.}
+\label{fig:weighted}
+\end{figure*}
+
+What does a sparse RNG need to reach its LP capacity? We put the LP's split into the switches and simulated, at full size, the cheapest design of \S\ref{sec:cost}: 4,096 GPUs on 64-port switches with rail attachment, 232 ToRs, $d=p=46$ and $h=4$, using 27.5\% fewer switches than the tree.
+
+\paragraph{From LP solution to switch weights.} A pair's spray weight on an arc of $s$ is its LP spray flow there over its total. A node's pointing weight toward a next hop is the LP flow of destination $t$ on that arc over the node's total. Each destination's flow is a single-sink flow on a DAG, so splitting every node's through-traffic in proportion to its outgoing LP flows reproduces the LP's arc flows in topological order. Destination-based weighted forwarding can therefore realize the LP exactly. A fluid check matched the LP within a relative $5 \times 10^{-16}$, and on the 32-ToR validation RNG weighted packet spray realized the LP's link loads within 0.96--1.09\% (L1), as close as even spray came to the ECMP split.
+
+\paragraph{Two weight sources.} \emph{Oracle} weights come from the LP of the exact matrix being simulated. Each workload keeps one switch-level matrix in every phase, so one LP covers a run. \emph{Agnostic} weights come from one LP per graph for a uniform all-to-all among switches, the average of all switch permutations. Both use per-packet spray over 32,768 entropies. The workloads are ring all-reduce, MoE all-to-all and a long-lived permutation.
+
+The registered rule calls a workload ``weights needed'' when the oracle time is at most 1.15 and REPS at least 1.30, ``load-aware enough'' when REPS is at most 1.15, and ``neither'' when the oracle exceeds 1.30. Two workloads decide the verdict. Because the tree's better spray mode exceeded 1.10 on all three workloads (1.157, 1.105, 1.148), the rule reads RNG-to-tree ratios.
+
+\begin{table}[t]
+\caption{Completion time over the NIC bound, 4,096 GPUs, seed means. The ECMP column is the RNG's even-split bound. The LP bound is 1.00 everywhere.}
+\label{tab:weighted}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Fabric, mode & Ring & All-to-all & Permutation \\
+\midrule
+RNG, ECMP even split & 1.58 & 1.49 & 2.76 \\
+RNG, oblivious spray & 1.95 & 1.75 & 7.27 \\
+RNG, REPS & 1.60 & 1.62 & 3.77 \\
+RNG, oracle weights & \textbf{1.14} & \textbf{1.01} & \textbf{1.40} \\
+RNG, agnostic weights & 4.84 & 2.62 & 51.4 \\
+RNG, 16 QPs & 2.33 & 2.02 & 1.79 \\
+Tree, oblivious spray & 1.17 & 1.17 & 1.16 \\
+Tree, REPS & 1.16 & 1.10 & 1.15 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Oracle weights reach the NIC bound on collectives.} The verdict is ``weights needed'' (Table~\ref{tab:weighted}, Figure~\ref{fig:weighted}). On ring all-reduce and MoE all-to-all the oracle RNG takes 0.98 and 0.92 times as long as the tree, while REPS takes 1.38 and 1.47 times as long. Realized link loads stay within 1.0--1.1\% of the LP flows. The RNG's LP $r$ is 0.70 and 0.68, about 30\% headroom, while the tree's is 0.97--1.00. Read on raw times the verdict is the same, but the ring's oracle time of 1.14 has a seed range of 1.12--1.15 and touches the threshold.
+
+\paragraph{The permutation is not solved.} On the permutation neither condition holds: oracle 1.40 and REPS 3.77, against the tree's 1.15--1.16. The oracle's max-min time on its paths is 1.03, so the transport causes most of the rest. Pairs average 0.898 of line rate while the slowest gets 0.712. The tree's spray runs also take 1.06--1.14 times their max-min.
+
+\paragraph{Why even spray loses.} With $p = d = 46$, spray sends packets to all 46 neighbors, including those far from the destination. Spray modes average 2.69--2.79 fabric hops, the oracle 1.77--1.84 on the collectives and 2.56 on the permutation. The LP prefers neighbors with 2-hop paths, and the extra hops raise ECMP $r$ to 2.1--2.8 times the LP value. REPS moves load off congested entropies, so its paths' max-min time falls below ECMP (1.38 against 1.58 on the ring), but its link loads still differ from the LP's by 22--52\% (L1).
+
+\paragraph{The agnostic weights are worse than even spray.} The agnostic weighting is slower than oblivious spray on every workload, as its static split predicted (fluid $r$ of 4.84, 2.35 and 18.0). In a uniform all-to-all each pair's demand is 1/231 of a NIC, so the LP puts every pair on its shortest paths, which overflow when a job sends tens of times more per pair. In the permutation, 18 NICs share an adjacent pair's direct link. We tried only this weighting, so the result is that it fails, not that every traffic-agnostic weighting fails.
+
+\paragraph{What this means for the control plane.} At this design the RNG reaches its LP capacity on collectives only with weights from the job's own traffic. Someone must compute them per job and install them in the switches. Each LP took 10--82~s with PDLP. Ring all-reduce and MoE all-to-all fix their matrices at job start, which makes this plausible for them, and jobs whose matrices change would need new weights. We infer that this requirement is in tension with RNG's fully distributed routing, which the paper presents as a strength~\cite{rng2026}. How a scheduler would obtain the matrix, or whether weights computed from measured load would do as well, we did not test.
