@@ -1,0 +1,70 @@
+2026-12-09 04:19:00,228 INFO experiment p3u6-weighted kind htsim_weighted seeds [1, 2, 3]
+2026-12-09 04:19:00,228 INFO git commit b023689500420a70e1ab9c18ff3d0e92730be5a4
+2026-12-09 04:21:33,151 INFO agnostic LP seed 1: uniform all-to-all r 0.6912 (Optimal), 53592 spray pairs, 147 s
+2026-12-09 04:21:33,151 INFO agnostic LP seed 2: uniform all-to-all r 0.6912 (Optimal), 53592 spray pairs, 151 s
+2026-12-09 04:21:33,151 INFO agnostic LP seed 3: uniform all-to-all r 0.6912 (Optimal), 53592 spray pairs, 151 s
+2026-12-09 04:22:55,075 INFO static rng ring seed 1: LP r 0.7010 (Optimal), ECMP r 1.5245, oracle split r 0.7011, agnostic split r 5.3444, 3096 pairs
+2026-12-09 04:22:55,075 INFO static rng ring seed 2: LP r 0.7025 (Optimal), ECMP r 1.7210, oracle split r 0.7026, agnostic split r 4.9158, 2976 pairs
+2026-12-09 04:22:55,075 INFO static rng ring seed 3: LP r 0.7173 (Optimal), ECMP r 1.5842, oracle split r 0.7173, agnostic split r 4.3859, 3112 pairs
+2026-12-09 04:22:55,075 INFO static rng all_to_all seed 1: LP r 0.6785 (Optimal), ECMP r 1.4981, oracle split r 0.6788, agnostic split r 2.4240, 6464 pairs
+2026-12-09 04:22:55,075 INFO static rng all_to_all seed 2: LP r 0.6775 (Optimal), ECMP r 1.5547, oracle split r 0.6776, agnostic split r 2.3991, 6448 pairs
+2026-12-09 04:22:55,075 INFO static rng all_to_all seed 3: LP r 0.6804 (Optimal), ECMP r 1.4953, oracle split r 0.6805, agnostic split r 2.1586, 6432 pairs
+2026-12-09 04:22:55,075 INFO static rng permutation seed 1: LP r 0.9874 (Optimal), ECMP r 2.7826, oracle split r 0.9875, agnostic split r 18.0000, 232 pairs
+2026-12-09 04:22:55,075 INFO static rng permutation seed 2: LP r 0.9900 (Optimal), ECMP r 2.7337, oracle split r 0.9900, agnostic split r 18.0000, 232 pairs
+2026-12-09 04:22:55,075 INFO static rng permutation seed 3: LP r 0.9874 (Optimal), ECMP r 2.6793, oracle split r 0.9875, agnostic split r 18.0000, 232 pairs
+2026-12-09 04:22:55,075 INFO static fat_tree ring seed 1: LP r 1.0000 (Optimal), ECMP r 1.0000, oracle split r 1.0000, agnostic split r none, 1688 pairs
+2026-12-09 04:22:55,075 INFO static fat_tree ring seed 2: LP r 1.0000 (Optimal), ECMP r 1.0000, oracle split r 1.0000, agnostic split r none, 1696 pairs
+2026-12-09 04:22:55,075 INFO static fat_tree ring seed 3: LP r 1.0000 (Optimal), ECMP r 1.0000, oracle split r 1.0000, agnostic split r none, 1656 pairs
+2026-12-09 04:22:55,075 INFO static fat_tree all_to_all seed 1: LP r 0.9822 (Optimal), ECMP r 0.9821, oracle split r 0.9821, agnostic split r none, 1920 pairs
+2026-12-09 04:22:55,075 INFO static fat_tree all_to_all seed 2: LP r 0.9732 (Optimal), ECMP r 0.9732, oracle split r 0.9732, agnostic split r none, 1920 pairs
+2026-12-09 04:22:55,075 INFO static fat_tree all_to_all seed 3: LP r 0.9732 (Optimal), ECMP r 0.9732, oracle split r 0.9732, agnostic split r none, 1920 pairs
+2026-12-09 04:22:55,075 INFO static fat_tree permutation seed 1: LP r 1.0000 (Optimal), ECMP r 1.0000, oracle split r 1.0000, agnostic split r none, 128 pairs
+2026-12-09 04:22:55,075 INFO static fat_tree permutation seed 2: LP r 1.0000 (Optimal), ECMP r 1.0000, oracle split r 1.0000, agnostic split r none, 128 pairs
+2026-12-09 04:22:55,075 INFO static fat_tree permutation seed 3: LP r 1.0000 (Optimal), ECMP r 1.0000, oracle split r 1.0000, agnostic split r none, 128 pairs
+2026-12-09 04:22:55,076 INFO 45 htsim jobs in 10 workers (2 heavy at most), htsim 65ea315b25725df9791a5b93b61cbd6938cba0a8, checkpoint results/p3u6-checkpoint
+2026-12-09 04:31:44,038 INFO [1/45 763 s] rng all_to_all oracle seed 1: T/t_nic 1.012 (lp 1.00 ecmp 1.50 split 1.00 fluid 1.00), LP link gap 0.010, slowest 0.141, illegal 0 multipath 0, 57344 conns, 403.4 M events in 524 s
+2026-12-09 04:31:50,895 INFO [2/45 770 s] rng all_to_all oracle seed 2: T/t_nic 1.012 (lp 1.00 ecmp 1.55 split 1.00 fluid 1.00), LP link gap 0.010, slowest 0.141, illegal 0 multipath 0, 57344 conns, 403.1 M events in 531 s
+2026-12-09 04:39:22,451 INFO [3/45 1222 s] rng all_to_all reps seed 3: T/t_nic 1.626 (lp 1.00 ecmp 1.50 split 1.50 fluid 1.28), LP link gap 0.540, slowest 0.064, illegal 0 multipath 0, 57344 conns, 667.6 M events in 932 s
+2026-12-09 04:39:30,341 INFO [4/45 1229 s] rng all_to_all reps seed 1: T/t_nic 1.612 (lp 1.00 ecmp 1.50 split 1.50 fluid 1.29), LP link gap 0.539, slowest 0.064, illegal 0 multipath 0, 57344 conns, 665.0 M events in 933 s
+2026-12-09 04:39:45,862 INFO [5/45 1245 s] rng all_to_all oblivious seed 2: T/t_nic 1.756 (lp 1.00 ecmp 1.55 split 1.55 fluid 1.61), LP link gap 0.549, slowest 0.057, illegal 0 multipath 0, 57344 conns, 671.4 M events in 934 s
+2026-12-09 04:39:55,247 INFO [6/45 1254 s] rng all_to_all reps seed 2: T/t_nic 1.597 (lp 1.00 ecmp 1.55 split 1.55 fluid 1.33), LP link gap 0.547, slowest 0.065, illegal 0 multipath 0, 57344 conns, 667.2 M events in 959 s
+2026-12-09 04:40:07,471 INFO [7/45 1267 s] rng all_to_all oblivious seed 1: T/t_nic 1.708 (lp 1.00 ecmp 1.50 split 1.50 fluid 1.53), LP link gap 0.541, slowest 0.059, illegal 0 multipath 0, 57344 conns, 669.8 M events in 955 s
+2026-12-09 04:40:14,551 INFO [8/45 1274 s] rng all_to_all oblivious seed 3: T/t_nic 1.730 (lp 1.00 ecmp 1.50 split 1.50 fluid 1.52), LP link gap 0.542, slowest 0.058, illegal 0 multipath 0, 57344 conns, 672.0 M events in 966 s
+2026-12-09 04:40:52,546 INFO [9/45 1312 s] rng all_to_all oracle seed 3: T/t_nic 1.012 (lp 1.00 ecmp 1.50 split 1.00 fluid 1.00), LP link gap 0.010, slowest 0.141, illegal 0 multipath 0, 57344 conns, 403.9 M events in 545 s
+2026-12-09 04:44:40,167 INFO [10/45 1539 s] rng all_to_all agnostic seed 1: T/t_nic 2.517 (lp 1.00 ecmp 1.50 split 2.42 fluid 2.42), LP link gap 0.325, slowest 0.035, illegal 0 multipath 0, 57344 conns, 468.3 M events in 659 s
+2026-12-09 04:50:49,701 INFO [11/45 1909 s] rng ring oblivious seed 1: T/t_nic 1.983 (lp 1.00 ecmp 1.52 split 1.52 fluid 1.52), LP link gap 0.481, slowest 0.504, illegal 0 multipath 0, 4096 conns, 507.5 M events in 661 s
+2026-12-09 04:51:00,239 INFO [12/45 1919 s] rng ring reps seed 1: T/t_nic 1.539 (lp 1.00 ecmp 1.52 split 1.52 fluid 1.30), LP link gap 0.479, slowest 0.650, illegal 0 multipath 0, 4096 conns, 496.5 M events in 643 s
+2026-12-09 04:51:17,017 INFO [13/45 1936 s] rng ring oblivious seed 3: T/t_nic 1.897 (lp 1.00 ecmp 1.58 split 1.58 fluid 1.58), LP link gap 0.478, slowest 0.527, illegal 0 multipath 0, 4096 conns, 518.4 M events in 666 s
+2026-12-09 04:51:27,051 INFO [14/45 1946 s] rng all_to_all single-16 seed 1: T/t_nic 1.979 (lp 1.00 ecmp 1.50 split 1.50 fluid 1.56), LP link gap 0.542, slowest 0.051, illegal 0 multipath 0, 917504 conns, 812.9 M events in 1098 s
+2026-12-09 04:51:33,452 INFO [15/45 1953 s] rng all_to_all agnostic seed 3: T/t_nic 2.512 (lp 1.00 ecmp 1.50 split 2.16 fluid 2.16), LP link gap 0.315, slowest 0.036, illegal 0 multipath 0, 57344 conns, 468.9 M events in 612 s
+2026-12-09 04:51:43,406 INFO [16/45 1963 s] rng ring oblivious seed 2: T/t_nic 1.993 (lp 1.00 ecmp 1.72 split 1.72 fluid 1.70), LP link gap 0.475, slowest 0.502, illegal 0 multipath 0, 4096 conns, 507.2 M events in 705 s
+2026-12-09 04:51:54,806 INFO [17/45 1974 s] rng ring reps seed 2: T/t_nic 1.534 (lp 1.00 ecmp 1.72 split 1.72 fluid 1.45), LP link gap 0.473, slowest 0.652, illegal 0 multipath 0, 4096 conns, 496.3 M events in 659 s
+2026-12-09 04:51:56,428 INFO [18/45 1976 s] rng all_to_all agnostic seed 2: T/t_nic 2.786 (lp 1.00 ecmp 1.55 split 2.40 fluid 2.40), LP link gap 0.327, slowest 0.031, illegal 0 multipath 0, 57344 conns, 468.9 M events in 637 s
+2026-12-09 04:52:54,444 INFO [19/45 2034 s] rng all_to_all single-16 seed 2: T/t_nic 2.084 (lp 1.00 ecmp 1.55 split 1.55 fluid 1.70), LP link gap 0.549, slowest 0.048, illegal 0 multipath 0, 917504 conns, 813.9 M events in 1116 s
+2026-12-09 04:55:33,170 INFO [20/45 2192 s] rng ring reps seed 3: T/t_nic 1.531 (lp 1.00 ecmp 1.58 split 1.58 fluid 1.32), LP link gap 0.476, slowest 0.653, illegal 0 multipath 0, 4096 conns, 507.1 M events in 650 s
+2026-12-09 04:58:29,551 INFO [21/45 2369 s] rng ring oracle seed 1: T/t_nic 1.152 (lp 1.00 ecmp 1.52 split 1.00 fluid 1.00), LP link gap 0.010, slowest 0.868, illegal 0 multipath 0, 4096 conns, 376.7 M events in 460 s
+2026-12-09 04:59:21,532 INFO [22/45 2421 s] rng ring oracle seed 2: T/t_nic 1.139 (lp 1.00 ecmp 1.72 split 1.00 fluid 1.00), LP link gap 0.010, slowest 0.878, illegal 0 multipath 0, 4096 conns, 378.9 M events in 501 s
+2026-12-09 04:59:32,663 INFO [23/45 2432 s] rng ring oracle seed 3: T/t_nic 1.150 (lp 1.00 ecmp 1.58 split 1.00 fluid 1.00), LP link gap 0.010, slowest 0.869, illegal 0 multipath 0, 4096 conns, 382.5 M events in 495 s
+2026-12-09 05:00:45,093 INFO [24/45 2504 s] rng ring agnostic seed 2: T/t_nic 4.910 (lp 1.00 ecmp 1.72 split 4.92 fluid 4.93), LP link gap 0.452, slowest 0.204, illegal 0 multipath 0, 4096 conns, 424.7 M events in 531 s
+2026-12-09 05:01:16,305 INFO [25/45 2535 s] rng ring agnostic seed 1: T/t_nic 5.334 (lp 1.00 ecmp 1.52 split 5.34 fluid 5.35), LP link gap 0.448, slowest 0.187, illegal 0 multipath 0, 4096 conns, 425.8 M events in 574 s
+2026-12-09 05:01:34,212 INFO [26/45 2553 s] rng ring agnostic seed 3: T/t_nic 4.393 (lp 1.00 ecmp 1.58 split 4.39 fluid 4.39), LP link gap 0.435, slowest 0.228, illegal 0 multipath 0, 4096 conns, 433.0 M events in 569 s
+2026-12-09 05:06:46,512 INFO [27/45 2866 s] rng permutation oblivious seed 1: T/t_nic 4.589 (lp 1.00 ecmp 2.78 split 2.78 fluid 2.79), LP link gap 0.231, slowest 0.218, illegal 0 multipath 0, 4096 conns, 358.5 M events in 495 s
+2026-12-09 05:07:12,704 INFO [28/45 2892 s] rng permutation oblivious seed 2: T/t_nic 6.331 (lp 1.00 ecmp 2.73 split 2.73 fluid 2.73), LP link gap 0.230, slowest 0.158, illegal 0 multipath 0, 4096 conns, 357.4 M events in 469 s
+2026-12-09 05:07:30,299 INFO [29/45 2909 s] rng permutation oblivious seed 3: T/t_nic 4.436 (lp 1.00 ecmp 2.68 split 2.68 fluid 2.64), LP link gap 0.229, slowest 0.225, illegal 0 multipath 0, 4096 conns, 358.9 M events in 475 s
+2026-12-09 05:09:08,324 INFO [30/45 3007 s] rng ring single-16 seed 1: T/t_nic 2.274 (lp 1.00 ecmp 1.52 split 1.52 fluid 2.25), LP link gap 0.517, slowest 0.440, illegal 0 multipath 0, 65536 conns, 667.5 M events in 787 s
+2026-12-09 05:09:09,135 INFO [31/45 3008 s] rng permutation reps seed 1: T/t_nic 3.713 (lp 1.00 ecmp 2.78 split 2.78 fluid 2.17), LP link gap 0.219, slowest 0.269, illegal 0 multipath 0, 4096 conns, 388.8 M events in 502 s
+2026-12-09 05:09:50,018 INFO [32/45 3049 s] rng permutation reps seed 3: T/t_nic 3.441 (lp 1.00 ecmp 2.68 split 2.68 fluid 2.05), LP link gap 0.218, slowest 0.291, illegal 0 multipath 0, 4096 conns, 388.8 M events in 494 s
+2026-12-09 05:10:00,822 INFO [33/45 3060 s] rng ring single-16 seed 2: T/t_nic 2.410 (lp 1.00 ecmp 1.72 split 1.72 fluid 2.38), LP link gap 0.509, slowest 0.415, illegal 0 multipath 0, 65536 conns, 666.0 M events in 791 s
+2026-12-09 05:10:03,461 INFO [34/45 3063 s] rng permutation reps seed 2: T/t_nic 3.968 (lp 1.00 ecmp 2.73 split 2.73 fluid 2.08), LP link gap 0.218, slowest 0.252, illegal 0 multipath 0, 4096 conns, 387.6 M events in 525 s
+2026-12-09 05:12:13,864 INFO [35/45 3193 s] rng permutation agnostic seed 1: T/t_nic 58.688 (lp 1.00 ecmp 2.78 split 18.00 fluid 17.91), LP link gap 1.115, slowest 0.017, illegal 0 multipath 0, 4096 conns, 175.7 M events in 185 s
+2026-12-09 05:12:28,313 INFO [36/45 3207 s] rng permutation agnostic seed 2: T/t_nic 58.688 (lp 1.00 ecmp 2.73 split 18.00 fluid 17.91), LP link gap 1.129, slowest 0.017, illegal 0 multipath 0, 4096 conns, 173.7 M events in 199 s
+2026-12-09 05:12:57,907 INFO [37/45 3237 s] rng permutation agnostic seed 3: T/t_nic 58.688 (lp 1.00 ecmp 2.68 split 18.00 fluid 17.91), LP link gap 1.110, slowest 0.017, illegal 0 multipath 0, 4096 conns, 174.7 M events in 187 s
+2026-12-09 05:13:01,049 INFO [38/45 3240 s] rng ring single-16 seed 3: T/t_nic 2.344 (lp 1.00 ecmp 1.58 split 1.58 fluid 2.31), LP link gap 0.511, slowest 0.427, illegal 0 multipath 0, 65536 conns, 681.6 M events in 797 s
+2026-12-09 05:15:36,056 INFO [39/45 3395 s] rng permutation oracle seed 1: T/t_nic 1.386 (lp 1.00 ecmp 2.78 split 1.00 fluid 1.03), LP link gap 0.011, slowest 0.722, illegal 0 multipath 0, 4096 conns, 413.3 M events in 529 s
+2026-12-09 05:15:40,650 INFO [40/45 3400 s] rng permutation oracle seed 2: T/t_nic 1.422 (lp 1.00 ecmp 2.73 split 1.00 fluid 1.04), LP link gap 0.011, slowest 0.703, illegal 0 multipath 0, 4096 conns, 413.5 M events in 507 s
+2026-12-09 05:16:03,262 INFO [41/45 3422 s] rng permutation oracle seed 3: T/t_nic 1.414 (lp 1.00 ecmp 2.68 split 1.00 fluid 1.04), LP link gap 0.011, slowest 0.707, illegal 0 multipath 0, 4096 conns, 413.0 M events in 512 s
+2026-12-09 05:19:55,782 INFO [42/45 3655 s] rng all_to_all single-16 seed 3: T/t_nic 2.085 (lp 1.00 ecmp 1.50 split 1.50 fluid 1.61), LP link gap 0.542, slowest 0.048, illegal 0 multipath 0, 917504 conns, 816.6 M events in 1104 s
+2026-12-09 05:20:08,176 INFO [43/45 3667 s] rng permutation single-16 seed 1: T/t_nic 1.916 (lp 1.00 ecmp 2.78 split 2.78 fluid 1.94), LP link gap 0.311, slowest 0.522, illegal 0 multipath 0, 65536 conns, 598.8 M events in 604 s
+2026-12-09 05:20:08,787 INFO [44/45 3668 s] rng permutation single-16 seed 2: T/t_nic 1.806 (lp 1.00 ecmp 2.73 split 2.73 fluid 1.85), LP link gap 0.306, slowest 0.554, illegal 0 multipath 0, 65536 conns, 599.8 M events in 603 s
+2026-12-09 05:21:39,299 INFO [45/45 3758 s] rng permutation single-16 seed 3: T/t_nic 1.734 (lp 1.00 ecmp 2.68 split 2.68 fluid 1.77), LP link gap 0.307, slowest 0.577, illegal 0 multipath 0, 65536 conns, 599.0 M events in 563 s
+2026-12-09 05:21:39,539 INFO done in 3758.7 s

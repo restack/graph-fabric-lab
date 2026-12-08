@@ -1,0 +1,30 @@
+# P3-U6: P3-U5's weighted-split run with only Spraypoint p changed, from p = d = 46 to p = 4, the
+# smallest p that is LP-1:1 on the same design (experiments/p3u6-p-scan.yaml): 64-port switches,
+# 4,096 GPUs, rail placement, 232 ToRs, d=46, h=4. It tests whether P3-U5's verdict (WEIGHTS
+# NEEDED) depends on p = d (src/rnglab/experiments/htsim_weighted.py). Workloads, modes, seeds and
+# transport are P3-U5's. The rail fat tree runs are P3-U5's: the tree, its matrices, modes and
+# htsim are unchanged, so oblivious and REPS run on the RNG only and the gate reads the tree from
+# results/p3u5-weighted. The rule and the comparison were fixed in .audit/p3u6.tsv before this
+# run; scripts/gate_units/p3u6.py applies them. Needs third_party/uet-htsim/build.sh. About 1.5 h
+# on 10 workers; a rerun resumes from the checkpoint directory.
+#   uv run rnglab run experiments/p3u6-weighted.yaml
+experiment: p3u6-weighted
+kind: htsim_weighted
+seeds: [1, 2, 3]
+workers: 10
+lp_workers: 9
+heavy_workers: 2  # all-to-all with 16 QPs: about 920K connections, 17.4 GB each
+checkpoint: results/p3u6-checkpoint
+sim: {end_us: 100000}  # UEC NSCC, 100 Gbps links (one NIC), MTU 4096, 1 us hops (htsim_graph defaults)
+lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1, time_limit: 3600}
+design: {gpus: 4096, ports: 64, placement: rail, tors: 232, p: 4, h: 4}
+workloads:
+  ring: {kind: ring, size: 100.0e+6}  # P3-U4's: 25 MB per ring edge
+  all_to_all: {kind: all_to_all, servers_per_group: 8, size: 16.0e+6}  # P3-U4's: 2 MB per pair, dispatch + combine
+  permutation: {kind: permutation, end_us: 2000, window_us: [1000, 2000]}  # P3-U1's matrix 0, long-lived
+modes:
+  oblivious: {lb: oblivious, paths: 32768, fabrics: [rng]}
+  reps: {lb: reps, paths: 256, fabrics: [rng]}
+  oracle: {lb: oblivious, paths: 32768, weights: oracle, fabrics: [rng]}
+  agnostic: {lb: oblivious, paths: 32768, weights: agnostic, fabrics: [rng]}
+  single-16: {lb: single, connections: 16, fabrics: [rng]}
