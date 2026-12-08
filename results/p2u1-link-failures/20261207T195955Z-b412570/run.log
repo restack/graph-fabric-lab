@@ -1,0 +1,20 @@
+2026-12-08 04:59:55,131 INFO experiment p2u1-link-failures kind link_failures seeds [1]
+2026-12-08 04:59:55,131 INFO git commit b41257056ad262edc7cc57b7746863b7a264f460
+2026-12-08 04:59:56,131 INFO 260 failure states and 30 regular graphs, 8 workers
+2026-12-08 05:04:43,837 INFO [1/290 288 s] clique_hubs rng x=0.30 k=1: LP r 3.13117 (Optimal) ECMP r 6.6025, verify True, lost 0, 3545011 cols, wall 284 s, 2733 MB
+2026-12-08 05:04:59,526 INFO [2/290 303 s] clique_hubs rng x=0.30 k=0: LP r 3.13141 (Optimal) ECMP r 6.3445, verify True, lost 0, 3545045 cols, wall 301 s, 2735 MB
+2026-12-08 05:05:15,874 INFO [3/290 320 s] matchings fat_tree x=0.30 k=0: LP r 4.53099 (Optimal) ECMP r 13.3965, verify True, lost 0, 680858 cols, wall 223 s, 7030 MB
+2026-12-08 05:06:30,377 INFO [4/290 394 s] matchings rng x=0.30 k=1: LP r 4.45755 (Optimal) ECMP r 29.6000, verify True, lost 0, 207806 cols, wall 384 s, 336 MB
+2026-12-08 05:07:02,291 INFO [5/290 426 s] matchings fat_tree x=0.30 k=1: LP r 4.54438 (Optimal) ECMP r 12.9198, verify True, lost 0, 685067 cols, wall 322 s, 6897 MB
+2026-12-08 05:07:14,810 INFO [6/290 439 s] matchings rng x=0.30 k=0: LP r 4.45861 (Optimal) ECMP r 30.0984, verify True, lost 0, 207444 cols, wall 430 s, 333 MB
+2026-12-08 05:09:46,017 INFO [7/290 590 s] clique_hubs rng x=0.30 k=2: LP r 3.13384 (Optimal) ECMP r 6.3062, verify True, lost 0, 3544386 cols, wall 285 s, 2728 MB
+2026-12-08 05:11:11,035 INFO [8/290 675 s] matchings fat_tree x=0.30 k=2: LP r 4.53101 (Optimal) ECMP r 13.0409, verify True, lost 0, 679349 cols, wall 256 s, 6888 MB
+2026-12-08 05:11:51,152 INFO [9/290 715 s] clique_hubs rng x=0.30 k=3: LP r 3.13055 (Optimal) ECMP r 6.6469, verify True, lost 0, 3544884 cols, wall 275 s, 2731 MB
+2026-12-08 05:13:00,680 INFO [10/290 785 s] matchings rng x=0.30 k=2: LP r 4.45850 (Optimal) ECMP r 31.0141, verify True, lost 0, 207938 cols, wall 384 s, 334 MB
+2026-12-08 05:13:58,503 INFO [11/290 842 s] clique_hubs fat_tree x=0.30 k=2: LP r 4.32257 (Optimal) ECMP r 12.8677, verify True, lost 0, 3195511 cols, wall 548 s, 2654 MB
+2026-12-08 05:15:02,335 INFO [12/290 906 s] matchings fat_tree x=0.30 k=3: LP r 4.61245 (Optimal) ECMP r 13.4941, verify True, lost 0, 681396 cols, wall 175 s, 7780 MB
+2026-12-08 05:16:40,535 INFO [13/290 1004 s] matchings rng x=0.30 k=3: LP r 4.45754 (Optimal) ECMP r 31.8821, verify True, lost 0, 207510 cols, wall 323 s, 739 MB
+2026-12-08 05:19:05,326 INFO [14/290 1149 s] clique_hubs rng x=0.30 k=4: LP r 3.13682 (Optimal) ECMP r 6.5080, verify True, lost 0, 3545011 cols, wall 363 s, 2732 MB
+2026-12-08 05:23:25,148 INFO [15/290 1409 s] matchings rng x=0.30 k=4: LP r 4.46467 (Optimal) ECMP r 30.8659, verify True, lost 0, 208216 cols, wall 496 s, 865 MB
+2026-12-08 05:23:43,076 INFO [16/290 1427 s] matchings fat_tree x=0.30 k=4: LP r 4.50440 (Optimal) ECMP r 13.1200, verify True, lost 0, 684415 cols, wall 434 s, 7912 MB
+2026-12-08 05:24:10,355 INFO [17/290 1454 s] clique_hubs fat_tree x=0.30 k=0: LP r 4.27147 (Optimal) ECMP r 14.9433, verify True, lost 0, 3199922 cols, wall 1443 s, 2661 MB

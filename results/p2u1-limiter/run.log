@@ -1,0 +1,202 @@
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0, 'trial': 0, 'lp_r': 2.8198075757144014, 'pod': 2.8198433420368345, 'tor': 1.0000000000000042}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.01, 'trial': 0, 'lp_r': 2.8991176034486794, 'pod': 2.8991160464314443, 'tor': 1.1851851851851902}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.01, 'trial': 1, 'lp_r': 2.887512136282946, 'pod': 2.8875195822457185, 'tor': 1.1034482758620736}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.01, 'trial': 2, 'lp_r': 2.8875168942410614, 'pod': 2.8875195822457185, 'tor': 1.1034482758620736}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.01, 'trial': 3, 'lp_r': 2.876015884255526, 'pod': 2.8760155201650583, 'tor': 1.1034482758620736}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.01, 'trial': 4, 'lp_r': 2.9108017113365254, 'pod': 2.9108060304896357, 'tor': 1.1034482758620736}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.02, 'trial': 0, 'lp_r': 2.9464421134762984, 'pod': 2.9464485533119578, 'tor': 1.1851851851851902}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.02, 'trial': 1, 'lp_r': 2.9464464220400424, 'pod': 2.9464485533119578, 'tor': 1.1428571428571477}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.02, 'trial': 2, 'lp_r': 2.9463652111170906, 'pod': 2.9464485533119578, 'tor': 1.1034482758620736}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.02, 'trial': 3, 'lp_r': 2.9585160905785517, 'pod': 2.9585241621370066, 'tor': 1.1428571428571477}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.02, 'trial': 4, 'lp_r': 2.9344688023473746, 'pod': 2.9344711201684133, 'tor': 1.1034482758620736}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.05, 'trial': 0, 'lp_r': 3.0587906449055575, 'pod': 3.0588131167857187, 'tor': 1.230769230769236}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.05, 'trial': 1, 'lp_r': 3.0331077026816984, 'pod': 3.0331088048799564, 'tor': 1.1851851851851902}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.05, 'trial': 2, 'lp_r': 3.0459034186192837, 'pod': 3.0459067323267073, 'tor': 1.2800000000000054}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.05, 'trial': 3, 'lp_r': 3.084891891322489, 'pod': 3.084956818638588, 'tor': 1.230769230769236}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.05, 'trial': 4, 'lp_r': 3.0588105222729665, 'pod': 3.0588131167857187, 'tor': 1.2800000000000054}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.1, 'trial': 0, 'lp_r': 3.2810243040375138, 'pod': 3.281272252551953, 'tor': 1.391304347826093}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.1, 'trial': 1, 'lp_r': 3.266431626370367, 'pod': 3.266424866793799, 'tor': 1.391304347826093}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.1, 'trial': 2, 'lp_r': 3.266309547529286, 'pod': 3.266424866793799, 'tor': 1.391304347826093}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.1, 'trial': 3, 'lp_r': 3.3419640208300923, 'pod': 3.342036553525137, 'tor': 1.391304347826093}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.1, 'trial': 4, 'lp_r': 3.357501058988094, 'pod': 3.357580909588045, 'tor': 1.4545454545454606}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.15, 'trial': 0, 'lp_r': 3.5213641420624486, 'pod': 3.5213653442020956, 'tor': 1.6842105263157965}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.15, 'trial': 1, 'lp_r': 3.48725953283792, 'pod': 3.487342490634926, 'tor': 1.4545454545454606}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.15, 'trial': 2, 'lp_r': 3.538555608735117, 'pod': 3.538626939026616, 'tor': 1.5238095238095302}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.15, 'trial': 3, 'lp_r': 3.521286543897449, 'pod': 3.5213653442020956, 'tor': 1.5238095238095302}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.15, 'trial': 4, 'lp_r': 3.5560282686870406, 'pod': 3.5560585988247766, 'tor': 1.6000000000000068}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.2, 'trial': 0, 'lp_r': 3.75978909901523, 'pod': 3.759791122715779, 'tor': 1.7777777777777852}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.2, 'trial': 1, 'lp_r': 3.6643632782683184, 'pod': 3.664364952088475, 'tor': 1.6842105263157965}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.2, 'trial': 2, 'lp_r': 3.8397872727446187, 'pod': 3.8397866785182426, 'tor': 1.6842105263157965}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.2, 'trial': 3, 'lp_r': 3.740307367692726, 'pod': 3.7403103396965265, 'tor': 1.7777777777777852}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.2, 'trial': 4, 'lp_r': 3.7597899562055184, 'pod': 3.759791122715779, 'tor': 1.8823529411764786}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.25, 'trial': 0, 'lp_r': 4.055518244314746, 'pod': 4.055505031243987, 'tor': 2.0000000000000084}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.25, 'trial': 1, 'lp_r': 3.9232556666665532, 'pod': 3.9232603019642913, 'tor': 1.8823529411764786}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.25, 'trial': 2, 'lp_r': 4.032757455947495, 'pod': 4.032848578555472, 'tor': 1.7777777777777852}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.25, 'trial': 3, 'lp_r': 3.9663860837791645, 'pod': 3.9663730525353276, 'tor': 1.8823529411764786}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.25, 'trial': 4, 'lp_r': 4.0104559289612345, 'pod': 4.010443864230164, 'tor': 2.0000000000000084}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.3, 'trial': 0, 'lp_r': 4.271474394509824, 'pod': 4.271478671961122, 'tor': 2.2857142857142954}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.3, 'trial': 1, 'lp_r': 4.24635120615372, 'pod': 4.246352326831939, 'tor': 2.0000000000000084}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.3, 'trial': 2, 'lp_r': 4.322567202747381, 'pod': 4.3226341051582615, 'tor': 2.0000000000000084}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.3, 'trial': 3, 'lp_r': 4.271476982104422, 'pod': 4.271478671961122, 'tor': 2.0000000000000084}
+{'panel': 'clique_hubs', 'fabric': 'fat_tree', 'x': 0.3, 'trial': 4, 'lp_r': 4.322633417217462, 'pod': 4.3226341051582615, 'tor': 2.133333333333342}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0, 'trial': 0, 'lp_r': 1.9718470919015092, 'node': 1.0000000000000042, 'path': 1.9717417319408177, 'mean_hops': 1.971741731940818, 'min_degree': 32}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.01, 'trial': 0, 'lp_r': 1.9958571529533287, 'node': 1.1034482758620736, 'path': 1.995868295369237, 'mean_hops': 1.976052545691906, 'min_degree': 29}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.01, 'trial': 1, 'lp_r': 1.9960339732832157, 'node': 1.1034482758620736, 'path': 1.9960331171621117, 'mean_hops': 1.9762157310704962, 'min_degree': 29}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.01, 'trial': 2, 'lp_r': 1.9958890106971015, 'node': 1.1428571428571477, 'path': 1.995882030518643, 'mean_hops': 1.976066144473455, 'min_degree': 28}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.01, 'trial': 3, 'lp_r': 1.996092386055854, 'node': 1.1034482758620736, 'path': 1.9960331171621117, 'mean_hops': 1.9762157310704962, 'min_degree': 29}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.01, 'trial': 4, 'lp_r': 1.9961275555689924, 'node': 1.1034482758620736, 'path': 1.9960880577597366, 'mean_hops': 1.9762701261966926, 'min_degree': 29}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.02, 'trial': 0, 'lp_r': 2.021083191996404, 'node': 1.1034482758620736, 'path': 2.0210828679257062, 'mean_hops': 1.9806217362924283, 'min_degree': 29}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.02, 'trial': 1, 'lp_r': 2.0213511893497342, 'node': 1.1034482758620736, 'path': 2.0213465230266734, 'mean_hops': 1.9808801131418623, 'min_degree': 29}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.02, 'trial': 2, 'lp_r': 2.0211673141133377, 'node': 1.1851851851851902, 'path': 2.021152250847013, 'mean_hops': 1.980689730200174, 'min_degree': 27}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.02, 'trial': 3, 'lp_r': 2.021197710867351, 'node': 1.1851851851851902, 'path': 2.0211938805997978, 'mean_hops': 1.9807305265448216, 'min_degree': 27}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.02, 'trial': 4, 'lp_r': 2.0215590957545815, 'node': 1.1428571428571477, 'path': 2.021554671790595, 'mean_hops': 1.9810840948650998, 'min_degree': 28}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.05, 'trial': 0, 'lp_r': 2.0998797159781795, 'node': 1.1851851851851902, 'path': 2.099880522694202, 'mean_hops': 1.9949548520452567, 'min_degree': 27}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.05, 'trial': 1, 'lp_r': 2.100259937462682, 'node': 1.230769230769236, 'path': 2.100267001137517, 'mean_hops': 1.9953220191470846, 'min_degree': 26}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.05, 'trial': 2, 'lp_r': 2.1006833102985976, 'node': 1.230769230769236, 'path': 2.1006964216300887, 'mean_hops': 1.9957299825935595, 'min_degree': 26}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.05, 'trial': 3, 'lp_r': 2.1010113677341016, 'node': 1.1851851851851902, 'path': 2.1010113299913087, 'mean_hops': 1.9960291557876415, 'min_degree': 27}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.05, 'trial': 4, 'lp_r': 2.1008482355029465, 'node': 1.230769230769236, 'path': 2.1008395617942797, 'mean_hops': 1.9958659704090513, 'min_degree': 26}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.1, 'trial': 0, 'lp_r': 2.2464983593045234, 'node': 1.333333333333339, 'path': 2.2464921930698445, 'mean_hops': 2.0219892297650133, 'min_degree': 24}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.1, 'trial': 1, 'lp_r': 2.2479569969608204, 'node': 1.391304347826093, 'path': 2.2479577335114893, 'mean_hops': 2.023308311575283, 'min_degree': 23}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.1, 'trial': 2, 'lp_r': 2.2491523655095036, 'node': 1.333333333333339, 'path': 2.249151317994891, 'mean_hops': 2.0243826153176676, 'min_degree': 24}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.1, 'trial': 3, 'lp_r': 2.2483542382929285, 'node': 1.333333333333339, 'path': 2.248350558784508, 'mean_hops': 2.0236618798955615, 'min_degree': 24}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.1, 'trial': 4, 'lp_r': 2.2494335365487506, 'node': 1.391304347826093, 'path': 2.2494232739531346, 'mean_hops': 2.0246273933855528, 'min_degree': 23}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.15, 'trial': 0, 'lp_r': 2.418951590956181, 'node': 1.4545454545454606, 'path': 2.418944553720802, 'mean_hops': 2.0559453872932987, 'min_degree': 22}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.15, 'trial': 1, 'lp_r': 2.419421780025872, 'node': 1.5238095238095302, 'path': 2.4194245474808826, 'mean_hops': 2.0563533507397738, 'min_degree': 21}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.15, 'trial': 2, 'lp_r': 2.420538366503272, 'node': 1.6000000000000068, 'path': 2.420544532921072, 'mean_hops': 2.0573052654482162, 'min_degree': 20}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.15, 'trial': 3, 'lp_r': 2.420071840913865, 'node': 1.4545454545454606, 'path': 2.4200805389529934, 'mean_hops': 2.05691090078329, 'min_degree': 22}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.15, 'trial': 4, 'lp_r': 2.4224456215933854, 'node': 1.5238095238095302, 'path': 2.422448508169394, 'mean_hops': 2.0589235204525678, 'min_degree': 21}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.2, 'trial': 0, 'lp_r': 2.6197346254122236, 'node': 1.7777777777777852, 'path': 2.6197418782487665, 'mean_hops': 2.0957082245430807, 'min_degree': 18}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.2, 'trial': 1, 'lp_r': 2.6195610104148317, 'node': 1.6842105263157965, 'path': 2.619554887393788, 'mean_hops': 2.09555863794604, 'min_degree': 19}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.2, 'trial': 2, 'lp_r': 2.6212560334776196, 'node': 1.7777777777777852, 'path': 2.6212548042572292, 'mean_hops': 2.0969185161009576, 'min_degree': 18}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.2, 'trial': 3, 'lp_r': 2.6187916749572118, 'node': 1.7777777777777852, 'path': 2.61878992480524, 'mean_hops': 2.0949466927763276, 'min_degree': 18}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.2, 'trial': 4, 'lp_r': 2.622470209979795, 'node': 1.7777777777777852, 'path': 2.622461745230272, 'mean_hops': 2.0978840295909484, 'min_degree': 18}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.25, 'trial': 0, 'lp_r': 2.854414530716899, 'node': 2.0000000000000084, 'path': 2.854420510588918, 'mean_hops': 2.1408153829416885, 'min_degree': 16}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.25, 'trial': 1, 'lp_r': 2.8549777862875203, 'node': 1.8823529411764786, 'path': 2.8549644618508845, 'mean_hops': 2.1412233463881636, 'min_degree': 17}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.25, 'trial': 2, 'lp_r': 2.8579839063710457, 'node': 2.0000000000000084, 'path': 2.857974325500435, 'mean_hops': 2.1434807441253265, 'min_degree': 16}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.25, 'trial': 3, 'lp_r': 2.855060768598777, 'node': 2.133333333333342, 'path': 2.855055120394546, 'mean_hops': 2.14129134029591, 'min_degree': 15}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.25, 'trial': 4, 'lp_r': 2.8579438946442495, 'node': 1.8823529411764786, 'path': 2.8579561937917024, 'mean_hops': 2.1434671453437772, 'min_degree': 17}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.3, 'trial': 0, 'lp_r': 3.1314142471813193, 'node': 2.133333333333342, 'path': 3.131420648425316, 'mean_hops': 2.1920963881636206, 'min_degree': 15}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.3, 'trial': 1, 'lp_r': 3.1311682549198445, 'node': 2.0000000000000084, 'path': 3.1311292595139997, 'mean_hops': 2.1918924064403833, 'min_degree': 16}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.3, 'trial': 2, 'lp_r': 3.133835325233174, 'node': 2.0000000000000084, 'path': 3.1338391763892424, 'mean_hops': 2.193789436466493, 'min_degree': 16}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.3, 'trial': 3, 'lp_r': 3.1305451400926265, 'node': 2.461538461538472, 'path': 3.130546481691366, 'mean_hops': 2.1914844429939078, 'min_degree': 13}
+{'panel': 'clique_hubs', 'fabric': 'rng', 'x': 0.3, 'trial': 4, 'lp_r': 3.136817619373825, 'node': 2.0000000000000084, 'path': 3.1368210562483796, 'mean_hops': 2.1958768494342906, 'min_degree': 16}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0, 'trial': 0, 'lp_r': 3.0000013226403577, 'pod': 3.0, 'tor': 1.0}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.01, 'trial': 0, 'lp_r': 3.065875368969126, 'pod': 3.065868263473054, 'tor': 1.0847457627118644}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.01, 'trial': 1, 'lp_r': 3.047617842121606, 'pod': 3.0476190476190474, 'tor': 1.103448275862069}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.01, 'trial': 2, 'lp_r': 3.0597542944424303, 'pod': 3.0597609561752988, 'tor': 1.0847457627118644}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.01, 'trial': 3, 'lp_r': 3.059760418546832, 'pod': 3.0597609561752988, 'tor': 1.0666666666666667}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.01, 'trial': 4, 'lp_r': 3.053675540454743, 'pod': 3.0536779324055665, 'tor': 1.0666666666666667}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.02, 'trial': 0, 'lp_r': 3.0905429656582424, 'pod': 3.090543259557344, 'tor': 1.0847457627118644}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.02, 'trial': 1, 'lp_r': 3.0967756643131756, 'pod': 3.096774193548387, 'tor': 1.103448275862069}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.02, 'trial': 2, 'lp_r': 3.090535706245984, 'pod': 3.090543259557344, 'tor': 1.103448275862069}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.02, 'trial': 3, 'lp_r': 3.0967636757550454, 'pod': 3.096774193548387, 'tor': 1.103448275862069}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.02, 'trial': 4, 'lp_r': 3.0967767318982573, 'pod': 3.096774193548387, 'tor': 1.0847457627118644}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.05, 'trial': 0, 'lp_r': 3.2201280954801175, 'pod': 3.220125786163522, 'tor': 1.1851851851851851}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.05, 'trial': 1, 'lp_r': 3.226854044204109, 'pod': 3.226890756302521, 'tor': 1.1636363636363636}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.05, 'trial': 2, 'lp_r': 3.2066818438131017, 'pod': 3.2066805845511483, 'tor': 1.1851851851851851}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.05, 'trial': 3, 'lp_r': 3.2201314140136152, 'pod': 3.220125786163522, 'tor': 1.1851851851851851}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.05, 'trial': 4, 'lp_r': 3.200008298632511, 'pod': 3.2, 'tor': 1.2075471698113207}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.1, 'trial': 0, 'lp_r': 3.443976657429443, 'pod': 3.4439461883408073, 'tor': 1.2549019607843137}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.1, 'trial': 1, 'lp_r': 3.420939490089065, 'pod': 3.420935412026726, 'tor': 1.28}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.1, 'trial': 2, 'lp_r': 3.420952766578661, 'pod': 3.420935412026726, 'tor': 1.3333333333333333}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.1, 'trial': 3, 'lp_r': 3.4133370978375996, 'pod': 3.4133333333333336, 'tor': 1.3061224489795917}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.1, 'trial': 4, 'lp_r': 3.4672350336513436, 'pod': 3.4672686230248306, 'tor': 1.3617021276595744}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.15, 'trial': 0, 'lp_r': 3.692316108049244, 'pod': 3.6923076923076925, 'tor': 1.391304347826087}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.15, 'trial': 1, 'lp_r': 3.639830096895119, 'pod': 3.639810426540284, 'tor': 1.4883720930232558}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.15, 'trial': 2, 'lp_r': 3.6312267192763645, 'pod': 3.631205673758865, 'tor': 1.4883720930232558}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.15, 'trial': 3, 'lp_r': 3.683457174819394, 'pod': 3.683453237410072, 'tor': 1.4222222222222223}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.15, 'trial': 4, 'lp_r': 3.719192989254929, 'pod': 3.719128329297821, 'tor': 1.5609756097560976}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.2, 'trial': 0, 'lp_r': 3.9083900404421796, 'pod': 3.9083969465648853, 'tor': 1.5238095238095237}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.2, 'trial': 1, 'lp_r': 3.9792762978881524, 'pod': 3.9792746113989637, 'tor': 1.6842105263157894}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.2, 'trial': 2, 'lp_r': 3.928457289980024, 'pod': 3.928388746803069, 'tor': 1.5609756097560976}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.2, 'trial': 3, 'lp_r': 4.010544600391777, 'pod': 4.010443864229765, 'tor': 1.6}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.2, 'trial': 4, 'lp_r': 3.928385175483303, 'pod': 3.928388746803069, 'tor': 1.5609756097560976}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.25, 'trial': 0, 'lp_r': 4.162726824185357, 'pod': 4.162601626016261, 'tor': 1.8285714285714285}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.25, 'trial': 1, 'lp_r': 4.254852838736617, 'pod': 4.254847645429363, 'tor': 1.8285714285714285}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.25, 'trial': 2, 'lp_r': 4.231415431132744, 'pod': 4.231404958677686, 'tor': 1.7297297297297298}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.25, 'trial': 3, 'lp_r': 4.2548654855588, 'pod': 4.254847645429363, 'tor': 1.8285714285714285}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.25, 'trial': 4, 'lp_r': 4.185288599685299, 'pod': 4.185286103542234, 'tor': 1.7297297297297298}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.3, 'trial': 0, 'lp_r': 4.530990745539098, 'pod': 4.530973451327434, 'tor': 2.0}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.3, 'trial': 1, 'lp_r': 4.544381769158425, 'pod': 4.544378698224852, 'tor': 2.1333333333333333}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.3, 'trial': 2, 'lp_r': 4.5310110293126105, 'pod': 4.530973451327434, 'tor': 1.8285714285714285}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.3, 'trial': 3, 'lp_r': 4.612449105290085, 'pod': 4.612612612612613, 'tor': 2.0}
+{'panel': 'matchings', 'fabric': 'fat_tree', 'x': 0.3, 'trial': 4, 'lp_r': 4.504402410259012, 'pod': 4.504398826979473, 'tor': 2.064516129032258}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0, 'trial': 0, 'lp_r': 2.924422548180608, 'node': 1.0, 'path': 1.946875, 'mean_hops': 1.946875, 'min_degree': 64}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.01, 'trial': 0, 'lp_r': 2.9585624891319267, 'node': 1.0847457627118644, 'path': 1.9665274718048202, 'mean_hops': 1.946875, 'min_degree': 59}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.01, 'trial': 1, 'lp_r': 2.958892308853925, 'node': 1.0847457627118644, 'path': 1.9696840167033833, 'mean_hops': 1.95, 'min_degree': 59}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.01, 'trial': 2, 'lp_r': 2.957137774687931, 'node': 1.0666666666666667, 'path': 1.9675796534376746, 'mean_hops': 1.9479166666666667, 'min_degree': 60}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.01, 'trial': 3, 'lp_r': 2.957915465552385, 'node': 1.0666666666666667, 'path': 1.9696840167033833, 'mean_hops': 1.95, 'min_degree': 60}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.01, 'trial': 4, 'lp_r': 2.957051010861156, 'node': 1.103448275862069, 'path': 1.9696840167033833, 'mean_hops': 1.95, 'min_degree': 58}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.02, 'trial': 0, 'lp_r': 2.992234078036335, 'node': 1.103448275862069, 'path': 1.9876436590712814, 'mean_hops': 1.9479166666666667, 'min_degree': 58}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.02, 'trial': 1, 'lp_r': 2.9928334619893016, 'node': 1.0847457627118644, 'path': 1.989769481166545, 'mean_hops': 1.95, 'min_degree': 59}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.02, 'trial': 2, 'lp_r': 2.991193122285441, 'node': 1.103448275862069, 'path': 1.9918953032618083, 'mean_hops': 1.9520833333333334, 'min_degree': 58}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.02, 'trial': 3, 'lp_r': 2.992899670597249, 'node': 1.1228070175438596, 'path': 1.9940211253570717, 'mean_hops': 1.9541666666666666, 'min_degree': 57}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.02, 'trial': 4, 'lp_r': 2.991205741094304, 'node': 1.1228070175438596, 'path': 1.9908323922141766, 'mean_hops': 1.9510416666666666, 'min_degree': 57}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.05, 'trial': 0, 'lp_r': 3.1009512362025, 'node': 1.1636363636363636, 'path': 2.0559210526315788, 'mean_hops': 1.953125, 'min_degree': 55}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.05, 'trial': 1, 'lp_r': 3.1023858564857014, 'node': 1.1636363636363636, 'path': 2.06140350877193, 'mean_hops': 1.9583333333333333, 'min_degree': 55}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.05, 'trial': 2, 'lp_r': 3.102378359314322, 'node': 1.1851851851851851, 'path': 2.058114035087719, 'mean_hops': 1.9552083333333334, 'min_degree': 54}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.05, 'trial': 3, 'lp_r': 3.1030429899689635, 'node': 1.1851851851851851, 'path': 2.066885964912281, 'mean_hops': 1.9635416666666667, 'min_degree': 54}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.05, 'trial': 4, 'lp_r': 3.1012261633391844, 'node': 1.2307692307692308, 'path': 2.0592105263157894, 'mean_hops': 1.95625, 'min_degree': 52}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.1, 'trial': 0, 'lp_r': 3.304633926269149, 'node': 1.3061224489795917, 'path': 2.1840277777777777, 'mean_hops': 1.965625, 'min_degree': 49}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.1, 'trial': 1, 'lp_r': 3.3053107000439423, 'node': 1.28, 'path': 2.1886574074074074, 'mean_hops': 1.9697916666666666, 'min_degree': 50}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.1, 'trial': 2, 'lp_r': 3.304218323744315, 'node': 1.3061224489795917, 'path': 2.1840277777777777, 'mean_hops': 1.965625, 'min_degree': 49}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.1, 'trial': 3, 'lp_r': 3.3038894128117136, 'node': 1.3333333333333333, 'path': 2.1909722222222223, 'mean_hops': 1.971875, 'min_degree': 48}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.1, 'trial': 4, 'lp_r': 3.3052672075939027, 'node': 1.28, 'path': 2.1863425925925926, 'mean_hops': 1.9677083333333334, 'min_degree': 50}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.15, 'trial': 0, 'lp_r': 3.532941137926273, 'node': 1.4222222222222223, 'path': 2.3333333333333335, 'mean_hops': 1.9833333333333334, 'min_degree': 45}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.15, 'trial': 1, 'lp_r': 3.5363833255387864, 'node': 1.4222222222222223, 'path': 2.3394607843137254, 'mean_hops': 1.9885416666666667, 'min_degree': 45}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.15, 'trial': 2, 'lp_r': 3.534843677877734, 'node': 1.4883720930232558, 'path': 2.325980392156863, 'mean_hops': 1.9770833333333333, 'min_degree': 43}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.15, 'trial': 3, 'lp_r': 3.5361723777546716, 'node': 1.4545454545454546, 'path': 2.3333333333333335, 'mean_hops': 1.9833333333333334, 'min_degree': 44}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.15, 'trial': 4, 'lp_r': 3.535732754075799, 'node': 1.4222222222222223, 'path': 2.349264705882353, 'mean_hops': 1.996875, 'min_degree': 45}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.2, 'trial': 0, 'lp_r': 3.795732778550774, 'node': 1.641025641025641, 'path': 2.5065104166666665, 'mean_hops': 2.0052083333333335, 'min_degree': 39}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.2, 'trial': 1, 'lp_r': 3.801016855862791, 'node': 1.5609756097560976, 'path': 2.5143229166666665, 'mean_hops': 2.011458333333333, 'min_degree': 41}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.2, 'trial': 2, 'lp_r': 3.8000648700308934, 'node': 1.641025641025641, 'path': 2.5026041666666665, 'mean_hops': 2.002083333333333, 'min_degree': 39}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.2, 'trial': 3, 'lp_r': 3.80194876549321, 'node': 1.5609756097560976, 'path': 2.5026041666666665, 'mean_hops': 2.002083333333333, 'min_degree': 41}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.2, 'trial': 4, 'lp_r': 3.8002831416099796, 'node': 1.5609756097560976, 'path': 2.5299479166666665, 'mean_hops': 2.0239583333333333, 'min_degree': 41}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.25, 'trial': 0, 'lp_r': 4.103099027893626, 'node': 1.8285714285714285, 'path': 2.723611111111111, 'mean_hops': 2.042708333333333, 'min_degree': 35}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.25, 'trial': 1, 'lp_r': 4.1032014304840185, 'node': 1.7297297297297298, 'path': 2.7083333333333335, 'mean_hops': 2.03125, 'min_degree': 37}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.25, 'trial': 2, 'lp_r': 4.10334939713464, 'node': 1.7777777777777777, 'path': 2.698611111111111, 'mean_hops': 2.0239583333333333, 'min_degree': 36}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.25, 'trial': 3, 'lp_r': 4.105430631241698, 'node': 1.6842105263157894, 'path': 2.7055555555555557, 'mean_hops': 2.029166666666667, 'min_degree': 38}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.25, 'trial': 4, 'lp_r': 4.108280159010858, 'node': 1.7777777777777777, 'path': 2.734722222222222, 'mean_hops': 2.051041666666667, 'min_degree': 36}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.3, 'trial': 0, 'lp_r': 4.458608320019905, 'node': 2.0, 'path': 2.9598214285714284, 'mean_hops': 2.071875, 'min_degree': 32}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.3, 'trial': 1, 'lp_r': 4.4575486078924555, 'node': 2.0, 'path': 2.962797619047619, 'mean_hops': 2.073958333333333, 'min_degree': 32}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.3, 'trial': 2, 'lp_r': 4.458501904021909, 'node': 1.8823529411764706, 'path': 2.949404761904762, 'mean_hops': 2.064583333333333, 'min_degree': 34}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.3, 'trial': 3, 'lp_r': 4.457535480529156, 'node': 1.8823529411764706, 'path': 2.962797619047619, 'mean_hops': 2.073958333333333, 'min_degree': 34}
+{'panel': 'matchings', 'fabric': 'rng', 'x': 0.3, 'trial': 4, 'lp_r': 4.46467397677847, 'node': 1.9393939393939394, 'path': 2.974702380952381, 'mean_hops': 2.082291666666667, 'min_degree': 33}
+
+panel fabric x: mean LP r / bound over trials (min degree for RNG)
+clique_hubs fat_tree 0 pod 1.0000, tor 2.8198
+clique_hubs fat_tree 0.01 pod 1.0000, tor 2.5848
+clique_hubs fat_tree 0.02 pod 1.0000, tor 2.5965
+clique_hubs fat_tree 0.05 pod 1.0000, tor 2.4640
+clique_hubs fat_tree 0.1 pod 1.0000, tor 2.3528
+clique_hubs fat_tree 0.15 pod 1.0000, tor 2.2688
+clique_hubs fat_tree 0.2 pod 1.0000, tor 2.1344
+clique_hubs fat_tree 0.25 pod 1.0000, tor 2.0986
+clique_hubs fat_tree 0.3 pod 1.0000, tor 2.0630
+clique_hubs rng 0 node 1.9718, path 1.0001, mean_hops 1.972, min_degree 32.000
+clique_hubs rng 0.01 node 1.7964, path 1.0000, mean_hops 1.976, min_degree 28.800
+clique_hubs rng 0.02 node 1.7686, path 1.0000, mean_hops 1.981, min_degree 28.000
+clique_hubs rng 0.05 node 1.7329, path 1.0000, mean_hops 1.996, min_degree 26.400
+clique_hubs rng 0.1 node 1.6581, path 1.0000, mean_hops 2.024, min_degree 23.600
+clique_hubs rng 0.15 node 1.6034, path 1.0000, mean_hops 2.057, min_degree 21.200
+clique_hubs rng 0.2 node 1.4903, path 1.0000, mean_hops 2.096, min_degree 18.200
+clique_hubs rng 0.25 node 1.4459, path 1.0000, mean_hops 2.142, min_degree 16.200
+clique_hubs rng 0.3 node 1.4881, path 1.0000, mean_hops 2.193, min_degree 15.200
+matchings fat_tree 0 pod 1.0000, tor 3.0000
+matchings fat_tree 0.01 pod 1.0000, tor 2.8281
+matchings fat_tree 0.02 pod 1.0000, tor 2.8235
+matchings fat_tree 0.05 pod 1.0000, tor 2.7125
+matchings fat_tree 0.1 pod 1.0000, tor 2.6285
+matchings fat_tree 0.15 pod 1.0000, tor 2.5023
+matchings fat_tree 0.2 pod 1.0000, tor 2.4935
+matchings fat_tree 0.25 pod 1.0000, tor 2.3592
+matchings fat_tree 0.3 pod 1.0000, tor 2.2723
+matchings rng 0 node 2.9244, path 1.5021, mean_hops 1.947, min_degree 64.000
+matchings rng 0.01 node 2.7361, path 1.5025, mean_hops 1.949, min_degree 59.200
+matchings rng 0.02 node 2.7022, path 1.5029, mean_hops 1.951, min_degree 57.800
+matchings rng 0.05 node 2.6173, path 1.5056, mean_hops 1.957, min_degree 54.000
+matchings rng 0.1 node 2.5405, path 1.5112, mean_hops 1.968, min_degree 49.200
+matchings rng 0.15 node 2.4526, path 1.5132, mean_hops 1.986, min_degree 44.400
+matchings rng 0.2 node 2.3868, path 1.5132, mean_hops 2.009, min_degree 40.200
+matchings rng 0.25 node 2.3345, path 1.5123, mean_hops 2.036, min_degree 36.400
+matchings rng 0.3 node 2.2994, path 1.5056, mean_hops 2.073, min_degree 33.000
