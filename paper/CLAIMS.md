@@ -264,11 +264,11 @@ The abstract repeats claims from sections 1, 2, 4, 5, 6, 7 and 8. Their sources 
 | 10.6 | Namyar: uni-regular can't reach full throughput beyond some scale even with full bisection, at 10K–15K servers | rw:148 |
 | 10.7 | TopoOpt: degree-4 expander of 128 servers, cheapest and slowest on six models, except ResNet50 at ≥ 100 Gb/s | rw:133 |
 | 10.8 | ACOS, MoX: 16–64 GPU direct-connect random expanders, MoE all-to-all | rw:134–135 |
-| 10.9 | MoX: min-hop 42–96% slower, offline-weighted routing within 0.5–7% | rw:135 |
-| 10.10 | MoSE: 1,024 groups, OCS modes, flow-level, one shortest path | rw:136 |
+| 10.9 | MoX: min-hop 42–96% slower, MoX routing within 0.5–7%; MoX routing = token-level multicast trees plus offline-computed link weights, so the gain does not isolate the weights | rw:135 |
+| 10.10 | MoSE: nodes are groups such as racks or GPU islands; 1,024 groups, OCS modes, flow-level, one shortest path | rw:136 |
 | 10.11 | Zhao: collective schedules on degree-bounded direct-connect | rw:160 |
-| 10.12 | None puts ToRs in a random graph, compares to rail fat tree at equal GPUs, or varies transport (as far as the survey searched) | rw:27–30, rw:72–74 |
-| 10.13 | Meta: ECMP → path pinning → QP scaling + E-ECMP (AllReduce up to 40% faster) → central TE | rw:155 |
+| 10.12 | Apart from MoSE (groups can be racks), none puts ToRs in a random graph; none compares to a rail fat tree at equal GPUs or varies transport, as far as the survey searched | rw:27–30, rw:72–74, rw:136 |
+| 10.13 | Meta: path pinning replaced ECMP in the early years (§4.1); E-ECMP with QP scaling, AllReduce up to 40% faster (§4.2); centralized TE (§4.3); E-ECMP is primary for DC-scale deployments and TE for most ranking clusters (§4.4.3). rw:155 lists the four as a sequence ending in TE, which the paper does not state, so the text no longer orders TE after E-ECMP | rw:155; Meta paper §4.1–4.4 pp. 5–7, PDF engineering.fb.com/wp-content/uploads/2024/08/sigcomm24-final246.pdf (read 2026-12-09) |
 | 10.14 | HPN: dual-plane to avoid hash polarization | rw:157 |
 | 10.15 | Rail-only: 38–77% lower network cost | rw:156 |
 | 10.16 | Cohen et al.: periodically globally optimized paths | rw:161 |
