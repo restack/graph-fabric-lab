@@ -1,0 +1,111 @@
+# Phase 3 보고: AI 패브릭
+
+- 작성일: 2026-12-08
+- 범위: 운영자가 고른 두 묶음. 1:1 비용과 collective LP/ECMP(브리프 Phase 3의 1, 2번), transport 패킷 시뮬레이션(3번). deadlock 분석(4번, H4)과 슬라이스(5번, RQ5)는 미뤘다.
+- 상태: 완료. 단위 다섯 개(P3-U0–U4)를 main에 합쳤다. Phase 4나 논문 작업 전 운영자 확인 대기.
+
+## 설정과 토폴로지
+
+| 실험 | 내용 | 토폴로지 |
+|---|---|---|
+| [p3u0-designs](../docs/experiments/p3u0-designs.md) | GPU 1K·4K·16K, 64·128포트에서 1:1 설계와 스위치 수 | [rail-optimized fat-tree](../docs/topologies/rail-fat-tree.md), [random regular RNG](../docs/topologies/rng-random-regular.md) |
+| [p3u1-ai-search](../docs/experiments/p3u1-ai-search.md), [p3u1-figure14-lp](../docs/experiments/p3u1-figure14-lp.md) | LP로 1:1인 가장 작은 RNG 탐색, 논문 §7.4 1:1 설계점의 LP 확인 | 같음, [3-tier fat-tree](../docs/topologies/fat-tree.md) |
+| [p3u2-collectives](../docs/experiments/p3u2-collectives.md) | ring all-reduce, MoE all-to-all, parameter server의 LP·ECMP r, 잡 비율 f | 같음 |
+| [p3u3-htsim-validation](../docs/experiments/p3u3-htsim-validation.md) | uet-htsim GraphSwitch가 라우팅과 정적 계산을 따르는지 | 작은 RNG(n=32, d=8)와 fat-tree |
+| [p3u4-transport](../docs/experiments/p3u4-transport.md) | 단일 경로(QP 1/4/16), flowlet, packet spray(oblivious, REPS)의 collective 완료 시간 | GPU 1,024개. sparse: RNG 128 ToR d=24 대 3계층 fat-tree 160, dense: RNG 64 ToR d=48 대 2계층 fat-tree 48 |
+
+GPU NIC이 스위치에 붙는 방식은 두 가지다. per_rack은 서버의 NIC 8개가 모두 같은 ToR에 붙고, rail은 NIC i가 rail i의 스위치에 붙는다. 같은 서버 안 트래픽(NVLink)은 패브릭 수요에서 뺀다. 1:1은 모든 스위치 순열 수요에서 LP r ≤ 1이다.
+
+라우팅은 [Spraypoint](../docs/routing/spraypoint.md)와 [ECMP 최단 경로](../docs/routing/shortest-path.md)다.
+
+## RQ3 답: 1:1 비용 (H2)
+
+H2는 성립한다. LP로 1:1임을 확인한 가장 작은 RNG가 rail-optimized fat-tree보다 아끼는 스위치는 최대 27.5%다. 논문의 3:1 절감 45%보다 작다 [측정, P3-U1]. 판정 규칙은 실행 전에 기록했다.
+
+| 포트, GPU | fat-tree 스위치 | RNG per_rack | RNG rail |
+|---|---|---|---|
+| 64, 1K | 48 (2계층) | 55 (14.6% 더 씀) | 56 (16.7% 더 씀) |
+| 64, 4K | 320 (3계층) | 256 (20.0% 절감) | 232 (27.5% 절감) |
+| 64, 16K | 1,280 (3계층) | 1,024 (20.0%) | 1,016 (20.6%) |
+| 128, 1K | 24 (2계층) | 46 (91.7% 더 씀) | 48 (100% 더 씀) |
+| 128, 4K | 96 (2계층) | 103 (7.3% 더 씀) | 104 (8.3% 더 씀) |
+| 128, 16K | 640 (3계층) | 484 (24.4%) | 464 (27.5%) |
+
+- fat-tree가 3계층이 되는 규모에서만 RNG가 싸다. 링크는 16.3–23.3%, 포트는 19.5–28.0% 덜 쓴다. 2계층 규모에서는 스위치, 링크, 포트를 모두 더 쓴다 [측정].
+- 단순 그래프 RNG가 1:1이 되려면 스위치 수가 n ≥ 3E/(P+1)이어야 한다. E는 GPU 수, P는 포트 수다. 그래서 절감은 3계층 fat-tree 대비 약 41%, 2계층 대비 약 1%를 넘을 수 없다 [추론, 계산].
+- 이 1:1은 LP 최적 분할에서만 성립한다. 같은 설계의 ECMP r은 3.2–9.7이다 [측정].
+- 논문 Figure 14의 1:1 설계점을 LP로 확인했다. 32포트 2,048 서버는 1:1이 맞다(20% 절감). 4,096 서버는 어떤 라우팅으로도 1:1이 아니어서 절감이 11.9–16.4%로 줄어든다. 8,192 서버는 h=4, p=8에서만 1:1이다. 논문의 p 선택(p=d)은 여기서 가장 나빠 r이 1.75까지 간다 [측정]. 128포트 131K 서버 이상은 LP 예산을 넘어 확인하지 못했다.
+- 1:1 판정은 그래프 seed 3개 × 순열 2개로 했다. 최악의 경우를 보장하지 않는다. 쌍별 max-flow 검사가 더 강하다.
+
+![1:1 RNG 대 rail fat-tree 스위치 수](figures/p3u1-switches.svg)
+
+## H1: 잡 크기와 우열
+
+LP 기준으로 H1은 126개 경우 중 19개에서 성립한다. 하지만 그 19개 모두 f=1에서 두 패브릭의 r이 1 이하다. 1:1 패브릭이라 완료 시간은 NIC가 정하고 차이가 없다 [측정, P3-U2]. ECMP 기준으로는 126개 모두에서 기각된다. RNG의 ECMP r은 LP의 1.6–6.2배이고 1,038개 점 중 134개에서 1을 넘는다. fat-tree는 한 번도 1을 넘지 않는다 [측정].
+
+- **작은 잡에서 fat-tree가 이기는 이유는 NIC 배치다.** per_rack은 서버의 NIC 8개를 한 ToR에 모으고 rail fat-tree는 8개 leaf에 흩는다. RNG에 rail 배치를 쓰면 shuffled 18개 경우 중 17개에서 RNG가 모든 f에서 낮다 [측정].
+- **주의**: H1이 성립한 19개 중 15개는 shuffled 배치다. 이 배치는 탐색 실행에서 random 배치가 contiguous와 같다는 것을 본 뒤 더했다. 규칙을 등록하기 전의 두 번째 탐색이 이미 H1이 shuffled에서만 성립한다는 것을 보였다. 그래서 이 15개는 독립 증거가 아니다 [측정, `.audit/p3u2.tsv` 04:31:43Z].
+- **논문 패턴은 이 질문에 맞지 않는다.** clique, hubs, matchings는 1:1 fat-tree를 모든 f에서 r=1.000으로 예측해 교차가 없다고 본다. shuffled 잡에서 fat-tree의 r을 0.50–0.68, host 순서 잡에서 최대 1.00 과대평가한다 [측정].
+
+![collective별 LP·ECMP r과 잡 비율](figures/p3u2-collectives.svg)
+
+![collective와 논문 패턴 비교](figures/p3u2-patterns.svg)
+
+## RQ4 답: transport (H3)
+
+실행 전에 정한 규칙으로 H3은 기각된다. H3은 "단일 경로가 RNG만의 약점이고 다중 경로가 그것을 회복한다"고 예측했다. 결과는 반대 방향이다 [측정, P3-U4].
+
+완료 시간을 NIC 한계 대비 배수로 쟀다. RNG / fat-tree, seed 3개 평균이다.
+
+| 방식 | sparse ring | sparse all-to-all | dense ring | dense all-to-all |
+|---|---|---|---|---|
+| 단일 경로, QP 1 | 6.14 / 5.06 | 2.75 / 2.41 | 5.67 / 5.02 | 2.40 / 2.14 |
+| 단일 경로, QP 16 | 3.11 / 1.82 | 2.23 / 1.75 | 1.96 / 1.69 | 1.94 / 1.58 |
+| flowlet | 3.10 / 2.93 | 1.54 / 1.58 | 3.04 / 2.95 | 1.37 / 1.33 |
+| packet spray (oblivious) | 2.75 / 1.12 | 1.83 / 1.03 | 1.29 / 1.02 | 1.24 / 1.01 |
+| REPS | 2.12 / 1.12 | 1.61 / 1.02 | 1.28 / 1.03 | 1.08 / 1.01 |
+| LP 한계 | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 | 1.00 / 1.00 |
+| ECMP 균등 분할 계산 | 2.92 / 1.00 | 1.76 / 1.00 | 1.56 / 1.00 | 1.41 / 1.00 |
+
+- **단일 경로는 두 패브릭에 똑같이 나쁘다.** QP 1개에서 둘 다 NIC 한계의 2–6배이고 RNG는 fat-tree의 1.12–1.21배다.
+- **RNG의 손실은 다중 경로에서 드러난다.** fat-tree는 packet spray로 NIC 한계(약 1.0)에 닿는다. sparse RNG는 2.1–2.8배에 머물고, 이는 ECMP 균등 분할 계산값 2.92와 가깝다. oblivious spray는 Spraypoint 경로들에 똑같이 나누는데, LP 한계에 닿으려면 경로마다 다르게 나눠야 한다. 부하를 보는 REPS가 격차를 일부 줄인다 [측정][기제는 추론].
+- **ring 결과는 라우팅이 정한다.** 시뮬레이션 시간이 해시된 경로 위의 max-min 계산과 1–2%(최대 8%) 안에서 맞는다. all-to-all에서는 UEC 기본 혼잡 제어가 max-min보다 20–37% 더 걸린다 [측정].
+- 시뮬레이터 검증(P3-U3)에서 포워딩 위반은 0건이고, spray 부하가 ECMP 계산과 −0.7%–+1.1% 안에서 맞는다. 통과 기준 9개 중 2개는 FAIL로 기록했다(fat-tree +3.3% 대 3%, RNG 단일 경로의 가장 붐비는 링크 −15%) [측정].
+
+![transport 방식별 collective 완료 시간](figures/p3u4-completion.svg)
+
+## H4 쪽 관찰 (분석은 미룸)
+
+PFC 위 RoCE를 쓰면 Spraypoint에서 flow가 멈춘다. P3-U3의 작은 그래프에서 256개 중 232개, P3-U4의 sparse 순열에서 seed별로 1,024쌍 중 215, 48, 4개가 멈췄다. fat-tree에서는 멈춘 쌍이 없었다 [측정]. buffer dependency graph 분석으로 원인을 확인하는 것은 미뤘다.
+
+## 완료 기준 대조
+
+| 브리프 Phase 3 | 상태 |
+|---|---|
+| 1. 1:1 비용 비교, NIC 배치 변수 | 완료(P3-U0, U1) |
+| 2. collective 트래픽 행렬, f sweep, 논문 패턴과 비교 | 완료(P3-U2) |
+| 3. transport 축(QP 1/4/16, flowlet, packet spray) | 완료(P3-U3, U4). GPU 1,024개 규모 |
+| 4. lossless 분석 | 미룸. 위 관찰만 있음 |
+| 5. 슬라이스 | 미룸 |
+
+## 결과를 본 뒤 정하거나 바꾼 것
+
+| 단위 | 항목 | 근거 |
+|---|---|---|
+| P3-U1 | 131K 서버 Figure 14 실행을 1시간 제한 전에 멈추고 32포트만 다시 돌렸다. 커밋 하나는 문서 테스트가 실패한 채 들어갔다가 다음 커밋에서 고쳤다 | `.audit/p3u1.tsv` |
+| P3-U2 | shuffled 배치를 탐색 뒤에 더했다(위 H1 주의). fat-tree LP 대 닫힌 형태 허용 오차를 상대 1e-4에서 절대 1e-4로 바꿨다. fat-tree LP는 표본만 풀고 나머지는 상한과 하한이 같은 점에서 인증했다 | `.audit/p3u2.tsv` 08–23행 |
+| P3-U3 | 첫 실행 뒤 측정 버그 두 건(goodput, 링크 가중치)을 고쳤다. 허용 오차는 그대로다 | `.audit/p3u3.tsv` 16–20행 |
+| P3-U4 | 탐색 두 건을 본 뒤 all-to-all 크기를 GPU당 32 MB에서 16 MB로 줄였다. H3 규칙의 "fat-tree 격차 Y% 미만" 조항을 RNG 대 fat-tree 직접 비교로 바꿨다(등록 시점). 실행 뒤 통과 기준 파일에 보고용 출력만 더했다 | `.audit/p3u4.tsv` 7–15행 |
+
+## 한계
+
+- 모든 결과가 LP와 시뮬레이션이다. 실제 스위치와 NIC 검증은 없다.
+- 패킷 시뮬레이션은 GPU 1,024개 규모다. 1:1 절감이 나는 규모(GPU 4K 이상, fat-tree 3계층)의 sparse RNG는 nics/d와 LP r을 맞춘 작은 설계로 대신했다.
+- 혼잡 제어는 UEC 기본값 하나다. DCQCN은 이 htsim 커밋에서 메모리가 새서 쓰지 못했다. 부하에 맞춰 가중하는 분할(WCMP 같은 것)은 재지 않았다.
+
+## 다음 단계 후보
+
+- **논문**: 중심 주제는 "RNG가 LP 용량에 닿으려면 부하에 맞춘 가중 다중 경로가 필요하다"다. Phase 1부터 Phase 3까지 LP 대 ECMP 격차가 정적 분석과 패킷 시뮬레이션에서 같은 크기로 나타났다.
+- **H4**: Spraypoint 경로 집합의 buffer dependency graph에서 사이클을 찾는다. 위 PFC 관찰이 출발점이다.
+- **가중 분할 실험**: LP 해에서 나온 경로별 가중치나 WCMP를 GraphSwitch에 넣어 RNG가 LP에 얼마나 다가가는지 잰다.
+- **RQ5 슬라이스**.
