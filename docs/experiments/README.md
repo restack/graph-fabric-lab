@@ -17,7 +17,7 @@
 | `p3u0-designs` | Phase 3 P3-U0 | RQ3 1:1 비용 비교에 쓸 설계 | random regular, rail-optimized fat-tree | - | 58분 6초 | [p3u0-designs.md](p3u0-designs.md) |
 | `p3u3-htsim-validation` | Phase 3 P3-U3 | 없음 | random regular, fat-tree | ToR 32 | 5분 40초 | [p3u3-htsim-validation.md](p3u3-htsim-validation.md) |
 | `p3u4-figure` | Phase 3 P3-U4 | 없음 | - | - | - | [p3u4-figure.md](p3u4-figure.md) |
-| `p3u4-steady-state` | Phase 3 P3-U4 | 없음 | - | - | - | [p3u4-steady-state.md](p3u4-steady-state.md) |
+| `p3u4-steady-state` | Phase 3 P3-U4 | 없음 | - | - | 16분 23초 | [p3u4-steady-state.md](p3u4-steady-state.md) |
 | `p3u4-transport` | Phase 3 P3-U4 | 없음 | - | - | - | [p3u4-transport.md](p3u4-transport.md) |
 | `u0-empty` | Phase 1 U0 | 없음 | - | - | - | [u0-empty.md](u0-empty.md) |
 | `u1-topology` | Phase 1 U1 | 없음 | random regular | ToR 64–1000 | 3.4초 | [u1-topology.md](u1-topology.md) |

@@ -1,0 +1,20 @@
+2026-12-08 14:02:00,168 INFO experiment p3u4-steady-state kind htsim_transport seeds [1]
+2026-12-08 14:02:00,169 INFO git commit 3932dec56451dd4db76ee1125657465eb173e95e
+2026-12-08 14:02:01,518 INFO 16 htsim jobs in 8 workers, htsim 65ea315b25725df9791a5b93b61cbd6938cba0a8, checkpoint results/p3u4-checkpoint
+2026-12-08 14:07:52,635 INFO [1/16 351 s] sparse fat_tree all_to_all-half oblivious seed 1: T/t_nic 1.06 (lp 1.00 ecmp 1.00 fluid 1.02), slowest 0.131, imbalance 1.21, illegal 0 multipath 0, 14336 conns, 72.2 M events in 301 s
+2026-12-08 14:08:20,148 INFO [2/16 379 s] sparse fat_tree all_to_all-half single-4 seed 1: T/t_nic 1.65 (lp 1.00 ecmp 1.00 fluid 1.46), slowest 0.062, imbalance 1.59, illegal 0 multipath 0, 57344 conns, 86.3 M events in 331 s
+2026-12-08 14:08:37,540 INFO [3/16 396 s] sparse rng all_to_all-half oblivious seed 1: T/t_nic 1.80 (lp 1.00 ecmp 1.85 fluid 1.91), slowest 0.055, imbalance 1.37, illegal 0 multipath 0, 14336 conns, 88.3 M events in 351 s
+2026-12-08 14:08:50,876 INFO [4/16 409 s] sparse rng all_to_all-half single-4 seed 1: T/t_nic 2.10 (lp 1.00 ecmp 1.85 fluid 1.86), slowest 0.045, imbalance 1.90, illegal 0 multipath 0, 57344 conns, 88.0 M events in 328 s
+2026-12-08 14:12:51,478 INFO [5/16 650 s] sparse rng ring-half single-4 seed 1: T/t_nic 4.07 (lp 1.00 ecmp 2.67 fluid 4.00), slowest 0.246, imbalance 4.06, illegal 0 multipath 0, 4096 conns, 87.6 M events in 262 s
+2026-12-08 14:12:53,474 INFO [6/16 652 s] sparse fat_tree all_to_all oblivious seed 1: T/t_nic 1.03 (lp 1.00 ecmp 1.00 fluid 1.00), slowest 0.137, imbalance 1.19, illegal 0 multipath 0, 14336 conns, 143.9 M events in 622 s
+2026-12-08 14:13:11,326 INFO [7/16 670 s] sparse fat_tree ring-half single-4 seed 1: T/t_nic 3.30 (lp 1.00 ecmp 1.00 fluid 3.25), slowest 0.303, imbalance 3.88, illegal 0 multipath 0, 4096 conns, 89.4 M events in 250 s
+2026-12-08 14:13:18,406 INFO [8/16 677 s] sparse rng all_to_all oblivious seed 1: T/t_nic 1.84 (lp 1.00 ecmp 1.85 fluid 1.89), slowest 0.054, imbalance 1.38, illegal 0 multipath 0, 14336 conns, 171.1 M events in 656 s
+2026-12-08 14:13:20,358 INFO [9/16 679 s] sparse fat_tree all_to_all single-4 seed 1: T/t_nic 1.74 (lp 1.00 ecmp 1.00 fluid 1.46), slowest 0.058, imbalance 1.59, illegal 0 multipath 0, 57344 conns, 176.2 M events in 640 s
+2026-12-08 14:13:23,249 INFO [10/16 682 s] sparse rng all_to_all single-4 seed 1: T/t_nic 2.20 (lp 1.00 ecmp 1.85 fluid 1.86), slowest 0.042, imbalance 1.90, illegal 0 multipath 0, 57344 conns, 172.7 M events in 627 s
+2026-12-08 14:15:28,179 INFO [11/16 807 s] sparse rng ring single-4 seed 1: T/t_nic 4.04 (lp 1.00 ecmp 2.67 fluid 4.00), slowest 0.248, imbalance 4.07, illegal 0 multipath 0, 4096 conns, 174.1 M events in 446 s
+2026-12-08 14:15:36,352 INFO [12/16 815 s] sparse rng ring-half oblivious seed 1: T/t_nic 2.66 (lp 1.00 ecmp 2.67 fluid 2.69), slowest 0.376, imbalance 2.48, illegal 0 multipath 0, 1024 conns, 71.7 M events in 161 s
+2026-12-08 14:15:55,691 INFO [13/16 834 s] sparse fat_tree ring single-4 seed 1: T/t_nic 3.28 (lp 1.00 ecmp 1.00 fluid 3.25), slowest 0.305, imbalance 3.89, illegal 0 multipath 0, 4096 conns, 177.9 M events in 426 s
+2026-12-08 14:16:02,969 INFO [14/16 841 s] sparse fat_tree ring-half oblivious seed 1: T/t_nic 1.12 (lp 1.00 ecmp 1.00 fluid 1.05), slowest 0.894, imbalance 1.27, illegal 0 multipath 0, 1024 conns, 66.2 M events in 160 s
+2026-12-08 14:17:49,475 INFO [15/16 948 s] sparse rng ring oblivious seed 1: T/t_nic 2.61 (lp 1.00 ecmp 2.67 fluid 2.68), slowest 0.383, imbalance 2.52, illegal 0 multipath 0, 1024 conns, 142.6 M events in 297 s
+2026-12-08 14:18:24,207 INFO [16/16 983 s] sparse fat_tree ring oblivious seed 1: T/t_nic 1.11 (lp 1.00 ecmp 1.00 fluid 1.04), slowest 0.901, imbalance 1.26, illegal 0 multipath 0, 1024 conns, 132.5 M events in 309 s
+2026-12-08 14:18:24,948 INFO done in 983.4 s
