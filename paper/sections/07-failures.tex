@@ -1,0 +1,45 @@
+\section{Failures}\label{sec:failures}
+
+\subsection{Failure units at RNG's own setting}
+
+On the RNG paper's 960-ToR, 3:1 setting we failed random links, ShuffleBoxes, trunks, shuffle panels and ToRs on the RNG, and aggregation switches, spines and pods on a fat tree, with routing rebuilt after each failure. Under the LP split, ShuffleBox and trunk failures raise the RNG's $r$ no more than as many random link failures do (within 0.2 percentage points of the change from the intact fabric), while aggregation and spine failures raise the tree's $r$ by 20.6--382.6 percentage points more than random failures at matched losses of about 10\% and 20\% of links. One unit hurts the RNG in a way $r$ hides. A failed shuffle panel cuts every fabric link of its room's 96 live ToRs and isolates 19.3\% of the live demand, against 4.9\% lost with a fat-tree pod and its servers. We infer that one panel failure could stop an AI job spread across rooms. Under the ECMP split the RNG is worse at every failure level, 20.25 with no failures against the tree's 13.19 with 30\% of links failed.
+
+\subsection{Collective completion under failures}
+
+\begin{table}[t]
+\caption{Worst slowdown after a failure, over three workloads, 4 instances or 3 trials, and 3 seeds, against the same fabric and routing without failures. In parentheses, the RNG with even spray against the per-rail Clos without failures. Every other column starts at the NIC bound, so the two readings agree there. Clos LP applies the LP split to the Clos, a bound for WCMP. A dash marks a role the fabric does not have.}
+\label{tab:failures}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Failure & Clos & Clos LP & Tree & RNG spray & RNG oracle \\
+\midrule
+None & 1.000 & 1.000 & 1.000 & 1.000 (2.821) & 1.000 \\
+One spine & 1.143 & 1.143 & 1.000 & -- & -- \\
+One aggregation & -- & -- & 1.067 & -- & -- \\
+One leaf or ToR, pxn1 & 2.000 & 2.000 & 2.000 & 1.390 (3.319) & 2.000 \\
+One leaf or ToR, pxn7 & 1.143 & 1.143 & 1.143 & 1.054 (2.882) & 1.143 \\
+One link & 1.333 & 1.032 & 1.067 & 1.006 (2.821) & 1.000 \\
+Random links, 1\% & 2.065 & 1.143 & 1.244 & 1.093 (3.017) & 1.000 \\
+Random links, 5\% & 4.414 & 1.333 & 1.504 & 1.301 (3.670) & 1.044 \\
+Random links, 10\% & 5.333 & 1.600 & 1.937 & 1.482 (4.179) & 1.110 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We compared collective completion times under failures at 4,096 GPUs on 64-port switches with rail attachment. The per-rail Clos has 8 planes of 16 leaves and 8 spines, 192 switches, with four parallel links between each leaf and spine, and runs ECMP. The all-rail tree, 320 switches with ECMP, is reported but not judged. The RNG is the 232-ToR design of \S\ref{sec:weighted} with even spray or oracle weights. We rebuild routing after each failure, as after a link-state protocol converges. We failed one switch of each role (4 instances), one link (4 instances), and 1\%, 5\% or 10\% of each fabric's own inter-switch links (3 nested trials), each with 3 seeds and the workload types of \S\ref{sec:weighted}. The ring and all-to-all use the same GPU flows across fabrics. The trees use within-rail leaf permutations and the RNG uses permutations within NIC-count classes. A failed leaf or ToR strands its NICs. The registered treatment, pxn1, moves a stranded NIC's bytes over NVLink to the next rail's NIC in the same server, and pxn7 spreads them over the server's other 7 NICs. On disconnected planes the peer also uses the backup rail when needed.
+
+We compute static completion time after routing converges. Each phase takes the busiest NIC's serialization time multiplied by $\max(1, r)$, where $r$ comes from the LP split, which oracle weights realize, or from the even split of ECMP and even spray. A max-min fluid model checks each value. The registered rule compares worst slowdowns per failure class (one switch, and 1\%, 5\% and 10\% of links) with a 1\% margin. Failure behaviour counts for the RNG only if it degrades more gracefully in every class and is never slower than the Clos afterward.
+
+\paragraph{Even spray degrades gracefully from a slow start} The even-spray RNG's slowdowns in the judged classes, 1.09--1.48, sit below the Clos's in every class, which the rule calls more graceful. But without failures it already takes 1.44--2.82 times the NIC bound, so after one switch or 1\% of links fail it is still slower than the Clos (3.32 and 3.02 against 2.00 and 2.07). Under the rule, failure behaviour is no argument for the RNG with even spray. After the run we found that most of its slowdown at 1--5\% is a new draw of Spraypoint's hash when the tables are rebuilt. On the intact graph, changing the hash seed alone moves the permutation's $r$ between 2.73 and 3.35.
+
+\paragraph{Oracle weights preserve collective throughput after random link loss} With oracle weights the RNG slows by 1.000, 1.044 and 1.110 at 1\%, 5\% and 10\% of links. The ring and all-to-all have LP $r$ of 0.68--0.72, about 30\% headroom, and stay at the NIC bound up to 10\%. The permutation, at $r$ 0.985, slows roughly as $1/(1-x)$ when a fraction $x$ of links fails. The rule calls the oracle mixed, because a failed switch that strands NICs ties at 2.000.
+
+\paragraph{Plain ECMP over parallel links makes the Clos fragile} One spine is one of 8 in its plane, so ECMP spreads its share over 7 and the plane slows by $8/7 = 1.143$. One link is one of 4 between a spine and a leaf, and the spine still sends that leaf its full share over the other 3, a slowdown of $4/3$. We trace the 2.07 at 1\% of links to a spine-leaf bundle left with 2 of its 4 links, and the 5.33 at 10\% to bundles left with 1. The LP split, a bound for WCMP, holds the Clos at 1.14--1.60, which matches the uplinks left at the leaf that lost the most. The tree joins each leaf to each aggregation switch by a single link, so we infer that ECMP drops a failed next hop and rebalances by itself (1.24--1.94).
+
+\paragraph{Rerouting stranded NICs raises the NIC bound} When a leaf or ToR fails, another NIC must send its bytes as well as its own. Relative to the intact NIC bound, the worst static time is 2.000 under pxn1 and $8/7$ under pxn7 for both trees and the oracle RNG. Even spray already overloads fabric links. Its worst times are 3.319 and 2.882 against the same bound. An RNG ToR strands 17--18 NICs and a Clos leaf 32, which changes how many servers a failure touches but not the completion time.
+
+\paragraph{Caveats} The judged Clos runs plain ECMP over parallel links, and the Clos LP column bounds what WCMP could recover. The RNG has 21\% more switches and 30\% more inter-switch links than the per-rail Clos (5,336 against 4,096), and its intact collective matrices leave spare capacity. The oracle solves a new LP after every failure, tens of seconds per state, and we did not model the interval with stale weights. We did not weight failures by how often they happen. If failures scale with switch count, the RNG fails more often than the Clos, and every RNG switch strands NICs while the Clos's 64 spines strand none. The Clos's worst random-link values lie in a tail (mean 1.65 and worst 2.07 at 1\%) that more samples could extend. The verdicts are the same with fluid values and with pxn7, except that the oracle's switch class turns in the Clos's favor with fluid values under pxn7 (1.206 against 1.857). We studied one size, 4,096 GPUs on 64 ports.
+
+Neither RNG mode met the registered rule across all failure classes. For random link loss, the largest difference arose between the reoptimized RNG and plain ECMP on the per-rail Clos.

@@ -2,49 +2,54 @@
 
 \subsection{rnglab}
 
-We wrote rnglab, a Python package, from the paper, its appendices and the talk~\cite{rng2026,rngtalk2026}. A \texttt{Topology} holds the switch graph as arcs with capacities. A \texttt{Routing} holds, per destination, each node's level, up to $h$ next hops, and the first-hop rule: spray to all neighbors for Spraypoint, or the next hop for shortest-path ECMP. An \texttt{Attachment} maps each GPU to its server, rail and switch. Generators build random regular graphs (our default), configuration-model graphs, and ShuffleBox graphs, which lay out rooms, panels and trunks and trace every fiber path. Where the paper leaves a Spraypoint choice open, we fixed a default before the first experiment and kept the alternatives as flags. A verifier recomputes every level and checks that each pointing graph is acyclic.
+We wrote rnglab, a Python package, from the RNG paper, its appendices and the talk~\cite{rng2026,rngtalk2026}. A \texttt{Topology} holds the switch graph as arcs with capacities. A \texttt{Routing} holds, per destination, each node's level, up to $h$ next hops and the first-hop rule. Spraypoint allows all neighbors on the first hop. Shortest-path ECMP uses only next hops. An \texttt{Attachment} maps each GPU to its server, rail and switch. Generators build random regular graphs (our default), configuration-model graphs and ShuffleBox graphs, and builders produce the all-rail tree and the per-rail Clos of \S\ref{sec:background}. Where the paper leaves a Spraypoint choice open, we fixed a default before the first experiment and kept the alternatives as flags. A verifier recomputes every level and checks that each pointing graph is acyclic.
 
 \subsection{LP and ECMP split}
 
-Let arcs $a$ have capacity $u_a$, one per link direction, and let $D_{st}$ be the ToR-level demand. For each destination $t$, Spraypoint's next hops form a directed acyclic graph $N_t$. The LP has a pointing flow $x^t_a$ on each arc of $N_t$ and a spray flow $y^{t}_{s,a}$ for each pair $(s,t)$ on each arc $a$ leaving $s$:
+Let arcs $a$ have capacity $u_a$, one per link direction, and let $D_{st}$ be the ToR-level demand. For each destination $t$, Spraypoint's next hops form a directed acyclic graph $N_t$. The LP has a pointing flow $x^t_a$ on each arc of $N_t$ and a spray flow $y^{t}_{s,a}$ for each pair $(s,t)$ on each arc $a$ leaving $s$. We solve
 \begin{align*}
 \max\ & \lambda \\
 \text{s.t.}\ & \textstyle\sum_{a \in \delta^+(s)} y^t_{s,a} = \lambda D_{st} \quad \forall (s,t),\\
 & \textstyle\sum_{a \in \delta^+(u) \cap N_t} x^t_a = \sum_{a \in \delta^-(u) \cap N_t} x^t_a + \sum_{s} y^t_{s,(s,u)} \quad \forall t,\ u \ne t,\\
 & \textstyle\sum_t \big( x^t_a + \sum_s y^t_{s,a} \big) \le u_a \quad \forall a,
 \end{align*}
-and $r = 1/\lambda$. Spraying happens only at the source. Traffic that later passes through $s$ follows $s$'s next hops. HiGHS~\cite{highs2018} solves the LP, with PDLP~\cite{pdlp2021,cupdlpc2023} at a tolerance of $10^{-5}$ for large instances, and we scale the returned flow until no arc exceeds its capacity.
+and $r = 1/\lambda$. All flows are nonnegative. The sets $\delta^+(u)$ and $\delta^-(u)$ contain the arcs leaving and entering $u$. Variables on absent arcs are zero. Spraying happens only at the source, and traffic that later passes through $s$ follows $s$'s next hops. HiGHS~\cite{highs2018} solves the LP, with primal-dual linear programming (PDLP)~\cite{pdlp2021,cupdlpc2023} at a tolerance of $10^{-5}$ for large instances, and we scale the returned flow until no arc exceeds its capacity. On the twelve LPs behind the 4,096-GPU design of \S\ref{sec:cost}, PDLP's $r$ agrees with an interior-point solve at $10^{-9}$ within $1.9\times10^{-7}$. A dual-feasible lower bound and the load of the LP's split applied hop by hop bracket the optimum in an interval at most $10^{-4}$ wide.
 
-The ECMP split fixes every share instead. A source sprays $1/\deg(s)$ of its demand on each link, and each node splits what it forwards evenly over the links to its next hops. Then $r_{\mathrm{ECMP}}$ is the largest arc utilization, never below the LP's $r$. The fat trees use the same code with up-down shortest paths.
+The ECMP split fixes every share instead. A source sprays $1/\deg(s)$ of its demand on each link, and each node splits what it forwards evenly over the links to its next hops. Then $r_{\mathrm{ECMP}}$ is the largest arc utilization, never below the LP's $r$. The trees and Clos planes use the same code with up-down shortest paths.
 
-\subsection{From GPU traffic to switch demand}
+\subsection{Traffic}
 
-Collectives are generated per GPU and mapped to switches through the \texttt{Attachment}. Pairs inside a server use NVLink and leave the demand. Pairs on one switch load NICs but not the fabric. The bytes are scaled so that the busiest NIC runs at line rate, so $r$ is the factor by which the fabric stretches a transfer beyond its NIC bound, and $r \le 1$ means the NICs set the time. We assume that traffic between servers leaves on the receiver's rail, as NCCL's PXN (PCI $\times$ NVLink) feature does. RNG NICs attach \emph{per rack}, all 8 NICs of a server on one ToR, or by \emph{rail}, NIC $i$ on switch $i$ of a group of 8.
+Collectives are generated per GPU and mapped to switches through the \texttt{Attachment}. Pairs inside a server use NVLink and leave the demand. Pairs on one switch load NICs but not the fabric. We scale demand so that the busiest NIC runs at line rate. For one phase the fluid time in units of the NIC bound is $\max(1,r)$. RNG NICs attach \emph{per rack}, all 8 NICs of a server on one ToR, or by \emph{rail}, NIC $i$ on switch $i$ of a group of 8.
 
-A design is 1:1 when some Spraypoint setting $(p, h)$ keeps $r \le 1 + 10^{-4}$ on 6 switch permutations (3 graph seeds times 2 permutations). In a switch permutation each ToR sends its full NIC capacity to one other ToR with the same NIC count.
+The workloads are synthetic collectives, not NCCL runs. A ring all-reduce has one channel per rail, and we model each ring edge as one connection per queue pair. It carries the bytes of all $2(N-1)$ steps for a ring of $N$ participants. A fluid model that couples the steps gives the same ring times, but NCCL's chunking, pipelining and overlap with computation are absent. MoE all-to-all runs over expert groups with uniform expert load in packet simulation, and the LP study adds Zipf skew. The packet simulations run one job on an otherwise idle fabric and exclude NVLink transfer time. Links run at 100~Gb/s, except in one sensitivity run at 400~Gb/s.
+
+The full-rate test uses switch permutations, in which each switch sends its full NIC capacity to one other switch with the same NIC count. We call a design \emph{sampled 1:1} when some Spraypoint setting $(p, h)$ keeps $r \le 1 + 10^{-4}$ on six random switch permutations, three graph seeds times two permutations. The tolerance allows for numerical error. Section~\ref{sec:cost} tests how far this sample reaches.
 
 \subsection{Packet simulation}
 
-We pinned uet-htsim at commit \texttt{65ea315}~\cite{uethtsim} and added, without changing upstream files, a \texttt{GraphSwitch} and a loader for arbitrary graphs. A packet that arrives from a host port may take any fabric link (Spraypoint) or a next hop (shortest path). A packet that arrives from a fabric port takes a next hop toward its destination switch. The switch hashes the flow id, the packet's entropy and a per-switch salt to pick a candidate, so the sender's entropy policy alone sets the transport mode. For \S\ref{sec:weighted} the switch can also read integer weights per destination, switch and link. With all weights equal to one it reproduced 74 earlier runs exactly, event counts included.
+We pinned uet-htsim at commit \texttt{65ea315}~\cite{uethtsim} and added, without changing upstream files, a \texttt{GraphSwitch} and a loader for arbitrary graphs. A packet that arrives from a host port may take any fabric link (Spraypoint) or a next hop (shortest path). A packet that arrives from a fabric port takes a next hop toward its destination switch. The switch hashes the flow id, the packet's entropy and a per-switch salt to pick a candidate link. The switch can also read integer weights per destination, switch and link (\S\ref{sec:weighted}). With all weights equal to one it reproduced 74 earlier runs exactly, event counts included. On a 32-ToR RNG and an 8-port fat tree, 42 validation runs had no forbidden link use, and under spray the RNG's busiest link was within $-0.7\%$ to $+1.1\%$ of the ECMP fluid value.
 
-On a 32-ToR RNG ($d=8$, $p=4$, $h=2$) and an 8-port fat tree, 42 validation runs had no forbidden link use, and every single-entropy connection kept one path. Under spray the RNG's busiest link was within $-0.7\%$ to $+1.1\%$ of the ECMP fluid value. Two of nine pre-set checks failed, neither a forwarding error. The fat tree's busiest link was $+3.3\%$ against a 3\% tolerance, because many links tie for the maximum. On the RNG with one entropy per connection, the link carrying the most flows ran at 86\% of capacity, because NSCC throttled those flows elsewhere.
-
-All runs use 100~Gb/s links, 4,096-byte MTU, 1~$\mu$s per hop, queues of one bandwidth-delay product (BDP) and NSCC. A queue that overflows trims the packet to a 64-byte header instead of dropping it. Trimming is optional in Ultra Ethernet~\cite{ue2025overview}, so a deployed fabric's switches may lack it, and \S\ref{sec:transport} notes the results it affects. \emph{Single-$N$} opens $N$ connections per GPU pair with one entropy each. We call each such UEC connection a QP, after the queue pair of RDMA over Converged Ethernet (RoCE) that it stands for. \emph{Flowlet} draws a new entropy after the sender idles for 10~$\mu$s. \emph{Oblivious} spray draws a new entropy per packet from 32,768 values, and \emph{REPS} works over 256. We report completion time $T$ over the NIC bound $\tnic$, the time the busiest NIC needs at line rate, and for long-lived permutations the inverse of the slowest GPU pair's rate. Values are means over seeds 1--3. Beside each run we compute the LP bound, the ECMP bound, and the max-min fluid time on the paths the run used. Table~\ref{tab:designs} lists the designs. Before each full run we committed its decision rule to an audit log.
+The baseline performance runs use a 4,096-byte maximum transmission unit, 1~$\mu$s per hop, queues of one bandwidth-delay product and NSCC. A queue that overflows trims the packet to a 64-byte header instead of dropping it. Trimming is optional in Ultra Ethernet~\cite{ue2025overview}. \emph{Single-$N$} opens $N$ connections per GPU pair with one entropy each, which model queue pairs in remote direct memory access over converged Ethernet (RoCE). \emph{Flowlet} draws a new entropy after the sender idles for 10~$\mu$s. \emph{Oblivious} spray draws a new entropy per packet from 32,768 values, and \emph{REPS} works over 256. We report completion time $T$ over the NIC bound $\tnic$, the time the busiest NIC needs at line rate, and for long-lived permutations the inverse of the slowest GPU pair's rate. Values are means over seeds 1--3. Beside each run we compute the LP bound, the ECMP bound and the max-min fluid time on the paths the run used. Table~\ref{tab:designs} lists the designs.
 
 \begin{table}[t]
-\caption{Designs in \S\ref{sec:collectives}--\S\ref{sec:weighted}, 8 GPUs per server. Figure~\ref{fig:collectives} shows the second \S\ref{sec:collectives} design.}
+\caption{Designs in \S\ref{sec:capacity} and \S\ref{sec:failures}, 8 GPUs per server. Tree is the all-rail tree. The last row's RNG uses $p=46$ except in one check at $p=4$.}
 \label{tab:designs}
 \footnotesize
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}llllll@{}}
 \toprule
-Use & GPUs, ports & Rail fat tree & RNG ToRs & NICs/ToR & $d$, $p$, $h$ \\
+Use & GPUs, ports & Tree (tiers) & RNG ToRs & NICs/ToR & $d$, $p$, $h$ \\
 \midrule
-\S\ref{sec:collectives} & 1,024, 64 & 48, 2 tiers & 64 & 16 & 48, 1, 2 \\
-\S\ref{sec:collectives} & 4,096, 64 & 320, 3 tiers & 256 & 16 & 48, 4, 2 \\
-\S\ref{sec:collectives} & 4,096, 128 & 96, 2 tiers & 128 & 32 & 96, 1, 2 \\
-\S\ref{sec:transport} dense & 1,024, 64 & 48, 2 tiers & 64 & 16 & 48, 1, 2 \\
-\S\ref{sec:transport} sparse & 1,024, 32 & 160, 3 tiers & 128 & 8 & 24, 4, 2 \\
-\S\ref{sec:weighted} & 4,096, 64 & 320, 3 tiers & 232 & 17--18 & 46, 46, 4 \\
+\S\ref{sec:collectives} & 1,024, 64 & 48 (2) & 64 & 16 & 48, 1, 2 \\
+\S\ref{sec:collectives} & 4,096, 64 & 320 (3) & 256 & 16 & 48, 4, 2 \\
+\S\ref{sec:collectives} & 4,096, 128 & 96 (2) & 128 & 32 & 96, 1, 2 \\
+\S\ref{sec:transport} dense & 1,024, 64 & 48 (2) & 64 & 16 & 48, 1, 2 \\
+\S\ref{sec:transport} sparse & 1,024, 32 & 160 (3) & 128 & 8 & 24, 4, 2 \\
+\S\ref{sec:weighted}, \S\ref{sec:failures} & 4,096, 64 & 320 (3) & 232 & 17--18 & 46, 46, 4 \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\subsection{Pre-registered rules}
+
+Each experiment that judges a hypothesis committed its decision rule to an audit log before its full run, with a prediction where we had one. We report the rule's verdict as registered and give interpretations separately. Appendix~\ref{app:rules} lists each rule, its commit and every change made after seeing data.

@@ -1,0 +1,71 @@
+\section{Pre-registered rules and changes after seeing data}\label{app:rules}
+
+The audit logs distinguish rules fixed before the full run from choices made after a pilot or diagnostic run. Table~\ref{tab:rules} gives the commit, the verdict the rule returned and the changes relevant to the reported results. The audit logs in the repository record each change with its time and commit.
+
+\begin{table}[!ht]
+\centering
+\caption{Pre-registered rules per unit. A commit is the one that held the rule before the full run.}
+\label{tab:rules}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.25cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{7.75cm}@{}}
+\toprule
+Unit, section & Rule, commit & Verdict & Changes after seeing data \\
+\midrule
+Reproduction, \S\ref{sec:repro} & Tolerances per figure & 107 of 113 criteria pass & We changed the ECMP check after a worst value of 12.2 and set the entry-count range after one measurement. A reduced-scale matching of 3.14 informed the $\pm 0.2$ tolerance. A diagnostic run informed the $\pm 0.15$ tolerance and 24-ToR pods at paper scale. We chose the Figure~11 $h$-panel shape after losing $h=16$ and the ShuffleBox wiring after measuring two options. \\
+Failure units, \S\ref{sec:failures} & b412570, 1b06c66, 69ef7b0, 461995b & The RNG curve matches the talk. The fat-tree mean differs. H5 fails on $r$ and holds on isolated demand & The normalization rule was recorded at the same time as an exploratory run showing clique flipping under it. Failure samples went from 8 to 5 for time. A tie-handling bug was fixed after the run, with the same result. A same-pod cut was added to one bound after a first run. Failures of 2\% were dropped for time. Expansion tolerances were set after a seed-1 LP probe, and the ShuffleBox wiring was chosen after testing four combinations. \\
+Cost search, \S\ref{sec:cost} & Savings below 45\%, 55b1f9e & H2 holds, 27.5\% $<$ 45\%, but the bound meant it could not fail & The run for RNG Figure~14's 131,072-server point was stopped twice for the LP budget and rerun with the 32-port points only. \\
+Collectives, \S\ref{sec:collectives} & 5\% crossing margins and disjoint seed ranges, b9b05b3 & Holds in 19 of 126 cases under the LP, all ties at the NIC bound. No crossings under ECMP & Shuffled placement was added, and the filled-fabric check and the case aggregation changed, after the 1,024-GPU pilot. The tree's LP check went from a relative to an absolute $10^{-4}$. Tree LPs were solved on a sample and certified elsewhere by matching bounds. \\
+Simulator validation, \S\ref{sec:method} & Nine checks, 4b7f28a & 7 of 9 pass, no forwarding error & Two measurement bugs were fixed after the first run, with the tolerances unchanged. \\
+Transport, \S\ref{sec:transport} & Single-QP ratio at least 1.25, ea6feed & Rejected, narrowly & The all-to-all shrank from 32 to 16~MB per GPU after two probes. A clause on the tree's own single-path loss was replaced by a direct RNG-to-tree comparison when the rule was registered. \\
+Weighted splitting, \S\ref{sec:weighted} & 9b522b2 & Weights needed & The 16-QP all-to-all restarted with fewer concurrent runs after running out of memory, with the rule and settings unchanged. \\
+Smallest $p$, \S\ref{sec:weighted} & 02ba956 & Weights needed at both tested $p$ values & None. \\
+Review checks, \S\ref{sec:cost} & 1964cdd & Per-rail Clos, bound, search and LP quality checks pass. Adversarial permutations exceed capacity & The unit itself followed an external review of an earlier draft, which pointed out that our packet-level collectives stay within rails. The size scans at 16,384 GPUs were added after registration. \\
+Tier crossover, \S\ref{sec:cost} & 1807c85 & Crossover in (16,384, 20,480] GPUs at 64 ports and (65,536, 81,920] at 128 & The proved-loss criterion was corrected before any two-tier check ran. A second and a third run were registered before their results (81058d9, 281f297). One run's result file was rebuilt from its log after a session limit cut it. One LP exceeded the budget, which left two points model-only. \\
+Switch-local weights and sensitivity, \S\ref{sec:weighted} & 83dcf7f & Neither local rule closes the gap. The earlier verdict holds in all five variants. Mode order flips in two & The permutation runs of the sensitivity part were cut to 400~Gb/s only, after the first switch-local results. \\
+Failures, \S\ref{sec:failures} & 70b27af & Even spray degrades more gracefully but is slower after a switch or 1\% failure. Oracle verdict mixed & The hash redraw behind the even-spray slowdowns was found after the run. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Reproduction details}\label{app:repro}
+
+Table~\ref{tab:reprofull} gives the numerical comparisons summarized in Table~\ref{tab:repro}.
+
+\begin{table}[!ht]
+\centering
+\caption{RNG paper versus rnglab. Paper values are read from RNG figures unless marked ``text''. Ours are seed means. A crossing is the active fraction $f$ of ToRs above which the RNG is lighter than the fat tree. The talk rows are matchings $r$ with 30\% of links failed. The 960-ToR matchings row uses a fat-tree pod size chosen after a diagnostic run.}
+\label{tab:reprofull}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{4.6cm}lll@{}}
+\toprule
+RNG & Metric & Paper & Ours & Result \\
+\midrule
+Fig.~7 & $p=2$, within 1/2/3/4 hops & .00/.06/.19/1.0 & .001/.064/.192/1.0 & yes \\
+Fig.~7 & $p=16$, within 3 hops & 0.925 & 0.938 & no \\
+Fig.~11 & default point, LP $r$ & 3.25 (text) & 3.274 & yes \\
+Fig.~11 & model $d$/$p$/$h$, max error & --- & .004/.008/.014 & yes \\
+Fig.~11 & LP $n$/$d$/$p$/$h$, max dev. & --- & .093/.070/.056/.100 & part \\
+Fig.~12 & Spraypoint cut, median & 58.6 & 59 & yes \\
+Fig.~12 & 8-shortest, quartiles & 4.4/4.9/5.5 & 4/5/5 & yes \\
+Fig.~12 & 64-shortest, quartiles & 33.0/34.4/35.9 & 16/17/18.7 & no \\
+App.~F.3 & cells $\ge$ target $-0.05$ / within $\pm 0.05$ & 12 cells & 12 / 4 & part \\
+\S3 & 8-shortest entries, $n$=10K & $\approx$320K (text) & 315,712 & yes \\
+Fig.~13 & clique/hubs cross, 192 ToRs & 0.171/0.123 & 0.351/0.205 & dir. \\
+Fig.~13 & matchings cross, 192 ToRs & $\approx$0.39 & none & no \\
+Fig.~13 & matchings cross, 960 ToRs & $\approx$0.39 & 0.343 & dir. \\
+Fig.~14 & 30 bars, max error & --- & 0.13 points & yes \\
+Talk & 30\% failed, RNG & 1.06 & 1.067 & yes \\
+Talk & 30\% failed, fat tree & 1.15 & 1.06 & no \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What matches} Path lengths at $p=2$ match to the precision of the reading. The closed-form model matches RNG Figure~11's $d$, $p$ and $h$ panels within 0.014. The $n$ panel matches the paper's footnote approximation (0.008) better than the RNG \S7.3 model (0.136), so we infer that it plots the footnote formula. Our LP curves run 0.05 below the read values on average, and one $h$ point misses its tolerance by 0.0001. RNG Appendix~F.3 tabulates a min-cut bound, so we required each cell's median to reach the table value minus 0.05. All 12 cells do, but only 4 lie within $\pm 0.05$, and 8 lie higher by up to 0.42.
+
+\paragraph{Where the reproduction diverges} At $p=16$, ShuffleBox and configuration-model graphs, which lose some links to merged parallel paths, give 0.9253 and 0.9256. We chose the ShuffleBox wiring after measuring two options, so that match is not independent evidence. For RNG Figure~12's 64-shortest paths, Yen's algorithm concentrates the first hops on about 17 neighbors. A uniform tie rule gives 35 but breaks the 8-shortest curve, and we found no rule that fits both. At 192 ToRs the matchings never cross, and clique and hubs keep the paper's direction but cross about twice as late. The NANOG talk shows the RNG degrading more gently than the fat tree under random link failures~\cite{rngtalk2026}. Our RNG curve matches the slide, but our fat-tree mean stays below it at large failure fractions. Two definitions of the slide's ``ideal'' tied under our pre-set selection rule, and under the other definition the direction matches. The worst pod's remaining uplinks set the tree's $r$ in all 164 states, so pod size also moves its curve.
+
+\paragraph{The paper's 1:1 points under the LP} With 32-port switches, RNG Figure~14's 2,048-server point passes the sampled LP test and keeps its 20\% saving. The 4,096-server point is not 1:1 under any routing we tried ($r$ = 1.036--1.143), and the smallest sampled 1:1 RNG there saves 16.4\% with $h=4$ or 11.9\% with the paper's $h=2$. At 8,192 servers the published size, rounded to 1,172 switches to give even total degree, passes only at $h=4$, $p=8$ (8.4\% saving). At $h=2$ a larger sampled design saves 2.8\%. These points lie at or beyond the edge of the range where the paper checked the model by LP, and the observed LP-to-model discrepancy ranges from $-1\%$ to $+12\%$ when the 8,192-server $p=d$ case is excluded. The RNG \S7.4 rule of taking the largest $p$ is the worst choice at 8,192 servers ($r$ up to 1.75 at $p=d=25$, against a mean of 1.02 at $p=8$, $h=2$). We infer that with $p=d$ each WP0 node takes all its other neighbors into WP1, which leaves sources adjacent to the destination few paths.
