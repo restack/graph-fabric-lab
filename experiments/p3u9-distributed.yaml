@@ -1,0 +1,33 @@
+# P3-U9 Part A: spray weights each switch computes from the topology alone, on P3-U5's cheapest 1:1
+# RNG (64-port switches, 4,096 GPUs, rail placement: 232 ToRs, d=46, Spraypoint p=46 h=4), P3-U5's
+# workloads, seeds and transport (src/rnglab/experiments/htsim_weighted.py, src/rnglab/local_weights.py).
+# shortest sprays only over the neighbours with the shortest Spraypoint distance to the destination;
+# hose fills the shortest levels first up to 1 / NIC capacity of the pair's demand per source link.
+# P3-U5's oblivious, REPS, oracle and agnostic runs and its tree runs are read from
+# results/p3u5-weighted, not rerun. Mode equal (base 1, every row written) reruns two P3-U5 oblivious
+# runs to show that all-equal weights reproduce them. Rules and schemes were fixed in .audit/p3u9.tsv
+# before this run; scripts/gate_units/p3u9.py applies them. Needs third_party/uet-htsim/build.sh.
+# About 1 h on 8 workers; a rerun resumes from the checkpoint directory.
+#   uv run rnglab run experiments/p3u9-distributed.yaml
+experiment: p3u9-distributed
+kind: htsim_weighted
+seeds: [1, 2, 3]
+workers: 8
+lp_workers: 8
+heavy_workers: 1
+checkpoint: results/p3u9-checkpoint
+sim: {end_us: 100000}  # UEC NSCC, 100 Gbps links (one NIC), MTU 4096, 1 us hops (htsim_graph defaults)
+lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1, time_limit: 3600}
+design: {gpus: 4096, ports: 64, placement: rail, tors: 232, p: 46, h: 4}
+workloads:
+  ring: {kind: ring, size: 100.0e+6}  # P3-U4's: 25 MB per ring edge
+  all_to_all: {kind: all_to_all, servers_per_group: 8, size: 16.0e+6}  # P3-U4's: 2 MB per pair, dispatch + combine
+  permutation: {kind: permutation, end_us: 2000, window_us: [1000, 2000]}  # P3-U1's matrix 0, long-lived
+weightings:
+  shortest: {kind: distance, base: 0.0}
+  hose: {kind: hose}
+  equal: {kind: distance, base: 1.0, every_row: true}
+modes:
+  shortest: {lb: oblivious, paths: 32768, weights: shortest, fabrics: [rng]}
+  hose: {lb: oblivious, paths: 32768, weights: hose, fabrics: [rng]}
+  equal: {lb: oblivious, paths: 32768, weights: equal, fabrics: [rng], workloads: [ring, permutation], seeds: [1]}

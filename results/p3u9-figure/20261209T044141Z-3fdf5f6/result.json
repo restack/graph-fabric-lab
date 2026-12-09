@@ -1,0 +1,51 @@
+{
+  "experiment": "p3u9-figure",
+  "kind": "htsim_weighted_figure",
+  "run": "20261209T044141Z-3fdf5f6",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "git": {
+    "commit": "3fdf5f626310117a13e67265f38bea5bf2e673aa",
+    "dirty": false
+  },
+  "started_utc": "2026-12-09T04:41:41+00:00",
+  "elapsed_s": 0.372,
+  "environment": {
+    "python": "3.13.9",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "networkx": "3.7"
+  },
+  "config": {
+    "experiment": "p3u9-figure",
+    "kind": "htsim_weighted_figure",
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "source": "p3u9-distributed",
+    "modes": [
+      "shortest",
+      "hose"
+    ],
+    "include": {
+      "experiment": "p3u5-weighted",
+      "modes": [
+        "oblivious",
+        "reps",
+        "oracle",
+        "agnostic"
+      ]
+    },
+    "figure": "phase3/figures/p3u9-completion.svg"
+  },
+  "result": {
+    "source_run": "results/p3u9-distributed/20261209T024450Z-b7d7dee",
+    "figure": "phase3/figures/p3u9-completion.svg",
+    "include_run": "results/p3u5-weighted/20261208T130616Z-dcb2f25"
+  }
+}

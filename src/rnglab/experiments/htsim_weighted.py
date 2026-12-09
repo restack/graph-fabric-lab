@@ -18,6 +18,13 @@ Weights (oversub.lp_split, written by htsim_export.write_weights):
              combine repeats it), so one LP serves the run; the run fails otherwise.
   agnostic   one LP per graph seed for the uniform all-to-all: every switch sends its NIC capacity
              to all others in proportion to theirs, the average of all switch permutations.
+  <name>     a `weightings` entry, computed per graph seed from the topology alone
+             (local_weights.split): {kind: distance, base: b} or {kind: hose}; `every_row: true`
+             writes even rows too (P3-U9).
+
+`variants` (P3-U9; default one variant, base) runs every job again per variant: `extra` adds
+htsim_graph flags (-linkspeed_gbps, -q_bdp), `size_scale` multiplies the workloads' message size
+and `workloads` limits the variant to those workloads. A mode's `seeds` limits it to those seeds.
 
 `modes` are P3-U4's plus `weights: oracle | agnostic` and `fabrics`. Stage 1 solves the LPs (in
 `lp_workers` processes): per job the LP, ECMP and weighted-split fluid r of each phase, with their
@@ -47,7 +54,7 @@ from pathlib import Path
 
 import numpy as np
 
-from rnglab import aifabric, attachment, oversub, shortest
+from rnglab import aifabric, attachment, local_weights, oversub, shortest
 from rnglab import htsim_collectives as hc
 from rnglab import htsim_export as hx
 from rnglab.experiments import htsim_transport as ht
@@ -57,6 +64,7 @@ from rnglab.spraypoint import SpraypointConfig, build
 from rnglab.traffic import GpuTraffic, Traffic
 
 FABRICS = ("rng", "fat_tree")
+LP_WEIGHTS = ("oracle", "agnostic")
 PERM_SEED = 1  # nonblocking_search.SWITCH_PERMUTATION: traffic seed (seed, 1) is P3-U1's matrix 0
 
 
@@ -68,44 +76,55 @@ def run(config: dict, log) -> dict:
     context = multiprocessing.get_context("spawn")
     t0 = time.perf_counter()
 
+    modes, variants = config["modes"], config.get("variants", {"base": {}})
+    jobs = [{"fabric": f, "workload": w, "mode": m, "variant": v, "seed": s} for v, var in variants.items()
+            for f in FABRICS for w in config["workloads"] for m in modes for s in config["seeds"]
+            if f in modes[m].get("fabrics", FABRICS) and w in modes[m].get("workloads", [w])
+            and s in modes[m].get("seeds", [s]) and w in var.get("workloads", [w])]
+    seeds = sorted({j["seed"] for j in jobs})
     with ProcessPoolExecutor(config.get("lp_workers", 1), mp_context=context) as pool:
-        agnostic = dict(zip(config["seeds"], pool.map(_agnostic, [config] * len(config["seeds"]), config["seeds"],
-                                                      [str(checkpoint)] * len(config["seeds"]))))
+        agnostic = {}
+        if "agnostic" in _weightings(config):
+            agnostic = dict(zip(seeds, pool.map(_agnostic, [config] * len(seeds), seeds, [str(checkpoint)] * len(seeds))))
         for seed, a in agnostic.items():
             log.info("agnostic LP seed %d: uniform all-to-all r %.4f (%s), %d spray pairs, %.0f s%s", seed, a["r"],
                      a["status"], a["spray_pairs"], a["lp_s"], " (checkpoint)" if a["from_checkpoint"] else "")
-        keys = [(f, w, s) for f in FABRICS for w in config["workloads"] for s in config["seeds"]]
-        statics = dict(zip(keys, pool.map(_static, [config] * len(keys), *zip(*keys), [str(checkpoint)] * len(keys))))
-    for (f, w, s), st in statics.items():
+        names = [(n, s) for n in sorted(_weightings(config) - set(LP_WEIGHTS)) for s in seeds]
+        local = dict(zip(names, pool.map(_local, [config] * len(names), *zip(*names), [str(checkpoint)] * len(names))))
+        for (name, seed), a in local.items():
+            log.info("%s weights seed %d: %s, %d spray and %d point rows%s", name, seed, a["spec"],
+                     a["weight_rows"]["spray"], a["weight_rows"]["point"], " (checkpoint)" if a["from_checkpoint"] else "")
+        keys = sorted({(j["fabric"], j["workload"], j["seed"], _scale(config, j)) for j in jobs})
+        f, w, s, scale = zip(*keys) if keys else ((),) * 4
+        statics = dict(zip(keys, pool.map(_static, [config] * len(keys), f, w, s, [str(checkpoint)] * len(keys), scale)))
+    for (f, w, s, scale), st in statics.items():
         p = st["phases"][0]
-        log.info("static %s %s seed %d: LP r %.4f (%s), ECMP r %.4f, oracle split r %.4f, agnostic split r %s, "
-                 "%d pairs%s", f, w, s, p["lp_r"], p["lp_status"], p["ecmp_r"], p["split_r"]["oracle"],
-                 _fmt(p["split_r"].get("agnostic")), p["pairs"], " (checkpoint)" if st["from_checkpoint"] else "")
-
-    modes = config["modes"]
-    jobs = [{"fabric": f, "workload": w, "mode": m, "seed": s} for f in FABRICS for w in config["workloads"]
-            for m in modes for s in config["seeds"]
-            if f in modes[m].get("fabrics", FABRICS) and w in modes[m].get("workloads", [w])]
+        log.info("static %s %s x%g seed %d: LP r %.4f (%s), ECMP r %.4f, split r %s, %d pairs%s", f, w, scale, s,
+                 p["lp_r"], p["lp_status"], p["ecmp_r"], {k: round(v, 4) for k, v in p["split_r"].items()},
+                 p["pairs"], " (checkpoint)" if st["from_checkpoint"] else "")
     log.info("%d htsim jobs in %d workers (%d heavy at most), htsim %s, checkpoint %s", len(jobs),
              config.get("workers", 1), config.get("heavy_workers", 1), ht._commit(), checkpoint)
     records = []
     for r in _schedule(config, jobs, statics, str(checkpoint), context):
         records.append(r)
         c = r["completion"]
-        log.info("[%d/%d %.0f s] %s %s %s seed %d%s: T/t_nic %.3f (lp %.2f ecmp %.2f split %.2f fluid %.2f), "
+        log.info("[%d/%d %.0f s] %s %s %s %s seed %d%s: T/t_nic %.3f (lp %.2f ecmp %.2f split %.2f fluid %.2f), "
                  "LP link gap %.3f, slowest %.3f, illegal %d multipath %d, %d conns, %.1f M events in %.0f s",
-                 len(records), len(jobs), time.perf_counter() - t0, r["fabric"], r["workload"], r["mode"], r["seed"],
+                 len(records), len(jobs), time.perf_counter() - t0, r["variant"], r["fabric"], r["workload"], r["mode"],
+                 r["seed"],
                  " (checkpoint)" if r["from_checkpoint"] else "", c["t_over_nic"], c["lp_over_nic"],
                  c["ecmp_over_nic"], c["split_over_nic"], c["fluid_over_nic"], r["lp_gap"]["l1"], r["slowest"]["sim"],
                  r["forwarding"]["illegal"], r["forwarding"]["multipath"], r["connections"], r["sim"]["events"] / 1e6,
                  r["sim"]["wall_s"])
-    order = {k: list(config[k]) for k in ("workloads", "modes")}
-    records.sort(key=lambda r: (FABRICS.index(r["fabric"]), order["workloads"].index(r["workload"]),
-                                order["modes"].index(r["mode"]), r["seed"]))
+    order = {k: list(config[k]) for k in ("workloads", "modes")} | {"variants": list(variants)}
+    records.sort(key=lambda r: (order["variants"].index(r["variant"]), FABRICS.index(r["fabric"]),
+                                order["workloads"].index(r["workload"]), order["modes"].index(r["mode"]), r["seed"]))
     return {"htsim_commit": ht._commit(), "agnostic": agnostic,
-            "statics": [{"fabric": f, "workload": w, "seed": s} | {k: v for k, v in st.items() if not k.endswith("link")}
-                        for (f, w, s), st in statics.items()],
-            "records": records, "summary": ht.summarize([r | {"design": "main"} for r in records])}
+            "local": [{"name": n} | a for (n, _), a in local.items()],
+            "statics": [{"fabric": f, "workload": w, "seed": s, "size_scale": scale}
+                        | {k: v for k, v in st.items() if not k.endswith("link")}
+                        for (f, w, s, scale), st in statics.items()],
+            "records": records, "summary": ht.summarize([r | {"design": r["variant"]} for r in records])}
 
 
 def _schedule(config, jobs, statics, checkpoint, context):
@@ -121,7 +140,7 @@ def _schedule(config, jobs, statics, checkpoint, context):
                 if pick is None:
                     break
                 pending.remove(pick)
-                static = statics[pick["fabric"], pick["workload"], pick["seed"]]
+                static = statics[pick["fabric"], pick["workload"], pick["seed"], _scale(config, pick)]
                 running[pool.submit(_job, config, pick, static, checkpoint)] = pick
             done, _ = wait(running, return_when=FIRST_COMPLETED)
             for future in done:
@@ -136,7 +155,22 @@ def _heavy(config: dict, job: dict) -> bool:
 
 def _weight(config: dict, job: dict):
     kind = config["workloads"][job["workload"]]["kind"]
-    return (_heavy(config, job), kind == "all_to_all", kind == "ring", job["fabric"] == "rng")
+    return (_heavy(config, job), _scale(config, job), kind == "all_to_all", kind == "ring", job["fabric"] == "rng")
+
+
+def _scale(config: dict, job: dict) -> float:
+    return float(config.get("variants", {"base": {}})[job["variant"]].get("size_scale", 1.0))
+
+
+def _spec(config: dict, workload: str, scale: float) -> dict:
+    spec = dict(config["workloads"][workload])
+    if scale != 1.0:
+        spec["size"] = spec["size"] * scale
+    return spec
+
+
+def _weightings(config: dict) -> set:
+    return {m["weights"] for m in config["modes"].values() if m.get("weights")}
 
 
 @cache
@@ -208,9 +242,26 @@ def _agnostic(config: dict, seed: int, checkpoint: str) -> dict:
     return record | {"from_checkpoint": False}
 
 
-def _static(config: dict, fabric: str, workload: str, seed: int, checkpoint: str) -> dict:
+def _local(config: dict, name: str, seed: int, checkpoint: str) -> dict:
     design = json.dumps(config["design"], sort_keys=True)
-    spec = config["workloads"][workload]
+    spec = config["weightings"][name]
+    path = Path(checkpoint) / "static" / f"{name}-{seed}-{_digest(design, spec)}"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.with_suffix(".json").exists():
+        return json.loads(path.with_suffix(".json").read_text()) | {"from_checkpoint": True}
+    topo, _, routing = _fabric(design, "rng", seed)
+    split = local_weights.split(topo, routing, spec)
+    np.savez_compressed(path.with_suffix(".npz"), spray=split.spray, point=split.point)
+    rows = hx.write_weights(path.with_suffix(".weights"), topo, routing, split, every_row=spec.get("every_row", False))
+    record = {"seed": seed, "spec": spec, "weight_rows": rows, "weights": str(path.with_suffix(".weights")),
+              "npz": str(path.with_suffix(".npz"))}
+    _write_json(path.with_suffix(".json"), record)
+    return record | {"from_checkpoint": False}
+
+
+def _static(config: dict, fabric: str, workload: str, seed: int, checkpoint: str, scale: float = 1.0) -> dict:
+    design = json.dumps(config["design"], sort_keys=True)
+    spec = _spec(config, workload, scale)
     path = Path(checkpoint) / "static" / f"{fabric}-{workload}-{seed}-{_digest(design, config['lp'], spec)}"
     if path.with_suffix(".json").exists():
         return json.loads(path.with_suffix(".json").read_text()) | {"from_checkpoint": True}
@@ -226,13 +277,18 @@ def _static(config: dict, fabric: str, workload: str, seed: int, checkpoint: str
     split_r = {"oracle": oversub.split_load(topo, routing, demands[0], split).r}
     record = {"weights": {}}
     if fabric == "rng":
-        agnostic = np.load(Path(checkpoint) / "static" / f"agnostic-{seed}-{_digest(design, config['lp'])}.npz")
-        split_r["agnostic"] = oversub.split_load(
-            topo, routing, demands[0], oversub.Split(agnostic["spray"], agnostic["point"], {})).r
         hx.write_weights(path.with_suffix(".weights"), topo, routing, split)
-        record["weights"] = {"oracle": str(path.with_suffix(".weights")),
-                             "agnostic": str(Path(checkpoint) / "static" / f"agnostic-{seed}-"
-                                             f"{_digest(design, config['lp'])}.weights")}
+        record["weights"]["oracle"] = str(path.with_suffix(".weights"))
+        stored = {}
+        if "agnostic" in _weightings(config):
+            stored["agnostic"] = Path(checkpoint) / "static" / f"agnostic-{seed}-{_digest(design, config['lp'])}"
+        for name in sorted(_weightings(config) - set(LP_WEIGHTS)):
+            stored[name] = Path(checkpoint) / "static" / f"{name}-{seed}-{_digest(design, config['weightings'][name])}"
+        for name, base in stored.items():
+            saved = np.load(base.with_suffix(".npz"))
+            split_r[name] = oversub.split_load(topo, routing, demands[0],
+                                               oversub.Split(saved["spray"], saved["point"], {})).r
+            record["weights"][name] = str(base.with_suffix(".weights"))
     scale = demands[0].meta["peak_nic_bytes"]
     phase = {"lp_r": result.r, "lp_status": result.status, "ecmp_r": ecmp.r, "split_r": split_r,
              "peak_nic_bytes": scale, "pairs": int(demands[0].src.size), "lp_s": lp_s,
@@ -255,14 +311,16 @@ def _same_matrix(a: Traffic, b: Traffic) -> bool:
 
 def _job(config: dict, job: dict, static: dict, checkpoint: str) -> dict:
     design = json.dumps(config["design"], sort_keys=True)
-    workload, mode, sim = config["workloads"][job["workload"]], config["modes"][job["mode"]], config["sim"]
+    mode, sim = config["modes"][job["mode"]], config["sim"]
+    variant = config.get("variants", {"base": {}})[job["variant"]]
+    workload = _spec(config, job["workload"], _scale(config, job))
     topo, att, routing = _fabric(design, job["fabric"], job["seed"])
     hosts = hx.Hosts(switch=att.switch, speed=np.full(att.gpus, att.nic_capacity))
     phases, schedule = _workload(att, topo.n, workload, mode.get("connections", 1), job["seed"])
     end_us = workload.get("end_us", sim["end_us"])
     args = {"transport": mode.get("transport", "uec"), "lb": mode["lb"], "paths": mode.get("paths", 256),
             "end_us": end_us, "window_us": tuple(workload.get("window_us", (0, end_us))), "seed": job["seed"],
-            "extra": tuple(sim.get("extra", [])) + tuple(mode.get("extra", []))}
+            "extra": tuple(sim.get("extra", [])) + tuple(mode.get("extra", [])) + tuple(map(str, variant.get("extra", [])))}
     weights = Path(static["weights"][mode["weights"]]) if mode.get("weights") else None
 
     with tempfile.TemporaryDirectory(prefix="p3u5-") as tmp:
@@ -366,7 +424,7 @@ def _code_digest() -> str:
 
 def _digest(*parts) -> str:
     h = hashlib.sha256(json.dumps(parts, sort_keys=True, default=str).encode())
-    for module in (oversub, hx):
+    for module in (oversub, hx, local_weights):
         h.update(Path(module.__file__).read_bytes())
     return h.hexdigest()[:16]
 
@@ -375,7 +433,3 @@ def _write_json(path: Path, record: dict) -> None:
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(record, default=ht._to_json))
     tmp.rename(path)
-
-
-def _fmt(value) -> str:
-    return "none" if value is None else f"{value:.4f}"

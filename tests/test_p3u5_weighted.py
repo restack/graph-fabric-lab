@@ -49,7 +49,8 @@ def test_uniform_all_to_all_sends_and_receives_each_switchs_capacity():
 
 
 def test_oracle_static_writes_weights_that_carry_the_lp(tmp_path):
-    config = {"design": json.loads(DESIGN), "lp": {}, "workloads": {"ring": {"kind": "ring", "size": 1.0e6}}}
+    config = {"design": json.loads(DESIGN), "lp": {}, "workloads": {"ring": {"kind": "ring", "size": 1.0e6}},
+              "modes": {m: {"lb": "oblivious", "weights": m} for m in ("oracle", "agnostic")}}
     hw._agnostic(config, 1, str(tmp_path))
     static = hw._static(config, "rng", "ring", 1, str(tmp_path))
     phase = static["phases"][0]
@@ -107,7 +108,8 @@ def test_a_weighted_run_records_the_split_and_lp_references(tmp_path):
               "modes": {"oracle": {"lb": "oblivious", "paths": 256, "weights": "oracle"}}}
     hw._agnostic(config, 1, str(tmp_path))
     static = hw._static(config, "rng", "permutation", 1, str(tmp_path))
-    r = hw._job(config, {"fabric": "rng", "workload": "permutation", "mode": "oracle", "seed": 1}, static, str(tmp_path))
+    job = {"fabric": "rng", "workload": "permutation", "mode": "oracle", "variant": "base", "seed": 1}
+    r = hw._job(config, job, static, str(tmp_path))
     assert r["forwarding"]["illegal"] == 0 and r["weights"] == "oracle"
     assert r["completion"]["split_over_nic"] == pytest.approx(max(1.0, static["phases"][0]["lp_r"]), rel=1e-5)
     assert r["lp_gap"]["l1"] < 0.1

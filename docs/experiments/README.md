@@ -43,6 +43,10 @@
 | `p3u8-figure` | Phase 3 P3-U8 | 없음 | - | - | 0.1초 | [p3u8-figure.md](p3u8-figure.md) |
 | `p3u8-finish` | Phase 3 P3-U8 | (p3u8-crossover.md)와 같다 | random regular, rail-optimized fat-tree | - | 3분 20초 | [p3u8-finish.md](p3u8-finish.md) |
 | `p3u8-large` | Phase 3 P3-U8 | (p3u8-crossover.md)와 같다 | random regular, rail-optimized fat-tree | - | 1시간 47분 | [p3u8-large.md](p3u8-large.md) |
+| `p3u9-distributed` | Phase 3 P3-U9 | 없음 | - | ToR 232 | 1시간 9분 | [p3u9-distributed.md](p3u9-distributed.md) |
+| `p3u9-figure` | Phase 3 P3-U9 | 없음 | - | - | 0.4초 | [p3u9-figure.md](p3u9-figure.md) |
+| `p3u9-sensitivity-figure` | Phase 3 P3-U9 | 없음 | - | - | 0.2초 | [p3u9-sensitivity-figure.md](p3u9-sensitivity-figure.md) |
+| `p3u9-sensitivity` | Phase 3 P3-U9 | 없음 | - | ToR 232 | 2시간 48분 | [p3u9-sensitivity.md](p3u9-sensitivity.md) |
 | `u0-empty` | Phase 1 U0 | 없음 | - | - | - | [u0-empty.md](u0-empty.md) |
 | `u1-topology` | Phase 1 U1 | 없음 | random regular | ToR 64–1000 | 3.4초 | [u1-topology.md](u1-topology.md) |
 | `u2-path-length` | Phase 1 U2 | Figure 7 | random regular, configuration model | ToR 128–1000 | 4분 41초 | [u2-path-length.md](u2-path-length.md) |
