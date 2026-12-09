@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="280" viewBox="0 0 720 280" role="img" aria-labelledby="title desc">
+  <title id="title">Ring all-reduce on 4,096 GPUs</title>
+  <desc id="desc">Simulated completion time relative to the network interface time bound. With an even split, the Clos takes 1.17 times the bound and the RNG takes 1.95. With weights computed from the job's traffic matrix, the RNG takes 1.14.</desc>
+  <style>
+    svg {
+      --bg: #101218; --ink: #f3f4f8; --muted: #9fa6b8;
+      --line: #303545; --edge: #626a80; --accent: #b2e879;
+    }
+    @media (prefers-color-scheme: light) {
+      svg {
+        --bg: #f6f7fa; --ink: #0c0d12; --muted: #5a6175;
+        --line: #d9dce5; --edge: #7b8296; --accent: #257a0c;
+      }
+    }
+    text { fill: var(--ink); font: 21px 'DM Sans', Pretendard, 'Noto Sans CJK KR', 'Noto Sans KR', Arial, sans-serif; }
+    .heading { font-size: 32px; font-weight: 600; }
+    .mono { font: 21px 'IBM Plex Mono', 'Courier New', monospace; }
+    .note { fill: var(--muted); font-size: 19px; }
+    .bar { fill: var(--edge); }
+    .weighted { fill: var(--accent); }
+  </style>
+
+  <rect width="720" height="280" rx="7" fill="var(--bg)"/>
+  <text class="heading" x="25" y="49">Ring all-reduce</text>
+  <text class="mono" x="695" y="47" text-anchor="end">4,096 GPUs</text>
+  <text class="note" x="25" y="80">Simulated completion time / NIC time bound · lower is faster</text>
+  <path d="M25 98H695" stroke="var(--line)"/>
+
+  <!-- Each bar begins at zero. One NIC time bound spans 192 units. -->
+  <path d="M225 113V239" stroke="var(--edge)"/>
+  <g id="clos-even">
+    <text x="25" y="137">Fat tree · even split</text>
+    <rect class="bar" x="225" y="122" width="224.64" height="15" rx="3"/>
+    <text class="mono" x="459" y="137">1.17×</text>
+  </g>
+  <g id="rng-even">
+    <text x="25" y="184">RNG · even split</text>
+    <rect class="bar" x="225" y="169" width="374.4" height="15" rx="3"/>
+    <text class="mono" x="609" y="184">1.95×</text>
+  </g>
+  <g id="rng-weighted">
+    <text x="25" y="231">RNG · job weights</text>
+    <rect class="weighted" x="225" y="216" width="218.88" height="15" rx="3"/>
+    <text class="mono weighted" x="454" y="231">1.14×</text>
+  </g>
+  <path d="M417 111v131" fill="none" stroke="var(--ink)" stroke-dasharray="3 4"/>
+  <text class="note" x="417" y="264" text-anchor="middle">NIC time bound</text>
+</svg>
