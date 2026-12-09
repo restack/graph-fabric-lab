@@ -80,6 +80,9 @@ FAIL_CODE = 10  # rng seed code for failure draws: (seed, FAIL_CODE, model code,
 MODEL_CODES = {"spine": 1, "aggregation": 2, "leaf": 3, "tor": 4, "link": 5, "random": 6}
 FABRIC_CODES = {"clos": 1, "tree": 2, "rng": 3}
 TREATMENTS = ("drop", "pxn1", "pxn7")
+# routing label -> (fabric, static method, fluid method): the routing each fabric would really use
+ROUTINGS = {"clos ECMP": ("clos", "ecmp", "fluid_even"), "tree ECMP": ("tree", "ecmp", "fluid_even"),
+            "rng even": ("rng", "ecmp", "fluid_even"), "rng oracle": ("rng", "lp", "fluid_lp")}
 _TOL = 1e-12
 
 
@@ -264,6 +267,17 @@ def slowdowns(records: list[dict]) -> list[dict]:
                                  "self": v[method] / own[method],
                                  "over_clos": v[method] / clos["ecmp"] if clos else None})
     return rows
+
+
+def failure_class(row: dict) -> str | None:
+    """SWITCH (any one switch), LINK1 (one link), R1, R5, R10 (random links at 1, 5, 10%), None (no failure)."""
+    if row["model"] in ("spine", "aggregation", "leaf", "tor"):
+        return "SWITCH"
+    if row["model"] == "link":
+        return "LINK1"
+    if row["model"] == "random":
+        return f"R{round(row['x'] * 100)}"
+    return None
 
 
 def _job(config: dict, job: dict, checkpoint: str) -> dict:

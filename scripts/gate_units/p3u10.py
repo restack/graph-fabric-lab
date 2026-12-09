@@ -15,28 +15,16 @@ to the notes.
 import json
 from pathlib import Path
 
+from rnglab.experiments.rail_failures import ROUTINGS, failure_class, state_specs
+
 UNIT = "P3-U10"
 REPO = Path(__file__).resolve().parents[2]
 P3U5_RUN = REPO / "results/p3u5-weighted/20261208T130616Z-dcb2f25/result.json"
 P3U7_RUN = REPO / "results/p3u7-rail-clos/20261209T024254Z-e672cea/result.json"
 
-# routing label -> (fabric, static method, fluid method): the routing each fabric would really use
-ROUTINGS = {"clos ECMP": ("clos", "ecmp", "fluid_even"), "tree ECMP": ("tree", "ecmp", "fluid_even"),
-            "rng even": ("rng", "ecmp", "fluid_even"), "rng oracle": ("rng", "lp", "fluid_lp")}
 DECISIVE = ("SWITCH", "R1", "R5", "R10")
 CLASSES = DECISIVE + ("LINK1",)
-SWITCHES = ("spine", "aggregation", "leaf", "tor")
 MARGIN = {"static": 0.99, "fluid": 0.97}  # lower means at most this times the other's worst
-
-
-def failure_class(row: dict) -> str | None:
-    if row["model"] in SWITCHES:
-        return "SWITCH"
-    if row["model"] == "link":
-        return "LINK1"
-    if row["model"] == "random":
-        return f"R{round(row['x'] * 100)}"
-    return None
 
 
 def worst(rows: list[dict], routing: str, cls: str, value: str = "self", model: str = "static",
@@ -91,6 +79,25 @@ def judge(rows: list[dict], routing: str, model: str = "static", pxn: str = "pxn
     return out
 
 
+def packet_sim_cases(rows: list[dict], routing: str) -> list[str]:
+    """Decisive classes the pre-registered clause sends to packet simulation: 0.97 <= W_rng / W_clos <= 1.03
+    with the two worst cases not both within 1e-3 of their NIC bound."""
+    nic = {(r["fabric"], r["seed"], r["model"], r["k"], r["x"], r["workload"], r["treatment"]): r["time"]
+           for r in rows if r["method"] == "nic"}
+
+    def at_nic(row):
+        key = (row["fabric"], row["seed"], row["model"], row["k"], row["x"], row["workload"], row["treatment"])
+        return abs(row["time"] - nic[key]) <= 1e-3
+
+    out = []
+    for cls in DECISIVE:
+        rng, rng_row = worst(rows, routing, cls)
+        clos, clos_row = worst(rows, "clos ECMP", cls)
+        if 0.97 <= rng / clos <= 1.03 and not (at_nic(rng_row) and at_nic(clos_row)):
+            out.append(cls)
+    return out
+
+
 def check(gate, newest_result, notes) -> None:
     record = newest_result("p3u10-failures")
     if record is None:
@@ -106,6 +113,10 @@ def check(gate, newest_result, notes) -> None:
         gate(UNIT, f"rule, {routing} against Clos ECMP: {j['S']}; {j['A']}", True, cells,
              "pre-registered rule applied (RNG/Clos worst per class)")
         notes.append(f"{UNIT} {routing}: argument for the RNG = {j['argument_for_rng']}")
+        sim = packet_sim_cases(rows, routing)
+        gate(UNIT, f"packet simulation clause, {routing}: {'none needed' if not sim else 'needed for ' + ', '.join(sim)}",
+             not sim, "close classes not at the NIC bound: " + (", ".join(sim) or "none"),
+             "pre-registered: simulate only a close decisive class (0.97-1.03) not settled by the NIC bound")
         for model, pxn in (("fluid", "pxn1"), ("static", "pxn7"), ("fluid", "pxn7")):
             k = judge(rows, routing, model, pxn)
             same = (k["S"], k["A"]) == (j["S"], j["A"])
@@ -117,8 +128,6 @@ def check(gate, newest_result, notes) -> None:
 
 
 def _checks(gate, config, recs, rows) -> None:
-    from rnglab.experiments.rail_failures import state_specs
-
     expected = sum(len(state_specs(config, f, s)) for f in config["fabrics"] for s in config["seeds"])
     ok_verify = all(r["verify_ok"] for r in recs)
     gate(UNIT, "every state ran and its rebuilt routing verifies", len(recs) == expected and ok_verify,
