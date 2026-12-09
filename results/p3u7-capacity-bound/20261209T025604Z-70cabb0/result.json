@@ -1,0 +1,2273 @@
+{
+  "experiment": "p3u7-capacity-bound",
+  "kind": "capacity_bound",
+  "run": "20261209T025604Z-70cabb0",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "git": {
+    "commit": "70cabb0197f47127bce3d4668c34a5e346b425e5",
+    "dirty": false
+  },
+  "started_utc": "2026-12-09T02:56:04+00:00",
+  "elapsed_s": 20.581,
+  "environment": {
+    "python": "3.13.9",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "networkx": "3.7"
+  },
+  "config": {
+    "experiment": "p3u7-capacity-bound",
+    "kind": "capacity_bound",
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "searches": [
+      "results/p3u1-ai-search/20261208T043159Z-55b1f9e/result.json",
+      "results/p3u1-figure14-lp/20261208T060845Z-f34e3a2/result.json"
+    ],
+    "scans": [
+      {
+        "gpus": 4096,
+        "ports": 64,
+        "placement": "rail",
+        "n": [
+          232,
+          256
+        ]
+      },
+      {
+        "gpus": 16384,
+        "ports": 64,
+        "placement": "rail",
+        "n": [
+          1016,
+          1024
+        ]
+      },
+      {
+        "gpus": 16384,
+        "ports": 128,
+        "placement": "rail",
+        "n": [
+          464,
+          512
+        ]
+      }
+    ]
+  },
+  "result": {
+    "designs": [
+      {
+        "case": "64p-1024-per_rack-h24",
+        "endpoints": 1024,
+        "ports": 64,
+        "n": 55,
+        "d": 40,
+        "c_lo": 16,
+        "c_hi": 24,
+        "count_hi": 18,
+        "placement": "per_rack",
+        "r_worst_search": 0.9998026832867289,
+        "bound_3g_over_p": 48.0,
+        "bound_3g_over_p1": 47.261538461538464,
+        "n_ge_3g_over_p": true,
+        "nd": 2200,
+        "nd_ge_2g": true,
+        "graphs": [
+          {
+            "seed": 1,
+            "nonadjacent_exists": true,
+            "dirac_holds": false,
+            "r_count": 0.9309090909090909,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 30.145454545454545,
+            "nonadjacent_mean_cn": 30.070129870129872,
+            "two_arc_floor_r": 0.9309090909090909
+          },
+          {
+            "seed": 2,
+            "nonadjacent_exists": true,
+            "dirac_holds": false,
+            "r_count": 0.9309090909090909,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 29.745454545454546,
+            "nonadjacent_mean_cn": 29.93766233766234,
+            "two_arc_floor_r": 0.9309090909090909
+          },
+          {
+            "seed": 3,
+            "nonadjacent_exists": true,
+            "dirac_holds": false,
+            "r_count": 0.9309090909090909,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 30.09090909090909,
+            "nonadjacent_mean_cn": 29.96883116883117,
+            "two_arc_floor_r": 0.9309090909090909
+          }
+        ],
+        "r_count_max": 0.9309090909090909,
+        "bound_applies": true
+      },
+      {
+        "case": "64p-1024-rail-h24",
+        "endpoints": 1024,
+        "ports": 64,
+        "n": 56,
+        "d": 40,
+        "c_lo": 18,
+        "c_hi": 19,
+        "count_hi": 16,
+        "placement": "rail",
+        "r_worst_search": 0.978868420831901,
+        "bound_3g_over_p": 48.0,
+        "bound_3g_over_p1": 47.261538461538464,
+        "n_ge_3g_over_p": true,
+        "nd": 2240,
+        "nd_ge_2g": true,
+        "graphs": [
+          {
+            "seed": 1,
+            "nonadjacent_exists": true,
+            "dirac_holds": false,
+            "r_count": 0.9142857142857143,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 29.553571428571427,
+            "nonadjacent_mean_cn": 29.3,
+            "two_arc_floor_r": 0.9142857142857143
+          },
+          {
+            "seed": 2,
+            "nonadjacent_exists": true,
+            "dirac_holds": false,
+            "r_count": 0.9142857142857143,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 29.392857142857142,
+            "nonadjacent_mean_cn": 29.42142857142857,
+            "two_arc_floor_r": 0.9142857142857143
+          },
+          {
+            "seed": 3,
+            "nonadjacent_exists": true,
+            "dirac_holds": false,
+            "r_count": 0.9142857142857143,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 29.375,
+            "nonadjacent_mean_cn": 29.564285714285713,
+            "two_arc_floor_r": 0.9142857142857143
+          }
+        ],
+        "r_count_max": 0.9142857142857143,
+        "bound_applies": true
+      },
+      {
+        "case": "64p-4096-per_rack-h24",
+        "endpoints": 4096,
+        "ports": 64,
+        "n": 256,
+        "d": 43,
+        "c_lo": 16,
+        "c_hi": 16,
+        "count_hi": 0,
+        "placement": "per_rack",
+        "r_worst_search": 0.9741010777167485,
+        "bound_3g_over_p": 192.0,
+        "bound_3g_over_p1": 189.04615384615386,
+        "n_ge_3g_over_p": true,
+        "nd": 11008,
+        "nd_ge_2g": true,
+        "graphs": [
+          {
+            "seed": 1,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 1.0673152088942934,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 1.97265625,
+            "nonadjacent_mean_cn": 7.157281839622642,
+            "two_arc_floor_r": 0.7441860465116279
+          },
+          {
+            "seed": 2,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 1.0694516971279373,
+            "counting_adjacent_pairs": 2,
+            "counting_mean_cn": 1.8818897637795275,
+            "nonadjacent_mean_cn": 7.14368366745283,
+            "two_arc_floor_r": 0.7441860465116279
+          },
+          {
+            "seed": 3,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 1.0716902145473575,
+            "counting_adjacent_pairs": 2,
+            "counting_mean_cn": 1.7834645669291338,
+            "nonadjacent_mean_cn": 7.140919811320755,
+            "two_arc_floor_r": 0.7441860465116279
+          }
+        ],
+        "r_count_max": 1.0716902145473575,
+        "bound_applies": true
+      },
+      {
+        "case": "64p-4096-rail-h24",
+        "endpoints": 4096,
+        "ports": 64,
+        "n": 232,
+        "d": 46,
+        "c_lo": 17,
+        "c_hi": 18,
+        "count_hi": 152,
+        "placement": "rail",
+        "r_worst_search": 0.9887407481317589,
+        "bound_3g_over_p": 192.0,
+        "bound_3g_over_p1": 189.04615384615386,
+        "n_ge_3g_over_p": true,
+        "nd": 10672,
+        "nd_ge_2g": true,
+        "graphs": [
+          {
+            "seed": 1,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 1.0649103041858046,
+            "counting_adjacent_pairs": 7,
+            "counting_mean_cn": 3.7111111111111112,
+            "nonadjacent_mean_cn": 9.040680335507922,
+            "two_arc_floor_r": 0.767616191904048
+          },
+          {
+            "seed": 2,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 1.0670371656825286,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 3.6379310344827585,
+            "nonadjacent_mean_cn": 9.031453867660764,
+            "two_arc_floor_r": 0.767616191904048
+          },
+          {
+            "seed": 3,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 1.0640803602355386,
+            "counting_adjacent_pairs": 2,
+            "counting_mean_cn": 3.765217391304348,
+            "nonadjacent_mean_cn": 9.039841565703634,
+            "two_arc_floor_r": 0.767616191904048
+          }
+        ],
+        "r_count_max": 1.0670371656825286,
+        "bound_applies": true
+      },
+      {
+        "case": "64p-16384-per_rack-h24",
+        "endpoints": 16384,
+        "ports": 64,
+        "n": 1024,
+        "d": 47,
+        "c_lo": 16,
+        "c_hi": 16,
+        "count_hi": 0,
+        "placement": "per_rack",
+        "r_worst_search": 0.992417005612399,
+        "bound_3g_over_p": 768.0,
+        "bound_3g_over_p1": 756.1846153846154,
+        "n_ge_3g_over_p": true,
+        "nd": 48128,
+        "nd_ge_2g": true,
+        "graphs": [
+          {
+            "seed": 1,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 1.0212765957446808,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 0.0,
+            "nonadjacent_mean_cn": 2.118442222720287,
+            "two_arc_floor_r": 0.6808510638297872
+          },
+          {
+            "seed": 2,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 1.0212765957446808,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 0.0,
+            "nonadjacent_mean_cn": 2.1175477074795084,
+            "two_arc_floor_r": 0.6808510638297872
+          },
+          {
+            "seed": 3,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 1.0212765957446808,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 0.0,
+            "nonadjacent_mean_cn": 2.1176557697233607,
+            "two_arc_floor_r": 0.6808510638297872
+          }
+        ],
+        "r_count_max": 1.0212765957446808,
+        "bound_applies": true
+      },
+      {
+        "case": "64p-16384-rail-h24",
+        "endpoints": 16384,
+        "ports": 64,
+        "n": 1016,
+        "d": 47,
+        "c_lo": 16,
+        "c_hi": 17,
+        "count_hi": 128,
+        "placement": "rail",
+        "r_worst_search": 0.9998007121905947,
+        "bound_3g_over_p": 768.0,
+        "bound_3g_over_p1": 756.1846153846154,
+        "n_ge_3g_over_p": true,
+        "nd": 47752,
+        "nd_ge_2g": true,
+        "graphs": [
+          {
+            "seed": 1,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 1.0293181437426704,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 0.0,
+            "nonadjacent_mean_cn": 2.1337057493329863,
+            "two_arc_floor_r": 0.686212095828447
+          },
+          {
+            "seed": 2,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 1.0293181437426704,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 0.0,
+            "nonadjacent_mean_cn": 2.133559331684779,
+            "two_arc_floor_r": 0.686212095828447
+          },
+          {
+            "seed": 3,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 1.0293181437426704,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 0.0,
+            "nonadjacent_mean_cn": 2.1349258964013798,
+            "two_arc_floor_r": 0.686212095828447
+          }
+        ],
+        "r_count_max": 1.0293181437426704,
+        "bound_applies": true
+      },
+      {
+        "case": "128p-1024-per_rack-h24",
+        "endpoints": 1024,
+        "ports": 128,
+        "n": 46,
+        "d": 45,
+        "c_lo": 16,
+        "c_hi": 24,
+        "count_hi": 36,
+        "placement": "per_rack",
+        "r_worst_search": 0.9678639302494324,
+        "bound_3g_over_p": 24.0,
+        "bound_3g_over_p1": 23.813953488372093,
+        "n_ge_3g_over_p": true,
+        "nd": 2070,
+        "nd_ge_2g": true,
+        "graphs": [
+          {
+            "seed": 1,
+            "nonadjacent_exists": false,
+            "dirac_holds": false,
+            "r_count": 0.9678638941398866,
+            "counting_adjacent_pairs": 46,
+            "counting_mean_cn": null,
+            "nonadjacent_mean_cn": null,
+            "two_arc_floor_r": 0.9893719806763285
+          },
+          {
+            "seed": 2,
+            "nonadjacent_exists": false,
+            "dirac_holds": false,
+            "r_count": 0.9678638941398866,
+            "counting_adjacent_pairs": 46,
+            "counting_mean_cn": null,
+            "nonadjacent_mean_cn": null,
+            "two_arc_floor_r": 0.9893719806763285
+          },
+          {
+            "seed": 3,
+            "nonadjacent_exists": false,
+            "dirac_holds": false,
+            "r_count": 0.9678638941398866,
+            "counting_adjacent_pairs": 46,
+            "counting_mean_cn": null,
+            "nonadjacent_mean_cn": null,
+            "two_arc_floor_r": 0.9893719806763285
+          }
+        ],
+        "r_count_max": 0.9678638941398866,
+        "bound_applies": false
+      },
+      {
+        "case": "128p-1024-rail-h24",
+        "endpoints": 1024,
+        "ports": 128,
+        "n": 48,
+        "d": 44,
+        "c_lo": 21,
+        "c_hi": 22,
+        "count_hi": 16,
+        "placement": "rail",
+        "r_worst_search": 0.9808457254577675,
+        "bound_3g_over_p": 24.0,
+        "bound_3g_over_p1": 23.813953488372093,
+        "n_ge_3g_over_p": true,
+        "nd": 2112,
+        "nd_ge_2g": true,
+        "graphs": [
+          {
+            "seed": 1,
+            "nonadjacent_exists": false,
+            "dirac_holds": false,
+            "r_count": 0.9660377358490566,
+            "counting_adjacent_pairs": 8,
+            "counting_mean_cn": 42.1,
+            "nonadjacent_mean_cn": 42.083333333333336,
+            "two_arc_floor_r": 0.9696969696969697
+          },
+          {
+            "seed": 2,
+            "nonadjacent_exists": false,
+            "dirac_holds": false,
+            "r_count": 0.9660377358490566,
+            "counting_adjacent_pairs": 8,
+            "counting_mean_cn": 42.0,
+            "nonadjacent_mean_cn": 42.0,
+            "two_arc_floor_r": 0.9696969696969697
+          },
+          {
+            "seed": 3,
+            "nonadjacent_exists": false,
+            "dirac_holds": false,
+            "r_count": 0.963764705882353,
+            "counting_adjacent_pairs": 13,
+            "counting_mean_cn": 42.02857142857143,
+            "nonadjacent_mean_cn": 42.083333333333336,
+            "two_arc_floor_r": 0.9696969696969697
+          }
+        ],
+        "r_count_max": 0.9660377358490566,
+        "bound_applies": false
+      },
+      {
+        "case": "128p-4096-per_rack-h24",
+        "endpoints": 4096,
+        "ports": 128,
+        "n": 103,
+        "d": 84,
+        "c_lo": 32,
+        "c_hi": 40,
+        "count_hi": 100,
+        "placement": "per_rack",
+        "r_worst_search": 0.9930767587069005,
+        "bound_3g_over_p": 96.0,
+        "bound_3g_over_p1": 95.25581395348837,
+        "n_ge_3g_over_p": true,
+        "nd": 8652,
+        "nd_ge_2g": true,
+        "graphs": [
+          {
+            "seed": 1,
+            "nonadjacent_exists": false,
+            "dirac_holds": false,
+            "r_count": 0.9466142824127571,
+            "counting_adjacent_pairs": 2,
+            "counting_mean_cn": 69.70297029702971,
+            "nonadjacent_mean_cn": 69.67961165048544,
+            "two_arc_floor_r": 0.946833102172908
+          },
+          {
+            "seed": 2,
+            "nonadjacent_exists": false,
+            "dirac_holds": false,
+            "r_count": 0.9466142824127571,
+            "counting_adjacent_pairs": 2,
+            "counting_mean_cn": 69.54455445544555,
+            "nonadjacent_mean_cn": 69.61812297734627,
+            "two_arc_floor_r": 0.946833102172908
+          },
+          {
+            "seed": 3,
+            "nonadjacent_exists": false,
+            "dirac_holds": false,
+            "r_count": 0.9465049104563836,
+            "counting_adjacent_pairs": 3,
+            "counting_mean_cn": 69.59,
+            "nonadjacent_mean_cn": 69.72491909385113,
+            "two_arc_floor_r": 0.946833102172908
+          }
+        ],
+        "r_count_max": 0.9466142824127571,
+        "bound_applies": false
+      },
+      {
+        "case": "128p-4096-rail-h24",
+        "endpoints": 4096,
+        "ports": 128,
+        "n": 104,
+        "d": 83,
+        "c_lo": 39,
+        "c_hi": 40,
+        "count_hi": 40,
+        "placement": "rail",
+        "r_worst_search": 0.9992419704614083,
+        "bound_3g_over_p": 96.0,
+        "bound_3g_over_p1": 95.25581395348837,
+        "n_ge_3g_over_p": true,
+        "nd": 8632,
+        "nd_ge_2g": true,
+        "graphs": [
+          {
+            "seed": 1,
+            "nonadjacent_exists": true,
+            "dirac_holds": false,
+            "r_count": 0.9490268767377201,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 67.63461538461539,
+            "nonadjacent_mean_cn": 67.36346153846154,
+            "two_arc_floor_r": 0.9490268767377201
+          },
+          {
+            "seed": 2,
+            "nonadjacent_exists": true,
+            "dirac_holds": false,
+            "r_count": 0.9490268767377201,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 67.22115384615384,
+            "nonadjacent_mean_cn": 67.32307692307693,
+            "two_arc_floor_r": 0.9490268767377201
+          },
+          {
+            "seed": 3,
+            "nonadjacent_exists": true,
+            "dirac_holds": false,
+            "r_count": 0.9490268767377201,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 67.32692307692308,
+            "nonadjacent_mean_cn": 67.45,
+            "two_arc_floor_r": 0.9490268767377201
+          }
+        ],
+        "r_count_max": 0.9490268767377201,
+        "bound_applies": true
+      },
+      {
+        "case": "128p-16384-per_rack-h24",
+        "endpoints": 16384,
+        "ports": 128,
+        "n": 484,
+        "d": 88,
+        "c_lo": 32,
+        "c_hi": 40,
+        "count_hi": 112,
+        "placement": "per_rack",
+        "r_worst_search": 0.9999399571622735,
+        "bound_3g_over_p": 384.0,
+        "bound_3g_over_p1": 381.0232558139535,
+        "n_ge_3g_over_p": true,
+        "nd": 42592,
+        "nd_ge_2g": true,
+        "graphs": [
+          {
+            "seed": 1,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 1.0600642698470895,
+            "counting_adjacent_pairs": 19,
+            "counting_mean_cn": 7.7612903225806456,
+            "nonadjacent_mean_cn": 15.919834710743801,
+            "two_arc_floor_r": 0.7693463561232157
+          },
+          {
+            "seed": 2,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 1.0588995648239905,
+            "counting_adjacent_pairs": 18,
+            "counting_mean_cn": 7.877682403433476,
+            "nonadjacent_mean_cn": 15.916382466785228,
+            "two_arc_floor_r": 0.7693463561232157
+          },
+          {
+            "seed": 3,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 1.0595843752694662,
+            "counting_adjacent_pairs": 5,
+            "counting_mean_cn": 7.843423799582464,
+            "nonadjacent_mean_cn": 15.913965896014227,
+            "two_arc_floor_r": 0.7693463561232157
+          }
+        ],
+        "r_count_max": 1.0600642698470895,
+        "bound_applies": true
+      },
+      {
+        "case": "128p-16384-rail-h24",
+        "endpoints": 16384,
+        "ports": 128,
+        "n": 464,
+        "d": 92,
+        "c_lo": 35,
+        "c_hi": 36,
+        "count_hi": 144,
+        "placement": "rail",
+        "r_worst_search": 0.9881841490104484,
+        "bound_3g_over_p": 384.0,
+        "bound_3g_over_p1": 381.0232558139535,
+        "n_ge_3g_over_p": true,
+        "nd": 42688,
+        "nd_ge_2g": true,
+        "graphs": [
+          {
+            "seed": 1,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 1.0422391857506361,
+            "counting_adjacent_pairs": 12,
+            "counting_mean_cn": 9.632743362831858,
+            "nonadjacent_mean_cn": 18.15941304953992,
+            "two_arc_floor_r": 0.767616191904048
+          },
+          {
+            "seed": 2,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 1.0422612862868168,
+            "counting_adjacent_pairs": 19,
+            "counting_mean_cn": 9.626966292134831,
+            "nonadjacent_mean_cn": 18.14254345199368,
+            "two_arc_floor_r": 0.767616191904048
+          },
+          {
+            "seed": 3,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 1.0401659118804756,
+            "counting_adjacent_pairs": 19,
+            "counting_mean_cn": 9.835955056179776,
+            "nonadjacent_mean_cn": 18.150141741797565,
+            "two_arc_floor_r": 0.767616191904048
+          }
+        ],
+        "r_count_max": 1.0422612862868168,
+        "bound_applies": true
+      },
+      {
+        "case": "64p-1024-per_rack-h2",
+        "endpoints": 1024,
+        "ports": 64,
+        "n": 57,
+        "d": 40,
+        "c_lo": 16,
+        "c_hi": 24,
+        "count_hi": 14,
+        "placement": "per_rack",
+        "r_worst_search": 0.9992999661415213,
+        "bound_3g_over_p": 48.0,
+        "bound_3g_over_p1": 47.261538461538464,
+        "n_ge_3g_over_p": true,
+        "nd": 2280,
+        "nd_ge_2g": true,
+        "graphs": [
+          {
+            "seed": 1,
+            "nonadjacent_exists": true,
+            "dirac_holds": false,
+            "r_count": 0.8985255854293147,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 29.17543859649123,
+            "nonadjacent_mean_cn": 28.848684210526315,
+            "two_arc_floor_r": 0.8982456140350877
+          },
+          {
+            "seed": 2,
+            "nonadjacent_exists": true,
+            "dirac_holds": false,
+            "r_count": 0.8982456140350877,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 29.087719298245613,
+            "nonadjacent_mean_cn": 28.92105263157895,
+            "two_arc_floor_r": 0.8982456140350877
+          },
+          {
+            "seed": 3,
+            "nonadjacent_exists": true,
+            "dirac_holds": false,
+            "r_count": 0.8985255854293147,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 29.087719298245613,
+            "nonadjacent_mean_cn": 29.05921052631579,
+            "two_arc_floor_r": 0.8982456140350877
+          }
+        ],
+        "r_count_max": 0.8985255854293147,
+        "bound_applies": true
+      },
+      {
+        "case": "64p-1024-rail-h2",
+        "endpoints": 1024,
+        "ports": 64,
+        "n": 56,
+        "d": 41,
+        "c_lo": 18,
+        "c_hi": 19,
+        "count_hi": 16,
+        "placement": "rail",
+        "r_worst_search": 0.9695440951496316,
+        "bound_3g_over_p": 48.0,
+        "bound_3g_over_p1": 47.261538461538464,
+        "n_ge_3g_over_p": true,
+        "nd": 2296,
+        "nd_ge_2g": true,
+        "graphs": [
+          {
+            "seed": 1,
+            "nonadjacent_exists": true,
+            "dirac_holds": false,
+            "r_count": 0.89198606271777,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 31.071428571428573,
+            "nonadjacent_mean_cn": 30.9234693877551,
+            "two_arc_floor_r": 0.89198606271777
+          },
+          {
+            "seed": 2,
+            "nonadjacent_exists": true,
+            "dirac_holds": false,
+            "r_count": 0.89198606271777,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 31.053571428571427,
+            "nonadjacent_mean_cn": 30.869897959183675,
+            "two_arc_floor_r": 0.89198606271777
+          },
+          {
+            "seed": 3,
+            "nonadjacent_exists": true,
+            "dirac_holds": false,
+            "r_count": 0.89198606271777,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 30.964285714285715,
+            "nonadjacent_mean_cn": 30.96938775510204,
+            "two_arc_floor_r": 0.89198606271777
+          }
+        ],
+        "r_count_max": 0.89198606271777,
+        "bound_applies": true
+      },
+      {
+        "case": "64p-4096-per_rack-h2",
+        "endpoints": 4096,
+        "ports": 64,
+        "n": 256,
+        "d": 44,
+        "c_lo": 16,
+        "c_hi": 16,
+        "count_hi": 0,
+        "placement": "per_rack",
+        "r_worst_search": 0.998850887593943,
+        "bound_3g_over_p": 192.0,
+        "bound_3g_over_p1": 189.04615384615386,
+        "n_ge_3g_over_p": true,
+        "nd": 11264,
+        "nd_ge_2g": true,
+        "graphs": [
+          {
+            "seed": 1,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 1.0427698574338085,
+            "counting_adjacent_pairs": 6,
+            "counting_mean_cn": 2.012,
+            "nonadjacent_mean_cn": 7.482708827014218,
+            "two_arc_floor_r": 0.7272727272727273
+          },
+          {
+            "seed": 2,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 1.0411794611082867,
+            "counting_adjacent_pairs": 1,
+            "counting_mean_cn": 2.0980392156862746,
+            "nonadjacent_mean_cn": 7.483153139810427,
+            "two_arc_floor_r": 0.7272727272727273
+          },
+          {
+            "seed": 3,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 1.043301069791136,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 2.0078125,
+            "nonadjacent_mean_cn": 7.487818424170616,
+            "two_arc_floor_r": 0.7272727272727273
+          }
+        ],
+        "r_count_max": 1.043301069791136,
+        "bound_applies": true
+      },
+      {
+        "case": "64p-4096-rail-h2",
+        "endpoints": 4096,
+        "ports": 64,
+        "n": 248,
+        "d": 46,
+        "c_lo": 16,
+        "c_hi": 17,
+        "count_hi": 128,
+        "placement": "rail",
+        "r_worst_search": 0.983522196604007,
+        "bound_3g_over_p": 192.0,
+        "bound_3g_over_p1": 189.04615384615386,
+        "n_ge_3g_over_p": true,
+        "nd": 11408,
+        "nd_ge_2g": true,
+        "graphs": [
+          {
+            "seed": 1,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 1.0078740157480315,
+            "counting_adjacent_pairs": 2,
+            "counting_mean_cn": 3.1463414634146343,
+            "nonadjacent_mean_cn": 8.448483389504093,
+            "two_arc_floor_r": 0.7180925666199158
+          },
+          {
+            "seed": 2,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 1.0059762586983216,
+            "counting_adjacent_pairs": 4,
+            "counting_mean_cn": 3.2418032786885247,
+            "nonadjacent_mean_cn": 8.464973519499278,
+            "two_arc_floor_r": 0.7180925666199158
+          },
+          {
+            "seed": 3,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 1.0062233868326236,
+            "counting_adjacent_pairs": 5,
+            "counting_mean_cn": 3.234567901234568,
+            "nonadjacent_mean_cn": 8.440779971112182,
+            "two_arc_floor_r": 0.7180925666199158
+          }
+        ],
+        "r_count_max": 1.0078740157480315,
+        "bound_applies": true
+      },
+      {
+        "case": "64p-16384-per_rack-h2",
+        "endpoints": 16384,
+        "ports": 64,
+        "n": 1029,
+        "d": 48,
+        "c_lo": 8,
+        "c_hi": 16,
+        "count_hi": 1019,
+        "placement": "per_rack",
+        "r_worst_search": 0.9999753883466191,
+        "bound_3g_over_p": 768.0,
+        "bound_3g_over_p1": 756.1846153846154,
+        "n_ge_3g_over_p": true,
+        "nd": 49392,
+        "nd_ge_2g": true,
+        "graphs": [
+          {
+            "seed": 1,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 0.9949797570850202,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 0.007774538386783284,
+            "nonadjacent_mean_cn": 2.19831022788124,
+            "two_arc_floor_r": 0.6634272756721736
+          },
+          {
+            "seed": 2,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 0.9951006195084422,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 0.001943634596695821,
+            "nonadjacent_mean_cn": 2.199518057952044,
+            "two_arc_floor_r": 0.6634272756721736
+          },
+          {
+            "seed": 3,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 0.9949394761345696,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 0.009718172983479106,
+            "nonadjacent_mean_cn": 2.1989409174748618,
+            "two_arc_floor_r": 0.6634272756721736
+          }
+        ],
+        "r_count_max": 0.9951006195084422,
+        "bound_applies": true
+      },
+      {
+        "case": "64p-16384-rail-h2",
+        "endpoints": 16384,
+        "ports": 64,
+        "n": 1032,
+        "d": 48,
+        "c_lo": 15,
+        "c_hi": 16,
+        "count_hi": 904,
+        "placement": "rail",
+        "r_worst_search": 0.9975191722620947,
+        "bound_3g_over_p": 768.0,
+        "bound_3g_over_p1": 756.1846153846154,
+        "n_ge_3g_over_p": true,
+        "nd": 49536,
+        "nd_ge_2g": true,
+        "graphs": [
+          {
+            "seed": 1,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 0.9922480620155039,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 0.0,
+            "nonadjacent_mean_cn": 2.192972391114055,
+            "two_arc_floor_r": 0.661498708010336
+          },
+          {
+            "seed": 2,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 0.9922480620155039,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 0.0,
+            "nonadjacent_mean_cn": 2.1927003241145995,
+            "two_arc_floor_r": 0.661498708010336
+          },
+          {
+            "seed": 3,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 0.9922480620155039,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 0.0,
+            "nonadjacent_mean_cn": 2.192658922614682,
+            "two_arc_floor_r": 0.661498708010336
+          }
+        ],
+        "r_count_max": 0.9922480620155039,
+        "bound_applies": true
+      },
+      {
+        "case": "128p-1024-per_rack-h2",
+        "endpoints": 1024,
+        "ports": 128,
+        "n": 46,
+        "d": 45,
+        "c_lo": 16,
+        "c_hi": 24,
+        "count_hi": 36,
+        "placement": "per_rack",
+        "r_worst_search": 0.9678639302494324,
+        "bound_3g_over_p": 24.0,
+        "bound_3g_over_p1": 23.813953488372093,
+        "n_ge_3g_over_p": true,
+        "nd": 2070,
+        "nd_ge_2g": true,
+        "graphs": [
+          {
+            "seed": 1,
+            "nonadjacent_exists": false,
+            "dirac_holds": false,
+            "r_count": 0.9678638941398866,
+            "counting_adjacent_pairs": 46,
+            "counting_mean_cn": null,
+            "nonadjacent_mean_cn": null,
+            "two_arc_floor_r": 0.9893719806763285
+          },
+          {
+            "seed": 2,
+            "nonadjacent_exists": false,
+            "dirac_holds": false,
+            "r_count": 0.9678638941398866,
+            "counting_adjacent_pairs": 46,
+            "counting_mean_cn": null,
+            "nonadjacent_mean_cn": null,
+            "two_arc_floor_r": 0.9893719806763285
+          },
+          {
+            "seed": 3,
+            "nonadjacent_exists": false,
+            "dirac_holds": false,
+            "r_count": 0.9678638941398866,
+            "counting_adjacent_pairs": 46,
+            "counting_mean_cn": null,
+            "nonadjacent_mean_cn": null,
+            "two_arc_floor_r": 0.9893719806763285
+          }
+        ],
+        "r_count_max": 0.9678638941398866,
+        "bound_applies": false
+      },
+      {
+        "case": "128p-1024-rail-h2",
+        "endpoints": 1024,
+        "ports": 128,
+        "n": 48,
+        "d": 44,
+        "c_lo": 21,
+        "c_hi": 22,
+        "count_hi": 16,
+        "placement": "rail",
+        "r_worst_search": 0.9808457254577675,
+        "bound_3g_over_p": 24.0,
+        "bound_3g_over_p1": 23.813953488372093,
+        "n_ge_3g_over_p": true,
+        "nd": 2112,
+        "nd_ge_2g": true,
+        "graphs": [
+          {
+            "seed": 1,
+            "nonadjacent_exists": false,
+            "dirac_holds": false,
+            "r_count": 0.9660377358490566,
+            "counting_adjacent_pairs": 8,
+            "counting_mean_cn": 42.1,
+            "nonadjacent_mean_cn": 42.083333333333336,
+            "two_arc_floor_r": 0.9696969696969697
+          },
+          {
+            "seed": 2,
+            "nonadjacent_exists": false,
+            "dirac_holds": false,
+            "r_count": 0.9660377358490566,
+            "counting_adjacent_pairs": 8,
+            "counting_mean_cn": 42.0,
+            "nonadjacent_mean_cn": 42.0,
+            "two_arc_floor_r": 0.9696969696969697
+          },
+          {
+            "seed": 3,
+            "nonadjacent_exists": false,
+            "dirac_holds": false,
+            "r_count": 0.963764705882353,
+            "counting_adjacent_pairs": 13,
+            "counting_mean_cn": 42.02857142857143,
+            "nonadjacent_mean_cn": 42.083333333333336,
+            "two_arc_floor_r": 0.9696969696969697
+          }
+        ],
+        "r_count_max": 0.9660377358490566,
+        "bound_applies": false
+      },
+      {
+        "case": "128p-4096-per_rack-h2",
+        "endpoints": 4096,
+        "ports": 128,
+        "n": 103,
+        "d": 86,
+        "c_lo": 32,
+        "c_hi": 40,
+        "count_hi": 100,
+        "placement": "per_rack",
+        "r_worst_search": 0.9760101001401614,
+        "bound_3g_over_p": 96.0,
+        "bound_3g_over_p1": 95.25581395348837,
+        "n_ge_3g_over_p": true,
+        "nd": 8858,
+        "nd_ge_2g": true,
+        "graphs": [
+          {
+            "seed": 1,
+            "nonadjacent_exists": false,
+            "dirac_holds": false,
+            "r_count": 0.9245006206974382,
+            "counting_adjacent_pairs": 3,
+            "counting_mean_cn": 73.24,
+            "nonadjacent_mean_cn": 73.16626213592232,
+            "two_arc_floor_r": 0.9248137277037706
+          },
+          {
+            "seed": 2,
+            "nonadjacent_exists": false,
+            "dirac_holds": false,
+            "r_count": 0.9246049661399548,
+            "counting_adjacent_pairs": 2,
+            "counting_mean_cn": 72.95049504950495,
+            "nonadjacent_mean_cn": 73.12257281553399,
+            "two_arc_floor_r": 0.9248137277037706
+          },
+          {
+            "seed": 3,
+            "nonadjacent_exists": false,
+            "dirac_holds": false,
+            "r_count": 0.9246049661399548,
+            "counting_adjacent_pairs": 2,
+            "counting_mean_cn": 73.26732673267327,
+            "nonadjacent_mean_cn": 73.12985436893204,
+            "two_arc_floor_r": 0.9248137277037706
+          }
+        ],
+        "r_count_max": 0.9246049661399548,
+        "bound_applies": false
+      },
+      {
+        "case": "128p-4096-rail-h2",
+        "endpoints": 4096,
+        "ports": 128,
+        "n": 104,
+        "d": 85,
+        "c_lo": 39,
+        "c_hi": 40,
+        "count_hi": 40,
+        "placement": "rail",
+        "r_worst_search": 0.984541717806472,
+        "bound_3g_over_p": 96.0,
+        "bound_3g_over_p1": 95.25581395348837,
+        "n_ge_3g_over_p": true,
+        "nd": 8840,
+        "nd_ge_2g": true,
+        "graphs": [
+          {
+            "seed": 1,
+            "nonadjacent_exists": true,
+            "dirac_holds": false,
+            "r_count": 0.9266968325791856,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 70.53846153846153,
+            "nonadjacent_mean_cn": 70.68910256410257,
+            "two_arc_floor_r": 0.9266968325791856
+          },
+          {
+            "seed": 2,
+            "nonadjacent_exists": true,
+            "dirac_holds": false,
+            "r_count": 0.9266968325791856,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 71.125,
+            "nonadjacent_mean_cn": 70.75,
+            "two_arc_floor_r": 0.9266968325791856
+          },
+          {
+            "seed": 3,
+            "nonadjacent_exists": true,
+            "dirac_holds": false,
+            "r_count": 0.9266968325791856,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 70.60576923076923,
+            "nonadjacent_mean_cn": 70.75641025641026,
+            "two_arc_floor_r": 0.9266968325791856
+          }
+        ],
+        "r_count_max": 0.9266968325791856,
+        "bound_applies": true
+      },
+      {
+        "case": "128p-16384-per_rack-h2",
+        "endpoints": 16384,
+        "ports": 128,
+        "n": 512,
+        "d": 88,
+        "c_lo": 32,
+        "c_hi": 32,
+        "count_hi": 0,
+        "placement": "per_rack",
+        "r_worst_search": 0.9996700263918533,
+        "bound_3g_over_p": 384.0,
+        "bound_3g_over_p1": 381.0232558139535,
+        "n_ge_3g_over_p": true,
+        "nd": 45056,
+        "nd_ge_2g": true,
+        "graphs": [
+          {
+            "seed": 1,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 1.014887159051021,
+            "counting_adjacent_pairs": 10,
+            "counting_mean_cn": 6.577689243027889,
+            "nonadjacent_mean_cn": 15.05402260638298,
+            "two_arc_floor_r": 0.7272727272727273
+          },
+          {
+            "seed": 2,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 1.0165663585034437,
+            "counting_adjacent_pairs": 14,
+            "counting_mean_cn": 6.411646586345381,
+            "nonadjacent_mean_cn": 15.041251108156029,
+            "two_arc_floor_r": 0.7272727272727273
+          },
+          {
+            "seed": 3,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 1.0168818272095332,
+            "counting_adjacent_pairs": 10,
+            "counting_mean_cn": 6.384462151394422,
+            "nonadjacent_mean_cn": 15.040198359929079,
+            "two_arc_floor_r": 0.7272727272727273
+          }
+        ],
+        "r_count_max": 1.0168818272095332,
+        "bound_applies": true
+      },
+      {
+        "case": "128p-16384-rail-h2",
+        "endpoints": 16384,
+        "ports": 128,
+        "n": 488,
+        "d": 92,
+        "c_lo": 33,
+        "c_hi": 34,
+        "count_hi": 280,
+        "placement": "rail",
+        "r_worst_search": 0.997354144957243,
+        "bound_3g_over_p": 384.0,
+        "bound_3g_over_p1": 381.0232558139535,
+        "n_ge_3g_over_p": true,
+        "nd": 44896,
+        "nd_ge_2g": true,
+        "graphs": [
+          {
+            "seed": 1,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 0.9976050334889384,
+            "counting_adjacent_pairs": 17,
+            "counting_mean_cn": 8.9447983014862,
+            "nonadjacent_mean_cn": 17.25945216849969,
+            "two_arc_floor_r": 0.729864575908767
+          },
+          {
+            "seed": 2,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 0.9982128350934198,
+            "counting_adjacent_pairs": 25,
+            "counting_mean_cn": 8.900647948164147,
+            "nonadjacent_mean_cn": 17.273459223905373,
+            "two_arc_floor_r": 0.729864575908767
+          },
+          {
+            "seed": 3,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 0.9981722919458998,
+            "counting_adjacent_pairs": 16,
+            "counting_mean_cn": 8.89406779661017,
+            "nonadjacent_mean_cn": 17.263031749325584,
+            "two_arc_floor_r": 0.729864575908767
+          }
+        ],
+        "r_count_max": 0.9982128350934198,
+        "bound_applies": true
+      },
+      {
+        "case": "32p-2048srv-h24",
+        "endpoints": 2048,
+        "ports": 32,
+        "n": 256,
+        "d": 23,
+        "c_lo": 8,
+        "c_hi": 8,
+        "count_hi": 0,
+        "placement": "figure14",
+        "r_worst_search": 0.9969115309111902,
+        "bound_3g_over_p": 192.0,
+        "bound_3g_over_p1": 186.1818181818182,
+        "n_ge_3g_over_p": true,
+        "nd": 5888,
+        "nd_ge_2g": true,
+        "graphs": [
+          {
+            "seed": 1,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 1.0434782608695652,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 0.0,
+            "nonadjacent_mean_cn": 2.002222521551724,
+            "two_arc_floor_r": 0.6956521739130435
+          },
+          {
+            "seed": 2,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 1.0434782608695652,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 0.0,
+            "nonadjacent_mean_cn": 1.9995959051724137,
+            "two_arc_floor_r": 0.6956521739130435
+          },
+          {
+            "seed": 3,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 1.0434782608695652,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 0.0,
+            "nonadjacent_mean_cn": 2.0006061422413794,
+            "two_arc_floor_r": 0.6956521739130435
+          }
+        ],
+        "r_count_max": 1.0434782608695652,
+        "bound_applies": true
+      },
+      {
+        "case": "32p-4096srv-h24",
+        "endpoints": 4096,
+        "ports": 32,
+        "n": 535,
+        "d": 24,
+        "c_lo": 7,
+        "c_hi": 8,
+        "count_hi": 351,
+        "placement": "figure14",
+        "r_worst_search": 0.9982661555288292,
+        "bound_3g_over_p": 384.0,
+        "bound_3g_over_p1": 372.3636363636364,
+        "n_ge_3g_over_p": true,
+        "nd": 12840,
+        "nd_ge_2g": true,
+        "graphs": [
+          {
+            "seed": 1,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 0.9570093457943926,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 0.0,
+            "nonadjacent_mean_cn": 1.0380648708081364,
+            "two_arc_floor_r": 0.638006230529595
+          },
+          {
+            "seed": 2,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 0.9570093457943926,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 0.0,
+            "nonadjacent_mean_cn": 1.0381088510170424,
+            "two_arc_floor_r": 0.638006230529595
+          },
+          {
+            "seed": 3,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 0.9570093457943926,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 0.0,
+            "nonadjacent_mean_cn": 1.0373831775700935,
+            "two_arc_floor_r": 0.638006230529595
+          }
+        ],
+        "r_count_max": 0.9570093457943926,
+        "bound_applies": true
+      },
+      {
+        "case": "32p-8192srv-h24",
+        "endpoints": 8192,
+        "ports": 32,
+        "n": 1172,
+        "d": 25,
+        "c_lo": 6,
+        "c_hi": 7,
+        "count_hi": 1160,
+        "placement": "figure14",
+        "r_worst_search": 0.9814082091936439,
+        "bound_3g_over_p": 768.0,
+        "bound_3g_over_p1": 744.7272727272727,
+        "n_ge_3g_over_p": true,
+        "nd": 29300,
+        "nd_ge_2g": true,
+        "graphs": [
+          {
+            "seed": 1,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 0.8387713310580204,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 0.0,
+            "nonadjacent_mean_cn": 0.5131560137948288,
+            "two_arc_floor_r": 0.5591808873720137
+          },
+          {
+            "seed": 2,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 0.8387713310580204,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 0.0,
+            "nonadjacent_mean_cn": 0.5133838428961993,
+            "two_arc_floor_r": 0.5591808873720137
+          },
+          {
+            "seed": 3,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 0.8387713310580204,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 0.0,
+            "nonadjacent_mean_cn": 0.5135982702857245,
+            "two_arc_floor_r": 0.5591808873720137
+          }
+        ],
+        "r_count_max": 0.8387713310580204,
+        "bound_applies": true
+      },
+      {
+        "case": "32p-2048srv-h2",
+        "endpoints": 2048,
+        "ports": 32,
+        "n": 256,
+        "d": 24,
+        "c_lo": 8,
+        "c_hi": 8,
+        "count_hi": 0,
+        "placement": "figure14",
+        "r_worst_search": 0.9854057494531655,
+        "bound_3g_over_p": 192.0,
+        "bound_3g_over_p1": 186.1818181818182,
+        "n_ge_3g_over_p": true,
+        "nd": 6144,
+        "nd_ge_2g": true,
+        "graphs": [
+          {
+            "seed": 1,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 1.0,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 0.0,
+            "nonadjacent_mean_cn": 2.1818181818181817,
+            "two_arc_floor_r": 0.6666666666666666
+          },
+          {
+            "seed": 2,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 1.0,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 0.0,
+            "nonadjacent_mean_cn": 2.1884131493506493,
+            "two_arc_floor_r": 0.6666666666666666
+          },
+          {
+            "seed": 3,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 1.0,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 0.0,
+            "nonadjacent_mean_cn": 2.174107142857143,
+            "two_arc_floor_r": 0.6666666666666666
+          }
+        ],
+        "r_count_max": 1.0,
+        "bound_applies": true
+      },
+      {
+        "case": "32p-4096srv-h2",
+        "endpoints": 4096,
+        "ports": 32,
+        "n": 564,
+        "d": 24,
+        "c_lo": 7,
+        "c_hi": 8,
+        "count_hi": 148,
+        "placement": "figure14",
+        "r_worst_search": 0.9966310140379783,
+        "bound_3g_over_p": 384.0,
+        "bound_3g_over_p1": 372.3636363636364,
+        "n_ge_3g_over_p": true,
+        "nd": 13536,
+        "nd_ge_2g": true,
+        "graphs": [
+          {
+            "seed": 1,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 0.9078014184397163,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 0.0,
+            "nonadjacent_mean_cn": 0.9837563652153318,
+            "two_arc_floor_r": 0.6052009456264775
+          },
+          {
+            "seed": 2,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 0.9078014184397163,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 0.0,
+            "nonadjacent_mean_cn": 0.9835195199936841,
+            "two_arc_floor_r": 0.6052009456264775
+          },
+          {
+            "seed": 3,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 0.9078014184397163,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 0.0,
+            "nonadjacent_mean_cn": 0.9824734535980737,
+            "two_arc_floor_r": 0.6052009456264775
+          }
+        ],
+        "r_count_max": 0.9078014184397163,
+        "bound_applies": true
+      },
+      {
+        "case": "32p-8192srv-h2",
+        "endpoints": 8192,
+        "ports": 32,
+        "n": 1244,
+        "d": 25,
+        "c_lo": 6,
+        "c_hi": 7,
+        "count_hi": 728,
+        "placement": "figure14",
+        "r_worst_search": 0.9995701011697717,
+        "bound_3g_over_p": 768.0,
+        "bound_3g_over_p1": 744.7272727272727,
+        "n_ge_3g_over_p": true,
+        "nd": 31100,
+        "nd_ge_2g": true,
+        "graphs": [
+          {
+            "seed": 1,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 0.790225080385852,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 0.0,
+            "nonadjacent_mean_cn": 0.4835189203744476,
+            "two_arc_floor_r": 0.5268167202572347
+          },
+          {
+            "seed": 2,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 0.790225080385852,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 0.0,
+            "nonadjacent_mean_cn": 0.4832456876752253,
+            "two_arc_floor_r": 0.5268167202572347
+          },
+          {
+            "seed": 3,
+            "nonadjacent_exists": true,
+            "dirac_holds": true,
+            "r_count": 0.790225080385852,
+            "counting_adjacent_pairs": 0,
+            "counting_mean_cn": 0.0,
+            "nonadjacent_mean_cn": 0.4833011261939081,
+            "two_arc_floor_r": 0.5268167202572347
+          }
+        ],
+        "r_count_max": 0.790225080385852,
+        "bound_applies": true
+      }
+    ],
+    "scans": [
+      {
+        "gpus": 4096,
+        "ports": 64,
+        "placement": "rail",
+        "n": [
+          232,
+          256
+        ],
+        "points": [
+          {
+            "case": "scan n=232",
+            "endpoints": 4096,
+            "ports": 64,
+            "n": 232,
+            "d": 46,
+            "c_lo": 17,
+            "c_hi": 18,
+            "count_hi": 152,
+            "bound_3g_over_p": 192.0,
+            "bound_3g_over_p1": 189.04615384615386,
+            "n_ge_3g_over_p": true,
+            "nd": 10672,
+            "nd_ge_2g": true,
+            "graphs": [
+              {
+                "seed": 1,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 1.0649103041858046,
+                "counting_adjacent_pairs": 7,
+                "counting_mean_cn": 3.7111111111111112,
+                "nonadjacent_mean_cn": 9.040680335507922,
+                "two_arc_floor_r": 0.767616191904048
+              },
+              {
+                "seed": 2,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 1.0670371656825286,
+                "counting_adjacent_pairs": 0,
+                "counting_mean_cn": 3.6379310344827585,
+                "nonadjacent_mean_cn": 9.031453867660764,
+                "two_arc_floor_r": 0.767616191904048
+              },
+              {
+                "seed": 3,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 1.0640803602355386,
+                "counting_adjacent_pairs": 2,
+                "counting_mean_cn": 3.765217391304348,
+                "nonadjacent_mean_cn": 9.039841565703634,
+                "two_arc_floor_r": 0.767616191904048
+              }
+            ],
+            "r_count_max": 1.0670371656825286,
+            "bound_applies": true
+          },
+          {
+            "case": "scan n=240",
+            "endpoints": 4096,
+            "ports": 64,
+            "n": 240,
+            "d": 46,
+            "c_lo": 17,
+            "c_hi": 18,
+            "count_hi": 16,
+            "bound_3g_over_p": 192.0,
+            "bound_3g_over_p1": 189.04615384615386,
+            "n_ge_3g_over_p": true,
+            "nd": 11040,
+            "nd_ge_2g": true,
+            "graphs": [
+              {
+                "seed": 1,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 1.039945836154367,
+                "counting_adjacent_pairs": 3,
+                "counting_mean_cn": 3.2151898734177213,
+                "nonadjacent_mean_cn": 8.732124352331606,
+                "two_arc_floor_r": 0.7420289855072464
+              },
+              {
+                "seed": 2,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 1.0406504065040652,
+                "counting_adjacent_pairs": 4,
+                "counting_mean_cn": 3.194915254237288,
+                "nonadjacent_mean_cn": 8.74520725388601,
+                "two_arc_floor_r": 0.7420289855072464
+              },
+              {
+                "seed": 3,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 1.0397698426129631,
+                "counting_adjacent_pairs": 4,
+                "counting_mean_cn": 3.1864406779661016,
+                "nonadjacent_mean_cn": 8.739507772020726,
+                "two_arc_floor_r": 0.7420289855072464
+              }
+            ],
+            "r_count_max": 1.0406504065040652,
+            "bound_applies": true
+          },
+          {
+            "case": "scan n=248",
+            "endpoints": 4096,
+            "ports": 64,
+            "n": 248,
+            "d": 47,
+            "c_lo": 16,
+            "c_hi": 17,
+            "count_hi": 128,
+            "bound_3g_over_p": 192.0,
+            "bound_3g_over_p1": 189.04615384615386,
+            "n_ge_3g_over_p": true,
+            "nd": 11656,
+            "nd_ge_2g": true,
+            "graphs": [
+              {
+                "seed": 1,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 0.9786556228098119,
+                "counting_adjacent_pairs": 7,
+                "counting_mean_cn": 3.6058091286307055,
+                "nonadjacent_mean_cn": 8.798427419354839,
+                "two_arc_floor_r": 0.7028140013726836
+              },
+              {
+                "seed": 2,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 0.9807646260675232,
+                "counting_adjacent_pairs": 7,
+                "counting_mean_cn": 3.5062240663900415,
+                "nonadjacent_mean_cn": 8.827217741935485,
+                "two_arc_floor_r": 0.7028140013726836
+              },
+              {
+                "seed": 3,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 0.9794356767097083,
+                "counting_adjacent_pairs": 4,
+                "counting_mean_cn": 3.5655737704918034,
+                "nonadjacent_mean_cn": 8.80641129032258,
+                "two_arc_floor_r": 0.7028140013726836
+              }
+            ],
+            "r_count_max": 0.9807646260675232,
+            "bound_applies": true
+          },
+          {
+            "case": "scan n=256",
+            "endpoints": 4096,
+            "ports": 64,
+            "n": 256,
+            "d": 48,
+            "c_lo": 16,
+            "c_hi": 16,
+            "count_hi": 0,
+            "bound_3g_over_p": 192.0,
+            "bound_3g_over_p1": 189.04615384615386,
+            "n_ge_3g_over_p": true,
+            "nd": 12288,
+            "nd_ge_2g": true,
+            "graphs": [
+              {
+                "seed": 1,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 0.9380152671755725,
+                "counting_adjacent_pairs": 1,
+                "counting_mean_cn": 3.168627450980392,
+                "nonadjacent_mean_cn": 8.906589673913043,
+                "two_arc_floor_r": 0.6666666666666666
+              },
+              {
+                "seed": 2,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 0.9380152671755725,
+                "counting_adjacent_pairs": 7,
+                "counting_mean_cn": 3.144578313253012,
+                "nonadjacent_mean_cn": 8.91893115942029,
+                "two_arc_floor_r": 0.6666666666666666
+              },
+              {
+                "seed": 3,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 0.9400244798041616,
+                "counting_adjacent_pairs": 2,
+                "counting_mean_cn": 3.0551181102362204,
+                "nonadjacent_mean_cn": 8.903532608695652,
+                "two_arc_floor_r": 0.6666666666666666
+              }
+            ],
+            "r_count_max": 0.9400244798041616,
+            "bound_applies": true
+          }
+        ],
+        "smallest_n_counting_ok": 248
+      },
+      {
+        "gpus": 16384,
+        "ports": 64,
+        "placement": "rail",
+        "n": [
+          1016,
+          1024
+        ],
+        "points": [
+          {
+            "case": "scan n=1016",
+            "endpoints": 16384,
+            "ports": 64,
+            "n": 1016,
+            "d": 47,
+            "c_lo": 16,
+            "c_hi": 17,
+            "count_hi": 128,
+            "bound_3g_over_p": 768.0,
+            "bound_3g_over_p1": 756.1846153846154,
+            "n_ge_3g_over_p": true,
+            "nd": 47752,
+            "nd_ge_2g": true,
+            "graphs": [
+              {
+                "seed": 1,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 1.0293181437426704,
+                "counting_adjacent_pairs": 0,
+                "counting_mean_cn": 0.0,
+                "nonadjacent_mean_cn": 2.1337057493329863,
+                "two_arc_floor_r": 0.686212095828447
+              },
+              {
+                "seed": 2,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 1.0293181437426704,
+                "counting_adjacent_pairs": 0,
+                "counting_mean_cn": 0.0,
+                "nonadjacent_mean_cn": 2.133559331684779,
+                "two_arc_floor_r": 0.686212095828447
+              },
+              {
+                "seed": 3,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 1.0293181437426704,
+                "counting_adjacent_pairs": 0,
+                "counting_mean_cn": 0.0,
+                "nonadjacent_mean_cn": 2.1349258964013798,
+                "two_arc_floor_r": 0.686212095828447
+              }
+            ],
+            "r_count_max": 1.0293181437426704,
+            "bound_applies": true
+          },
+          {
+            "case": "scan n=1024",
+            "endpoints": 16384,
+            "ports": 64,
+            "n": 1024,
+            "d": 48,
+            "c_lo": 16,
+            "c_hi": 16,
+            "count_hi": 0,
+            "bound_3g_over_p": 768.0,
+            "bound_3g_over_p1": 756.1846153846154,
+            "n_ge_3g_over_p": true,
+            "nd": 49152,
+            "nd_ge_2g": true,
+            "graphs": [
+              {
+                "seed": 1,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 1.0,
+                "counting_adjacent_pairs": 0,
+                "counting_mean_cn": 0.0,
+                "nonadjacent_mean_cn": 2.2091466346153847,
+                "two_arc_floor_r": 0.6666666666666666
+              },
+              {
+                "seed": 2,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 1.0,
+                "counting_adjacent_pairs": 0,
+                "counting_mean_cn": 0.0,
+                "nonadjacent_mean_cn": 2.208870192307692,
+                "two_arc_floor_r": 0.6666666666666666
+              },
+              {
+                "seed": 3,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 1.0,
+                "counting_adjacent_pairs": 0,
+                "counting_mean_cn": 0.0,
+                "nonadjacent_mean_cn": 2.2084254807692307,
+                "two_arc_floor_r": 0.6666666666666666
+              }
+            ],
+            "r_count_max": 1.0,
+            "bound_applies": true
+          }
+        ],
+        "smallest_n_counting_ok": 1024
+      },
+      {
+        "gpus": 16384,
+        "ports": 128,
+        "placement": "rail",
+        "n": [
+          464,
+          512
+        ],
+        "points": [
+          {
+            "case": "scan n=464",
+            "endpoints": 16384,
+            "ports": 128,
+            "n": 464,
+            "d": 92,
+            "c_lo": 35,
+            "c_hi": 36,
+            "count_hi": 144,
+            "bound_3g_over_p": 384.0,
+            "bound_3g_over_p1": 381.0232558139535,
+            "n_ge_3g_over_p": true,
+            "nd": 42688,
+            "nd_ge_2g": true,
+            "graphs": [
+              {
+                "seed": 1,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 1.0422391857506361,
+                "counting_adjacent_pairs": 12,
+                "counting_mean_cn": 9.632743362831858,
+                "nonadjacent_mean_cn": 18.15941304953992,
+                "two_arc_floor_r": 0.767616191904048
+              },
+              {
+                "seed": 2,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 1.0422612862868168,
+                "counting_adjacent_pairs": 19,
+                "counting_mean_cn": 9.626966292134831,
+                "nonadjacent_mean_cn": 18.14254345199368,
+                "two_arc_floor_r": 0.767616191904048
+              },
+              {
+                "seed": 3,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 1.0401659118804756,
+                "counting_adjacent_pairs": 19,
+                "counting_mean_cn": 9.835955056179776,
+                "nonadjacent_mean_cn": 18.150141741797565,
+                "two_arc_floor_r": 0.767616191904048
+              }
+            ],
+            "r_count_max": 1.0422612862868168,
+            "bound_applies": true
+          },
+          {
+            "case": "scan n=472",
+            "endpoints": 16384,
+            "ports": 128,
+            "n": 472,
+            "d": 93,
+            "c_lo": 34,
+            "c_hi": 35,
+            "count_hi": 336,
+            "bound_3g_over_p": 384.0,
+            "bound_3g_over_p1": 381.0232558139535,
+            "n_ge_3g_over_p": true,
+            "nd": 43896,
+            "nd_ge_2g": true,
+            "graphs": [
+              {
+                "seed": 1,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 1.0151596513693253,
+                "counting_adjacent_pairs": 29,
+                "counting_mean_cn": 9.514672686230249,
+                "nonadjacent_mean_cn": 18.25258945386064,
+                "two_arc_floor_r": 0.7464917076726809
+              },
+              {
+                "seed": 2,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 1.0126081582200248,
+                "counting_adjacent_pairs": 23,
+                "counting_mean_cn": 9.841870824053451,
+                "nonadjacent_mean_cn": 18.23056228140974,
+                "two_arc_floor_r": 0.7464917076726809
+              },
+              {
+                "seed": 3,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 1.0146148129799355,
+                "counting_adjacent_pairs": 24,
+                "counting_mean_cn": 9.607142857142858,
+                "nonadjacent_mean_cn": 18.227468388485338,
+                "two_arc_floor_r": 0.7464917076726809
+              }
+            ],
+            "r_count_max": 1.0151596513693253,
+            "bound_applies": true
+          },
+          {
+            "case": "scan n=480",
+            "endpoints": 16384,
+            "ports": 128,
+            "n": 480,
+            "d": 93,
+            "c_lo": 34,
+            "c_hi": 35,
+            "count_hi": 64,
+            "bound_3g_over_p": 384.0,
+            "bound_3g_over_p1": 381.0232558139535,
+            "n_ge_3g_over_p": true,
+            "nd": 44640,
+            "nd_ge_2g": true,
+            "graphs": [
+              {
+                "seed": 1,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 1.001691495648984,
+                "counting_adjacent_pairs": 24,
+                "counting_mean_cn": 9.217105263157896,
+                "nonadjacent_mean_cn": 17.94520725388601,
+                "two_arc_floor_r": 0.7340501792114695
+              },
+              {
+                "seed": 2,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 1.0013445789023347,
+                "counting_adjacent_pairs": 22,
+                "counting_mean_cn": 9.235807860262009,
+                "nonadjacent_mean_cn": 17.925161917098446,
+                "two_arc_floor_r": 0.7340501792114695
+              },
+              {
+                "seed": 3,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 1.0028155220957278,
+                "counting_adjacent_pairs": 25,
+                "counting_mean_cn": 9.085714285714285,
+                "nonadjacent_mean_cn": 17.947150259067357,
+                "two_arc_floor_r": 0.7340501792114695
+              }
+            ],
+            "r_count_max": 1.0028155220957278,
+            "bound_applies": true
+          },
+          {
+            "case": "scan n=488",
+            "endpoints": 16384,
+            "ports": 128,
+            "n": 488,
+            "d": 94,
+            "c_lo": 33,
+            "c_hi": 34,
+            "count_hi": 280,
+            "bound_3g_over_p": 384.0,
+            "bound_3g_over_p1": 381.0232558139535,
+            "n_ge_3g_over_p": true,
+            "nd": 45872,
+            "nd_ge_2g": true,
+            "graphs": [
+              {
+                "seed": 1,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 0.9726520758301341,
+                "counting_adjacent_pairs": 19,
+                "counting_mean_cn": 9.556503198294243,
+                "nonadjacent_mean_cn": 18.02330747090477,
+                "two_arc_floor_r": 0.7143355423787932
+              },
+              {
+                "seed": 2,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 0.9717098629974498,
+                "counting_adjacent_pairs": 21,
+                "counting_mean_cn": 9.642398286937901,
+                "nonadjacent_mean_cn": 18.0371355274684,
+                "two_arc_floor_r": 0.7143355423787932
+              },
+              {
+                "seed": 3,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 0.973846885401807,
+                "counting_adjacent_pairs": 25,
+                "counting_mean_cn": 9.373650107991361,
+                "nonadjacent_mean_cn": 18.014547616068075,
+                "two_arc_floor_r": 0.7143355423787932
+              }
+            ],
+            "r_count_max": 0.973846885401807,
+            "bound_applies": true
+          },
+          {
+            "case": "scan n=496",
+            "endpoints": 16384,
+            "ports": 128,
+            "n": 496,
+            "d": 94,
+            "c_lo": 33,
+            "c_hi": 34,
+            "count_hi": 16,
+            "bound_3g_over_p": 384.0,
+            "bound_3g_over_p1": 381.0232558139535,
+            "n_ge_3g_over_p": true,
+            "nd": 46624,
+            "nd_ge_2g": true,
+            "graphs": [
+              {
+                "seed": 1,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 0.9651272384542884,
+                "counting_adjacent_pairs": 32,
+                "counting_mean_cn": 8.633620689655173,
+                "nonadjacent_mean_cn": 17.73175931139892,
+                "two_arc_floor_r": 0.7028140013726836
+              },
+              {
+                "seed": 2,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 0.9648619999214793,
+                "counting_adjacent_pairs": 12,
+                "counting_mean_cn": 8.65702479338843,
+                "nonadjacent_mean_cn": 17.726359504464646,
+                "two_arc_floor_r": 0.7028140013726836
+              },
+              {
+                "seed": 3,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 0.9652788688138255,
+                "counting_adjacent_pairs": 27,
+                "counting_mean_cn": 8.590618336886994,
+                "nonadjacent_mean_cn": 17.722347357412918,
+                "two_arc_floor_r": 0.7028140013726836
+              }
+            ],
+            "r_count_max": 0.9652788688138255,
+            "bound_applies": true
+          },
+          {
+            "case": "scan n=504",
+            "endpoints": 16384,
+            "ports": 128,
+            "n": 504,
+            "d": 95,
+            "c_lo": 32,
+            "c_hi": 33,
+            "count_hi": 256,
+            "bound_3g_over_p": 384.0,
+            "bound_3g_over_p1": 381.0232558139535,
+            "n_ge_3g_over_p": true,
+            "nd": 47880,
+            "nd_ge_2g": true,
+            "graphs": [
+              {
+                "seed": 1,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 0.9338982728810016,
+                "counting_adjacent_pairs": 26,
+                "counting_mean_cn": 9.401673640167363,
+                "nonadjacent_mean_cn": 17.81375466853408,
+                "two_arc_floor_r": 0.6843776106934002
+              },
+              {
+                "seed": 2,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 0.9353911736160009,
+                "counting_adjacent_pairs": 28,
+                "counting_mean_cn": 9.254201680672269,
+                "nonadjacent_mean_cn": 17.817693744164334,
+                "two_arc_floor_r": 0.6843776106934002
+              },
+              {
+                "seed": 3,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 0.9350352882987426,
+                "counting_adjacent_pairs": 18,
+                "counting_mean_cn": 9.26954732510288,
+                "nonadjacent_mean_cn": 17.817431139122316,
+                "two_arc_floor_r": 0.6843776106934002
+              }
+            ],
+            "r_count_max": 0.9353911736160009,
+            "bound_applies": true
+          },
+          {
+            "case": "scan n=512",
+            "endpoints": 16384,
+            "ports": 128,
+            "n": 512,
+            "d": 96,
+            "c_lo": 32,
+            "c_hi": 32,
+            "count_hi": 0,
+            "bound_3g_over_p": 384.0,
+            "bound_3g_over_p1": 381.0232558139535,
+            "n_ge_3g_over_p": true,
+            "nd": 49152,
+            "nd_ge_2g": true,
+            "graphs": [
+              {
+                "seed": 1,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 0.9161090712541704,
+                "counting_adjacent_pairs": 18,
+                "counting_mean_cn": 8.775303643724696,
+                "nonadjacent_mean_cn": 17.91458019578313,
+                "two_arc_floor_r": 0.6666666666666666
+              },
+              {
+                "seed": 2,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 0.9163652634326411,
+                "counting_adjacent_pairs": 8,
+                "counting_mean_cn": 8.75,
+                "nonadjacent_mean_cn": 17.909356174698797,
+                "two_arc_floor_r": 0.6666666666666666
+              },
+              {
+                "seed": 3,
+                "nonadjacent_exists": true,
+                "dirac_holds": true,
+                "r_count": 0.9177683172753753,
+                "counting_adjacent_pairs": 22,
+                "counting_mean_cn": 8.589795918367347,
+                "nonadjacent_mean_cn": 17.909864457831326,
+                "two_arc_floor_r": 0.6666666666666666
+              }
+            ],
+            "r_count_max": 0.9177683172753753,
+            "bound_applies": true
+          }
+        ],
+        "smallest_n_counting_ok": 488
+      }
+    ]
+  }
+}
