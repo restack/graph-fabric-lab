@@ -1,7 +1,7 @@
 # 외부 저장소 검토: spraypoint-flow-bypass
 
 - 작성일: 2026-12-07
-- 대상: github.com/VincentNguyenDuc/spraypoint-flow-bypass. UW CSE 561(2026 가을) 과제이고 C++와 ns-3로 썼다. 사본은 `sources/ext/spraypoint-flow-bypass`이고 HEAD는 `bccd3f9`(2026-12-06)다. 빌드하거나 실행하지 않았다. 코드, 보고서 PDF, git 이력만 읽었다.
+- 대상: github.com/VincentNguyenDuc/spraypoint-flow-bypass. UW CSE 561(2026 가을) 과제이고 C++와 ns-3로 썼다. 사본은 `sources/ext/spraypoint-flow-bypass`(로컬, 라이선스가 없어 미배포)이고 HEAD는 `bccd3f9`(2026-12-06)다. 빌드하거나 실행하지 않았다. 코드, 보고서 PDF, git 이력만 읽었다.
 - 목적: Phase 1(Figure 7, 11, 12, 13, 14 재현)의 교차 확인 대상이 될 측정값을 찾는다. 우리 선택과 다른 곳을 적는다.
 - 태그: [외부 코드 경로:줄]은 HEAD의 파일이고 경로는 사본 루트 기준이다. [외부 보고서 §n, p.n]은 `report/report.pdf`(4쪽, 2026-12-07 06:03 KST 빌드)다. [외부 기록 커밋:경로]는 HEAD에서 지워졌지만 git 이력에 남은 파일이다. 우리 쪽 태그는 브리프 0절을 따른다. [추론, 스크래치 계산]은 이 검토에서 저장소 밖 스크립트로 직접 계산한 값이다. 스크립트는 Phase 1에서 다시 만든다.
 - 이 저장소의 "f"는 두 가지 뜻으로 쓰였다. 11월 기록에서 f는 작은 flow의 바이트 비율이었고 12-06에 S로 이름을 바꿨다 [외부 기록 7671f73]. 이 문서는 바이트 비율을 S, 활성 비율을 f로 쓴다.

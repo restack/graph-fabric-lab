@@ -42,7 +42,7 @@
 |---|---|---|---|
 | B9. MoSE, ACOS의 본문 | 해소 | 둘 다 읽었다. MoSE는 그룹 1024개를 degree 4 random regular graph로 잇는 flow 수준 모델이고 flow마다 최단 경로 하나를 쓰며 transport가 없다. ACOS는 GPU 16–64개 수준의 splittable random expander를 ASTRA-sim analytical 백엔드로 쟀다. ACOS는 스위치 없는 direct-connect다. MoSE의 노드는 랙이나 GPU 섬 같은 그룹이고 OCS로 잇는다. RNG의 ToR 수준과 가장 가깝다 (README 리뷰에서 정정) | related-work 1.1, 2.1(R2, R4), 3 |
 | B10. ASTRA-sim 각 백엔드의 임의 토폴로지·커스텀 라우팅 지원 범위 | 해소 | 임의 그래프와 Spraypoint를 함께 받는 백엔드는 없다. analytical은 Ring, FullyConnected, Switch만 받는다. ns-3는 임의 그래프를 받지만 BFS 최단 경로 next hop을 쓰고 ingress 포트를 next-hop 함수에 넘기지 않는다. htsim 프런트엔드는 fat-tree만 받는다 | related-work 4.2 |
-| B11. 발표 영상의 슬라이드 | 해소 | NANOG 98 영상을 받아 장애 슬라이드와 주요 슬라이드를 캡처했다(`sources/talk/slides/`). 논문에 없는 발표 내용은 talk-and-press 3절 표에 있다 | talk-and-press 1, 2, 3 |
+| B11. 발표 영상의 슬라이드 | 해소 | NANOG 98 영상을 받아 장애 슬라이드와 주요 슬라이드를 캡처했다(로컬 `sources/talk/slides/`, 미배포. 영상 https://www.youtube.com/watch?v=AVKZmklWsAQ). 논문에 없는 발표 내용은 talk-and-press 3절 표에 있다 | talk-and-press 1, 2, 3 |
 | B12. UEC 계열 packet spray transport의 공개 시뮬레이터 현황 | 해소 | uet-htsim에 oblivious, bitmap, REPS, mixed spray와 RoCE·DCQCN·PFC가 있고 스위치 next-hop 함수가 ingress 포트를 받는다. related-work는 Phase 3 시뮬레이터로 uet-htsim에 새 GraphSwitch를 쓰는 안을 권한다 [추론]. 결정은 운영자 몫이다 | related-work 4.3–4.5 |
 
 ## 3. Phase 0에서 새로 나온 항목

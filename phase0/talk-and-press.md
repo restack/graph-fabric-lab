@@ -8,14 +8,16 @@
 
 ## 1. 자료
 
-| 자료 | 내용 | 로컬 사본 |
+RNG 논문 외의 사본은 저작권 때문에 저장소에 넣지 않고 로컬에만 둔다. 파일 목록과 원문 링크는 [`sources/README.md`](../sources/README.md)에 있다.
+
+| 자료 | 내용 | 로컬 사본(미배포) |
 |---|---|---|
 | 발표 영상 | "RNG: Flat Datacenter Networks at Scale", Ratul Mahajan, NANOG 98, Miami, 2026년 10월. YouTube NANOG 채널 https://www.youtube.com/watch?v=AVKZmklWsAQ, 업로드 2026-10-30, 길이 35:05. 본 발표는 01:03–27:10, Q&A는 27:20–34:56 | `sources/talk/nanog-rng-mahajan.mp4`(720p, gitignore), `.en-orig.vtt`, `.transcript.txt`, `.meta.json` |
 | 장애 슬라이드 1080p 구간 | 같은 영상의 24:50–26:05 | `sources/talk/nanog-rng-mahajan.1080p-failure-slide.mp4`(gitignore) |
-| 슬라이드 캡처 | 장애 슬라이드와 앞뒤 슬라이드, 그 밖의 주요 슬라이드 | `sources/talk/slides/*.png`. 파일명 앞 네 자리가 영상 시각 mmss |
-| Amazon Science 블로그 | "How flat is replacing fat in AWS data center networks", Bernardi·Mahajan·Comandur, 2026-05-28 | `sources/press/amazon-science-2026-05-28.txt` |
-| InfoQ | "AWS Replaces Fat-Tree Data Center Networks with Random Graph Theory, Cutting Routers by 69%", Steef-Jan Wiggers, 2026-06-04 | `sources/press/infoq-2026-06-04.txt` |
-| Network World | "New data center routing design cuts AWS networking energy costs by 40%, Amazon claims", John E. Dunn, 2026-06-05 | `sources/press/networkworld-2026-06-05.txt` |
+| 슬라이드 캡처 | 장애 슬라이드와 앞뒤 슬라이드, 그 밖의 주요 슬라이드 | `sources/talk/slides/*.png`. 파일명 앞 네 자리가 영상 시각 mmss이고, 시각별 영상 링크는 `sources/README.md`에 있다 |
+| Amazon Science 블로그 | "How flat is replacing fat in AWS data center networks", Bernardi·Mahajan·Comandur, 2026-05-28, https://www.amazon.science/blog/how-flat-is-replacing-fat-in-aws-data-center-networks | `sources/press/amazon-science-2026-05-28.txt` |
+| InfoQ | "AWS Replaces Fat-Tree Data Center Networks with Random Graph Theory, Cutting Routers by 69%", Steef-Jan Wiggers, 2026-06-04, https://www.infoq.com/news/2026/06/aws-random-graph-data-center/ | `sources/press/infoq-2026-06-04.txt` |
+| Network World | "New data center routing design cuts AWS networking energy costs by 40%, Amazon claims", John E. Dunn, 2026-06-05, https://www.networkworld.com/article/4181879/new-data-center-routing-design-cuts-aws-networking-energy-costs-by-40-amazon-claims.html | `sources/press/networkworld-2026-06-05.txt` |
 | Amazon News 영상(추가) | "How AWS's radical network redesign is forging a more resilient cloud", 2026-05-28, 5:50, https://www.youtube.com/watch?v=yDoRYRRPOA0 | `sources/press/amazon-news-video-2026-05-28.captions.txt` |
 
 - 장소와 시기는 제목 슬라이드의 "NANOG 98 | Oct 2026"과 화면 하단 로고 "NANOG MIAMI N98 2026"에서 읽었다. [발표]
@@ -37,7 +39,7 @@
 - 계열은 둘이다. Fat tree는 진한 파란 실선과 옅은 파란 음영, RNG는 주황 실선이다. [발표]
 - RNG에도 음영이 있다면 선 두께 안에 들어간다. 선 두께는 y로 약 0.005다. [발표, 판독]
 - 슬라이드에 없는 것은 토폴로지 크기(n, d, 포트 수, 서버 수), 설계 oversubscription, 시행 수, 음영의 통계량, 라우팅 방식, "ideal"의 정의다. 슬라이드 번호도 없다. [발표]
-- 저장한 캡처는 `sources/talk/slides/2510-failures-degrade-gracefully.png`(슬라이드 부분, 1260×705)와 `2510-failures-degrade-gracefully.full-1080p.png`(전체 화면)다. 앞뒤 슬라이드는 `2452-throughput-before-failure-slide.png`, `2602-summary-after-failure-slide.png`다.
+- 저장한 캡처는 `sources/talk/slides/2510-failures-degrade-gracefully.png`(슬라이드 부분, 1260×705)와 `2510-failures-degrade-gracefully.full-1080p.png`(전체 화면)다. 앞뒤 슬라이드는 `2452-throughput-before-failure-slide.png`, `2602-summary-after-failure-slide.png`다. 캡처는 배포하지 않는다. 같은 화면은 [영상 25:10](https://www.youtube.com/watch?v=AVKZmklWsAQ&t=1510s)에서 볼 수 있다.
 
 ### 2.2 판독값
 

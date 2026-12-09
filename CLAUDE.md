@@ -9,14 +9,14 @@ The full brief is `docs/research-brief.md`. Read it before any work. Its section
 - Sessions run under `/pstack:poteto-mode`. Subagents are `pstack:poteto-agent`, model per `~/.claude/rules/pstack-models.md`.
 - One decision log: `decisions.tsv`, append-only, written with the pstack `show-me-your-work` `log.sh` helper. One row per decision or checkpoint, evidence as a path or commit.
 - Phase status lives in `docs/status.md`. Update it when a phase starts, stops at a gate, or ends.
-- Remote: `origin` is the private repo `github.com/restack/graph-fabric-lab`. Push `main` after each reviewed merge or commit batch. Unit branches stay local until merged. Keep it private while `sources/` holds third-party copies (paper PDF, press text, talk captions and frames).
+- Remote: `origin` is the private repo `github.com/restack/graph-fabric-lab`. Push `main` after each reviewed merge or commit batch. Unit branches stay local until merged. `sources/` tracks only the RNG paper (CC BY 4.0). Press text, talk captions and frames stay local and untracked (`sources/README.md`). Earlier commits still hold them and `paper/paper-review.md`, so keep the repo private until the history is cleaned.
 
 ## Layout
 
 | Path | Contents |
 | --- | --- |
 | `docs/research-brief.md` | The brief as received. Do not edit. Corrections go in phase outputs. |
-| `sources/` | Primary sources: the arXiv v3 PDF and its text extraction, talk transcripts, slide frames. |
+| `sources/` | Primary sources. Tracked: the arXiv v3 PDF and its text extraction (CC BY 4.0). Local only: talk transcripts, slide frames, press copies, related PDFs. `sources/README.md` lists every file with its original. |
 | `phase0/` | Phase 0 outputs: source cross-check, unknowns, related work, talk slide notes. |
 | `phase1/` and later | Code and results per phase, created when the phase starts. |
 | `src/rnglab/`, `tests/`, `experiments/`, `scripts/` | Phase 1 onward: the `rnglab` package, its tests, experiment configs, and `scripts/gates.py`. `uv run rnglab run experiments/<x>.yaml` writes `results/<experiment>/<run>/`. |

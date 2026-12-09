@@ -10,7 +10,7 @@ Code: Apache License, Version 2.0 (LICENSE)
 Documentation, paper, figures and result data: Creative Commons Attribution 4.0
 International (LICENSES/CC-BY-4.0.txt)
   docs/, phase0/ to phase3/, paper/ (except paper/scripts/), results/,
-  decisions.tsv, .audit/, README.md, CITATION.cff and the figures under these
+  decisions.tsv, .audit/, README.md, sources/README.md, CITATION.cff and the figures under these
   directories.
 
 Third-party software
@@ -20,7 +20,10 @@ Third-party software
   third_party/uet-htsim/LICENSE-Transport-WG.txt and apply to that code only.
 
 Third-party material
-  Copies of third-party papers, articles, talk captions and slide frames are not
-  covered by either license and are not distributed with the public repository.
-  The RNG paper is cited, not redistributed: G. Bernardi et al., "RNG: Flat
-  Datacenter Networks at Scale", arXiv:2604.15261.
+  sources/rng-2604.15261v3.pdf is G. Bernardi et al., "RNG: Flat Datacenter
+  Networks at Scale", arXiv:2604.15261v3, licensed by its authors under CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). sources/rng-2604.15261v3.txt is
+  a plain-text extraction of it under the same license. Neither file is covered by
+  this repository's own licenses.
+  Copies of press articles, video captions and talk slide frames are not
+  distributed. sources/README.md lists their originals.

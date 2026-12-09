@@ -21,3 +21,5 @@ results/u0-empty/
 # uet-htsim checkout and build, recreated by third_party/uet-htsim/build.sh
 /third_party/uet-htsim/src/
 /third_party/uet-htsim/build/
+sources/press/
+sources/talk/
