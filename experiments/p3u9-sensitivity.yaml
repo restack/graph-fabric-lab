@@ -1,10 +1,11 @@
 # P3-U9 Part B: do P3-U5's ordering and verdict hold at 400 Gb/s, at half and double the message size,
 # and at half and double the switch queue? Same design, workloads and transport as P3-U5 and
 # experiments/p3u9-distributed.yaml; RNG oblivious, REPS, oracle and Part A's best scheme (hose), tree
-# REPS (the tree's better spray mode in P3-U5), seed 1 only. The base column is P3-U5's stored seed-1
+# REPS (the tree's better spray mode in P3-U5), seed 1 only; the permutation runs at 400 Gb/s only
+# (budget, logged in .audit/p3u9.tsv before this run). The base column is P3-U5's stored seed-1
 # runs and Part A's seed-1 hose run, read paired (src/rnglab/experiments/htsim_weighted.py, variants).
 # The design and the rule were fixed in .audit/p3u9.tsv before this run; scripts/gate_units/p3u9.py
-# applies them. Needs third_party/uet-htsim/build.sh (for -q_bdp). About 2 h on 8 workers; a rerun
+# applies them. Needs third_party/uet-htsim/build.sh (for -q_bdp). About 2.5 h on 8 workers; a rerun
 # resumes from the checkpoint directory.
 #   uv run rnglab run experiments/p3u9-sensitivity.yaml
 experiment: p3u9-sensitivity
@@ -32,5 +33,5 @@ variants:
   link-400g: {extra: [-linkspeed_gbps, 400]}  # NIC too; the queue stays 1 BDP, which grows 4x
   size-half: {size_scale: 0.5, workloads: [ring, all_to_all]}  # the permutation has no size
   size-double: {size_scale: 2.0, workloads: [ring, all_to_all]}
-  queue-half: {extra: [-q_bdp, 0.5]}  # ECN thresholds stay at 20% / 80% of BDP
-  queue-double: {extra: [-q_bdp, 2.0]}
+  queue-half: {extra: [-q_bdp, 0.5], workloads: [ring, all_to_all]}  # ECN thresholds stay at 20% / 80% of BDP
+  queue-double: {extra: [-q_bdp, 2.0], workloads: [ring, all_to_all]}

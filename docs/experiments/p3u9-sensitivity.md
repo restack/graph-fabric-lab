@@ -2,7 +2,7 @@
 
 - 논문 대상: 없음. 외부 리뷰 M5의 요청(400G, 메시지 크기, 큐 크기에 대한 민감도)으로 P3-U5의 순서와 판정이 버티는지 본다(P3-U9 B부)
 - 토폴로지와 라우팅: P3-U5와 같은 RNG(64포트, GPU 4,096개, rail 배치, ToR 232개, [random regular](../topologies/rng-random-regular.md) d=46, [Spraypoint](../routing/spraypoint.md) p=46, h=4)와 3계층 [rail fat-tree](../topologies/rail-fat-tree.md)
-- 트래픽: P3-U5와 같은 ring all-reduce, MoE all-to-all, 끝나지 않는 permutation. 메시지 크기 변형은 ring과 all-to-all만 반·두 배로 바꾼다(permutation은 크기가 없다)
+- 트래픽: P3-U5와 같은 ring all-reduce, MoE all-to-all, 끝나지 않는 permutation. 메시지 크기 변형은 ring과 all-to-all만 반·두 배로 바꾼다(permutation은 크기가 없다). 예산 때문에 permutation은 400G 변형에서만 돌리고, 나머지 변형의 판정은 기준의 permutation 칸을 쓴다
 - 솔버: 가중 선택을 더한 `htsim_graph`, UEC NSCC. 변형은 `-linkspeed_gbps 400`(NIC도 같이, 큐는 1 BDP 그대로라 4배가 된다), `-q_bdp 0.5`와 `2`(ECN 문턱은 BDP의 20%/80% 그대로)다. RNG 모드는 oblivious, REPS, oracle 가중, A부에서 가장 나은 스위치 로컬 가중치(hose), 트리는 REPS 하나
 - 게이트: [`scripts/gate_units/p3u9.py`](../../scripts/gate_units/p3u9.py). G1–G3과 실행 전에 `.audit/p3u9.tsv`에 고정한 B부 규칙(H1 판정 단어, H2 A부 단어, H3 기준 차이 0.10 넘는 모드 순서)
 - 보고와 노트: [P3-U9 노트](../../phase3/notes/u9.md)
@@ -63,7 +63,9 @@
 | `variants.size-double.size_scale` | `2.0` |
 | `variants.size-double.workloads` | `[ring, all_to_all]` |
 | `variants.queue-half.extra` | `[-q_bdp, 0.5]` |
+| `variants.queue-half.workloads` | `[ring, all_to_all]` |
 | `variants.queue-double.extra` | `[-q_bdp, 2.0]` |
+| `variants.queue-double.workloads` | `[ring, all_to_all]` |
 
 ## 다시 돌리기
 
