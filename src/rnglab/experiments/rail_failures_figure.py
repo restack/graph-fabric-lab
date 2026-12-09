@@ -11,12 +11,13 @@ import json
 from pathlib import Path
 
 import matplotlib
+import matplotlib.lines
 from matplotlib.figure import Figure
 
 from rnglab.experiments.rail_failures import ROUTINGS, failure_class
 
 matplotlib.use("Agg")
-CLASSES = {"SPINE": "spine / aggregation", "LEAF": "leaf or ToR (PXN to rail r+1)", "LINK1": "one link",
+CLASSES = {"SPINE": "spine or agg.", "LEAF": "leaf or ToR\n(pxn1)", "LINK1": "one link",
            "R1": "1% links", "R5": "5% links", "R10": "10% links"}
 STYLE = {"clos ECMP": ("#1f6f8b", "o"), "tree ECMP": ("#8a8a8a", "s"), "rng even": ("#d1495b", "v"),
          "rng oracle": ("#edae49", "D")}
@@ -83,16 +84,17 @@ def _plot(spans: dict, path: Path) -> None:
         ax.axhline(1.0, color="#bbbbbb", lw=0.8)
         ax.set_yscale("log")
         ax.set_yticks([1, 1.25, 1.5, 2, 3, 4, 6], ["1", "1.25", "1.5", "2", "3", "4", "6"])
-        ax.set_xticks(range(len(CLASSES)), list(CLASSES.values()), rotation=25, ha="right", fontsize=8)
+        ax.set_xticks(range(len(CLASSES)), list(CLASSES.values()), fontsize=8)
         ax.set_title(titles[value], fontsize=10)
         ax.tick_params(colors="#555555")
         for side in ("top", "right"):
             ax.spines[side].set_visible(False)
-    axes[0].set_ylabel("completion time ratio (marker: worst instance, bar: min-max)")
+    axes[0].set_ylabel("completion time ratio")
     handles = {}
     for h, label in zip(*axes[0].get_legend_handles_labels()):
         handles.setdefault(label, h)
-    fig.legend(list(handles.values()), list(handles), frameon=False, fontsize=8, ncols=4, loc="outside lower center")
+    handles["worst instance (marker), min-max over instances (bar)"] = matplotlib.lines.Line2D([], [], color="#555555")
+    fig.legend(list(handles.values()), list(handles), frameon=False, fontsize=8, ncols=5, loc="outside lower center")
     path.parent.mkdir(parents=True, exist_ok=True)
     with matplotlib.rc_context({"svg.fonttype": "none", "svg.hashsalt": "p3u10"}):
         fig.savefig(path, metadata={"Date": None})
