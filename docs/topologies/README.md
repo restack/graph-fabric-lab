@@ -4,24 +4,29 @@ graph-fabric-lab의 시뮬레이션이 쓰는 네트워크 토폴로지와 그 �
 
 모든 생성기는 같은 `Topology`(CSR arc, `arc_capacity`, `endpoint`, `capacity`)를 만들고, 두 라우팅 빌더는 같은 `Routing`(`level`, `next_hop`, `first_hop`, `dst_index`)을 만든다. 그래서 경로 길이, min cut, LP, ECMP 코드는 토폴로지나 라우팅 종류로 갈라지지 않는다. 장애는 `failures.fail`이 `Topology`를 받아 줄어든 `Topology`를 돌려주는 함수이고, 라우팅은 그 결과에 다시 만든다.
 
-![생성기 네 개, Topology, failures.fail, 라우팅 빌더 두 개, Routing으로 이어지는 흐름](figures/overview.svg)
+AI 패브릭은 GPU NIC의 배치(`Attachment`)도 돌려준다. 한 `Routing` 위에서 링크별 몫을 균등하게 나누거나 LP로 구할 수 있다. 패킷 실험은 그래프와 선택한 가중치를 GraphSwitch에 넘긴다.
+
+![그래프와 AI 패브릭 생성기에서 Topology, Routing, 경로 분할, GraphSwitch로 이어지는 흐름](figures/overview.svg)
 
 ## 토폴로지
 
 | 페이지 | 한 줄 | 코드 | 실험에 쓰인 설계 | 쓰인 곳 |
 |---|---|---|---|---|
-| [random regular](rng-random-regular.md) | ToR마다 무작위 ToR d개와 링크 하나씩인 단순 d-정규 그래프. 기본 RNG 그래프. Phase 3 1:1 AI 설계도 여기 | `topology.random_regular`, `aifabric.rng` | n = 1000, d = 64(L); n = 960, d = 64, P = 128; n = 192, d = 16, P = 32; n = 256, d = 16(S2); 축소 A, B, C(n = 288, 288, 384) | U1–U8, U6b, P2-U0, P3-U0 |
+| [random regular](rng-random-regular.md) | ToR마다 무작위 ToR d개와 링크 하나씩인 단순 d-정규 그래프. 기본 RNG 그래프. Phase 3 1:1 AI 설계도 여기 | `topology.random_regular`, `aifabric.rng` | n = 1000, d = 64(L); n = 960, d = 64, P = 128; n = 192, d = 16, P = 32; n = 256, d = 16(S2); 축소 A, B, C(n = 288, 288, 384). AI rail 설계는 232·464·1,016 ToR | U1–U8, U6b, P2-U0·U1·U3, P3-U0–U10 (U8은 all-rail·per-rail RNG) |
 | [configuration model](rng-configuration-model.md) | 반쪽 간선 짝짓기에서 루프를 버리고 중복을 합친 그래프. 평균 차수 약 62 | `topology.configuration_model` | n = 1000, d = 64; n = 256, d = 16 | U2, U3, U4 비교 |
 | [ShuffleBox](rng-shufflebox.md) | 논문 §6의 방, 패널, ShuffleBox, 트렁크를 짓고 광섬유 경로를 따라간 그래프 | `shufflebox.generate`, `expansion.py` | n = 1000, d = 64, 방 10 × 100, 박스 500; n = 960, d = 64, 방 10 × 96, 박스 480, `keep_parallel`; n = 256, d = 16, 방 4; 증설 방 1–5 × 100 | U7, P2-U2, P2-U3 |
-| [fat tree](fat-tree.md) | 3계층 fat tree, 3:1은 agg–spine 사이, pod 안 ToR–agg 병렬 링크 | `fattree.topology`, `fattree.pod_cut_bound` | 32포트 pod 8 × 24(192 + 128 + 32); 128포트 pod 40 × 24(960 + 640 + 160, 링크 4개, spine–pod 3–4); 64포트 pod 16 × 24(축소 C) | U6, U6b, P2-U0, P2-U2 |
-| [rail-optimized fat tree](rail-fat-tree.md) | GPU NIC i를 rail leaf i에 꽂는 non-blocking 2·3계층 트리. GPU–스위치 연결(`Attachment`)과 GPU→스위치 수요 집계도 여기 | `aifabric.rail_fat_tree`, `attachment` | GPU 1K, 4K, 16K × 64·128포트(24–1,280 스위치) | P3-U0 |
+| [fat tree](fat-tree.md) | 3계층 fat tree, 3:1은 agg–spine 사이, pod 안 ToR–agg 병렬 링크 | `fattree.topology`, `fattree.pod_cut_bound` | 32포트 pod 8 × 24(192 + 128 + 32); 128포트 pod 40 × 24(960 + 640 + 160, 링크 4개, spine–pod 3–4); 64포트 pod 16 × 24(축소 C) | U6, U6b, P2-U0–U2, P3-U1 비용 비교, P3-U3·U5 검증 |
+| [all-rail tree (rail-optimized fat tree)](rail-fat-tree.md) | GPU NIC i를 rail leaf i에 꽂는 non-blocking 2·3계층 트리. GPU–스위치 연결(`Attachment`)과 GPU→스위치 수요 집계도 여기 | `aifabric.rail_fat_tree`, `attachment` | GPU 1K, 4K, 16K × 64·128포트(24–1,280 스위치) | P3-U0–U2 설계·용량, U4–U6·U9 패킷 비교 기준, U7·U8 비용, U10 장애 |
+| [per-rail Clos](rail-fat-tree.md#rail별-clos-per-rail-clos) | rail별로 분리된 Clos. 같은 rail의 NIC끼리 도달한다 | `aifabric.per_rail_clos` | GPU 4,096개에서 8 plane, 192스위치 | P3-U7 도달성, U8 계층 경계, U10 장애 |
 
 ## 라우팅
 
-| 페이지 | 한 줄 | 코드 | 쓰는 토폴로지 |
+| 페이지 | 한 줄 | 코드 | 쓰는 토폴로지와 실험 |
 |---|---|---|---|
-| [Spraypoint](../routing/spraypoint.md) | 출발지는 모든 이웃으로 스프레이하고, 그 뒤 목적지별 레벨 WP0..WPℓ, IR, OR을 따라 포인팅한다. p, h와 S1–S6 플래그 | `spraypoint.build` | random regular, configuration model, ShuffleBox |
-| [ECMP 최단 경로](../routing/shortest-path.md) | t에 한 홉 가까운 이웃 전부가 next hop. fat tree에서는 up-down, 장애 뒤에는 valley 경로가 섞일 수 있다 | `shortest.build` | fat tree, rail-optimized fat tree, random regular(Figure 12 비교군) |
+| [Spraypoint](../routing/spraypoint.md) | 출발지는 모든 이웃으로 스프레이하고, 그 뒤 목적지별 레벨 WP0..WPℓ, IR, OR을 따라 포인팅한다. p, h와 S1–S6 플래그 | `spraypoint.build` | random regular, configuration model, ShuffleBox. P3-U0–U10의 RNG 실험 |
+| [ECMP 최단 경로](../routing/shortest-path.md) | t에 한 홉 가까운 이웃 전부가 next hop. fat tree에서는 up-down, 장애 뒤에는 valley 경로가 섞일 수 있다 | `shortest.build` | fat tree, all-rail tree, per-rail Clos, random regular(Figure 12 비교군). P3-U2–U5 비교, U7·U10 Clos |
+| [경로 분할](../routing/splits.md) | even split, LP split과 oracle·agnostic·shortest·hose 가중치 | `oversub`, `local_weights` | P3-U2 용량, U5·U6·U9 RNG 가중치, U10 Clos·RNG 장애 |
+| [패킷 경로 선택](../routing/htsim.md) | 라우팅 표를 물리 포트 그룹으로 옮기고 송신 엔트로피로 링크를 고른다 | `htsim_export`, `GraphSwitch` | P3-U3 검증, U4–U6·U9 RNG와 트리 비교 |
 
 ## 실험 설정별 토폴로지와 라우팅
 
@@ -29,9 +34,13 @@ graph-fabric-lab의 시뮬레이션이 쓰는 네트워크 토폴로지와 그 �
 
 | 설정 | 토폴로지 | 라우팅 |
 |---|---|---|
+| `u0-empty` | 없음 (실행 기록 점검) | 없음 |
 | `u1-topology` | random regular XS–L | 없음 |
 | `u2-path-length` | random regular, configuration model | Spraypoint, 플래그 다섯 변형 |
-| `u3-min-cut`, `u3-k-ties`, `u3-s2-crosscheck`, `u3-table-size` | random regular, configuration model | Spraypoint, k-shortest |
+| `u3-min-cut` | random regular, configuration model | Spraypoint, k-shortest |
+| `u3-k-ties` | random regular, configuration model | k-shortest의 같은 길이 경로 선택 비교 |
+| `u3-s2-crosscheck` | random regular | Spraypoint |
+| `u3-table-size` | random regular | Spraypoint, k-shortest |
 | `u4-oversub-l`, `u4-oversub-s2` | random regular, configuration model | Spraypoint |
 | `u5-*` | 없음(닫힌 형태 모델, 스위치 수) | 없음 |
 | `u6-figure13`, `u6-min-cut` | random regular n = 192; fat tree 32포트 pod 8 | Spraypoint p = 10; 최단 경로(up-down) |
@@ -41,10 +50,33 @@ graph-fabric-lab의 시뮬레이션이 쓰는 네트워크 토폴로지와 그 �
 | `p2u0-fattree-paper` | fat tree 128포트 pod 40 × 24 | 최단 경로 |
 | `p2u0-figure12-ecmp` | random regular L | 최단 경로 |
 | `p2u0-reduced-design` | fat tree 축소 A, B, C; random regular n = 288, 288, 384 | 최단 경로; Spraypoint |
-| `p2u2-correlated-failures`, `p2u2-smoke` | ShuffleBox `keep_parallel`; fat tree 128포트 | Spraypoint p = 13; 최단 경로, 장애 뒤 다시 만듦 |
+| `p2u1-link-failures` | random regular와 3:1 fat tree | RNG는 Spraypoint, 트리는 최단 경로. 링크 장애 뒤 재구성 |
+| `p2u1b-pod-size` | pod 크기를 바꾼 fat tree | 최단 경로 LP로 컷 하한 확인. 배선할 수 없는 pod 크기는 모델만 계산 |
+| `p2u2-correlated-failures`, `p2u2-smoke` | ShuffleBox `keep_parallel`, fat tree (본 실험 128포트, smoke 16포트) | Spraypoint (p = 13, smoke는 4), 최단 경로. 장애 뒤 재구성 |
 | `p2u3-curves`, `p2u3-lp` | ShuffleBox 증설(`transpose` + `lane_pair`) | Spraypoint p = 4 |
 | `p2u3-d16-probe` | random regular d = 16 | Spraypoint p = 4 |
 | `p3u0-designs` | rail-optimized fat tree 6개; random regular n = 64–1024, d = 48–120 | 최단 경로; Spraypoint p = p_min, d |
+| `p3u1-ai-search` | all-rail RNG (per_rack·rail 배치), all-rail tree 비용 기준 | RNG에서 Spraypoint p_min 또는 d로 순열 LP |
+| `p3u1-figure14-lp` | 서버를 붙인 random regular, 3계층 fat tree 비용식 | RNG에서 Spraypoint 순열 LP |
+| `p3u2-collectives` | P3-U0의 RNG와 all-rail tree | Spraypoint와 최단 경로, collective의 LP·ECMP |
+| `p3u3-htsim-validation`, `p3u5-regression-u3` | 작은 random regular와 3:1 fat tree | Spraypoint와 최단 경로를 GraphSwitch에서 검증 |
+| `p3u4-transport`, `p3u5-regression-u4` | dense·sparse per_rack RNG와 all-rail tree | Spraypoint와 최단 경로, 패킷 전송 모드 비교 |
+| `p3u4-steady-state` | sparse per_rack RNG와 all-rail tree | Spraypoint와 최단 경로, single·oblivious |
+| `p3u5-lp-check` | 작은 random regular | Spraypoint LP split을 패킷 부하와 대조 |
+| `p3u5-weighted` | 232-ToR all-rail RNG와 all-rail tree | RNG는 Spraypoint의 균등·oracle·agnostic, 트리는 최단 경로 |
+| `p3u6-p-scan`, `p3u7-p-scan-*` | rail 배치 RNG (232·216·224 ToR) | Spraypoint의 p별 순열 LP. 224 ToR은 h = 8도 확인 |
+| `p3u6-weighted` | 232-ToR all-rail RNG | p = 4에서 균등·oracle·agnostic spray, REPS, 고정 경로 QP |
+| `p3u7-permutations-*`, `p3u7-lp-quality` | P3-U1의 rail 배치 RNG | Spraypoint 순열 LP. 전자는 새 순열과 min cut, 후자는 같은 LP의 솔버 비교 |
+| `p3u7-capacity-bound` | P3-U1 탐색의 정규 그래프 | 라우팅과 무관한 링크 용량 하한 |
+| `p3u7-rail-clos` | per-rail Clos, all-rail tree와 U1 RNG의 비용 비교 | per-rail Clos 최단 경로에서 도달성·LP·ECMP 확인 |
+| `p3u8-crossover` | per-rail·all-rail RNG와 두 트리의 크기 모델 | RNG는 Spraypoint 순열 LP로 일부 점을 확인. 트리는 계층별 비용식 |
+| `p3u8-large`, `p3u8-finish` | 큰 all-rail RNG 후보와 per-rail Clos 비용 기준 | all-rail 후보에서 Spraypoint LP 추가 확인 |
+| `p3u9-distributed` | 232-ToR all-rail RNG | Spraypoint의 shortest·hose 가중치와 균등 가중치 대조 |
+| `p3u9-sensitivity` | 같은 all-rail RNG | 균등 spray·REPS·oracle·hose로 속도, 메시지, 큐 크기를 바꿈 |
+| `p3u10-failures` | per-rail Clos, all-rail tree, 232-ToR all-rail RNG | 장애 뒤 트리 최단 경로와 RNG Spraypoint 재구성. Clos·RNG는 LP 분할도 비교 |
+| `p3u4-figure`, `p3u5-figure`, `p3u6-figure`, `p3u8-figure`, `p3u9-figure`, `p3u9-sensitivity-figure`, `p3u10-figure` | 각 설정의 원본 실험 결과를 읽어 그린다 | 새 라우팅 계산 없음 |
+
+각 설정의 원본 YAML과 실행 기록은 [실험 설정 목록](../experiments/README.md)에서 볼 수 있다. Phase 3 설계와 측정값의 근거는 [U1 설계 탐색](../../phase3/notes/u1.md), [U4 전송](../../phase3/notes/u4.md), [U5 가중치](../../phase3/notes/u5.md), [U7 순열](../../phase3/notes/u7.md), [U8 비용](../../phase3/notes/u8.md), [U10 장애](../../phase3/notes/u10.md)에 있다.
 
 ## 그림과 도구
 

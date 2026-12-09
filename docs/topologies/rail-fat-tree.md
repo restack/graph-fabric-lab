@@ -1,8 +1,8 @@
 # rail-optimized fat tree: AI 학습 비교 패브릭
 
-Phase 3에서 RNG와 맞대는 AI 학습 패브릭이다. GPU 서버의 NIC i를 rail leaf i에 꽂고, leaf 위를 non-blocking leaf–spine(2계층) 또는 leaf–aggregation–spine(3계층)으로 잇는다. GPU NIC이 스위치에 붙는 방식은 `Attachment`로 따로 둔다. 같은 구조가 RNG의 NIC 배치(랙당 ToR, rail 분산)도 표현한다.
+논문은 이 저장소의 rail-optimized fat tree를 **all-rail tree**라 부른다. 모든 rail의 leaf가 하나의 패브릭을 공유한다 [이 저장소 논문 §5]. GPU 서버의 NIC i를 rail leaf i에 꽂고, leaf 위를 non-blocking leaf–spine(2계층) 또는 leaf–aggregation–spine(3계층)으로 잇는다. GPU NIC이 스위치에 붙는 방식은 `Attachment`로 따로 둔다. 같은 구조가 RNG의 NIC 배치(랙당 ToR, rail 분산)도 표현한다.
 
-- 코드: [`src/rnglab/aifabric.py`](../../src/rnglab/aifabric.py)(`rail_fat_tree`, `per_rail_clos`, `rng`, `rng_sizes`, `rng_size`, `counts`), [`src/rnglab/attachment.py`](../../src/rnglab/attachment.py)(`Attachment`, `per_rack`, `rail`, `attach`, `switch_traffic`), 3계층은 [`src/rnglab/fattree.py`](../../src/rnglab/fattree.py)의 `topology`를 1:1로 부른다
+- 코드: [`src/rnglab/aifabric.py`](../../src/rnglab/aifabric.py)(`rail_fat_tree`, `per_rail_clos`, `rng`, `rng_sizes`, `rng_size`, `counts`), [`src/rnglab/attachment.py`](../../src/rnglab/attachment.py)(`Attachment`, `per_rack`, `rail`, `attach`, `switch_traffic`), 3계층은 [`src/rnglab/fattree.py`](../../src/rnglab/fattree.py)의 `topology`를 1:1로 부른다. 크기 비교는 [`tier_crossover.py`](../../src/rnglab/experiments/tier_crossover.py), 장애와 NIC 우회는 [`rail_failures.py`](../../src/rnglab/experiments/rail_failures.py)
 - 라우팅: [ECMP 최단 경로](../routing/shortest-path.md). 최단 경로가 모두 위로 갔다 내려오므로 up-down이다
 - 비교 상대: [random regular](rng-random-regular.md)(Phase 3 non-blocking RNG). 3:1 비교 패브릭은 [fat tree](fat-tree.md). 목록은 [README](README.md)
 - 코드 동작을 설명하는 문장의 근거는 위에 링크한 소스 파일이다. 논문, 측정, 추론에는 태그를 단다.
@@ -61,7 +61,7 @@ seed가 없다. 같은 인자는 같은 트리를 만든다.
 
 ## rail별 Clos (per-rail Clos)
 
-rail마다 독립된 leaf–spine이다. 서버의 NIC r만 모아 rail plane r를 짓고, plane 사이에는 링크가 없다. 리뷰 M2가 제안한 비교군이고 P3-U10이 장애 실험에 다시 쓴다.
+rail마다 독립된 leaf–spine이다. 서버의 NIC r만 모아 rail plane r를 짓고, plane 사이에는 링크가 없다. P3-U7이 rail 안 수요의 비교군으로 만들었고 P3-U10이 장애 실험에 썼다.
 
 | 항목 | 값 |
 |---|---|
@@ -78,14 +78,42 @@ rail마다 독립된 leaf–spine이다. 서버의 NIC r만 모아 rail plane r�
 - **크기별 수**: P3-U1의 여섯 크기에서 모두 2계층 plane이라 3G/P다. 64포트 GPU 1K·4K·16K는 48, 192, 768, 128포트는 24, 96, 384다. 2계층 rail fat tree가 되는 크기(64포트 1K, 128포트 1K·4K)에서는 그 트리와 스위치 수가 같다 [측정, `experiments/p3u7-rail-clos.yaml`].
 - **1:1**: leaf 순열에서 LP r = ECMP r = 1이다. 각 leaf의 위 P/2와 아래 P/2가 같기 때문이다 [측정, `tests/test_p3u7_rail_clos.py`].
 
+### 어느 크기에서 세 번째 계층이 필요한가
+
+서버당 rail이 8개이고 leaf가 P포트의 절반을 NIC에 쓰면 rail당 leaf 수는 (G/8)/(P/2)다. 이 수가 P일 때까지는 spine 하나가 모든 leaf에 닿을 수 있다. 그래서 **G = 4P²까지** 두 계층으로 지을 수 있고, 이를 넘으면 세 번째 계층이 필요하다. U8의 고르게 채운 3계층 크기에서 전체 leaf·aggregation·spine 수는 각각 2G/P, 2G/P, G/P로 합계 **5G/P**다. all-rail tree는 G개 NIC를 한 트리에 모으므로 먼저 P²/2에서 2계층 한계에 닿는다 [추론, `phase3/notes/u7.md` 2절, `phase3/notes/u8.md` 2·4절].
+
+아래 GPU 구간은 per-rail Clos보다 스위치가 적어지는 지점을 **(마지막으로 패배를 확인한 크기, 처음으로 RNG의 순열 LP 통과와 절감을 함께 확인한 크기]**로 나타낸다. 두 크기 사이에는 모델만 계산한 점도 있다 [측정, `phase3/notes/u8.md` 5–6절].
+
+| 포트 | RNG | 교차점 구간 (GPU) | 첫 LP 승리의 스위치 수 (RNG / per-rail Clos) |
+|---:|---|---|---:|
+| 64 | per-rail RNG | (16,384, 20,480] | 1,136 / 1,600 |
+| 64 | all-rail RNG | (16,384, 32,768] | 2,176 / 2,560 |
+| 128 | per-rail RNG | (65,536, 81,920] | 2,256 / 3,200 |
+| 128 | all-rail RNG | (32,768, 81,920] | 2,568 / 3,200 |
+
+128포트 all-rail RNG의 GPU 65,536개 점은 모델에서만 패배했다. 그래서 그 행의 구간은 더 넓다. 비용 비교에서 per-rail 두 설계는 rail 안 수요를, all-rail RNG는 rail 사이 수요까지 실을 수 있다 [측정, `phase3/notes/u8.md` 2·6절].
+
+### P3-U10 장애와 고립된 NIC
+
+64포트, GPU 4,096개의 per-rail Clos는 **8 plane × (leaf 16 + spine 8) = 192스위치**다. 한 plane 안의 leaf–spine 쌍마다 링크 4개가 있다. 같은 GPU에 all-rail tree는 320스위치, all-rail RNG는 232 ToR을 썼다. 실험은 아래 역할별 스위치 하나, 물리 링크 하나, 무작위 패브릭 링크 1·5·10%를 각각 끊고 라우팅을 다시 만들었다 [측정, `phase3/notes/u10.md` 2절].
+
+| 패브릭 | 끊은 스위치 역할 | NIC이 고립된 경우 |
+|---|---|---|
+| per-rail Clos | spine, leaf | leaf 하나가 서버 32대의 NIC 32개를 고립시킨다. |
+| all-rail tree | spine, aggregation, leaf | leaf 하나가 서버 32대의 NIC 32개를 고립시킨다. |
+| all-rail RNG | ToR | ToR 하나가 서버 17–18대의 NIC 17–18개를 고립시킨다. |
+
+고립 흐름을 뺀 `drop`은 남은 흐름의 부하만 잰다. 이 상태에서는 원래 collective가 끝날 수 없다. `pxn1`은 NVLink를 거쳐 같은 서버의 다음 rail로, `pxn7`은 다른 NIC 일곱 개로 바이트를 고르게 옮긴다. per-rail Clos에서 두 끝이 다른 plane에 놓이면 상대 끝도 같은 백업 rail로 옮긴다. 두 우회 모두 바이트를 보존했다. Clos leaf 장애의 최악 완료 시간은 무장애 대비 pxn1에서 2.000배, pxn7에서 1.143배였다 [측정, `phase3/notes/u10.md` 2·7절]. 링크 장애 뒤의 재분할은 [Clos LP 비교](../routing/splits.md)에 있다.
+
 ## 알려진 주의점
 
 - **ring all-reduce는 rail에 맞춰 서버를 건넌다고 본다.** `collectives.ring_allreduce`는 NIC마다 채널 하나를 두고 서버 사이 홉을 NIC c에서 다음 서버의 NIC c로 보낸다. NCCL이 rail-optimized 패브릭에서 PXN으로 이렇게 한다고 본 가정이다 [추론]. 그래서 같은 rail 그룹 안의 ring은 leaf를 넘지 않는다.
 - **rail이 다른 GPU 사이 트래픽은 spine을 지난다.** 실제 시스템은 NVLink로 rail을 먼저 맞춘 뒤 보낼 수 있다. `switch_traffic`은 같은 서버 안 NVLink만 빼고, 서버를 건너는 rail 전환은 패브릭에 남긴다 [추론].
-- **2계층은 leaf가 spine 포트 수를 넘으면 쓸 수 없다.** 64포트에서 GPU 2,048개, 128포트에서 8,192개까지다.
+- **all-rail tree의 2계층은 leaf가 spine 포트 수를 넘으면 쓸 수 없다.** 64포트에서 GPU 2,048개, 128포트에서 8,192개까지다.
 - **pod 크기 민감도**: 1:1 트리는 pod 크기를 바꿔도 스위치 수와 non-blocking 성질이 같다. 3:1 fat tree에서 본 pod 크기 민감도([fat tree](fat-tree.md))는 oversubscription 위치에서 오므로 여기서는 생기지 않는다 [추론].
 
 ## 관련 기록
 
 - `phase3/PLAN.md` 2절(데이터 구조), 3절(P3-U0), `phase3/notes/u0.md`
 - `phase0/related-work.md` R13(Meta RoCE, 랙 스위치 위 2단 Clos), R14(Rail-only)
+- [P3-U7 per-rail Clos](../../phase3/notes/u7.md), [P3-U8 계층 경계와 LP 교차점](../../phase3/notes/u8.md), [P3-U10 장애와 NIC 처리](../../phase3/notes/u10.md)

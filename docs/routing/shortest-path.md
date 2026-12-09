@@ -2,8 +2,8 @@
 
 모든 endpoint t에 대해, t에 한 홉 더 가까운 이웃 전부를 next hop으로 두는 라우팅이다. 어떤 그래프에도 쓸 수 있다. fat tree에서는 최단 경로가 모두 위로 갔다 내려오므로 up-down 라우팅이 되고, RNG 그래프에서는 Spraypoint의 비교군이다.
 
-- 코드: [`src/rnglab/shortest.py`](../../src/rnglab/shortest.py)의 `build`, 결과 모양은 [`src/rnglab/routing.py`](../../src/rnglab/routing.py)의 `Routing`, 규칙 검사는 [`src/rnglab/verify.py`](../../src/rnglab/verify.py)
-- 쓰는 토폴로지: [fat tree](../topologies/fat-tree.md), 비교군으로 [random regular](../topologies/rng-random-regular.md). RNG의 라우팅은 [Spraypoint](spraypoint.md). 목록은 [토폴로지 README](../topologies/README.md)
+- 코드: [`src/rnglab/shortest.py`](../../src/rnglab/shortest.py)의 `build`, 결과 모양은 [`src/rnglab/routing.py`](../../src/rnglab/routing.py)의 `Routing`, 도달성·분할은 [`oversub.py`](../../src/rnglab/oversub.py), 장애 실험은 [`rail_failures.py`](../../src/rnglab/experiments/rail_failures.py), 규칙 검사는 [`src/rnglab/verify.py`](../../src/rnglab/verify.py)
+- 쓰는 토폴로지: [fat tree](../topologies/fat-tree.md), [all-rail tree와 per-rail Clos](../topologies/rail-fat-tree.md), 비교군으로 [random regular](../topologies/rng-random-regular.md). RNG의 라우팅은 [Spraypoint](spraypoint.md). 목록은 [토폴로지 README](../topologies/README.md)
 - 코드 동작을 설명하는 문장의 근거는 위에 링크한 소스 파일이다. 논문, 측정, 추론에는 태그를 단다.
 
 ![(a) 임의 그래프에서 한 홉 가까운 이웃 전부를 next hop으로 두는 DAG, (b) fat tree 장애 뒤 valley 경로](figures/shortest-path.svg)
@@ -52,6 +52,14 @@ Phase 1의 `fattree.up_down`이 하던 일을 P2-U0에서 이 함수가 대신�
 - 실제 fat tree는 valley 경로를 정책으로 막을 수 있다. 그러면 이 라우팅보다 갈 수 있는 경로가 적다 [추론]. P2-U0는 필요하면 비율을 재라고 넘겼고, main에 있는 기록 중 그 비율을 잰 것은 없다 [미확인, `phase2/notes/u0.md` 6절].
 - 경로가 아예 없는 노드는 next hop이 없다. `oversub.routable`이 라우팅의 모든 경로가 t에 닿는 쌍을 고르고, 호출자가 나머지를 잃은 수요로 센다. 논문 트리에서 pod 0의 aggregation 16개가 모두 끊기면 그 pod의 ToR 24개가 고립되어 쌍 45,480개가 도달할 수 없다 [측정, `phase2/notes/u0.md` 4절].
 
+## all-rail tree와 per-rail Clos에서
+
+이 저장소의 rail-optimized fat tree를 논문에서는 **all-rail tree**라 부른다. 모든 rail의 leaf가 이어져 있어 rail을 건너는 쌍도 최단 경로가 있다. P3-U2는 collective 수요의 LP와 ECMP를 비교했고, P3-U4·U5는 같은 트리의 최단 경로를 [GraphSwitch](htsim.md)로 내보냈다. 그 사이 P3-U3은 작은 3:1 fat tree로 내보낸 표를 검증했다 [측정, `phase3/notes/u2.md` 1·3절, `phase3/notes/u3.md` 4절, `phase3/notes/u4.md` 2절, `phase3/notes/u5.md` 5절].
+
+**per-rail Clos**는 rail마다 독립된 트리다. 다른 plane의 목적지는 도달 불가여서 next hop이 비고 `oversub.routable`이 그런 쌍을 거른다. P3-U7의 rail 정렬 ring과 MoE all-to-all은 모든 쌍이 도달했지만 rail을 건너는 스위치 순열에서는 수요의 7.8–13.3%만 경로가 있었다 [측정, `phase3/notes/u7.md` 2절]. P3-U8의 계층 경계 비교에서도 per-rail Clos가 나르는 수요는 rail 안으로 한정한다 [측정, `phase3/notes/u8.md` 2절].
+
+P3-U10은 두 트리 모두 장애 뒤 최단 경로를 다시 만들고 살아 있는 **물리 링크마다** 균등 분할했다. per-rail Clos에서 한 spine과 목적지 leaf 사이의 병렬 링크가 4개에서 3개로 줄면 그 spine을 고른 다른 leaf의 몫은 그대로 들어온다. 남은 링크의 혼잡으로 링크 하나 장애의 최악 완료 시간은 무장애의 4/3가 된다. 같은 최단 경로에서 spine으로 보내는 몫까지 조절한 ‘Clos LP’는 32/31이다. 이 값은 WCMP가 회복할 수 있는 범위를 보여 준다 [측정, `phase3/notes/u10.md` 2·4–6절]. [경로 분할](splits.md)
+
 ## RNG 그래프에서: Figure 12 비교군
 
 논문에는 없는 곡선이다. L random regular(n = 1000, d = 64), seed 3개, 순서쌍 999,000개 전부에서 쌍마다 최단 경로 라우팅 그래프의 링크가 겹치지 않는 경로 수를 쟀다 [측정, `phase2/notes/u0.md` 5절, `experiments/p2u0-figure12-ecmp.yaml`].
@@ -75,8 +83,11 @@ Phase 1의 `fattree.up_down`이 하던 일을 P2-U0에서 이 함수가 대신�
 | fat tree 축소 A, B, C | P2-U0 축소 설계 후보 |
 | random regular n = 1000, d = 64 | P2-U0 Figure 12 비교군 |
 | fat tree 16포트, pod 16 × 6 | P2-U2 smoke |
+| all-rail tree | P3-U0·U2 설계와 collective, P3-U4·U5 패킷 비교, P3-U10 장애 |
+| per-rail Clos | P3-U7 도달성·순열, P3-U10 장애 뒤 ECMP와 LP |
 
 ## 관련 기록
 
 - `phase2/PLAN.md` 1절(`shortest.build`, 링크마다 분할, 도달할 수 없는 쌍), `phase2/notes/u0.md` 4–6절, `phase2/notes/u2.md`
 - `phase1/notes/u6.md` 2절(up-down 손 계산, LP = ECMP)
+- [P3-U7 per-rail Clos](../../phase3/notes/u7.md), [P3-U8 계층 경계](../../phase3/notes/u8.md), [P3-U10 장애 뒤 ECMP와 LP](../../phase3/notes/u10.md)
