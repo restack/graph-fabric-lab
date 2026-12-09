@@ -39,6 +39,10 @@
 | `p3u7-permutations-232` | Phase 3 P3-U7 | 5절의 "가장 작은 1:1 RNG"가 정말 1:1인가(리뷰 M1) | - | ToR 232 | 13분 37초 | [p3u7-permutations-232.md](p3u7-permutations-232.md) |
 | `p3u7-permutations-464` | Phase 3 P3-U7 | 5절의 "가장 작은 1:1 RNG"가 정말 1:1인가(리뷰 M1) | - | ToR 464 | 9분 39초 | [p3u7-permutations-464.md](p3u7-permutations-464.md) |
 | `p3u7-rail-clos` | Phase 3 P3-U7 | 5절과 8절의 스위치 비용 비교(리뷰 M2) | - | - | 2분 35초 | [p3u7-rail-clos.md](p3u7-rail-clos.md) |
+| `p3u8-crossover` | Phase 3 P3-U8 | 리뷰 뒤 방향의 설계 지도(PLAN 8절) | random regular, rail-optimized fat-tree | - | 26분 30초 | [p3u8-crossover.md](p3u8-crossover.md) |
+| `p3u8-figure` | Phase 3 P3-U8 | 없음 | - | - | 0.1초 | [p3u8-figure.md](p3u8-figure.md) |
+| `p3u8-finish` | Phase 3 P3-U8 | (p3u8-crossover.md)와 같다 | random regular, rail-optimized fat-tree | - | 3분 20초 | [p3u8-finish.md](p3u8-finish.md) |
+| `p3u8-large` | Phase 3 P3-U8 | (p3u8-crossover.md)와 같다 | random regular, rail-optimized fat-tree | - | 1시간 47분 | [p3u8-large.md](p3u8-large.md) |
 | `u0-empty` | Phase 1 U0 | 없음 | - | - | - | [u0-empty.md](u0-empty.md) |
 | `u1-topology` | Phase 1 U1 | 없음 | random regular | ToR 64–1000 | 3.4초 | [u1-topology.md](u1-topology.md) |
 | `u2-path-length` | Phase 1 U2 | Figure 7 | random regular, configuration model | ToR 128–1000 | 4분 41초 | [u2-path-length.md](u2-path-length.md) |

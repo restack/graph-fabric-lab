@@ -1,0 +1,21 @@
+# P3-U8, third LP run: p3u8-large was stopped by its 2-hour background limit before the 128-port
+# 81,920-GPU all-rail check confirmed n = 2,568 (its screen passed at r 0.9625; the model n 2,488
+# failed at 1.0024). This run repeats that check from n = 2,568 (1.032 x the model n) with the same
+# rule and P3-U1's sample (3 graph seeds x 2 permutations). The 128-port 131,072 and 262,144 checks
+# are not rerun: a 262,144 LP passed the 1-hour limit (PLAN stop rule), and they stay model-only.
+# Pre-registered in .audit/p3u8.tsv. Gates: scripts/gate_units/p3u8.py.
+experiment: p3u8-finish
+kind: tier_crossover
+ports: [128]
+gpus: [81920]
+curve: {lo: 81920, hi: 81920, per_octave: 1}
+routing: {spraypoint: {h: [2, 4]}}
+seeds: [1, 2, 3]
+matrices: 2
+workers: 4
+prune_model_above: 1.1
+pass_tolerance: 1.0e-4
+step: 0.03
+lp_checks:
+  - {endpoints: 81920, ports: 128, rng: all_rail, h: [4], start_factor: 1.032}
+lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1, time_limit: 3600}

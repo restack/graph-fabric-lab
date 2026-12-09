@@ -1,0 +1,4 @@
+2026-12-09 15:37:33,511 INFO experiment p3u8-figure kind tier_crossover_figure seeds [1]
+2026-12-09 15:37:33,512 INFO git commit db25cb35116cfd576dfa59c9fd5b9c524454ebdc
+2026-12-09 15:37:34,311 INFO drew phase3/figures/p3u8-crossover.svg from results/p3u8-crossover/20261209T025926Z-81058d9 and results/p3u1-ai-search/20261208T043159Z-55b1f9e, 24 LP points
+2026-12-09 15:37:34,312 INFO done in 0.1 s
