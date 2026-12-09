@@ -24,7 +24,9 @@ P3-U1's screen (Spraypoint at p in {p_lo, d} for every h of the check's set, fir
 matrix) and confirm (the best screened routing on every graph seed x switch permutation of the check's
 sample, worst r_feasible <= 1 + tolerance) from the model's n times the check's start_factor, stepping
 n up by `step` (a fraction of n) after a failure, below the Clos count for E. A pass is an LP-verified 1:1 design, not the smallest.
-Checks run in threads over one pool of LP workers, sharing LPs with equal arguments.
+Checks run in threads over one pool of LP workers, sharing LPs with equal arguments. A check whose LP
+ends other than Optimal (a time limit included) stops with an `error` and decides nothing; the other
+checks go on. A check that fails at every step below the Clos count is an LP loss.
 """
 
 import math
@@ -155,8 +157,13 @@ def check(spec: dict, config: dict, jobs: Jobs, log) -> dict:
     tried = []
     while i < len(cands) and cands[i].n < against["switches"]:
         cand = cands[i]
-        passed = search._screen(i)
-        confirmed = search._confirm(cand) if passed else None
+        try:
+            passed = search._screen(i)
+            confirmed = search._confirm(cand) if passed else None
+        except RuntimeError as error:  # an LP past its time limit: this check decides nothing
+            log.info("%s: stopped at n=%d: %s", c.name, cand.n, error)
+            return {**spec, "clos": against, "model": start, "tried": tried, "trail": search.trail, "found": None,
+                    "error": str(error)}
         tried.append({"n": cand.n, "d": cand.d, "screen": search.screens[i], "confirmed": confirmed})
         if confirmed:
             log.info("%s: LP-verified 1:1 at n=%d d=%d (model n %d), Clos %d", c.name, cand.n, cand.d, start["n"],
@@ -191,11 +198,14 @@ def verdicts(table: list[dict], checks: list[dict], u1_cases: list[dict]) -> lis
         if case_["placement"] == "rail" and tuple(case_["hs"]) == (2, 4) and c.get("found"):
             for rng in PLACEMENTS:
                 lp_found[rng, case_["ports"], case_["endpoints"]] = (c["found"]["n"], "P3-U1", True)
+    exhausted = set()  # every step failed up to the Clos count the check ran against
     for c in checks:
-        if c["found"]:
-            rngs = PLACEMENTS if c["rng"] == "all_rail" else ("per_rail",)
-            for rng in rngs:
+        rngs = PLACEMENTS if c["rng"] == "all_rail" else ("per_rail",)
+        for rng in rngs:
+            if c["found"]:
                 lp_found.setdefault((rng, c["ports"], c["endpoints"]), (c["found"]["n"], "P3-U8", False))
+            elif c["tried"] and not c.get("error"):
+                exhausted.add((rng, c["ports"], c["endpoints"], c["clos"]["switches"]))
     out = []
     for row in table:
         g, p = row["gpus"], row["ports"]
@@ -207,7 +217,7 @@ def verdicts(table: list[dict], checks: list[dict], u1_cases: list[dict]) -> lis
             lp = lp_found.get((rng, p, e))
             if lp and lp[0] < limit:
                 call = "LP win"
-            elif lp and lp[2]:
+            elif (lp and lp[2]) or (rng, p, e, limit) in exhausted:
                 call = "LP loss"
             elif proved_loss(e, p, rng, limit):
                 call = "proved loss"

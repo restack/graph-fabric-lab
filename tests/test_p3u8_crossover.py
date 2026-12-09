@@ -93,8 +93,8 @@ def test_verdicts_and_crossover_from_hand_made_lp_designs():
     table = [_row(g, 64) for g in (8192, 16384, 20480, 32768)]
     u1 = [{"case": {"placement": "rail", "hs": [2, 4], "ports": 64, "endpoints": 1024}, "found": {"n": 56}},
           {"case": {"placement": "rail", "hs": [2, 4], "ports": 64, "endpoints": 4096}, "found": {"n": 232}}]
-    checks = [{"endpoints": 2560, "ports": 64, "rng": "per_rail", "found": {"n": 150}},
-              {"endpoints": 32768, "ports": 64, "rng": "all_rail", "found": {"n": 2600}}]
+    checks = [{"endpoints": 2560, "ports": 64, "rng": "per_rail", "found": {"n": 150}, "tried": [{}]},
+              {"endpoints": 32768, "ports": 64, "rng": "all_rail", "found": {"n": 2600}, "tried": [{}]}]
     calls = {(c["gpus"], c["rng"]): c["call"] for c in tc.verdicts(table, checks, u1)}
     assert calls[8192, "per_rail"] == "LP loss"  # P3-U1's smallest, 8 x 56 = 448 > 384
     assert calls[16384, "per_rail"] == "proved loss"
@@ -105,3 +105,13 @@ def test_verdicts_and_crossover_from_hand_made_lp_designs():
     got = tc.crossovers(tc.verdicts(table, checks, u1))
     assert got["64p per_rail"]["lp_first_win"] == 20480 and got["64p per_rail"]["last_loss_below"] == 16384
     assert got["64p all_rail"]["lp_first_win"] is None and got["64p all_rail"]["model_first_win"] == 20480
+
+
+def test_an_exhausted_check_is_an_lp_loss_and_a_stopped_one_decides_nothing():
+    table = [_row(32768, 64)]
+    base = {"endpoints": 32768, "ports": 64, "rng": "all_rail", "found": None, "tried": [{}],
+            "clos": tc.clos(32768, 64)}
+    calls = {c["rng"]: c["call"] for c in tc.verdicts(table, [base], [])}
+    assert calls == {"all_rail": "LP loss", "per_rail": "model win"}  # per-rail 32K is E = 4,096, unchecked
+    calls = {c["rng"]: c["call"] for c in tc.verdicts(table, [{**base, "error": "LP Time limit"}], [])}
+    assert calls["all_rail"] == "model win"

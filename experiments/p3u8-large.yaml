@@ -1,0 +1,27 @@
+# P3-U8, second LP run (pre-registered in .audit/p3u8.tsv before it ran): p3u8-crossover's LPs took
+# 1-7 min, so the all-rail RNG is checked at larger sizes and the two big first-run checks get
+# P3-U1's full sample (3 graph seeds x 2 permutations). Same rules as p3u8-crossover
+# (src/rnglab/experiments/tier_crossover.py). All-rail checks against the per-rail Clos, which has the
+# same count as clos(E) at these 3-tier sizes. The 64-port 64K check starts 1.06 x model (3% under
+# the Clos count) because the 32K one passed only at 0.993 there; 64-port 128K-256K (n ~ 9-19K) stay
+# model-only. A check whose LP hits the 1-hour limit stops alone and decides nothing.
+# Three workers, beside p3u8-crossover's small-check worker. Gates: scripts/gate_units/p3u8.py.
+experiment: p3u8-large
+kind: tier_crossover
+ports: [64, 128]
+gpus: [32768, 65536, 81920, 131072, 262144]
+curve: {lo: 32768, hi: 262144, per_octave: 1}
+routing: {spraypoint: {h: [2, 4]}}
+seeds: [1, 2, 3]
+matrices: 2
+workers: 3
+prune_model_above: 1.1
+pass_tolerance: 1.0e-4
+step: 0.03
+lp_checks:
+  - {endpoints: 32768, ports: 64, rng: all_rail, h: [4], start_factor: 1.06}
+  - {endpoints: 81920, ports: 128, rng: all_rail, h: [4]}
+  - {endpoints: 131072, ports: 128, rng: all_rail, h: [4]}
+  - {endpoints: 65536, ports: 64, rng: all_rail, h: [4], matrices: 1, start_factor: 1.06}
+  - {endpoints: 262144, ports: 128, rng: all_rail, h: [4], matrices: 1}
+lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1, time_limit: 3600}
