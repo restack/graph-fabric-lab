@@ -41,7 +41,7 @@ def rebuild(run_dir: Path) -> dict:
         e, p, rng, h = spec["endpoints"], spec["ports"], spec["rng"], tuple(spec["h"])
         case = tc.case(e, p, rng, h)
         name = case.name
-        confirms = {int(m[1]): m for m in CONFIRM.finditer(log) if m[0] == name}
+        confirms = {int(m[2]): m for m in CONFIRM.finditer(log) if m[1] == name}
         tried = []
         for m in SCREEN.finditer(log):
             if m[1] != name:

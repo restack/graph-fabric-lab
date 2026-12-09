@@ -1,0 +1,213 @@
+{
+  "experiment": "p3u8-figure",
+  "kind": "tier_crossover_figure",
+  "run": "20261209T063733Z-db25cb3",
+  "seeds": [
+    1
+  ],
+  "git": {
+    "commit": "db25cb35116cfd576dfa59c9fd5b9c524454ebdc",
+    "dirty": false
+  },
+  "started_utc": "2026-12-09T06:37:33+00:00",
+  "elapsed_s": 0.11,
+  "environment": {
+    "python": "3.13.9",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "networkx": "3.7"
+  },
+  "config": {
+    "experiment": "p3u8-figure",
+    "seeds": [
+      1
+    ],
+    "kind": "tier_crossover_figure",
+    "source": "p3u8-crossover",
+    "more_checks": [
+      "p3u8-large",
+      "p3u8-finish"
+    ],
+    "p3u1": "p3u1-ai-search",
+    "figure": "phase3/figures/p3u8-crossover.svg"
+  },
+  "result": {
+    "source_run": "results/p3u8-crossover/20261209T025926Z-81058d9",
+    "p3u1_run": "results/p3u1-ai-search/20261208T043159Z-55b1f9e",
+    "more_runs": [
+      "results/p3u8-large/20261209T031946Z-81058d9",
+      "results/p3u8-finish/20261209T063238Z-281f297"
+    ],
+    "figure": "phase3/figures/p3u8-crossover.svg",
+    "lp_points": [
+      {
+        "rng": "all_rail",
+        "ports": 64,
+        "gpus": 1024,
+        "switches": 56,
+        "source": "P3-U1"
+      },
+      {
+        "rng": "per_rail",
+        "ports": 64,
+        "gpus": 8192,
+        "switches": 448,
+        "source": "P3-U1"
+      },
+      {
+        "rng": "all_rail",
+        "ports": 64,
+        "gpus": 4096,
+        "switches": 232,
+        "source": "P3-U1"
+      },
+      {
+        "rng": "per_rail",
+        "ports": 64,
+        "gpus": 32768,
+        "switches": 1856,
+        "source": "P3-U1"
+      },
+      {
+        "rng": "all_rail",
+        "ports": 64,
+        "gpus": 16384,
+        "switches": 1016,
+        "source": "P3-U1"
+      },
+      {
+        "rng": "per_rail",
+        "ports": 64,
+        "gpus": 131072,
+        "switches": 8128,
+        "source": "P3-U1"
+      },
+      {
+        "rng": "all_rail",
+        "ports": 128,
+        "gpus": 1024,
+        "switches": 48,
+        "source": "P3-U1"
+      },
+      {
+        "rng": "per_rail",
+        "ports": 128,
+        "gpus": 8192,
+        "switches": 384,
+        "source": "P3-U1"
+      },
+      {
+        "rng": "all_rail",
+        "ports": 128,
+        "gpus": 4096,
+        "switches": 104,
+        "source": "P3-U1"
+      },
+      {
+        "rng": "per_rail",
+        "ports": 128,
+        "gpus": 32768,
+        "switches": 832,
+        "source": "P3-U1"
+      },
+      {
+        "rng": "all_rail",
+        "ports": 128,
+        "gpus": 16384,
+        "switches": 464,
+        "source": "P3-U1"
+      },
+      {
+        "rng": "per_rail",
+        "ports": 128,
+        "gpus": 131072,
+        "switches": 3712,
+        "source": "P3-U1"
+      },
+      {
+        "rng": "per_rail",
+        "ports": 64,
+        "gpus": 20480,
+        "switches": 1136,
+        "source": "P3-U8"
+      },
+      {
+        "rng": "per_rail",
+        "ports": 128,
+        "gpus": 81920,
+        "switches": 2256,
+        "source": "P3-U8"
+      },
+      {
+        "rng": "per_rail",
+        "ports": 128,
+        "gpus": 262144,
+        "switches": 7936,
+        "source": "P3-U8"
+      },
+      {
+        "rng": "all_rail",
+        "ports": 128,
+        "gpus": 32768,
+        "switches": 992,
+        "source": "P3-U8"
+      },
+      {
+        "rng": "per_rail",
+        "ports": 64,
+        "gpus": 262144,
+        "switches": 17408,
+        "source": "P3-U8"
+      },
+      {
+        "rng": "all_rail",
+        "ports": 64,
+        "gpus": 32768,
+        "switches": 2176,
+        "source": "P3-U8"
+      },
+      {
+        "rng": "per_rail",
+        "ports": 64,
+        "gpus": 262144,
+        "switches": 17408,
+        "source": "P3-U8"
+      },
+      {
+        "rng": "all_rail",
+        "ports": 64,
+        "gpus": 32768,
+        "switches": 2176,
+        "source": "P3-U8"
+      },
+      {
+        "rng": "per_rail",
+        "ports": 64,
+        "gpus": 524288,
+        "switches": 39680,
+        "source": "P3-U8"
+      },
+      {
+        "rng": "all_rail",
+        "ports": 64,
+        "gpus": 65536,
+        "switches": 4960,
+        "source": "P3-U8"
+      },
+      {
+        "rng": "per_rail",
+        "ports": 128,
+        "gpus": 655360,
+        "switches": 20544,
+        "source": "P3-U8"
+      },
+      {
+        "rng": "all_rail",
+        "ports": 128,
+        "gpus": 81920,
+        "switches": 2568,
+        "source": "P3-U8"
+      }
+    ]
+  }
+}

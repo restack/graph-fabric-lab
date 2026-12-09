@@ -1552,7 +1552,16 @@
             "n": 2176,
             "d": 48,
             "screen_pass": true,
-            "confirmed": null
+            "confirmed": {
+              "p": 48,
+              "h": 4,
+              "lps": 6,
+              "r_feasible": {
+                "mean": 0.9929,
+                "min": 0.9925,
+                "max": 0.9935
+              }
+            }
           }
         ],
         "trail": [],
@@ -1565,7 +1574,16 @@
           "switches": 2176,
           "links": 84992,
           "ports_used": 137216,
-          "routing": null
+          "routing": {
+            "p": 48,
+            "h": 4,
+            "lps": 6,
+            "r_feasible": {
+              "mean": 0.9929,
+              "min": 0.9925,
+              "max": 0.9935
+            }
+          }
         }
       },
       {
@@ -1701,7 +1719,16 @@
             "n": 4960,
             "d": 50,
             "screen_pass": true,
-            "confirmed": null
+            "confirmed": {
+              "p": 8,
+              "h": 4,
+              "lps": 3,
+              "r_feasible": {
+                "mean": 0.9737,
+                "min": 0.9731,
+                "max": 0.9747
+              }
+            }
           }
         ],
         "trail": [],
@@ -1714,7 +1741,16 @@
           "switches": 4960,
           "links": 189536,
           "ports_used": 313536,
-          "routing": null
+          "routing": {
+            "p": 8,
+            "h": 4,
+            "lps": 3,
+            "r_feasible": {
+              "mean": 0.9737,
+              "min": 0.9731,
+              "max": 0.9747
+            }
+          }
         }
       },
       {

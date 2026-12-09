@@ -95,7 +95,7 @@ def _check_rows(gate, run: str, checks: list[dict], every: list[dict]) -> None:
     concluded = {key(c) for c in every if c["tried"] and not c.get("error")}
     for c in checks:
         found, clos = c["found"], c["clos"]["switches"]
-        tried = ", ".join(f"n={t['n']} {'pass' if t['confirmed'] else 'fail'}" for t in c["tried"])
+        tried = ", ".join(f"n={t['n']} {_step(t)}" for t in c["tried"])
         if found:
             r = found["routing"]
             measured = (f"n {found['n']} d {found['d']} (model n {c['model']['n']}), p {r['p']} h {r['h']}, worst r "
@@ -107,6 +107,12 @@ def _check_rows(gate, run: str, checks: list[dict], every: list[dict]) -> None:
             measured += f"; stopped: {c['error']}"
         gate(UNIT, f"{run} check E={c['endpoints']} {c['ports']}p {c['rng']}: concluded", key(c) in concluded,
              measured, "an LP-verified design under the Clos count, or every step failed (here or in another run)")
+
+
+def _step(t: dict) -> str:
+    if t["confirmed"]:
+        return "pass"
+    return "screen pass, not confirmed" if t.get("screen_pass") else "fail"
 
 
 def _lp_lines(record: dict) -> list[tuple[str, float, bool]]:
