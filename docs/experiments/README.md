@@ -30,6 +30,7 @@
 | `p3u6-figure` | Phase 3 P3-U6 | 없음 | - | - | 0.2초 | [p3u6-figure.md](p3u6-figure.md) |
 | `p3u6-p-scan` | Phase 3 P3-U6 | 없음 | - | ToR 232 | 5분 11초 | [p3u6-p-scan.md](p3u6-p-scan.md) |
 | `p3u6-weighted` | Phase 3 P3-U6 | 없음 | - | ToR 232 | 1시간 2분 | [p3u6-weighted.md](p3u6-weighted.md) |
+| `p3u8-crossover` | Phase 3 P3-U8 | 리뷰 뒤 방향의 설계 지도(PLAN 8절) | random regular, rail-optimized fat-tree | - | - | [p3u8-crossover.md](p3u8-crossover.md) |
 | `u0-empty` | Phase 1 U0 | 없음 | - | - | - | [u0-empty.md](u0-empty.md) |
 | `u1-topology` | Phase 1 U1 | 없음 | random regular | ToR 64–1000 | 3.4초 | [u1-topology.md](u1-topology.md) |
 | `u2-path-length` | Phase 1 U2 | Figure 7 | random regular, configuration model | ToR 128–1000 | 4분 41초 | [u2-path-length.md](u2-path-length.md) |

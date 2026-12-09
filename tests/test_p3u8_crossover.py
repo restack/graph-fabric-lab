@@ -1,0 +1,76 @@
+import math
+
+import pytest
+
+from rnglab import aifabric
+from rnglab.experiments import nonblocking_search as ns
+from rnglab.experiments import tier_crossover as tc
+
+
+@pytest.mark.parametrize(("endpoints", "ports", "tiers", "layers"), [
+    (64, 64, 1, [1]),
+    (128, 64, 2, [4, 2]),  # one rail of 1K GPUs: 4 leaves of 32 NICs, 2 spines
+    (2048, 64, 2, [64, 32]),  # P^2/2, the last 2-tier rail
+    (2080, 64, 3, [65, 65, 33]),
+    (4096, 64, 3, [128, 128, 64]),
+    (65536, 64, 3, [2048, 2048, 1024]),  # P^3/4
+    (65568, 64, 4, [2049, 2049, 2049, 1025]),
+    (8192, 128, 2, [128, 64]),
+    (16384, 128, 3, [256, 256, 128]),
+])
+def test_clos_hand_counts(endpoints, ports, tiers, layers):
+    got = tc.clos(endpoints, ports)
+    assert got["tiers"] == tiers and got["layers"] == layers and got["switches"] == sum(layers)
+    assert got["links"] == tiers * endpoints and got["ports_used"] == (2 * tiers - 1) * endpoints
+
+
+@pytest.mark.parametrize(("endpoints", "ports"), [(128, 64), (512, 64), (2048, 64), (4096, 64), (16384, 64),
+                                                   (1024, 128), (8192, 128), (16384, 128)])
+def test_clos_matches_the_tree_builder(endpoints, ports):
+    tree = aifabric.counts(*aifabric.rail_fat_tree(endpoints, ports, gpus_per_server=1))
+    got = tc.clos(endpoints, ports)
+    assert got["switches"] == tree["switches"] and list(tree["tiers"].values()) == got["layers"]
+    assert got["links"] == tree["links"] and got["ports_used"] == tree["ports_used"]
+
+
+def test_per_rail_clos_is_eight_rails_and_tiers_at_p_squared_over_2():
+    # 64 ports: 16K GPUs is 2,048 NICs a rail, 2 tiers; 32K needs 3. 128 ports: 64K, then 3 tiers.
+    assert tc.fabrics(16384, 64, (2, 4))["per_rail_clos"]["switches"] == 8 * 96 == 3 * 16384 // 64
+    assert tc.fabrics(32768, 64, (2, 4))["per_rail_clos"]["switches"] == 8 * 320 == 5 * 32768 // 64
+    assert tc.fabrics(65536, 128, (2, 4))["per_rail_clos"]["tiers"] == 2
+    assert tc.fabrics(131072, 128, (2, 4))["per_rail_clos"]["switches"] == 5 * 131072 // 128
+    # The all-rail tree goes to 3 tiers at P^2/2 GPUs and to 4 at P^3/4 (64 ports: 65,536).
+    assert tc.fabrics(131072, 64, (2, 4))["all_rail_tree"]["switches"] == 7 * 131072 // 64
+
+
+def test_bound_is_p3u1s():
+    """phase3/notes/u1.md section 4, last column: n >= 757 (64 ports, 16K) and 96 (128 ports, 4K)."""
+    assert math.ceil(tc.bound(16384, 64)["switches"]) == 757
+    assert math.ceil(tc.bound(4096, 128)["switches"]) == 96
+
+
+def test_model_is_p3u1s_search_start():
+    """P3-U1's start: the first unpruned candidate whose Model 7.3 ratio at p = d is at most 1 for some h."""
+    for endpoints, ports in ((4096, 64), (16384, 64), (16384, 128)):
+        got = tc.model(endpoints, ports, "all_rail", (2, 4))
+        c = tc.case(endpoints, ports, "all_rail", (2, 4))
+        search = ns.Search(ns.Case(c.name, c.placement, endpoints, ports, (2, 4), {"switches": 4 * endpoints}),
+                           {"seeds": [1], "prune_model_above": 1.1, "search_cap": 1}, None, None)
+        start = next(x for x in search.cands if min(ns.model_ratio(x, x.d, h) for h in (2, 4)) <= 1)
+        assert (got["n"], got["d"]) == (start.n, start.d)
+        assert got["n"] % 8 == 0 and got["n"] >= tc.bound(endpoints, ports)["switches"]
+
+
+@pytest.mark.parametrize(("endpoints", "ports", "n"), [(32768, 64, 2048), (32768, 64, 2176), (81920, 128, 2640),
+                                                       (4096, 64, 232)])
+def test_rail_and_per_rail_candidates_are_one_problem(endpoints, ports, n):
+    """At n = 8m the all-rail (rail placement) and per-rail candidates have the same loads and d."""
+    rail = ns.candidate(tc.case(endpoints, ports, "all_rail", (4,)), n)
+    per_rail = ns.candidate(tc.case(endpoints, ports, "per_rail", (4,)), n)
+    assert rail == per_rail
+    assert (rail.capacity() == per_rail.capacity()).all()
+
+
+def test_curve_grid_is_whole_rails():
+    gpus = tc.curve_gpus({"lo": 1024, "hi": 262144, "per_octave": 4}, 64)
+    assert gpus[0] == 1024 and gpus[-1] == 262144 and all(g % (8 * 64) == 0 for g in gpus)

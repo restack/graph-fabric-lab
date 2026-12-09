@@ -1,0 +1,29 @@
+# P3-U8: does the 1:1 RNG get cheaper than a per-rail Clos once a rail needs a third tier (more than
+# P^2/2 NICs per rail)? Closed-form switch, link and port counts for 1K-256K GPUs (8 per server, one
+# 400G NIC per 400G port) on 64- and 128-port switches: the all-rail tree, the per-rail Clos, the RNG
+# capacity bound 3E/(P+1) and the Model 7.3 RNG as P3-U1 sized it (all-rail and per-rail), then LP
+# checks of the model's design where the model says the RNG wins (src/rnglab/experiments/tier_crossover.py).
+# A check at E endpoints speaks for the all-rail RNG at G = E and the per-rail RNG at G = 8E.
+# 1:1 is P3-U1's test: worst switch-permutation LP r_feasible <= 1 + 1e-4 over graph seeds x permutations.
+# The two n ~ 2K-2.5K checks run one permutation per graph seed (3 LPs, half P3-U1's sample) and
+# start 6% above the model's n, so one design is likely to pass first, to fit the 3-hour budget. The crossover criterion is in .audit/p3u8.tsv, fixed before this run.
+# Gates: scripts/gate_units/p3u8.py.
+experiment: p3u8-crossover
+kind: tier_crossover
+ports: [64, 128]
+gpus: [1024, 2048, 4096, 8192, 16384, 20480, 32768, 65536, 81920, 131072, 262144]
+curve: {lo: 1024, hi: 262144, per_octave: 4}
+routing: {spraypoint: {h: [2, 4]}}
+seeds: [1, 2, 3]
+matrices: 2
+workers: 4
+prune_model_above: 1.1
+pass_tolerance: 1.0e-4
+step: 0.03
+lp_checks:
+  - {endpoints: 2560, ports: 64, rng: per_rail, h: [2, 4]}
+  - {endpoints: 10240, ports: 128, rng: per_rail, h: [2, 4]}
+  - {endpoints: 32768, ports: 128, rng: all_rail, h: [4]}
+  - {endpoints: 32768, ports: 64, rng: all_rail, h: [4], matrices: 1, start_factor: 1.06}
+  - {endpoints: 81920, ports: 128, rng: all_rail, h: [4], matrices: 1, start_factor: 1.06}
+lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1, time_limit: 3600}
