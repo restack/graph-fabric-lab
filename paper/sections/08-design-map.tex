@@ -1,0 +1,31 @@
+\section{The design map}\label{sec:map}
+
+\begin{table*}[t]
+\caption{The design map. Each row is one condition, the fabric that our evidence favors under it, and the numbers behind it. RNG switch savings hold under the LP split only. Times are completion time over the NIC bound at 4,096 GPUs, on ring all-reduce and MoE all-to-all unless stated.}
+\label{tab:map}
+\footnotesize
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{7.6cm}@{}}
+\toprule
+Axis & Condition & Fits & Evidence \\
+\midrule
+Rail alignment & Collectives stay within rails, with PXN for pairs on different rails & Per-rail Clos & Carries the ring and all-to-all at $r \le 1$ under ECMP, with 17--24\% fewer switches than the smallest RNG at 4K--16K GPUs (\S\ref{sec:cost}). \\
+ & Traffic crosses rails without PXN & All-rail tree, or all-rail RNG with matrix-aware weights & A per-rail Clos has paths for 7.8--13.3\% of a cross-rail permutation's demand. The RNG saves 20.6--27.5\% of switches against the three-tier tree (\S\ref{sec:cost}). Mixed traffic is untested (\S\ref{sec:discussion}). \\
+\midrule
+Size versus radix & Up to $4P^2$ GPUs, where each rail fits two tiers & Per-rail Clos & An RNG that is 1:1 on a permutation of non-adjacent switches needs at least $3G/P$ switches, the per-rail Clos count (Proposition~\ref{prop:bound}). Every smaller design in our search fails (\S\ref{sec:cost}). \\
+ & Above $4P^2$ GPUs, up to the 262,144 our LPs reached & RNG, if its routing reaches the LP split & A per-rail RNG saves 15.0--29.5\% and an all-rail RNG 3.1--19.8\% of switches against the three-tier per-rail Clos. The same designs have ECMP $r$ of 2.2--12.1 (\S\ref{sec:cost}, Figure~\ref{fig:crossover}). \\
+ & Larger switch radix & Per-rail Clos up to a larger size & The boundary $4P^2$ grows fourfold when $P$ doubles (inference). \\
+\midrule
+Routing intelligence & ECMP or oblivious spray & Clos & The tree takes 1.17 on both collectives, the RNG 1.95 and 1.75. Under ECMP the RNG exceeds $r=1$ at 134 of 1,038 collective points and the tree at none (\S\ref{sec:capacity}). \\
+ & Load-aware spray or switch-local weights & Clos & REPS takes 1.60 and 1.62 on the RNG, hose weights 1.82 and 1.57, and shortest-path weights 4.84 and 2.68 (\S\ref{sec:weighted}). \\
+ & A controller that knows the job's traffic matrix & Either, with headroom on the RNG & Oracle weights take 1.14 and 1.01 on the RNG against the tree's 1.16 and 1.10 under REPS, with LP $r$ of 0.70 and 0.68. They need per-destination weight groups and a new LP for each job or failure (\S\ref{sec:discussion}). \\
+\midrule
+Failure behaviour & Random link failures & RNG with matrix-aware weights, or a Clos with weighted ECMP & At 1--10\% of links the oracle RNG slows 1.00--1.11 times, the Clos under ECMP 2.07--5.33 and under the LP split 1.14--1.60. The even-spray RNG takes 3.02--4.18 times the intact Clos's time (\S\ref{sec:failures}). \\
+ & A switch with NICs fails & No difference & The NIC that takes over sets 2.00 with one backup NIC and 1.14 with seven, on every fabric (\S\ref{sec:failures}). \\
+ & A correlated unit fails & Clos & One shuffle panel isolates 19.3\% of the live demand. A fat-tree pod loses 4.9\% with its servers (\S\ref{sec:failures}). \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:map} turns \S\ref{sec:cost}--\S\ref{sec:failures} into guidance along the four axes. A training cluster whose collectives stay within rails, and whose rails fit in two tiers, fits a per-rail Clos. No RNG can use fewer switches there, and the Clos needs no traffic-aware routing. An RNG becomes a candidate when rails need three tiers or when the fabric must carry traffic across rails, but only together with a controller that installs weights from the traffic matrix. Without such a controller the RNG's extra paths did not shorten any collective we simulated, and its resilience to link failures appears only with the same weights. Path diversity becomes usable capacity only when the routing knows the traffic.
