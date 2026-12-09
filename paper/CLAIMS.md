@@ -11,7 +11,9 @@ Paths are relative to the repository root. U0 through U10 refer to the numbered 
 | Even split serves intact connected Clos planes. An all-rail RNG connects different rails. Routing must approach an optimized split to obtain the measured performance | U0:36–55; U2:13–18; U7:29–48; U5:131–151; U9:68–105,115–124. A conclusion about the tested routes and matrices. Finite hashes can collide (U4:157–159). |
 | Per-rail cost threshold, 15–30% savings, three adversarial results | §5 rows below, U7:63–68,98–106; U8:15–19,132–159. The cost crossover refers to the per-rail Clos and sampled permutations. |
 | 4,096 GPUs, oblivious 1.95/1.75, oracle 1.14/1.01, controller requirements | U5:74–85,95–117,153–160; the packet reference is the all-rail tree. |
-| 134/1,038 even-split points; exact fluid realization; worst modeled 1.11 versus 5.33 at 10% failed links, larger RNG | U2:17; U5:30–35; U10:26–30,78–105. These failure results assume routing has converged. |
+| Abstract (rewritten by the coordinator 2026-12-09): even spray, REPS and two switch-local weightings take 1.57–4.84× the NIC bound on ring and all-to-all at 4,096 GPUs (min hose all-to-all 1.57, max shortest/agnostic ring 4.84); job-specific weights 1.14/1.01 | U5:74–85 (oblivious 1.95/1.75, REPS 1.60/1.62, agnostic 4.84/2.62, oracle 1.14/1.01); U9 Part A table (shortest 4.84/2.68, hose 1.82/1.57) |
+| Abstract: failure tolerance does not reverse the results | U10 verdict under the pre-registered rule (even spray degrades less only from a slower baseline; oracle MIXED); the coordinator removed the earlier abstract's oracle-vs-ECMP 1.11 vs 5.33 comparison as unfair (Clos judged on plain ECMP, RNG has more switches) |
+| 134/1,038 even-split points; exact fluid realization; worst modeled 1.11 versus 5.33 at 10% failed links, 232 RNG switches versus 192 in the per-rail Clos | U2:17; U5:30–35; U10:26–30,78–105. These failure results assume routing has converged. |
 | Scope, release contents and decision history | §3 and Appendix A below; `experiments/*.yaml`, `results/`, `.audit/`, `decisions.tsv`. The four axes and mixed-traffic question come from `phase3/PLAN.md` §8. |
 
 ## 2. Background
