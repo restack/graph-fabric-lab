@@ -26,7 +26,7 @@ from rnglab.experiments import tier_crossover as tc  # noqa: E402
 
 UNIT = "P3-U8"
 LP_HOUR = 3600.0
-RUNS = ("p3u8-crossover", "p3u8-large")
+RUNS = ("p3u8-crossover", "p3u8-large", "p3u8-finish")
 P3U1_RUN = REPO / "results/p3u1-ai-search/20261208T043159Z-55b1f9e/result.json"
 
 
