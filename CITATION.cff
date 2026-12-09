@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this code, data or paper, please cite it as below."
+title: "graph-fabric-lab"
+abstract: >-
+  A reimplementation of Amazon's RNG datacenter fabric from public material,
+  a reproduction of its published evaluation, and a test of RNG as an AI
+  training fabric with linear programs and packet simulation.
+type: software
+authors:
+  - given-names: Yeongpil
+    family-names: Yoon
+    affiliation: Independent Researcher
+repository-code: "https://github.com/restack/graph-fabric-lab"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+keywords:
+  - datacenter networks
+  - random graph topology
+  - AI training
+  - Clos
+  - packet simulation
+preferred-citation:
+  type: unpublished
+  title: "From Path Diversity to Usable Capacity: Evaluating Random-Graph Fabrics for AI Training"
+  authors:
+    - given-names: Yeongpil
+      family-names: Yoon
+      affiliation: Independent Researcher
+  year: 2026
+  url: "https://github.com/restack/graph-fabric-lab"

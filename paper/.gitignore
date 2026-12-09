@@ -6,5 +6,4 @@
 *.fls
 *.fdb_latexmk
 *.synctex.gz
-main.pdf
 paper-review.md

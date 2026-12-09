@@ -10,7 +10,8 @@ Code: Apache License, Version 2.0 (LICENSE)
 Documentation, paper, figures and result data: Creative Commons Attribution 4.0
 International (LICENSES/CC-BY-4.0.txt)
   docs/, phase0/ to phase3/, paper/ (except paper/scripts/), results/,
-  decisions.tsv, .audit/, README.md and the figures under these directories.
+  decisions.tsv, .audit/, README.md, CITATION.cff and the figures under these
+  directories.
 
 Third-party software
   uet-htsim (https://github.com/ultraethernet/uet-htsim) is not included in this
