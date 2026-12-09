@@ -1,5 +1,6 @@
-"""P3-U8 figure: switches per P GPUs against GPU count, from the newest `source` (tier_crossover) result
-and P3-U1's LP-found designs (`p3u1`, a nonblocking_search result). A separate kind so redrawing never
+"""P3-U8 figure: switches per P GPUs against GPU count, from the newest `source` (tier_crossover) result,
+the checks of the newest result of each `more_checks` experiment, and P3-U1's LP-found designs (`p3u1`,
+a nonblocking_search result). A separate kind so redrawing never
 reruns the LPs.
 
 One panel per port count, log x. Lines are closed forms and the model: the per-rail Clos and the
@@ -29,11 +30,14 @@ LABELS = {"all_rail": "all-rail RNG", "per_rail": "per-rail RNG"}
 def run(config: dict, log) -> dict:
     run_dir, record = _newest(config["source"])
     u1_dir, u1 = _newest(config["p3u1"])
-    points = lp_points(record["result"]["checks"], u1["result"]["cases"])
+    extra = [_newest(name) for name in config.get("more_checks", [])]
+    checks = record["result"]["checks"] + [c for _, r in extra for c in r["result"]["checks"]]
+    points = lp_points(checks, u1["result"]["cases"])
     path = Path(config["figure"])
     _plot(record["result"]["curve"], points, record["config"]["ports"], path)
     log.info("drew %s from %s and %s, %d LP points", path, run_dir, u1_dir, len(points))
-    return {"source_run": str(run_dir), "p3u1_run": str(u1_dir), "figure": str(path), "lp_points": points}
+    return {"source_run": str(run_dir), "p3u1_run": str(u1_dir), "more_runs": [str(d) for d, _ in extra],
+            "figure": str(path), "lp_points": points}
 
 
 def lp_points(checks: list[dict], u1_cases: list[dict]) -> list[dict]:

@@ -42,15 +42,19 @@ def check(gate, newest_result, notes) -> None:
             gate(UNIT, f"{run} run", False, "no result.json", f"run experiments/{run}.yaml")
             continue
         lps = _lp_lines(record)
-        statuses = sorted({status for status, _, _ in lps})
+        other = sum(status != "Optimal" for status, _, _ in lps)
+        stopped = sum(bool(c.get("error")) for c in record["result"]["checks"])
         slowest = max((t for _, t, _ in lps), default=0.0)
-        gate(UNIT, f"{run}: every LP Optimal, routings verify, under 1 h, clean commit",
-             bool(lps) and statuses == ["Optimal"] and all(v for *_, v in lps) and slowest < LP_HOUR
+        gate(UNIT, f"{run}: LPs Optimal but those that stopped a check, routings verify, under 1 h, clean",
+             bool(lps) and other <= stopped and all(v for *_, v in lps) and slowest < LP_HOUR
              and not record["git"]["dirty"],
-             f"{len(lps)} LPs, status {statuses}, verify {all(v for *_, v in lps)}, slowest {slowest:.0f} s, "
-             f"commit {record['git']['commit'][:7]}{' dirty' if record['git']['dirty'] else ''}",
-             "Optimal, verify True, < 3600 s, clean")
-        _check_rows(gate, run, record["result"]["checks"])
+             f"{len(lps)} LPs, {other} not Optimal, {stopped} checks stopped, verify {all(v for *_, v in lps)}, "
+             f"slowest {slowest:.0f} s, commit {record['git']['commit'][:7]}{' dirty' if record['git']['dirty'] else ''}",
+             "non-Optimal <= stopped checks, verify True, < 3600 s, clean")
+    checks = [c for record in records.values() if record for c in record["result"]["checks"]]
+    for run, record in records.items():
+        if record:
+            _check_rows(gate, run, record["result"]["checks"], checks)
     if records["p3u8-crossover"] is None:
         return
     res = records["p3u8-crossover"]["result"]
@@ -63,7 +67,6 @@ def check(gate, newest_result, notes) -> None:
          f"counts recomputed equal {same}; tiers <= 2 exactly at G <= 4 P^2 {boundary}", "True, True")
 
     u1 = json.loads(P3U1_RUN.read_text())["result"]["cases"]
-    checks = [c for record in records.values() if record for c in record["result"]["checks"]]
     calls = tc.verdicts(res["table"], checks, u1)
     cross = tc.crossovers(calls)
     for ports in sorted({row["ports"] for row in res["table"]}):
@@ -85,7 +88,11 @@ def check(gate, newest_result, notes) -> None:
                      f"{x['model_only_wins']}")
 
 
-def _check_rows(gate, run: str, checks: list[dict]) -> None:
+def _check_rows(gate, run: str, checks: list[dict], every: list[dict]) -> None:
+    """A check concludes with a design or with every step failed; one stopped by a non-Optimal LP passes
+    only when another check of the same size, ports and RNG concluded."""
+    key = lambda c: (c["endpoints"], c["ports"], c["rng"])  # noqa: E731
+    concluded = {key(c) for c in every if c["tried"] and not c.get("error")}
     for c in checks:
         found, clos = c["found"], c["clos"]["switches"]
         tried = ", ".join(f"n={t['n']} {'pass' if t['confirmed'] else 'fail'}" for t in c["tried"])
@@ -98,9 +105,8 @@ def _check_rows(gate, run: str, checks: list[dict]) -> None:
             measured = f"no 1:1 design under Clos {clos} (model n {c['model']['n']}); tried {tried}"
         if c.get("error"):
             measured += f"; stopped: {c['error']}"
-        gate(UNIT, f"{run} check E={c['endpoints']} {c['ports']}p {c['rng']}: concluded",
-             bool(c["tried"]) and not c.get("error"), measured,
-             "an LP-verified design under the Clos count, or every step failed")
+        gate(UNIT, f"{run} check E={c['endpoints']} {c['ports']}p {c['rng']}: concluded", key(c) in concluded,
+             measured, "an LP-verified design under the Clos count, or every step failed (here or in another run)")
 
 
 def _lp_lines(record: dict) -> list[tuple[str, float, bool]]:
