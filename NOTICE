@@ -1,0 +1,25 @@
+graph-fabric-lab
+Copyright 2026 Yeongpil Yoon
+
+This repository uses two licenses.
+
+Code: Apache License, Version 2.0 (LICENSE)
+  src/, tests/, scripts/, experiments/*.yaml, paper/scripts/, pyproject.toml,
+  uv.lock, and third_party/uet-htsim/overlay/ and build.sh.
+
+Documentation, paper, figures and result data: Creative Commons Attribution 4.0
+International (LICENSES/CC-BY-4.0.txt)
+  docs/, phase0/ to phase3/, paper/ (except paper/scripts/), results/,
+  decisions.tsv, .audit/, README.md and the figures under these directories.
+
+Third-party software
+  uet-htsim (https://github.com/ultraethernet/uet-htsim) is not included in this
+  repository. third_party/uet-htsim/build.sh fetches it at a pinned commit. Its
+  licenses are copied in third_party/uet-htsim/LICENSE-htsim and
+  third_party/uet-htsim/LICENSE-Transport-WG.txt and apply to that code only.
+
+Third-party material
+  Copies of third-party papers, articles, talk captions and slide frames are not
+  covered by either license and are not distributed with the public repository.
+  The RNG paper is cited, not redistributed: G. Bernardi et al., "RNG: Flat
+  Datacenter Networks at Scale", arXiv:2604.15261.
