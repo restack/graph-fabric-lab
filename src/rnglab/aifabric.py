@@ -14,6 +14,12 @@ rail_fat_tree(gpus, ports): rail-optimized and non-blocking. A rail group (scala
   (default the full pod P/2, always whole rail groups), aggregation P/2 down and P/2 up, spines
   all down. Up equals down at every tier, so a permutation's LP r is 1. When L divides P the
   counts are 2G/P leaves + G/P spines (two tiers) or 2G/P + 2G/P + G/P (three).
+per_rail_clos(gpus, ports): gpus_per_server independent rail planes and no link between them.
+  Plane r is rail_fat_tree(G/gpus_per_server, P, gpus_per_server=1) over NIC r of every server:
+  two tiers while a rail's L = 2G/(gpus_per_server P) leaves fit under P-port spines (a rail of at
+  most P^2/2 NICs), else three. Nodes run plane by plane, each plane's leaves first, so plane r is
+  nodes [r m, (r + 1) m). 3G/P switches with two-tier planes, 5G/P with three. Only rail-aligned
+  traffic (NIC r to NIC r) has a path; cross-rail traffic needs NVLink forwarding (PXN) first.
 rng(gpus, ports, nics, placement, seed): a ToR has `nics` NIC ports and d = P - nics mesh links,
   d >= nics; n = G / nics ToRs on a random d-regular graph (the complement of a random
   (n-1-d)-regular graph when d > (n-1)/2, where networkx's pairing stalls; complementing maps the
@@ -69,6 +75,29 @@ def rail_fat_tree(gpus: int, ports: int, *, gpus_per_server: int = 8, tiers: int
     topo = replace(topo, meta={"generator": "rail_fat_tree", "gpus": gpus, "ports": ports,
                                "gpus_per_server": gpus_per_server, "tiers": layers, **extra})
     att = attachment.rail(np.arange(leaves), half, gpus_per_server=gpus_per_server)
+    return attachment.attach(topo, att), att
+
+
+def per_rail_clos(gpus: int, ports: int, *, gpus_per_server: int = 8,
+                  tiers: int | None = None) -> tuple[Topology, Attachment]:
+    if gpus % gpus_per_server:
+        raise ValueError(f"{gpus} GPUs are not whole servers of {gpus_per_server}")
+    plane, plane_att = rail_fat_tree(gpus // gpus_per_server, ports, gpus_per_server=1, tiers=tiers)
+    m = plane.n
+    tails = plane.arc_src
+    up = tails < plane.nbr  # each link once, parallel links by their capacity
+    edges = np.repeat(np.stack([tails[up], plane.nbr[up]], axis=1), plane.arc_capacity[up].astype(np.int64), axis=0)
+    edges = (edges[None] + m * np.arange(gpus_per_server)[:, None, None]).reshape(-1, 2)
+    layers = {k: v * gpus_per_server for k, v in plane.meta["tiers"].items()}
+    meta = {"generator": "per_rail_clos", "gpus": gpus, "ports": ports, "gpus_per_server": gpus_per_server,
+            "planes": gpus_per_server, "plane_switches": m, "plane_tiers": dict(plane.meta["tiers"]), "tiers": layers}
+    topo = from_edges(m * gpus_per_server, edges, meta=meta)
+    g = np.arange(gpus)
+    server, nic = g // gpus_per_server, g % gpus_per_server
+    att = Attachment(gpus=gpus, server=server, rail=nic, switch=nic * m + plane_att.switch[server],
+                     nic_capacity=plane_att.nic_capacity,
+                     meta={"placement": "rail_planes", "gpus_per_server": gpus_per_server,
+                           "servers_per_leaf": ports // 2})
     return attachment.attach(topo, att), att
 
 
