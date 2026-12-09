@@ -1,0 +1,10 @@
+# P3-U8 figure from the newest p3u8-crossover result and P3-U1's LP-found designs: switches per P GPUs
+# against GPU count, log x, 64 and 128 ports, with the per-rail and all-rail tier boundaries
+# (src/rnglab/experiments/tier_crossover_figure.py). Seconds; draws only.
+#   uv run rnglab run experiments/p3u8-figure.yaml
+experiment: p3u8-figure
+seeds: []
+kind: tier_crossover_figure
+source: p3u8-crossover
+p3u1: p3u1-ai-search
+figure: phase3/figures/p3u8-crossover.svg

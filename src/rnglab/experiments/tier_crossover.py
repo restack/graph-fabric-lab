@@ -171,3 +171,67 @@ def check(spec: dict, config: dict, jobs: Jobs, log) -> dict:
 
 def _fields(cand: Candidate) -> dict:
     return {"n": cand.n, "d": cand.d, "c_lo": cand.c_lo, "c_hi": cand.c_hi, "count_hi": cand.count_hi}
+
+
+def proved_loss(endpoints: int, ports: int, rng: str, switches: float) -> bool:
+    """No candidate with fewer than `switches` ToRs survives P3-U1's capacity prune (2E - n > n d), so no
+    routing makes any of them 1:1. It covers P3-U1's design space: one regular graph, d = P - c_hi."""
+    c = case(endpoints, ports, rng, (2,))
+    return all(not isinstance(cand := candidate(c, n), Candidate) or prune(c, cand, math.inf) is not None
+               for n in range(2, math.ceil(switches)))
+
+
+def verdicts(table: list[dict], checks: list[dict], u1_cases: list[dict]) -> list[dict]:
+    """Per grid row and RNG kind against the per-rail Clos: an LP win, an LP loss, a proved loss, or the
+    model's call. LP designs come from this unit's checks and P3-U1's smallest 1:1 rail designs (h in
+    {2, 4}); a P3-U1 answer at or above the Clos count is an LP loss because it is the smallest."""
+    lp_found = {}  # (rng, ports, endpoints) -> (n, source, smallest)
+    for c in u1_cases:
+        case_ = c["case"]
+        if case_["placement"] == "rail" and tuple(case_["hs"]) == (2, 4) and c.get("found"):
+            for rng in PLACEMENTS:
+                lp_found[rng, case_["ports"], case_["endpoints"]] = (c["found"]["n"], "P3-U1", True)
+    for c in checks:
+        if c["found"]:
+            rngs = PLACEMENTS if c["rng"] == "all_rail" else ("per_rail",)
+            for rng in rngs:
+                lp_found.setdefault((rng, c["ports"], c["endpoints"]), (c["found"]["n"], "P3-U8", False))
+    out = []
+    for row in table:
+        g, p = row["gpus"], row["ports"]
+        clos_count = row["per_rail_clos"]["switches"]
+        for rng in PLACEMENTS:
+            e, scale = (g, 1) if rng == "all_rail" else (g // RAILS, RAILS)
+            limit = clos_count / scale  # switches one RNG of E endpoints must beat
+            model_n = row[f"{rng}_rng"]["switches"] / scale
+            lp = lp_found.get((rng, p, e))
+            if lp and lp[0] < limit:
+                call = "LP win"
+            elif lp and lp[2]:
+                call = "LP loss"
+            elif proved_loss(e, p, rng, limit):
+                call = "proved loss"
+            else:
+                call = "model win" if model_n < limit else "model loss"
+            out.append({"gpus": g, "ports": p, "rng": rng, "clos_switches": clos_count,
+                        "clos_tiers": row["per_rail_clos"]["tiers"], "model_switches": scale * model_n,
+                        "lp_switches": scale * lp[0] if lp else None, "lp_source": lp[1] if lp else None,
+                        "call": call})
+    return out
+
+
+def crossovers(calls: list[dict]) -> dict:
+    """Per (ports, rng): the model's first winning G, the first LP win, and the largest G below that
+    with an LP or proved loss, so the LP places the crossover in (last_loss, first LP win]."""
+    out = {}
+    for key in sorted({(c["ports"], c["rng"]) for c in calls}):
+        rows = sorted((c for c in calls if (c["ports"], c["rng"]) == key), key=lambda c: c["gpus"])
+        model_win = next((c["gpus"] for c in rows if c["model_switches"] < c["clos_switches"]), None)
+        lp_win = next((c["gpus"] for c in rows if c["call"] == "LP win"), None)
+        losses = [c["gpus"] for c in rows if c["call"] in ("LP loss", "proved loss")
+                  and (lp_win is None or c["gpus"] < lp_win)]
+        out[f"{key[0]}p {key[1]}"] = {"model_first_win": model_win, "lp_first_win": lp_win,
+                                      "last_loss_below": max(losses) if losses else None,
+                                      "lp_wins": [c["gpus"] for c in rows if c["call"] == "LP win"],
+                                      "model_only_wins": [c["gpus"] for c in rows if c["call"] == "model win"]}
+    return out

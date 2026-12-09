@@ -55,7 +55,7 @@ GPU 1K–256K(서버당 8개, NIC i는 rail i)를 64·128포트 스위치에 놓
 uv run rnglab run experiments/p3u8-crossover.yaml
 ```
 
-이 실험의 `result.json`을 읽는 게이트: 없음.
+이 실험의 `result.json`을 읽는 게이트: [`scripts/gate_units/p3u8.py`](../../scripts/gate_units/p3u8.py).
 
 ## 최근 실행
 

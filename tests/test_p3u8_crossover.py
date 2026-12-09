@@ -74,3 +74,34 @@ def test_rail_and_per_rail_candidates_are_one_problem(endpoints, ports, n):
 def test_curve_grid_is_whole_rails():
     gpus = tc.curve_gpus({"lo": 1024, "hi": 262144, "per_octave": 4}, 64)
     assert gpus[0] == 1024 and gpus[-1] == 262144 and all(g % (8 * 64) == 0 for g in gpus)
+
+
+def test_capacity_prune_proves_the_two_tier_losses():
+    # Every candidate under the 2-tier Clos count fails 2E - n <= n d (16K GPUs on 64 ports: 96 a rail).
+    assert tc.proved_loss(2048, 64, "per_rail", 96)
+    assert tc.proved_loss(8192, 128, "per_rail", 192)
+    assert tc.proved_loss(32768, 128, "all_rail", 768)
+    # Above the tier boundary the 3-tier count leaves room: 2,560 NICs a rail need not 200 switches.
+    assert not tc.proved_loss(2560, 64, "per_rail", 200)
+
+
+def _row(gpus, ports):
+    return tc.fabrics(gpus, ports, (2, 4))
+
+
+def test_verdicts_and_crossover_from_hand_made_lp_designs():
+    table = [_row(g, 64) for g in (8192, 16384, 20480, 32768)]
+    u1 = [{"case": {"placement": "rail", "hs": [2, 4], "ports": 64, "endpoints": 1024}, "found": {"n": 56}},
+          {"case": {"placement": "rail", "hs": [2, 4], "ports": 64, "endpoints": 4096}, "found": {"n": 232}}]
+    checks = [{"endpoints": 2560, "ports": 64, "rng": "per_rail", "found": {"n": 150}},
+              {"endpoints": 32768, "ports": 64, "rng": "all_rail", "found": {"n": 2600}}]
+    calls = {(c["gpus"], c["rng"]): c["call"] for c in tc.verdicts(table, checks, u1)}
+    assert calls[8192, "per_rail"] == "LP loss"  # P3-U1's smallest, 8 x 56 = 448 > 384
+    assert calls[16384, "per_rail"] == "proved loss"
+    assert calls[20480, "per_rail"] == "LP win"  # 8 x 150 < 1,600
+    assert calls[32768, "per_rail"] == "LP win"  # 8 x 232 < 2,560
+    assert calls[32768, "all_rail"] == "model win"  # 2,600 is not under 2,560, and not P3-U1's smallest
+    assert calls[20480, "all_rail"] == "model win"
+    got = tc.crossovers(tc.verdicts(table, checks, u1))
+    assert got["64p per_rail"]["lp_first_win"] == 20480 and got["64p per_rail"]["last_loss_below"] == 16384
+    assert got["64p all_rail"]["lp_first_win"] is None and got["64p all_rail"]["model_first_win"] == 20480
