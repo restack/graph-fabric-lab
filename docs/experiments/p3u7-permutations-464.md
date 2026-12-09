@@ -49,6 +49,15 @@ uv run rnglab run experiments/p3u7-permutations-464.yaml
 
 ## 최근 실행
 
-`results/`에 git이 무시하지 않는 실행 기록이 없다.
+| 항목 | 값 |
+| --- | --- |
+| 실행 | `20261209T031739Z-6ec47ee` |
+| commit | `6ec47ee` |
+| 시작 (UTC) | 2026-12-09T03:17:39+00:00 |
+| 걸린 시간 | 9분 39초 (579.392 s) |
+| seed | `[1, 2, 3]` |
+| 환경 | python 3.13.9, numpy 2.5.5, scipy 1.18.1, networkx 3.7. 기계 정보는 기록하지 않는다 |
+| 실행 config | 현재 yaml과 같다 |
+| 결과 | [`results/p3u7-permutations-464/20261209T031739Z-6ec47ee/result.json`](../../results/p3u7-permutations-464/20261209T031739Z-6ec47ee/result.json), [`run.log`](../../results/p3u7-permutations-464/20261209T031739Z-6ec47ee/run.log) |
 
 <!-- generated:end -->
