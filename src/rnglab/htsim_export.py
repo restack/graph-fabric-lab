@@ -242,6 +242,9 @@ def run(graph: Path, matrix: Path, out: Path, *, transport: str = "uec", lb: str
     write_weights file; the entropy then draws links with those odds per flow, flowlet or packet."""
     if not binary.exists():
         raise FileNotFoundError(f"{binary} is missing; run {HTSIM_DIR / 'build.sh'}")
+    stale = [p.name for p in (HTSIM_DIR / "overlay").iterdir() if p.stat().st_mtime > binary.stat().st_mtime]
+    if binary == BINARY and stale:
+        raise RuntimeError(f"{binary} is older than overlay/{', '.join(sorted(stale))}; run {HTSIM_DIR / 'build.sh'}")
     args = [str(binary), "-graph", str(graph), "-tm", str(matrix), "-o", str(out), "-transport", transport,
             "-lb", lb, "-paths", str(paths), "-end_us", str(end_us), "-seed", str(seed)]
     if window_us is not None:
