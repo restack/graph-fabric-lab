@@ -1,41 +1,84 @@
-\section{Cost at 1:1}\label{sec:cost}
+\section{What a 1:1 fabric costs}\label{sec:cost}
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figures/fig2-switches.pdf}
-\caption{Switches of the smallest RNG our search found that the LP judges 1:1 on six sampled permutations, divided by the switches of a rail-optimized fat tree with the same GPUs. Filled markers search $h \in \{2,4\}$, open markers $h=2$ only. Below 1.0 the RNG is cheaper. The dashed line is the paper's 45\% saving at 3:1.}
-\label{fig:switches}
-\end{figure}
+A fabric is 1:1 when it carries every switch permutation at full rate. An earlier version of this study compared the RNG only with the all-rail tree. An external review of that draft pointed out that our packet-level collectives stay within rails, so a per-rail Clos carries them too, with fewer switches, and we added it (Appendix~\ref{app:rules}). Table~\ref{tab:cost} compares three fabrics with the same GPUs. The all-rail tree and the RNG carry any traffic. The per-rail Clos carries traffic that stays within rails.
 
-For each port count $P \in \{64, 128\}$, GPU count and NIC attachment, we searched for the fewest ToRs $n$ that make a 1:1 RNG (\S\ref{sec:method}). Servers spread evenly over the ToRs, and every ToR gets $d = \min(P - c_{\max}, n-1)$ fabric links, where $c_{\max}$ is the largest NIC count on a ToR. Each candidate was solved for $h \in \{2,4\}$, with $p$ set to the smallest value RNG Model~7.3 accepts and to $d$. A bisection found the first passing $n$, and we confirmed that the next smaller size fails (418 LPs). Table~\ref{tab:cost} and Figure~\ref{fig:switches} show the answers.
+For each port count $P \in \{64, 128\}$, GPU count and NIC attachment, we searched for the fewest ToRs $n$ that make a sampled 1:1 RNG (\S\ref{sec:method}). Servers spread evenly over the ToRs, and every ToR gets $d = \min(P - c_{\max}, n-1)$ fabric links, where $c_{\max}$ is the largest NIC count on a ToR. Each candidate was solved for $h \in \{2,4\}$, with $p$ set to the smallest value RNG Model~7.3 accepts and to $d$. A bisection found the first passing $n$, and we confirmed that the next smaller size fails (418 LPs).
 
 \begin{table}[t]
-\caption{Smallest 1:1 RNG our search found, judged by the LP on six sampled permutations with $h \in \{2,4\}$ and $p$ either the smallest value RNG Model 7.3 accepts or $d$, versus the rail-optimized fat tree. Saving is in switches, and a negative value means the RNG needs more. The bound is $n \ge 3G/(P+1)$.}
+\caption{Switches of three 1:1 fabrics with the same GPUs. The RNG is the smallest sampled 1:1 design our search found, with the better of rail and per-rack attachment. The last column divides the per-rail Clos by that RNG, in switches and in links (fabric plus NIC links).}
 \label{tab:cost}
-\small
-\setlength{\tabcolsep}{4pt}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}rrrrrr@{}}
 \toprule
-$P$ & GPUs & Tree (tiers) & RNG rack / rail & Saving rack / rail & Bound \\
+$P$ & GPUs & Tree (tiers) & Per-rail Clos & RNG & Clos / RNG \\
 \midrule
-64 & 1,024 & 48 (2) & 55 / 56 & $-$14.6 / $-$16.7\% & 48 \\
-64 & 4,096 & 320 (3) & 256 / 232 & 20.0 / 27.5\% & 190 \\
-64 & 16,384 & 1,280 (3) & 1,024 / 1,016 & 20.0 / 20.6\% & 757 \\
-128 & 1,024 & 24 (2) & 46 / 48 & $-$91.7 / $-$100\% & 24 \\
-128 & 4,096 & 96 (2) & 103 / 104 & $-$7.3 / $-$8.3\% & 96 \\
-128 & 16,384 & 640 (3) & 484 / 464 & 24.4 / 27.5\% & 382 \\
+64 & 1,024 & 48 (2) & 48 & 55 & 0.87, 0.96 \\
+64 & 4,096 & 320 (3) & 192 & 232 & 0.83, 0.87 \\
+64 & 16,384 & 1,280 (3) & 768 & 1,016 & 0.76, 0.81 \\
+128 & 1,024 & 24 (2) & 24 & 46 & 0.52, 0.99 \\
+128 & 4,096 & 96 (2) & 96 & 103 & 0.93, 0.97 \\
+128 & 16,384 & 640 (3) & 384 & 464 & 0.83, 0.87 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{The RNG is cheaper only where the tree needs three tiers.} The tree needs three tiers above $P^2/2$ GPUs, so whether the RNG saves depends on the GPU count relative to the switch radix. At three-tier sizes the RNG saves 20.0--27.5\% of switches, 16.3--23.3\% of links and 19.5--28.0\% of used ports. At two-tier sizes it needs more switches, links and ports. Rail attachment needs 8--24 fewer ToRs than per-rack attachment there, because it balances load one NIC at a time instead of one server at a time. Allowing $h=4$ adds up to 5 points of saving.
+\paragraph{The per-rail Clos is cheapest up to 16,384 GPUs.} At the three sizes where the tree needs three tiers, the per-rail Clos uses 17--24\% fewer switches and 13--19\% fewer links than the RNG. It carries the ring all-reduce and MoE all-to-all of our packet simulations at $r \le 1$ under both the LP and ECMP, while a switch permutation that crosses rails finds a path for only 7.8--13.3\% of its demand. Against the all-rail tree the RNG saves 20.6--27.5\% of switches at the three-tier sizes and needs more at two-tier sizes, where the tree and the per-rail Clos coincide. The RNG's one gain over the per-rail Clos is that it carries traffic between rails without PXN.
 
-\paragraph{A capacity bound caps the saving.} In a switch permutation, ToR $i$ sends its $c_i$ NICs' worth of traffic to one partner. The flow of a non-adjacent pair crosses at least two links, and an adjacent pair has one direct link of capacity 1. So 1:1 requires $\sum_i (2c_i - a_i) \le nd$, where $a_i = 1$ if $i$'s partner is adjacent. With $d \le P - G/n$ this gives $n \ge 3G/(P+1)$. Against a three-tier tree's $5G/P$ switches the saving is at most $1 - 3P/(5(P+1))$: 41.8\%, 40.9\% and 40.5\% at 32, 64 and 128 ports. Against a two-tier tree's $3G/P$ it is at most $1/(P+1)$: 1.5\% and 0.8\% at 64 and 128 ports. The bound holds for any routing on a simple graph.
+\subsection{A lower bound}
 
-Before the run we registered hypothesis H2: the smallest 1:1 RNG saves less than the paper's 45\% at 3:1. H2 holds, with a largest saving of 27.5\%. Because the bound sits near 41\%, H2 could not have failed. The informative numbers are the measured savings and the two-tier loss.
+Consider $n$ switches joined by a simple graph. Switch $i$ has $c_i$ NICs and $d_i$ fabric links, with $c_i + d_i \le P$, and every link and NIC carries one unit per direction. There are $G = \sum_i c_i$ GPUs. A switch permutation $\sigma$ pairs switches with equal NIC counts, and switch $i$ sends $c_i$ units to $\sigma(i)$.
 
-\paragraph{Why 1:1 costs the RNG more than 3:1.} If the LP fills every link near $r=1$, then $r = GL/(nd)$, where $L$ is the mean path length the LP uses. The answers give $L$ = 2.57--3.02 at three-tier sizes. With $c$ NICs per ToR and $cL = d = P - c$, the saving against a three-tier tree is $(4-L)/5$, which is 28.4\% at $L = 2.58$ against 27.5\% measured. At an oversubscription ratio $\tau$, with $cL/d = \tau$, the RNG-to-tree switch ratio becomes $(\tau+L)/(3\tau+2)$. For $L=3$ it is 0.545 at $\tau=3$ (the paper's 45\%) and 0.8 at $\tau=1$. We infer the reason. The tree oversubscribes only above its aggregation layer, while the RNG gains from oversubscription in every ToR's port split.
+\begin{proposition}\label{prop:bound}
+If $\sigma$ pairs no adjacent switches and some routing carries it with $r \le 1$, then $\sum_i d_i \ge 2G$, and so $n \ge 3G/P$.
+\end{proposition}
+\begin{proof}
+Every unit sent from $i$ to the non-adjacent $\sigma(i)$ crosses at least two arcs, so the $G$ units need $2G$ units of arc capacity. The arcs offer $\sum_i d_i \le \sum_i (P - c_i) = nP - G$, so $nP \ge 3G$.
+\end{proof}
 
-\paragraph{The paper's 1:1 points under the LP\@.} With 32-port switches, RNG Figure~14's 2,048-server point is 1:1 under the LP and keeps its 20\% saving. The 4,096-server point is not 1:1 under any routing we tried ($r$ = 1.036--1.143), and the smallest 1:1 RNG there saves 16.4\% with $h=4$ or 11.9\% with the paper's $h=2$. The 8,192-server point is 1:1 only with $h=4$ and $p=8$ (8.4\%), or saves 2.8\% with $h=2$. At $h=2$ the model's 20/20/8.5\% become 20/11.9/2.8\%. These points lie at or beyond the edge of the range where the paper checked the model by LP, and here the LP's $r$ exceeds the model's by up to 12\%. The RNG \S7.4 rule of taking the largest $p$ is the worst choice at 8,192 servers ($r$ up to 1.75 at $p=d=25$, 1.02 at $p=8$). We infer that with $p=d$ each WP0 node takes all its other neighbors into WP1, leaving sources adjacent to the destination few paths. At 128 ports, the 131K-server point is not 1:1 with $h=2$. Larger LPs exceeded our budget.
+\begin{lemma}\label{lem:hall}
+Let $K$ be the switches with one NIC count. If every switch of $K$ has at most $|K|/2 - 1$ neighbors in $K$, a permutation of $K$ with no adjacent pair exists.
+\end{lemma}
+\begin{proof}
+Join $u$ to $v$ in a bipartite graph on two copies of $K$ when $v$ is neither $u$ nor a neighbor of $u$. Every vertex then has degree at least $|K|/2$. A left set $S$ with $|S| \le |K|/2$ has at least $|K|/2$ neighbors. A larger $S$ meets every right vertex, because each right vertex has at least $|K|/2$ left neighbors. Hall's condition holds, so a perfect matching exists.
+\end{proof}
 
-\paragraph{Caveats.} This 1:1 holds only under the LP split. The same designs have ECMP $r$ of 3.2--9.7 at three-tier sizes. We judged 1:1 on six sampled permutations. In one, a single adjacent pair with no common neighbor forced $r = 8/7 = c/(c-1)$ at every $p$ and $h$, with $c=8$ single-NIC servers per ToR. An adversarial permutation can pick such pairs, so a pairwise max-flow check would be a stronger test. Where the next smaller size missed by 0.0003--0.0019, other seeds could move an answer by one step.
+Of the 30 designs our search found, 24 for AI traffic and 6 for RNG Figure~14, 24 have such a permutation on every graph seed, 18 of them by Lemma~\ref{lem:hall}. All 24 meet $n \ge 3G/P$, the closest at 1.073 times the bound. The other six are nearly complete 128-port graphs. Allowing one direct link per pair turns the bound into $n \ge 3G/(P+1)$, and those six meet it.
+
+The bound $3G/P$ equals the switch count of a per-rail two-tier Clos. So while each rail fits in two tiers, an RNG that is 1:1 on such a permutation needs at least as many switches as a per-rail Clos, which carries only rail-aligned traffic. Against a three-tier tree's $5G/P$ switches, the RNG saves at most 40\%.
+
+Counting short paths sharpens the bound. Let $a_i \in \{0, 1\}$ say whether $i$ and $\sigma(i)$ are adjacent, and let $\mathit{cn}_i$ count their common neighbors.
+
+\begin{proposition}\label{prop:counting}
+For any $\sigma$, any routing that carries $\sigma$ with $r \le 1$ satisfies $\sum_i f_i(c_i) \le \sum_i d_i$, where $f_i(x) = \min(x, a_i) + 2\min\big((x - a_i)^+, \mathit{cn}_i\big) + 3\,(x - a_i - \mathit{cn}_i)^+$.
+\end{proposition}
+\begin{proof}
+At most $a_i$ of pair $i$'s units cross one arc, the direct one. Units that cross two arcs enter $\sigma(i)$ from a common neighbor, at most one unit per neighbor. Every other unit crosses at least three arcs, so the units use at least $\sum_i f_i(c_i)$ of the $\sum_i d_i$ arc capacity.
+\end{proof}
+
+Scaling the demand until the inequality is tight gives a lower bound on $r$ that holds for any routing. A \emph{counting adversary} is the permutation that maximizes this bound, found by an assignment problem.
+
+\subsection{Sampled 1:1 is not worst-case 1:1}
+
+We tested the 232-ToR design (64 ports, 4,096 GPUs, $d=46$, $h=4$) on permutations the search did not use. At $p=4$ and $p=46$, 86 random permutations (60 held out on the search's graphs and 20 on new graphs, plus the search's 6), 15 permutations of non-adjacent pairs and 15 that ignore NIC classes all keep $r \le 0.997$. The counting adversary breaks it. Its 9 LPs give $r = 1.072$--$1.074$, and Proposition~\ref{prop:counting} alone forces $r \ge 1.064$ under any routing. The 464-ToR design behaves the same way, with random and non-adjacent permutations at or below 0.992 and the adversary at 1.054. The 1,016-ToR design is tighter. A random permutation reaches 0.9999, a non-adjacent one 1.0010 and the adversary 1.032.
+
+Paths are not what runs out. Every within-class pair of the 232-ToR design has a Spraypoint min cut of at least 38, more than twice its demand of at most 18. Random partners share 9 common neighbors on average and the adversary's share 3.7, so the adversary pushes more units onto three-hop paths, until the link units they need exceed the graph's $nd = 10{,}672$. The LP sits only 0.6--0.8\% above the routing-free bound, so the shortfall belongs to the graph, not to Spraypoint. Under Proposition~\ref{prop:counting}, a worst-case 1:1 RNG of our design family needs at least 248, 1,024 and 488 switches at the three three-tier sizes, which the per-rail Clos undercuts by 23\%, 25\% and 21\%. The two sizes below 232, 224 and 216, fail the sampled test at every $p$ from 1 to 45, where the best $p$ still leaves a worst $r$ of 1.047 and 1.077. Size 224 also fails at $h=8$, so 232 is the smallest sampled 1:1 design in the search space.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2-crossover.pdf}
+\caption{Switches times $P$ per GPU against GPU count. Steps are the closed forms of the per-rail Clos and the all-rail tree, and the dotted gray line is the RNG bound $3G/(P+1)$ that allows direct links. Colored lines are the RNG sizes that RNG Model~7.3 gives, dotted where its assumption $d \ll n$ fails. Dots are designs that pass the sampled 1:1 LP test. A per-rail RNG builds one RNG per rail and carries the same traffic as the per-rail Clos, and an all-rail RNG carries any traffic. The vertical line marks $4P^2$ GPUs, above which each rail needs three tiers. These RNG sizes hold under the LP split only.}
+\label{fig:crossover}
+\end{figure*}
+
+\subsection{Where the RNG becomes cheaper}
+
+A per-rail Clos needs a third tier once a rail holds more than $P^2/2$ NICs, above $4P^2$ GPUs: 16,384 with 64 ports and 65,536 with 128. Its cost jumps from $3G/P$ to $5G/P$, while the RNG's grows smoothly (Figure~\ref{fig:crossover}). Before any LP we registered the rule that an RNG wins at a size when a design that passes the sampled 1:1 test uses fewer switches than the per-rail Clos. We compared two RNGs. A \emph{per-rail RNG} builds one RNG per rail and carries the same rail-aligned traffic as the per-rail Clos. An \emph{all-rail RNG} carries any traffic. One LP checks both, because a rail-attached RNG for $E$ GPUs poses the same problem as one rail of a per-rail RNG for $8E$ GPUs.
+
+\paragraph{The crossover sits at the tier boundary.} Below the boundary, every RNG in our search space with fewer switches than the per-rail Clos fails the search's capacity condition, so the RNG loses without an LP. We infer that a graph with mixed degrees could save at most a fraction $1/(P+1)$ more. At the first three-tier size the per-rail RNG wins under the LP: 1,136 switches against 1,600 (29.0\%) at 20,480 GPUs on 64 ports, and 2,256 against 3,200 (29.5\%) at 81,920 GPUs on 128 ports. Up to 262,144 GPUs, the largest size our LPs reached, the per-rail RNG keeps winning, by 15.0\% on 64 ports and 22.5\% on 128 ports. The all-rail RNG also beats the three-tier per-rail Clos, by 15.0\% at 32,768 GPUs and 3.1\% at 65,536 on 64 ports, and by 19.8\% at 81,920 on 128 ports. Larger all-rail designs are model-only, because their LPs exceed our one-hour budget.
+
+These checks use sampled permutations. Raising each LP design's $n$ until it meets Proposition~\ref{prop:counting} keeps every design below the Clos count. If we add the largest gap we saw between random and adversarial permutations, 7\%, only the 64-port all-rail RNG at 65,536 GPUs would lose ($4{,}960 \times 1.07 > 5{,}120$).
+
+\paragraph{Why the saving shrinks with size.} If the LP fills every link near $r=1$, then $r = GL/(nd)$, where $L$ is the mean path length the LP uses. With $c$ NICs per ToR and $cL = d = P - c$, the RNG needs $G(1+L)/P$ switches, a saving of $(4-L)/5$ against $5G/P$. The designs just above the per-rail boundary have $L$ = 2.44--2.45, and the two designs checked at 32,768 endpoints have 2.76 (128 ports) and 3.17 (64 ports). The formula predicts 31\%, 25\% and 17\% against the measured 29.0--29.5\%, 22.5\% and 15.0\%. We infer that $L$ grows with the logarithm of the graph size, so an RNG per rail, with graphs eight times smaller, keeps more of its saving. The same argument at an oversubscription ratio $\tau$ gives an RNG-to-tree switch ratio of $(\tau+L)/(3\tau+2)$, which for $L=3$ is 0.545 at $\tau=3$, the paper's 45\% saving, and 0.8 at $\tau=1$.
+
+\paragraph{The saving needs the LP split.} The designs that win have ECMP $r$ of 2.2--12.1, while the per-rail Clos has $r=1$ under ECMP. Whether an RNG above the boundary is worth building depends on how close its routing comes to the LP split, which \S\ref{sec:capacity} measures.
