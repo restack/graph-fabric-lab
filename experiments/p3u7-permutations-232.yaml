@@ -1,0 +1,21 @@
+# P3-U7 check 2 (review M1): is P3-U1's 1:1 at the 232-ToR rail design (64 ports, 4,096 GPUs, d = 46,
+# NIC 17/18, h = 4) more than the 6 matrices it was decided on? At p = 4 (P3-U6's smallest 1:1 p) and
+# p = 46 (P3-U1's): the search matrices, 60 held-out matrices on the same graphs, 20 new graphs, and
+# adversarial permutations (non-adjacent inside classes, non-adjacent across classes, the arc-count
+# adversary), plus every pair's Spraypoint min cut (src/rnglab/experiments/permutation_audit.py).
+# Criteria: .audit/p3u7.tsv. Gates: scripts/gate_units/p3u7.py.
+#   uv run rnglab run experiments/p3u7-permutations-232.yaml
+experiment: p3u7-permutations-232
+kind: permutation_audit
+seeds: [1, 2, 3]
+workers: 4
+pass_tolerance: 1.0e-4
+lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1, time_limit: 3600}
+design: {gpus: 4096, ports: 64, placement: rail, tors: 232, h: 4}
+p: [4, 46]
+search: true
+held_out_matrices: [2, 21]
+new_graph_seeds: [4, 23]
+adversarial: {nonadjacent: 5, cross_class: 5, counting: 3}
+min_cut_seeds: [1, 2, 3]
+cut_chunks: 4

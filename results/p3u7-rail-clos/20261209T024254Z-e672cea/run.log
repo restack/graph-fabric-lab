@@ -1,0 +1,21 @@
+2026-12-09 11:42:54,538 INFO experiment p3u7-rail-clos kind rail_clos seeds [1, 2, 3]
+2026-12-09 11:42:54,538 INFO git commit e672cea47e64919c4a260c97075864d4f51d70de
+2026-12-09 11:42:55,846 INFO 1024 GPUs x 64 ports: per-rail Clos 48 switches (closed form 48, plane {'leaf': 4, 'spine': 2}), tree 48, smallest 1:1 RNG 55; inter-plane links 0; worst LP/ECMP r 1.000000000; cross-rail routable False
+2026-12-09 11:42:56,805 INFO 4096 GPUs x 64 ports: per-rail Clos 192 switches (closed form 192, plane {'leaf': 16, 'spine': 8}), tree 320, smallest 1:1 RNG 232; inter-plane links 0; worst LP/ECMP r 1.000000000; cross-rail routable False
+2026-12-09 11:45:04,692 INFO 16384 GPUs x 64 ports: per-rail Clos 768 switches (closed form 768, plane {'leaf': 64, 'spine': 32}), tree 1280, smallest 1:1 RNG 1016; inter-plane links 0; worst LP/ECMP r 1.000000000; cross-rail routable False
+2026-12-09 11:45:04,703 INFO 1024 GPUs x 128 ports: per-rail Clos 24 switches (closed form 24, plane {'leaf': 2, 'spine': 1}), tree 24, smallest 1:1 RNG 46; inter-plane links 0; worst LP/ECMP r 1.000000000; cross-rail routable False
+2026-12-09 11:45:04,801 INFO 4096 GPUs x 128 ports: per-rail Clos 96 switches (closed form 96, plane {'leaf': 8, 'spine': 4}), tree 96, smallest 1:1 RNG 103; inter-plane links 0; worst LP/ECMP r 1.000000000; cross-rail routable False
+2026-12-09 11:45:27,992 INFO 16384 GPUs x 128 ports: per-rail Clos 384 switches (closed form 384, plane {'leaf': 32, 'spine': 16}), tree 640, smallest 1:1 RNG 464; inter-plane links 0; worst LP/ECMP r 1.000000000; cross-rail routable False
+2026-12-09 11:45:28,231 INFO ring seed 1 part 0 on the per-rail Clos: 1688 switch pairs, routable share 1.0000, LP r 1.0000000000083678, ECMP r 1.0
+2026-12-09 11:45:28,476 INFO ring seed 2 part 0 on the per-rail Clos: 1696 switch pairs, routable share 1.0000, LP r 1.0000000000000533, ECMP r 1.0
+2026-12-09 11:45:28,706 INFO ring seed 3 part 0 on the per-rail Clos: 1656 switch pairs, routable share 1.0000, LP r 1.000000000418009, ECMP r 1.0
+2026-12-09 11:45:28,985 INFO all_to_all seed 1 part 0 on the per-rail Clos: 1920 switch pairs, routable share 1.0000, LP r 0.9821428571833509, ECMP r 0.9821428571428571
+2026-12-09 11:45:29,268 INFO all_to_all seed 1 part 1 on the per-rail Clos: 1920 switch pairs, routable share 1.0000, LP r 0.9821428571833509, ECMP r 0.9821428571428571
+2026-12-09 11:45:29,493 INFO all_to_all seed 2 part 0 on the per-rail Clos: 1920 switch pairs, routable share 1.0000, LP r 0.9732142857288828, ECMP r 0.9732142857142856
+2026-12-09 11:45:29,711 INFO all_to_all seed 2 part 1 on the per-rail Clos: 1920 switch pairs, routable share 1.0000, LP r 0.9732142857288828, ECMP r 0.9732142857142856
+2026-12-09 11:45:30,384 INFO all_to_all seed 3 part 0 on the per-rail Clos: 1920 switch pairs, routable share 1.0000, LP r 0.9732142857593872, ECMP r 0.9732142857142857
+2026-12-09 11:45:30,819 INFO all_to_all seed 3 part 1 on the per-rail Clos: 1920 switch pairs, routable share 1.0000, LP r 0.9732142857593872, ECMP r 0.9732142857142857
+2026-12-09 11:45:30,823 INFO permutation seed 1 part 0 on the per-rail Clos: 128 switch pairs, routable share 0.0781, LP r None, ECMP r None
+2026-12-09 11:45:30,827 INFO permutation seed 2 part 0 on the per-rail Clos: 128 switch pairs, routable share 0.1250, LP r None, ECMP r None
+2026-12-09 11:45:30,831 INFO permutation seed 3 part 0 on the per-rail Clos: 128 switch pairs, routable share 0.1328, LP r None, ECMP r None
+2026-12-09 11:45:30,831 INFO done in 155.0 s

@@ -1,0 +1,16 @@
+# P3-U7 check 3 (review section 5): the arc-count bounds on a 1:1 RNG on every P3-U1 answer
+# (src/rnglab/experiments/capacity_bound.py). Per graph seed: does a within-class switch permutation
+# with no adjacent pair exist (then n >= 3G/P must hold), and what r does the counting adversary
+# force under any routing. Scans walk n up to 4G/P at the three 3-tier rail sizes; the 4,096-GPU
+# scan was pre-registered, the two 16K scans were added after registration. Criteria: .audit/p3u7.tsv.
+#   uv run rnglab run experiments/p3u7-capacity-bound.yaml
+experiment: p3u7-capacity-bound
+kind: capacity_bound
+seeds: [1, 2, 3]
+searches:
+  - results/p3u1-ai-search/20261208T043159Z-55b1f9e/result.json
+  - results/p3u1-figure14-lp/20261208T060845Z-f34e3a2/result.json
+scans:
+  - {gpus: 4096, ports: 64, placement: rail, n: [232, 256]}
+  - {gpus: 16384, ports: 64, placement: rail, n: [1016, 1024]}
+  - {gpus: 16384, ports: 128, placement: rail, n: [464, 512]}

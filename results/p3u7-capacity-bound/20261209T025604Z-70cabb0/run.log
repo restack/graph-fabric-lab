@@ -1,0 +1,49 @@
+2026-12-09 11:56:04,277 INFO experiment p3u7-capacity-bound kind capacity_bound seeds [1, 2, 3]
+2026-12-09 11:56:04,277 INFO git commit 70cabb0197f47127bce3d4668c34a5e346b425e5
+2026-12-09 11:56:05,877 INFO 64p-1024-per_rack-h24: n 55 d 40 c 16-24; 3G/P 48.0 (n >= it True), nd 2200 >= 2G True; non-adjacent sigma on every seed True (class-degree proof False); counting r 0.9309, 0.9309, 0.9309
+2026-12-09 11:56:05,897 INFO 64p-1024-rail-h24: n 56 d 40 c 18-19; 3G/P 48.0 (n >= it True), nd 2240 >= 2G True; non-adjacent sigma on every seed True (class-degree proof False); counting r 0.9143, 0.9143, 0.9143
+2026-12-09 11:56:06,143 INFO 64p-4096-per_rack-h24: n 256 d 43 c 16-16; 3G/P 192.0 (n >= it True), nd 11008 >= 2G True; non-adjacent sigma on every seed True (class-degree proof True); counting r 1.0673, 1.0695, 1.0717
+2026-12-09 11:56:06,586 INFO 64p-4096-rail-h24: n 232 d 46 c 17-18; 3G/P 192.0 (n >= it True), nd 10672 >= 2G True; non-adjacent sigma on every seed True (class-degree proof True); counting r 1.0649, 1.0670, 1.0641
+2026-12-09 11:56:08,078 INFO 64p-16384-per_rack-h24: n 1024 d 47 c 16-16; 3G/P 768.0 (n >= it True), nd 48128 >= 2G True; non-adjacent sigma on every seed True (class-degree proof True); counting r 1.0213, 1.0213, 1.0213
+2026-12-09 11:56:09,170 INFO 64p-16384-rail-h24: n 1016 d 47 c 16-17; 3G/P 768.0 (n >= it True), nd 47752 >= 2G True; non-adjacent sigma on every seed True (class-degree proof True); counting r 1.0293, 1.0293, 1.0293
+2026-12-09 11:56:09,175 INFO 128p-1024-per_rack-h24: n 46 d 45 c 16-24; 3G/P 24.0 (n >= it True), nd 2070 >= 2G True; non-adjacent sigma on every seed False (class-degree proof False); counting r 0.9679, 0.9679, 0.9679
+2026-12-09 11:56:09,179 INFO 128p-1024-rail-h24: n 48 d 44 c 21-22; 3G/P 24.0 (n >= it True), nd 2112 >= 2G True; non-adjacent sigma on every seed False (class-degree proof False); counting r 0.9660, 0.9660, 0.9638
+2026-12-09 11:56:09,213 INFO 128p-4096-per_rack-h24: n 103 d 84 c 32-40; 3G/P 96.0 (n >= it True), nd 8652 >= 2G True; non-adjacent sigma on every seed False (class-degree proof False); counting r 0.9466, 0.9466, 0.9465
+2026-12-09 11:56:09,255 INFO 128p-4096-rail-h24: n 104 d 83 c 39-40; 3G/P 96.0 (n >= it True), nd 8632 >= 2G True; non-adjacent sigma on every seed True (class-degree proof False); counting r 0.9490, 0.9490, 0.9490
+2026-12-09 11:56:09,854 INFO 128p-16384-per_rack-h24: n 484 d 88 c 32-40; 3G/P 384.0 (n >= it True), nd 42592 >= 2G True; non-adjacent sigma on every seed True (class-degree proof True); counting r 1.0601, 1.0589, 1.0596
+2026-12-09 11:56:10,535 INFO 128p-16384-rail-h24: n 464 d 92 c 35-36; 3G/P 384.0 (n >= it True), nd 42688 >= 2G True; non-adjacent sigma on every seed True (class-degree proof True); counting r 1.0422, 1.0423, 1.0402
+2026-12-09 11:56:10,551 INFO 64p-1024-per_rack-h2: n 57 d 40 c 16-24; 3G/P 48.0 (n >= it True), nd 2280 >= 2G True; non-adjacent sigma on every seed True (class-degree proof False); counting r 0.8985, 0.8982, 0.8985
+2026-12-09 11:56:10,565 INFO 64p-1024-rail-h2: n 56 d 41 c 18-19; 3G/P 48.0 (n >= it True), nd 2296 >= 2G True; non-adjacent sigma on every seed True (class-degree proof False); counting r 0.8920, 0.8920, 0.8920
+2026-12-09 11:56:10,892 INFO 64p-4096-per_rack-h2: n 256 d 44 c 16-16; 3G/P 192.0 (n >= it True), nd 11264 >= 2G True; non-adjacent sigma on every seed True (class-degree proof True); counting r 1.0428, 1.0412, 1.0433
+2026-12-09 11:56:11,165 INFO 64p-4096-rail-h2: n 248 d 46 c 16-17; 3G/P 192.0 (n >= it True), nd 11408 >= 2G True; non-adjacent sigma on every seed True (class-degree proof True); counting r 1.0079, 1.0060, 1.0062
+2026-12-09 11:56:12,554 INFO 64p-16384-per_rack-h2: n 1029 d 48 c 8-16; 3G/P 768.0 (n >= it True), nd 49392 >= 2G True; non-adjacent sigma on every seed True (class-degree proof True); counting r 0.9950, 0.9951, 0.9949
+2026-12-09 11:56:13,896 INFO 64p-16384-rail-h2: n 1032 d 48 c 15-16; 3G/P 768.0 (n >= it True), nd 49536 >= 2G True; non-adjacent sigma on every seed True (class-degree proof True); counting r 0.9922, 0.9922, 0.9922
+2026-12-09 11:56:13,903 INFO 128p-1024-per_rack-h2: n 46 d 45 c 16-24; 3G/P 24.0 (n >= it True), nd 2070 >= 2G True; non-adjacent sigma on every seed False (class-degree proof False); counting r 0.9679, 0.9679, 0.9679
+2026-12-09 11:56:13,910 INFO 128p-1024-rail-h2: n 48 d 44 c 21-22; 3G/P 24.0 (n >= it True), nd 2112 >= 2G True; non-adjacent sigma on every seed False (class-degree proof False); counting r 0.9660, 0.9660, 0.9638
+2026-12-09 11:56:13,928 INFO 128p-4096-per_rack-h2: n 103 d 86 c 32-40; 3G/P 96.0 (n >= it True), nd 8858 >= 2G True; non-adjacent sigma on every seed False (class-degree proof False); counting r 0.9245, 0.9246, 0.9246
+2026-12-09 11:56:13,943 INFO 128p-4096-rail-h2: n 104 d 85 c 39-40; 3G/P 96.0 (n >= it True), nd 8840 >= 2G True; non-adjacent sigma on every seed True (class-degree proof False); counting r 0.9267, 0.9267, 0.9267
+2026-12-09 11:56:14,561 INFO 128p-16384-per_rack-h2: n 512 d 88 c 32-32; 3G/P 384.0 (n >= it True), nd 45056 >= 2G True; non-adjacent sigma on every seed True (class-degree proof True); counting r 1.0149, 1.0166, 1.0169
+2026-12-09 11:56:15,254 INFO 128p-16384-rail-h2: n 488 d 92 c 33-34; 3G/P 384.0 (n >= it True), nd 44896 >= 2G True; non-adjacent sigma on every seed True (class-degree proof True); counting r 0.9976, 0.9982, 0.9982
+2026-12-09 11:56:15,596 INFO 32p-2048srv-h24: n 256 d 23 c 8-8; 3G/P 192.0 (n >= it True), nd 5888 >= 2G True; non-adjacent sigma on every seed True (class-degree proof True); counting r 1.0435, 1.0435, 1.0435
+2026-12-09 11:56:15,886 INFO 32p-4096srv-h24: n 535 d 24 c 7-8; 3G/P 384.0 (n >= it True), nd 12840 >= 2G True; non-adjacent sigma on every seed True (class-degree proof True); counting r 0.9570, 0.9570, 0.9570
+2026-12-09 11:56:17,054 INFO 32p-8192srv-h24: n 1172 d 25 c 6-7; 3G/P 768.0 (n >= it True), nd 29300 >= 2G True; non-adjacent sigma on every seed True (class-degree proof True); counting r 0.8388, 0.8388, 0.8388
+2026-12-09 11:56:17,195 INFO 32p-2048srv-h2: n 256 d 24 c 8-8; 3G/P 192.0 (n >= it True), nd 6144 >= 2G True; non-adjacent sigma on every seed True (class-degree proof True); counting r 1.0000, 1.0000, 1.0000
+2026-12-09 11:56:17,659 INFO 32p-4096srv-h2: n 564 d 24 c 7-8; 3G/P 384.0 (n >= it True), nd 13536 >= 2G True; non-adjacent sigma on every seed True (class-degree proof True); counting r 0.9078, 0.9078, 0.9078
+2026-12-09 11:56:18,671 INFO 32p-8192srv-h2: n 1244 d 25 c 6-7; 3G/P 768.0 (n >= it True), nd 31100 >= 2G True; non-adjacent sigma on every seed True (class-degree proof True); counting r 0.7902, 0.7902, 0.7902
+2026-12-09 11:56:18,884 INFO scan 4096 GPUs x 64 ports rail n 232 d 46 c 17-18: counting r 1.0649, 1.0670, 1.0641
+2026-12-09 11:56:19,297 INFO scan 4096 GPUs x 64 ports rail n 240 d 46 c 17-18: counting r 1.0399, 1.0407, 1.0398
+2026-12-09 11:56:19,504 INFO scan 4096 GPUs x 64 ports rail n 248 d 47 c 16-17: counting r 0.9787, 0.9808, 0.9794
+2026-12-09 11:56:19,618 INFO scan 4096 GPUs x 64 ports rail n 256 d 48 c 16-16: counting r 0.9380, 0.9380, 0.9400
+2026-12-09 11:56:19,619 INFO scan {'gpus': 4096, 'ports': 64, 'placement': 'rail', 'n': [232, 256]}: smallest n with counting r <= 1 on every seed: 248
+2026-12-09 11:56:20,781 INFO scan 16384 GPUs x 64 ports rail n 1016 d 47 c 16-17: counting r 1.0293, 1.0293, 1.0293
+2026-12-09 11:56:22,028 INFO scan 16384 GPUs x 64 ports rail n 1024 d 48 c 16-16: counting r 1.0000, 1.0000, 1.0000
+2026-12-09 11:56:22,028 INFO scan {'gpus': 16384, 'ports': 64, 'placement': 'rail', 'n': [1016, 1024]}: smallest n with counting r <= 1 on every seed: 1024
+2026-12-09 11:56:22,675 INFO scan 16384 GPUs x 128 ports rail n 464 d 92 c 35-36: counting r 1.0422, 1.0423, 1.0402
+2026-12-09 11:56:23,224 INFO scan 16384 GPUs x 128 ports rail n 472 d 93 c 34-35: counting r 1.0152, 1.0126, 1.0146
+2026-12-09 11:56:23,699 INFO scan 16384 GPUs x 128 ports rail n 480 d 93 c 34-35: counting r 1.0017, 1.0013, 1.0028
+2026-12-09 11:56:24,364 INFO scan 16384 GPUs x 128 ports rail n 488 d 94 c 33-34: counting r 0.9727, 0.9717, 0.9738
+2026-12-09 11:56:25,110 INFO scan 16384 GPUs x 128 ports rail n 496 d 94 c 33-34: counting r 0.9651, 0.9649, 0.9653
+2026-12-09 11:56:25,797 INFO scan 16384 GPUs x 128 ports rail n 504 d 95 c 32-33: counting r 0.9339, 0.9354, 0.9350
+2026-12-09 11:56:26,447 INFO scan 16384 GPUs x 128 ports rail n 512 d 96 c 32-32: counting r 0.9161, 0.9164, 0.9178
+2026-12-09 11:56:26,447 INFO scan {'gpus': 16384, 'ports': 128, 'placement': 'rail', 'n': [464, 512]}: smallest n with counting r <= 1 on every seed: 488
+2026-12-09 11:56:26,447 INFO done in 20.6 s

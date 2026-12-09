@@ -1,0 +1,16 @@
+# P3-U7 check 5 (review M3): the quality of the PDLP solutions behind P3-U1's 1:1 verdict at the 232-ToR
+# rail design (64 ports, 4,096 GPUs, d = 46, h = 4), p = 46 (P3-U1's) and p = 4 (P3-U6's), on P3-U1's
+# 6 LPs each: conservation residual, capacity violation, the exact load of the LP's split (r_split),
+# a repaired dual bound (r_lb), and IPX at 1e-9 as a cross-check (src/rnglab/experiments/lp_quality.py).
+# Criteria: .audit/p3u7.tsv. Gates: scripts/gate_units/p3u7.py.
+#   uv run rnglab run experiments/p3u7-lp-quality.yaml
+experiment: p3u7-lp-quality
+kind: lp_quality
+seeds: [1, 2, 3]
+matrices: 2
+workers: 3
+design: {gpus: 4096, ports: 64, placement: rail, tors: 232, h: 4}
+p: [46, 4]
+solvers:
+  pdlp: {solver: pdlp, tolerance: 1.0e-5, threads: 1, time_limit: 3600}
+  ipx: {solver: ipm, tolerance: 1.0e-9, threads: 1, time_limit: 1800}

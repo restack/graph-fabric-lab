@@ -1,0 +1,15 @@
+# P3-U7 check 4 (search optimality, review M3): the 232-ToR answer's second-smaller candidate,
+# 216 ToRs (64 ports, 4,096 GPUs, rail, d = 45, NIC 18/19), which P3-U1 pruned by Model 7.3 without an LP.
+# Every p in 1-45 at h = 4 under P3-U1's 1:1 test: worst LP r_feasible over 3 graph seeds x 2
+# switch permutations at most 1 + 1e-4 (src/rnglab/experiments/p_scan.py). Criteria: .audit/p3u7.tsv.
+#   uv run rnglab run experiments/p3u7-p-scan-216.yaml
+experiment: p3u7-p-scan-216
+kind: p_scan
+seeds: [1, 2, 3]
+matrices: 2
+workers: 4
+pass_tolerance: 1.0e-4
+lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1, time_limit: 3600}
+design: {gpus: 4096, ports: 64, placement: rail, tors: 216, h: 4}
+p: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30,
+    31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]

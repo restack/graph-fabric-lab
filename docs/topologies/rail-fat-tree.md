@@ -2,7 +2,7 @@
 
 Phase 3에서 RNG와 맞대는 AI 학습 패브릭이다. GPU 서버의 NIC i를 rail leaf i에 꽂고, leaf 위를 non-blocking leaf–spine(2계층) 또는 leaf–aggregation–spine(3계층)으로 잇는다. GPU NIC이 스위치에 붙는 방식은 `Attachment`로 따로 둔다. 같은 구조가 RNG의 NIC 배치(랙당 ToR, rail 분산)도 표현한다.
 
-- 코드: [`src/rnglab/aifabric.py`](../../src/rnglab/aifabric.py)(`rail_fat_tree`, `rng`, `rng_sizes`, `rng_size`, `counts`), [`src/rnglab/attachment.py`](../../src/rnglab/attachment.py)(`Attachment`, `per_rack`, `rail`, `attach`, `switch_traffic`), 3계층은 [`src/rnglab/fattree.py`](../../src/rnglab/fattree.py)의 `topology`를 1:1로 부른다
+- 코드: [`src/rnglab/aifabric.py`](../../src/rnglab/aifabric.py)(`rail_fat_tree`, `per_rail_clos`, `rng`, `rng_sizes`, `rng_size`, `counts`), [`src/rnglab/attachment.py`](../../src/rnglab/attachment.py)(`Attachment`, `per_rack`, `rail`, `attach`, `switch_traffic`), 3계층은 [`src/rnglab/fattree.py`](../../src/rnglab/fattree.py)의 `topology`를 1:1로 부른다
 - 라우팅: [ECMP 최단 경로](../routing/shortest-path.md). 최단 경로가 모두 위로 갔다 내려오므로 up-down이다
 - 비교 상대: [random regular](rng-random-regular.md)(Phase 3 non-blocking RNG). 3:1 비교 패브릭은 [fat tree](fat-tree.md). 목록은 [README](README.md)
 - 코드 동작을 설명하는 문장의 근거는 위에 링크한 소스 파일이다. 논문, 측정, 추론에는 태그를 단다.
@@ -58,6 +58,25 @@ seed가 없다. 같은 인자는 같은 트리를 만든다.
 | 128 | 1,024 | 2 | 16 + 8 | 24 | 1,024 | leaf–spine 링크 8개 | P3-U0 |
 | 128 | 4,096 | 2 | 64 + 32 | 96 | 4,096 | leaf–spine 링크 2개 | P3-U0 |
 | 128 | 16,384 | 3 | 256 + 256 + 128 | 640 | 32,768 | pod 4 × leaf 64, spine–pod 32 | P3-U0 |
+
+## rail별 Clos (per-rail Clos)
+
+rail마다 독립된 leaf–spine이다. 서버의 NIC r만 모아 rail plane r를 짓고, plane 사이에는 링크가 없다. 리뷰 M2가 제안한 비교군이고 P3-U10이 장애 실험에 다시 쓴다.
+
+| 항목 | 값 |
+|---|---|
+| 함수 | `aifabric.per_rail_clos(gpus, ports, *, gpus_per_server=8, tiers=None)` → `(Topology, Attachment)` |
+| plane | `rail_fat_tree(G/8, P, gpus_per_server=1, tiers=tiers)` 하나가 rail 하나다. leaf는 아래 P/2(NIC r), 위 P/2다 |
+| 계층 | rail의 leaf 2G/(8P)개가 P포트 spine 아래 들어가면(rail당 NIC ≤ P²/2) 2계층, 넘으면 3계층. `tiers`로 강제할 수 있다 |
+| 스위치 수 | 2계층 plane이면 3G/P, 3계층이면 5G/P. 패브릭 링크는 계층 경계마다 GPU 수만큼이고 모든 포트를 쓴다 |
+| 번호 | plane 순서. plane r는 노드 [r·m, (r+1)·m)이고 그 안은 leaf, (aggregation,) spine 순서다. m은 `meta["plane_switches"]` |
+| `Attachment` | GPU g는 서버 g // 8의 NIC g % 8이고, plane (g % 8)의 leaf (g // 8) // (P/2)에 붙는다. `meta["placement"]`는 `rail_planes` |
+| `meta` | `gpus`, `ports`, `gpus_per_server`, `planes`, `plane_switches`, `plane_tiers`(plane 하나의 계층별 수), `tiers`(전체), `attachment` |
+| 라우팅 | `shortest.build`. plane이 떨어져 있어 rail이 다른 쌍은 경로가 없고 `oversub.routable`이 거른다 |
+
+- **rail에 맞춘 트래픽만 간다.** NIC r에서 NIC r로 가는 트래픽은 같은 plane 안에서 끝난다. rail이 다른 GPU로 가려면 서버 안 NVLink로 먼저 rail을 맞춰야 한다(NCCL의 PXN) [추론]. `collectives.ring_allreduce`와 패킷 시뮬레이션의 MoE all-to-all(rail r끼리 묶은 expert 그룹)은 rail에 맞춰져 있고, `collectives.switch_permutation`은 rail을 건넌다.
+- **크기별 수**: P3-U1의 여섯 크기에서 모두 2계층 plane이라 3G/P다. 64포트 GPU 1K·4K·16K는 48, 192, 768, 128포트는 24, 96, 384다. 2계층 rail fat tree가 되는 크기(64포트 1K, 128포트 1K·4K)에서는 그 트리와 스위치 수가 같다 [측정, `experiments/p3u7-rail-clos.yaml`].
+- **1:1**: leaf 순열에서 LP r = ECMP r = 1이다. 각 leaf의 위 P/2와 아래 P/2가 같기 때문이다 [측정, `tests/test_p3u7_rail_clos.py`].
 
 ## 알려진 주의점
 

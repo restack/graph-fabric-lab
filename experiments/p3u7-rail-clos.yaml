@@ -1,0 +1,23 @@
+# P3-U7 check 1 (review M2): the per-rail Clos (aifabric.per_rail_clos, one independent leaf-spine
+# per rail, no cross-rail links) at the six P3-U1 sizes, against P3-U0's rail fat tree and P3-U1's
+# smallest 1:1 RNG (src/rnglab/experiments/rail_clos.py). LP and ECMP r on rail-aligned leaf and
+# server permutations, and on the packet sim's ring and MoE all-to-all (P3-U4's workload specs) at
+# 4,096 GPUs x 64 ports. Criteria: .audit/p3u7.tsv. Gates: scripts/gate_units/p3u7.py.
+#   uv run rnglab run experiments/p3u7-rail-clos.yaml
+experiment: p3u7-rail-clos
+kind: rail_clos
+seeds: [1, 2, 3]
+lp: {solver: ipm, tolerance: 1.0e-7}
+sizes:
+  - {gpus: 1024, ports: 64}
+  - {gpus: 4096, ports: 64}
+  - {gpus: 16384, ports: 64}
+  - {gpus: 1024, ports: 128}
+  - {gpus: 4096, ports: 128}
+  - {gpus: 16384, ports: 128}
+rng_search: results/p3u1-ai-search/20261208T043159Z-55b1f9e/result.json
+collectives_size: {gpus: 4096, ports: 64}
+collectives:
+  ring: {kind: ring, size: 100.0e+6}
+  all_to_all: {kind: all_to_all, servers_per_group: 8, size: 16.0e+6}
+  permutation: {kind: permutation}

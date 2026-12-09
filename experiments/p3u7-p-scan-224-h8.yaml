@@ -1,0 +1,13 @@
+# P3-U7 check 4 sensitivity, outside P3-U1's search space (h in {2, 4}): the 224-ToR candidate
+# (64 ports, 4,096 GPUs, rail, d = 45, NIC 18/19) at h = 8 for four p values, same 1:1 test as
+# experiments/p3u7-p-scan-224.yaml. Reported, not part of the pass rule (.audit/p3u7.tsv).
+#   uv run rnglab run experiments/p3u7-p-scan-224-h8.yaml
+experiment: p3u7-p-scan-224-h8
+kind: p_scan
+seeds: [1, 2, 3]
+matrices: 2
+workers: 4
+pass_tolerance: 1.0e-4
+lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1, time_limit: 3600}
+design: {gpus: 4096, ports: 64, placement: rail, tors: 224, h: 8}
+p: [4, 8, 16, 45]

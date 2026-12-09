@@ -1,0 +1,8 @@
+2026-12-09 12:03:45,440 INFO experiment p3u7-p-scan-224-h8 kind p_scan seeds [1, 2, 3]
+2026-12-09 12:03:45,441 INFO git commit 9cfc923244a11a264206c83f420f9f11532eb697
+2026-12-09 12:03:59,293 INFO p=4 h=8: LP r worst 1.04485 mean 1.04051 (not 1:1), ECMP r worst 2.924
+2026-12-09 12:03:59,294 INFO p=8 h=8: LP r worst 1.04482 mean 1.04045 (not 1:1), ECMP r worst 3.081
+2026-12-09 12:03:59,294 INFO p=16 h=8: LP r worst 1.04481 mean 1.04043 (not 1:1), ECMP r worst 3.081
+2026-12-09 12:03:59,294 INFO p=45 h=8: LP r worst 1.04481 mean 1.04043 (not 1:1), ECMP r worst 3.081
+2026-12-09 12:03:59,294 INFO smallest 1:1 p: None
+2026-12-09 12:03:59,294 INFO done in 12.7 s

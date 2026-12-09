@@ -1,0 +1,1076 @@
+{
+  "experiment": "p3u7-rail-clos",
+  "kind": "rail_clos",
+  "run": "20261209T024254Z-e672cea",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "git": {
+    "commit": "e672cea47e64919c4a260c97075864d4f51d70de",
+    "dirty": false
+  },
+  "started_utc": "2026-12-09T02:42:54+00:00",
+  "elapsed_s": 155.021,
+  "environment": {
+    "python": "3.13.9",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "networkx": "3.7"
+  },
+  "config": {
+    "experiment": "p3u7-rail-clos",
+    "kind": "rail_clos",
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "lp": {
+      "solver": "ipm",
+      "tolerance": 1e-07
+    },
+    "sizes": [
+      {
+        "gpus": 1024,
+        "ports": 64
+      },
+      {
+        "gpus": 4096,
+        "ports": 64
+      },
+      {
+        "gpus": 16384,
+        "ports": 64
+      },
+      {
+        "gpus": 1024,
+        "ports": 128
+      },
+      {
+        "gpus": 4096,
+        "ports": 128
+      },
+      {
+        "gpus": 16384,
+        "ports": 128
+      }
+    ],
+    "rng_search": "results/p3u1-ai-search/20261208T043159Z-55b1f9e/result.json",
+    "collectives_size": {
+      "gpus": 4096,
+      "ports": 64
+    },
+    "collectives": {
+      "ring": {
+        "kind": "ring",
+        "size": 100000000.0
+      },
+      "all_to_all": {
+        "kind": "all_to_all",
+        "servers_per_group": 8,
+        "size": 16000000.0
+      },
+      "permutation": {
+        "kind": "permutation"
+      }
+    }
+  },
+  "result": {
+    "sizes": [
+      {
+        "gpus": 1024,
+        "ports": 64,
+        "per_rail_clos": {
+          "gpus": 1024,
+          "switches": 48,
+          "tiers": {
+            "leaf": 32,
+            "spine": 16
+          },
+          "fabric_links": 1024,
+          "nic_links": 1024,
+          "links": 2048,
+          "ports_used": 3072,
+          "ports": 3072
+        },
+        "rail_fat_tree": {
+          "gpus": 1024,
+          "switches": 48,
+          "tiers": {
+            "leaf": 32,
+            "spine": 16
+          },
+          "fabric_links": 1024,
+          "nic_links": 1024,
+          "links": 2048,
+          "ports_used": 3072,
+          "ports": 3072
+        },
+        "closed_form": 48,
+        "plane_tiers": {
+          "leaf": 4,
+          "spine": 2
+        },
+        "plane_switches": 6,
+        "inter_plane_links": 0,
+        "all_ports_used": true,
+        "verify_ok": true,
+        "cross_rail_routable": false,
+        "lps": [
+          {
+            "traffic": "leaf_permutation",
+            "seed": 1,
+            "pairs": 32,
+            "lp_r": 1.0,
+            "lp_status": "Optimal",
+            "columns": 129,
+            "ecmp_r": 1.0
+          },
+          {
+            "traffic": "server_permutation",
+            "seed": 1,
+            "pairs": 96,
+            "lp_r": 0.8750000001415613,
+            "lp_status": "Optimal",
+            "columns": 257,
+            "ecmp_r": 0.875
+          },
+          {
+            "traffic": "leaf_permutation",
+            "seed": 2,
+            "pairs": 32,
+            "lp_r": 1.0,
+            "lp_status": "Optimal",
+            "columns": 129,
+            "ecmp_r": 1.0
+          },
+          {
+            "traffic": "server_permutation",
+            "seed": 2,
+            "pairs": 96,
+            "lp_r": 0.7187500005337114,
+            "lp_status": "Optimal",
+            "columns": 257,
+            "ecmp_r": 0.71875
+          },
+          {
+            "traffic": "leaf_permutation",
+            "seed": 3,
+            "pairs": 32,
+            "lp_r": 1.0,
+            "lp_status": "Optimal",
+            "columns": 129,
+            "ecmp_r": 1.0
+          },
+          {
+            "traffic": "server_permutation",
+            "seed": 3,
+            "pairs": 96,
+            "lp_r": 0.875000000025467,
+            "lp_status": "Optimal",
+            "columns": 257,
+            "ecmp_r": 0.875
+          }
+        ],
+        "rng": {
+          "rail": {
+            "switches": 56,
+            "fabric_links": 1120,
+            "nic_links": 1024,
+            "links": 2144,
+            "ports_used": 3264,
+            "ports": 3584,
+            "d": 40,
+            "c_lo": 18,
+            "c_hi": 19,
+            "p": 1,
+            "h": 4,
+            "r_worst": 0.978868420831901
+          },
+          "per_rack": {
+            "switches": 55,
+            "fabric_links": 1100,
+            "nic_links": 1024,
+            "links": 2124,
+            "ports_used": 3224,
+            "ports": 3520,
+            "d": 40,
+            "c_lo": 16,
+            "c_hi": 24,
+            "p": 1,
+            "h": 4,
+            "r_worst": 0.9998026832867289
+          }
+        },
+        "smallest_rng": {
+          "switches": 55,
+          "fabric_links": 1100,
+          "nic_links": 1024,
+          "links": 2124,
+          "ports_used": 3224,
+          "ports": 3520,
+          "d": 40,
+          "c_lo": 16,
+          "c_hi": 24,
+          "p": 1,
+          "h": 4,
+          "r_worst": 0.9998026832867289
+        },
+        "ratios": {
+          "clos_over_rng_switches": 0.8727272727272727,
+          "rng_over_tree_switches": 1.1458333333333333,
+          "clos_over_tree_switches": 1.0,
+          "clos_over_rng_links": 0.9642184557438794
+        }
+      },
+      {
+        "gpus": 4096,
+        "ports": 64,
+        "per_rail_clos": {
+          "gpus": 4096,
+          "switches": 192,
+          "tiers": {
+            "leaf": 128,
+            "spine": 64
+          },
+          "fabric_links": 4096,
+          "nic_links": 4096,
+          "links": 8192,
+          "ports_used": 12288,
+          "ports": 12288
+        },
+        "rail_fat_tree": {
+          "gpus": 4096,
+          "switches": 320,
+          "tiers": {
+            "leaf": 128,
+            "aggregation": 128,
+            "spine": 64
+          },
+          "fabric_links": 8192,
+          "nic_links": 4096,
+          "links": 12288,
+          "ports_used": 20480,
+          "ports": 20480
+        },
+        "closed_form": 192,
+        "plane_tiers": {
+          "leaf": 16,
+          "spine": 8
+        },
+        "plane_switches": 24,
+        "inter_plane_links": 0,
+        "all_ports_used": true,
+        "verify_ok": true,
+        "cross_rail_routable": false,
+        "lps": [
+          {
+            "traffic": "leaf_permutation",
+            "seed": 1,
+            "pairs": 128,
+            "lp_r": 1.0,
+            "lp_status": "Optimal",
+            "columns": 2049,
+            "ecmp_r": 1.0
+          },
+          {
+            "traffic": "server_permutation",
+            "seed": 1,
+            "pairs": 1704,
+            "lp_r": 1.000000000279026,
+            "lp_status": "Optimal",
+            "columns": 14657,
+            "ecmp_r": 1.0
+          },
+          {
+            "traffic": "leaf_permutation",
+            "seed": 2,
+            "pairs": 128,
+            "lp_r": 1.0,
+            "lp_status": "Optimal",
+            "columns": 2049,
+            "ecmp_r": 1.0
+          },
+          {
+            "traffic": "server_permutation",
+            "seed": 2,
+            "pairs": 1696,
+            "lp_r": 1.000000000024272,
+            "lp_status": "Optimal",
+            "columns": 14593,
+            "ecmp_r": 1.0
+          },
+          {
+            "traffic": "leaf_permutation",
+            "seed": 3,
+            "pairs": 128,
+            "lp_r": 1.0,
+            "lp_status": "Optimal",
+            "columns": 2049,
+            "ecmp_r": 1.0
+          },
+          {
+            "traffic": "server_permutation",
+            "seed": 3,
+            "pairs": 1720,
+            "lp_r": 1.000000000003355,
+            "lp_status": "Optimal",
+            "columns": 14785,
+            "ecmp_r": 1.0
+          }
+        ],
+        "rng": {
+          "rail": {
+            "switches": 232,
+            "fabric_links": 5336,
+            "nic_links": 4096,
+            "links": 9432,
+            "ports_used": 14768,
+            "ports": 14848,
+            "d": 46,
+            "c_lo": 17,
+            "c_hi": 18,
+            "p": 46,
+            "h": 4,
+            "r_worst": 0.9887407481317589
+          },
+          "per_rack": {
+            "switches": 256,
+            "fabric_links": 5504,
+            "nic_links": 4096,
+            "links": 9600,
+            "ports_used": 15104,
+            "ports": 16384,
+            "d": 43,
+            "c_lo": 16,
+            "c_hi": 16,
+            "p": 43,
+            "h": 4,
+            "r_worst": 0.9741010777167485
+          }
+        },
+        "smallest_rng": {
+          "switches": 232,
+          "fabric_links": 5336,
+          "nic_links": 4096,
+          "links": 9432,
+          "ports_used": 14768,
+          "ports": 14848,
+          "d": 46,
+          "c_lo": 17,
+          "c_hi": 18,
+          "p": 46,
+          "h": 4,
+          "r_worst": 0.9887407481317589
+        },
+        "ratios": {
+          "clos_over_rng_switches": 0.8275862068965517,
+          "rng_over_tree_switches": 0.725,
+          "clos_over_tree_switches": 0.6,
+          "clos_over_rng_links": 0.8685326547921968
+        }
+      },
+      {
+        "gpus": 16384,
+        "ports": 64,
+        "per_rail_clos": {
+          "gpus": 16384,
+          "switches": 768,
+          "tiers": {
+            "leaf": 512,
+            "spine": 256
+          },
+          "fabric_links": 16384,
+          "nic_links": 16384,
+          "links": 32768,
+          "ports_used": 49152,
+          "ports": 49152
+        },
+        "rail_fat_tree": {
+          "gpus": 16384,
+          "switches": 1280,
+          "tiers": {
+            "leaf": 512,
+            "aggregation": 512,
+            "spine": 256
+          },
+          "fabric_links": 32768,
+          "nic_links": 16384,
+          "links": 49152,
+          "ports_used": 81920,
+          "ports": 81920
+        },
+        "closed_form": 768,
+        "plane_tiers": {
+          "leaf": 64,
+          "spine": 32
+        },
+        "plane_switches": 96,
+        "inter_plane_links": 0,
+        "all_ports_used": true,
+        "verify_ok": true,
+        "cross_rail_routable": false,
+        "lps": [
+          {
+            "traffic": "leaf_permutation",
+            "seed": 1,
+            "pairs": 512,
+            "lp_r": 1.0,
+            "lp_status": "Optimal",
+            "columns": 32769,
+            "ecmp_r": 1.0
+          },
+          {
+            "traffic": "server_permutation",
+            "seed": 1,
+            "pairs": 12936,
+            "lp_r": 1.0000000001113447,
+            "lp_status": "Optimal",
+            "columns": 430337,
+            "ecmp_r": 1.0
+          },
+          {
+            "traffic": "leaf_permutation",
+            "seed": 2,
+            "pairs": 512,
+            "lp_r": 1.0,
+            "lp_status": "Optimal",
+            "columns": 32769,
+            "ecmp_r": 1.0
+          },
+          {
+            "traffic": "server_permutation",
+            "seed": 2,
+            "pairs": 12952,
+            "lp_r": 1.0000000000108622,
+            "lp_status": "Optimal",
+            "columns": 430849,
+            "ecmp_r": 1.0
+          },
+          {
+            "traffic": "leaf_permutation",
+            "seed": 3,
+            "pairs": 512,
+            "lp_r": 1.0,
+            "lp_status": "Optimal",
+            "columns": 32769,
+            "ecmp_r": 1.0
+          },
+          {
+            "traffic": "server_permutation",
+            "seed": 3,
+            "pairs": 12848,
+            "lp_r": 1.000000000202182,
+            "lp_status": "Optimal",
+            "columns": 427521,
+            "ecmp_r": 1.0
+          }
+        ],
+        "rng": {
+          "rail": {
+            "switches": 1016,
+            "fabric_links": 23876,
+            "nic_links": 16384,
+            "links": 40260,
+            "ports_used": 64136,
+            "ports": 65024,
+            "d": 47,
+            "c_lo": 16,
+            "c_hi": 17,
+            "p": 47,
+            "h": 4,
+            "r_worst": 0.9998007121905947
+          },
+          "per_rack": {
+            "switches": 1024,
+            "fabric_links": 24064,
+            "nic_links": 16384,
+            "links": 40448,
+            "ports_used": 64512,
+            "ports": 65536,
+            "d": 47,
+            "c_lo": 16,
+            "c_hi": 16,
+            "p": 47,
+            "h": 4,
+            "r_worst": 0.992417005612399
+          }
+        },
+        "smallest_rng": {
+          "switches": 1016,
+          "fabric_links": 23876,
+          "nic_links": 16384,
+          "links": 40260,
+          "ports_used": 64136,
+          "ports": 65024,
+          "d": 47,
+          "c_lo": 16,
+          "c_hi": 17,
+          "p": 47,
+          "h": 4,
+          "r_worst": 0.9998007121905947
+        },
+        "ratios": {
+          "clos_over_rng_switches": 0.7559055118110236,
+          "rng_over_tree_switches": 0.79375,
+          "clos_over_tree_switches": 0.6,
+          "clos_over_rng_links": 0.8139095876800795
+        }
+      },
+      {
+        "gpus": 1024,
+        "ports": 128,
+        "per_rail_clos": {
+          "gpus": 1024,
+          "switches": 24,
+          "tiers": {
+            "leaf": 16,
+            "spine": 8
+          },
+          "fabric_links": 1024,
+          "nic_links": 1024,
+          "links": 2048,
+          "ports_used": 3072,
+          "ports": 3072
+        },
+        "rail_fat_tree": {
+          "gpus": 1024,
+          "switches": 24,
+          "tiers": {
+            "leaf": 16,
+            "spine": 8
+          },
+          "fabric_links": 1024,
+          "nic_links": 1024,
+          "links": 2048,
+          "ports_used": 3072,
+          "ports": 3072
+        },
+        "closed_form": 24,
+        "plane_tiers": {
+          "leaf": 2,
+          "spine": 1
+        },
+        "plane_switches": 3,
+        "inter_plane_links": 0,
+        "all_ports_used": true,
+        "verify_ok": true,
+        "cross_rail_routable": false,
+        "lps": [
+          {
+            "traffic": "leaf_permutation",
+            "seed": 1,
+            "pairs": 16,
+            "lp_r": 1.0,
+            "lp_status": "Optimal",
+            "columns": 33,
+            "ecmp_r": 1.0
+          },
+          {
+            "traffic": "server_permutation",
+            "seed": 1,
+            "pairs": 16,
+            "lp_r": 0.5,
+            "lp_status": "Optimal",
+            "columns": 33,
+            "ecmp_r": 0.5
+          },
+          {
+            "traffic": "leaf_permutation",
+            "seed": 2,
+            "pairs": 16,
+            "lp_r": 1.0,
+            "lp_status": "Optimal",
+            "columns": 33,
+            "ecmp_r": 1.0
+          },
+          {
+            "traffic": "server_permutation",
+            "seed": 2,
+            "pairs": 16,
+            "lp_r": 0.5,
+            "lp_status": "Optimal",
+            "columns": 33,
+            "ecmp_r": 0.5
+          },
+          {
+            "traffic": "leaf_permutation",
+            "seed": 3,
+            "pairs": 16,
+            "lp_r": 1.0,
+            "lp_status": "Optimal",
+            "columns": 33,
+            "ecmp_r": 1.0
+          },
+          {
+            "traffic": "server_permutation",
+            "seed": 3,
+            "pairs": 16,
+            "lp_r": 0.5,
+            "lp_status": "Optimal",
+            "columns": 33,
+            "ecmp_r": 0.5
+          }
+        ],
+        "rng": {
+          "rail": {
+            "switches": 48,
+            "fabric_links": 1056,
+            "nic_links": 1024,
+            "links": 2080,
+            "ports_used": 3136,
+            "ports": 6144,
+            "d": 44,
+            "c_lo": 21,
+            "c_hi": 22,
+            "p": 1,
+            "h": 2,
+            "r_worst": 0.9808457254577675
+          },
+          "per_rack": {
+            "switches": 46,
+            "fabric_links": 1035,
+            "nic_links": 1024,
+            "links": 2059,
+            "ports_used": 3094,
+            "ports": 5888,
+            "d": 45,
+            "c_lo": 16,
+            "c_hi": 24,
+            "p": 1,
+            "h": 2,
+            "r_worst": 0.9678639302494324
+          }
+        },
+        "smallest_rng": {
+          "switches": 46,
+          "fabric_links": 1035,
+          "nic_links": 1024,
+          "links": 2059,
+          "ports_used": 3094,
+          "ports": 5888,
+          "d": 45,
+          "c_lo": 16,
+          "c_hi": 24,
+          "p": 1,
+          "h": 2,
+          "r_worst": 0.9678639302494324
+        },
+        "ratios": {
+          "clos_over_rng_switches": 0.5217391304347826,
+          "rng_over_tree_switches": 1.9166666666666667,
+          "clos_over_tree_switches": 1.0,
+          "clos_over_rng_links": 0.9946576007770762
+        }
+      },
+      {
+        "gpus": 4096,
+        "ports": 128,
+        "per_rail_clos": {
+          "gpus": 4096,
+          "switches": 96,
+          "tiers": {
+            "leaf": 64,
+            "spine": 32
+          },
+          "fabric_links": 4096,
+          "nic_links": 4096,
+          "links": 8192,
+          "ports_used": 12288,
+          "ports": 12288
+        },
+        "rail_fat_tree": {
+          "gpus": 4096,
+          "switches": 96,
+          "tiers": {
+            "leaf": 64,
+            "spine": 32
+          },
+          "fabric_links": 4096,
+          "nic_links": 4096,
+          "links": 8192,
+          "ports_used": 12288,
+          "ports": 12288
+        },
+        "closed_form": 96,
+        "plane_tiers": {
+          "leaf": 8,
+          "spine": 4
+        },
+        "plane_switches": 12,
+        "inter_plane_links": 0,
+        "all_ports_used": true,
+        "verify_ok": true,
+        "cross_rail_routable": false,
+        "lps": [
+          {
+            "traffic": "leaf_permutation",
+            "seed": 1,
+            "pairs": 64,
+            "lp_r": 1.0,
+            "lp_status": "Optimal",
+            "columns": 513,
+            "ecmp_r": 1.0
+          },
+          {
+            "traffic": "server_permutation",
+            "seed": 1,
+            "pairs": 448,
+            "lp_r": 0.9062500000575955,
+            "lp_status": "Optimal",
+            "columns": 2049,
+            "ecmp_r": 0.90625
+          },
+          {
+            "traffic": "leaf_permutation",
+            "seed": 2,
+            "pairs": 64,
+            "lp_r": 1.0,
+            "lp_status": "Optimal",
+            "columns": 513,
+            "ecmp_r": 1.0
+          },
+          {
+            "traffic": "server_permutation",
+            "seed": 2,
+            "pairs": 448,
+            "lp_r": 0.9375000000106407,
+            "lp_status": "Optimal",
+            "columns": 2049,
+            "ecmp_r": 0.9375
+          },
+          {
+            "traffic": "leaf_permutation",
+            "seed": 3,
+            "pairs": 64,
+            "lp_r": 1.0,
+            "lp_status": "Optimal",
+            "columns": 513,
+            "ecmp_r": 1.0
+          },
+          {
+            "traffic": "server_permutation",
+            "seed": 3,
+            "pairs": 448,
+            "lp_r": 0.9062500002942787,
+            "lp_status": "Optimal",
+            "columns": 2049,
+            "ecmp_r": 0.90625
+          }
+        ],
+        "rng": {
+          "rail": {
+            "switches": 104,
+            "fabric_links": 4316,
+            "nic_links": 4096,
+            "links": 8412,
+            "ports_used": 12728,
+            "ports": 13312,
+            "d": 83,
+            "c_lo": 39,
+            "c_hi": 40,
+            "p": 1,
+            "h": 4,
+            "r_worst": 0.9992419704614083
+          },
+          "per_rack": {
+            "switches": 103,
+            "fabric_links": 4326,
+            "nic_links": 4096,
+            "links": 8422,
+            "ports_used": 12748,
+            "ports": 13184,
+            "d": 84,
+            "c_lo": 32,
+            "c_hi": 40,
+            "p": 1,
+            "h": 4,
+            "r_worst": 0.9930767587069005
+          }
+        },
+        "smallest_rng": {
+          "switches": 103,
+          "fabric_links": 4326,
+          "nic_links": 4096,
+          "links": 8422,
+          "ports_used": 12748,
+          "ports": 13184,
+          "d": 84,
+          "c_lo": 32,
+          "c_hi": 40,
+          "p": 1,
+          "h": 4,
+          "r_worst": 0.9930767587069005
+        },
+        "ratios": {
+          "clos_over_rng_switches": 0.9320388349514563,
+          "rng_over_tree_switches": 1.0729166666666667,
+          "clos_over_tree_switches": 1.0,
+          "clos_over_rng_links": 0.9726905723106151
+        }
+      },
+      {
+        "gpus": 16384,
+        "ports": 128,
+        "per_rail_clos": {
+          "gpus": 16384,
+          "switches": 384,
+          "tiers": {
+            "leaf": 256,
+            "spine": 128
+          },
+          "fabric_links": 16384,
+          "nic_links": 16384,
+          "links": 32768,
+          "ports_used": 49152,
+          "ports": 49152
+        },
+        "rail_fat_tree": {
+          "gpus": 16384,
+          "switches": 640,
+          "tiers": {
+            "leaf": 256,
+            "aggregation": 256,
+            "spine": 128
+          },
+          "fabric_links": 32768,
+          "nic_links": 16384,
+          "links": 49152,
+          "ports_used": 81920,
+          "ports": 81920
+        },
+        "closed_form": 384,
+        "plane_tiers": {
+          "leaf": 32,
+          "spine": 16
+        },
+        "plane_switches": 48,
+        "inter_plane_links": 0,
+        "all_ports_used": true,
+        "verify_ok": true,
+        "cross_rail_routable": false,
+        "lps": [
+          {
+            "traffic": "leaf_permutation",
+            "seed": 1,
+            "pairs": 256,
+            "lp_r": 1.0,
+            "lp_status": "Optimal",
+            "columns": 8193,
+            "ecmp_r": 1.0
+          },
+          {
+            "traffic": "server_permutation",
+            "seed": 1,
+            "pairs": 6928,
+            "lp_r": 1.0000000000139293,
+            "lp_status": "Optimal",
+            "columns": 114945,
+            "ecmp_r": 1.0
+          },
+          {
+            "traffic": "leaf_permutation",
+            "seed": 2,
+            "pairs": 256,
+            "lp_r": 1.0,
+            "lp_status": "Optimal",
+            "columns": 8193,
+            "ecmp_r": 1.0
+          },
+          {
+            "traffic": "server_permutation",
+            "seed": 2,
+            "pairs": 6856,
+            "lp_r": 1.0000000000002045,
+            "lp_status": "Optimal",
+            "columns": 113793,
+            "ecmp_r": 1.0
+          },
+          {
+            "traffic": "leaf_permutation",
+            "seed": 3,
+            "pairs": 256,
+            "lp_r": 1.0,
+            "lp_status": "Optimal",
+            "columns": 8193,
+            "ecmp_r": 1.0
+          },
+          {
+            "traffic": "server_permutation",
+            "seed": 3,
+            "pairs": 6992,
+            "lp_r": 1.0000000000094966,
+            "lp_status": "Optimal",
+            "columns": 115969,
+            "ecmp_r": 1.0
+          }
+        ],
+        "rng": {
+          "rail": {
+            "switches": 464,
+            "fabric_links": 21344,
+            "nic_links": 16384,
+            "links": 37728,
+            "ports_used": 59072,
+            "ports": 59392,
+            "d": 92,
+            "c_lo": 35,
+            "c_hi": 36,
+            "p": 92,
+            "h": 4,
+            "r_worst": 0.9881841490104484
+          },
+          "per_rack": {
+            "switches": 484,
+            "fabric_links": 21296,
+            "nic_links": 16384,
+            "links": 37680,
+            "ports_used": 58976,
+            "ports": 61952,
+            "d": 88,
+            "c_lo": 32,
+            "c_hi": 40,
+            "p": 88,
+            "h": 4,
+            "r_worst": 0.9999399571622735
+          }
+        },
+        "smallest_rng": {
+          "switches": 464,
+          "fabric_links": 21344,
+          "nic_links": 16384,
+          "links": 37728,
+          "ports_used": 59072,
+          "ports": 59392,
+          "d": 92,
+          "c_lo": 35,
+          "c_hi": 36,
+          "p": 92,
+          "h": 4,
+          "r_worst": 0.9881841490104484
+        },
+        "ratios": {
+          "clos_over_rng_switches": 0.8275862068965517,
+          "rng_over_tree_switches": 0.725,
+          "clos_over_tree_switches": 0.6,
+          "clos_over_rng_links": 0.8685326547921968
+        }
+      }
+    ],
+    "collectives": [
+      {
+        "workload": "ring",
+        "seed": 1,
+        "part": 0,
+        "pairs": 1688,
+        "routable_share": 1.0,
+        "lp_r": 1.0000000000083678,
+        "lp_status": "Optimal",
+        "ecmp_r": 1.0
+      },
+      {
+        "workload": "ring",
+        "seed": 2,
+        "part": 0,
+        "pairs": 1696,
+        "routable_share": 1.0,
+        "lp_r": 1.0000000000000533,
+        "lp_status": "Optimal",
+        "ecmp_r": 1.0
+      },
+      {
+        "workload": "ring",
+        "seed": 3,
+        "part": 0,
+        "pairs": 1656,
+        "routable_share": 1.0,
+        "lp_r": 1.000000000418009,
+        "lp_status": "Optimal",
+        "ecmp_r": 1.0
+      },
+      {
+        "workload": "all_to_all",
+        "seed": 1,
+        "part": 0,
+        "pairs": 1920,
+        "routable_share": 1.0,
+        "lp_r": 0.9821428571833509,
+        "lp_status": "Optimal",
+        "ecmp_r": 0.9821428571428571
+      },
+      {
+        "workload": "all_to_all",
+        "seed": 1,
+        "part": 1,
+        "pairs": 1920,
+        "routable_share": 1.0,
+        "lp_r": 0.9821428571833509,
+        "lp_status": "Optimal",
+        "ecmp_r": 0.9821428571428571
+      },
+      {
+        "workload": "all_to_all",
+        "seed": 2,
+        "part": 0,
+        "pairs": 1920,
+        "routable_share": 1.0,
+        "lp_r": 0.9732142857288828,
+        "lp_status": "Optimal",
+        "ecmp_r": 0.9732142857142856
+      },
+      {
+        "workload": "all_to_all",
+        "seed": 2,
+        "part": 1,
+        "pairs": 1920,
+        "routable_share": 1.0,
+        "lp_r": 0.9732142857288828,
+        "lp_status": "Optimal",
+        "ecmp_r": 0.9732142857142856
+      },
+      {
+        "workload": "all_to_all",
+        "seed": 3,
+        "part": 0,
+        "pairs": 1920,
+        "routable_share": 1.0,
+        "lp_r": 0.9732142857593872,
+        "lp_status": "Optimal",
+        "ecmp_r": 0.9732142857142857
+      },
+      {
+        "workload": "all_to_all",
+        "seed": 3,
+        "part": 1,
+        "pairs": 1920,
+        "routable_share": 1.0,
+        "lp_r": 0.9732142857593872,
+        "lp_status": "Optimal",
+        "ecmp_r": 0.9732142857142857
+      },
+      {
+        "workload": "permutation",
+        "seed": 1,
+        "part": 0,
+        "pairs": 128,
+        "routable_share": 0.078125
+      },
+      {
+        "workload": "permutation",
+        "seed": 2,
+        "part": 0,
+        "pairs": 128,
+        "routable_share": 0.125
+      },
+      {
+        "workload": "permutation",
+        "seed": 3,
+        "part": 0,
+        "pairs": 128,
+        "routable_share": 0.1328125
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+# P3-U7 check 2 at the 464-ToR rail design (128 ports, 16,384 GPUs, d = 92, NIC 35/36, h = 4, p = 92 as
+# P3-U1 confirmed it): 21 held-out matrices on the search graphs, 2 non-adjacent and 1 arc-count
+# adversary per graph seed, and graph seed 1's pair min cuts (src/rnglab/experiments/permutation_audit.py).
+# Run if the budget allows (.audit/p3u7.tsv).
+#   uv run rnglab run experiments/p3u7-permutations-464.yaml
+experiment: p3u7-permutations-464
+kind: permutation_audit
+seeds: [1, 2, 3]
+workers: 5
+pass_tolerance: 1.0e-4
+lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1, time_limit: 3600}
+design: {gpus: 16384, ports: 128, placement: rail, tors: 464, h: 4}
+p: [92]
+search: false
+held_out_matrices: [2, 8]
+adversarial: {nonadjacent: 2, counting: 1}
+min_cut_seeds: [1]
+cut_chunks: 8

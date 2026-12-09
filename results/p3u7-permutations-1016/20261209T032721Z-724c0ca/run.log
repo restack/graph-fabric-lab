@@ -1,0 +1,35 @@
+2026-12-09 12:27:21,275 INFO experiment p3u7-permutations-1016 kind permutation_audit seeds [1, 2, 3]
+2026-12-09 12:27:21,276 INFO git commit 724c0cae69f54ace266540874e55cc688430cacb
+2026-12-09 12:27:22,374 INFO design n 1016 d 47 c 16-17 (128 at c_hi), h 4, p [47]: 30 LPs, 16 min-cut chunks, 5 workers
+2026-12-09 12:32:10,071 INFO [1/30, 288 s] p=47 held_out 2 seed 1: r_feasible 0.99935 r_split 0.99938 (Optimal, 281 s) count 0.9832 ECMP 8.357 adjacent 50
+2026-12-09 12:32:10,071 INFO [2/30, 288 s] p=47 held_out 3 seed 1: r_feasible 0.99986 r_split 0.99991 (Optimal, 202 s) count 0.9834 ECMP 8.057 adjacent 37
+2026-12-09 12:32:10,071 INFO [3/30, 288 s] p=47 held_out 4 seed 1: r_feasible 0.99833 r_split 0.99843 (Optimal, 152 s) count 0.9835 ECMP 8.511 adjacent 51
+2026-12-09 12:32:10,071 INFO [4/30, 288 s] p=47 held_out 5 seed 1: r_feasible 0.99809 r_split 0.99820 (Optimal, 180 s) count 0.9825 ECMP 8.468 adjacent 58
+2026-12-09 12:32:10,071 INFO [5/30, 288 s] p=47 held_out 6 seed 1: r_feasible 0.99879 r_split 0.99886 (Optimal, 244 s) count 0.9827 ECMP 8.667 adjacent 47
+2026-12-09 12:34:21,747 INFO [6/30, 419 s] p=47 held_out 7 seed 1: r_feasible 0.99827 r_split 0.99831 (Optimal, 256 s) count 0.9826 ECMP 8.832 adjacent 50
+2026-12-09 12:34:25,413 INFO [7/30, 423 s] p=47 held_out 8 seed 1: r_feasible 0.99940 r_split 0.99943 (Optimal, 233 s) count 0.9836 ECMP 9.191 adjacent 45
+2026-12-09 12:34:25,413 INFO [8/30, 423 s] p=47 nonadjacent 0 seed 1: r_feasible 1.00023 r_split 1.00028 (Optimal, 150 s) count 0.9853 ECMP 3.092 adjacent 0
+2026-12-09 12:34:52,992 INFO [9/30, 451 s] p=47 nonadjacent 1 seed 1: r_feasible 1.00015 r_split 1.00020 (Optimal, 195 s) count 0.9849 ECMP 3.005 adjacent 0
+2026-12-09 12:34:52,992 INFO [10/30, 451 s] p=47 counting 0 seed 1: r_feasible 1.03170 r_split 1.03230 (Optimal, 11 s) count 1.0293 ECMP 3.410 adjacent 0
+2026-12-09 12:36:44,821 INFO [11/30, 562 s] p=47 held_out 2 seed 2: r_feasible 0.99878 r_split 0.99884 (Optimal, 255 s) count 0.9827 ECMP 8.176 adjacent 54
+2026-12-09 12:38:43,564 INFO [12/30, 681 s] p=47 held_out 3 seed 2: r_feasible 0.99944 r_split 0.99948 (Optimal, 314 s) count 0.9831 ECMP 9.092 adjacent 48
+2026-12-09 12:38:43,565 INFO [13/30, 681 s] p=47 held_out 4 seed 2: r_feasible 0.99902 r_split 0.99908 (Optimal, 226 s) count 0.9827 ECMP 8.124 adjacent 42
+2026-12-09 12:38:43,565 INFO [14/30, 681 s] p=47 held_out 5 seed 2: r_feasible 0.99828 r_split 0.99832 (Optimal, 236 s) count 0.9825 ECMP 8.681 adjacent 36
+2026-12-09 12:39:00,619 INFO [15/30, 698 s] p=47 held_out 6 seed 2: r_feasible 0.99800 r_split 0.99809 (Optimal, 242 s) count 0.9818 ECMP 8.191 adjacent 45
+2026-12-09 12:41:51,014 INFO [16/30, 869 s] p=47 held_out 7 seed 2: r_feasible 0.99913 r_split 0.99921 (Optimal, 302 s) count 0.9839 ECMP 9.298 adjacent 49
+2026-12-09 12:42:47,767 INFO [17/30, 925 s] p=47 held_out 8 seed 2: r_feasible 0.99905 r_split 0.99909 (Optimal, 271 s) count 0.9839 ECMP 8.321 adjacent 43
+2026-12-09 12:43:19,969 INFO [18/30, 958 s] p=47 nonadjacent 0 seed 2: r_feasible 1.00104 r_split 1.00108 (Optimal, 289 s) count 0.9852 ECMP 2.922 adjacent 0
+2026-12-09 12:43:19,969 INFO [19/30, 958 s] p=47 nonadjacent 1 seed 2: r_feasible 0.99974 r_split 0.99980 (Optimal, 241 s) count 0.9846 ECMP 3.535 adjacent 0
+2026-12-09 12:43:19,969 INFO [20/30, 958 s] p=47 counting 0 seed 2: r_feasible 1.03142 r_split 1.03147 (Optimal, 22 s) count 1.0293 ECMP 2.920 adjacent 0
+2026-12-09 12:43:47,418 INFO [21/30, 985 s] p=47 held_out 2 seed 3: r_feasible 0.99856 r_split 0.99859 (Optimal, 256 s) count 0.9829 ECMP 8.800 adjacent 54
+2026-12-09 12:46:03,679 INFO [22/30, 1121 s] p=47 held_out 3 seed 3: r_feasible 0.99765 r_split 0.99769 (Optimal, 247 s) count 0.9814 ECMP 8.266 adjacent 34
+2026-12-09 12:46:20,964 INFO [23/30, 1139 s] p=47 held_out 4 seed 3: r_feasible 0.99893 r_split 0.99898 (Optimal, 208 s) count 0.9832 ECMP 8.709 adjacent 40
+2026-12-09 12:46:53,080 INFO [24/30, 1171 s] p=47 held_out 5 seed 3: r_feasible 0.99729 r_split 0.99736 (Optimal, 239 s) count 0.9818 ECMP 8.147 adjacent 43
+2026-12-09 12:48:27,165 INFO [25/30, 1265 s] p=47 held_out 6 seed 3: r_feasible 0.99876 r_split 0.99879 (Optimal, 302 s) count 0.9829 ECMP 9.050 adjacent 45
+2026-12-09 12:48:27,165 INFO [26/30, 1265 s] p=47 held_out 7 seed 3: r_feasible 0.99879 r_split 0.99888 (Optimal, 239 s) count 0.9840 ECMP 8.399 adjacent 51
+2026-12-09 12:50:17,966 INFO [27/30, 1376 s] p=47 held_out 8 seed 3: r_feasible 0.99821 r_split 0.99826 (Optimal, 251 s) count 0.9826 ECMP 8.535 adjacent 61
+2026-12-09 12:50:46,834 INFO [28/30, 1404 s] p=47 nonadjacent 0 seed 3: r_feasible 1.00017 r_split 1.00021 (Optimal, 263 s) count 0.9860 ECMP 3.021 adjacent 0
+2026-12-09 12:50:46,835 INFO [29/30, 1404 s] p=47 nonadjacent 1 seed 3: r_feasible 0.99968 r_split 0.99971 (Optimal, 219 s) count 0.9840 ECMP 2.998 adjacent 0
+2026-12-09 12:50:46,835 INFO [30/30, 1404 s] p=47 counting 0 seed 3: r_feasible 1.03194 r_split 1.03196 (Optimal, 13 s) count 1.0293 ECMP 3.177 adjacent 0
+2026-12-09 12:51:27,077 INFO p=47: held_out 0.9999, nonadjacent 1.0010, counting 1.0319; worst r_feasible over the 1:1 kinds 1.0319440585182376; pair cuts ok True -> 1:1 fails; cross-class None
+2026-12-09 12:51:27,077 INFO done in 1444.7 s
