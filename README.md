@@ -1,0 +1,56 @@
+# graph-fabric-lab
+
+Can a flat network of rack switches carry AI training traffic as efficiently as a Clos fabric? This lab rebuilds AWS’s RNG from public material, reproduces its published evaluation, and tests it on synthetic training collectives. RNG wires top-of-rack switches into a quasi-random graph. Its Spraypoint routing gives packets several ways to reach the same rack. [Original AWS paper](https://arxiv.org/abs/2604.15261) · [Reproduction results and remaining gaps](phase1/README.md)
+
+On ring all-reduce and mixture-of-experts all-to-all, a fat tree (a Clos fabric) uses its capacity with an even split across paths. The tested RNG reaches comparable completion times only when it weights paths using the job’s own traffic matrix. The packet simulation compares a 232-switch RNG with a 320-switch three-tier fat tree spanning all rails. The dashed line marks the fastest time the network interfaces could sustain. [Packet simulation results](phase3/figures/p3u5-completion.svg)
+
+<img src="docs/readme/ring-all-reduce.svg" width="100%" alt="Ring all-reduce on 4,096 GPUs. With an even split, a three-tier fat tree spanning all rails takes 1.17 times the network interface time bound and RNG takes 1.95 times. Job-specific weights bring RNG down to 1.14 times the bound.">
+
+## When each fabric fits
+
+With **eight rails** (independent network planes) and **P ports per switch**, the choice depends on whether each rail fits in two switch tiers.
+
+| For traffic that stays within each rail | What the experiments found |
+| --- | --- |
+| Up to **4P² GPUs** | A separate Clos per rail has the lowest switch count among the designs tested and carries the collectives with an even split. |
+| Above **4P² GPUs** | A separate RNG per rail uses **15–30% fewer switches** than the three-tier per-rail Clos on sampled random permutations, assuming routing can match the split from a linear program (LP). Adversarial permutations overloaded some designs that passed sampling. |
+
+Failures preserve that distinction. Job-specific reweighting helps the RNG tolerate random link loss, and reweighting the Clos narrows the gap. The design map also covers traffic that crosses rails. [Full design map](paper/sections/08-design-map.tex) · [Switch-count crossover](phase3/notes/u8.md) · [Failure results](phase3/notes/u10.md)
+
+## Reproduce an experiment
+
+From the repository root, use uv to run the Python package `rnglab`. This example reconstructs the switch-count comparison in the AWS paper from its design equations.
+
+```sh
+uv run rnglab run experiments/u5-figure14.yaml
+```
+
+The command prints a run directory containing the configuration, log, and `result.json`. Substitute another YAML file to run its experiment. Capacity experiments solve LPs with HiGHS. For packet simulations, first run `third_party/uet-htsim/build.sh` to build uet-htsim with the GraphSwitch overlay. [Experiment settings and run records](docs/experiments/README.md)
+
+Run `uv run pytest` for the software tests and `uv run python scripts/gates.py` to check recorded results against the study’s decision rules. Each hypothesis has a rule registered before its full run. The logs record subsequent changes. [Decisions](decisions.tsv) · [Audit logs](.audit/)
+
+**Technical guides** · [Topology diagrams](docs/topologies/README.md) · [Spraypoint routing](docs/routing/spraypoint.md) · [Shortest-path routing](docs/routing/shortest-path.md)
+
+**Phase reports** (mostly in Korean) · [Study plan](phase0/README.md) · [RNG reproduction](phase1/README.md) · [Failures and expansion](phase2/README.md) · [AI training fabrics](phase3/README.md)
+
+## Paper and citation
+
+*From Path Diversity to Usable Capacity: Evaluating Random-Graph Fabrics for AI Training*, by Yeongpil Yoon. Build the paper with `cd paper && tectonic -X compile main.tex`. [LaTeX source](paper/) · [Claim-to-result index](paper/CLAIMS.md)
+
+**arXiv link pending** (this study).
+
+```bibtex
+@misc{yoon2026graphfabric,
+  author        = {Yeongpil Yoon},
+  title         = {From Path Diversity to Usable Capacity: Evaluating Random-Graph Fabrics for {AI} Training},
+  year          = {2026},
+  archivePrefix = {arXiv},
+  eprint        = {ARXIV_ID_PENDING}
+}
+```
+
+Claude Code helped implement the software, run experiments, and draft the paper. Codex helped revise the manuscript. Yeongpil Yoon reviewed the methods, results, and claims. [Acknowledgements](paper/sections/12-availability.tex)
+
+## License
+
+Code uses Apache-2.0. Documentation, the paper, figures, and result data use CC BY 4.0. [Code license](LICENSE) · [Content license](LICENSES/CC-BY-4.0.txt) · [Third-party notices](NOTICE)
