@@ -182,6 +182,8 @@ The title and author details follow the rewrite brief and the author's release d
 
 Checked on 2026-12-09. "Crossref" is `api.crossref.org/works/<doi>`, which returns the publisher's record. "arXiv" is the arXiv API record (`export.arxiv.org/api/query?id_list=<id>`). "USENIX" is the paper's page on usenix.org, its `citation_*` meta tags and author line. DBLP's search API returned HTTP 202 with no body, so no entry relies on DBLP.
 
+Publisher and address were added on 2026-12-10 so that ACM-Reference-Format prints complete proceedings entries. The values are each venue's publisher of record: ACM venues (DOI 10.1145) Association for Computing Machinery, New York, NY, USA; USENIX NSDI USENIX Association, Berkeley, CA, USA; HOTI (DOI 10.1109) IEEE, Piscataway, NJ, USA; NeurIPS Curran Associates, Inc., Red Hook, NY, USA.
+
 | Key | Verified fields | Source |
 |---|---|---|
 | rng2026 | 11 authors, title, v3 of 21 May 2026, cs.NI | arXiv 2604.15261 |
