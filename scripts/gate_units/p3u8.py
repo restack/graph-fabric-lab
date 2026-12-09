@@ -112,5 +112,5 @@ def _check_rows(gate, run: str, checks: list[dict], every: list[dict]) -> None:
 def _lp_lines(record: dict) -> list[tuple[str, float, bool]]:
     """(status, seconds, verify) per LP from run.log; the result keeps each check's r, not LP times."""
     log = REPO / "results" / record["experiment"] / record["run"] / "run.log"
-    pattern = re.compile(r"LP r [\d.]+ \((\w+), \d+ cols, (\d+) s\) ECMP r [\d.]+ verify (\w+)")
+    pattern = re.compile(r"LP r [\d.]+ \(([^,]+), \d+ cols, (\d+) s\) ECMP r [\d.]+ verify (\w+)")
     return [(m[0], float(m[1]), m[2] == "True") for m in pattern.findall(log.read_text())]

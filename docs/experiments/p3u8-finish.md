@@ -52,6 +52,15 @@ uv run rnglab run experiments/p3u8-finish.yaml
 
 ## 최근 실행
 
-`results/`에 git이 무시하지 않는 실행 기록이 없다.
+| 항목 | 값 |
+| --- | --- |
+| 실행 | `20261209T063238Z-281f297` |
+| commit | `281f297` |
+| 시작 (UTC) | 2026-12-09T06:32:38+00:00 |
+| 걸린 시간 | 3분 20초 (199.514 s) |
+| seed | `[1, 2, 3]` |
+| 환경 | python 3.13.9, numpy 2.5.5, scipy 1.18.1, networkx 3.7. 기계 정보는 기록하지 않는다 |
+| 실행 config | 현재 yaml과 같다 |
+| 결과 | [`results/p3u8-finish/20261209T063238Z-281f297/result.json`](../../results/p3u8-finish/20261209T063238Z-281f297/result.json), [`run.log`](../../results/p3u8-finish/20261209T063238Z-281f297/run.log) |
 
 <!-- generated:end -->

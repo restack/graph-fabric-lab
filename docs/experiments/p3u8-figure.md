@@ -18,10 +18,10 @@
 | 키 | 값 |
 | --- | --- |
 | `experiment` | `p3u8-figure` |
-| `seeds` | `[]` |
+| `seeds` | `[1]` |
 | `kind` | `tier_crossover_figure` |
 | `source` | `p3u8-crossover` |
-| `more_checks` | `[p3u8-large]` |
+| `more_checks` | `[p3u8-large, p3u8-finish]` |
 | `p3u1` | `p3u1-ai-search` |
 | `figure` | `phase3/figures/p3u8-crossover.svg` |
 
