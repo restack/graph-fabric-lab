@@ -36,6 +36,15 @@ uv run rnglab run experiments/p3u9-figure.yaml
 
 ## 최근 실행
 
-`results/`에 git이 무시하지 않는 실행 기록이 없다.
+| 항목 | 값 |
+| --- | --- |
+| 실행 | `20261209T044141Z-3fdf5f6` |
+| commit | `3fdf5f6` |
+| 시작 (UTC) | 2026-12-09T04:41:41+00:00 |
+| 걸린 시간 | 0.4초 (0.372 s) |
+| seed | `[1, 2, 3]` |
+| 환경 | python 3.13.9, numpy 2.5.5, scipy 1.18.1, networkx 3.7. 기계 정보는 기록하지 않는다 |
+| 실행 config | 현재 yaml과 같다 |
+| 결과 | [`results/p3u9-figure/20261209T044141Z-3fdf5f6/result.json`](../../results/p3u9-figure/20261209T044141Z-3fdf5f6/result.json), [`run.log`](../../results/p3u9-figure/20261209T044141Z-3fdf5f6/run.log) |
 
 <!-- generated:end -->

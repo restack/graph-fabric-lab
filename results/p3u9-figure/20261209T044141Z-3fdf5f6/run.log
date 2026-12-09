@@ -1,0 +1,4 @@
+2026-12-09 13:41:41,622 INFO experiment p3u9-figure kind htsim_weighted_figure seeds [1, 2, 3]
+2026-12-09 13:41:41,622 INFO git commit 3fdf5f626310117a13e67265f38bea5bf2e673aa
+2026-12-09 13:41:43,336 INFO drew phase3/figures/p3u9-completion.svg from {'source_run': 'results/p3u9-distributed/20261209T024450Z-b7d7dee', 'figure': 'phase3/figures/p3u9-completion.svg', 'include_run': 'results/p3u5-weighted/20261208T130616Z-dcb2f25'}
+2026-12-09 13:41:43,336 INFO done in 0.4 s

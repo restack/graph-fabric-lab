@@ -1,0 +1,11 @@
+# P3-U9 Part A figure from the newest p3u9-distributed result: completion time over the NIC bound per
+# mode, P3-U5's RNG modes and rail fat tree beside the two switch-local schemes, with the LP, ECMP,
+# split and max-min references (src/rnglab/experiments/htsim_weighted_figure.py). Seconds; draws only.
+#   uv run rnglab run experiments/p3u9-figure.yaml
+experiment: p3u9-figure
+kind: htsim_weighted_figure
+seeds: [1, 2, 3]
+source: p3u9-distributed
+modes: [shortest, hose]
+include: {experiment: p3u5-weighted, modes: [oblivious, reps, oracle, agnostic]}
+figure: phase3/figures/p3u9-completion.svg

@@ -30,8 +30,8 @@
 | `p3u6-figure` | Phase 3 P3-U6 | 없음 | - | - | 0.2초 | [p3u6-figure.md](p3u6-figure.md) |
 | `p3u6-p-scan` | Phase 3 P3-U6 | 없음 | - | ToR 232 | 5분 11초 | [p3u6-p-scan.md](p3u6-p-scan.md) |
 | `p3u6-weighted` | Phase 3 P3-U6 | 없음 | - | ToR 232 | 1시간 2분 | [p3u6-weighted.md](p3u6-weighted.md) |
-| `p3u9-distributed` | Phase 3 P3-U9 | 없음 | - | ToR 232 | - | [p3u9-distributed.md](p3u9-distributed.md) |
-| `p3u9-figure` | Phase 3 P3-U9 | 없음 | - | - | - | [p3u9-figure.md](p3u9-figure.md) |
+| `p3u9-distributed` | Phase 3 P3-U9 | 없음 | - | ToR 232 | 1시간 9분 | [p3u9-distributed.md](p3u9-distributed.md) |
+| `p3u9-figure` | Phase 3 P3-U9 | 없음 | - | - | 0.4초 | [p3u9-figure.md](p3u9-figure.md) |
 | `p3u9-sensitivity-figure` | Phase 3 P3-U9 | 없음 | - | - | - | [p3u9-sensitivity-figure.md](p3u9-sensitivity-figure.md) |
 | `p3u9-sensitivity` | Phase 3 P3-U9 | 없음 | - | ToR 232 | - | [p3u9-sensitivity.md](p3u9-sensitivity.md) |
 | `u0-empty` | Phase 1 U0 | 없음 | - | - | - | [u0-empty.md](u0-empty.md) |
