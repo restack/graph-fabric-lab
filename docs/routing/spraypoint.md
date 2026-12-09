@@ -3,7 +3,7 @@
 RNG의 라우팅이다. 출발 ToR은 목적지와 무관하게 이웃 아무 곳으로나 패킷을 뿌리고(spray), 그 뒤 모든 노드는 목적지별 레벨을 따라 목적지 쪽으로 가리킨다(point). 레벨은 공유 키의 해시로 정해지므로 모든 노드가 같은 테이블을 계산한다.
 
 - 코드: [`src/rnglab/spraypoint.py`](../../src/rnglab/spraypoint.py)(`SpraypointConfig`, `num_levels`, `build`, `level_sizes`), 결과 모양은 [`src/rnglab/routing.py`](../../src/rnglab/routing.py)의 `Routing`, 규칙 검사는 [`src/rnglab/verify.py`](../../src/rnglab/verify.py)
-- 쓰는 토폴로지: [random regular](../topologies/rng-random-regular.md), [configuration model](../topologies/rng-configuration-model.md), [ShuffleBox](../topologies/rng-shufflebox.md). 비교 라우팅은 [ECMP 최단 경로](shortest-path.md). 목록은 [토폴로지 README](../topologies/README.md)
+- 쓰는 토폴로지: [random regular](../topologies/rng-random-regular.md), [configuration model](../topologies/rng-configuration-model.md), [ShuffleBox](../topologies/rng-shufflebox.md). Phase 3의 rail 배치 RNG도 같은 표를 쓴다. 비교 라우팅은 [ECMP 최단 경로](shortest-path.md). 목록은 [토폴로지 README](../topologies/README.md)
 - 코드 동작을 설명하는 문장의 근거는 위에 링크한 소스 파일이다. 논문, 측정, 추론에는 태그를 단다.
 
 ![목적지 t를 둘러싼 WP0, WP1, IR, OR 레벨과 스프레이, 포인팅 경로](figures/spraypoint-levels.svg)
@@ -88,6 +88,14 @@ RNG의 라우팅이다. 출발 ToR은 목적지와 무관하게 이웃 아무 �
 | 960, 64 | ShuffleBox `keep_parallel` | 13 | 2 | P2-U2 상관 장애 |
 | 288, 16 / 288, 32 / 384, 32 | random regular | 16 / 6 / 10 | 2 | P2-U0 축소 설계 A, B, C |
 | 100–500, 64 | ShuffleBox 증설 그래프 | 4 | 2 | P2-U3 Figure 16 LP |
+| P3-U0·U1 AI 설계 | rail 또는 per_rack RNG | Model 7.3의 p_min과 d (U1에서 모델을 통과하는 p가 없으면 d) | U0은 2, U1은 2·4 | 스위치 순열 LP [측정, `phase3/notes/u0.md` 4절, `phase3/notes/u1.md` 3–5절] |
+| 128, 24 | per_rack RNG, GPU 1,024개 | 4 | 2 | P3-U4 sparse 패킷 비교 [측정, `phase3/notes/u4.md` 2절] |
+| 232, 46 | rail 배치 RNG, GPU 4,096개 | 46 | 4 | P3-U1 탐색 설계, U5·U9 가중치, U10 장애 [측정, `phase3/notes/u1.md` 4절, `phase3/notes/u5.md` 5절, `phase3/notes/u9.md` 2절, `phase3/notes/u10.md` 2절] |
+| 232, 46 | 같은 그래프 | 1–46 | 4 | P3-U6 순열 LP에서 처음 통과한 p = 4로 패킷 실험. p = 3·4의 최악 r는 1.0074·0.9910 [측정, `phase3/notes/u6.md` 2–5절] |
+| 216·224, 45 | rail 배치 RNG, GPU 4,096개 | 1–45 | 4 | P3-U7에서 어느 p도 순열 LP를 통과하지 못함 [측정, `phase3/notes/u7.md` 6절] |
+| 224, 45 | 같은 그래프 | 4, 8, 16, 45 | 8 | 포인팅 후보를 늘린 탐침도 최악 r ≥ 1.0448 [측정, `phase3/notes/u7.md` 6절] |
+
+232 ToR에서 p = 4와 46은 모두 무작위 순열을 통과한다. 공통 이웃이 적은 쌍을 골라 만든 순열에서는 두 p 모두 최악 r가 1.0741이다 [측정, `phase3/notes/u7.md` 3절].
 
 p = 13은 n = 960, d = 64, 3:1 설계에서 §7.4 절차가 허용하는 가장 작은 p다. p = 64는 가장 큰 p다 [측정, `phase1/notes/u6b.md` 1절].
 
@@ -114,7 +122,7 @@ p = 13은 n = 960, d = 64, 3:1 설계에서 §7.4 절차가 허용하는 가장 
 
 ## 알려진 주의점
 
-- **LP는 최적 분할을 가정한다.** ECMP 균등 분할로 계산하면 L 기본점에서 r가 11.68로 LP의 3.57배다. 가장 부하가 큰 링크는 매번 어떤 목적지의 마지막 홉이다. 논문 규모 matchings에서는 6.7–12.1배, P2-U2의 ShuffleBox에서는 장애 없이 21.3으로 7.2배다 [측정, `phase1/README.md`, `phase2/notes/u2.md` 5절]. 논문의 RNG 우위는 LP 쪽 값이다.
+- **LP는 최적 분할을 가정한다.** ECMP 균등 분할로 계산하면 L 기본점에서 r가 11.68로 LP의 3.57배다. 가장 부하가 큰 링크는 매번 어떤 목적지의 마지막 홉이다. 논문 규모 matchings에서는 6.7–12.1배, P2-U2의 ShuffleBox에서는 장애 없이 21.3으로 7.2배다 [측정, `phase1/README.md`, `phase2/notes/u2.md` 5절]. P3-U5는 같은 경로에 트래픽 행렬의 LP 가중치를 실어 패킷으로 확인했다. GPU 4,096개에서 ring과 MoE all-to-all의 완료 시간 / NIC 한계는 균등 spray 1.95·1.75, oracle 1.14·1.01이다. p = 4에서도 결론은 같았다 [측정, `phase3/notes/u5.md` 6절, `phase3/notes/u6.md` 4–5절]. 가중치의 출처는 [경로 분할](splits.md), 패킷마다 링크를 뽑는 방법은 [GraphSwitch](htsim.md)에 있다.
 - **p/d가 크면 인접 쌍의 min cut이 줄어든다.** Figure 13 축소 설계(n = 192, d = 16, p = 10, p/d = 0.63)에서 인접 쌍 중앙값이 16 중 10이다 [측정, `phase1/notes/u6.md` 4절].
 - **ℓ의 d는 서로 다른 이웃 수의 평균이다.** 병렬 링크를 세지 않는다. ShuffleBox와 configuration model에서는 d보다 작다.
 
@@ -123,3 +131,4 @@ p = 13은 n = 960, d = 64, 3:1 설계에서 §7.4 절차가 허용하는 가장 
 - `phase0/paper-unknowns.md` 1절(규칙, 의사코드, S1–S6), `phase0/section2-revised.md` 2.4절
 - `phase1/PLAN.md` 1절(`Routing`, 레벨 코드, 설정), `phase1/notes/u3.md`(min cut, 엔트리 수), `phase1/README.md`
 - `phase2/notes/u0.md`(링크마다 분할, 장애 뒤 재구성)
+- [P3-U1 설계 탐색](../../phase3/notes/u1.md), [P3-U6 p별 순열 LP와 패킷 비교](../../phase3/notes/u6.md), [P3-U7 작은 후보와 적대적 순열](../../phase3/notes/u7.md)
