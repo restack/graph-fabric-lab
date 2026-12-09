@@ -17,7 +17,7 @@
 | `p3u0-designs` | Phase 3 P3-U0 | RQ3 1:1 비용 비교에 쓸 설계 | random regular, rail-optimized fat-tree | - | 58분 6초 | [p3u0-designs.md](p3u0-designs.md) |
 | `p3u1-ai-search` | Phase 3 P3-U1 | RQ3과 H2 | - | - | 2시간 13분 | [p3u1-ai-search.md](p3u1-ai-search.md) |
 | `p3u1-figure14-lp` | Phase 3 P3-U1 | Figure 14의 1:1 막대 | - | - | 51분 9초 | [p3u1-figure14-lp.md](p3u1-figure14-lp.md) |
-| `p3u10-failures` | Phase 3 P3-U10 | 장애 시 collective 완료 시간(phase3/PLAN.md 8절 P3-U10) | - | ToR 232 | - | [p3u10-failures.md](p3u10-failures.md) |
+| `p3u10-failures` | Phase 3 P3-U10 | 장애 시 collective 완료 시간(phase3/PLAN.md 8절 P3-U10) | - | ToR 232 | 49분 46초 | [p3u10-failures.md](p3u10-failures.md) |
 | `p3u2-collectives` | Phase 3 P3-U2 | RQ3·RQ4 정적 분석과 H1 | random regular, rail-optimized fat-tree | - | 3시간 36분 | [p3u2-collectives.md](p3u2-collectives.md) |
 | `p3u3-htsim-validation` | Phase 3 P3-U3 | 없음 | random regular, fat-tree | ToR 32 | 5분 40초 | [p3u3-htsim-validation.md](p3u3-htsim-validation.md) |
 | `p3u4-figure` | Phase 3 P3-U4 | 없음 | - | - | 0.5초 | [p3u4-figure.md](p3u4-figure.md) |
