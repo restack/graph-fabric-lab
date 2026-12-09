@@ -16,7 +16,7 @@ trap 'rm -rf "$work"' EXIT
 
 git -C "$repo" archive HEAD paper | tar -x -C "$work"
 cd "$work/paper"
-tectonic -X compile main.tex --keep-intermediates > /dev/null
+tectonic -X compile main.tex --keep-intermediates > /dev/null 2>&1
 figures=$(grep -ho 'figures/[A-Za-z0-9_.-]*\.pdf' main.tex sections/*.tex | sort -u)
 tar -czf "$out" main.tex main.bbl refs.bib sections $figures
 
