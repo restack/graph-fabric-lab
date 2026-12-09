@@ -6,7 +6,8 @@
 # A check at E endpoints speaks for the all-rail RNG at G = E and the per-rail RNG at G = 8E.
 # 1:1 is P3-U1's test: worst switch-permutation LP r_feasible <= 1 + 1e-4 over graph seeds x permutations.
 # The two n ~ 2K-2.5K checks run one permutation per graph seed (3 LPs, half P3-U1's sample) and
-# start 6% above the model's n, so one design is likely to pass first, to fit the 3-hour budget. The crossover criterion is in .audit/p3u8.tsv, fixed before this run.
+# start 6% above the model's n, so one design is likely to pass first, to fit the 3-hour budget.
+# The two small checks (n ~ 120-300) get their own worker so they do not queue behind the big LPs. The crossover criterion is in .audit/p3u8.tsv, fixed before this run.
 # Gates: scripts/gate_units/p3u8.py.
 experiment: p3u8-crossover
 kind: tier_crossover
@@ -16,13 +17,14 @@ curve: {lo: 1024, hi: 262144, per_octave: 4}
 routing: {spraypoint: {h: [2, 4]}}
 seeds: [1, 2, 3]
 matrices: 2
-workers: 4
+workers: 3
+small_workers: 1
 prune_model_above: 1.1
 pass_tolerance: 1.0e-4
 step: 0.03
 lp_checks:
-  - {endpoints: 2560, ports: 64, rng: per_rail, h: [2, 4]}
-  - {endpoints: 10240, ports: 128, rng: per_rail, h: [2, 4]}
+  - {endpoints: 2560, ports: 64, rng: per_rail, h: [2, 4], small: true}
+  - {endpoints: 10240, ports: 128, rng: per_rail, h: [2, 4], small: true}
   - {endpoints: 32768, ports: 128, rng: all_rail, h: [4]}
   - {endpoints: 32768, ports: 64, rng: all_rail, h: [4], matrices: 1, start_factor: 1.06}
   - {endpoints: 81920, ports: 128, rng: all_rail, h: [4], matrices: 1, start_factor: 1.06}

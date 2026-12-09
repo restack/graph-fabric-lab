@@ -123,16 +123,21 @@ def curve_gpus(spec: dict, ports: int) -> list[int]:
 
 
 def _checks(config: dict, log) -> list[dict]:
+    """Checks marked `small` get their own pool of `small_workers`, so they never queue behind the big LPs."""
     for var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
         os.environ.setdefault(var, "1")
-    pool = ProcessPoolExecutor(config.get("workers", 1), mp_context=multiprocessing.get_context("spawn"))
+    spawn = multiprocessing.get_context("spawn")
+    big = ProcessPoolExecutor(config.get("workers", 1), mp_context=spawn)
+    small = ProcessPoolExecutor(config.get("small_workers", 1), mp_context=spawn)
     try:
-        jobs = Jobs(pool, config.get("lp", {}), log)
+        jobs = {False: Jobs(big, config.get("lp", {}), log), True: Jobs(small, config.get("lp", {}), log)}
         with ThreadPoolExecutor(len(config["lp_checks"])) as threads:
-            futures = [threads.submit(check, spec, config, jobs, log) for spec in config["lp_checks"]]
+            futures = [threads.submit(check, spec, config, jobs[bool(spec.get("small"))], log)
+                       for spec in config["lp_checks"]]
             return [f.result() for f in futures]
     finally:
-        pool.shutdown(cancel_futures=True)
+        big.shutdown(cancel_futures=True)
+        small.shutdown(cancel_futures=True)
 
 
 def check(spec: dict, config: dict, jobs: Jobs, log) -> dict:

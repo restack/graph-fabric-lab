@@ -3,7 +3,7 @@
 - 논문 대상: 리뷰 뒤 방향의 설계 지도(PLAN 8절). rail별 Clos가 3계층이 되는 규모(rail당 NIC > P²/2)를 넘으면 1:1 RNG가 다시 싸지는가 [추론]
 - 토폴로지와 라우팅: [random regular](../topologies/rng-random-regular.md)와 [Spraypoint](../routing/spraypoint.md) 대 [rail-optimized fat-tree](../topologies/rail-fat-tree.md)를 rail마다 따로 둔 rail별 Clos([shortest-path](../routing/shortest-path.md)). Clos 수는 닫힌 형태로 셈하고 빌더를 쓰지 않는다
 - 트래픽: P3-U1의 스위치 순열. 부하가 같은 ToR끼리 derangement를 돌린다. 검사마다 그래프 seed 3개 × 순열 2개, 큰 검사 둘은 순열 1개
-- 솔버: LP, HiGHS PDLP, KKT 1e-5, 스레드 1, 4개 동시. 한 건 1시간 제한. 닫힌 형태와 Model 7.3은 솔버가 없다
+- 솔버: LP, HiGHS PDLP, KKT 1e-5, 스레드 1. 큰 검사 셋이 worker 3개, 작은 검사 둘이 worker 1개를 따로 쓴다(작은 LP가 큰 LP 뒤에 줄 서지 않게). 한 건 1시간 제한. 닫힌 형태와 Model 7.3은 솔버가 없다
 - 보고와 노트: [Phase 3 계획 8절](../../phase3/PLAN.md#8-리뷰-뒤-방향-2026-12-09), [P3-U8 노트](../../phase3/notes/u8.md), 사전 등록한 판정 기준은 `.audit/p3u8.tsv`
 
 GPU 1K–256K(서버당 8개, NIC i는 rail i)를 64·128포트 스위치에 놓을 때 네 패브릭의 스위치·링크·포트 수를 낸다. 모든 수는 endpoint 수 E 하나의 함수 두 개로 줄어든다. k계층 Clos는 clos(E)이고 RNG는 Model 7.3으로 P3-U1처럼 고른 n(E)다. rail 전체를 덮는 트리와 RNG는 E = G, rail별 Clos와 RNG는 rail 8개 × E = G/8이다. RNG 하한은 P3-U1의 3E/(P + 1)이다.
@@ -28,7 +28,8 @@ GPU 1K–256K(서버당 8개, NIC i는 rail i)를 64·128포트 스위치에 놓
 | `routing.spraypoint.h` | `[2, 4]` |
 | `seeds` | `[1, 2, 3]` |
 | `matrices` | `2` |
-| `workers` | `4` |
+| `workers` | `3` |
+| `small_workers` | `1` |
 | `prune_model_above` | `1.1` |
 | `pass_tolerance` | `0.0001` |
 | `step` | `0.03` |
@@ -40,13 +41,13 @@ GPU 1K–256K(서버당 8개, NIC i는 rail i)를 64·128포트 스위치에 놓
 
 `lp_checks`:
 
-| # | `endpoints` | `ports` | `rng` | `h` | `matrices` | `start_factor` |
-| --- | --- | --- | --- | --- | --- | --- |
-| 0 | `2560` | `64` | `per_rail` | `[2, 4]` |  |  |
-| 1 | `10240` | `128` | `per_rail` | `[2, 4]` |  |  |
-| 2 | `32768` | `128` | `all_rail` | `[4]` |  |  |
-| 3 | `32768` | `64` | `all_rail` | `[4]` | `1` | `1.06` |
-| 4 | `81920` | `128` | `all_rail` | `[4]` | `1` | `1.06` |
+| # | `endpoints` | `ports` | `rng` | `h` | `small` | `matrices` | `start_factor` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | `2560` | `64` | `per_rail` | `[2, 4]` | `true` |  |  |
+| 1 | `10240` | `128` | `per_rail` | `[2, 4]` | `true` |  |  |
+| 2 | `32768` | `128` | `all_rail` | `[4]` |  |  |  |
+| 3 | `32768` | `64` | `all_rail` | `[4]` |  | `1` | `1.06` |
+| 4 | `81920` | `128` | `all_rail` | `[4]` |  | `1` | `1.06` |
 
 ## 다시 돌리기
 
