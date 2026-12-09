@@ -36,7 +36,7 @@
 | `p3u7-p-scan-224-h8` | Phase 3 P3-U7 | 5절 탐색 최적성(리뷰 M3)의 민감도 | - | ToR 224 | 13초 | [p3u7-p-scan-224-h8.md](p3u7-p-scan-224-h8.md) |
 | `p3u7-p-scan-224` | Phase 3 P3-U7 | 5절 "가장 작은 1:1 RNG"의 탐색 최적성(리뷰 M3) | - | ToR 224 | 11분 34초 | [p3u7-p-scan-224.md](p3u7-p-scan-224.md) |
 | `p3u7-permutations-1016` | Phase 3 P3-U7 | 5절의 "가장 작은 1:1 RNG"가 정말 1:1인가(리뷰 M1) | - | ToR 1016 | - | [p3u7-permutations-1016.md](p3u7-permutations-1016.md) |
-| `p3u7-permutations-232` | Phase 3 P3-U7 | 5절의 "가장 작은 1:1 RNG"가 정말 1:1인가(리뷰 M1) | - | ToR 232 | - | [p3u7-permutations-232.md](p3u7-permutations-232.md) |
+| `p3u7-permutations-232` | Phase 3 P3-U7 | 5절의 "가장 작은 1:1 RNG"가 정말 1:1인가(리뷰 M1) | - | ToR 232 | 13분 37초 | [p3u7-permutations-232.md](p3u7-permutations-232.md) |
 | `p3u7-permutations-464` | Phase 3 P3-U7 | 5절의 "가장 작은 1:1 RNG"가 정말 1:1인가(리뷰 M1) | - | ToR 464 | - | [p3u7-permutations-464.md](p3u7-permutations-464.md) |
 | `p3u7-rail-clos` | Phase 3 P3-U7 | 5절과 8절의 스위치 비용 비교(리뷰 M2) | - | - | 2분 35초 | [p3u7-rail-clos.md](p3u7-rail-clos.md) |
 | `u0-empty` | Phase 1 U0 | 없음 | - | - | - | [u0-empty.md](u0-empty.md) |
