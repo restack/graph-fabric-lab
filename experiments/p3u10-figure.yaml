@@ -1,0 +1,9 @@
+# P3-U10 figure from the newest p3u10-failures result: per failure class and routing, the worst and the
+# min-max over failure instances of the completion over the same fabric's and over the per-rail Clos's
+# no-failure completion (src/rnglab/experiments/rail_failures_figure.py). Seconds; draws only.
+#   uv run rnglab run experiments/p3u10-figure.yaml
+experiment: p3u10-figure
+kind: rail_failures_figure
+seeds: [1, 2, 3]
+source: p3u10-failures
+figure: phase3/figures/p3u10-failures.svg
