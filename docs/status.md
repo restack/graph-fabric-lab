@@ -11,8 +11,9 @@
 
 The repo stays private until every phase is done. Then review for a public release: remove third-party copies in `sources/` from history (paper PDF, press text, talk captions and frames) and check the rest. Decided by the operator on 2026-12-07.
 
-## Resume note (updated 2026-12-08 evening)
+## Resume note (updated 2026-12-09)
 
-- All Phase 3 units (P3-U0 to U4) are merged on main; `phase3/README.md` is the report. No worktree or run is in flight.
-- Next, waiting for the operator: the paper (main topic: RNG needs load-aware weighted multipath to reach its LP capacity), H4 deadlock analysis, a weighted-split experiment on GraphSwitch, RQ5 slicing, public release review.
-- Gotchas: run `third_party/uet-htsim/build.sh` once per checkout; commit only after pytest and `scripts/docs_experiments.py --check` pass; when resolving merges, list all unmerged files (`git diff --name-only --diff-filter=U`), never a truncated `git status`.
+- Paper: draft on main (`paper/`, title to become "From Path Diversity to Usable Capacity: Evaluating Random-Graph Fabrics for AI Training", author Yeongpil Yoon). External review in `paper/paper-review.md`; its M2 (per-rail 2-tier Clos is cheaper for rail-aligned traffic) moved the paper's axis from cost to usable capacity. Direction and units: `phase3/PLAN.md` section 8.
+- In flight (worktrees under `../graph-fabric-lab-wt/`): P3-U7 review checks (`p3u7`), P3-U8 scale crossover (`p3u8`), P3-U9 distance-aware spray and sensitivity (`p3u9`). Each commits per step; if a session ends, check each branch's commits and `.audit/p3u*.tsv`, then resume or restart from the last commit.
+- Next after they land: P3-U10 failure impact on collectives (needs U7's per-rail builder), then rewrite the paper around the design map, review it, then public-release prep (strip `sources/` from history, license, README, tag) and arXiv submission (endorser needed). The RNG-authors email draft is `paper/outreach/rng-authors-email.md`.
+- Gotchas: build htsim with `third_party/uet-htsim/build.sh`; commit only after pytest and `scripts/docs_experiments.py --check`; list unmerged files with `git diff --name-only --diff-filter=U`.
