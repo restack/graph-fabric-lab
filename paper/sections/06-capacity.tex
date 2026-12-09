@@ -1,22 +1,95 @@
-\section{Collectives under LP and ECMP}\label{sec:collectives}
+\section{Usable capacity}\label{sec:capacity}
+
+Section~\ref{sec:cost} counted capacity under the LP split. This section asks how much of it ECMP, transports and switch weights use. The Clos side needs no such question for our workloads, because its LP and ECMP values agree.
+
+\subsection{Collectives under LP and ECMP}\label{sec:collectives}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig3-collectives.pdf}
-\caption{Ring all-reduce on the 64-port, 4,096-GPU designs: $r$ against the job's share $f$ of the servers, one job on an idle fabric. Solid lines are LP values, dashed lines ECMP values, and shading spans seeds. The rail fat tree's LP and ECMP values are equal. Columns are job placements. Below $r=1$ the NICs set the completion time.}
+\caption{Ring all-reduce on the 64-port, 4,096-GPU designs: $r$ against the job's share $f$ of the servers, one job on an idle fabric. Solid lines are LP values, dashed lines ECMP values, and shading spans seeds. The rail fat tree is the all-rail tree, and its LP and ECMP values are equal. Columns are job placements. Below $r=1$ the NICs set the completion time.}
 \label{fig:collectives}
 \end{figure*}
 
-The RNG paper evaluates clique, hub and matching patterns over random active ToRs~\cite{rng2026}. AI jobs send collectives instead: ring all-reduce with one channel per rail, MoE all-to-all over expert groups of 8, 64 or 256 consecutive ranks with uniform expert load, or with Zipf 0.5 skew for groups of 64 and 256, and a parameter server with one shard server per 8 servers. A job takes a share $f$ of the servers, from 1/32 to 1. \emph{Contiguous} placement takes servers in order, \emph{random} placement ranks random servers in host order, and \emph{shuffled} placement ranks them in random order, as a topology-unaware launcher would. We used three designs where both fabrics are 1:1 and every LP fits our one-hour budget: 64 ports with 1,024 and 4,096 GPUs, and 128 ports with 4,096 GPUs. The RNGs have the sizes that RNG Model~7.3 gives. Figure~\ref{fig:collectives} shows the 64-port, 4,096-GPU design, where the RNG uses 20\% fewer switches than the tree.
+We loaded three designs where both the RNG and the all-rail tree are 1:1 (Table~\ref{tab:designs}) with three collectives. A ring all-reduce has one channel per rail. An MoE all-to-all runs over expert groups of 8, 64 or 256 consecutive ranks with uniform expert load, and with Zipf 0.5 skew for groups of 64 and 256. A parameter server has one shard server per 8 servers. A job takes a share $f$ of the servers, from 1/32 to 1. \emph{Contiguous} placement takes servers in order, \emph{random} placement ranks random servers in host order, and \emph{shuffled} placement ranks them in random order, as a topology-unaware launcher would. The RNGs have the sizes that RNG Model~7.3 gives. Figure~\ref{fig:collectives} shows the 64-port, 4,096-GPU design.
 
-Hypothesis H1 says that the RNG's weakness at low $f$ in RNG Figure~13 belongs to small jobs on a nearly empty fabric, so a dedicated AI fabric ($f \to 1$) favors the RNG. The registered rule calls a crossing when each fabric's mean $r$ is at most 0.95 times the other's at its end of the $f$ range, with seed ranges apart.
+\paragraph{Under ECMP, the RNG leaves full rate and the tree does not.} The RNG's ECMP $r$ is 1.6--6.2 times its LP value (median 2.8) and exceeds 1 at 134 of 1,038 points, 109 with per-rack and 25 with rail attachment. The tree's ECMP $r$ equals its LP $r$ and never exceeds 1.
 
-\paragraph{Under the LP, crossings exist but do not change completion time.} H1 holds in 19 of 126 cases, all with per-rack RNG attachment. In all 19, both fabrics have $r \le 1$ at $f=1$, so the NICs set the completion time and the fabrics tie. The 1:1 rail fat tree keeps $r \le 1$ for every collective we generated, so under the LP the RNG cannot finish a collective sooner. Fifteen of the 19 cases use shuffled placement, which we added after a pilot run showed that random placement behaved like contiguous. A second exploration before we registered the rule had already shown H1 holding only there, so these 15 cases are not independent evidence. The 1,024-GPU design was the pilot, so only the 4,096-GPU designs are independent tests.
+\paragraph{Under the LP, the RNG cannot finish sooner.} Hypothesis H1 said that the RNG's weakness at low $f$ in RNG Figure~13 belongs to small jobs on an empty fabric, so that a dedicated AI fabric ($f \to 1$) favors the RNG. Its registered rule finds a crossing in 19 of 126 cases, all with per-rack attachment. In all 19, both fabrics have $r \le 1$ at $f=1$, so the NICs set the completion time and the fabrics tie. Fifteen of the 19 use shuffled placement, which we added after a pilot run, so they are not independent evidence. NIC placement decides small jobs. With per-rack attachment a server's 8 NICs share one ToR's fabric links, while the tree spreads them over 8 leaves. With rail attachment and shuffled placement, the RNG is lighter at every $f$ in 17 of 18 cases.
 
-\paragraph{NIC placement, not topology, decides small jobs.} With per-rack attachment a server's 8 NICs share one ToR's 48 fabric links, while the rail fat tree spreads them over 8 leaves. With host-ordered placement and PXN, traffic inside a rail group stays on its leaves, so at $f=1$ the tree's $r$ is 0.00--0.03 and the per-rack RNG's 0.46--0.65. Rail attachment removes the effect. Under shuffled placement the rail-attached RNG is lighter at every $f$ in 17 of 18 design and collective cases, and the exception differs by 0.001.
+\paragraph{The paper's patterns miss these effects.} RNG Figure~13's clique, hub and matching patterns over active ToRs give the 1:1 tree $r = 1.000$ at every $f$ and the RNG 0.33--0.92 on the same fabrics. The patterns send every active NIC's traffic out of its leaf, while collectives keep much of it inside, so for ring all-reduce and the uniform all-to-all the patterns overstate the tree's $r$ by 0.50--1.00.
 
-\paragraph{Under ECMP, the RNG leaves 1:1 and the tree does not.} The RNG's ECMP $r$ is 1.6--6.2 times its LP value (median 2.8) and exceeds 1 at 134 of 1,038 points: 109 with per-rack and 25 with rail attachment. The tree's ECMP $r$ equals its LP $r$ and never exceeds 1, and H1 fails in all 126 cases.
+\subsection{Transport modes}\label{sec:transport}
 
-\paragraph{Filling the fabric.} When $1/f$ copies of a job fill all servers, 43 of the 110 points where the tree was lighter for a single job flip to the RNG: 25 of 29 under shuffled placement, 18 of 38 under random, and none of 43 under contiguous. H1's premise about empty fabrics holds only for scattered placements.
+To keep the sweep affordable we simulated 1,024 GPUs (Table~\ref{tab:designs}). In the \emph{sparse} pair the RNG uses 128 switches against the three-tier tree's 160, and its NIC-to-link ratio, density and permutation LP $r$ match a 4,096-GPU RNG. In the \emph{dense} pair the RNG has short paths and more switches. RNG NICs attach per rack and tree NICs by rail. The workloads are a 100~MB ring all-reduce, a 16~MB-per-GPU MoE all-to-all whose combine phase at a GPU starts once all dispatch traffic into it has been sent, and a long-lived permutation. Every workload has LP $r \le 1$ on both fabrics, so the LP predicts the NIC bound for both (Table~\ref{tab:transport}).
 
-\paragraph{The paper's patterns miss these effects.} On the same fabrics, clique, hubs and matchings give the 1:1 tree $r = 1.000$ at every $f$ and the RNG 0.33--0.92, predicting no crossing. The collectives load the tree less than the patterns do. Under shuffled placement the tree's $r$ is 0.50--0.68 lower for ring all-reduce and the uniform all-to-all, and under contiguous or random placement it is 0.74--1.00 lower. The shuffled ring and uniform all-to-all cross at $f$ = 0.24--0.43. Active-ToR patterns send every active NIC's traffic out of its leaf, while collectives keep much of it inside.
+\begin{table}[t]
+\caption{Completion time over the NIC bound, RNG / all-rail tree, seed means, 1,024 GPUs.}
+\label{tab:transport}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Mode & Sparse ring & Sparse a2a & Dense ring & Dense a2a \\
+\midrule
+Single path, 1 QP & 6.14 / 5.06 & 2.75 / 2.41 & 5.67 / 5.02 & 2.40 / 2.14 \\
+Single path, 16 QPs & 3.11 / 1.82 & 2.23 / 1.75 & 1.96 / 1.69 & 1.94 / 1.58 \\
+Flowlet & 3.10 / 2.93 & 1.54 / 1.58 & 3.04 / 2.95 & 1.37 / 1.33 \\
+Oblivious spray & 2.75 / 1.12 & 1.83 / 1.03 & 1.29 / 1.02 & 1.24 / 1.01 \\
+REPS & 2.12 / 1.12 & 1.61 / 1.02 & 1.28 / 1.03 & 1.08 / 1.01 \\
+\midrule
+ECMP even split & 2.92 / 1.00 & 1.76 / 1.00 & 1.56 / 1.00 & 1.41 / 1.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Single path hurts both fabrics alike.} With one QP per GPU pair, both fabrics take 2--6 times the NIC bound, and the RNG takes 1.12--1.21 times as long as the tree. In a ring each NIC has one connection, and the hash lands 5--6 connections on one link. Hypothesis H3 predicted that single-path hashing alone breaks the RNG's parity with the tree and that more QPs, flowlets or spray restore it. Its registered rule rejects H3, narrowly. The sparse ring's ratio of 1.21 has a seed range of 1.07--1.38 that straddles the 1.25 threshold.
+
+\paragraph{The RNG's own loss appears under multipath.} Under packet spray the tree reaches 1.01--1.12 times the NIC bound. The sparse RNG's oblivious spray stays near its ECMP even split, 2.75 against 2.92 on the ring and 1.83 against 1.76 on the all-to-all. REPS reaches 2.12 on the sparse ring, which closes 41\% of the distance from the even split to the LP bound. We infer that trimming makes oblivious spray partly load-adaptive, because a packet cut at a full queue still reaches the receiver as a header and the sender resends its data on another entropy. On the long-lived permutation, the sparse RNG reaches 8.3 times the NIC bound under oblivious spray, 4.1 under REPS and 1.70 with 16 QPs, against the tree's 1.13--1.16 under spray. Ring times sit within 1--2\% on average of the max-min fluid time on each run's paths, so routing decides the ring result.
+
+\subsection{Weighted splitting}\label{sec:weighted}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4-weighted.pdf}
+\caption{Completion time over the NIC bound on the 232-ToR RNG ($h=4$) and the all-rail tree (320 switches), 4,096 GPUs, log scale. Oracle weights come from the LP of the simulated matrix, agnostic weights from the LP of a uniform all-to-all, and hose weights from the topology alone. Bars are seed means with seed ranges. Diamonds mark the fluid $r$ of each mode's split and black dashes the max-min time on the run's paths. The permutation panel plots the inverse of the slowest pair's rate.}
+\label{fig:weighted}
+\end{figure*}
+
+What does a sparse RNG need to reach its LP capacity? We simulated, at full size, the 232-ToR sampled 1:1 RNG of \S\ref{sec:cost}: 4,096 GPUs on 64-port switches, rail attachment, $d=p=46$ and $h=4$. It uses 27.5\% fewer switches than the all-rail tree and 21\% more than the per-rail Clos. We simulated the tree but not the per-rail Clos. Both carry these collectives with equal LP and ECMP values at or below 1, so we infer that the tree's packet times stand for a Clos under spray.
+
+\paragraph{From LP solution to switch weights.} Spraypoint forwards by destination, so the LP's split can be written into its tables. A pair's spray weight on an arc of $s$ is its LP spray flow there over its total. A node's pointing weight toward a next hop is the LP flow of destination $t$ on that arc over the node's total. Each destination's flow is a single-sink flow on a directed acyclic graph, so splitting every node's through-traffic in proportion to its outgoing LP flows reproduces the LP's arc flows in topological order. A fluid check matched the LP within a relative $5 \times 10^{-16}$. In packet simulation, weighted spray over 32,768 entropies realized the LP's link loads within 0.96--1.09\% (L1) on the 32-ToR validation RNG and within 1.0--1.1\% at 4,096 GPUs. Weighting next hops is what WCMP does, and choosing weights from the demand is traffic engineering~\cite{wcmp2014,smore2018}. What we add is the exact mapping from the LP to Spraypoint's tables and a measurement of the gap without it.
+
+\paragraph{Four weight sources.} \emph{Oracle} weights come from the LP of the exact matrix being simulated. Each workload keeps one switch-level matrix in every phase, so one LP covers a run. \emph{Agnostic} weights come from one LP per graph for a uniform all-to-all among switches. Two switch-local weightings need only the topology and the source's NIC count. \emph{Shortest} sprays only to the source's neighbors nearest the destination, as RNG Appendix~B suggests for latency~\cite{rng2026}. \emph{Hose} fills the nearest neighbors first but caps each source link at $1/C_s$ of a pair's demand, where $C_s$ is the source's NIC capacity in links, so no matrix that the source's NICs can send overloads a source link. Only the spray can be weighted by distance here. With $n/2d^2 = 0.055$ there is one waypoint level, so every pointing next hop of a node is one hop closer to the destination.
+
+\begin{table}[t]
+\caption{Completion time over the NIC bound, 4,096 GPUs, seed means. The first row is the RNG's ECMP even-split bound. The LP bound is 1.00 everywhere.}
+\label{tab:weighted}
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Fabric, mode & Ring & All-to-all & Permutation \\
+\midrule
+RNG, ECMP even split & 1.58 & 1.49 & 2.76 \\
+RNG, oblivious spray & 1.95 & 1.75 & 7.27 \\
+RNG, REPS & 1.60 & 1.62 & 3.77 \\
+RNG, oracle weights & \textbf{1.14} & \textbf{1.01} & \textbf{1.40} \\
+RNG, agnostic weights & 4.84 & 2.62 & 51.4 \\
+RNG, shortest weights & 4.84 & 2.68 & 51.4 \\
+RNG, hose weights & 1.82 & 1.57 & 5.97 \\
+RNG, 16 QPs & 2.33 & 2.02 & 1.79 \\
+Tree, oblivious spray & 1.17 & 1.17 & 1.16 \\
+Tree, REPS & 1.16 & 1.10 & 1.15 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Oracle weights reach the tree's level on collectives.} The registered rule calls a workload ``weights needed'' when the oracle time is at most 1.15 and REPS at least 1.30. When the tree's better spray mode exceeds 1.10, as it did on all three workloads (1.157, 1.105 and 1.148), the rule reads RNG-to-tree ratios. On ring all-reduce and MoE all-to-all the oracle RNG takes 0.98 and 0.92 times as long as the tree, while REPS takes 1.38 and 1.47 times as long, so the verdict is ``weights needed'' (Table~\ref{tab:weighted}, Figure~\ref{fig:weighted}). The RNG's LP $r$ is 0.70 and 0.68, about 30\% headroom, while the tree's is 0.97--1.00. On raw times the verdict is the same, though the ring's oracle time of 1.14 has a seed range of 1.12--1.15 that touches the threshold.
+
+\paragraph{Even spray loses on path length.} Spray sends packets evenly to all 46 neighbors, including those far from the destination. Spray modes average 2.69--2.79 fabric hops and the oracle 1.77--1.84 on the collectives, and the extra hops raise ECMP $r$ to 2.1--2.8 times the LP value. REPS moves load off congested entropies, but its link loads still differ from the LP's by 22--52\% (L1).
+
+\paragraph{Switch-local weights do not close the gap.} Under a second registered rule, neither switch-local weighting reaches 1.15 on both collectives or beats REPS by 0.10 on both, so the verdict is no. Shortest weights behave like the agnostic ones, with the same hop counts and times, because the uniform all-to-all LP puts every small pair on its shortest paths. Hose weights cut fabric hops to 2.37--2.47 and the difference from the LP's link loads to 30--35\%, yet the ring takes 1.82, slower than REPS's 1.60. We infer the reason from the demand. Rail-aligned collectives put 1.27 links' worth of demand on a ring's switch pair on average and up to 5.0, and 20\% of those pairs are adjacent. Shortest weights pile an adjacent pair onto its one direct link. Hose weights keep each source link's share at or below 0.83, but uniform pointing adds 0.87 on top of 0.75 on the busiest link. Path length and balance must be set together, and the right balance depends on the matrix.
+
+\paragraph{The permutation is not solved.} On the long-lived permutation the oracle takes 1.40, against the tree's 1.15--1.16. Its max-min time on its own paths is 1.03, so the transport causes most of the rest. Pairs average 0.898 of line rate while the slowest gets 0.712.
+
+\paragraph{The verdict holds across $p$ and simulation settings.} The search chose $p = d$ for this design, because RNG Model~7.3 accepted no smaller $p$, and $p=d$ was the worst choice at RNG Figure~14's 8,192-server point (Appendix~\ref{app:repro}). At the smallest sampled 1:1 $p$, $p=4$, the verdict is unchanged: oracle weights give 0.99, 0.92 and 1.23 times the tree and REPS 1.33, 1.46 and 3.23. At this size $p$ changes how about 8 of 231 nodes point per destination. With seed 1 at 400~Gb/s, at half and double message size and at half and double queue size, oracle weights stay at 1.01--1.13 on the collectives, and both verdicts hold. The order of even spray and REPS does not. With half-size queues, oblivious spray on the ring falls from 1.99 to 1.58 and ties REPS, so the gap between the two depends on queue size and is not a property of the RNG.
