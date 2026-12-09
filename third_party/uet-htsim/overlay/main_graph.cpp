@@ -22,6 +22,8 @@
  *   -end_us X [1000]             simulated time to stop at
  *   -window_us A B [end/2 end]   throughput and link-byte window
  *   -q PKTS                      switch queue size [UEC: 1 BDP; RoCE/DCQCN: 8 BDP]
+ *   -q_bdp X                     switch queue size ceil(X * BDP) packets, for any transport; ECN
+ *                                and PFC thresholds stay where they are
  *   -no_ecn                      UEC: no ECN marking
  *   -pfc_pkts LOW HIGH [lossless input thresholds, default 0.5 and 1 BDP]
  *   -dcqcn_k PKTS [BDP/5]        DCQCN marking threshold
@@ -80,6 +82,7 @@ struct Options {
     double end_us = 1000;
     double window_us[2] = {-1, -1};
     int queue_pkts = 0;
+    double queue_bdp = 0;
     bool ecn = true;
     double pfc_pkts[2] = {0, 0};
     int dcqcn_k = 0;
@@ -116,6 +119,7 @@ Options parse(int argc, char** argv) {
         else if (a == "-end_us") { need(i, 1); o.end_us = atof(argv[++i]); }
         else if (a == "-window_us") { need(i, 2); o.window_us[0] = atof(argv[++i]); o.window_us[1] = atof(argv[++i]); }
         else if (a == "-q") { need(i, 1); o.queue_pkts = atoi(argv[++i]); }
+        else if (a == "-q_bdp") { need(i, 1); o.queue_bdp = atof(argv[++i]); }
         else if (a == "-no_ecn") { o.ecn = false; }
         else if (a == "-pfc_pkts") { need(i, 2); o.pfc_pkts[0] = atof(argv[++i]); o.pfc_pkts[1] = atof(argv[++i]); }
         else if (a == "-dcqcn_k") { need(i, 1); o.dcqcn_k = atoi(argv[++i]); }
@@ -140,6 +144,8 @@ Options parse(int argc, char** argv) {
     }
     if (!(0 <= o.window_us[0] && o.window_us[0] < o.window_us[1] && o.window_us[1] <= o.end_us))
         usage("-window_us needs 0 <= A < B <= end");
+    if (o.queue_pkts && o.queue_bdp > 0)
+        usage("-q and -q_bdp are exclusive");
     return o;
 }
 
@@ -218,6 +224,8 @@ int main(int argc, char** argv) {
     simtime_picosec rtt = 2 * (wires * hop_latency + (spec.max_switch_hops + 1) * switch_latency)
         + timeFromSec((double)(o.mtu + 64) * 8 * wires / linkspeed);
     uint32_t bdp_pkt = (uint32_t)ceil(timeAsSec(rtt) * linkspeed / 8 / o.mtu);
+    if (o.queue_bdp > 0)
+        o.queue_pkts = (int)ceil(o.queue_bdp * bdp_pkt);
 
     GraphQueues queues{};
     queues.trim_size = 64;
