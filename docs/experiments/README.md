@@ -33,7 +33,7 @@
 | `p3u7-p-scan-216` | Phase 3 P3-U7 | 5절 "가장 작은 1:1 RNG"의 탐색 최적성(리뷰 M3) | - | ToR 216 | - | [p3u7-p-scan-216.md](p3u7-p-scan-216.md) |
 | `p3u7-p-scan-224-h8` | Phase 3 P3-U7 | 5절 탐색 최적성(리뷰 M3)의 민감도 | - | ToR 224 | - | [p3u7-p-scan-224-h8.md](p3u7-p-scan-224-h8.md) |
 | `p3u7-p-scan-224` | Phase 3 P3-U7 | 5절 "가장 작은 1:1 RNG"의 탐색 최적성(리뷰 M3) | - | ToR 224 | - | [p3u7-p-scan-224.md](p3u7-p-scan-224.md) |
-| `p3u7-rail-clos` | Phase 3 P3-U7 | 5절과 8절의 스위치 비용 비교(리뷰 M2) | - | - | - | [p3u7-rail-clos.md](p3u7-rail-clos.md) |
+| `p3u7-rail-clos` | Phase 3 P3-U7 | 5절과 8절의 스위치 비용 비교(리뷰 M2) | - | - | 2분 35초 | [p3u7-rail-clos.md](p3u7-rail-clos.md) |
 | `u0-empty` | Phase 1 U0 | 없음 | - | - | - | [u0-empty.md](u0-empty.md) |
 | `u1-topology` | Phase 1 U1 | 없음 | random regular | ToR 64–1000 | 3.4초 | [u1-topology.md](u1-topology.md) |
 | `u2-path-length` | Phase 1 U2 | Figure 7 | random regular, configuration model | ToR 128–1000 | 4분 41초 | [u2-path-length.md](u2-path-length.md) |
