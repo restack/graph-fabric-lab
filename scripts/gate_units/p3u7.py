@@ -6,6 +6,7 @@ Criteria were fixed in .audit/p3u7.tsv (commit 1964cdd) before any run. Run firs
     uv run rnglab run experiments/p3u7-permutations-232.yaml # C2, about 20 minutes
     uv run rnglab run experiments/p3u7-permutations-464.yaml # C2 if the budget allows
     uv run rnglab run experiments/p3u7-permutations-1016.yaml
+    uv run rnglab run experiments/p3u7-lp-quality.yaml       # C5, about 15 minutes
     uv run rnglab run experiments/p3u7-p-scan-224.yaml       # C4
     uv run rnglab run experiments/p3u7-p-scan-216.yaml       # C4
     uv run rnglab run experiments/p3u7-p-scan-224-h8.yaml    # C4 sensitivity
@@ -17,6 +18,8 @@ C2 permutations: per design and p, whether 1:1 survives the held-out and adversa
   goes below its matrix's counting bound (that row belongs to C3's numeric check).
 C3 bound: every P3-U1 answer meets n >= 3G/P and n d >= 2G where a non-adjacent within-class permutation
   exists, and n >= 3G/(P + 1) everywhere; the counting adversary's r per design and the scans are notes.
+C4 search optimality: no p makes the 224- or 216-ToR candidate 1:1 at h = 4; h = 8 at 224 is a note.
+C5 LP quality: residuals, r_split against r_feasible, the certified interval and IPX agreement.
 """
 
 import json
@@ -32,6 +35,8 @@ def check(gate, newest_result, notes) -> None:
     _c1(gate, newest_result, notes)
     _c2(gate, newest_result, notes)
     _c3(gate, newest_result, notes)
+    _c4(gate, newest_result, notes)
+    _c5(gate, newest_result, notes)
 
 
 def _c1(gate, newest_result, notes) -> None:
@@ -132,3 +137,56 @@ def _c3(gate, newest_result, notes) -> None:
         notes.append(f"{UNIT} C3 scan {scan['gpus']:,} GPUs x {scan['ports']} ports {scan['placement']}: smallest n with "
                      f"counting r <= 1 on every seed {scan['smallest_n_counting_ok']} ("
                      + ", ".join(f"n {p['n']}: {p['r_count_max']:.4f}" for p in pts) + ")")
+
+
+def _c4(gate, newest_result, notes) -> None:
+    for tors in (224, 216):
+        record = newest_result(f"p3u7-p-scan-{tors}")
+        if record is None:
+            gate(UNIT, f"C4 {tors}-ToR p scan", False, "no result.json", f"run experiments/p3u7-p-scan-{tors}.yaml")
+            continue
+        by_p = record["result"]["by_p"]
+        best = min(by_p, key=lambda row: row["worst"])
+        gate(UNIT, f"C4 {tors}-ToR candidate is not 1:1 at any p (h = 4)",
+             record["result"]["smallest_one_to_one"] is None and len(by_p) == 45,
+             f"{len(by_p)} p values; best worst LP r {best['worst']:.4f} at p {best['p']}", "no p <= 1 + 1e-4")
+    record = newest_result("p3u7-p-scan-224-h8")
+    if record is not None:
+        notes.append(f"{UNIT} C4 sensitivity h = 8 at 224 ToRs: " + ", ".join(
+            f"p {row['p']} worst {row['worst']:.4f}" for row in record["result"]["by_p"])
+            + f"; smallest 1:1 p {record['result']['smallest_one_to_one']}")
+
+
+def _c5(gate, newest_result, notes) -> None:
+    record = newest_result("p3u7-lp-quality")
+    if record is None:
+        gate(UNIT, "C5 LP quality", False, "no result.json", "run experiments/p3u7-lp-quality.yaml")
+        return
+    records = record["result"]["records"]
+    pdlp = [r for r in records if r["solver"] == "pdlp"]
+    ipx = {(r["p"], r["seed"], r["matrix"]): r for r in records if r["solver"] == "ipx" and r["status"] == "Optimal"}
+    stored = {(r["seed"], r["matrix"]): r["r_feasible"] for r in json.loads(P3U1_RUN.read_text())["result"]["lp_records"]
+              if (r["n"], r["d"], r["p"], r["h"]) == (232, 46, 46, 4)}
+    same = [r["r_feasible"] == stored[r["seed"], r["matrix"]] for r in pdlp if r["p"] == 46]
+    gate(UNIT, "C5 PDLP re-solve equals P3-U1's stored LPs", len(same) == 6 and all(same),
+         f"{sum(same)} of {len(same)} equal", "6 of 6")
+    cons = max(r["conservation_residual"] for r in pdlp)
+    cap = max(r["capacity_violation"] for r in pdlp)
+    gate(UNIT, "C5 PDLP conservation residual and capacity violation <= 1e-4", cons <= 1e-4 and cap <= 1e-4 and all(
+        r["status"] == "Optimal" for r in pdlp), f"conservation {cons:.1e} of a pair demand, capacity +{cap:.1e} over "
+                                                  f"{len(pdlp)} LPs", "both <= 1e-4")
+    split = max(abs(r["r_split"] / r["r_feasible"] - 1) for r in pdlp)
+    gate(UNIT, "C5 r_split within 1e-4 of r_feasible", split <= 1e-4, f"max |r_split / r_feasible - 1| {split:.1e}",
+         "<= 1e-4")
+    width = max(r["width"] for r in pdlp)
+    gate(UNIT, "C5 certified interval [r_lb, r_split] no wider than 1e-3", width <= 1e-3,
+         f"PDLP widest {width:.1e}; IPX widest {max((r['width'] for r in ipx.values()), default=float('nan')):.1e}",
+         "<= 1e-3")
+    agree = [abs(r["r"] / ipx[r["p"], r["seed"], r["matrix"]]["r"] - 1) for r in pdlp if (r["p"], r["seed"], r["matrix"])
+             in ipx]
+    gate(UNIT, "C5 IPX agrees with PDLP within 1e-4", bool(agree) and max(agree) <= 1e-4,
+         f"{len(agree)} of {len(pdlp)} LPs finished in IPX; max relative difference "
+         f"{max(agree, default=float('nan')):.1e}", "<= 1e-4 on every finished LP")
+    worst = max(pdlp, key=lambda r: r["r_split"])
+    notes.append(f"{UNIT} C5 worst certified 232-ToR LP: p {worst['p']} seed {worst['seed']} matrix {worst['matrix']} "
+                 f"r in [{worst['r_lb']:.6f}, {worst['r_split']:.6f}] (PDLP r_feasible {worst['r_feasible']:.6f})")
