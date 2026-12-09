@@ -6,7 +6,7 @@
 experiment: p3u7-permutations-464
 kind: permutation_audit
 seeds: [1, 2, 3]
-workers: 6
+workers: 5
 pass_tolerance: 1.0e-4
 lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1, time_limit: 3600}
 design: {gpus: 16384, ports: 128, placement: rail, tors: 464, h: 4}

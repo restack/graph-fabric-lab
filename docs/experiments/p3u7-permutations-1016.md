@@ -20,7 +20,7 @@
 | `experiment` | `p3u7-permutations-1016` |
 | `kind` | `permutation_audit` |
 | `seeds` | `[1, 2, 3]` |
-| `workers` | `6` |
+| `workers` | `5` |
 | `pass_tolerance` | `0.0001` |
 | `lp.solver` | `pdlp` |
 | `lp.tolerance` | `1e-05` |
