@@ -1,0 +1,49 @@
+2026-12-09 11:49:59,612 INFO experiment p3u7-p-scan-216 kind p_scan seeds [1, 2, 3]
+2026-12-09 11:49:59,613 INFO git commit 8b6e59e6f836d1c3cc11cd7309dcfb557f69161a
+2026-12-09 11:59:39,290 INFO p=1 h=4: LP r worst 1.16771 mean 1.16307 (not 1:1), ECMP r worst 3.193
+2026-12-09 11:59:39,290 INFO p=2 h=4: LP r worst 1.12371 mean 1.11975 (not 1:1), ECMP r worst 2.797
+2026-12-09 11:59:39,290 INFO p=3 h=4: LP r worst 1.09395 mean 1.09006 (not 1:1), ECMP r worst 3.457
+2026-12-09 11:59:39,290 INFO p=4 h=4: LP r worst 1.07887 mean 1.07542 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,290 INFO p=5 h=4: LP r worst 1.07746 mean 1.07425 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,290 INFO p=6 h=4: LP r worst 1.07734 mean 1.07408 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=7 h=4: LP r worst 1.07733 mean 1.07407 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=8 h=4: LP r worst 1.07733 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=9 h=4: LP r worst 1.07733 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=10 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=11 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=12 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=13 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=14 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=15 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=16 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=17 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=18 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=19 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=20 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=21 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=22 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=23 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=24 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=25 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=26 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=27 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=28 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=29 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=30 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=31 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=32 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=33 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=34 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=35 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=36 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=37 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=38 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=39 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=40 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=41 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=42 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=43 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=44 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO p=45 h=4: LP r worst 1.07734 mean 1.07405 (not 1:1), ECMP r worst 3.694
+2026-12-09 11:59:39,291 INFO smallest 1:1 p: None
+2026-12-09 11:59:39,292 INFO done in 578.4 s

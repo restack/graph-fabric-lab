@@ -3,22 +3,34 @@
 Criteria were fixed in .audit/p3u7.tsv (commit 1964cdd) before any run. Run first:
     uv run rnglab run experiments/p3u7-rail-clos.yaml        # C1, minutes
     uv run rnglab run experiments/p3u7-capacity-bound.yaml   # C3, a minute
+    uv run rnglab run experiments/p3u7-permutations-232.yaml # C2, about 20 minutes
+    uv run rnglab run experiments/p3u7-permutations-464.yaml # C2 if the budget allows
+    uv run rnglab run experiments/p3u7-permutations-1016.yaml
     uv run rnglab run experiments/p3u7-p-scan-224.yaml       # C4
     uv run rnglab run experiments/p3u7-p-scan-216.yaml       # C4
     uv run rnglab run experiments/p3u7-p-scan-224-h8.yaml    # C4 sensitivity
 
 C1 per-rail Clos: closed-form counts, no inter-plane link, every port used, r = 1 on rail-aligned traffic,
   no cross-rail path, and the three-way table against P3-U0's tree and P3-U1's smallest 1:1 RNG.
+C2 permutations: per design and p, whether 1:1 survives the held-out and adversarial matrices and the pair
+  cuts, the worst r per kind, and two sanity rows: the search matrices reproduce P3-U1's stored LPs, and no LP
+  goes below its matrix's counting bound (that row belongs to C3's numeric check).
 C3 bound: every P3-U1 answer meets n >= 3G/P and n d >= 2G where a non-adjacent within-class permutation
   exists, and n >= 3G/(P + 1) everywhere; the counting adversary's r per design and the scans are notes.
 """
 
+import json
+from pathlib import Path
+
 UNIT = "P3-U7"
+REPO = Path(__file__).resolve().parents[2]
+P3U1_RUN = REPO / "results/p3u1-ai-search/20261208T043159Z-55b1f9e/result.json"
 TOL = 1e-6
 
 
 def check(gate, newest_result, notes) -> None:
     _c1(gate, newest_result, notes)
+    _c2(gate, newest_result, notes)
     _c3(gate, newest_result, notes)
 
 
@@ -61,6 +73,40 @@ def _c1(gate, newest_result, notes) -> None:
                      f"switches / {s['rail_fat_tree']['links']} links, per-rail Clos {s['per_rail_clos']['switches']} / "
                      f"{s['per_rail_clos']['links']}, smallest 1:1 RNG {rng['switches']} / {rng['links']}; Clos/RNG "
                      f"switches {s['ratios']['clos_over_rng_switches']:.3f}")
+
+
+def _c2(gate, newest_result, notes) -> None:
+    stored = {(r["n"], r["d"], r["p"], r["h"], r["seed"], r["matrix"]): r["r_feasible"]
+              for r in json.loads(P3U1_RUN.read_text())["result"]["lp_records"]}
+    for tors in (232, 464, 1016):
+        record = newest_result(f"p3u7-permutations-{tors}")
+        if record is None:
+            gate(UNIT, f"C2 {tors}-ToR permutations", tors != 232, "not run",
+                 "run experiments/p3u7-permutations-232.yaml" if tors == 232 else "optional (budget)")
+            continue
+        out = record["result"]
+        records = out["records"]
+        for row in out["by_p"]:
+            k = row["kinds"]
+            cut = out["min_cut"].get(str(row["p"]))
+            gate(UNIT, f"C2 {tors}-ToR p={row['p']}: 1:1 survives held-out and adversarial matrices", row["survives"],
+                 "; ".join(f"{kind} {v['lps']} worst {v['r_feasible_max']:.4f}" for kind, v in k.items())
+                 + (f"; pair cuts below c {cut['within_class_below_demand']}, worst c/cut "
+                    f"{cut['worst_within_ratio']:.3f}" if cut else ""),
+                 "every 1:1 kind r_feasible <= 1 + 1e-4 and no pair cut below c")
+        search = [r for r in records if r["kind"] == "search"]
+        same = [r["r_feasible"] == stored.get((r["n"], r["d"], r["p"], r["h"], r["seed"], r["index"])) for r in search
+                if (r["n"], r["d"], r["p"], r["h"], r["seed"], r["index"]) in stored]
+        if search:
+            gate(UNIT, f"C2 {tors}-ToR search matrices reproduce P3-U1's LPs", len(same) >= 6 and all(same),
+                 f"{sum(same)} of {len(same)} stored LPs equal", "all equal, at least 6")
+        below = [r for r in records if r["r_split"] < r["r_count"] * (1 - 1e-9) or r["r_feasible"] < r["r_count"]
+                 * (1 - 1e-4)]
+        gate(UNIT, f"C3 {tors}-ToR LPs never beat the counting bound", not below and all(
+            r["status"] == "Optimal" for r in records),
+             f"{len(below)} of {len(records)} below; smallest r_split / r_count "
+             f"{min(r['r_split'] / r['r_count'] for r in records):.4f}; statuses "
+             f"{sorted({r['status'] for r in records})}", "0 below, all Optimal")
 
 
 def _c3(gate, newest_result, notes) -> None:
