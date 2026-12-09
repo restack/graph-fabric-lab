@@ -30,9 +30,10 @@
 | `p3u6-figure` | Phase 3 P3-U6 | 없음 | - | - | 0.2초 | [p3u6-figure.md](p3u6-figure.md) |
 | `p3u6-p-scan` | Phase 3 P3-U6 | 없음 | - | ToR 232 | 5분 11초 | [p3u6-p-scan.md](p3u6-p-scan.md) |
 | `p3u6-weighted` | Phase 3 P3-U6 | 없음 | - | ToR 232 | 1시간 2분 | [p3u6-weighted.md](p3u6-weighted.md) |
+| `p3u7-capacity-bound` | Phase 3 P3-U7 | 5절의 스위치 수 하한(리뷰 5절)과 1:1 판정(리뷰 M1) | - | ToR 232–1024 | - | [p3u7-capacity-bound.md](p3u7-capacity-bound.md) |
 | `p3u7-p-scan-216` | Phase 3 P3-U7 | 5절 "가장 작은 1:1 RNG"의 탐색 최적성(리뷰 M3) | - | ToR 216 | - | [p3u7-p-scan-216.md](p3u7-p-scan-216.md) |
 | `p3u7-p-scan-224-h8` | Phase 3 P3-U7 | 5절 탐색 최적성(리뷰 M3)의 민감도 | - | ToR 224 | - | [p3u7-p-scan-224-h8.md](p3u7-p-scan-224-h8.md) |
-| `p3u7-p-scan-224` | Phase 3 P3-U7 | 5절 "가장 작은 1:1 RNG"의 탐색 최적성(리뷰 M3) | - | ToR 224 | - | [p3u7-p-scan-224.md](p3u7-p-scan-224.md) |
+| `p3u7-p-scan-224` | Phase 3 P3-U7 | 5절 "가장 작은 1:1 RNG"의 탐색 최적성(리뷰 M3) | - | ToR 224 | 11분 34초 | [p3u7-p-scan-224.md](p3u7-p-scan-224.md) |
 | `p3u7-rail-clos` | Phase 3 P3-U7 | 5절과 8절의 스위치 비용 비교(리뷰 M2) | - | - | 2분 35초 | [p3u7-rail-clos.md](p3u7-rail-clos.md) |
 | `u0-empty` | Phase 1 U0 | 없음 | - | - | - | [u0-empty.md](u0-empty.md) |
 | `u1-topology` | Phase 1 U1 | 없음 | random regular | ToR 64–1000 | 3.4초 | [u1-topology.md](u1-topology.md) |

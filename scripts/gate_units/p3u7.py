@@ -2,12 +2,15 @@
 
 Criteria were fixed in .audit/p3u7.tsv (commit 1964cdd) before any run. Run first:
     uv run rnglab run experiments/p3u7-rail-clos.yaml        # C1, minutes
+    uv run rnglab run experiments/p3u7-capacity-bound.yaml   # C3, a minute
     uv run rnglab run experiments/p3u7-p-scan-224.yaml       # C4
     uv run rnglab run experiments/p3u7-p-scan-216.yaml       # C4
     uv run rnglab run experiments/p3u7-p-scan-224-h8.yaml    # C4 sensitivity
 
 C1 per-rail Clos: closed-form counts, no inter-plane link, every port used, r = 1 on rail-aligned traffic,
   no cross-rail path, and the three-way table against P3-U0's tree and P3-U1's smallest 1:1 RNG.
+C3 bound: every P3-U1 answer meets n >= 3G/P and n d >= 2G where a non-adjacent within-class permutation
+  exists, and n >= 3G/(P + 1) everywhere; the counting adversary's r per design and the scans are notes.
 """
 
 UNIT = "P3-U7"
@@ -16,6 +19,7 @@ TOL = 1e-6
 
 def check(gate, newest_result, notes) -> None:
     _c1(gate, newest_result, notes)
+    _c3(gate, newest_result, notes)
 
 
 def _c1(gate, newest_result, notes) -> None:
@@ -57,3 +61,28 @@ def _c1(gate, newest_result, notes) -> None:
                      f"switches / {s['rail_fat_tree']['links']} links, per-rail Clos {s['per_rail_clos']['switches']} / "
                      f"{s['per_rail_clos']['links']}, smallest 1:1 RNG {rng['switches']} / {rng['links']}; Clos/RNG "
                      f"switches {s['ratios']['clos_over_rng_switches']:.3f}")
+
+
+def _c3(gate, newest_result, notes) -> None:
+    record = newest_result("p3u7-capacity-bound")
+    if record is None:
+        gate(UNIT, "C3 bound", False, "no result.json", "run experiments/p3u7-capacity-bound.yaml")
+        return
+    rows = record["result"]["designs"]
+    applies = [r for r in rows if r["bound_applies"]]
+    held = [r["n_ge_3g_over_p"] and r["nd_ge_2g"] for r in applies]
+    weak = [r["n"] >= r["bound_3g_over_p1"] for r in rows]
+    gate(UNIT, "C3 every P3-U1 answer meets the bound", len(rows) == 30 and all(held) and all(weak),
+         f"{len(applies)} of {len(rows)} answers have a non-adjacent within-class permutation on every seed and all "
+         f"meet n >= 3G/P and nd >= 2G ({sum(held)}); n >= 3G/(P + 1) at {sum(weak)} of {len(rows)}; smallest "
+         f"n / (3G/P) {min(r['n'] / r['bound_3g_over_p'] for r in rows):.3f}",
+         "30 answers, no violation")
+    over = [r for r in rows if r["r_count_max"] > 1]
+    notes.append(f"{UNIT} C3 counting adversary forces r > 1 under any routing at {len(over)} of {len(rows)} P3-U1 "
+                 f"answers: " + ", ".join(f"{r['case']} n {r['n']} r >= "
+                                          f"{min(g['r_count'] for g in r['graphs']):.4f}" for r in over))
+    for scan in record["result"]["scans"]:
+        pts = [p for p in scan["points"] if "r_count_max" in p]
+        notes.append(f"{UNIT} C3 scan {scan['gpus']:,} GPUs x {scan['ports']} ports {scan['placement']}: smallest n with "
+                     f"counting r <= 1 on every seed {scan['smallest_n_counting_ok']} ("
+                     + ", ".join(f"n {p['n']}: {p['r_count_max']:.4f}" for p in pts) + ")")
