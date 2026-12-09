@@ -1,0 +1,58 @@
+# Publishes slides/ to GitHub Pages at https://restack.github.io/graph-fabric-lab/slides/.
+#
+# The deck is static HTML, so there is no build: the workflow copies slides/ into
+# a site folder, adds a root page that forwards to it, and hands the folder to
+# Pages as an artifact. No gh-pages branch is kept.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "slides/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}slides/
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Assemble the site
+        run: |
+          mkdir -p _site
+          cp -r slides _site/slides
+          cat > _site/index.html <<'HTML'
+          <!doctype html>
+          <html lang="en">
+          <meta charset="utf-8">
+          <title>graph-fabric-lab</title>
+          <meta http-equiv="refresh" content="0; url=slides/">
+          <link rel="canonical" href="slides/">
+          <p><a href="slides/">Slides</a> · <a href="https://github.com/restack/graph-fabric-lab">Repository</a></p>
+          </html>
+          HTML
+          # .nojekyll stops Pages from running the site through Jekyll.
+          touch _site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

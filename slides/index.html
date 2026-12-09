@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Path Diversity to Usable Capacity</title>
+<meta name="description" content="A one-hour talk on evaluating random-graph datacenter fabrics (AWS RNG) for AI training, by Yeongpil Yoon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- 1. Cover -->
+<section data-background-gradient="radial-gradient(18% 26% at 14% 58%, rgba(133,149,250,0.30), transparent 100%), radial-gradient(55% 85% at 10% 60%, rgba(72,92,249,0.38), transparent 72%), radial-gradient(22% 30% at 94% 104%, rgba(133,149,250,0.34), transparent 100%), radial-gradient(48% 70% at 96% 100%, rgba(72,92,249,0.30), transparent 72%), #0c0d12">
+<div class="frame">
+  <div class="wordmark">Graph Fabric <span class="w">Lab</span><span class="dot"></span></div>
+  <div class="body mid">
+    <h1>From Path Diversity<br>to Usable Capacity</h1>
+    <p class="lead" style="margin-top:36px">Evaluating random-graph datacenter fabrics for AI training</p>
+  </div>
+  <div class="row" style="justify-content:space-between;align-items:flex-end">
+    <div>
+      <p style="font-size:32px;color:var(--text-strong)">Yeongpil Yoon</p>
+      <p class="muted" style="font-size:26px">Independent Researcher</p>
+    </div>
+    <p class="mono muted" style="font-size:24px">[Event] · 2026</p>
+  </div>
+</div>
+<aside class="notes">
+Hello, and thank you for coming. This talk is about a question I could not stop asking after AWS published RNG, its flat random-graph datacenter fabric: can a fabric like that carry AI training traffic as well as the Clos fabrics AI clusters use today?
+
+I rebuilt RNG from public material, reproduced its published evaluation, and then tested it on synthetic training collectives with linear programs and packet simulation. Everything is open: code, configurations, results and the decision logs are at github.com/restack/graph-fabric-lab.
+
+The talk runs about 55 minutes, with questions at the end.
+</aside>
+</section>
+
+<!-- 2. The question -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>The question</p>
+  <h2>Does more path diversity mean more usable capacity?</h2>
+  <p class="lead">RNG gives every pair of switches many paths. We ask whether that diversity becomes bandwidth that AI training collectives can actually use.</p>
+  <div class="body mid">
+    <div class="grid3">
+      <div class="card"><p class="label">Compared with</p><p>The Clos fabrics AI clusters use today: an all-rail tree and a separate Clos per rail.</p></div>
+      <div class="card"><p class="label">Measured by</p><p>LP capacity (oversubscription <span class="mono">r</span>) and collective completion time in packet simulation.</p></div>
+      <div class="card"><p class="label">Built from</p><p>Public material only: the RNG paper, its appendices and the talk. No hardware was measured.</p></div>
+    </div>
+  </div>
+</div>
+<aside class="notes">
+The question in one line: does path diversity turn into usable capacity?
+
+A random graph gives each pair of switches many paths. Papers on expanders have argued for more than a decade that this makes them efficient. But a path only helps if the routing actually puts traffic on it in the right amounts.
+
+So we compare RNG with the two Clos designs AI clusters use today, measure capacity with linear programs and completion time with packet simulation, and we do it from public material only. There is no hardware in this study, and I will be explicit about that limit throughout.
+</aside>
+</section>
+
+<!-- 3. Answer up front -->
+<section data-background-color="#101218">
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>The answer up front</p>
+  <h2>Path diversity by itself is not usable capacity</h2>
+  <div class="body mid">
+    <div class="grid3">
+      <div class="card fragment fade-up">
+        <p class="label">Routing</p>
+        <p class="num mid">1.95 → 1.14</p>
+        <p class="cap">ring all-reduce, 4,096 GPUs, × NIC bound</p>
+        <p style="margin-top:22px">A Clos delivers its capacity with an even split. The RNG reaches it only with weights computed from the job’s own traffic matrix.</p>
+      </div>
+      <div class="card fragment fade-up">
+        <p class="label">Cost</p>
+        <p class="num mid">4P²</p>
+        <p class="cap">GPUs, 8 rails, P-port switches</p>
+        <p style="margin-top:22px">Up to that size a separate Clos per rail is the cheapest design we tested. Above it, per-rail RNGs use 15–30% fewer switches, under LP splitting only.</p>
+      </div>
+      <div class="card fragment fade-up">
+        <p class="label">Failures</p>
+        <p class="num mid">1.44–2.82</p>
+        <p class="cap">even-spray RNG, intact, × NIC bound</p>
+        <p style="margin-top:22px">Failure tolerance does not reverse these results. Even spray degrades less only because it starts slow.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<aside class="notes">
+Here is the answer before the evidence, so you know where we are going.
+
+Routing: on a Clos, an even split across paths already delivers the capacity. On the RNG, even spraying ring all-reduce takes 1.95 times the NIC bound, and it drops to 1.14 only when we weight paths with the job's own traffic matrix.
+
+Cost: with eight rails and P-port switches, a separate Clos per rail is the cheapest design we tested up to 4P squared GPUs. Above that, RNGs built one per rail save 15 to 30 percent of switches, but that saving assumes LP-quality splitting on sampled permutations.
+
+Failures: they do not change the picture. The even-spray RNG degrades less, but from a starting point that is already 1.44 to 2.82 times the NIC bound.
+</aside>
+</section>
+
+<!-- 4. Agenda -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>Outline</p>
+  <h2>Six parts</h2>
+  <div class="body">
+    <table class="data" style="font-size:32px">
+      <tr><th style="width:110px">Part</th><th>Topic</th><th>What it answers</th><th class="n">Min</th></tr>
+      <tr><td class="mono lime">01</td><td>Background</td><td class="text-2">AI fabrics today, RNG and Spraypoint, the split question</td><td class="n">8</td></tr>
+      <tr><td class="mono lime">02</td><td>Method</td><td class="text-2">rnglab, reproduction, pre-registered rules</td><td class="n">8</td></tr>
+      <tr><td class="mono lime">03</td><td>Cost</td><td class="text-2">How many switches a 1:1 fabric needs</td><td class="n">10</td></tr>
+      <tr><td class="mono lime">04</td><td>Usable capacity</td><td class="text-2">How much of the LP’s capacity routing and transport use</td><td class="n">14</td></tr>
+      <tr><td class="mono lime">05</td><td>Failures</td><td class="text-2">Whether failure tolerance favors the RNG</td><td class="n">7</td></tr>
+      <tr><td class="mono lime">06</td><td>Design map and limits</td><td class="text-2">When each fabric fits, and what we did not show</td><td class="n">8</td></tr>
+    </table>
+  </div>
+</div>
+<aside class="notes">
+Six parts. Background first, so everyone shares the vocabulary: rails, RNG, Spraypoint, and what "split" means. Then the method and the reproduction, which is what lets me trust the later numbers. Then the three results: cost, usable capacity, and failures. Usable capacity is the core of the talk and gets the most time. I finish with a design map and the limits of the study.
+</aside>
+</section>
+
+<!-- 5. Part 01 divider -->
+<section class="divider" data-background-gradient="radial-gradient(55% 85% at 10% 60%, rgba(72,92,249,0.30), transparent 72%), radial-gradient(48% 70% at 96% 100%, rgba(72,92,249,0.22), transparent 72%), #0c0d12">
+<div class="frame center">
+  <p class="part">01</p>
+  <h2>Background</h2>
+  <p class="lead">AI training fabrics today, RNG and Spraypoint, and the question of how traffic splits across paths.</p>
+</div>
+<aside class="notes">Part one: background.</aside>
+</section>
+
+<!-- 6. Rail-optimized fabrics -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>01 · Background</p>
+  <h2>AI training fabrics are split into rails</h2>
+  <div class="split wide-l" style="grid-template-columns:1fr 860px">
+    <ul style="font-size:30px">
+      <li>NIC <span class="mono">i</span> of each 8-GPU server attaches to rail switch <span class="mono">i</span>.</li>
+      <li>NCCL’s PXN moves cross-rail traffic over NVLink first, so collectives stay within rails.</li>
+      <li><b>All-rail tree</b>: one tree over every rail. Two tiers up to <span class="mono">P²/2</span> GPUs.</li>
+      <li><b>Per-rail Clos</b>: one leaf–spine plane per rail, no links between planes. Two tiers up to <span class="mono">4P²</span> GPUs.</li>
+    </ul>
+    <div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 660" width="860" height="660" role="img" aria-label="All-rail tree joins leaves of every rail to shared spines; per-rail Clos gives each rail its own plane with no links between planes"><text x="0" y="26" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#9fa6b8" letter-spacing="2">ALL-RAIL TREE</text><line x1="58" y1="236" x2="220" y2="108" stroke="#626a80" stroke-width="1.2"/><line x1="58" y1="236" x2="450" y2="108" stroke="#626a80" stroke-width="1.2"/><line x1="58" y1="236" x2="680" y2="108" stroke="#626a80" stroke-width="1.2"/><line x1="164" y1="236" x2="220" y2="108" stroke="#626a80" stroke-width="1.2"/><line x1="164" y1="236" x2="450" y2="108" stroke="#626a80" stroke-width="1.2"/><line x1="164" y1="236" x2="680" y2="108" stroke="#626a80" stroke-width="1.2"/><line x1="270" y1="236" x2="220" y2="108" stroke="#626a80" stroke-width="1.2"/><line x1="270" y1="236" x2="450" y2="108" stroke="#626a80" stroke-width="1.2"/><line x1="270" y1="236" x2="680" y2="108" stroke="#626a80" stroke-width="1.2"/><line x1="376" y1="236" x2="220" y2="108" stroke="#626a80" stroke-width="1.2"/><line x1="376" y1="236" x2="450" y2="108" stroke="#626a80" stroke-width="1.2"/><line x1="376" y1="236" x2="680" y2="108" stroke="#626a80" stroke-width="1.2"/><line x1="482" y1="236" x2="220" y2="108" stroke="#626a80" stroke-width="1.2"/><line x1="482" y1="236" x2="450" y2="108" stroke="#626a80" stroke-width="1.2"/><line x1="482" y1="236" x2="680" y2="108" stroke="#626a80" stroke-width="1.2"/><line x1="588" y1="236" x2="220" y2="108" stroke="#626a80" stroke-width="1.2"/><line x1="588" y1="236" x2="450" y2="108" stroke="#626a80" stroke-width="1.2"/><line x1="588" y1="236" x2="680" y2="108" stroke="#626a80" stroke-width="1.2"/><line x1="694" y1="236" x2="220" y2="108" stroke="#626a80" stroke-width="1.2"/><line x1="694" y1="236" x2="450" y2="108" stroke="#626a80" stroke-width="1.2"/><line x1="694" y1="236" x2="680" y2="108" stroke="#626a80" stroke-width="1.2"/><line x1="800" y1="236" x2="220" y2="108" stroke="#626a80" stroke-width="1.2"/><line x1="800" y1="236" x2="450" y2="108" stroke="#626a80" stroke-width="1.2"/><line x1="800" y1="236" x2="680" y2="108" stroke="#626a80" stroke-width="1.2"/><rect x="150" y="56" width="140" height="52" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="220.0" y="89.7" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#e6e8ef" text-anchor="middle">spine</text><rect x="380" y="56" width="140" height="52" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="450.0" y="89.7" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#e6e8ef" text-anchor="middle">spine</text><rect x="610" y="56" width="140" height="52" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="680.0" y="89.7" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#e6e8ef" text-anchor="middle">spine</text><rect x="14" y="236" width="88" height="52" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="58.0" y="269.7" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#e6e8ef" text-anchor="middle">r0</text><rect x="120" y="236" width="88" height="52" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="164.0" y="269.7" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#e6e8ef" text-anchor="middle">r1</text><rect x="226" y="236" width="88" height="52" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="270.0" y="269.7" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#e6e8ef" text-anchor="middle">r2</text><rect x="332" y="236" width="88" height="52" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="376.0" y="269.7" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#e6e8ef" text-anchor="middle">r3</text><rect x="438" y="236" width="88" height="52" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="482.0" y="269.7" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#e6e8ef" text-anchor="middle">r0</text><rect x="544" y="236" width="88" height="52" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="588.0" y="269.7" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#e6e8ef" text-anchor="middle">r1</text><rect x="650" y="236" width="88" height="52" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="694.0" y="269.7" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#e6e8ef" text-anchor="middle">r2</text><rect x="756" y="236" width="88" height="52" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="800.0" y="269.7" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#e6e8ef" text-anchor="middle">r3</text><text x="0" y="330" font-family="'DM Sans', Arial, sans-serif" font-size="22" fill="#9fa6b8">every rail shares one tree</text><text x="0" y="396" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#9fa6b8" letter-spacing="2">PER-RAIL CLOS</text><rect x="2" y="414" width="200" height="214" rx="7" fill="none" stroke="#303545" stroke-width="1.5" stroke-dasharray="6 6"/><line x1="56" y1="560" x2="102" y2="490" stroke="#626a80" stroke-width="1.2"/><line x1="146" y1="560" x2="102" y2="490" stroke="#626a80" stroke-width="1.2"/><rect x="42" y="440" width="120" height="50" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="102.0" y="472.7" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#e6e8ef" text-anchor="middle">spine</text><rect x="18" y="560" width="76" height="50" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="56.0" y="592.7" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#e6e8ef" text-anchor="middle">r0</text><rect x="108" y="560" width="76" height="50" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="146.0" y="592.7" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#e6e8ef" text-anchor="middle">r0</text><rect x="218" y="414" width="200" height="214" rx="7" fill="none" stroke="#303545" stroke-width="1.5" stroke-dasharray="6 6"/><line x1="272" y1="560" x2="318" y2="490" stroke="#626a80" stroke-width="1.2"/><line x1="362" y1="560" x2="318" y2="490" stroke="#626a80" stroke-width="1.2"/><rect x="258" y="440" width="120" height="50" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="318.0" y="472.7" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#e6e8ef" text-anchor="middle">spine</text><rect x="234" y="560" width="76" height="50" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="272.0" y="592.7" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#e6e8ef" text-anchor="middle">r1</text><rect x="324" y="560" width="76" height="50" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="362.0" y="592.7" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#e6e8ef" text-anchor="middle">r1</text><rect x="434" y="414" width="200" height="214" rx="7" fill="none" stroke="#303545" stroke-width="1.5" stroke-dasharray="6 6"/><line x1="488" y1="560" x2="534" y2="490" stroke="#626a80" stroke-width="1.2"/><line x1="578" y1="560" x2="534" y2="490" stroke="#626a80" stroke-width="1.2"/><rect x="474" y="440" width="120" height="50" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="534.0" y="472.7" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#e6e8ef" text-anchor="middle">spine</text><rect x="450" y="560" width="76" height="50" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="488.0" y="592.7" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#e6e8ef" text-anchor="middle">r2</text><rect x="540" y="560" width="76" height="50" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="578.0" y="592.7" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#e6e8ef" text-anchor="middle">r2</text><rect x="650" y="414" width="200" height="214" rx="7" fill="none" stroke="#303545" stroke-width="1.5" stroke-dasharray="6 6"/><line x1="704" y1="560" x2="750" y2="490" stroke="#626a80" stroke-width="1.2"/><line x1="794" y1="560" x2="750" y2="490" stroke="#626a80" stroke-width="1.2"/><rect x="690" y="440" width="120" height="50" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="750.0" y="472.7" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#e6e8ef" text-anchor="middle">spine</text><rect x="666" y="560" width="76" height="50" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="704.0" y="592.7" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#e6e8ef" text-anchor="middle">r3</text><rect x="756" y="560" width="76" height="50" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="794.0" y="592.7" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#e6e8ef" text-anchor="middle">r3</text><text x="0" y="656" font-family="'DM Sans', Arial, sans-serif" font-size="22" fill="#9fa6b8">one plane per rail, no links between planes</text></svg><p class="source" style="padding-top:8px">4 of 8 rails drawn</p></div>
+  </div>
+</div>
+<aside class="notes">
+AI training clusters wire their networks by rail. Each server has eight GPUs and eight NICs, and NIC i goes to rail switch i. NCCL's PXN feature moves traffic that would cross rails onto NVLink inside the server first, so the collectives on the network stay within a rail.
+
+There are two ways to connect the rails above the leaves. The all-rail tree joins every rail into one fat tree, so any NIC can reach any other. The per-rail Clos builds a separate leaf-spine plane per rail, with no links between planes.
+
+Keep one number in mind: a two-tier per-rail Clos holds P squared over two NICs per rail, so with eight rails it stays at two tiers up to 4P squared GPUs. That boundary comes back in part three.
+</aside>
+</section>
+
+<!-- 7. RNG -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>01 · Background</p>
+  <h2>RNG wires ToR switches into a quasi-random graph</h2>
+  <div class="split" style="grid-template-columns:1fr 620px">
+    <ul style="font-size:30px">
+      <li>ToRs connect directly. No aggregation or spine tier. ShuffleBoxes and panels mix the fiber.</li>
+      <li>Spraypoint routes the graph without central control.</li>
+      <li>9–45% fewer switches than a three-tier fat tree at the same oversubscription.<span class="muted"> (RNG paper)</span></li>
+      <li>“The default datacenter network for most workloads at Amazon.”<span class="muted"> (RNG paper)</span></li>
+      <li class="lime">Large AI training is left to future work. That is where this study starts.</li>
+    </ul>
+    <div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 620" width="620" height="620" role="img" aria-label="Sixteen ToR switches joined directly by a random 4-regular graph, with no aggregation or spine tier"><line x1="310.0" y1="50.0" x2="69.8" y2="409.5" stroke="#626a80" stroke-width="1.4"/><line x1="310.0" y1="50.0" x2="570.0" y2="310.0" stroke="#626a80" stroke-width="1.4"/><line x1="310.0" y1="50.0" x2="50.0" y2="310.0" stroke="#626a80" stroke-width="1.4"/><line x1="310.0" y1="50.0" x2="210.5" y2="69.8" stroke="#626a80" stroke-width="1.4"/><line x1="409.5" y1="69.8" x2="550.2" y2="210.5" stroke="#626a80" stroke-width="1.4"/><line x1="409.5" y1="69.8" x2="50.0" y2="310.0" stroke="#626a80" stroke-width="1.4"/><line x1="409.5" y1="69.8" x2="493.8" y2="126.2" stroke="#626a80" stroke-width="1.4"/><line x1="409.5" y1="69.8" x2="409.5" y2="550.2" stroke="#626a80" stroke-width="1.4"/><line x1="493.8" y1="126.2" x2="550.2" y2="409.5" stroke="#626a80" stroke-width="1.4"/><line x1="493.8" y1="126.2" x2="69.8" y2="409.5" stroke="#626a80" stroke-width="1.4"/><line x1="493.8" y1="126.2" x2="210.5" y2="550.2" stroke="#626a80" stroke-width="1.4"/><line x1="550.2" y1="210.5" x2="570.0" y2="310.0" stroke="#626a80" stroke-width="1.4"/><line x1="550.2" y1="210.5" x2="493.8" y2="493.8" stroke="#626a80" stroke-width="1.4"/><line x1="550.2" y1="210.5" x2="126.2" y2="126.2" stroke="#626a80" stroke-width="1.4"/><line x1="570.0" y1="310.0" x2="409.5" y2="550.2" stroke="#626a80" stroke-width="1.4"/><line x1="570.0" y1="310.0" x2="69.8" y2="210.5" stroke="#626a80" stroke-width="1.4"/><line x1="550.2" y1="409.5" x2="69.8" y2="210.5" stroke="#626a80" stroke-width="1.4"/><line x1="550.2" y1="409.5" x2="210.5" y2="69.8" stroke="#626a80" stroke-width="1.4"/><line x1="550.2" y1="409.5" x2="310.0" y2="570.0" stroke="#626a80" stroke-width="1.4"/><line x1="493.8" y1="493.8" x2="50.0" y2="310.0" stroke="#626a80" stroke-width="1.4"/><line x1="493.8" y1="493.8" x2="409.5" y2="550.2" stroke="#626a80" stroke-width="1.4"/><line x1="493.8" y1="493.8" x2="126.2" y2="493.8" stroke="#626a80" stroke-width="1.4"/><line x1="409.5" y1="550.2" x2="50.0" y2="310.0" stroke="#626a80" stroke-width="1.4"/><line x1="310.0" y1="570.0" x2="210.5" y2="550.2" stroke="#626a80" stroke-width="1.4"/><line x1="310.0" y1="570.0" x2="210.5" y2="69.8" stroke="#626a80" stroke-width="1.4"/><line x1="310.0" y1="570.0" x2="69.8" y2="210.5" stroke="#626a80" stroke-width="1.4"/><line x1="210.5" y1="550.2" x2="126.2" y2="126.2" stroke="#626a80" stroke-width="1.4"/><line x1="210.5" y1="550.2" x2="126.2" y2="493.8" stroke="#626a80" stroke-width="1.4"/><line x1="126.2" y1="493.8" x2="69.8" y2="409.5" stroke="#626a80" stroke-width="1.4"/><line x1="126.2" y1="493.8" x2="69.8" y2="210.5" stroke="#626a80" stroke-width="1.4"/><line x1="69.8" y1="409.5" x2="126.2" y2="126.2" stroke="#626a80" stroke-width="1.4"/><line x1="126.2" y1="126.2" x2="210.5" y2="69.8" stroke="#626a80" stroke-width="1.4"/><rect x="284.0" y="33.0" width="52" height="34" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="310.0" y="57.0" font-family="'IBM Plex Mono', monospace" font-size="18" fill="#e6e8ef" text-anchor="middle">0</text><rect x="383.5" y="52.8" width="52" height="34" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="409.5" y="76.8" font-family="'IBM Plex Mono', monospace" font-size="18" fill="#e6e8ef" text-anchor="middle">1</text><rect x="467.8" y="109.2" width="52" height="34" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="493.8" y="133.2" font-family="'IBM Plex Mono', monospace" font-size="18" fill="#e6e8ef" text-anchor="middle">2</text><rect x="524.2" y="193.5" width="52" height="34" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="550.2" y="217.5" font-family="'IBM Plex Mono', monospace" font-size="18" fill="#e6e8ef" text-anchor="middle">3</text><rect x="544.0" y="293.0" width="52" height="34" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="570.0" y="317.0" font-family="'IBM Plex Mono', monospace" font-size="18" fill="#e6e8ef" text-anchor="middle">4</text><rect x="524.2" y="392.5" width="52" height="34" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="550.2" y="416.5" font-family="'IBM Plex Mono', monospace" font-size="18" fill="#e6e8ef" text-anchor="middle">5</text><rect x="467.8" y="476.8" width="52" height="34" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="493.8" y="500.8" font-family="'IBM Plex Mono', monospace" font-size="18" fill="#e6e8ef" text-anchor="middle">6</text><rect x="383.5" y="533.2" width="52" height="34" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="409.5" y="557.2" font-family="'IBM Plex Mono', monospace" font-size="18" fill="#e6e8ef" text-anchor="middle">7</text><rect x="284.0" y="553.0" width="52" height="34" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="310.0" y="577.0" font-family="'IBM Plex Mono', monospace" font-size="18" fill="#e6e8ef" text-anchor="middle">8</text><rect x="184.5" y="533.2" width="52" height="34" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="210.5" y="557.2" font-family="'IBM Plex Mono', monospace" font-size="18" fill="#e6e8ef" text-anchor="middle">9</text><rect x="100.2" y="476.8" width="52" height="34" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="126.2" y="500.8" font-family="'IBM Plex Mono', monospace" font-size="18" fill="#e6e8ef" text-anchor="middle">10</text><rect x="43.8" y="392.5" width="52" height="34" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="69.8" y="416.5" font-family="'IBM Plex Mono', monospace" font-size="18" fill="#e6e8ef" text-anchor="middle">11</text><rect x="24.0" y="293.0" width="52" height="34" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="50.0" y="317.0" font-family="'IBM Plex Mono', monospace" font-size="18" fill="#e6e8ef" text-anchor="middle">12</text><rect x="43.8" y="193.5" width="52" height="34" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="69.8" y="217.5" font-family="'IBM Plex Mono', monospace" font-size="18" fill="#e6e8ef" text-anchor="middle">13</text><rect x="100.2" y="109.2" width="52" height="34" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="126.2" y="133.2" font-family="'IBM Plex Mono', monospace" font-size="18" fill="#e6e8ef" text-anchor="middle">14</text><rect x="184.5" y="52.8" width="52" height="34" rx="5" fill="#15171f" stroke="#626a80" stroke-width="1.5"/><text x="210.5" y="76.8" font-family="'IBM Plex Mono', monospace" font-size="18" fill="#e6e8ef" text-anchor="middle">15</text></svg></div>
+  </div>
+</div>
+<aside class="notes">
+RNG, from AWS's 2026 paper, removes the aggregation and spine tiers. Top-of-rack switches connect to each other directly in a quasi-random graph, and passive ShuffleBoxes and fiber panels do the mixing physically.
+
+Routing is Spraypoint, which needs no central controller. The paper reports 9 to 45 percent fewer switches than a three-tier fat tree at equal oversubscription, and says RNG is now the default datacenter network for most workloads at Amazon. Researchers have studied expander fabrics like Jellyfish and Xpander for more than a decade; RNG is the first we know of in production at this scale.
+
+The paper leaves large AI training to future work and notes it may need a dedicated topology such as a rail-optimized fat tree. That open question is the starting point here.
+</aside>
+</section>
+
+<!-- 8. Spraypoint -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>01 · Background</p>
+  <h2>Spraypoint sprays first, then points</h2>
+  <div class="split" style="grid-template-columns:1040px 1fr;gap:48px">
+    <div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 560" width="1040" height="560" role="img" aria-label="Spraypoint: source s sprays to its neighbors; each node then points to up to h next hops one level closer to destination t through levels IR, WP1 and WP0"><defs><marker id="me" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#626a80"/></marker><marker id="mc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#70c5d0"/></marker><marker id="ml" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#b2e879"/></marker></defs><text x="100" y="30" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#9fa6b8" text-anchor="middle">source s</text><text x="330" y="30" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#9fa6b8" text-anchor="middle">IR</text><text x="560" y="30" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#9fa6b8" text-anchor="middle">WP1</text><text x="790" y="30" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#9fa6b8" text-anchor="middle">WP0</text><text x="980" y="30" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#9fa6b8" text-anchor="middle">t</text><line x1="354.0" y1="110.0" x2="536.0" y2="110.0" stroke="#626a80" stroke-width="1.4" marker-end="url(#me)"/><line x1="351.3" y1="121.1" x2="538.7" y2="218.9" stroke="#626a80" stroke-width="1.4" marker-end="url(#me)"/><line x1="354.0" y1="230.0" x2="536.0" y2="230.0" stroke="#b2e879" stroke-width="2.6" marker-end="url(#ml)"/><line x1="351.3" y1="241.1" x2="538.7" y2="338.9" stroke="#626a80" stroke-width="1.4" marker-end="url(#me)"/><line x1="351.3" y1="338.9" x2="538.7" y2="241.1" stroke="#626a80" stroke-width="1.4" marker-end="url(#me)"/><line x1="354.0" y1="350.0" x2="536.0" y2="350.0" stroke="#626a80" stroke-width="1.4" marker-end="url(#me)"/><line x1="351.3" y1="458.9" x2="538.7" y2="361.1" stroke="#626a80" stroke-width="1.4" marker-end="url(#me)"/><line x1="354.0" y1="470.0" x2="536.0" y2="470.0" stroke="#626a80" stroke-width="1.4" marker-end="url(#me)"/><line x1="583.2" y1="116.1" x2="766.8" y2="163.9" stroke="#626a80" stroke-width="1.4" marker-end="url(#me)"/><line x1="583.2" y1="223.9" x2="766.8" y2="176.1" stroke="#626a80" stroke-width="1.4" marker-end="url(#me)"/><line x1="583.2" y1="236.1" x2="766.8" y2="283.9" stroke="#b2e879" stroke-width="2.6" marker-end="url(#ml)"/><line x1="583.2" y1="343.9" x2="766.8" y2="296.1" stroke="#626a80" stroke-width="1.4" marker-end="url(#me)"/><line x1="583.2" y1="356.1" x2="766.8" y2="403.9" stroke="#626a80" stroke-width="1.4" marker-end="url(#me)"/><line x1="583.2" y1="463.9" x2="766.8" y2="416.1" stroke="#626a80" stroke-width="1.4" marker-end="url(#me)"/><line x1="810.3" y1="182.8" x2="951.3" y2="271.8" stroke="#626a80" stroke-width="1.4" marker-end="url(#me)"/><line x1="814.0" y1="290.0" x2="946.0" y2="290.0" stroke="#b2e879" stroke-width="2.6" marker-end="url(#ml)"/><line x1="810.3" y1="397.2" x2="951.3" y2="308.2" stroke="#626a80" stroke-width="1.4" marker-end="url(#me)"/><line x1="123.6" y1="271.5" x2="311.1" y2="124.8" stroke="#70c5d0" stroke-width="1.6" stroke-dasharray="8 7" marker-end="url(#mc)"/><line x1="129.0" y1="282.4" x2="306.8" y2="236.1" stroke="#b2e879" stroke-width="2.6" marker-end="url(#ml)"/><line x1="129.0" y1="297.6" x2="306.8" y2="343.9" stroke="#70c5d0" stroke-width="1.6" stroke-dasharray="8 7" marker-end="url(#mc)"/><line x1="123.6" y1="308.5" x2="311.1" y2="455.2" stroke="#70c5d0" stroke-width="1.6" stroke-dasharray="8 7" marker-end="url(#mc)"/><circle cx="330" cy="110" r="22" fill="#15171f" stroke="#626a80" stroke-width="1.8"/><circle cx="330" cy="230" r="22" fill="#1f3316" stroke="#b2e879" stroke-width="1.8"/><circle cx="330" cy="350" r="22" fill="#15171f" stroke="#626a80" stroke-width="1.8"/><circle cx="330" cy="470" r="22" fill="#15171f" stroke="#626a80" stroke-width="1.8"/><circle cx="560" cy="110" r="22" fill="#15171f" stroke="#626a80" stroke-width="1.8"/><circle cx="560" cy="230" r="22" fill="#1f3316" stroke="#b2e879" stroke-width="1.8"/><circle cx="560" cy="350" r="22" fill="#15171f" stroke="#626a80" stroke-width="1.8"/><circle cx="560" cy="470" r="22" fill="#15171f" stroke="#626a80" stroke-width="1.8"/><circle cx="790" cy="170" r="22" fill="#15171f" stroke="#626a80" stroke-width="1.8"/><circle cx="790" cy="290" r="22" fill="#1f3316" stroke="#b2e879" stroke-width="1.8"/><circle cx="790" cy="410" r="22" fill="#15171f" stroke="#626a80" stroke-width="1.8"/><circle cx="100" cy="290" r="30" fill="#15171f" stroke="#70c5d0" stroke-width="2"/><text x="100" y="299" font-family="'IBM Plex Mono', monospace" font-size="26" fill="#70c5d0" text-anchor="middle">s</text><circle cx="980" cy="290" r="34" fill="#1f3316" stroke="#b2e879" stroke-width="2"/><text x="980" y="299" font-family="'IBM Plex Mono', monospace" font-size="26" fill="#b2e879" text-anchor="middle">t</text><text x="100" y="530" font-family="'DM Sans', Arial, sans-serif" font-size="22" fill="#70c5d0" text-anchor="middle">spray</text><text x="655.0" y="530" font-family="'DM Sans', Arial, sans-serif" font-size="22" fill="#9fa6b8" text-anchor="middle">point: each hop one level closer, up to h next hops</text></svg></div>
+    <div class="col" style="gap:28px">
+      <p><b>Spray.</b> <span class="text-2">The source ToR sends packets to any of its <span class="mono">d</span> neighbors.</span></p>
+      <p><b>Point.</b> <span class="text-2">Every later hop moves one level closer to the destination: WP0 … WPℓ, IR, OR.</span></p>
+      <p><b><span class="mono">p</span>, <span class="mono">h</span>.</b> <span class="text-2">Waypoint fan-out, and next hops per node.</span></p>
+      <p class="text-2">Tables are per destination, so routing stays distributed.</p>
+    </div>
+  </div>
+</div>
+<aside class="notes">
+Spraypoint has two phases. On the first hop, the source ToR may send a packet to any of its neighbors. That is the spray. From then on, every switch points the packet toward the destination: switches are organized into levels around each destination, the waypoints WP0 to WP-ell, then the inner and outer rings, and each hop moves one level closer.
+
+Two knobs matter later: p, the waypoint fan-out, and h, the number of next hops each node keeps per destination.
+
+The tables are per destination, which is why the routing can stay distributed. Hold on to the highlighted path: one spray hop, then three pointing hops.
+</aside>
+</section>
+
+<!-- 9. The split question -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>01 · Background</p>
+  <h2>The paper’s capacity figures assume the best split</h2>
+  <div class="body mid">
+    <div class="grid2">
+      <div class="card"><p class="label">LP split</p><p class="num">r = 3.27</p><p class="cap">each pair’s traffic divided optimally over Spraypoint’s paths</p></div>
+      <div class="card warn"><p class="label">ECMP even split</p><p class="num amber">r = 11.68</p><p class="cap">every hop divides evenly over its candidate links · 3.57 × the LP</p></div>
+    </div>
+    <ul style="margin-top:44px;font-size:29px" class="text-2">
+      <li>Default RNG of the paper’s Figure 11. The busiest link is always a destination’s last hop.</li>
+      <li>At paper-scale matchings the ratio is 6.7–12.1, while a fat tree’s LP and ECMP agree.</li>
+      <li>Switches never see the LP’s split. So the question becomes: how much do real routing and transport use?</li>
+    </ul>
+  </div>
+</div>
+<aside class="notes">
+This slide sets up the whole talk. RNG's capacity numbers come from a multi-commodity linear program. We read the paper as letting that LP choose how each pair's traffic splits across Spraypoint's paths, because with a fixed split there is nothing to optimize.
+
+On the paper's default design, the LP gives oversubscription 3.27. If instead every hop splits evenly, which is what ECMP hashing approximates, the busiest link carries 3.57 times as much: r of 11.68. The overloaded link is always a destination's last hop, mostly fed by adjacent ToR pairs. On a fat tree the two numbers agree.
+
+Switches do not compute LPs. So the question is not how many paths there are, but how much of the LP's capacity real routing and real transports can use.
+</aside>
+</section>
+
+<!-- 10. Part 02 divider -->
+<section class="divider" data-background-gradient="radial-gradient(55% 85% at 10% 60%, rgba(72,92,249,0.30), transparent 72%), radial-gradient(48% 70% at 96% 100%, rgba(72,92,249,0.22), transparent 72%), #0c0d12">
+<div class="frame center">
+  <p class="part">02</p>
+  <h2>Method</h2>
+  <p class="lead">RNG rebuilt from public material, checked against the paper, and judged by rules registered before each run.</p>
+</div>
+<aside class="notes">Part two: how the study was built, and why I trust its numbers.</aside>
+</section>
+
+<!-- 11. rnglab -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>02 · Method</p>
+  <h2>rnglab separates topology, routing, split and measurement</h2>
+  <div class="body mid">
+    <div class="pipe">
+      <div class="card"><p class="label">Topology</p><p>Random regular, ShuffleBox, fat tree, all-rail tree, per-rail Clos</p></div>
+      <div class="arrow">→</div>
+      <div class="card"><p class="label">Routing</p><p>Spraypoint or ECMP shortest path. A verifier checks every level.</p></div>
+      <div class="arrow">→</div>
+      <div class="card sel"><p class="label">Split</p><p>ECMP even, LP, or weights: oracle, agnostic, switch-local</p></div>
+      <div class="arrow">→</div>
+      <div class="col" style="flex:1;gap:20px">
+        <div class="card"><p class="label">LP</p><p>HiGHS / PDLP, <span class="mono">r = 1/λ</span></p></div>
+        <div class="card"><p class="label">Packets</p><p>uet-htsim + GraphSwitch</p></div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:56px;gap:48px">
+      <p class="text-2"><span class="mono lime">63</span> experiment configs, one YAML each, explicit seeds</p>
+      <p class="text-2"><span class="mono lime">1</span> command per run: <span class="tag">uv run rnglab run experiments/&lt;name&gt;.yaml</span></p>
+    </div>
+  </div>
+</div>
+<aside class="notes">
+The study runs on rnglab, a Python package written from the RNG paper, its appendices and the NANOG talk.
+
+The important design choice is the separation. A topology is a graph with capacities. A routing is a per-destination table. A split says how much traffic each candidate link gets. And measurement is either a linear program, solved with HiGHS and PDLP, or packet simulation in Ultra Ethernet's htsim with a GraphSwitch overlay I added.
+
+Because the split is its own layer, the same routing can be evaluated under the ECMP even split, the LP split, or weights computed in different ways. That is exactly the comparison the rest of the talk needs. Every experiment is one YAML file with explicit seeds, run by one command.
+</aside>
+</section>
+
+<!-- 12. Reproduction -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>02 · Method</p>
+  <h2>Reproduction: 107 of 113 criteria passed</h2>
+  <div class="split" style="grid-template-columns:1.25fr 1fr;align-items:start;gap:56px">
+    <table class="data">
+      <tr><th>RNG figure</th><th>What we compared</th><th>Result</th></tr>
+      <tr><td class="mono">Fig. 7</td><td>Path lengths at p = 2; within 3 hops at p = 16</td><td>yes; no</td></tr>
+      <tr><td class="mono">Fig. 11</td><td>LP r at the default point, model curves; LP curves</td><td>yes; part</td></tr>
+      <tr><td class="mono">Fig. 12</td><td>Spraypoint cut, 8-shortest; 64-shortest</td><td>yes; no</td></tr>
+      <tr><td class="mono">App. F.3</td><td>Min-cut cells</td><td>part</td></tr>
+      <tr><td class="mono">Fig. 13</td><td>Crossings of clique, hubs, matchings</td><td>direction</td></tr>
+      <tr><td class="mono">Fig. 14</td><td>30 bars of the design procedure</td><td>yes</td></tr>
+      <tr><td class="mono">Talk</td><td>30% failed links: RNG; fat tree</td><td>yes; no</td></tr>
+    </table>
+    <div class="col">
+      <div class="card flat"><p class="label">Most gaps</p><p>come from parameters the paper does not state. Figure 7 implies about 62 distinct neighbors per node, not 64.</p></div>
+      <div class="card flat"><p class="label">Not reproduced</p><p>Figure 12’s 64-shortest-path curve: median 17 in our runs, 34.4 in the paper.</p></div>
+    </div>
+  </div>
+</div>
+<aside class="notes">
+Before using rnglab on AI traffic, I checked it against the paper. I read targets from each figure, wrote tolerances down, and ran each figure's setting. 107 of 113 criteria passed.
+
+Where we disagree, the cause is usually a parameter the paper leaves out. For example, the share of paths within three hops in Figure 7 depends on the number of distinct neighbors per node, and the paper's numbers imply about 62, not 64. Figure 13 depends on the fat tree's pod size, which the paper does not give.
+
+One result I could not reproduce: Figure 12's 64-shortest-path curve. Our median is 17, the paper's 34.4. I report it rather than tune it away.
+</aside>
+</section>
+
+<!-- 13. Workloads and metric -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>02 · Method</p>
+  <h2>Synthetic collectives, timed against the NIC bound</h2>
+  <div class="split" style="align-items:start">
+    <div class="col" style="gap:30px">
+      <div class="card"><h3>Ring all-reduce</h3><p>One channel per rail. Each ring edge carries all 2(N−1) steps.</p></div>
+      <div class="card"><h3>MoE all-to-all</h3><p>Expert groups of consecutive ranks, uniform expert load. The LP study adds Zipf 0.5 skew.</p></div>
+      <div class="card"><h3>Long-lived permutation</h3><p>Reported as the inverse of the slowest GPU pair’s rate.</p></div>
+    </div>
+    <div class="col" style="gap:30px">
+      <div class="card sel"><p class="label">Metric</p><p class="num mid">T / t<sub style="font-size:0.5em">nic</sub></p><p style="margin-top:16px">Completion time over the time the busiest NIC needs at line rate. 1.00 means the fabric is not the bottleneck.</p></div>
+      <div class="card flat"><p class="label">Packet settings</p><p class="mono" style="font-size:25px">NSCC · 100 Gb/s · MTU 4096 · 1 µs/hop<br>1 BDP queues, trimming · seeds 1–3</p></div>
+    </div>
+  </div>
+</div>
+<aside class="notes">
+The workloads are synthetic collectives, not NCCL runs. Ring all-reduce has one channel per rail. MoE all-to-all runs within expert groups of consecutive ranks; packet simulation uses uniform expert load, and the LP study adds Zipf skew. A long-lived permutation stresses the fabric hardest.
+
+The metric is completion time over the NIC bound: how long the busiest NIC needs at line rate. A value of 1.00 means the fabric adds nothing. 1.95 means the job takes almost twice as long as the NICs allow.
+
+Packet runs use UEC's NSCC congestion control at 100 Gb/s, one bandwidth-delay product of queue, and trimming instead of drops, averaged over three seeds.
+</aside>
+</section>
+
+<!-- 14. Pre-registration -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>02 · Method</p>
+  <h2>Decision rules were committed before each full run</h2>
+  <div class="body mid">
+    <div class="grid3">
+      <div class="card"><h3>Registered</h3><p>Each hypothesis committed its rule and prediction to an audit log first. Verdicts are reported as registered, interpretations separately.</p></div>
+      <div class="card"><h3>Changes logged</h3><p>Every choice made after seeing data is recorded. Example: 15 of the 19 crossings for H1 come from a placement added after a pilot.</p></div>
+      <div class="card"><h3>Claims traced</h3><p>Every number in the paper maps to a result file and line in <span class="mono">CLAIMS.md</span>.</p></div>
+    </div>
+    <div class="card accent" style="margin-top:40px"><p>An external review of the first draft pointed out that a per-rail Clos also carries our collectives. Adding it changed the cost conclusion.</p></div>
+  </div>
+</div>
+<aside class="notes">
+One more piece of method, because it shapes how to read the results. Every experiment that judges a hypothesis committed its decision rule, with a prediction where I had one, before its full run. I report the verdict the rule returned, even when it is narrow, and keep interpretation separate.
+
+Anything chosen after seeing data is in the log. For example, most of the crossings behind hypothesis H1 come from a job placement I added after a pilot run, so they are not independent evidence, and the paper says so.
+
+And one honest note: the first draft compared RNG only with the all-rail tree. An external reviewer pointed out that our collectives stay within rails, so a per-rail Clos carries them too, with fewer switches. Adding that comparison changed the cost story, as you will see next.
+</aside>
+</section>
+
+<!-- 15. Part 03 divider -->
+<section class="divider" data-background-gradient="radial-gradient(55% 85% at 10% 60%, rgba(72,92,249,0.30), transparent 72%), radial-gradient(48% 70% at 96% 100%, rgba(72,92,249,0.22), transparent 72%), #0c0d12">
+<div class="frame center">
+  <p class="part">03</p>
+  <h2>Cost</h2>
+  <p class="lead">How many switches a fabric needs to carry every switch permutation at full rate.</p>
+</div>
+<aside class="notes">Part three: cost. A switch count only means something if we say what the fabric must carry, so the first slide defines that.</aside>
+</section>
+
+<!-- 16. Three fabrics -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>03 · Cost</p>
+  <h2>Three fabrics, compared at equal GPU count</h2>
+  <div class="body">
+    <div class="grid3">
+      <div class="card"><p class="label">All-rail tree</p><p>One non-blocking tree over every rail. <span class="mono">3G/P</span> switches in two tiers, <span class="mono">5G/P</span> in three.</p></div>
+      <div class="card"><p class="label">Per-rail Clos</p><p>A leaf–spine plane per rail. Carries traffic that stays within rails. <span class="mono">3G/P</span> up to <span class="mono">4P²</span> GPUs.</p></div>
+      <div class="card"><p class="label">RNG</p><p>The smallest sampled 1:1 design our search found. <b>Per-rail RNG</b>: one graph per rail. <b>All-rail RNG</b>: one graph for all.</p></div>
+    </div>
+    <div class="card sel" style="margin-top:44px">
+      <p class="label">Definitions</p>
+      <p><b>1:1</b> carries every switch permutation at full rate (<span class="mono">r ≤ 1</span>). <b>Sampled 1:1</b> holds on six random permutations: three graph seeds × two permutations, <span class="mono">r ≤ 1 + 10⁻⁴</span>.</p>
+    </div>
+    <p class="source">Search: fewest ToRs n per size, h ∈ {2, 4}, p at Model 7.3’s minimum and at d, 418 LPs.</p>
+  </div>
+</div>
+<aside class="notes">
+We compare three fabrics at the same GPU count. The all-rail tree is a non-blocking fat tree over every rail: 3G over P switches in two tiers, 5G over P in three. The per-rail Clos builds one leaf-spine plane per rail. It only carries traffic that stays within rails, which is what PXN-aligned collectives produce.
+
+For RNG we searched for the smallest design that carries switch permutations at full rate. Since we cannot test every permutation, we call a design sampled 1:1 when it passes six random ones: three graph seeds, two permutations each. Whether sampled 1:1 is really 1:1 is a question we come back to in two slides.
+</aside>
+</section>
+
+<!-- 17. Cost table -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>03 · Cost</p>
+  <h2>Up to 16,384 GPUs the per-rail Clos is cheapest</h2>
+  <div class="split" style="grid-template-columns:1.35fr 1fr;align-items:start;gap:56px">
+    <table class="data">
+      <tr><th class="n">P</th><th class="n">GPUs</th><th class="n">Tree (tiers)</th><th class="n">Per-rail Clos</th><th class="n">RNG</th><th class="n">Clos / RNG</th></tr>
+      <tr><td class="n">64</td><td class="n">1,024</td><td class="n">48 (2)</td><td class="n">48</td><td class="n">55</td><td class="n">0.87</td></tr>
+      <tr class="sel"><td class="n">64</td><td class="n">4,096</td><td class="n">320 (3)</td><td class="n">192</td><td class="n">232</td><td class="n">0.83</td></tr>
+      <tr><td class="n">64</td><td class="n">16,384</td><td class="n">1,280 (3)</td><td class="n">768</td><td class="n">1,016</td><td class="n">0.76</td></tr>
+      <tr><td class="n">128</td><td class="n">1,024</td><td class="n">24 (2)</td><td class="n">24</td><td class="n">46</td><td class="n">0.52</td></tr>
+      <tr><td class="n">128</td><td class="n">4,096</td><td class="n">96 (2)</td><td class="n">96</td><td class="n">103</td><td class="n">0.93</td></tr>
+      <tr><td class="n">128</td><td class="n">16,384</td><td class="n">640 (3)</td><td class="n">384</td><td class="n">464</td><td class="n">0.83</td></tr>
+    </table>
+    <div class="col">
+      <div class="card"><p class="num mid">17–24%</p><p class="cap">fewer switches for the per-rail Clos than the RNG, at the three-tier sizes</p></div>
+      <div class="card"><p class="num mid">20.6–27.5%</p><p class="cap">fewer switches for the RNG than the all-rail tree, at the same sizes</p></div>
+      <p class="text-2 small">The per-rail Clos finds a path for only 7.8–13.3% of a permutation that crosses rails.</p>
+    </div>
+  </div>
+</div>
+<aside class="notes">
+Here is the cost table. Against the all-rail tree, the RNG looks good: at the sizes where the tree needs three tiers, it saves 20.6 to 27.5 percent of switches. That was the headline of my first draft.
+
+But the per-rail Clos is cheaper still. At those same sizes it uses 17 to 24 percent fewer switches than the RNG, and 13 to 19 percent fewer links. The highlighted row, 4,096 GPUs on 64 ports, is the design used in the packet simulations later: 192 switches for the per-rail Clos, 232 for the RNG, 320 for the tree.
+
+The catch on the Clos side is connectivity: it only carries traffic within rails. A permutation that crosses rails finds a path for 8 to 13 percent of its demand.
+</aside>
+</section>
+
+<!-- 18. Lower bound -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>03 · Cost</p>
+  <h2>A 1:1 RNG needs at least 3G/P switches</h2>
+  <div class="split" style="grid-template-columns:1.2fr 1fr;align-items:start;gap:56px">
+    <div class="col" style="gap:30px">
+      <p class="text-2">For a permutation that pairs no adjacent switches:</p>
+      <div class="step"><span class="k">1</span><p>Every unit crosses at least two links, so the <span class="mono">G</span> units need <span class="mono">2G</span> of link capacity.</p></div>
+      <div class="step"><span class="k">2</span><p>Switch <span class="mono">i</span> has <span class="mono">c<sub>i</sub></span> NICs and <span class="mono">d<sub>i</sub> ≤ P − c<sub>i</sub></span> fabric links, so links offer at most <span class="mono">nP − G</span>.</p></div>
+      <div class="step"><span class="k">3</span><p>Then <span class="mono">nP − G ≥ 2G</span>.</p></div>
+      <p class="formula">n ≥ 3G / P</p>
+    </div>
+    <div class="col">
+      <div class="card sel"><p class="label">Equals</p><p>the switch count of a fully populated two-tier per-rail Clos. No such RNG can be cheaper while every rail fits two tiers.</p></div>
+      <div class="card"><p class="label">Caps the saving</p><p>at 40% against a fully populated three-tier tree’s <span class="mono">5G/P</span>. With direct links allowed: <span class="mono">3G/(P+1)</span>, below 41%.</p></div>
+      <p class="text-2 small">24 of the 30 designs our search found admit such a permutation on every graph seed.</p>
+    </div>
+  </div>
+</div>
+<aside class="notes">
+Why can the RNG not win at those sizes? There is a short counting argument.
+
+Take a permutation that pairs switches that are not adjacent. Every unit of traffic must cross at least two links, so G units need 2G units of link capacity. Each switch splits its P ports between NICs and fabric links, so the fabric offers at most nP minus G. Put together, n is at least 3G over P.
+
+3G over P is exactly the switch count of a fully populated two-tier per-rail Clos. So while every rail fits two tiers, no RNG that is 1:1 on such a permutation can be cheaper. Above that, against a three-tier tree's 5G over P, the saving is capped at 40 percent, or just under 41 if direct links between pairs are allowed. Most designs our search found admit such a permutation, so the bound applies to them.
+</aside>
+</section>
+
+<!-- 19. Sampled vs worst case -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>03 · Cost</p>
+  <h2>Sampled 1:1 is not worst-case 1:1</h2>
+  <div class="body">
+    <div class="grid3">
+      <div class="card"><p class="label">232 ToRs · 4,096 GPUs</p><p class="num mid">1.072–1.074</p><p class="cap">adversarial r<br>random, held-out ≤ 0.9962<br>any routing ≥ 1.064</p></div>
+      <div class="card"><p class="label">464 ToRs</p><p class="num mid">1.054</p><p class="cap">adversarial r<br>random, non-adjacent ≤ 0.9913</p></div>
+      <div class="card"><p class="label">1,016 ToRs</p><p class="num mid">1.032</p><p class="cap">adversarial r<br>random 0.9999<br>non-adjacent 1.0010</p></div>
+    </div>
+    <div class="grid2" style="margin-top:44px">
+      <div class="card flat"><p class="label">How the adversary works</p><p>It pairs switches with few common neighbors. More traffic needs three-hop paths, until the link units required exceed the graph’s <span class="mono">nd = 10,672</span>.</p></div>
+      <div class="card flat"><p class="label">What passes</p><p>Designs first pass this necessary counting test on all seeds at 248, 1,024 and 488 ToRs. The per-rail Clos still undercuts them by 21–25%.</p></div>
+    </div>
+  </div>
+</div>
+<aside class="notes">
+The sampled test passes random permutations. Does that mean 1:1? No.
+
+I built a counting adversary: it chooses a permutation that pairs switches with few common neighbors, so more traffic must take three-hop paths. On the 232-ToR design, 86 random and held-out permutations all stay below 0.9962, but the adversary gives 1.072 to 1.074, and the counting proposition alone forces at least 1.064 under any routing at all. The 464- and 1,016-ToR designs behave the same way.
+
+So "1:1" in the RNG search is a sampled property. Sizing up until the counting test passes on all seeds gives 248, 1,024 and 488 ToRs, and the per-rail Clos still undercuts those by 21 to 25 percent.
+</aside>
+</section>
+
+<!-- 20. Crossover chart -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>03 · Cost</p>
+  <h2>Cost splits at 4P², where each rail needs a third tier</h2>
+  <div class="body">
+    <div class="legend" style="margin-bottom:12px">
+      <span><span class="sw" style="background:var(--cyan)"></span>per-rail Clos</span>
+      <span><span class="sw" style="background:transparent;border:2px dashed var(--muted)"></span>all-rail tree</span>
+      <span><span class="sw" style="background:var(--viz-3);border-radius:999px"></span>per-rail RNG, LP-tested</span>
+      <span><span class="sw" style="background:#cf9be0"></span>all-rail RNG, LP-tested</span>
+    </div>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" width="1600" height="600" role="img" aria-label="Switches times P per GPU against GPU count at 64 ports. The per-rail Clos stays at 3 up to 16,384 GPUs and jumps to 5 above it. Per-rail RNG designs that pass the sampled LP test sit at 3.55 to 4.25 above the boundary and at 3.5 below it. All-rail RNG designs sit at 3.44 to 4.84."><line x1="150" y1="440.0" x2="1560" y2="440.0" stroke="#252935" stroke-width="1"/><text x="132" y="448.0" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#9fa6b8" text-anchor="end">3</text><line x1="150" y1="280.0" x2="1560" y2="280.0" stroke="#252935" stroke-width="1"/><text x="132" y="288.0" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#9fa6b8" text-anchor="end">4</text><line x1="150" y1="120.0" x2="1560" y2="120.0" stroke="#252935" stroke-width="1"/><text x="132" y="128.0" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#9fa6b8" text-anchor="end">5</text><line x1="150.0" y1="520" x2="150.0" y2="528" stroke="#626a80" stroke-width="1"/><text x="150.0" y="560" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#9fa6b8" text-anchor="middle">1K</text><line x1="502.5" y1="520" x2="502.5" y2="528" stroke="#626a80" stroke-width="1"/><text x="502.5" y="560" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#9fa6b8" text-anchor="middle">4K</text><line x1="855.0" y1="520" x2="855.0" y2="528" stroke="#626a80" stroke-width="1"/><text x="855.0" y="560" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#9fa6b8" text-anchor="middle">16K</text><line x1="1207.5" y1="520" x2="1207.5" y2="528" stroke="#626a80" stroke-width="1"/><text x="1207.5" y="560" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#9fa6b8" text-anchor="middle">64K</text><line x1="1560.0" y1="520" x2="1560.0" y2="528" stroke="#626a80" stroke-width="1"/><text x="1560.0" y="560" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#9fa6b8" text-anchor="middle">256K</text><line x1="150" y1="520" x2="1560" y2="520" stroke="#626a80" stroke-width="1"/><text x="855.0" y="594" font-family="'DM Sans', Arial, sans-serif" font-size="22" fill="#9fa6b8" text-anchor="middle">GPUs (log scale), 8 rails, 64-port switches</text><text x="34" y="280.0" font-family="'DM Sans', Arial, sans-serif" font-size="22" fill="#9fa6b8" text-anchor="middle" transform="rotate(-90 34 280.0)">switches × P / GPU</text><line x1="855.0" y1="30" x2="855.0" y2="520" stroke="#9fa6b8" stroke-width="1.5" stroke-dasharray="4 6"/><text x="867.0" y="54" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#9fa6b8">4P² = 16,384</text><line x1="150" y1="447.4" x2="1560" y2="447.4" stroke="#626a80" stroke-width="1.5" stroke-dasharray="2 6"/><text x="1560" y="477.4" font-family="'IBM Plex Mono', monospace" font-size="20" fill="#9fa6b8" text-anchor="end">bound 3G/(P+1)</text><polyline points="150.0,440.0 326.2,440.0 326.2,120.0 1560.0,120.0" fill="none" stroke="#9fa6b8" stroke-width="2" stroke-dasharray="10 8"/><polyline points="150.0,440.0 855.0,440.0 855.0,120.0 1560.0,120.0" fill="none" stroke="#70c5d0" stroke-width="3"/><rect x="141.0" y="361.0" width="18" height="18" rx="2" fill="#cf9be0"/><rect x="493.5" y="331.0" width="18" height="18" rx="2" fill="#cf9be0"/><rect x="846.0" y="276.0" width="18" height="18" rx="2" fill="#cf9be0"/><rect x="1022.2" y="231.0" width="18" height="18" rx="2" fill="#cf9be0"/><rect x="1198.5" y="136.0" width="18" height="18" rx="2" fill="#cf9be0"/><circle cx="678.8" cy="360.0" r="10" fill="#e1ad7d"/><circle cx="911.7" cy="352.0" r="10" fill="#e1ad7d"/><circle cx="1031.2" cy="340.0" r="10" fill="#e1ad7d"/><circle cx="1383.8" cy="285.0" r="10" fill="#e1ad7d"/><circle cx="1560.0" cy="240.0" r="10" fill="#e1ad7d"/><circle cx="911.7" cy="352.0" r="20" fill="none" stroke="#b2e879" stroke-width="2.5"/><text x="941.7" y="398.0" font-family="'IBM Plex Mono', monospace" font-size="22" fill="#b2e879">1,136 vs 1,600 (−29.0%)</text></svg>
+  </div>
+</div>
+<aside class="notes">
+This chart normalizes the switch count by GPUs and port count, so 3 is a full two-tier Clos and 5 a full three-tier Clos. The cyan line is the per-rail Clos: flat at 3 until each rail holds P squared over two NICs, 16,384 GPUs on 64-port switches, then a jump to 5. The dashed line is the all-rail tree, which jumps much earlier, at 2,048 GPUs.
+
+The dots are RNG designs that passed the sampled LP test. Below the boundary, every RNG point sits above 3, consistent with the bound. Just above it, at 20,480 GPUs, the per-rail RNG passes with 1,136 switches against the Clos's 1,600, 29 percent fewer. Doubling the port count quadruples the boundary: 65,536 GPUs on 128-port switches.
+</aside>
+</section>
+
+<!-- 21. Above the boundary -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>03 · Cost</p>
+  <h2>Above the boundary, per-rail RNGs save 15–30% of switches</h2>
+  <div class="body">
+    <div class="grid3">
+      <div class="card"><p class="label">64 ports · 20,480 GPUs</p><p class="num">29.0%</p><p class="cap">1,136 vs 1,600 switches</p></div>
+      <div class="card"><p class="label">128 ports · 81,920 GPUs</p><p class="num">29.5%</p><p class="cap">2,256 vs 3,200 switches</p></div>
+      <div class="card"><p class="label">262,144 GPUs</p><p class="num">15.0 / 22.5%</p><p class="cap">64 / 128 ports, the largest size our LPs reached</p></div>
+    </div>
+    <div class="card warn" style="margin-top:44px">
+      <p class="label">Under the LP split, on sampled permutations</p>
+      <p>The same designs have ECMP <span class="mono">r</span> of 2.2–12.1. An all-rail RNG saves 3.1–19.8%. Packet-level validation of these designs remains future work.</p>
+    </div>
+  </div>
+</div>
+<aside class="notes">
+Above the boundary the per-rail RNG wins on switch count: 29 percent at the first three-tier size on 64 ports, 29.5 percent on 128 ports, and still 15 to 22.5 percent at 262,144 GPUs, the largest size our LPs reached. An all-rail RNG, which also connects rails, saves less: 3 to 20 percent.
+
+Now the warning, which is the bridge to the next part. These savings assume the LP's split. The same designs under ECMP's even split have oversubscription between 2.2 and 12.1. And we did not packet-simulate these large designs. So the cost result is a conditional one: the RNG is cheaper above 4P squared if its routing can reach the LP split. Part four asks whether it can.
+</aside>
+</section>
+
+<!-- 22. Part 04 divider -->
+<section class="divider" data-background-gradient="radial-gradient(55% 85% at 10% 60%, rgba(72,92,249,0.30), transparent 72%), radial-gradient(48% 70% at 96% 100%, rgba(72,92,249,0.22), transparent 72%), #0c0d12">
+<div class="frame center">
+  <p class="part">04</p>
+  <h2>Usable capacity</h2>
+  <p class="lead">How much of the LP’s capacity ECMP, transports and switch weights actually use.</p>
+</div>
+<aside class="notes">Part four, the core of the talk: usable capacity.</aside>
+</section>
+
+<!-- 23. ECMP overload -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>04 · Usable capacity</p>
+  <h2>ECMP’s even split overloads some RNG links</h2>
+  <div class="body">
+    <div class="grid3">
+      <div class="card"><p class="label">RNG, ECMP r / LP r</p><p class="num">1.6–6.2×</p><p class="cap">median 2.8, ring, all-to-all and parameter server</p></div>
+      <div class="card warn"><p class="label">RNG points with ECMP r &gt; 1</p><p class="num amber">134 / 1,038</p><p class="cap">109 per-rack, 25 rail attachment</p></div>
+      <div class="card"><p class="label">All-rail tree</p><p class="num">0</p><p class="cap">ECMP r equals LP r, at or below 1</p></div>
+    </div>
+    <div class="card flat" style="margin-top:44px">
+      <p class="label">H1: does a dedicated AI fabric favor the RNG?</p>
+      <p>The registered rule found a crossing in 19 of 126 cases. In all 19, both fabrics have <span class="mono">r ≤ 1</span> at full occupancy, so the NICs set the time and the fabrics tie.</p>
+    </div>
+  </div>
+</div>
+<aside class="notes">
+First, the LP view. We loaded three designs where both fabrics pass the sampled permutations with ring all-reduce, MoE all-to-all and a parameter server, for jobs from a thirty-second of the cluster to all of it, under three placements.
+
+Under ECMP, the RNG's oversubscription is 1.6 to 6.2 times its LP value, and it exceeds full rate at 134 of 1,038 points. The tree's ECMP and LP values are the same and never exceed 1.
+
+Hypothesis H1 asked whether RNG's weakness with small jobs disappears on a dedicated AI fabric. Where the rule found a crossing, both fabrics were below r equals 1, so the NICs, not the fabric, set the time: a tie, not an RNG win.
+</aside>
+</section>
+
+<!-- 24. Packet setup -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>04 · Usable capacity</p>
+  <h2>Packet simulation: uet-htsim with a GraphSwitch overlay</h2>
+  <div class="split" style="grid-template-columns:1.2fr 1fr;align-items:start;gap:56px">
+    <ul style="font-size:30px">
+      <li>uet-htsim pinned at <span class="mono">65ea315</span>. Upstream files untouched.</li>
+      <li>From a host port, a packet may take any fabric link (spray). From a fabric port, a next hop.</li>
+      <li>The switch hashes flow id, entropy and a per-switch salt to pick a link, optionally by integer weights.</li>
+      <li>With all weights 1 it reproduced 74 earlier runs exactly, event counts included.</li>
+      <li>42 validation runs, no forbidden link use. Spray’s busiest link within −0.7% to +1.1% of the fluid value.</li>
+    </ul>
+    <div class="col">
+      <div class="card"><p class="label">Transports</p><p><b>Single-N</b>: N QPs, one entropy each<br><b>Flowlet</b>: new entropy after 10 µs idle<br><b>Oblivious</b>: new entropy per packet<br><b>REPS</b>: recycles good entropies</p></div>
+      <div class="card flat"><p class="label">Beside each run</p><p>LP bound, ECMP bound, and the max-min fluid time on the paths the run used.</p></div>
+    </div>
+  </div>
+</div>
+<aside class="notes">
+For packets I used Ultra Ethernet's htsim, pinned at one commit, and added a GraphSwitch that can run any graph without changing upstream files. A packet from a host may take any fabric link, which is Spraypoint's spray, and a packet from the fabric takes a next hop. The switch picks among candidates by hashing the flow, the packet's entropy and a salt, and it can read integer weights, which matters later.
+
+I validated it hard: with unit weights it reproduces 74 earlier runs exactly, and 42 validation runs showed no illegal link use.
+
+The transports differ only in how senders choose entropy: one per connection, one per flowlet, one per packet, or REPS, which recycles entropies that were not congested. Beside each run we also compute the max-min fluid time on the paths it actually used, which lets us separate routing from congestion control.
+</aside>
+</section>
+
+<!-- 25. Transports -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>04 · Usable capacity</p>
+  <h2>Changing the transport does not close the gap</h2>
+  <div class="split" style="grid-template-columns:1.3fr 1fr;align-items:start;gap:56px">
+    <div>
+      <table class="data">
+        <tr><th>Mode</th><th class="n">Ring RNG / tree</th><th class="n">All-to-all RNG / tree</th></tr>
+        <tr><td>Single path, 1 QP</td><td class="n">6.14 / 5.06</td><td class="n">2.75 / 2.41</td></tr>
+        <tr><td>Single path, 16 QPs</td><td class="n">3.11 / 1.82</td><td class="n">2.23 / 1.75</td></tr>
+        <tr><td>Flowlet</td><td class="n">3.10 / 2.93</td><td class="n">1.54 / 1.58</td></tr>
+        <tr><td>Oblivious spray</td><td class="n">2.75 / 1.12</td><td class="n">1.83 / 1.03</td></tr>
+        <tr><td>REPS</td><td class="n">2.12 / 1.12</td><td class="n">1.61 / 1.02</td></tr>
+        <tr class="dim"><td>ECMP even split</td><td class="n">2.92 / 1.00</td><td class="n">1.76 / 1.00</td></tr>
+      </table>
+      <p class="source">1,024 GPUs, sparse pair: RNG 128 switches, tree 160. × NIC bound, seed means.</p>
+    </div>
+    <div class="col">
+      <div class="card"><p class="label">Single path hurts both</p><p>The hash lands 5–6 connections on one link. H3 is rejected, narrowly.</p></div>
+      <div class="card"><p class="label">Spray helps only the tree</p><p>The tree reaches 1.01–1.12. The sparse RNG stays near its even split. REPS closes 41% of the gap on the ring.</p></div>
+      <div class="card warn"><p class="label">Permutation</p><p>RNG 8.3 (spray), 4.1 (REPS), 1.70 (16 QPs) against the tree’s 1.13–1.16.</p></div>
+    </div>
+  </div>
+</div>
+<aside class="notes">
+To afford a sweep of transports, we simulated 1,024 GPUs, using a sparse RNG whose density matches a 4,096-GPU design. Every workload here has LP r at or below 1 on both fabrics, so the LP predicts the NIC bound for both.
+
+Single path hurts both fabrics alike: hashing piles several connections onto one link. Our hypothesis H3 said multipath would restore parity. The rule rejected it, narrowly.
+
+Packet spray brings the tree to within 1 to 12 percent of the NIC bound. The sparse RNG under oblivious spray stays near its even-split bound, 2.75 on the ring. REPS does better, 2.12, closing 41 percent of the gap to the LP. On the long-lived permutation the gap is dramatic. And ring times match the max-min time on each run's own paths within a few percent, so it is the routing, not congestion control, that decides the ring.
+</aside>
+</section>
+
+<!-- 26. Completion chart -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>04 · Usable capacity</p>
+  <h2>Only job-specific weights matched the tree</h2>
+  <div class="body">
+    <div class="legend" style="margin-bottom:22px;margin-left:324px">
+      <span><span class="sw" style="background:var(--viz-2)"></span>ring all-reduce</span>
+      <span><span class="sw" style="background:var(--viz-3)"></span>MoE all-to-all</span>
+      <span><span class="sw" style="background:transparent;border-left:2px dashed var(--border-strong);border-radius:0"></span>NIC bound (1.0)</span>
+    </div>
+    <div class="bars tight">
+      <p class="lab">Tree · REPS</p>
+      <div class="track"><div class="nic" style="left:250px"></div><div class="grid" style="left:500px"></div><div class="grid" style="left:750px"></div><div class="grid" style="left:1000px"></div><div class="bar ring" style="width:290px"><span class="v">1.16</span></div><div class="bar a2a" style="width:275px"><span class="v">1.10</span></div></div>
+      <p class="lab">Tree · oblivious spray</p>
+      <div class="track"><div class="nic" style="left:250px"></div><div class="grid" style="left:500px"></div><div class="grid" style="left:750px"></div><div class="grid" style="left:1000px"></div><div class="bar ring" style="width:292px"><span class="v">1.17</span></div><div class="bar a2a" style="width:292px"><span class="v">1.17</span></div></div>
+      <p class="lab sel">RNG · oracle weights</p>
+      <div class="track rowsel"><div class="nic" style="left:250px"></div><div class="grid" style="left:500px"></div><div class="grid" style="left:750px"></div><div class="grid" style="left:1000px"></div><div class="bar ring" style="width:285px"><span class="v">1.14</span></div><div class="bar a2a" style="width:252px"><span class="v">1.01</span></div></div>
+      <p class="lab">RNG · REPS</p>
+      <div class="track"><div class="nic" style="left:250px"></div><div class="grid" style="left:500px"></div><div class="grid" style="left:750px"></div><div class="grid" style="left:1000px"></div><div class="bar ring" style="width:400px"><span class="v">1.60</span></div><div class="bar a2a" style="width:405px"><span class="v">1.62</span></div></div>
+      <p class="lab">RNG · hose weights</p>
+      <div class="track"><div class="nic" style="left:250px"></div><div class="grid" style="left:500px"></div><div class="grid" style="left:750px"></div><div class="grid" style="left:1000px"></div><div class="bar ring" style="width:455px"><span class="v">1.82</span></div><div class="bar a2a" style="width:392px"><span class="v">1.57</span></div></div>
+      <p class="lab">RNG · oblivious spray</p>
+      <div class="track"><div class="nic" style="left:250px"></div><div class="grid" style="left:500px"></div><div class="grid" style="left:750px"></div><div class="grid" style="left:1000px"></div><div class="bar ring" style="width:488px"><span class="v">1.95</span></div><div class="bar a2a" style="width:438px"><span class="v">1.75</span></div></div>
+      <p class="lab">RNG · 16 QPs</p>
+      <div class="track"><div class="nic" style="left:250px"></div><div class="grid" style="left:500px"></div><div class="grid" style="left:750px"></div><div class="grid" style="left:1000px"></div><div class="bar ring" style="width:582px"><span class="v">2.33</span></div><div class="bar a2a" style="width:505px"><span class="v">2.02</span></div></div>
+      <p class="lab">RNG · shortest weights</p>
+      <div class="track"><div class="nic" style="left:250px"></div><div class="grid" style="left:500px"></div><div class="grid" style="left:750px"></div><div class="grid" style="left:1000px"></div><div class="bar ring" style="width:1210px"><span class="v">4.84</span></div><div class="bar a2a" style="width:670px"><span class="v">2.68</span></div></div>
+    </div>
+    <p class="source">4,096 GPUs, 64-port switches. 232-ToR RNG (d = p = 46, h = 4) vs 320-switch all-rail tree. × NIC bound, seed means. Agnostic weights: 4.84 / 2.62.</p>
+  </div>
+</div>
+<aside class="notes">
+This is the central chart. Same 4,096 GPUs, the 232-ToR RNG from the cost table against the 320-switch all-rail tree. Bars are completion time over the NIC bound; the dashed line is the bound itself.
+
+The tree sits at 1.10 to 1.17 with either spray mode. On the RNG, oblivious spray takes 1.95 and 1.75, REPS 1.60 and 1.62, more queue pairs do worse, and the two switch-local weightings I designed do not help: hose 1.82 on the ring, shortest 4.84.
+
+Only one RNG row reaches the tree: oracle weights, computed from the LP of the exact traffic matrix being simulated. 1.14 and 1.01, at or below the tree. The registered rule calls this verdict "weights needed". The next two slides explain how those weights work and why the others fail.
+</aside>
+</section>
+
+<!-- 27. LP to tables -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>04 · Usable capacity</p>
+  <h2>The LP’s split maps exactly onto Spraypoint’s tables</h2>
+  <div class="split" style="grid-template-columns:1.15fr 1fr;align-items:start;gap:56px">
+    <div class="col" style="gap:30px">
+      <div class="step"><span class="k">1</span><p><b>Spray weight</b> of a pair on a link: its LP spray flow there over its total.</p></div>
+      <div class="step"><span class="k">2</span><p><b>Pointing weight</b> toward a next hop: destination t’s LP flow on that link over the node’s total.</p></div>
+      <div class="step"><span class="k">3</span><p>Each destination’s flow is a single-sink flow on a DAG, so splitting in proportion reproduces the LP’s link flows in topological order.</p></div>
+      <p class="text-2 small">Weighting next hops is WCMP; choosing weights from demand is traffic engineering. New here: the exact mapping, and the size of the gap without it.</p>
+    </div>
+    <div class="col">
+      <div class="card sel"><p class="label">Fluid check</p><p class="num mid">5×10⁻¹⁶</p><p class="cap">relative error against the LP</p></div>
+      <div class="card"><p class="label">Packets, weighted spray</p><p class="num mid">1.0–1.1%</p><p class="cap">L1 from the LP’s link loads, 4,096 GPUs (0.96–1.09% on 32 ToRs)</p></div>
+    </div>
+  </div>
+</div>
+<aside class="notes">
+How do oracle weights work? Spraypoint forwards by destination, so the LP's split can be written straight into its tables. The source's spray weight on each link is its LP spray flow there, normalized. Each node's pointing weight toward a next hop is the destination's LP flow on that link, normalized.
+
+Because each destination's traffic is a single-sink flow on an acyclic graph, splitting incoming traffic in proportion to outgoing LP flow reproduces the LP exactly. A fluid check matched the LP to machine precision, and in packet simulation weighted spray landed within about 1 percent of the LP's link loads.
+
+To be clear about novelty: weighting next hops is what WCMP does, and computing weights from demand is classic traffic engineering. What this study adds is the exact mapping onto Spraypoint and a measurement of how much is lost without it.
+</aside>
+</section>
+
+<!-- 28. Why the others lose -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>04 · Usable capacity</p>
+  <h2>Even spray loses on path length, local weights on shared links</h2>
+  <div class="body">
+    <div class="grid2">
+      <div class="card"><p class="label">Even spray and REPS</p><p class="num mid">2.69–2.70 hops</p><p class="cap">vs 1.77–1.84 for oracle weights</p><p style="margin-top:20px">Spray uses all 46 neighbors, including those far from the destination. REPS avoids congested entropies, but its link loads still differ from the LP’s by 22–52%.</p></div>
+      <div class="card"><p class="label">Switch-local weights</p><p class="num mid">1.82 &gt; 1.60</p><p class="cap">hose on the ring, slower than REPS</p><p style="margin-top:20px">Shortest weights pile an adjacent pair onto its one direct link. Hose keeps the source share at or below 0.83 link units, yet uniform pointing adds 0.87 on the busiest link.</p></div>
+    </div>
+    <div class="card flat" style="margin-top:36px"><p>The oracle permutation still takes 1.40 against the tree’s 1.15–1.16. Its max-min time on its own paths is 1.03, so transport accounts for most of the rest.</p></div>
+  </div>
+</div>
+<aside class="notes">
+Why do the other modes lose? Even spray sends packets to all 46 neighbors, including ones far from the destination, so paths average 2.7 fabric hops against 1.8 with oracle weights. More hops means more link capacity per byte. REPS reacts to congestion, but its link loads still differ from the LP's by 22 to 52 percent.
+
+The switch-local weights fail differently. Ring collectives put a lot of demand on adjacent switch pairs. Shortest weights send all of it over the single direct link. Hose weights cap the source's own share, but the pointing traffic from other sources lands on the same links. Shorter paths, but concentrated load.
+
+Even the oracle is not perfect on the long-lived permutation: 1.40 against the tree's 1.15. The paths themselves would allow 1.03, so most of that remainder is transport.
+</aside>
+</section>
+
+<!-- 29. Robustness -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>04 · Usable capacity</p>
+  <h2>The verdict holds across p and simulation settings</h2>
+  <div class="body">
+    <div class="grid2">
+      <div class="card"><p class="label">Smallest sampled 1:1 p = 4</p><p>Oracle weights: <span class="mono">0.99, 0.92, 1.23</span> × the tree<br>REPS: <span class="mono">1.33, 1.46, 3.23</span> × the tree</p><p class="cap">ring, all-to-all, permutation</p></div>
+      <div class="card"><p class="label">400 Gb/s, ½× and 2× message, ½× and 2× queue</p><p>Oracle weights stay at <span class="mono">1.01–1.13</span> on the collectives. Both verdicts hold.</p><p class="cap">seed 1</p></div>
+    </div>
+    <div class="card warn" style="margin-top:40px">
+      <p class="label">What does not hold</p>
+      <p>The order of even spray and REPS. With half-size queues, oblivious spray on the ring falls from 1.99 to 1.58 and ties REPS. That gap depends on queue size, not on the RNG.</p>
+    </div>
+  </div>
+</div>
+<aside class="notes">
+A natural worry: the search chose p equal to d for this design, the largest waypoint fan-out, which was the worst choice in one of the paper's figures. So we repeated the comparison at p equal to 4, the smallest p that passes the sampled test. Same verdict: oracle within 1 percent of the tree or better on the collectives, REPS 33 to 46 percent slower.
+
+We also varied link speed, message size and queue size. Oracle weights stay between 1.01 and 1.13 on the collectives, and both verdicts hold.
+
+One thing does not hold, and I want to flag it: the ordering between oblivious spray and REPS depends on queue size. With half-size queues they tie. So do not read the spray-versus-REPS gap as a property of the RNG.
+</aside>
+</section>
+
+<!-- 30. Part 05 divider -->
+<section class="divider" data-background-gradient="radial-gradient(55% 85% at 10% 60%, rgba(72,92,249,0.30), transparent 72%), radial-gradient(48% 70% at 96% 100%, rgba(72,92,249,0.22), transparent 72%), #0c0d12">
+<div class="frame center">
+  <p class="part">05</p>
+  <h2>Failures</h2>
+  <p class="lead">Random graphs are said to degrade gracefully. Is failure tolerance an argument for the RNG?</p>
+</div>
+<aside class="notes">Part five: failures. Expanders are often said to degrade gracefully. Let us check whether that is a reason to choose one.</aside>
+</section>
+
+<!-- 31. Failure units at RNG scale -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>05 · Failures</p>
+  <h2>At RNG’s own scale, one panel cuts 19.3% of the demand</h2>
+  <div class="body">
+    <div class="grid2">
+      <div class="card warn"><p class="label">One shuffle panel fails</p><p class="num amber">19.3%</p><p class="cap">of live demand isolated: every fabric link of the room’s 96 live ToRs</p></div>
+      <div class="card"><p class="label">One fat-tree pod fails</p><p class="num">4.9%</p><p class="cap">of live demand lost, with the pod’s servers</p></div>
+    </div>
+    <div class="grid2" style="margin-top:36px">
+      <div class="card flat"><p class="label">Under the LP split</p><p>ShuffleBox and trunk failures raise the RNG’s <span class="mono">r</span> no more than as many random link failures. Aggregation and spine failures raise the tree’s by 20.6–382.6 percentage points more.</p></div>
+      <div class="card flat"><p class="label">Under the ECMP split</p><p>The RNG is worse at every failure level: <span class="mono">20.25</span> with no failures, against the tree’s <span class="mono">13.19</span> with 30% of links failed.</p></div>
+    </div>
+    <p class="source">960 ToRs, 3:1, the RNG paper’s setting. Routing rebuilt after each failure.</p>
+  </div>
+</div>
+<aside class="notes">
+First at the RNG paper's own setting: 960 ToRs, 3-to-1. Under the LP split, the RNG really is robust. Failing ShuffleBoxes or trunks hurts no more than failing the same number of random links, while losing aggregation or spine switches hurts the fat tree much more.
+
+But one failure unit hurts the RNG in a way r hides. A shuffle panel carries every fabric link of its room, so one panel failure cuts off 96 live ToRs, 19.3 percent of the demand, against 4.9 percent for a fat-tree pod. An AI job spread across rooms could stop.
+
+And under ECMP's split, the RNG is worse than the tree at every failure level: 20.25 intact against the tree's 13.19 with 30 percent of links failed.
+</aside>
+</section>
+
+<!-- 32. Failure table -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>05 · Failures</p>
+  <h2>Worst slowdown after a failure, 4,096 GPUs</h2>
+  <div class="body">
+    <table class="data" style="font-size:26px">
+      <tr><th>Failure</th><th class="n">Per-rail Clos</th><th class="n">Clos, LP split</th><th class="n">All-rail tree</th><th class="n">RNG even spray</th><th class="n">RNG oracle</th></tr>
+      <tr><td>None</td><td class="n">1.000</td><td class="n">1.000</td><td class="n">1.000</td><td class="n">1.000 <span class="muted">(2.821)</span></td><td class="n">1.000</td></tr>
+      <tr><td>One spine</td><td class="n">1.143</td><td class="n">1.143</td><td class="n">1.000</td><td class="n">–</td><td class="n">–</td></tr>
+      <tr><td>One aggregation</td><td class="n">–</td><td class="n">–</td><td class="n">1.067</td><td class="n">–</td><td class="n">–</td></tr>
+      <tr><td>One leaf or ToR, pxn1</td><td class="n">2.000</td><td class="n">2.000</td><td class="n">2.000</td><td class="n">1.390 <span class="muted">(3.319)</span></td><td class="n">2.000</td></tr>
+      <tr><td>One leaf or ToR, pxn7</td><td class="n">1.143</td><td class="n">1.143</td><td class="n">1.143</td><td class="n">1.054 <span class="muted">(2.882)</span></td><td class="n">1.143</td></tr>
+      <tr><td>One link</td><td class="n">1.333</td><td class="n">1.032</td><td class="n">1.067</td><td class="n">1.006 <span class="muted">(2.821)</span></td><td class="n">1.000</td></tr>
+      <tr><td>Random links, 1%</td><td class="n">2.065</td><td class="n">1.143</td><td class="n">1.244</td><td class="n">1.093 <span class="muted">(3.017)</span></td><td class="n">1.000</td></tr>
+      <tr><td>Random links, 5%</td><td class="n">4.414</td><td class="n">1.333</td><td class="n">1.504</td><td class="n">1.301 <span class="muted">(3.670)</span></td><td class="n">1.044</td></tr>
+      <tr><td>Random links, 10%</td><td class="n">5.333</td><td class="n">1.600</td><td class="n">1.937</td><td class="n">1.482 <span class="muted">(4.179)</span></td><td class="n">1.110</td></tr>
+    </table>
+    <p class="source">Against the same fabric and routing without failures. In parentheses: against the intact per-rail Clos. 192 / 320 / 232 switches. Static model after routing converges.</p>
+  </div>
+</div>
+<aside class="notes">
+Now the AI setting: 4,096 GPUs on 64-port switches. The per-rail Clos has 8 planes of 16 leaves and 8 spines, 192 switches, with four parallel links between each leaf and spine. Each column is relative to the same fabric without failures; the numbers in parentheses put the even-spray RNG against the intact Clos.
+
+Read the even-spray column carefully: its slowdowns look small, but the parentheses show where it starts. Intact, it already takes 2.8 times the Clos's time.
+
+Oracle weights barely move under random link loss: 1.00, 1.04, 1.11. A failed leaf or ToR strands its NICs, and rerouting their bytes to a neighbor NIC doubles that NIC's work: 2.000 for every fabric. The Clos column is the surprising one: one link costs a third, and 10 percent of links costs 5.33. The next slide explains why.
+</aside>
+</section>
+
+<!-- 33. Failure verdict -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>05 · Failures</p>
+  <h2>Failures are not an argument for the RNG</h2>
+  <div class="body">
+    <div class="grid3">
+      <div class="card"><p class="label">Even-spray RNG</p><p>Degrades less in every class (1.09–1.48), from a slow start: 1.44–2.82 intact. After one switch or 1% of links it is still slower than the Clos: <span class="mono">3.32</span> and <span class="mono">3.02</span> against <span class="mono">2.00</span> and <span class="mono">2.07</span>.</p></div>
+      <div class="card"><p class="label">Oracle RNG</p><p><span class="mono">1.000, 1.044, 1.110</span> at 1, 5 and 10% of links. Ties at <span class="mono">2.000</span> when a switch strands NICs, so the rule calls it mixed. Every failure needs a new LP.</p></div>
+      <div class="card"><p class="label">Per-rail Clos</p><p>Plain ECMP over parallel links is the weak point: one of four links lost costs <span class="mono">4/3</span>. The LP split, a bound for WCMP, holds it at <span class="mono">1.14–1.60</span>.</p></div>
+    </div>
+    <div class="card accent" style="margin-top:40px"><p>The RNG has 21% more switches and 30% more inter-switch links than the per-rail Clos. The largest gap under random link loss was between a reoptimized RNG and plain ECMP on the Clos.</p></div>
+  </div>
+</div>
+<aside class="notes">
+Under the rule I registered, failure behavior counts for the RNG only if it degrades more gracefully in every class and is never slower than the Clos afterwards.
+
+The even-spray RNG degrades more gracefully, but it is still slower than the Clos after a failure, because it started slow. Not an argument.
+
+Oracle weights hold throughput under link loss, but tie when a switch strands NICs: mixed.
+
+The Clos's weakness is specific: plain ECMP over parallel links. When one of four links between a spine and a leaf fails, the spine still sends its full share over the remaining three. Weighted ECMP fixes most of that; the LP split holds the Clos between 1.14 and 1.60. And the RNG gets its resilience from 21 percent more switches. So the fairest reading is that the big gap was between a reoptimized RNG and an un-reoptimized Clos.
+</aside>
+</section>
+
+<!-- 34. Part 06 divider -->
+<section class="divider" data-background-gradient="radial-gradient(55% 85% at 10% 60%, rgba(72,92,249,0.30), transparent 72%), radial-gradient(48% 70% at 96% 100%, rgba(72,92,249,0.22), transparent 72%), #0c0d12">
+<div class="frame center">
+  <p class="part">06</p>
+  <h2>Design map and limits</h2>
+  <p class="lead">When each fabric fits, what weighted routing would require, and what this study did not show.</p>
+</div>
+<aside class="notes">Part six: turning the results into guidance, and being clear about the limits.</aside>
+</section>
+
+<!-- 35. Design map: topology -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>06 · Design map</p>
+  <h2>Rail alignment and size decide the topology</h2>
+  <div class="body">
+    <table class="data" style="font-size:27px">
+      <tr><th style="width:31%">Condition</th><th style="width:25%">Fits</th><th>Evidence</th></tr>
+      <tr class="sel"><td>Collectives stay within rails, each plane fits two tiers</td><td>Per-rail Clos</td><td>r ≤ 1 under ECMP; 17–24% fewer switches than the smallest sampled RNG</td></tr>
+      <tr><td>Traffic crosses rails without PXN</td><td>All-rail tree, or all-rail RNG with matrix-aware weights</td><td>Per-rail Clos reaches 7.8–13.3% of cross-rail demand; the RNG saves 20.6–27.5% against the tree</td></tr>
+      <tr><td>Up to 4P² GPUs</td><td>Per-rail Clos</td><td>Bound 3G/P; no tested RNG costs less</td></tr>
+      <tr><td>Above 4P², up to 262,144 GPUs</td><td>RNG, if its routing reaches the LP split</td><td>Per-rail RNG saves 15.0–29.5%, all-rail 3.1–19.8%; ECMP r 2.2–12.1</td></tr>
+      <tr><td>Larger switch radix</td><td>Per-rail Clos up to a larger size</td><td>Doubling P quadruples the boundary</td></tr>
+    </table>
+  </div>
+</div>
+<aside class="notes">
+The design map has four axes; this slide covers the two that choose a topology.
+
+If your collectives stay within rails, which PXN arranges, and each rail fits in two tiers, use a per-rail Clos. It is the cheapest design we tested and needs only ECMP.
+
+If traffic must cross rails without PXN, you need an all-rail fabric: a tree, or an RNG with weights computed from the traffic matrix.
+
+Size relative to switch radix is the other switch. Below 4P squared GPUs the per-rail Clos wins, provably for the permutation class we studied. Above it, an RNG becomes a candidate, but only if its routing reaches the LP split. Bigger switches push the boundary out quadratically.
+</aside>
+</section>
+
+<!-- 36. Design map: routing and failures -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>06 · Design map</p>
+  <h2>Routing intelligence decides what an RNG delivers</h2>
+  <div class="body">
+    <table class="data" style="font-size:27px">
+      <tr><th style="width:31%">Condition</th><th style="width:25%">Fits</th><th>Evidence, × NIC bound</th></tr>
+      <tr><td>ECMP or oblivious spray</td><td>Clos</td><td>Tree 1.17 on both collectives; RNG 1.95 and 1.75</td></tr>
+      <tr><td>Load-aware spray or switch-local weights</td><td>Clos</td><td>RNG: REPS 1.60, 1.62; hose 1.82, 1.57; shortest 4.84, 2.68</td></tr>
+      <tr class="sel"><td>A controller that knows the job’s matrix</td><td>Either, with headroom on the RNG</td><td>Oracle 1.14, 1.01 vs tree 1.16, 1.10; RNG LP r 0.70, 0.68</td></tr>
+      <tr><td>Random link failures</td><td>Oracle RNG; reweighting the Clos narrows the gap</td><td>1–10% of links: oracle 1.00–1.11, Clos ECMP 2.07–5.33, Clos LP 1.14–1.60</td></tr>
+      <tr><td>A switch with NICs fails</td><td>Tie</td><td>Worst 2.00 with one backup NIC, 1.14 with seven</td></tr>
+      <tr><td>One panel or pod fails, 960 ToRs</td><td>Tree</td><td>A panel isolates 19.3% of live demand; a pod 4.9%</td></tr>
+    </table>
+  </div>
+</div>
+<aside class="notes">
+The other two axes. Routing intelligence: with ECMP or oblivious spray, choose a Clos. With load-aware spray like REPS, or with weights a switch can compute locally, still a Clos. Only when a controller knows the job's traffic matrix do the two fabrics tie, and then the RNG even has about 30 percent LP headroom on these collectives.
+
+Failures: under random link loss the oracle RNG holds best, but reweighting the Clos closes much of the gap. When a switch with NICs fails, everyone ties. And for correlated failure units, a shuffle panel is a bigger blast radius than a fat-tree pod.
+</aside>
+</section>
+
+<!-- 37. Controller cost -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>06 · Design map</p>
+  <h2>A weighted RNG needs a central controller</h2>
+  <div class="body">
+    <div class="grid2">
+      <div class="card"><p class="label">Tables</p><p>Per ToR of the 232-ToR design: up to 231 spray groups of 46 weighted links and 231 pointing groups of up to 4 next hops. WCMP-style slot replication is limited by table size.</p></div>
+      <div class="card"><p class="label">Sharing</p><p>Spray weights belong to a pair of ToRs. Each rail-attached ToR serves NICs of 17–18 servers, so jobs that share ToRs need weights from their combined matrix.</p></div>
+      <div class="card"><p class="label">Timing</p><p>Each job start, job end or link failure changes the LP: 10–82 s per solve. MoE traffic matrices may vary across iterations with token routing and expert load.</p></div>
+      <div class="card"><p class="label">Architecture</p><p>Collecting matrices, solving LPs and installing weights is central control, which conflicts with the distributed routing RNG presents as a strength.</p></div>
+    </div>
+  </div>
+</div>
+<aside class="notes">
+So what would it take to deploy the one mode that works? Four things.
+
+Tables: weighted spray needs a group per destination, not one group of all neighbors. On the 232-ToR design that is up to 231 groups of 46 weighted links per switch, and real switches express weights by replicating entries, which table size limits.
+
+Sharing: weights belong to ToR pairs, and a rail-attached ToR serves NICs from 17 or 18 servers, so co-located jobs need weights from their combined matrix.
+
+Timing: every job start, job end or failure means a new LP, tens of seconds each. Ring all-reduce is predictable, but MoE matrices can change every iteration with token routing, and our synthetic workloads used fixed matrices.
+
+Architecture: all of this is a central controller, which is exactly what RNG's distributed design avoids.
+</aside>
+</section>
+
+<!-- 38. Limitations -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>06 · Limits</p>
+  <h2>What this study does not show</h2>
+  <div class="body">
+    <div class="grid2" style="row-gap:28px">
+      <div class="card flat"><p><b>No hardware.</b> Packet runs cover 1,024 and 4,096 GPUs with three seeds; sensitivity runs use one.</p></div>
+      <div class="card flat"><p><b>Synthetic collectives.</b> One job on an idle fabric. No NCCL chunking or overlap. NVLink time excluded.</p></div>
+      <div class="card flat"><p><b>LP-only crossover.</b> The per-rail Clos and the large cost-saving RNGs were not packet-simulated.</p></div>
+      <div class="card flat"><p><b>PFC stalls.</b> RoCE over PFC stalled on Spraypoint: 215, 48 and 4 of 1,024 pairs below 0.001 of line rate. No cycle analysis yet.</p></div>
+      <div class="card flat"><p><b>RNG’s own transport.</b> The paper’s production flowlet transport, which picks among tens of flowlets partly by latency, was not tested.</p></div>
+      <div class="card flat"><p><b>Untested.</b> Mixed traffic, stale-weight intervals, failure frequency, worst-case 1:1 at the sizes found.</p></div>
+    </div>
+  </div>
+</div>
+<aside class="notes">
+Limits, plainly. Nothing here comes from switches or NICs. Packet simulations cover two sizes with three seeds. The collectives are synthetic, one job runs on an otherwise idle fabric, and NVLink time is not counted.
+
+The cost crossover is an LP result: I did not packet-simulate the per-rail Clos or the large cost-saving RNGs.
+
+RoCE over PFC stalled on Spraypoint in our runs, possibly from cyclic buffer dependencies, which Flattened Clos documents for expanders, but I did not search for cycles.
+
+And importantly, the RNG paper's production benchmark uses its own multipath transport with tens of flowlets, picked partly by latency, and finds parity with a fat tree. I did not test that transport. It is the most interesting next experiment.
+</aside>
+</section>
+
+<!-- 39. Conclusion -->
+<section data-background-color="#101218">
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>Conclusion</p>
+  <h2>Three findings</h2>
+  <div class="body mid">
+    <div class="col" style="gap:30px">
+      <div class="card accent fragment fade-up"><p style="font-size:31px;color:var(--text)">For collectives within rails, the per-rail Clos carried full-rate demand with an even split. No tested RNG used fewer switches while each rail fit two tiers.</p></div>
+      <div class="card accent fragment fade-up"><p style="font-size:31px;color:var(--text)">Above 4P² GPUs, per-rail RNGs saved 15–30% of switches under the LP split on sampled permutations. Adversarial permutations gave r of 1.032–1.074.</p></div>
+      <div class="card accent fragment fade-up"><p style="font-size:31px;color:var(--text)">At 4,096 GPUs, only weights from the exact traffic matrix matched the tree on both collectives. Whether a controller can estimate demand and update weights in time remains open.</p></div>
+    </div>
+  </div>
+</div>
+<aside class="notes">
+To close, three findings.
+
+One: for collectives that stay within rails, a per-rail Clos carries full-rate demand with nothing smarter than ECMP, and while every rail fits two tiers, no RNG we tested was cheaper.
+
+Two: above 4P squared GPUs, RNGs built one per rail save 15 to 30 percent of switches, but only under the LP's split and on sampled permutations; adversarial permutations push r above 1.
+
+Three: at 4,096 GPUs, the only way the RNG matched the tree on both collectives was with weights computed from the exact traffic matrix. Path diversity becomes usable capacity only through that split. Whether a real controller can estimate demand and update weights fast enough, especially for MoE, is the open question I would most like to see answered.
+</aside>
+</section>
+
+<!-- 40. Thanks -->
+<section data-background-gradient="radial-gradient(18% 26% at 14% 58%, rgba(133,149,250,0.30), transparent 100%), radial-gradient(55% 85% at 10% 60%, rgba(72,92,249,0.38), transparent 72%), radial-gradient(22% 30% at 94% 104%, rgba(133,149,250,0.34), transparent 100%), radial-gradient(48% 70% at 96% 100%, rgba(72,92,249,0.30), transparent 72%), #0c0d12">
+<div class="frame">
+  <div class="wordmark">Graph Fabric <span class="w">Lab</span><span class="dot"></span></div>
+  <div class="body mid">
+    <h1>Thank you</h1>
+    <p class="lead" style="margin-top:28px">Questions and discussion</p>
+    <div class="links">
+      <p class="muted">Code, data, logs</p><p><a href="https://github.com/restack/graph-fabric-lab">github.com/restack/graph-fabric-lab</a></p>
+      <p class="muted">Paper (PDF)</p><p><a href="https://github.com/restack/graph-fabric-lab/blob/main/paper/main.pdf">paper/main.pdf</a></p>
+      <p class="muted">arXiv</p><p class="text-2">[link pending]</p>
+    </div>
+  </div>
+  <p class="muted" style="font-size:26px">Yeongpil Yoon · Independent Researcher</p>
+</div>
+<aside class="notes">
+Thank you. The code, configurations, results, decision logs and the paper are all in the repository, and the arXiv version is coming. I am happy to take questions, and especially interested in hearing from anyone who has run weighted multipath or RNG-style fabrics in production.
+</aside>
+</section>
+
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.1,
+    maxScale: 2,
+    center: false,
+    hash: true,
+    slideNumber: 'c/t',
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    backgroundTransition: 'fade',
+    plugins: [RevealNotes]
+  });
+</script>
+</body>
+</html>
