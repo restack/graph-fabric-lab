@@ -4,20 +4,24 @@ Copyright 2026 Yeongpil Yoon
 This repository uses two licenses.
 
 Code: Apache License, Version 2.0 (LICENSE)
-  src/, tests/, scripts/, experiments/*.yaml, paper/scripts/, pyproject.toml,
-  uv.lock, and third_party/uet-htsim/overlay/ and build.sh.
+  src/, tests/, scripts/, experiments/*.yaml, paper/scripts/, .github/workflows/,
+  pyproject.toml, uv.lock, and third_party/uet-htsim/overlay/ and build.sh.
 
 Documentation, paper, figures and result data: Creative Commons Attribution 4.0
 International (LICENSES/CC-BY-4.0.txt)
   docs/, phase0/ to phase3/, paper/ (except paper/scripts/), results/,
-  decisions.tsv, .audit/, README.md, sources/README.md, CITATION.cff and the figures under these
-  directories.
+  decisions.tsv, .audit/, README.md, sources/README.md, CITATION.cff, slides/ and the
+  figures under these directories.
 
 Third-party software
   uet-htsim (https://github.com/ultraethernet/uet-htsim) is not included in this
   repository. third_party/uet-htsim/build.sh fetches it at a pinned commit. Its
   licenses are copied in third_party/uet-htsim/LICENSE-htsim and
   third_party/uet-htsim/LICENSE-Transport-WG.txt and apply to that code only.
+
+Web dependencies of slides/
+  reveal.js 5.1.0 (MIT) and the DM Sans and IBM Plex Mono fonts (SIL OFL 1.1) load
+  from jsDelivr and Google Fonts at view time. They are not included here.
 
 Third-party material
   sources/rng-2604.15261v3.pdf is G. Bernardi et al., "RNG: Flat Datacenter
