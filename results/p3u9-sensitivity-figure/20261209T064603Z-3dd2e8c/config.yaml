@@ -1,0 +1,15 @@
+# P3-U9 Part B figure from the newest p3u9-sensitivity result: completion time over the NIC bound at
+# seed 1 per variant (400 Gb/s, half and double message size, half and double queue) for RNG oblivious,
+# REPS, oracle and hose and tree REPS, beside the base column of P3-U5's and Part A's seed-1 runs
+# (src/rnglab/experiments/htsim_weighted_figure.py). Seconds; draws only.
+#   uv run rnglab run experiments/p3u9-sensitivity-figure.yaml
+experiment: p3u9-sensitivity-figure
+kind: htsim_weighted_figure
+seeds: [1]
+source: p3u9-sensitivity
+seed: 1
+variants:
+  base: {p3u5-weighted: [oblivious, reps, oracle], p3u9-distributed: [hose]}
+  labels: {base: "base (100G)", link-400g: "400 Gb/s", size-half: "size x0.5", size-double: "size x2",
+           queue-half: "queue x0.5", queue-double: "queue x2"}
+figure: phase3/figures/p3u9-sensitivity.svg

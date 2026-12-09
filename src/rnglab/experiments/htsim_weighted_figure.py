@@ -94,6 +94,8 @@ def _plot_variants(config: dict, record: dict, path: Path) -> dict:
     fig = Figure(figsize=(12, 4.2), layout="constrained")
     axes = fig.subplots(1, len(workloads), sharey=True, squeeze=False)[0]
     markers = dict(zip([m for f, m in lines if f == "rng"], "osD^v"))
+    top = max(r["completion"]["t_over_nic"] for r in runs.values())
+    ticks = [t for t in (1, 1.5, 2, 3, 5, 10, 20, 50) if t <= 1.2 * top]
     for ax, workload in zip(axes, workloads):
         x = np.arange(len(columns))
         for fabric, mode in lines:
@@ -104,7 +106,7 @@ def _plot_variants(config: dict, record: dict, path: Path) -> dict:
                     label=f"{LABELS[fabric]} {mode}")
         ax.axhline(1.0, color="#888888", lw=1, label="LP bound (= NIC bound)")
         ax.set_yscale("log")
-        ax.set_yticks([1, 1.5, 2, 3, 5, 10, 20, 50], ["1", "1.5", "2", "3", "5", "10", "20", "50"])
+        ax.set_yticks(ticks, [f"{t:g}" for t in ticks])
         ax.set_xticks(x, [spec.get("labels", {}).get(v, v) for v in columns], rotation=35, fontsize=8)
         ax.set_title(TITLES.get(workload, workload), fontsize=10)
         ax.tick_params(colors="#666666")

@@ -1,0 +1,37 @@
+# P3-U9 Part B: do P3-U5's ordering and verdict hold at 400 Gb/s, at half and double the message size,
+# and at half and double the switch queue? Same design, workloads and transport as P3-U5 and
+# experiments/p3u9-distributed.yaml; RNG oblivious, REPS, oracle and Part A's best scheme (hose), tree
+# REPS (the tree's better spray mode in P3-U5), seed 1 only; the permutation runs at 400 Gb/s only
+# (budget, logged in .audit/p3u9.tsv before this run). The base column is P3-U5's stored seed-1
+# runs and Part A's seed-1 hose run, read paired (src/rnglab/experiments/htsim_weighted.py, variants).
+# The design and the rule were fixed in .audit/p3u9.tsv before this run; scripts/gate_units/p3u9.py
+# applies them. Needs third_party/uet-htsim/build.sh (for -q_bdp). About 2.5 h on 8 workers; a rerun
+# resumes from the checkpoint directory.
+#   uv run rnglab run experiments/p3u9-sensitivity.yaml
+experiment: p3u9-sensitivity
+kind: htsim_weighted
+seeds: [1]
+workers: 8
+lp_workers: 8
+heavy_workers: 1
+checkpoint: results/p3u9-checkpoint
+sim: {end_us: 100000}  # UEC NSCC, 100 Gbps links (one NIC), MTU 4096, 1 us hops (htsim_graph defaults)
+lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1, time_limit: 3600}
+design: {gpus: 4096, ports: 64, placement: rail, tors: 232, p: 46, h: 4}
+workloads:
+  ring: {kind: ring, size: 100.0e+6}  # P3-U4's: 25 MB per ring edge
+  all_to_all: {kind: all_to_all, servers_per_group: 8, size: 16.0e+6}  # P3-U4's: 2 MB per pair, dispatch + combine
+  permutation: {kind: permutation, end_us: 2000, window_us: [1000, 2000]}  # P3-U1's matrix 0, long-lived
+weightings:
+  hose: {kind: hose}
+modes:
+  oblivious: {lb: oblivious, paths: 32768, fabrics: [rng]}
+  reps: {lb: reps, paths: 256}
+  oracle: {lb: oblivious, paths: 32768, weights: oracle, fabrics: [rng]}
+  hose: {lb: oblivious, paths: 32768, weights: hose, fabrics: [rng]}
+variants:
+  link-400g: {extra: [-linkspeed_gbps, 400]}  # NIC too; the queue stays 1 BDP, which grows 4x
+  size-half: {size_scale: 0.5, workloads: [ring, all_to_all]}  # the permutation has no size
+  size-double: {size_scale: 2.0, workloads: [ring, all_to_all]}
+  queue-half: {extra: [-q_bdp, 0.5], workloads: [ring, all_to_all]}  # ECN thresholds stay at 20% / 80% of BDP
+  queue-double: {extra: [-q_bdp, 2.0], workloads: [ring, all_to_all]}

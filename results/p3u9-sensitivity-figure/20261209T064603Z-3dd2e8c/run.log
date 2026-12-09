@@ -1,0 +1,4 @@
+2026-12-09 15:46:03,841 INFO experiment p3u9-sensitivity-figure kind htsim_weighted_figure seeds [1]
+2026-12-09 15:46:03,841 INFO git commit 3dd2e8ca9042e46cc2e0e66bd10cf4b5be9146bb (dirty code tree)
+2026-12-09 15:46:05,069 INFO drew phase3/figures/p3u9-sensitivity.svg from {'source_run': 'results/p3u9-sensitivity/20261209T035406Z-3fdf5f6', 'figure': 'phase3/figures/p3u9-sensitivity.svg', 'base_runs': {'p3u5-weighted': 'results/p3u5-weighted/20261208T130616Z-dcb2f25', 'p3u9-distributed': 'results/p3u9-distributed/20261209T024450Z-b7d7dee'}}
+2026-12-09 15:46:05,070 INFO done in 0.2 s

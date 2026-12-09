@@ -1,0 +1,58 @@
+{
+  "experiment": "p3u9-sensitivity-figure",
+  "kind": "htsim_weighted_figure",
+  "run": "20261209T064603Z-3dd2e8c",
+  "seeds": [
+    1
+  ],
+  "git": {
+    "commit": "3dd2e8ca9042e46cc2e0e66bd10cf4b5be9146bb",
+    "dirty": true
+  },
+  "started_utc": "2026-12-09T06:46:03+00:00",
+  "elapsed_s": 0.178,
+  "environment": {
+    "python": "3.13.9",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "networkx": "3.7"
+  },
+  "config": {
+    "experiment": "p3u9-sensitivity-figure",
+    "kind": "htsim_weighted_figure",
+    "seeds": [
+      1
+    ],
+    "source": "p3u9-sensitivity",
+    "seed": 1,
+    "variants": {
+      "base": {
+        "p3u5-weighted": [
+          "oblivious",
+          "reps",
+          "oracle"
+        ],
+        "p3u9-distributed": [
+          "hose"
+        ]
+      },
+      "labels": {
+        "base": "base (100G)",
+        "link-400g": "400 Gb/s",
+        "size-half": "size x0.5",
+        "size-double": "size x2",
+        "queue-half": "queue x0.5",
+        "queue-double": "queue x2"
+      }
+    },
+    "figure": "phase3/figures/p3u9-sensitivity.svg"
+  },
+  "result": {
+    "source_run": "results/p3u9-sensitivity/20261209T035406Z-3fdf5f6",
+    "figure": "phase3/figures/p3u9-sensitivity.svg",
+    "base_runs": {
+      "p3u5-weighted": "results/p3u5-weighted/20261208T130616Z-dcb2f25",
+      "p3u9-distributed": "results/p3u9-distributed/20261209T024450Z-b7d7dee"
+    }
+  }
+}
