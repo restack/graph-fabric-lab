@@ -95,7 +95,8 @@ def run(config: dict, log) -> dict:
             log.info("%s weights seed %d: %s, %d spray and %d point rows%s", name, seed, a["spec"],
                      a["weight_rows"]["spray"], a["weight_rows"]["point"], " (checkpoint)" if a["from_checkpoint"] else "")
         keys = sorted({(j["fabric"], j["workload"], j["seed"], _scale(config, j)) for j in jobs})
-        statics = dict(zip(keys, pool.map(_static, [config] * len(keys), *zip(*keys), [str(checkpoint)] * len(keys))))
+        f, w, s, scale = zip(*keys) if keys else ((),) * 4
+        statics = dict(zip(keys, pool.map(_static, [config] * len(keys), f, w, s, [str(checkpoint)] * len(keys), scale)))
     for (f, w, s, scale), st in statics.items():
         p = st["phases"][0]
         log.info("static %s %s x%g seed %d: LP r %.4f (%s), ECMP r %.4f, split r %s, %d pairs%s", f, w, scale, s,
