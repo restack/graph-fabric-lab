@@ -1,5 +1,5 @@
 \documentclass[sigconf,nonacm]{acmart}
-\settopmatter{printacmref=false}
+\settopmatter{printacmref=false,printfolios=true}
 \renewcommand\footnotetextcopyrightpermission[1]{}
 \pagestyle{plain}
 
@@ -24,6 +24,7 @@
 \keywords{datacenter networks, expander graphs, AI training fabrics, rail-optimized networks, multipath routing, packet spraying}
 
 \maketitle
+\raggedbottom
 
 \input{sections/01-intro}
 \input{sections/02-background}
@@ -41,6 +42,7 @@
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{refs}
 
+\onecolumn
 \appendix
 \input{sections/13-appendix}
 

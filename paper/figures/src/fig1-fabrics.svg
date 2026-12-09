@@ -142,13 +142,13 @@
   <text class="level mono" x="124.7" y="237.3">IR</text>
   <text class="level mono" x="89.1" y="237.3">OR</text>
   <path class="link-accent" d="M30 404 H62"/>
-  <text class="accent-text" x="72" y="409">s sprays to an IR neighbor, then points to t: 4 hops</text>
+  <text class="accent-text" x="72" y="409">Four hops from s to t via an IR neighbor</text>
   <path class="link-info" d="M30 430 H62"/>
-  <text class="note-start" x="72" y="435">other spray choices; thin arrows: pointing next hops</text>
+  <text class="note-start" x="72" y="435">Other spray choices and pointing next hops</text>
 
   <!-- (b) rail-optimized fat tree, one rail group -->
   <rect class="frame" x="490" y="10" width="460" height="440" rx="7"/>
-  <text class="title" x="506" y="38">(b) Rail-optimized fat tree</text>
+  <text class="title" x="506" y="38">(b) All-rail tree</text>
   <path class="wire-faint" d="M639.2 150 L639.2 102"/>
   <path class="wire-faint" d="M639.2 150 L724.2 102"/>
   <path class="wire-faint" d="M639.2 150 L809.2 102"/>
@@ -282,6 +282,6 @@
   <text class="label-start" x="506.0" y="246.0">rail</text>
   <text class="label-start" x="506.0" y="266.0">leaves</text>
   <text class="label-start" x="506.0" y="356.0">servers</text>
-  <text class="note-start" x="506.0" y="410.0">NIC i of every server goes to rail leaf i; P/2 servers per rail group.</text>
-  <text class="note-start" x="506.0" y="434.0">Switches: 2-tier 3G/P, 3-tier 5G/P (G GPUs, P ports).</text>
+  <text class="note-start" x="506.0" y="410.0">NIC i connects to leaf i. Each group has P/2 servers.</text>
+  <text class="note-start" x="506.0" y="434.0">Two tiers use 3G/P switches. Three use 5G/P.</text>
 </svg>

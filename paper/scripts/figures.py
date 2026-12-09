@@ -2,7 +2,7 @@ r"""Build the paper's figure PDFs in paper/figures/.
 
 Run from the repository root:
 
-    uv run --with playwright python paper/scripts/figures.py
+    uv run --with cairosvg --with playwright python paper/scripts/figures.py
 
 Every plot is drawn at its printed size, \textwidth or \columnwidth, and included without
 scaling, so a font size set here is the size in the paper. check_figure_text.py beside this script
@@ -28,7 +28,7 @@ from matplotlib.figure import Figure
 from playwright.sync_api import sync_playwright
 
 from rnglab.experiments import collective_lp
-from rnglab.experiments.figure13 import COLORS, LABELS
+from rnglab.experiments.figure13 import COLORS
 from rnglab.experiments.tier_crossover import RAILS
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -76,7 +76,7 @@ def crossover(pdf: Path) -> None:
     curve = json.loads(P3U8_RUN.read_text())["result"]["curve"]
     points = json.loads(P3U8_FIGURE_RUN.read_text())["result"]["lp_points"]
     ports = sorted({r["ports"] for r in curve})
-    fig = Figure(figsize=(TEXTWIDTH, 2.55), layout="constrained")
+    fig = Figure(figsize=(TEXTWIDTH, 2.75), layout="constrained")
     fig.get_layout_engine().set(h_pad=0.02, w_pad=0.02, wspace=0.03)
     axes = fig.subplots(1, len(ports), sharey=True)
     for ax, p in zip(axes, ports):
@@ -101,13 +101,15 @@ def crossover(pdf: Path) -> None:
                     ms=4, mfc=color, mec="white", mew=0.6, label=f"{CROSSOVER_LABELS[rng]}, LP sampled 1:1")
         boundary = RAILS * p * p / 2
         ax.axvline(boundary, color="#888888", lw=0.8, zorder=0)
-        ax.text(boundary * 1.08, 7.3, "4P\u00b2 GPUs: rails\nneed 3 tiers", fontsize=7, color="#444444", va="top")
+        ax.text(boundary * 1.08, 15.8, "3 tiers above\n4P\u00b2 GPUs", fontsize=7, color="#444444", va="top")
         ax.set_xscale("log", base=2)
         ticks = [2**k for k in range(10, 19)]
         ax.set_xticks(ticks, [f"{t // 1024}K" for t in ticks])
         ax.minorticks_off()
         ax.set_xlim(g[0] / 1.1, g[-1] * 1.1)
-        ax.set_ylim(0, 7.5)
+        ax.set_yscale("log", base=2)
+        ax.set_ylim(0.9, 18)
+        ax.set_yticks([1, 2, 3, 5, 7, 10, 16], ["1", "2", "3", "5", "7", "10", "16"])
         ax.set_title(f"{p}-port switches")
         ax.set_xlabel("GPUs (8 per server, NIC i on rail i)")
         ax.grid(axis="y", color="#e6e6e6", lw=0.6)
@@ -131,11 +133,15 @@ def ring_row(pdf: Path) -> None:
         fig.get_layout_engine().set(wspace=0.08)
         return fig
 
+    # Keep figure text consistent with the name of the reference fabric in the paper.
+    original_labels = collective_lp.LABELS
+    collective_lp.LABELS = {**original_labels, collective_lp.FT: "All-rail tree"}
     collective_lp.Figure = printed
     try:
         collective_lp._plot_collectives(run["result"]["curves"], config, pdf)
     finally:
         collective_lp.Figure = Figure
+        collective_lp.LABELS = original_labels
 
 
 def _bar(ax, x, t: dict, color: str, alpha: float, width: float, label=None) -> None:
@@ -146,7 +152,7 @@ def _bar(ax, x, t: dict, color: str, alpha: float, width: float, label=None) -> 
 
 def _finish(fig, axes, yticks: list, path: Path, ncols: int, top: float | None = None) -> None:
     for ax in axes.ravel():
-        ax.axhline(1.0, color="#888888", lw=0.8, label="LP bound (= NIC bound)")
+        ax.axhline(1.0, color="#888888", lw=0.8, label="NIC and LP bound")
         ax.set_yscale("log")
         if top:
             ax.set_ylim(top=top)
@@ -176,7 +182,7 @@ def weighted(pdf: Path) -> None:
     rng.insert(rng.index("agnostic") + 1, "hose")
     bars = [("rng", m) for m in rng] + [("fat_tree", m) for m in modes
                                          if "fat_tree" in modes[m].get("fabrics", ["rng", "fat_tree"])]
-    fig = Figure(figsize=(TEXTWIDTH, 2.45), layout="constrained")
+    fig = Figure(figsize=(TEXTWIDTH, 2.7), layout="constrained")
     fig.get_layout_engine().set(h_pad=0.02, w_pad=0.02, wspace=0.02)
     axes = fig.subplots(1, len(workloads), sharey=True, squeeze=False)
     x = np.arange(len(bars))
@@ -184,18 +190,18 @@ def weighted(pdf: Path) -> None:
         for i, (fabric, mode) in enumerate(bars):
             c = row[fabric, workload, mode]
             _bar(ax, x[i], c["completion.t_over_nic"], COLORS[fabric], SHADE.get(mode, 0.8), 0.7,
-                 LABELS[fabric] if mode == "oblivious" else None)
+                 ("all-rail tree" if fabric == "fat_tree" else "RNG") if mode == "oblivious" else None)
             ax.scatter(x[i], c["completion.fluid_over_nic"]["mean"], marker="_", s=90, color="black", lw=1, zorder=3,
                        label="max-min on its paths")
             ax.scatter(x[i], c["completion.split_over_nic"]["mean"], marker="D", s=14, facecolor="none",
-                       edgecolor="black", lw=0.7, zorder=3, label="fluid r of its split")
+                       edgecolor="black", lw=0.7, zorder=3, label="fluid time for split")
         ecmp = row["rng", workload, "oblivious"]["completion.ecmp_over_nic"]["mean"]
-        ax.axhline(ecmp, color=COLORS["rng"], ls="--", lw=0.9, label=f"{LABELS['rng']} ECMP even split")
+        ax.axhline(ecmp, color=COLORS["rng"], ls="--", lw=0.9, label="RNG even split")
         ax.set_title(TITLES[workload])
         ax.set_xticks(x, [MODES[m] if f == "rng" else f"tree {MODES[m]}" for f, m in bars], rotation=40, ha="right",
                       rotation_mode="anchor")
     top = max(row[b[0], w, b[1]]["completion.t_over_nic"]["max"] for b in bars for w in workloads)
-    _finish(fig, axes, [1, 1.5, 2, 3, 5, 10, 20, 50], pdf, ncols=6, top=1.4 * top)
+    _finish(fig, axes, [1, 1.5, 2, 3, 5, 10, 20, 50], pdf, ncols=3, top=1.4 * top)
 
 
 def main() -> None:
