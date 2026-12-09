@@ -1,0 +1,4 @@
+2026-12-09 16:56:57,778 INFO experiment p3u10-figure kind rail_failures_figure seeds [1, 2, 3]
+2026-12-09 16:56:57,778 INFO git commit 36d9ee4952ae8bb8505cc879df632bc2454d85df
+2026-12-09 16:56:58,628 INFO drew phase3/figures/p3u10-failures.svg from results/p3u10-failures/20261209T063817Z-70b27af
+2026-12-09 16:56:58,629 INFO done in 0.2 s

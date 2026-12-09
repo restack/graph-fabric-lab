@@ -1,0 +1,38 @@
+# P3-U10: collective completion time after failures on the per-rail Clos (192 switches), the 3-tier rail
+# fat tree (320) and the cost-saving RNG (232 ToRs, d 46, Spraypoint p 46 h 4), 64 ports, 4,096 GPUs, rail
+# placement (src/rnglab/experiments/rail_failures.py). One spine, aggregation, leaf or ToR; one link; random
+# link failures at 1%, 5% and 10% of each fabric's switch-to-switch links. Stranded NICs are dropped and
+# reported, or moved over NVLink to the next rail's NIC (pxn1, the rule's model) or to all 7 others (pxn7).
+# Completion: LP, ECMP (even split) and max-min fluid, over the no-failure completion of the same fabric
+# and of the Clos. The rule and these settings were fixed in .audit/p3u10.tsv before this run;
+# scripts/gate_units/p3u10.py applies it. A rerun resumes from the checkpoint directory.
+#   uv run rnglab run experiments/p3u10-failures.yaml
+experiment: p3u10-failures
+kind: rail_failures
+seeds: [1, 2, 3]
+workers: 6
+heavy_workers: 6  # RNG jobs (Spraypoint LPs, about 1-2 GB each)
+checkpoint: results/p3u10-checkpoint
+design:
+  gpus: 4096
+  ports: 64
+  rng: {tors: 232, p: 46, h: 4}
+fabrics: [clos, tree, rng]
+workloads:
+  ring: {kind: ring, size: 100.0e+6}  # P3-U4/U5's: 25 MB per ring edge
+  all_to_all: {kind: all_to_all, servers_per_group: 8, size: 16.0e+6}  # P3-U4/U5's dispatch + combine
+  permutation: {kind: permutation}  # Clos leaf permutation on clos and tree, P3-U1's class permutation on rng
+switch_roles:
+  clos: [spine, leaf]
+  tree: [spine, aggregation, leaf]
+  rng: [tor]
+instances: 4  # switches and single links per role and seed
+levels: [0.01, 0.05, 0.10]
+trials: 3  # nested random-link trials per level and seed
+lp:
+  clos: {solver: ipm, tolerance: 1.0e-7, threads: 1}
+  rng: {solver: pdlp, tolerance: 1.0e-5, threads: 1, time_limit: 3600}
+fluid:
+  clos: [even]
+  tree: [even]
+  rng: [even, lp]
