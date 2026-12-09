@@ -52,5 +52,5 @@ Tables: reproduction summary (section 4), 1:1 cost (section 5), transport (secti
 ## Open before submission
 
 - Endorser in cs.NI (operator).
-- Public repository: the paper cites https://github.com/restack/graph-fabric-lab. Before it goes public, remove the press and talk copies and `paper/paper-review.md` from history. The RNG paper may stay (CC BY 4.0, `sources/README.md`).
+- Public repository: the paper cites https://github.com/restack/graph-fabric-lab. History was cleaned on 2026-12-09 (press and talk copies and `paper/paper-review.md` removed; `docs/commit-map.tsv`). The RNG paper stays (CC BY 4.0, `sources/README.md`).
 - A license for the code and the paper (the operator decides).

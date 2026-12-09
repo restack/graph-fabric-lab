@@ -131,4 +131,4 @@ PFC 위 RoCE를 쓰면 Spraypoint에서 flow가 멈춘다. P3-U3의 작은 그�
 - **논문(arXiv 개인 제출)**: 중심 주장은 "비용 절감이 나는 sparse RNG가 AI collective에서 LP 용량에 닿으려면 잡 트래픽에 맞춘 가중 분할이 필요하다. 균등 spray, REPS, 행렬 무관 가중치로는 부족하다"이다. 한계도 함께 적는다. 순열에서는 oracle도 1.40이고, ring은 기준에 걸치며, 시험한 행렬 무관 가중치는 하나이고, 혼잡 제어는 UEC 기본 하나다. 관련 연구(Jellyfish, Kassing 등의 HYB, MoX)와의 차이는 ToR 수준 RNG, AI collective, 실제 transport 방식 위의 측정이다.
 - **H4**: Spraypoint 경로 집합의 buffer dependency graph에서 사이클을 찾는다. PFC 관찰이 출발점이다.
 - **RQ5 슬라이스**.
-- **공개 전 정리**: 언론 기사·발표 사본과 `paper/paper-review.md`를 git 이력에서 지운다. RNG 논문(CC BY 4.0)은 남긴다. 목록은 `sources/README.md`에 있다.
+- **공개 전 정리**: 2026-12-09에 끝냈다. 언론 기사·발표 사본과 `paper/paper-review.md`를 git 이력에서 지웠다. RNG 논문(CC BY 4.0)은 남겼다. 목록은 `sources/README.md`, 옛 커밋 id 대응은 `docs/commit-map.tsv`에 있다.

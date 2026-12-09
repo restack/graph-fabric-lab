@@ -174,6 +174,8 @@ Each fit is an inference conditional on the stated traffic and routing. Sources 
 
 ## Front matter and artifact availability
 
+Commit-map sentence: `docs/commit-map.tsv` (320 development commits; 319 map to published commits, and 68cd8d9 was pruned because it only added `paper/paper-review.md`). It was generated from git-filter-repo's commit map on 2026-12-09. All 123 commit ids cited in tracked files map to published commits (`decisions.tsv`, 2026-12-09 history-cleanup row).
+
 The title and author details follow the rewrite brief and the author's release decision (`decisions.tsv`, 2026-12-08T18:57:08Z). The release contents follow `src/rnglab/`, `tests/`, `third_party/uet-htsim/build.sh`, `experiments/`, the run-output rules in `.gitignore` and `docs/status.md`:12. The Claude acknowledgement follows the same release decision. The Codex acknowledgement describes this revision. The paper makes no hardware or end-to-end training measurement claim.
 
 ## Bibliography

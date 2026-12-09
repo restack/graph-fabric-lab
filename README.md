@@ -27,7 +27,7 @@ uv run rnglab run experiments/u5-figure14.yaml
 
 The command prints a run directory containing the configuration, log, and `result.json`. Substitute another YAML file to run its experiment. Capacity experiments solve LPs with HiGHS. For packet simulations, first run `third_party/uet-htsim/build.sh` to build uet-htsim with the GraphSwitch overlay. [Experiment settings and run records](docs/experiments/README.md)
 
-Run `uv run pytest` for the software tests and `uv run python scripts/gates.py` to check recorded results against the study’s decision rules. Each hypothesis has a rule registered before its full run. The logs record subsequent changes. [Decisions](decisions.tsv) · [Audit logs](.audit/)
+Run `uv run pytest` for the software tests and `uv run python scripts/gates.py` to check recorded results against the study’s decision rules. Each hypothesis has a rule registered before its full run. The logs record subsequent changes. Commit ids in run records, logs and the paper come from the development history, which was rewritten to remove third-party copies before release. The commit map gives the published commit for each. [Decisions](decisions.tsv) · [Audit logs](.audit/) · [Commit map](docs/commit-map.tsv)
 
 **Technical guides** · [Topology diagrams](docs/topologies/README.md) · [Spraypoint routing](docs/routing/spraypoint.md) · [Shortest-path routing](docs/routing/shortest-path.md)
 

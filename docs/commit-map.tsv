@@ -1,0 +1,321 @@
+old	new	date	subject
+d74c18fb828a27e925ef43b7ef2ef02d5ea7ec53	d74c18fb828a27e925ef43b7ef2ef02d5ea7ec53	2026-12-07	chore: set up graph-fabric-lab with brief, paper source, and decision log
+3debf537f2d646e4b80bfecc8914e0b669a6051c	7a3f6646e446c0e9f00e8736163cc00b8acef643	2026-12-07	docs(phase0): add source cross-check, related work, talk notes, and gate report
+95fdc4655593e809a8e7564ab232feb103d835d9	37c759e39dd349d07c49b648af543a7ae5ebde06	2026-12-07	docs(phase0): apply trail review to the gate report
+852670b73d810071275a1f3ea68bfb9c2d879ee4	81599d1d9d859e1109a49ea32f08c85eaff77ebe	2026-12-07	docs(phase0): record gate decisions and study spraypoint-flow-bypass
+1bd13343938b32f47b9a0ea8c5060807df6f2fc1	a0512b61d83f179394acfdc27990a50aedd64e22	2026-12-07	docs(phase1): add the reproduction plan with data shapes and unit gates
+815d22ba4e4967e36eae89d830c50ff9db95d7fb	c175c9ef52341959f972dd727c7d3c3e370bf001	2026-12-07	feat(rnglab): add the uv project, run CLI and gate script
+16a4c472815e698c127648f14fe276d1691867e3	0c2beaecee7269d47219a2e9cb50a797413f83cc	2026-12-07	feat(topology): add the random regular Topology and its graph metrics
+2a2b2780bd80bc37398be52a03dc2c6476da6156	0237dbd84204da38bca4a2dc96a287fca7d1a609	2026-12-07	feat(spraypoint): build Spraypoint routing tables with a verifier and path lengths
+e385e72f1c8a2ca0268e4733d7836d53d786b59e	75094245c168fbc0a262d7268e1c974638795432	2026-12-07	chore(results): record the U1 and U2 gate runs
+4dd1d1a29f2f331206f6f541c627886941cc829c	8ccfbee0df7f7e825eba8569e408c8e2c75a5b35	2026-12-07	chore(decisions): supersede a stale U1 evidence path and log the test mutation check
+cc994fb93cbbf113dfe3f975754731713fd9f1f0	88d53fceae3d148f1d65ce3dc8124fd106aadde6	2026-12-07	chore(gates): load per-unit gate files and add LP and plotting deps
+46a7c59d78160187e9e9810050ebb3869cc57c1a	48590068c80e704fbbad3f9ef6f15c1fa2e401b5	2026-12-07	refactor(rnglab): look up graph generators by name in one registry
+601e9b9b8d002e4c49d86c6b928567b1b30d2579	00ddc8f3ca09b63139acde81e12d6703dddc6876	2026-12-07	docs(status): mark Phase 1 running with four parallel units
+c4172174e5e08bccce4de45e49de0909f4a00ff2	a7ada37cc0f91fa2f85dba9482edebd0b207a685	2026-12-07	feat(model): add the section 7 closed-form models, the 7.4 design and fat-tree counts
+278c0f720b243986c36d889d1e64f33722a16138	8ee71ef5ff8a3aec23961aad4bf00d1d03a69d0d	2026-12-07	feat(experiments): add U5 runs for Figures 7, 11 and 14 models and their gates
+d38de391078cb6015415b80221f8c76fde81a117	4ac14a5099cac759ae789ae96e35f31c058e8941	2026-12-07	feat(paths): add per-pair min cut, k-shortest paths and entry counts
+c8a0539a6cce2ae0917832e7ce1a2eef3851c391	e833639a737b7248a342d0f579c919822c5a7c58	2026-12-07	feat(model): add footnote 7's approximation, which Figure 11's n panel plots
+c96ec7a18b6d87045af17d7a64e95f6451da77ac	b85f3eebb4aa32666ca0c8089ec9090ec29a5e20	2026-12-07	feat(traffic): add permutation, clique, hubs and matchings demand lists
+bc37d3be80bbf883b75e59e2a25f614dc953cbf1	af7116211b39149c8f3b4c1694f1c28ba7f42cfc	2026-12-07	feat(oversub): solve the Spraypoint flow LP and the ECMP uniform-split load
+b09072fb66494745e2a683d47e4b0ce0bef241d4	c69d130f6161cbb0884e7bac4a4ddc7bf64d343e	2026-12-07	feat(experiments): run LP and ECMP oversubscription at S2 and L with U4 gates
+b8565d8d59ab2f4daee2b809aa6f22b0158892e8	44afebdc72f72d59986959bf69e5bb25a13a0f4d	2026-12-07	docs(u5): record the U5 gate runs, figures and notes
+f2a5e5bbcbde5757adfb1f924ab4cf321a596fa6	f26da6d4e9d6398fdcfd01d89c896da52b8d0111	2026-12-07	feat(shufflebox): trace ShuffleBox plants into router graphs
+ddca620e6afacd5a3b78f540f5850b7a45813f92	91715d228e06b0707ffbea157bfcac81a74f01d4	2026-12-07	merge: phase1/u5 closed-form models, Figure 11 model curves and Figure 14
+625b3a8baf0c5d29e4be5668990bb4ec66aec986	57cceb73b107b952f5b867ff6f039f869139467f	2026-12-07	chore(decisions): log the U5 review and merge
+1beb9b7c0a704eca5338690916fda5f4071a3d7a	cf8f81dd80678f995d915184a1f4a4be2ba34988	2026-12-07	feat(experiments): add min cut and table size experiment kinds for U3
+72c5d8eacb6ae8c5f8417f160a52126d8ccaa404	33cb24a23bba9ce758a6d204b537ecb5dd06d4c5	2026-12-07	feat(experiments): compare ShuffleBox and random regular graphs
+594516f75fd181f9fdb72b1014fce785148b49ef	854d1b564bbabe686e4b86c9627afc0827ce7437	2026-12-07	chore(results): record the U7 runs and their gate checks
+301805b8ef46d84f4c6bae18fec3c35a66e7a6ff	fd66b708edfc72113a9b388ba48d9a370721bf0d	2026-12-07	docs(phase1): record U7 construction choices and results
+cd754eeec76e201d6758d49d1026770af6c89247	931c106daa35652565d388d8f4668dc0ecfefcab	2026-12-07	merge: phase1/u7 ShuffleBox quasi-random generator
+d95b73a458e9e414d4f6e2908f1a6c3ed31ef24a	3d38ca72c875ccb640b02efa7201926502c7775d	2026-12-07	chore(decisions): log the U7 review and merge
+1d6142620d2a1d83be89536d5e2a8569a69ce467	d9812ece605a0ce08d713b45856082ae8a7f59a7	2026-12-07	feat(paths): add a uniform tie rule to k-shortest paths
+d5695db232fdbd409cd65c32d893aa0827330b2f	f6e38e7b641868f8597511a862541bdee4649eca	2026-12-07	feat(gates): add the U3 gate unit for F.3, Figure 12 and table size
+3704a9aba682ad6a948ec469e389636eab95b687	e7047984276b173e9c362004d3ca0ac316afcf8a	2026-12-07	chore(results): record the U3 min cut and table size runs
+c7b7d7fc45955ea61b9e59a8d279e5e7786cd50e	8b33b210f9be6c56d4e07184aa915c270ed7d5fd	2026-12-07	chore(results): record the U3 cross-check and k-shortest tie runs
+05245ca5e9d71675fd6f53b03c44ea26cecc19b3	9a3a5cc737a68e9cb12457ed8c43e6e1c252d571	2026-12-07	docs(phase1): add the U3 notes and decision trail
+e49c25a093da20081068c0875d21f6ae77f73811	203e72cb106812c1cbb86095fce52afa0dafd7e4	2026-12-07	merge: phase1/u3 min cut, k-shortest paths and table size
+059386d4d6f3b0fff8ca08eb398d299507dec270	e07943940539ab2d0f152cc648d958e38643535f	2026-12-07	chore(decisions): log the U3 review, merge and gate rulings
+852af7e2a3fc8175e11c3814d7f151b01cb1c665	7d3ccf011aa7eac6072c011347fbddc254b973a2	2026-12-07	perf(oversub): solve the L LPs with PDLP at KKT tolerance 1e-5
+c5ce8ba21bcb125a5432fa58501fe57b3d772695	d4b61319792c1348c1de78fa11cb7d444a5a34a3	2026-12-07	docs: record the restack remote and the push rule
+fba73c7ddcd376042d8a9e966b37d735e52c3971	09f764d100e79e44a5f27282114ca904afe736d9	2026-12-07	docs(status): defer the public release review to the end of the work
+d1fedf75a283965baef90b130eb1283a0bba4801	2c0894d4fc0a44c02c3da96cce2f91db56a0c26c	2026-12-07	chore(results): record the U4 S2 and L oversubscription runs
+4e953560f2e0e39d401618b829d6909b3828eb0a	3c59b5d8c2582472e94a952f900be1569496de68	2026-12-07	docs(phase1): add U4 notes on the oversubscription LP, solver choice and ECMP split
+2de7965a3e2eac3e7fc623058a8b32afc399b25e	85ce32d41c4c318f2f421e8e5788a894003204f9	2026-12-07	chore(audit): add the U4 decision trail
+cff69d1d8e11ff0cc9c8ea0d4b61dda3beb85460	caa599cf20ff0b36620cba3b3f455b32590cc81d	2026-12-07	merge: phase1/u4 traffic matrices, Spraypoint LP and ECMP oversubscription
+a75bce51729ad7e29352215fbf062b08f0d01d96	7fc94ff090c8bec71928c7d6b618f2f8b4a8e435	2026-12-07	chore(decisions): log the U4 review, merge and the generator ruling
+e73200ce7efdaa17e4ec026e56e209de5b290616	eb09659f562ad75c020258f8e2a8453c55ce74c5	2026-12-07	feat(fattree): add the 3-tier fat tree and its up-down routing
+f655a6de9c7ea9f27ad29b80ea9166ee0c3c6fec	aa49d44891b98a3fc953c763418a4034f80cf5d1	2026-12-07	feat(experiments): add the Figure 13 sweep and the U6 gates
+367a4c72fd2acbec2e548d3f3aa3766a2c21c8d0	44406cdc3ce5dde5ed53c1525dfd70b1f72c3882	2026-12-07	test(fattree): check every ToR pair gets the ToR degree in disjoint paths
+7c194196d2d5d6b73d80e55c4e5b4dbaaf68eb31	6b0101827d06f1b9e0610a39bed2dcdf91877223	2026-12-07	feat(experiments): add the U6 min-cut config for the Figure 13 RNG design
+93ae6b5894c4d8720ca9eed50b55be4a133b6575	36507ba1dfdfa25c539a517202b9849f3999805a	2026-12-07	chore(results): record the U6 Figure 13, min-cut and paper-scale matchings runs
+573135884322657d25eb0797217df57752ed810a	64207775b952e9f9c6f76c94e9bc40cb6848e76e	2026-12-07	docs(phase1): add U6 notes on the fat tree, Figure 13 and the matchings stop
+de3d29d5ef1a26bf108e5267e934278e3b5d91ae	ac9904754b12abfdac7de1252e3ab094f791e663	2026-12-07	chore(audit): add the U6 decision trail
+e2b3b2f0f7c09d493b19797e39f6da8120b9cbb0	27658618fd358b31957c0078f727cdef67b49fe3	2026-12-07	merge: phase1/u6 fat tree, up-down routing and the Figure 13 sweep
+ecaa44088cb58de58895ab4cc1deab16fad860ed	ed261bfede11a8517f9188bfeb0c1c2c7d25ea0f	2026-12-07	chore(decisions): log the U6 review and the Figure 13 matchings stop
+63f0cd23df0498c02e0fa39bd018a4d6965098c2	2991b980de9a54e85603119ee3fca31955b42b3b	2026-12-08	chore(decisions): log the Figure 13 paper-scale decision
+082606751416af999bfff2075410188837905e57	1140abc611baba918e4d346dda9a58921820b1de	2026-12-08	feat(fattree): add pod_cut_bound, the fat-tree r without building the tree
+52ba2d160cee02654834f6425a88a1606db715f4	a373f80541175713729ea6de326ac111f5766939	2026-12-08	feat(experiments): add the paper-scale matchings run and its U6b gates
+2c3559f32e5c15d207a891d25474d40da7eb29c3	944a4e2650875c064bd297587858c6bb53ff71ab	2026-12-08	feat(experiments): add the Figure 11 LP sweep over n, d, p and h
+144dc4f3f76d076e87f313eab21db99a12d61790	f6cc36ee951a36025d43d35652e094ca6d77318a	2026-12-08	docs(phase1): draft the reproduction report with the settled results
+77dde48d1595ed85f7b3659ed3c26473127b4150	ce25fb1e964cb4d740a369aff595cea48ba713a2	2026-12-08	chore(results): record the paper-scale matchings run and its figure
+315b5484620871900679e9e68cea0eb6246e954e	0d038486dcd9bfde1e1c53f08daf963ad67a385c	2026-12-08	docs(phase1): add U6b notes on the paper-scale matchings panel
+3c585ef23e96cf5fb2e81044362561f7ba446e2a	7558593c77f86d48b5ac387807967ba19a1fd211	2026-12-08	merge: phase1/u6b Figure 13 matchings at paper scale
+1a1b14ad3031cfe4d82d1c56ead234442e76819f	e03a34e28861c77f4148958357f4c91e489c7445	2026-12-08	chore(decisions): log the U6b review and merge
+3f0782ed69773f1bd9761e9ce2363dd9256a2310	59898e1c76dcacb71968d02de3340e5ac19e8dc0	2026-12-08	fix(experiments): leave LPs stopped at the time limit off the Figure 11 plot
+3708d6f82d1241fee160e3684c7c7db7595420d8	5b3a8eeb84d4f7ea3344954de556744866e7ff6c	2026-12-08	feat(gates): add the U8 Figure 11 LP gates and model error table
+addc7374f3bef0de66bb95afd01a0518eb176746	0bba70f5e98fb907fdaa905a833f0673e300a71a	2026-12-08	chore(results): record the U8 Figure 11 LP run and figure
+04c2cc63579a34fa4f425f3b0cd81627ab5d2c5f	808c34fa4495d3c59ed6a86916153849a42b0850	2026-12-08	docs(phase1): add U8 notes on the Figure 11 LP curves and model error
+bebb4b5c0f503439494e664edf7cadc618c9c4e8	dfc4ef0882d003915752981f742131654bd81aa0	2026-12-08	chore(audit): add the U8 decision trail
+5c2c8069d9cbbe5ce2ef257c538f1bbd57d2d766	79bec563f065750300ed88bb3d801e806ccbc9f1	2026-12-08	merge: phase1/u8 Figure 11 LP curves and model-vs-LP error
+02ea9891ef8ad99d8cb4eb8e9c358bd0c123c36d	55c1c98571f44ec127482281ad444c7a6ff4ec4f	2026-12-08	docs(phase1): finish the reproduction report
+b553347da4b065647f87369b33efa2b8ef5d17dc	506dbd002c6b5fa340d7cf4a586cc62bca962ba3	2026-12-08	docs(phase1): apply the trail review to the reproduction report
+099fb7f954678144e173fdf7d215afe3928c40b4	68ff996bd9d650314666c4d6d8280a818ea95100	2026-12-08	docs(phase2): add the failures and expansion plan
+e79524de2e02bd993b00f7743c67898649726ca5	6114d2ccfaa98d78f75c688b6724a3406ae06901	2026-12-08	test: recompute stored Phase 1 numbers before the Phase 2 refactor
+0f55e092e4138d1b407b0878109cad8af188d51d	801a4199b6c3d265dcced1552cb91ba7d3627562	2026-12-08	feat(topology): carry parallel links as arc capacities
+01d59c37cec5a705461e83f2292557033149fc78	dd91af2359b4b9a604b1d3791991a7d10e8cf7e6	2026-12-08	feat(shortest): ECMP shortest-path routing for any graph
+552358cf866ef8e0c97d316d18ad0a5e1c5b4737	0a922c3bc6d92d325d858262dda2a6869def40a5	2026-12-08	feat(fattree): build pods of any ToR count with parallel links
+5358669c0ad86416c0340f279235f69fdb6cee3c	c0fb65a7efb8a6513f6286075348103ffd6fca50	2026-12-08	feat(failures): pure fail() and ShuffleBox lost links
+93acc25531bb594facbc8952b9828268f770bf09	77f2db2f7dec71ffb6c9a6b4fbbbb74fae76b823	2026-12-08	feat(experiments): ECMP shortest-path min cuts for Figure 12
+31cd53b00294e6eb647893b58157c4f3c799ed3b	4093a7d996dd4986c6c69ab32923a12e7be423b0	2026-12-08	feat(experiments): reduced-scale design candidates for clique and hubs
+7878a36399c427a6ceb872aaa05c2a760249f77b	13caaea2b3b6cb3f617f9fa7b15e43012e0148a8	2026-12-08	feat(gates): add the P2-U0 gates and their runs
+457603952daea254f662bb98e4ab9857271bc9fb	b4113f02787d48bb7993dc921d3a5988cbf48a06	2026-12-08	docs(phase2): record the P2-U0 shapes, fat tree, designs and failure handling
+aec010319934ed6b8e22cb952abc5f9f0f4f31db	2ce09e32326ff0cab3b4968080497be89b340522	2026-12-08	chore(audit): add the P2-U0 decision trail
+2b932d5860aac38bfc4514c9eef1c42982f8360f	05eb0a496726ecc473e48e9b18a17527c44c3d6f	2026-12-08	merge: phase2/u0 arc capacities, failures, parallel-link fat tree, ECMP shortest path
+e8b874255094e9e9d32b710efb2fcf68553993b2	ecbec726ff7154556127cd6e45f1e649fd97b84c	2026-12-08	chore(decisions): log the P2-U0 review and the U1 design choice
+9f429a48d598c952d31cfaf99ed034b1b1a5b74a	005716b5beebf11db8bd3c69583597e3e3529f37	2026-12-08	feat(p2u2): add the failure_units experiment for correlated failures
+69ef7b0292b5e38f5f7ce4d4fa9b1dbed52b4b6f	784295e1d21f87e7d5c66bcd109aaa464e004ef4	2026-12-08	chore(audit): register the H5 decision rule before the full run
+381c1e93493ba6611ea7fbb9c21927488625a52b	d8ef33f20a9d8b4109a4b8ae70f074b6f4e080e0	2026-12-08	feat(experiments): add link_failures for the talk's random link failure slide
+b41257056ad262edc7cc57b7746863b7a264f460	574b6343afa40742f59db81ede4dc332f30e5f0b	2026-12-08	feat(gates): fix the P2-U1 gates and run config before the full run
+658f1f7f96f07bb8c1ae5c4935605835b2a78009	dfb5105002eb18f9fa0f01afdf486042a3546c0b	2026-12-08	feat(gates): add the P2-U2 gates and the registered H5 rule
+fc42260fcd9579e4dea556742fc3b3ed477852e5	1ff2a39be1c4354de459ee81ca6a63bd67ccbb00	2026-12-08	feat(expansion): grow a ShuffleBox plant room by room as appendix A describes
+4b2f91a99ac9aa1bc45497e1ded6bc66795b47ef	744128582e195d4a0881cf6a53b95d02ef864370	2026-12-08	feat(experiments): add the P2-U3 expansion curves and LP kinds
+461995b61b3916d827358bceb068b826a3879c6a	9f5a5964768f45447396d032bd032c9d999720bc	2026-12-08	chore(gates): fix the P2-U3 gates before the full run
+37634c162a880175429e231c35a159874061e41d	0d1f51a1bfbd8961d02a2ffdea16339615416d86	2026-12-08	test(expansion): check the before, during and after states of a panel landing
+b36a6a51258b8c19062f4b21d4e737fa877f5507	e9563dc7d9efeee045f80a0849fdbcc33f602fd5	2026-12-08	chore(experiments): cut P2-U1 to 5 failure draws per fraction
+1cacb2f35620153684af0970f790d5a711739914	df45414e01b7e4007fe45a510a0127285c8b9b43	2026-12-08	feat(p2u2): checkpoint each failure scenario and resume a killed run
+5c0d16c194ceeae891e0c4f7653095d2590202ec	16af8213507664e415cf3b07c1d048491b815c05	2026-12-08	fix(experiments): keep the a, b, c tie order in link_failures.choose
+b0bb82508a3d4aaedab388ca8749f4250cf79838	cc0547677e16baa0a21e5ab6fb81613686e779d9	2026-12-08	fix(gates): apply link_failures.choose to the stored P2-U1 curves
+7b1667b696f1e2e4a9c3555ae5fb48d81db460ee	e43bcd26420946405224532db2af76cd73b3caff	2026-12-08	chore(p2u2): drop the 2% failure sizes to fit the run in 3 hours
+fdd338d40ac12bbd691aa0470e701499078038ae	222bdf4fd5ded5459007915f37cca55e7caa49f3	2026-12-08	feat(experiments): add a d=16 probe for the Figure 16 plateau and a zoomed plateau row
+1fecd14a07c8b24d6a687c675cfbed157e6f30a8	b8b8e5a1768030a241515061ba248a25829632d6	2026-12-08	feat(results): record the P2-U3 expansion runs and figures
+923178d8320555ad93ecb449259b9314012d9dfb	25b5a8d5b4ba61b13e7a2f4b81ab2d50ee1ccca4	2026-12-08	docs(phase2): record the P2-U3 expansion results, open choices and re-patching cost
+841bae6fb927b02a863f589df50f21a164668e84	6cbabcc7b3a27f4b00425e1ede4b290d57da05d5	2026-12-08	chore(audit): add the relaunched LP run to the P2-U3 decision trail
+4429d2fb93fb76524cf902293373a4ec1d14d4d5	c6f0f6f8657660e0fd315442cded74e720a878d3	2026-12-08	merge: phase2/u3 expansion, Figures 15-18 and re-patching cost
+17574d763ce9d6a80d498ee87e65f09457b8f2cc	393356b0c6252f499ce8737ac5ade3608e0e2b4d	2026-12-08	chore(decisions): log the P2-U3 review and the ShuffleBox wiring ruling
+d38d8382eaa5133bf666c4781d10b837889966d5	933c2a05f8106a1bd3e6255955dfa66091d8d895	2026-12-08	chore(decisions): log the usage-limit stop and resume of P2-U1 and P2-U2
+e76a69fc56c172e41bd78f0ad07d0c35762fdbc6	372ad0dfdda4ee671453786e05faee4d6b8e1792	2026-12-08	feat(p2u2): record the correlated-failure run and its figure
+28d717b12c1158352e41953de1fd51f1c28f3719	f95f523f2945a8f27cde5a5fdfe313b38db9fc55	2026-12-08	docs(phase2): record the P2-U2 H5 verdict and min cut changes
+1150e1ae7075f4fc79b374658a2417b200b4fc01	28f51006f6cd1c1e72a885c0ea35033ef42a6f37	2026-12-08	chore(audit): add the P2-U2 decision trail
+7a7eeba1e5596d342ce5eb8510760f412fe54ccb	4cd35fe2fd2537dfb2ba1b3d65cd90154e8996dd	2026-12-08	chore(audit): pin the P2-U2 scope commit
+4f61f81b5dd85ebb8f58cedda2ac7351dc62d341	c507bf8eb937eeef3c4026002b432a716c0452d3	2026-12-08	merge: phase2/u2 correlated failures, H5 verdict and min cut after failures
+421ab95e3883113f308d61d8569d358c894fd7ef	fba2d4a7f02523b8ab5700c402c5542dac9528b5	2026-12-08	chore(decisions): log the P2-U2 review and merge
+2795f390196ade96b78851ae5a5d324f8f1f6825	39c40b043b38ffe53635607ce08235db485c4e07	2026-12-08	feat(results): add the P2-U1 random link failure run and figure
+13886e3f5fd4b4c86af49da3eda70d859b9c7752	c57d04de51f6e7735a79f87e85c4079a3d7f3ddb	2026-12-08	feat(results): add the P2-U1 limiter check
+b32a0ee888301034e6f8a07f485a457b7b3496b2	6ce417aa88277a080338d86ee28685380b7e0dd2	2026-12-08	docs(phase2): record P2-U1, stopped on a reversed direction
+2a31fc916925a9e8b8813d4a3240d6bd328878cb	81a094b32e71121bd42e4fdc760eb64c007b8d40	2026-12-08	chore(audit): add the P2-U1 decision trail
+f7c2dee3e6cf74c74afd2b29dcab38617b596dfd	c0bea1c635dc5ad79be73fa7c05fe7b68ed5416c	2026-12-08	chore(decisions): log the docs pages request
+2740989a87433d5da0e0f5a6b6b7fb51d9140b55	497d570ee673d52b5dff7635fa9b6263e9ca73c2	2026-12-08	merge: phase2/u1 random link failures, stopped on a reversed fat-tree mean
+d692f52bf767d5b26364285c9b8daf4e2ec1d883	1448fb8b7d4f5bd9036c294d32013612d79b58e7	2026-12-08	feat(docs): add the experiment settings page generator
+d351c752ea2c17c51ad2797eb033256c5f6e0632	2eb4c25b6b862178a3b6879478a801cd70e2a2b6	2026-12-08	chore(decisions): log the P2-U1 review and the slide-direction stop
+ae1239cfd80859adfdc22bee2b2df80bc1e2e93f	4a9792f1e7fea06937f0e3f9567412fe29a40679	2026-12-08	chore(decisions): log the P2-U1 operator decision
+e12f7856ac94294b882cde315b093ced059a5beb	35e3c18b266198267b33ffdb67127fcf30441744	2026-12-08	docs(topologies): add random regular and configuration model pages
+58e852d9bf9024c181547aaf7af6b351f309d6fb	1d68b33d82346b8856837f31a0d5010875eea14d	2026-12-08	docs(experiments): add a settings page for every experiment config
+702903d35eee7859247e2c516b4e3b674be67fb8	b556c3cadc6272a110c3e96f6093597e1cac1a8b	2026-12-08	test(docs): fail pytest when experiment pages drift from configs
+1b06c6686b391b77e09acd810ad21059ba4f1d02	ddfef23fd81e5a0121b6e6605a10958ef81a2faa	2026-12-08	feat(p2u1b): add the fat-tree pod-size failure sweep and its gates
+2f9f204d4d3c766303da57c454d2498e2910f86d	eb6fd93e9fcad7491695f18ed93f5d650d211e7b	2026-12-08	merge: docs/experiments settings page per experiment and its generator
+a8295a084f2b235cf41ada4147c97351bdfb1e58	4d1e2be25adfdefcdd6e55e838174009e3a2ee34	2026-12-08	docs(experiments): add the P2-U1 link failure settings page
+18916181f1718b1f242d84887d4c64bcb6bb5c19	1521e8a7edc95f419951e500fbd6c0aafc6a995a	2026-12-08	fix(docs): embed the P2-U1 figure so the docs check passes
+cc188b5d9ecc8de19db4568e63b2b159b955682a	8f77b25188e0ac52d7d6de843d0fc861c2b07131	2026-12-08	chore(decisions): log the docs merge and the broken push
+aeaf7ecd59be56a4f47e10bc0a1b429f27f61a0e	5923f46f14f2324499f003b24a2a7d0ceee5c8d3	2026-12-08	docs(topologies): add the ShuffleBox page with box, plant and path figures
+9551ea8b8b2844023f36c95ecc0948eb45889db0	a569d884dc8010371d1137e025c31b569f4a957f	2026-12-08	docs(topologies): add the fat-tree page with the 960-ToR tree figure
+9972b48ed920e3587bb48685e454c0004c535d21	89c71ce09ef6a30b5de587c016f1e2282c2a66c9	2026-12-08	docs(routing): add Spraypoint and ECMP shortest-path pages
+4073716ed52849cf305191396a042062e09c237e	16eeda76576b056f346bdfb021003158fbee40c5	2026-12-08	docs(topologies): add the topology and routing index
+c343f69c2645967483cce6e9123e500152586902	330f893bf13fcdd56f8f7d27183bd8d47894b1dd	2026-12-08	merge: docs/topologies topology and routing pages with diagrams
+1afaea12f74ce819a9a485300a95c09c9eaeddee	c6b2d984382b1f0dddd279636ee4fd21ec60a85d	2026-12-08	chore(decisions): log the topology docs review and merge
+ae79db8b7d70e8bc3ff0aad9450274c0a9fab4bc	839a3d67e177d67991fd2a02b1b894c3951318d4	2026-12-08	docs(phase1): embed the figures and link settings and topology pages
+5aa5bebd3b9dcca8ac108296f8b006c4a041d775	eb4d285fb1f235fe635166b4fd526e10e9c01ba0	2026-12-08	chore(p2u1b): record the first pod-size run and its failed bound check
+565a973d8a41d23157f41418b31416c2430cea52	f76e7e31aca9b3ef26843bff3e8cf8c5b8b823d8	2026-12-08	fix(p2u1b): add the intra-pod pair cut to the bound
+feb75d245dabc1f9dde20f3fe25cfc3afb8b6b5c	7d024e82391c4670ea518ef99a1ea1f52065f686	2026-12-08	fix(p2u1b): convert the fitted pool at 64/3 uplinks per ToR
+4c8b6d438d074e598e6b2cd46f8e3f2ad6eb62ae	38adb43a941f9023b2ff7ce5aca1f72c7e191ce1	2026-12-08	feat(p2u1b): add the pod-size run and figure
+78e06ef7323980dec60be4a3e8f26f24653d1ab7	1f3635e3faafaf1265798f7d3a7f7ffabe3ea74c	2026-12-08	docs(p2u1b): add the pod-size sensitivity to the P2-U1 notes
+f6a9c4abe387a503b77bf2b22fa71a1c245d18b1	403e054fef65444e84aed9b8e31c4d7455fe26e5	2026-12-08	merge: phase2/u1b fat-tree pod-size failure sensitivity
+e249898d1f55f717bead126f78f7a24486ec81cf	a7f953fee1a8dee4dc572c487e4d72265174cd6f	2026-12-08	docs(experiments): add the P2-U1b pod-size settings page
+543129ef4922226e9bb64b20a74edf3de4e57512	9fc4ff205ba20754c6de5af8979d66cd4a087929	2026-12-08	docs(topologies): state that the ShuffleBox wiring default stays xor
+6838d0a3eac891b97566c39c3f7836a1e0b807f5	cc3e34972f0bb55ccfbe86d4f7487a881b7fabe8	2026-12-08	docs(phase2): write the failures and expansion report
+ab23f489ab4c70c41311ddd4a6cba0b255bedcc9	3fdb955d9535d381f17dbcc0b0cb71ac24036972	2026-12-08	docs(phase2): apply the review to the failures and expansion report
+a098b08f69bc20456d89ca8534d935a67b0b5aa0	dc0727166e3e229e789365e0229c3223c42ac646	2026-12-08	docs(phase3): add the AI fabric plan
+895d44e3e27f5194ddbdbf2583ce21b96945e46e	340b7aeb0a6c70294a55fe6397f062bbe958b621	2026-12-08	feat(attachment): map GPU NICs to switches and GPU traffic to switch demand
+7015e045adc7bdfee5f2cf8ea56785b2c218eaf6	7e3d9959ebfd914d80396ff191609a50e090bb84	2026-12-08	feat(collectives): add GPU-level ring all-reduce, all-to-all, PS and job placement
+f35dc76f59227a5a543cad1966d91eba34ddf139	9ceb3ff87793523db3b00faa99f6c3a04003d7a9	2026-12-08	feat(aifabric): build rail-optimized fat trees and non-blocking RNGs by GPU count
+e35728582b82ccd22ae3c2330e9dbae61a2f6fe0	85ea3edae0d79ee194bf9eb4ab869ae0980d80fd	2026-12-08	feat(experiments): add the P3-U0 AI fabric designs run and its gate
+1be1efbab893d20bda40de8697b4b4e5d2deb494	5de934ea09f581878e4d087cd6e4f9780d33516e	2026-12-08	perf(experiments): run each P3-U0 LP as its own job
+294c5b007aa254709db919b089614266479c7769	9e78a80a5c32124fd0f19d85b144ace4cf53d015	2026-12-08	docs(phase3): record the P3-U0 data shapes in the plan
+27853ff2097208ce15359f95cd272040ae9a026d	8b0a81fc02419db5a782a4f9806a2fe9eb0ed71e	2026-12-08	feat(htsim): run uet-htsim on our graphs with a GraphSwitch overlay
+c4a3c8596674c87949652b44000994c73ac77b79	010065efcd8939caab41f05991d074025cb4fd76	2026-12-08	feat(rnglab): export graphs to htsim_graph and compare runs with the fluid models
+4b7f28a4d051a8a8bb2d6d52c5fef9924d116d54	15d19600e450db31d856debc06f71797f4d1dbe4	2026-12-08	feat(experiments): add the P3-U3 htsim validation config and gates
+87479ba003945bdb6dd4806904a07eb8194acc61	dff1133c44fb7251d5e9ca906572e99dff3bf8cb	2026-12-08	fix(htsim): measure UEC flow rates as goodput
+305afb2fd4537ca2ecdde5d6e7de7fe9c6987b01	a78c60cd6979242bc1db13cc5a1a1ccb3a1c0252	2026-12-08	fix(htsim): weight the most loaded link by what each flow delivered over it
+bfdca75b2984bdcc00267319650c5f052d645396	6468111ac6af3f79c040976161eeeb6c8de2574d	2026-12-08	docs(phase3): record the P3-U3 htsim validation
+a6b92aa5824224db16e9ef882875d53c814b7f4b	7f29bed8252451e5f649242ccba765402938f06a	2026-12-08	merge: phase3/u3 uet-htsim GraphSwitch overlay, exporter and validation
+69f826779004198324b48a4f8bf43726b791468a	002e6c8fdfbe427f94e13cba22f1d31020d0fac0	2026-12-08	chore(decisions): log the P3-U3 review and its findings for U4
+8b57478dde9a889b8fcb04a9514da441a69d4065	8987e504e197ba26c5e2b1e8292f17a67aa1fc80	2026-12-08	docs(phase3): report the P3-U0 designs run
+c5a0c80015ea76afedc3f4cab9382690d57d22d6	44d6ad7535660d6157e26282cd70042ac3756d7b	2026-12-08	chore(audit): add the P3-U0 decision log
+2892ad98cc3c9ea5457caf71f0ec200fa86d5695	8c8fa20a647772e7dbc91cf38ddf7d3d10218d46	2026-12-08	merge: phase3/u0 GPU attachment, rail fat tree, 1:1 RNG designs, collectives
+1e942c139576415f34a722891e2b8727fe60bcb8	b07b94023ba273b3403cf5ecce599a95a7ee7759	2026-12-08	chore(decisions): log the P3-U0 review and what it hands U1
+0fe06c81ad079f79b0521252b9ad2e9772317d4d	0d4b25a417032a11294277f5dedda27cc15cf7e9	2026-12-08	feat(experiments): add a search for the smallest LP-1:1 RNG
+55b1f9e64fbd6b963a4742ec6265be133f1b5808	2cea1b93696fb40c1b5dd37b001b212e7403d451	2026-12-08	feat(p3u1): add the 1:1 search configs, gates and settings pages
+b9b05b3d6866737993f2bd0eef5594773591d5e1	ed96c41443b619ec41f193f119fc825e13289b26	2026-12-08	feat(phase3): add the P3-U2 collective LP sweep and its pre-registered H1 rule
+c694a8078efa7e13007ddc759b9226ca0c27aba5	4e06824823e94b6f1860c8c0459e29efba23da34	2026-12-08	fix(phase3): plot only the P3-U2 collectives that reach the fabric
+364d88ea14e198178f1ed57c09590ef1e6daa18e	76c3161509c2d647616e66a01fc1738321c843cb	2026-12-08	fix(p3u1): check the 131K-server point without searching it
+ea6feedfcc058aded37c5f31e73f21d2e5135c9e	4030e238fd67d659ccd673cc1b93abcedc896823	2026-12-08	chore(audit): pre-register the P3-U4 H3 rule, seeds and sizes
+3932dec56451dd4db76ee1125657465eb173e95e	a862afd2b7f12ee0e9e18d6ae7364a74e91c63aa	2026-12-08	feat(p3u4): transport experiment for H3 on uet-htsim
+30826642e076b2b1c7bb3d91eec316b2551bbb6a	8b75ba58acab4b486cda7a42644c49f3bdadfa8a	2026-12-08	docs(p3u4): record the size check run
+eb6b6eca4297aee7bc6045a1b36f4f49e02e7afe	10bb11b5ff169f01e12d39b689cdeba5881e9621	2026-12-08	perf(phase3): certify P3-U2 fat-tree LP r instead of solving every LP
+c4f3b90a05f60f158b82fb9b8acdbd990771b7bb	6051863603a03b6d6222085ec9b406e6631debc6	2026-12-08	feat(p3u4): bound the ring's missing step coupling and the realized paths
+0ab0926b0db49c80a38f49b80317a029273519e5	19398635a69834b90a629060462fc5495b29a91b	2026-12-08	chore(decisions): log the second usage-limit stop and resume
+0e84eccc947e1929fabaa0dea7689c38c3fa7aa8	1a6475d759192e6911d9fa5122a4521092891d76	2026-12-08	chore(p3u4): report the added references in gate notes and the figure
+f34e3a2e090460a20a3273db7341d51732b979f0	992e4499059c7a47778a798a7530e1c98080dd3e	2026-12-08	fix(p3u1): leave the 128-port Figure 14 point out of the run
+4f13b1f034ec66325ea0d925934a82e66e81d32d	228ac1d77833fd2f4fe2a0e561c05891f013f589	2026-12-08	docs(p3u1): record the 1:1 search and Figure 14 LP runs
+40322ac4d454f5ce870540185d0fa5e2c83cf763	44c90f55d3a699a45d05ba1ca437efec25e028c5	2026-12-08	docs(phase3): report the P3-U1 1:1 cost comparison and H2
+f7e1670229a299a9c51ac5f646fe32b188f1bb9d	98a6ca12a36240fa9f575c439503c08128b4df66	2026-12-08	chore(audit): add the P3-U1 decision log
+f587185f2f5aa435cc75cd80e9037fe2d37af7c0	e0d02306f45236761b5e0e928c4a223e4a6110d3	2026-12-08	fix(gates): remove merge-conflict markers from the gate unit README
+38b5caa5a5e3c3e4cf3619663f5fbec4da96de59	99321568a0109fc810424d4654428963375d7a71	2026-12-08	chore(decisions): log the conflict-marker slip and its guard
+af131eab0c69dc42cdaeb10d4ae6b42ddbe6a5bc	aadc7c6e71d0237f5fc6b310a76d8a37b2a58f5e	2026-12-08	merge: phase3/u1 smallest LP-1:1 RNG against the rail fat tree, H2
+07916971da1cffaaf776fab632189ea54cc6e67e	785d79d7f104b09d405360f4637a59de5ab88c2d	2026-12-08	chore(decisions): log the P3-U1 review and merge
+c7565607176898c2b1824010d84c10552773fd91	9d5fef5665ac00b58aa9a1c8e5defe7e5013683c	2026-12-08	fix(p3u4): label the figure's y axis up to 100
+0c93b99651a92dd46b1001735dbed2aec9749e61	0c5fa00cafcb06a9e079615d941f491fc5d44c9e	2026-12-08	docs(p3u4): record the transport run and its figure
+bb3b777062aaedc3cd0432054b2516af97b4ee80	12f29ff261ca41342dd98e3c7bb4abfd8b79d3e7	2026-12-08	docs(phase3): report P3-U4 and the H3 verdict
+6f618afae1f1060cb73c6ccdab3bac4476708f12	36fd4a472e91c88633882991943ab3574b0fda13	2026-12-08	merge: phase3/u4 packet-level transport comparison on uet-htsim, H3
+b123b0c5afebb5616834f3b58ea8fc3f0ad4347c	b6c33f226d6dbeff051cb9b03f296ac8c60835b8	2026-12-08	chore(decisions): log the P3-U4 review and its reading
+5a24d7f43eaa6fa78b441edd139c7efe1dcc6790	927ff6cadbb7f568059001d18964093999acb9a4	2026-12-08	docs(status): add a resume note for the credit pause
+17aa48d3ffaa87c072e6d122afb2e86a8d5f674b	5931e4a3e3fe96e455c4d2cfd621b3653d4cab09	2026-12-08	fix(phase3): keep the RNG placement in P3-U2 approximation rows
+c56064bb107c6c8c3584fe673411501d1905d84a	6ce3e868a8c591b20ac1aa5ba6d3e82c0358abcc	2026-12-08	docs(phase3): report the P3-U2 collective LP and ECMP run
+d1ec4f216d83ec04a12608144e3f62c17e32a7cd	302d3cf1cfa166c7d2e4008a05b72e85d3036a66	2026-12-08	chore(audit): correct the P3-U2 figure row after the log audit
+62e87ce27e276241579cc9ba86098a30dff8b5ac	a5e2165ec7fcebcf979dbb76af11dda455280622	2026-12-08	merge: phase3/u2 collective LP and ECMP against the rail fat tree, H1
+95bcd6299c274319906787e0ab7bbe8adc7ce9ec	924b142f862adf2bf6de97093b35f52d2cd40de1	2026-12-08	chore(decisions): log the P3-U2 review and its caveat
+93e3ddfc6f5cb900e9b15aa2dfc67a1b4d5f0c64	4277edf7699f44c1bd607f244c5b28672d027065	2026-12-08	docs(phase3): write the AI fabric report
+6dc51df888dff192314d68920d0ef3b36c6a9f0f	e06401d442bbffd56d46133e7c1ab1ead03d8513	2026-12-08	docs(phase3): apply the review to the AI fabric report
+ffe4329abce5673a9f8e3da2ea319d121307f2cd	10d2a2b167e4182d826e480a933dfeccb94a312c	2026-12-08	docs(phase3): add the weighted-split unit P3-U5 to the plan
+7d1c5da886a25b91a4476e559d2f275ee2347ebe	cda030f7ddf4b213515abae32eabf453295dabee	2026-12-08	feat(htsim): weight GraphSwitch's link pick and export LP split weights
+9b522b27bff969d1779a4c6237afb64348af6228	6eb47ad5daec7a2bec2df4277de3d4a598edb298	2026-12-08	feat(phase3): add the P3-U5 weighted-split experiment and its rule
+09856cdf0c5cd0004a23634537f32ee1c2ea0709	c55b190442ce428aee928a8a908b6a13f1afd1da	2026-12-08	chore(phase3): record the P3-U4 regression run on the weighted pick
+9f34e8fff7fc8a9878b5cfd73805741f77b3baf2	fc892b25d5c7f10c79b8074035410c721d25456c	2026-12-08	feat(phase3): add the P3-U5 completion figure kind
+dcb2f25b3c74947a1c493b75482995f72af04b97	693826c2a305d6744778ab7d1036420a3174cce3	2026-12-08	chore(phase3): run P3-U5 with 12 workers and one 16-QP all-to-all at a time
+b38df3b88076322e12f83b70ae1a23ffc1dcd3d8	2d336403fcea111186cce67f9deee53d3dc508df	2026-12-08	chore(phase3): record the P3-U5 weighted-split run
+5a73f5e2de808d0eab93373b1553d98c13c25269	ce3365dc1883cec150ea2b9bd3c428f4c2f2ba21	2026-12-08	fix(phase3): give the P3-U5 figure a tick at 50
+bd083c1b9c855482ecf98fecb7a451f06868bb54	9a3caf560012b5fdde75967f17c15232141a977e	2026-12-08	docs(phase3): report the P3-U5 weighted-split unit
+d524ff9611aa360ce1dbaedc78d13b56c37f1130	3b57ed1522120a6115eec587756a7d3484f29816	2026-12-08	chore(audit): close the P3-U5 decision log
+6cd8edc69d62108e0cbc06666bbc839d9541f731	3d33769dcf5c1268ce66e7c2fa0d1068f6d300b0	2026-12-08	merge: phase3/u5 LP-weighted splitting in GraphSwitch
+0484cc2430139461caad1279a39febf3161b59f0	8e8f9313712d2ec2f27cd992dbbb1e42116b3d3b	2026-12-08	docs(phase3): add the weighted-split result to the AI fabric report
+4bdbfc64cbbdd31960f726ce362d91415bfe6ff8	c737d5bb409efdec2e2e460d8e85cc226bb0f418	2026-12-08	chore(decisions): log the P3-U5 review and verdict
+16b63111dc1c50ff2d680ea2bc07d13bc8c99eeb	a097ac6dc8ece677add65821a8a7725a764995f1	2026-12-09	docs(paper): add the outline and an acmart skeleton for the arXiv paper
+ea3353064ee5def5ee0f7af95f443ffdce3de269	5ba21a4ed639287bbd27b34bcb491b02035aeb34	2026-12-09	feat(paper): add the five figures and the script that builds them
+14527740813ac4ad461a264169c5e8dfdfcbe273	5e589ae8c4301f188cd18f3c28c9c34717bf1cf5	2026-12-09	docs(paper): write the abstract, introduction, background and method
+e4f0335255006d0e7801072e7fe4ff8fe6663d17	16825a6ec4e023a340534732933b69131b2dc264	2026-12-09	docs(paper): write the reproduction and 1:1 cost sections
+b2f373fa5f38dfd3647f4034c1785a869c8b6138	0b1f777f718476c9c836720764b5245d9107d970	2026-12-09	docs(paper): write collectives, transport, weighted split, discussion, related work and conclusion
+a5204d646e239c584b8a20409be48712a0c6eb94	2dcbddc56f617cfd4f65dfeb14f501323547e1d3	2026-12-09	docs(paper): drop an internal note from the UEC reference and record open bibliography items
+36fae70e28f3f469a7803751a1d1b572f10656c6	f05f11dfa41718224de015cafe71da0100c25e9a	2026-12-09	docs(paper): name the table cells and default point in the claims ledger
+4a3aa67b057bddb0873dc7673ab0bf48107948ed	7c9ff9ee6ca528f04b33453f1b86e3dcaad6bdd4	2026-12-09	docs(paper): fix one ledger line reference
+2ba805c0901ba4cd90a94b977fdad5130a323d02	fe0ae0bd3c086e4b5bcab7dfebcf1c1df5fa0c27	2026-12-09	merge: paper/draft first complete draft of the arXiv paper
+08b0db200cf879c3f8d21f3075ffeb81fc55bfb2	9ff9c6010bb8a0dccb9754e9687028a8155c58bc	2026-12-09	chore(decisions): log the first paper draft
+36927d2ba5df225e9758bfea9b3090954863c834	2571eac9ecbc3840c2fd771728c2bf0e9b7b3d94	2026-12-09	docs(paper): set the author name
+23ee22ecc6fc638a9ec498248f69acadd5824214	0988bf6156381d825e68d2e4f8f3245027cd9af9	2026-12-09	fix(paper): draw the figures at printed size so every label is at least 7 pt
+48b15ba9d799ddc693c17eef191f99b7bf52a536	2951064fe20eebcd1f7848019629a672171b78c0	2026-12-09	docs(paper): verify every reference and cite REPS, NSCC, HiGHS and PDLP
+353b2c5f3277eaf72303102cb58f06f10dc368f7	ee9f8402c544670640298624da16252c78be3429	2026-12-09	merge: paper/polish readable figures and a verified bibliography
+cb4093fd37a4c52b6ecc3d0d3cc4012fda527a00	6b03315845ca548033dcbf618ac59de82a6c8050	2026-12-09	chore(decisions): log the paper polish merge
+dc2442c9dcee346130a93f4062fbc0d837b4efaf	9c4d5640c26d3acde86a49ccf81c95a10eaf6799	2026-12-09	chore(decisions): log the operator's paper review decisions
+2b623ea7878ce1551f5642ec347307aa851f2bca	05ca54c734c55c3e330aff95902b189ae30ebb0d	2026-12-09	docs(paper): draft the questions email to the RNG authors
+25156b6cbe1ffbe3742bcad06ea110deb1fca05f	91443cab780667fc5f77ad3c6c168b38140ae2b6	2026-12-09	feat(phase3): add a Spraypoint p scan under P3-U1's 1:1 test
+a858d9413f4e29eeb26f9da77db9031674dea03b	138aa42c4cec9730a98e183d1ff5cbf38db10894	2026-12-09	docs(paper): set the title, contact, repository link and acknowledgements
+91f5e07d70ffba12b8a88dd53d8a7726afab0427	0cb6afe9bae0742879e3ae27feec7331f166c0e7	2026-12-09	docs(paper): grade each reproduction row and say Figure 13 matches only in direction
+d3284706eff9a819cb5d8c19e82b5dd4862e40cc	3aa4f726c83496b60759fd3e2373f41ac6ac1836	2026-12-09	docs(paper): scope the cost and capacity claims to what was measured
+a1d62db17017fe8f662ead8ec5ea250b6f609a41	842ea9b3331435ce24300b17636db45dcd1634c4	2026-12-09	docs(paper): name trimming as a setting and attribute residuals as inferences
+70827db69314fee31bdbceb147d5ca90e47e7481	00ac6ce0b615b78830a96dc36a6f18196e5f04c7	2026-12-09	docs(paper): bound the weighted-split result to its design and switch limits
+030f0a192e1cdcb8afafcede252d1b530647d942	c8d15876292e98dbb05e7e325989016bda0174c4	2026-12-09	docs(paper): correct the related-work comparisons with MoX, MoSE and Meta
+d94e2d3d58a45ea5dabde7e61830d7ee3df4ed03	e3f0858f41683651b997dbecd269cc057eaacf44	2026-12-09	docs(paper): prefix RNG references, expand acronyms and define terms
+4ce01fd4a063eb7796f4b13fff4892b2ceb3c4ea	19e0428fdb22090d4b1c40fec77960e415f0d39a	2026-12-09	docs(paper): say the tree comes within 12% of its NIC bound under spray
+02ba95678cf979e4758f63983808630e3379800a	49fb7408cf90412f8d826cca530e86025f995c07	2026-12-09	feat(phase3): pre-register P3-U6, P3-U5's weighted split at p = 4
+42baa9eb8c2661f31f67df304ce4eb4fdea7e2b7	7338c199291d51ef6b09106617b0704909749e76	2026-12-09	fix(paper): state the one-QP permutation starvation as at most 11% of max-min
+2514b17e496b96e5acd03e8ba30e98c8cb63eb25	8d30c14a6fc164b27dde71d9caf84c3a0d4f0ce3	2026-12-09	merge: paper/revise apply the review and the author's decisions
+a13cc42486ad9fd2245098fd99ae7e09911e81f2	f009d611c5b9fc88c0366e6fad75a61cf7c6a50b	2026-12-09	docs: correct the F.3 cell count and Meta's routing order found while revising the paper
+b023689500420a70e1ab9c18ff3d0e92730be5a4	bd0e6a40438bd9d8adc41895e889b96273918753	2026-12-09	feat(phase3): draw a weighted-split run against a baseline run
+2cb13348e421eab59a176a4e965bb7b65b125c4a	026e6f4797c1f584e976a2b7a6df631a0789da31	2026-12-09	chore(phase3): run P3-U6 at p = 4, 45 runs in 63 minutes
+8449d87cde2bb5429d02bdf3d23ff77950bf52a9	87b4220390e90c361973f80125bf98e767fb8393	2026-12-09	fix(phase3): label both RNG designs by their p in the baseline figure
+6e6f708ceac779921c2ed9de289e2eccf89bd805	dffbfa31fe2991edba888a2ab5e9c41d9dbf5890	2026-12-09	docs(phase3): report P3-U6, the weighted-split verdict at p = 4
+1ad2832d1168e01aafa8cef8b2843127efceba70	c54b636afb7d4ce4bb67a6f0b1c6b898c43d0d0d	2026-12-09	merge: phase3/u6 weighted split at the smallest 1:1 p
+9cf2946bda798cf38ed0c5a7b5364a79573b8030	7d7614d70956824d16b2e99aaa36fc1afe8438dd	2026-12-09	docs(paper): fill in the P3-U6 smallest-p result
+f315611b6e59daf090db9cf92b9c04e947de492b	402e1ab8b46a8d20678ee1cfb7e97a63a10bbc06	2026-12-09	chore(decisions): log the P3-U6 merge and paper fill
+68cd8d9987ab9dfa3b17bc3caa867fd9c4db684d	pruned	2026-12-09	docs(paper): add the external review of the draft
+4dc72938b85f8c858c1ceb6a96888ad3a370987d	1c63f58ab1d49b6ba27f1c34173cd8fa43bb8580	2026-12-09	chore(decisions): log the review check and the per-rail Clos finding
+1e7a8a695e1d6a17f825c88d9f59b7c659253681	8d2bbc8d6416c9e53b776a0bac7ef1c0e1fe1b1c	2026-12-09	docs(phase3): set the post-review direction and units U7-U10
+c355ac5f6634380749f101157a9dc47608bffe03	21ea153441a3ae6ae7575e025a9f07374205e56e	2026-12-09	docs(status): update the resume note for the post-review units
+a1b6e86e196b0cda5ebdeb82f553157cc9b830f8	1bcd70fed7c90301754e56871a2dcb2951d98f31	2026-12-09	chore(paper): keep the external review local and out of git
+1807c8526d82da6c575c568a8fce52f61c7049ec	6fa0c231a4c7251ba0686add79c1b7a36d870aad	2026-12-09	feat(p3u8): add the tier crossover kind and pre-register its criterion
+1964cdd5999502c3193a6ff8270fe2a3dfd52862	4d726d1da439706a6e9c2d355c3eaffdf3c81dca	2026-12-09	chore(phase3): pre-register the P3-U7 review checks
+537eeddc0cb9866d5d64e7a9b01b8746775663d0	b4b9d292b4a61df8281b7ceee9ceac3a49681026	2026-12-09	feat(phase3): configure the P3-U7 p scans below the 232-ToR answer
+470754108fe25b227c97416c0ba3f5b09820201c	77835c448b697e270534fdac107098c5e3b39d7d	2026-12-09	fix(p3u8): give the small LP checks their own worker
+78415d5e07f4f06773574625dc43c3173b605a06	1516b3087cdfe1ec5c622ebefcd66ac7ca2dbd00	2026-12-09	feat(phase3): add topology-only spray weights and run variants
+83dcf7f1ca02e254a728ef9eff6ff03ff251bc51	570826bc13cc33473f316474e03730525a403b5a	2026-12-09	chore(phase3): pre-register P3-U9 schemes, rules and the Part A run
+e672cea47e64919c4a260c97075864d4f51d70de	f95c94c9e1aab043367447731a33174fda16a772	2026-12-09	feat(phase3): add the per-rail Clos builder and its cost check
+f9b21f95e84fd5476d3eca4f6d9d386e3baa5cbb	3c621bfadc2df9c34db650dc53bb8df2f78019c8	2026-12-09	feat(p3u8): add the crossover verdicts, figure kind and gates
+b7d7deec0ac8f18454866a1f298353462f62cbdc	3aa654ace9911da468824cc31d1d8f847efb2f24	2026-12-09	fix(phase3): pass the size scale to the static stage by its own argument
+8b6e59e6f836d1c3cc11cd7309dcfb557f69161a	97545762b9a149b88f9316f9b2b924561b35e16f	2026-12-09	chore(phase3): run P3-U7 check 1, the per-rail Clos costs
+81058d997f55bc72c8de8ddeec79b6a5fb739e8d	a3c01d49d3d54a66995a4d80b6cd4a6a0a82ca05	2026-12-09	feat(p3u8): pre-register larger all-rail LP checks
+98f9a9ddea878b443a332cbd736b9f770163de7f	83b1199d28ee4deb3d4055b684d6635340d0cb7a	2026-12-09	feat(phase3): add the P3-U9 gate, Part B config and figure modes
+70cabb0197f47127bce3d4668c34a5e346b425e5	37a853a878b34a2c6fc289ee53f7043ec2ba5fa5	2026-12-09	feat(phase3): add the arc-count bound check for 1:1 RNGs
+e6f10163f582cc7ee3c7ef0367c58132f4aa60f2	71d62219d0033eff13c67bfce6ab579cd52a1105	2026-12-09	chore(phase3): run P3-U7 check 3, the arc-count bound
+9cfc923244a11a264206c83f420f9f11532eb697	6598545a4ab6cf6977af7da050dbbe88f32b4f2f	2026-12-09	feat(phase3): add the held-out and adversarial permutation check
+19b1add164177e9c19b026997ef6e605c72ed7ab	1d1f66c30f308c6d45f09b7f92698e4efd980883	2026-12-09	feat(phase3): add the LP quality check and gate rows C4 and C5
+6ec47eebf3b1125e06481ec21637b0b752433d51	48ca2eba3daaf5e9931e62d73341e6c57b267c8c	2026-12-09	chore(phase3): run the 16K permutation checks on 5 workers
+3fdf5f626310117a13e67265f38bea5bf2e673aa	cb87359a2f1467fd797d696dacaae3f41480c0d4	2026-12-09	chore(phase3): run the P3-U9 permutation at 400 Gb/s only
+b973738432d4a468cff636ac160b3afee5aa76d1	7668c0f266775f54833cf7f3e25a5f84825bb3a9	2026-12-09	chore(phase3): run P3-U7 check 2 at the 232-ToR design
+4c3efd1859949611234017b4eaa862b2500c5322	72fdb8fe1b4da7ec48190d1a69a2d5f5011b6898	2026-12-09	chore(phase3): run P3-U7 check 5, the LP quality at 232 ToRs
+724c0cae69f54ace266540874e55cc688430cacb	5370b5c3a0cc32b1bb3d103f6c9230b44322979e	2026-12-09	docs(phase3): report P3-U7, the review checks
+056557f53809f6e5eb997adcaf535f4d266fde85	8836f8521253ce837247f3a6a8d77bb5579a534f	2026-12-09	feat(p3u8): record the crossover LP run
+87d9d631cffd57cf9a3ab7daf6a9ac43bd428960	e46a3607e614d9715305d30e563c7861aacb3bc0	2026-12-09	chore(phase3): run P3-U7 check 2 at the 464-ToR design
+1a2d0a90dd25b071a430cb4586394d3f39c29a3c	cb06ab0b748057c5ca4e57818cef249790884b29	2026-12-09	chore(phase3): log the P3-U7 check 4 runs and the worker cap
+a011ec661dbe6e35b673e2763c93d9265d4e3ac3	669764196879ef776ff7d15df9d12a78db45d0e3	2026-12-09	chore(phase3): record the P3-U7 1,016-ToR permutation run and finish the notes
+0662696ee4e08098cba142c3e0fa1c1d4e4f5536	b7dd1418baab737dbb23762967f24804e9595cd8	2026-12-09	merge: phase3/u7 review checks: per-rail Clos, adversarial permutations, bound, search, LP quality
+167d8fc1de1d775702f75e21ef53b4243993298a	5f68573a72974443327870539aedd2c6ae6aaa62	2026-12-09	chore(decisions): log the P3-U7 merge and findings
+3dd2e8ca9042e46cc2e0e66bd10cf4b5be9146bb	d5ebc7df0883edc5213093c0c3b67f4080c6aa62	2026-12-09	chore(phase3): run P3-U9 Part A, switch-local spray weights
+01a789ac1760ba956f082e8107159ea9f1399e1e	cdfe4e18e6783c08c5d92b85e4c5d1772d015a25	2026-12-09	docs(status): record the spend-limit pause and the state of U8-U10
+281f29770ae95da080756e57c55c2f1bba359275	998a691999945b30def66b2f9c1e5d279a47cb84	2026-12-09	feat(p3u8): pre-register the 81,920-GPU confirm run
+db25cb35116cfd576dfa59c9fd5b9c524454ebdc	4688a928d6f1f178c3bdc1e27d6b94900d1046fe	2026-12-09	feat(p3u8): record the large and finish runs and the worst-case probe
+70b27affe66f01fa0b658c6a3051be810d6d6951	22acafbe93fade46de31eb255d36445a451aac3d	2026-12-09	feat(phase3): pre-register P3-U10 failure completion times
+1a238b4ffe5e988bcaaf39ba92a22c9271b9fdfa	0d530a6438c3c3e9b80b77f17e11de1f57e3a5ed	2026-12-09	docs(p3u8): write the crossover notes and draw the figure
+57d7212214844a9aab232a5a46b04aa1cb2da72f	b34722222948972969874cd8b2d3e89153a46dc1	2026-12-09	chore(p3u8): log the finished unit
+ddf5499aa326bdd4835980065128679587d3b91d	41f61d0077aa66e1c0ec0c69c4f0ac3f2f578ff5	2026-12-09	merge: phase3/u8 tier crossover between per-rail Clos and RNG
+8686d3ce35031c414a34f39676b1b0d67386d236	0ae106910af87d07ef06445bda9a83f07eff106c	2026-12-09	chore(decisions): log the P3-U8 merge and findings
+a52a7c821d16300b9e1966b4e8ca9a58072c71e7	92900a9911e25cc73edbd75ffe273e20babe7af4	2026-12-09	chore(phase3): run P3-U9 Part B, sensitivity to link, size and queue
+e79ce517d723dc791248cecbc9a093088193382a	5d8f57f5fe7c42ac192ee37c8ec45a95c5e72923	2026-12-09	chore(decisions): log the P3-U9 pre-solved statics and chained launch
+68462ea14eacd7fcbae6f017bd1269d18b1c3733	cafa30e60389626ef6d0b189731ac44255c69a43	2026-12-09	merge: phase3/u9 switch-local spray weights and sensitivity
+85d7d74fe7a5ae4c2a88051571db91a8cd1ec8ba	21d0f40bf567c88c1cbfaf9049566abb557736c0	2026-12-09	fix(htsim): fail with a clear message when the binary is older than the overlay
+95db76f0ec77d36732b8b329194ddb5606ce7286	97d75ed494206d1639ce20b492d1c07e326eee7d	2026-12-09	chore(decisions): log the P3-U9 merge and the stale-binary check
+ccabfd617ef8de79fe1050cf9212296972e7ab3d	b5356b88e0ad100eddf853a11c40705639c524fd	2026-12-09	chore(phase3): record the P3-U10 failure run
+96ce4f0f27e96ba442d9e9428ee166a375c9b4b3	ad88bfe13cbd569991115d9ad50512c24df3fc3c	2026-12-09	feat(phase3): apply the P3-U10 gates and rule
+7fa34df886a94f7a0e294d003be5faa9fa0bbb8c	d45d1e52a54b86458a65d57e1f1a3798f8b0982f	2026-12-09	feat(phase3): add the P3-U10 figure kind
+36d9ee4952ae8bb8505cc879df632bc2454d85df	5224e25c1f3db51d7916f1ab37ce3e10045dcd5e	2026-12-09	fix(phase3): shorten the P3-U10 figure labels
+c074f532274ee46a6c03420e539bb67e5249d8bd	dcc9232637257c7e7d325c7ef4610e220189e038	2026-12-09	docs(phase3): write up P3-U10 failure completion times
+bbfeae8fa596635682e90ec80e3f4eb1577504c1	a61736a3380aca937e2ce92234b583438173a0a6	2026-12-09	merge: phase3/u10 collective completion under failures
+b4c587780582f8f9057c56f2b46b3b557379ed69	0a0b63d4ad3acd0d6971faf7f10023a22eb85943	2026-12-09	chore(decisions): log the P3-U10 merge and caveats
+7469585097f08e9276fc84951f209284f8a1b737	95c52282b3c2336b07ed58dcc2c7bb70bf3ea064	2026-12-09	chore(decisions): log the paper rewrite start
+33411ce015fb80a3d11a214b4a2e936522dca984	faa8b5e69e938a05a07d7d0a28b4fbf432537741	2026-12-09	wip(paper): checkpoint the design-map rewrite before a spend-limit stop
+a85482935f5c8c3630bac616fdac395fa125f831	0cc495e69751678b967b3719fdd1a073145e308f	2026-12-09	docs(paper): rewrite the reproduction and cost sections around the per-rail Clos
+a5c978b5e4ab3a9e2af27d0192f972d15264e88f	6ae7142b0ab631e0e1c2a712f6cc7f1bae4d859d	2026-12-09	docs(paper): merge collectives, transport and weighting into one usable-capacity section
+6c83fd0bf31a332f77ab5599a768ada9d3f62c36	5706a57a17618241025f35cd84a188b4fd22582d	2026-12-09	docs(paper): add the failures section and the design map
+698ff2954aedcc0e28952530bb975ce0aa2e1647	744c52a9cc6db4486217f98abc29faa1e9feeea3	2026-12-09	wip(paper): checkpoint discussion, related work, conclusion and appendix drafts before handing the rewrite to Codex
+c141be47881dc195268e7efdc37122ed90106d35	39f6e8c939c67960d8b2069ea59f2c8c3c4ea257	2026-12-09	chore(decisions): log the hand-off of paper writing to Codex
+d5507ad9474b7052597cbb05587066b107eb947a	6b1ca30dca06ca7460cbbcc6bfed88c62bace4dd	2026-12-09	wip(paper): checkpoint Codex's finish pass before its usage limit
+c17e95611c52d0e3cae1043b6d5b4b5607516025	7499561943573f971d2c7b4d1b524f428b38197b	2026-12-09	chore(decisions): log the Codex usage-limit pause and scheduled resume
+73edcc23c9ffac7117a9255170878468b5ea2f8f	1872a185f2e383c23cc466934b89a47e0fdc8b31	2026-12-09	docs(paper): finish the design-map rewrite
+5b0dc46c44fbd96532708876731a382d641b523d	40c1fe6335dc7a3bc32bbdf718d93bc1050c56f5	2026-12-09	docs(paper): state the failure result by its registered rule in the introduction
+42ee726e091d9e5ba5b98055f41b797f7fa06b40	cd63b59c7238e69a5150761f10081e6bfa38a8d5	2026-12-09	merge: paper/design-map rewrite around usable capacity and the design map
+f31def1864bf73bdc7bb9ad7281f0d653c7a6f6c	e1bd30305d77d8f72ca5fcfa993a8a24768a2d6c	2026-12-09	chore(decisions): log the paper rewrite merge
+9568679064d451d420704e9644e711948416c181	2ec39e76a1dc3b4dafccea70b04783ac58ab662b	2026-12-09	chore: license code under Apache-2.0 and docs, paper and data under CC BY 4.0
+d4190e349557161f63458eeb0330ac6fc69652f8	a390c7e538fccc2789858e458beb49e54fe37747	2026-12-09	docs: add the repository README and its ring all-reduce figure
+fb3ea2e7d071e2bc4104445a64a6f20f06572d2d	1bc7d166e4485a55ff88553424a502738aefa74c	2026-12-09	merge: docs/readme repository README and figure
+df656dea3f5382618bdd141bdea42b3cc747b1f1	4326d302618aca8ae2e3f6f346c0125f80a50002	2026-12-09	chore(decisions): log the README merge
+21842735535cd6612f0038b7c6bbf99a38054b58	2f6ac7adaa13159a7e2db0a6731da313b84a6c97	2026-12-09	docs(paper): scope claims after reader feedback
+eab4899c89e5510e5ffc398ca6ad9915f0208db4	ff224a5804b2a07ca867a32884d11d0b61dc16b6	2026-12-09	docs: publish the paper PDF and add CITATION.cff
+1f805d89fb55150bbf05dffe13e23f275534903f	4da4688c44719a4c57b1efd043bccda3bb2b843c	2026-12-09	chore(sources): keep the CC BY paper, untrack press and talk copies

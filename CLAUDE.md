@@ -9,7 +9,7 @@ The full brief is `docs/research-brief.md`. Read it before any work. Its section
 - Sessions run under `/pstack:poteto-mode`. Subagents are `pstack:poteto-agent`, model per `~/.claude/rules/pstack-models.md`.
 - One decision log: `decisions.tsv`, append-only, written with the pstack `show-me-your-work` `log.sh` helper. One row per decision or checkpoint, evidence as a path or commit.
 - Phase status lives in `docs/status.md`. Update it when a phase starts, stops at a gate, or ends.
-- Remote: `origin` is the private repo `github.com/restack/graph-fabric-lab`. Push `main` after each reviewed merge or commit batch. Unit branches stay local until merged. `sources/` tracks only the RNG paper (CC BY 4.0). Press text, talk captions and frames stay local and untracked (`sources/README.md`). Earlier commits still hold them and `paper/paper-review.md`, so keep the repo private until the history is cleaned.
+- Remote: `origin` is the private repo `github.com/restack/graph-fabric-lab`. Push `main` after each reviewed merge or commit batch. Unit branches stay local until merged. `sources/` tracks only the RNG paper (CC BY 4.0). Press text, talk captions and frames stay local and untracked (`sources/README.md`). On 2026-12-09 the history was rewritten without them and `paper/paper-review.md`. The pre-cleanup history lives in the private `github.com/restack/graph-fabric-lab-archive` and the local bundle `../graph-fabric-lab-history-20261209.bundle`. Never push to the archive. Commit ids written before the rewrite are development ids, and `docs/commit-map.tsv` maps them to published commits.
 
 ## Layout
 
