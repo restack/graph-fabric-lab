@@ -115,3 +115,26 @@ def test_an_exhausted_check_is_an_lp_loss_and_a_stopped_one_decides_nothing():
     assert calls == {"all_rail": "LP loss", "per_rail": "model win"}  # per-rail 32K is E = 4,096, unchecked
     calls = {c["rng"]: c["call"] for c in tc.verdicts(table, [{**base, "error": "LP Time limit"}], [])}
     assert calls["all_rail"] == "model win"
+
+
+@pytest.mark.parametrize(("gpus", "ports", "spines", "full_shift"), [
+    (20480, 64, 43, 13 / 12), (81920, 128, 82, 26 / 25)])
+def test_crossover_clos_balances_every_spine_across_pods(gpus, ports, spines, full_shift):
+    import numpy as np
+    from rnglab.experiments.crossover_audit import clos_reference
+
+    ref = clos_reference(gpus // 8, ports, [1, 2, 3])
+    assert ref["full_shift_r"] == pytest.approx(full_shift)
+    assert ref["wired_shift_r"] == pytest.approx(1)
+    assert ref["wired_random_r"] == pytest.approx([1, 1, 1])
+    assert ref["ideal"] == 5 * gpus // ports
+    assert ref["wired"] == 4 * gpus // ports + 8 * spines
+    topo, _ = aifabric.per_rail_clos(gpus, ports)
+    assert topo.n == ref["wired"]
+    assert (topo.link_degree + topo.capacity).max() <= ports
+    # Identical aggregation-to-spine wiring in every pod gives the same fan-in
+    # at each spine, including spines where some ports are unused.
+    leaves = ref["plane"]["tiers"]["leaf"]
+    k = ref["leaves_per_pod"]
+    upstream = [topo.neighbors(i)[topo.neighbors(i) >= 2 * leaves] for i in range(leaves, 2 * leaves)]
+    assert all(len(s) == ports // 2 and np.array_equal(s, upstream[i % k]) for i, s in enumerate(upstream))

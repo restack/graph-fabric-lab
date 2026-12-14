@@ -280,7 +280,7 @@ Because the split is its own layer, the same routing can be evaluated under the 
 <section>
 <div class="frame">
   <p class="eyebrow"><span class="dot"></span>02 · Method</p>
-  <h2>Reproduction: 107 of 113 criteria passed</h2>
+  <h2>Phase 1 passed 107 of 113 mixed checks</h2>
   <div class="split" style="grid-template-columns:1.25fr 1fr;align-items:start;gap:56px">
     <table class="data">
       <tr><th>RNG figure</th><th>What we compared</th><th>Result</th></tr>
@@ -299,7 +299,7 @@ Because the split is its own layer, the same routing can be evaluated under the 
   </div>
 </div>
 <aside class="notes">
-Before using rnglab on AI traffic, I checked it against the paper. I read targets from each figure, wrote tolerances down, and ran each figure's setting. 107 of 113 criteria passed.
+Before using rnglab on AI traffic, I checked it against the paper. The 113 checks include software, structural and numerical tests. Some tolerances followed diagnostics. At p = 16, Figure 7's measured 0.938 exceeded the original 0.920 ± 0.015. A later pixel reading of 0.925 would change that verdict. We retained the original criterion.
 
 Where we disagree, the cause is usually a parameter the paper leaves out. For example, the share of paths within three hops in Figure 7 depends on the number of distinct neighbors per node, and the paper's numbers imply about 62, not 64. Figure 13 depends on the fat tree's pod size, which the paper does not give.
 
@@ -481,7 +481,7 @@ So "1:1" in the RNG search is a sampled property. Sizing up until the counting t
 <section>
 <div class="frame">
   <p class="eyebrow"><span class="dot"></span>03 · Cost</p>
-  <h2>Cost splits at 4P², where each rail needs a third tier</h2>
+  <h2>Above 4P² GPUs, each rail needs a third tier</h2>
   <div class="body">
     <div class="legend" style="margin-bottom:12px">
       <span><span class="sw" style="background:var(--cyan)"></span>per-rail Clos</span>
@@ -495,7 +495,7 @@ So "1:1" in the RNG search is a sampled property. Sizing up until the counting t
 <aside class="notes">
 This chart normalizes the switch count by GPUs and port count, so 3 is a full two-tier Clos and 5 a full three-tier Clos. The cyan line is the per-rail Clos: flat at 3 until each rail holds P squared over two NICs, 16,384 GPUs on 64-port switches, then a jump to 5. The dashed line is the all-rail tree, which jumps much earlier, at 2,048 GPUs.
 
-The dots are RNG designs that passed the sampled LP test. Below the boundary, every RNG point sits above 3, consistent with the bound. Just above it, at 20,480 GPUs, the per-rail RNG passes with 1,136 switches against the Clos's 1,600, 29 percent fewer. Doubling the port count quadruples the boundary: 65,536 GPUs on 128-port switches.
+The dots are RNG designs that passed the sampled LP test. Below the boundary, every RNG point sits above 3, consistent with the bound. Just above it, at 20,480 GPUs, the per-rail RNG passes with 1,136 switches against the ideal Clos's 1,600, 29 percent fewer on the random sample. Doubling the port count quadruples the boundary: 65,536 GPUs on 128-port switches.
 </aside>
 </section>
 
@@ -503,7 +503,7 @@ The dots are RNG designs that passed the sampled LP test. Below the boundary, ev
 <section>
 <div class="frame">
   <p class="eyebrow"><span class="dot"></span>03 · Cost</p>
-  <h2>Above the boundary, per-rail RNGs save 15–30% of switches</h2>
+  <h2>Per-rail RNGs save 15–30% against the ideal Clos</h2>
   <div class="body">
     <div class="grid3">
       <div class="card"><p class="label">64 ports · 20,480 GPUs</p><p class="num">29.0%</p><p class="cap">1,136 vs 1,600 switches</p></div>
@@ -511,15 +511,15 @@ The dots are RNG designs that passed the sampled LP test. Below the boundary, ev
       <div class="card"><p class="label">262,144 GPUs</p><p class="num">15.0 / 22.5%</p><p class="cap">64 / 128 ports, the largest size our LPs reached</p></div>
     </div>
     <div class="card warn" style="margin-top:44px">
-      <p class="label">Under the LP split, on sampled permutations</p>
-      <p>The same designs have ECMP <span class="mono">r</span> of 2.2–12.1. An all-rail RNG saves 3.1–19.8%. Packet-level validation of these designs remains future work.</p>
+      <p class="label">LP splitting on random samples</p>
+      <p>The first two designs fail extra adversarial tests. After resizing, both pass the expanded sample and save 27.6% against the wired Clos.</p>
     </div>
   </div>
 </div>
 <aside class="notes">
 Above the boundary the per-rail RNG wins on switch count: 29 percent at the first three-tier size on 64 ports, 29.5 percent on 128 ports, and still 15 to 22.5 percent at 262,144 GPUs, the largest size our LPs reached. An all-rail RNG, which also connects rails, saves less: 3 to 20 percent.
 
-Now the warning, which is the bridge to the next part. These savings assume the LP's split. The same designs under ECMP's even split have oversubscription between 2.2 and 12.1. And we did not packet-simulate these large designs. So the cost result is a conditional one: the RNG is cheaper above 4P squared if its routing can reach the LP split. Part four asks whether it can.
+The first two designs needed resizing in the follow-up. At 64 ports we used 1,176 switches versus a balanced Clos with 1,624. At 128 ports we used 2,328 versus 3,216. The expanded sample gives no worst-case guarantee. These savings assume the LP's split. The same designs under ECMP's even split have oversubscription between 2.2 and 12.1. And we did not packet-simulate these large designs. So the cost result is a conditional one: the RNG is cheaper above 4P squared if its routing can reach the LP split. Part four asks whether it can.
 </aside>
 </section>
 
@@ -541,8 +541,8 @@ Now the warning, which is the bridge to the next part. These savings assume the 
   <div class="body">
     <div class="grid3">
       <div class="card"><p class="label">RNG, ECMP r / LP r</p><p class="num">1.6–6.2×</p><p class="cap">median 2.8, ring, all-to-all and parameter server</p></div>
-      <div class="card warn"><p class="label">RNG points with ECMP r &gt; 1</p><p class="num amber">134 / 1,038</p><p class="cap">109 per-rack, 25 rail attachment</p></div>
-      <div class="card"><p class="label">All-rail tree</p><p class="num">0</p><p class="cap">ECMP r equals LP r, at or below 1</p></div>
+      <div class="card warn"><p class="label">Active RNG points with mean r &gt; 1</p><p class="num amber">134 / 788</p><p class="cap">17.0% active, 12.9% over all 1,038</p></div>
+      <div class="card"><p class="label">All-rail tree</p><p class="num">0</p><p class="cap">overloads in 314 active points</p></div>
     </div>
     <div class="card flat" style="margin-top:44px">
       <p class="label">H1: does a dedicated AI fabric favor the RNG?</p>
@@ -553,7 +553,7 @@ Now the warning, which is the bridge to the next part. These savings assume the 
 <aside class="notes">
 First, the LP view. We loaded three designs where both fabrics pass the sampled permutations with ring all-reduce, MoE all-to-all and a parameter server, for jobs from a thirty-second of the cluster to all of it, under three placements.
 
-Under ECMP, the RNG's oversubscription is 1.6 to 6.2 times its LP value, and it exceeds full rate at 134 of 1,038 points. The tree's ECMP and LP values are the same and never exceed 1.
+Under ECMP, the RNG's oversubscription is 1.6 to 6.2 times its LP value across 2,364 active runs. The three-seed mean exceeds 1 at 134 of 788 active points, 109 per-rack and 25 rail. The grid has 250 additional points with no inter-switch demand. The tree's ECMP and LP values are the same and never exceed 1.
 
 Hypothesis H1 asked whether RNG's weakness with small jobs disappears on a dedicated AI fabric. Where the rule found a crossing, both fabrics were below r equals 1, so the NICs, not the fabric, set the time: a tie, not an RNG win.
 </aside>
@@ -848,7 +848,7 @@ The Clos's weakness is specific: plain ECMP over parallel links. When one of fou
       <tr class="sel"><td>Collectives stay within rails, each plane fits two tiers</td><td>Per-rail Clos</td><td>r ≤ 1 under ECMP; 17–24% fewer switches than the smallest sampled RNG</td></tr>
       <tr><td>Traffic crosses rails without PXN</td><td>All-rail tree, or all-rail RNG with matrix-aware weights</td><td>Per-rail Clos reaches 7.8–13.3% of cross-rail demand; the RNG saves 20.6–27.5% against the tree</td></tr>
       <tr><td>Up to 4P² GPUs</td><td>Per-rail Clos</td><td>Bound 3G/P; no tested RNG costs less</td></tr>
-      <tr><td>Above 4P², up to 262,144 GPUs</td><td>RNG, if its routing reaches the LP split</td><td>Per-rail RNG saves 15.0–29.5%, all-rail 3.1–19.8%; ECMP r 2.2–12.1</td></tr>
+      <tr><td>Above 4P², up to 262,144 GPUs</td><td>RNG, if its routing reaches the LP split</td><td>Ideal Clos comparison on random samples. Per-rail savings 15.0–29.5%, all-rail 3.1–19.8%</td></tr>
       <tr><td>Larger switch radix</td><td>Per-rail Clos up to a larger size</td><td>Doubling P quadruples the boundary</td></tr>
     </table>
   </div>
@@ -950,7 +950,7 @@ And importantly, the RNG paper's production benchmark uses its own multipath tra
   <div class="body mid">
     <div class="col" style="gap:30px">
       <div class="card accent fragment fade-up"><p style="font-size:31px;color:var(--text)">For collectives within rails, the per-rail Clos carried full-rate demand with an even split. No tested RNG used fewer switches while each rail fit two tiers.</p></div>
-      <div class="card accent fragment fade-up"><p style="font-size:31px;color:var(--text)">Above 4P² GPUs, per-rail RNGs saved 15–30% of switches under the LP split on sampled permutations. Adversarial permutations gave r of 1.032–1.074.</p></div>
+      <div class="card accent fragment fade-up"><p style="font-size:31px;color:var(--text)">Above 4P² GPUs, per-rail RNGs saved 15–30% of switches under the LP split on sampled permutations. Resizing for extra adversarial samples saved 27.6% against both wired Clos layouts.</p></div>
       <div class="card accent fragment fade-up"><p style="font-size:31px;color:var(--text)">At 4,096 GPUs, only weights from the exact traffic matrix matched the tree on both collectives. Whether a controller can estimate demand and update weights in time remains open.</p></div>
     </div>
   </div>

@@ -7,6 +7,8 @@
 - 게이트: [`scripts/gate_units/p3u9.py`](../../scripts/gate_units/p3u9.py). G1–G3과 실행 전에 `.audit/p3u9.tsv`에 고정한 B부 규칙(H1 판정 단어, H2 A부 단어, H3 기준 차이 0.10 넘는 모드 순서)
 - 보고와 노트: [P3-U9 노트](../../phase3/notes/u9.md)
 
+두 실험은 체크포인트 디렉터리를 공유한다. 정적 부하를 저장할 때 요청 가중치의 이름과 매개변수를 키에 넣어 실행 순서와 무관하게 재사용한다. 게이트는 두 실험의 로컬 가중치 부하 34개를 캐시 없이 다시 계산한다.
+
 예산 때문에 seed 1만 돌린다. 기준 열은 다시 돌리지 않고 [`p3u5-weighted`](p3u5-weighted.md)의 seed 1 실행(oblivious, REPS, oracle, 트리 REPS)과 [`p3u9-distributed`](p3u9-distributed.md)의 seed 1 hose 실행을 같은 그래프에서 짝지어 읽는다. 회귀 게이트 R이 이 코드와 바이너리가 P3-U5 실행을 재현함을 보인다.
 
 <!-- generated:start -->

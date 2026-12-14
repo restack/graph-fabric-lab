@@ -3,7 +3,7 @@
 | Phase | State | Output |
 | --- | --- | --- |
 | 0. Source cross-check and survey | done 2026-12-07; operator decided D1 (one-sided F.3 gate) and D6 (S1-S6 defaults, S2/S3 flags) | `phase0/README.md` |
-| 1. Reproduction | done 2026-12-08, 107/113 gates PASS; operator approved Phase 2 | `phase1/README.md` |
+| 1. Reproduction | done 2026-12-08, 107/113 mixed software, structural and numerical checks passed; operator approved Phase 2 | `phase1/README.md` |
 | 2. Failures and expansion | done 2026-12-08, 133/149 gates PASS overall; operator approved Phase 3 | `phase2/README.md` |
 | 3. AI fabric | done 2026-12-08 for the chosen scope (1:1 cost, collectives, transport); H4 deadlock and RQ5 slicing deferred; waiting for operator | `phase3/README.md` |
 

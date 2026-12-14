@@ -1,0 +1,11 @@
+# Post-hoc audit of the first two per-rail wins in the registered sweep.
+# Use its exact designs and one 3% step up, retaining p and h.
+experiment: p3u8-crossover-audit
+kind: crossover_audit
+source: results/p3u8-crossover/20261209T025926Z-81058d9/result.json
+seeds: [1, 2, 3]
+workers: 6
+step: 0.03
+adversarial: {counting: 3}
+pass_tolerance: 1.0e-4
+lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1, time_limit: 3600}

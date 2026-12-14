@@ -224,11 +224,15 @@ def uniform_all_to_all(capacity: np.ndarray) -> Traffic:
                    meta={"pattern": "uniform_all_to_all"})
 
 
+def _weights_cached(path: Path) -> bool:
+    return all(path.with_suffix(ext).is_file() for ext in (".json", ".weights", ".npz"))
+
+
 def _agnostic(config: dict, seed: int, checkpoint: str) -> dict:
     design = json.dumps(config["design"], sort_keys=True)
     path = Path(checkpoint) / "static" / f"agnostic-{seed}-{_digest(design, config['lp'])}"
     path.parent.mkdir(parents=True, exist_ok=True)
-    if path.with_suffix(".json").exists():
+    if _weights_cached(path):
         return json.loads(path.with_suffix(".json").read_text()) | {"from_checkpoint": True}
     topo, _, routing = _fabric(design, "rng", seed)
     t0 = time.perf_counter()
@@ -247,7 +251,7 @@ def _local(config: dict, name: str, seed: int, checkpoint: str) -> dict:
     spec = config["weightings"][name]
     path = Path(checkpoint) / "static" / f"{name}-{seed}-{_digest(design, spec)}"
     path.parent.mkdir(parents=True, exist_ok=True)
-    if path.with_suffix(".json").exists():
+    if _weights_cached(path):
         return json.loads(path.with_suffix(".json").read_text()) | {"from_checkpoint": True}
     topo, _, routing = _fabric(design, "rng", seed)
     split = local_weights.split(topo, routing, spec)
@@ -262,9 +266,16 @@ def _local(config: dict, name: str, seed: int, checkpoint: str) -> dict:
 def _static(config: dict, fabric: str, workload: str, seed: int, checkpoint: str, scale: float = 1.0) -> dict:
     design = json.dumps(config["design"], sort_keys=True)
     spec = _spec(config, workload, scale)
-    path = Path(checkpoint) / "static" / f"{fabric}-{workload}-{seed}-{_digest(design, config['lp'], spec)}"
+    # The distributed and sensitivity sweeps share a directory. A cached phase
+    # contains split_r and weight file paths for exactly the requested schemes.
+    schemes = _weightings(config) if fabric == "rng" else set()
+    local = {name: config["weightings"][name] for name in schemes - set(LP_WEIGHTS)}
+    key = _digest(design, config["lp"], spec, sorted(schemes), local)
+    path = Path(checkpoint) / "static" / f"{fabric}-{workload}-{seed}-{key}"
     if path.with_suffix(".json").exists():
-        return json.loads(path.with_suffix(".json").read_text()) | {"from_checkpoint": True}
+        saved = json.loads(path.with_suffix(".json").read_text())
+        if all(Path(w).is_file() for w in saved["weights"].values()):
+            return saved | {"from_checkpoint": True}
     topo, att, routing = _fabric(design, fabric, seed)
     phases, _ = _workload(att, topo.n, spec, 1, seed)
     demands = [attachment.switch_traffic(att, flows) for flows in phases]
@@ -275,15 +286,15 @@ def _static(config: dict, fabric: str, workload: str, seed: int, checkpoint: str
     lp_s = time.perf_counter() - t0
     ecmp = oversub.ecmp(topo, routing, demands[0])
     split_r = {"oracle": oversub.split_load(topo, routing, demands[0], split).r}
-    record = {"weights": {}}
+    record = {"static_key": key, "weights": {}}
     if fabric == "rng":
         hx.write_weights(path.with_suffix(".weights"), topo, routing, split)
         record["weights"]["oracle"] = str(path.with_suffix(".weights"))
         stored = {}
-        if "agnostic" in _weightings(config):
+        if "agnostic" in schemes:
             stored["agnostic"] = Path(checkpoint) / "static" / f"agnostic-{seed}-{_digest(design, config['lp'])}"
-        for name in sorted(_weightings(config) - set(LP_WEIGHTS)):
-            stored[name] = Path(checkpoint) / "static" / f"{name}-{seed}-{_digest(design, config['weightings'][name])}"
+        for name in sorted(local):
+            stored[name] = Path(checkpoint) / "static" / f"{name}-{seed}-{_digest(design, local[name])}"
         for name, base in stored.items():
             saved = np.load(base.with_suffix(".npz"))
             split_r[name] = oversub.split_load(topo, routing, demands[0],
@@ -327,7 +338,8 @@ def _job(config: dict, job: dict, static: dict, checkpoint: str) -> dict:
         tmp = Path(tmp)
         exported = hx.write_graph(tmp / "graph.txt", topo, routing, hosts)
         hc.write(tmp / "matrix.cm", att.gpus, schedule)
-        key = _key([tmp / "graph.txt", tmp / "matrix.cm"] + ([weights] if weights else []), args)
+        files = [tmp / "graph.txt", tmp / "matrix.cm"] + ([weights] if weights else [])
+        key = _key(files, {"args": args, "job": job, "mode": mode, "static_key": static["static_key"]})
         path = Path(checkpoint) / f"{key}.json"
         if path.exists():
             return json.loads(path.read_text()) | {"from_checkpoint": True}
@@ -424,7 +436,8 @@ def _code_digest() -> str:
 
 def _digest(*parts) -> str:
     h = hashlib.sha256(json.dumps(parts, sort_keys=True, default=str).encode())
-    for module in (oversub, hx, local_weights):
+    h.update(Path(__file__).read_bytes())
+    for module in (oversub, hx, local_weights, aifabric, attachment, ns, ht):
         h.update(Path(module.__file__).read_bytes())
     return h.hexdigest()[:16]
 

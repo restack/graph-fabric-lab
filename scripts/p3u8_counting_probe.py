@@ -3,7 +3,8 @@
 For each design (E endpoints, P ports, RNG kind, n) it takes P3-U7's r_count (phase3/notes/u7.md
 section 4, `capacity_bound.graph_check`) on graph seeds 1-3, and if any exceeds 1 steps n up by 3%
 until all are at most 1. r_count is a lower bound on the worst switch permutation's r under any
-routing, so the n it ends at is a necessary size for worst-case 1:1, not a sufficient one.
+routing. Passing this necessary test establishes neither minimality nor worst-case 1:1.
+For solved adversarial LPs see experiments/p3u8-crossover-audit.yaml.
 The module is on main from P3-U7 (167d8fc); before a merge pass a copy's folder as the first argument.
 
     uv run python scripts/p3u8_counting_probe.py [folder with capacity_bound_main.py]

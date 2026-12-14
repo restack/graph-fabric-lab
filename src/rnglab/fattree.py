@@ -9,14 +9,15 @@ with the same number of parallel links. The full pod, a = P r/(r+1), has P/2 agg
 and single links; the paper's Figure 13 tree fits pods of 24 ToRs, which at 128 ports means 16
 aggregation switches and 4 parallel links per ToR-aggregation pair (phase1/notes/u6.md section 4).
 
-Spines: aggregation index j belongs to group j // g, and each group owns sigma spines. Within a
+Full-spine layout (default): aggregation index j belongs to group j // g, and each group owns sigma spines. Within a
 group the g * pods switches, pod-major, deal their P/(r+1) uplinks round-robin over the group's
 spines, one link per (switch, spine), so every spine fills its P ports. g is the smallest divisor
 of the pod's aggregation count that gives sigma >= P/(r+1), and every spine must reach every pod.
 When pods divide P (Phase 1's trees) this makes every switch of a group link to every spine of
 the group, so a spine meets each pod equally. At 128 ports and 40 pods a spine cannot (128/40 =
 3.2): it meets each pod over 3 or 4 links, meta["spine_pod_links"] gives the range, and
-`pod_cut_bound` is then a lower bound.
+`pod_cut_bound` is then a lower bound. In the AI layout with balance_pods=True, each pod restarts
+the round-robin deal on the same spine. Uneven pod counts leave spare ports at the spines.
 
 Node ids run by tier: ToRs first (pod-major), then aggregation (pod-major), then spines
 (group-major). Only ToRs are endpoints; a ToR's capacity is its P/2 uplinks, so r = 1 is
@@ -27,14 +28,22 @@ Every shortest path here climbs, then descends (ToR, agg, [spine, agg,] ToR), so
 aggregation switch outside t's pod over all its spines, a spine over its switches in t's pod.
 """
 
+import math
+
 import numpy as np
 
 from rnglab.topology import Topology, from_edges
 from rnglab.traffic import Traffic
 
 
-def topology(ports: int, oversub: int, pods: int, *, tors_per_pod: int | None = None) -> Topology:
-    """FT-A with `pods` pods of `tors_per_pod` ToRs (default the full pod, P r/(r+1))."""
+def topology(ports: int, oversub: int, pods: int, *, tors_per_pod: int | None = None,
+             balance_pods: bool = False) -> Topology:
+    """FT-A with optional spare spine ports for equal fan-in from every pod.
+
+    The original reproduction fills every spine. For the AI Clos, balance_pods
+    repeats the same uplink assignment in each pod when pods do not divide P.
+    Each spine can then take at most floor(P / pods) links from one pod.
+    """
     if ports % 2 or (ports * oversub) % (oversub + 1):
         raise ValueError(f"{ports} ports do not split 1:1 at the ToR and {oversub}:1 at aggregation")
     half = ports // 2
@@ -45,13 +54,20 @@ def topology(ports: int, oversub: int, pods: int, *, tors_per_pod: int | None = 
         raise ValueError(f"pods of {per_pod} ToRs do not fill whole aggregation switches with equal parallel links")
     aggs_per_pod = per_pod * half // down
     links = half // aggs_per_pod  # parallel links per ToR-aggregation pair
-    if pods < 2 or (pods * aggs_per_pod * up) % ports:
-        raise ValueError(f"{pods} pods do not fill whole spines")
-    spines = pods * aggs_per_pod * up // ports
-    group = next((g for g in range(1, aggs_per_pod + 1) if aggs_per_pod % g == 0 and (spines * g) % aggs_per_pod == 0
-                  and spines * g // aggs_per_pod >= up), None)
-    if group is None:
-        raise ValueError(f"no spine grouping gives every aggregation switch {up} distinct spines")
+    if not 2 <= pods <= ports:
+        raise ValueError(f"{pods} pods need between 2 and {ports} links at each spine")
+    symmetric = balance_pods and ports % pods != 0
+    if symmetric:
+        spines = math.ceil(aggs_per_pod * up / (ports // pods))
+        group = aggs_per_pod
+    else:
+        if (pods * aggs_per_pod * up) % ports:
+            raise ValueError(f"{pods} pods do not fill whole spines")
+        spines = pods * aggs_per_pod * up // ports
+        group = next((g for g in range(1, aggs_per_pod + 1) if aggs_per_pod % g == 0
+                      and (spines * g) % aggs_per_pod == 0 and spines * g // aggs_per_pod >= up), None)
+        if group is None:
+            raise ValueError(f"no spine grouping gives every aggregation switch {up} distinct spines")
     per_group = spines * group // aggs_per_pod
     tors, aggs = pods * per_pod, pods * aggs_per_pod
 
@@ -60,7 +76,8 @@ def topology(ports: int, oversub: int, pods: int, *, tors_per_pod: int | None = 
     tor_agg = np.repeat(np.stack([np.repeat(np.arange(tors), aggs_per_pod), agg_ids[tor_pod].ravel()], axis=1),
                         links, axis=0)
     q, j = np.divmod(np.arange(aggs), aggs_per_pod)
-    dealt = (q * group + j % group)[:, None] * up + np.arange(up)  # position of each uplink in its group's deal
+    offset = j if symmetric else q * group + j % group
+    dealt = offset[:, None] * up + np.arange(up)
     spine = tors + aggs + (j // group)[:, None] * per_group + dealt % per_group
     agg_spine = np.stack([np.repeat(tors + np.arange(aggs), up), spine.ravel()], axis=1)
 

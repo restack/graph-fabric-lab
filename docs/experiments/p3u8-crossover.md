@@ -1,7 +1,7 @@
 # p3u8-crossover
 
 - 논문 대상: 리뷰 뒤 방향의 설계 지도(PLAN 8절). rail별 Clos가 3계층이 되는 규모(rail당 NIC > P²/2)를 넘으면 1:1 RNG가 다시 싸지는가 [추론]
-- 토폴로지와 라우팅: [random regular](../topologies/rng-random-regular.md)와 [Spraypoint](../routing/spraypoint.md) 대 [rail-optimized fat-tree](../topologies/rail-fat-tree.md)를 rail마다 따로 둔 rail별 Clos([shortest-path](../routing/shortest-path.md)). Clos 수는 닫힌 형태로 셈하고 빌더를 쓰지 않는다
+- 토폴로지와 라우팅: [random regular](../topologies/rng-random-regular.md)와 [Spraypoint](../routing/spraypoint.md) 대 [rail-optimized fat-tree](../topologies/rail-fat-tree.md)를 rail마다 따로 둔 rail별 Clos([shortest-path](../routing/shortest-path.md)). 이 실행은 포트를 다 채운 이상적 Clos 수를 공식으로 계산한다. [배선과 적대적 LP 검증](p3u8-crossover-audit.md)은 별도 실행이다
 - 트래픽: P3-U1의 스위치 순열. 부하가 같은 ToR끼리 derangement를 돌린다. 검사마다 그래프 seed 3개 × 순열 2개, 큰 검사 둘은 순열 1개
 - 솔버: LP, HiGHS PDLP, KKT 1e-5, 스레드 1. 큰 검사 셋이 worker 3개, 작은 검사 둘이 worker 1개를 따로 쓴다(작은 LP가 큰 LP 뒤에 줄 서지 않게). 한 건 1시간 제한. 닫힌 형태와 Model 7.3은 솔버가 없다
 - 보고와 노트: [Phase 3 계획 8절](../../phase3/PLAN.md#8-리뷰-뒤-방향-2026-12-09), [P3-U8 노트](../../phase3/notes/u8.md), 사전 등록한 판정 기준은 `.audit/p3u8.tsv`

@@ -5,6 +5,7 @@ Run first:
     uv run rnglab run experiments/p3u8-crossover.yaml   # LP checks, about an hour
     uv run rnglab run experiments/p3u8-large.yaml       # larger all-rail checks and full samples
     uv run rnglab run experiments/p3u8-figure.yaml      # seconds
+    uv run rnglab run experiments/p3u8-crossover-audit.yaml  # post-hoc, separate from the registered calls
 
 The criterion was fixed in .audit/p3u8.tsv before the LP run: at G GPUs the RNG wins by LP when a design
 that passes P3-U1's 1:1 test (worst switch-permutation LP r_feasible <= 1 + 1e-4 over the check's
@@ -58,6 +59,7 @@ def check(gate, newest_result, notes) -> None:
     if records["p3u8-crossover"] is None:
         return
     res = records["p3u8-crossover"]["result"]
+    _audit(gate, newest_result("p3u8-crossover-audit"))
     same = all(row["per_rail_clos"]["switches"] == tc.RAILS * tc.clos(row["gpus"] // tc.RAILS, row["ports"])["switches"]
                and row["all_rail_tree"]["switches"] == tc.clos(row["gpus"], row["ports"])["switches"]
                for row in res["table"] + res["curve"])
@@ -86,6 +88,52 @@ def check(gate, newest_result, notes) -> None:
         notes.append(f"P3-U8 crossover {key}: model first win {x['model_first_win']}, LP in "
                      f"({x['last_loss_below']}, {x['lp_first_win']}], LP wins {x['lp_wins']}, model-only wins "
                      f"{x['model_only_wins']}")
+
+
+def _audit(gate, record) -> None:
+    """Check the paper's follow-up from the individual LPs, preserving the original decision rule."""
+    if not record:
+        gate(UNIT, "post-hoc crossover audit", False, "missing", "run experiments/p3u8-crossover-audit.yaml")
+        return
+    res = record["result"]
+    original = json.loads((REPO / record["config"]["source"]).read_text())
+    found = {c["ports"]: c["found"] for c in original["result"]["checks"] if c["rng"] == "per_rail"}
+    cases = {c["ports"]: c for c in res["cases"]}
+    expected = {(seed, kind, i) for seed in (1, 2, 3) for kind, k in (("search", 2), ("counting", 3))
+                for i in range(k)}
+    for ports, gpus, wired, enlarged in [(64, 20480, 1624, 147), (128, 81920, 3216, 291)]:
+        if ports not in cases:
+            gate(UNIT, f"{ports}p post-hoc audit", False, "missing", f"{gpus} GPUs")
+            continue
+        case = cases[ports]
+        ref = case["clos"]
+        ok = (case["gpus"] == gpus and ref["ideal"] == 5 * gpus // ports and ref["max_ports"] <= ports
+              and ref["wired"] == tc.RAILS * ref["plane"]["switches"] == wired and ref["full_shift_r"] > 1
+              and len(ref["wired_random_r"]) == 3
+              and all(abs(r - 1) < 1e-9 for r in [ref["wired_shift_r"], *ref["wired_random_r"]]))
+        gate(UNIT, f"{ports}p post-hoc wired Clos", ok,
+             f"{ref['ideal']} vs {ref['wired']}, shift r {ref['full_shift_r']:.4f} vs {ref['wired_shift_r']:.4f}",
+             f"{wired} switches, within port budget, shift and three random permutations at r = 1")
+        sizes = [found[ports]["n"], enlarged]
+        ok = (res["source_run"] == original["run"] and [d["candidate"]["n"] for d in case["designs"]] == sizes)
+        measured = []
+        for d in case["designs"]:
+            n, rows = d["candidate"]["n"], d["records"]
+            ok &= len(rows) == len(expected) and {(r["seed"], r["kind"], r["index"]) for r in rows} == expected
+            ok &= all(r["status"] == "Optimal" and r["verify_ok"] and (r["n"], r["p"], r["h"]) == (n, 3, 4)
+                      for r in rows)
+            ok &= d["switches"] == tc.RAILS * n < ref["ideal"]
+            ok &= all(d["saving"][k] == 1 - d["switches"] / ref[k] for k in ("ideal", "wired"))
+            ok &= len({r["traffic_sha"] for r in rows}) == len(expected)
+            for kind in ("search", "counting"):
+                for field in ("r_feasible", "r_split"):
+                    worst = max((r[field] for r in rows if r["kind"] == kind), default=float("inf"))
+                    ok &= worst == d["stats"][kind][field]["max"]
+                    ok &= (worst <= 1.0001) == (kind == "search" or n == enlarged)
+            ok &= d["pass"] == (n == enlarged)
+            measured.append(f"{n} ToRs, worst adversarial r {d['stats']['counting']['r_feasible']['max']:.5f}")
+        gate(UNIT, f"{ports}p post-hoc counting LP and split replay", ok, ", ".join(measured),
+             f"15 LPs per design, both pass random, only n={enlarged} passes the extra sample")
 
 
 def _check_rows(gate, run: str, checks: list[dict], every: list[dict]) -> None:

@@ -178,3 +178,14 @@ def test_the_rule_reads_worst_cases_per_class():
     assert j["classes"]["SWITCH"]["S"]["lower"] == "tie" and j["S"].startswith("MIXED") and not j["argument_for_rng"]
     pxn7 = _rows("rng", "lp", {("tor", None): (3.0, 3.0)}, treatment="pxn7")  # another treatment: not read
     assert gate.judge(clos + rng + pxn7, "rng oracle")["S"] == "RNG DEGRADES MORE GRACEFULLY"
+
+
+def test_link_failure_rebuild_keeps_the_graphs_hash_seed():
+    design = {"gpus": 256, "ports": 16, "rng": {"tors": 32, "p": 8, "h": 4}}
+    fab = rf._fabric(json.dumps(design), "rng", 3)
+    base = fab.route(fab.topo)
+    damaged = failures.fail(fab.topo, links=failures.physical_links(fab.topo)[:1])
+    after = fab.route(damaged)
+    assert base.meta["seed"] == after.meta["seed"] == 3
+    assert np.array_equal(after.next_hop, build(damaged, SpraypointConfig(p=8, h=4, seed=3)).next_hop)
+    assert not np.array_equal(after.next_hop, base.next_hop)

@@ -113,7 +113,8 @@ def test_crossing_reports_no_crossover_when_the_fat_tree_stays_lower():
 
 
 def curve(values):
-    return [{"f": f, "lp": {"mean": v, "min": v, "max": v}, "ecmp": {"mean": v, "min": v, "max": v}}
+    return [{"f": f, "lp": {"mean": v, "min": v, "max": v}, "ecmp": {"mean": v, "min": v, "max": v},
+             "fabric_bytes_share": {"max": float(v > 0)}}
             for f, v in zip((0.25, 1.0), values)]
 
 
@@ -126,7 +127,21 @@ def test_summary_keeps_the_rng_placement_beside_the_pattern_error():
               "placements": ["shuffled"]}
     summary = _summary(curves, config)
     assert summary["h1"]["lp"]["verdict"] == "holds"
+    assert summary["overload"]["rng/per_rack"]["grid"] == 2  # exclude synthetic matchings
     (a,) = summary["approximation"]
     assert (a["rng"], a["pattern"]) == ("rng/per_rack", "matchings")
     assert a["error"]["rail_fat_tree"]["mean"] == pytest.approx((0.9 + 0.1) / 2)
     assert a["error"]["rng"]["mean"] == pytest.approx((0.1 + 0.1) / 2)
+
+
+def test_overload_counts_active_grid_points_by_seed_mean_and_tree_only_once():
+    single = {"rail_fat_tree": curve([0, 1]), "rng/per_rack": curve([0, 1.2]), "rng/rail": curve([0.1, 0.9])}
+    single["rng/rail"][1]["ecmp"]["max"] = 1.2
+    curves = {"d": {"ring": {"random": {"single": single, "filled": single}}}}
+    config = {"h1": {"margin": 0.05}, "rng": {"placements": ["per_rack", "rail"]},
+              "collectives": [{"name": "ring"}], "placements": ["random"]}
+    assert _summary(curves, config)["overload"] == {
+        "rail_fat_tree": {"grid": 2, "active": 1, "over": 0},
+        "rng/per_rack": {"grid": 2, "active": 1, "over": 1},
+        "rng/rail": {"grid": 2, "active": 2, "over": 0},
+    }

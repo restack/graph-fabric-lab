@@ -1,7 +1,9 @@
 import json
+from pathlib import Path
 
 import numpy as np
 import pytest
+import yaml
 
 from rnglab import htsim_export as hx
 from rnglab import local_weights as lw
@@ -121,3 +123,45 @@ def test_equal_weights_and_variants_run_through_the_weighted_kind(tmp_path):
     bdp = run["oblivious"]["sim"]["bdp_pkt"]
     assert half["sim"]["queue_bytes"] == np.ceil(bdp / 2) * run["oblivious"]["sim"]["queue_bytes"] / bdp
     assert half["variant"] == "queue-half" and half["sim"]["events"] != run["oblivious"]["sim"]["events"]
+    # Oblivious packets have identical inputs in the two runs, but their
+    # reported reference loads must come from the current static phase.
+    job = {"fabric": "rng", "workload": "permutation", "mode": "oblivious", "variant": "base", "seed": 1}
+    assert hw._job(config, job, static, str(tmp_path))["from_checkpoint"]
+    del config["modes"]["equal"]
+    fewer = hw._static(config, "rng", "permutation", 1, str(tmp_path))
+    replay = hw._job(config, job, fewer, str(tmp_path))
+    assert not replay["from_checkpoint"] and replay["key"] != run["oblivious"]["key"]
+    assert "equal" not in replay["phases"][0]["split_r"]
+    assert replay["sim"]["events"] == run["oblivious"]["sim"]["events"]
+
+
+def test_changing_distance_under_same_name_recomputes_static_split(tmp_path):
+    config = {"design": DESIGN, "lp": {}, "workloads": {"ring": {"kind": "ring", "size": 1e6}},
+              "modes": {"custom": {"weights": "custom"}}}
+
+    def run(base, folder):
+        config["weightings"] = {"custom": {"kind": "distance", "base": base}}
+        local = hw._local(config, "custom", 1, str(folder))
+        result = hw._static(config, "rng", "ring", 1, str(folder))
+        assert result["weights"]["custom"] == local["weights"]
+        return result["phases"][0]["split_r"]["custom"], result["from_checkpoint"]
+
+    first, _ = run(0, tmp_path)
+    changed, hit = run(1, tmp_path)
+    assert not hit and changed != first
+    assert run(1, tmp_path / "fresh") == (changed, False)
+    assert run(1, tmp_path) == (changed, True)
+
+
+@pytest.mark.parametrize("reverse", [False, True])
+def test_shared_checkpoint_in_both_p3u9_run_orders(tmp_path, reverse):
+    names = ["sensitivity", "distributed"]
+    for name in reversed(names) if reverse else names:
+        path = Path(__file__).resolve().parents[1] / "experiments" / f"p3u9-{name}.yaml"
+        config = yaml.safe_load(path.read_text()) | {"design": DESIGN, "lp": {}}
+        for scheme in config["weightings"]:
+            hw._local(config, scheme, 1, str(tmp_path))
+        static = hw._static(config, "rng", "ring", 1, str(tmp_path))
+        expected = {"oracle", *config["weightings"]}
+        assert set(static["weights"]) == set(static["phases"][0]["split_r"]) == expected
+        assert all(Path(w).is_file() for w in static["weights"].values())

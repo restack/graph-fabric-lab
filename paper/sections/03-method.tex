@@ -23,7 +23,7 @@ Collectives are generated per GPU and mapped to switches through the \texttt{Att
 
 The workloads are synthetic collectives, not NCCL runs. A ring all-reduce has one channel per rail, and we model each ring edge as one connection per queue pair. It carries the bytes of all $2(N-1)$ steps for a ring of $N$ participants. A fluid model that couples the steps gives the same ring times, but NCCL's chunking, pipelining and overlap with computation are absent. MoE all-to-all runs over expert groups with uniform expert load in packet simulation, and the LP study adds Zipf skew. The packet simulations run one job on an otherwise idle fabric and exclude NVLink transfer time. Links run at 100~Gb/s, except in one sensitivity run at 400~Gb/s.
 
-The full-rate test uses switch permutations, in which each switch sends its full NIC capacity to one other switch with the same NIC count. We call a design \emph{sampled 1:1} when some Spraypoint setting $(p, h)$ keeps $r \le 1 + 10^{-4}$ on six random switch permutations, three graph seeds times two permutations. The tolerance allows for numerical error. Section~\ref{sec:cost} tests how far this sample reaches.
+The full-rate test uses switch permutations, in which each switch sends its full NIC capacity to one other switch with the same NIC count. We call a design \emph{sampled 1:1} when some Spraypoint setting $(p, h)$ keeps $r \le 1 + 10^{-4}$ on six random switch permutations, three graph seeds times two permutations. The tolerance allows for numerical error. Section~\ref{sec:cost} identifies one reduced sample and tests additional adversarial permutations separately.
 
 \subsection{Packet simulation}
 

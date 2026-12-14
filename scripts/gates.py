@@ -118,7 +118,8 @@ def u2() -> None:
         if alt:
             cdf3 = alt["variants"]["default"]["cdf"]["3"]
             notes.append(f"{case} on a configuration-model graph (not a gate): CDF(3) {cdf3['mean']:.4f} "
-                         f"[{cdf3['min']:.4f}, {cdf3['max']:.4f}]; scripts/read_figure7.py reads p=16 as 0.925")
+                         f"[{cdf3['min']:.4f}, {cdf3['max']:.4f}]. Later pixel reading for p=16 was 0.925. "
+                         "The CDF(3) gate retains the original target 0.920 ± 0.015.")
 
 
 def unit_modules() -> None:
@@ -143,6 +144,9 @@ def main() -> int:
         print(f"{unit}  {name:<{width}}  {'PASS' if ok else 'FAIL'}  measured {measured}  |  target {target}")
     for note in notes:
         print(f"note  {note}")
+    phase1 = [ok for unit, _, ok, *_ in rows if unit.startswith("U")]
+    print(f"Phase 1 (U0–U8, including U6b): {sum(phase1)}/{len(phase1)} mixed checks pass "
+          "(software, structural and numerical checks, including post-hoc tolerances)")
     failed = sum(not r[2] for r in rows)
     print(f"\n{len(rows) - failed}/{len(rows)} gates pass")
     return 1 if failed else 0

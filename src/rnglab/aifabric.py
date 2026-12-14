@@ -11,14 +11,13 @@ rail_fat_tree(gpus, ports): rail-optimized and non-blocking. A rail group (scala
   leaves fit under P-port spines: every leaf meets every spine over c parallel links, c the largest
   divisor of P/2 with L c <= P, so P/(2c) spines. Three tiers beyond that, or when asked:
   fattree.topology(P, 1, pods, tors_per_pod=a) with the leaves as its ToRs, pods of a leaves
-  (default the full pod P/2, always whole rail groups), aggregation P/2 down and P/2 up, spines
-  all down. Up equals down at every tier, so a permutation's LP r is 1. When L divides P the
-  counts are 2G/P leaves + G/P spines (two tiers) or 2G/P + 2G/P + G/P (three).
+  (default gcd(L, P/2), always whole rail groups), aggregation P/2 down and P/2 up. Each spine
+  has the same number of links to every pod. Uneven pod counts can leave spare spine ports.
 per_rail_clos(gpus, ports): gpus_per_server independent rail planes and no link between them.
   Plane r is rail_fat_tree(G/gpus_per_server, P, gpus_per_server=1) over NIC r of every server:
   two tiers while a rail's L = 2G/(gpus_per_server P) leaves fit under P-port spines (a rail of at
   most P^2/2 NICs), else three. Nodes run plane by plane, each plane's leaves first, so plane r is
-  nodes [r m, (r + 1) m). 3G/P switches with two-tier planes, 5G/P with three. Only rail-aligned
+  nodes [r m, (r + 1) m). Fully populated planes cost 3G/P or 5G/P switches. Only rail-aligned
   traffic (NIC r to NIC r) has a path; cross-rail traffic needs NVLink forwarding (PXN) first.
 rng(gpus, ports, nics, placement, seed): a ToR has `nics` NIC ports and d = P - nics mesh links,
   d >= nics; n = G / nics ToRs on a random d-regular graph (the complement of a random
@@ -62,10 +61,10 @@ def rail_fat_tree(gpus: int, ports: int, *, gpus_per_server: int = 8, tiers: int
         layers = {"leaf": leaves, "spine": spines}
         extra = {"leaf_spine_links": c}
     elif tiers == 3:
-        per_pod = leaves_per_pod or half
-        if per_pod % gpus_per_server or leaves % per_pod:
+        per_pod = math.gcd(leaves, half) if leaves_per_pod is None else leaves_per_pod
+        if per_pod < 1 or per_pod % gpus_per_server or leaves % per_pod:
             raise ValueError(f"pods of {per_pod} leaves do not hold whole rail groups of {leaves} leaves")
-        topo = fattree.topology(ports, 1, leaves // per_pod, tors_per_pod=per_pod)
+        topo = fattree.topology(ports, 1, leaves // per_pod, tors_per_pod=per_pod, balance_pods=True)
         m = topo.meta
         layers = {"leaf": m["tor"], "aggregation": m["aggregation"], "spine": m["spine"]}
         extra = {"pods": m["pods"], "leaves_per_pod": per_pod, "leaf_aggregation_links": m["tor_agg_links"],
