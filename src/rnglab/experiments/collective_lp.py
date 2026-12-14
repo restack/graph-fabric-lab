@@ -389,12 +389,19 @@ def _summary(curves, config) -> dict:
     variants = [f"rng/{p}" for p in config["rng"]["placements"]]
     labels = {label(c): c["name"] for c in config["collectives"]}
     cases, filled, approx = [], [], []
+    overload = {}
     for design, by_traffic in curves.items():
         for tr, by_place in by_traffic.items():
             if tr in PATTERN_NAMES:
                 continue
             for how, by_mode in by_place.items():
                 single, packed = by_mode.get("single", {}), by_mode.get("filled", {})
+                # The same tree serves both comparisons. Count each attachment once.
+                for name, points in single.items():
+                    counts = overload.setdefault(name, {"grid": 0, "active": 0, "over": 0})
+                    counts["grid"] += len(points)
+                    counts["active"] += sum(p["fabric_bytes_share"]["max"] > 0 for p in points)
+                    counts["over"] += sum(p["ecmp"]["mean"] > 1 for p in points)
                 for variant in variants:
                     if FT not in single or variant not in single:
                         continue
@@ -423,7 +430,7 @@ def _summary(curves, config) -> dict:
             "clause1": [sum(x[split]["supports_clause1"] for x in filled),
                         sum(x[split]["single_side"] == "fat_tree_lower" for x in filled)],
         }
-    return {"h1": verdict, "cases": cases, "filled": filled, "approximation": approx}
+    return {"h1": verdict, "cases": cases, "filled": filled, "approximation": approx, "overload": overload}
 
 
 def _filled(case, ft, rng, fp, rp) -> dict:

@@ -14,10 +14,10 @@ Rail alignment & Collectives stay within rails and each plane fits in two tiers 
  & Traffic crosses rails without PXN & All-rail tree, or all-rail RNG with matrix-aware weights & A per-rail Clos has paths for 7.8--13.3\% of demand in the tested permutations that span rails. The RNG saves 20.6--27.5\% of switches against the three-tier tree (\S\ref{sec:cost}). Mixed traffic is untested (\S\ref{sec:discussion}). \\
 \midrule
 Size versus radix & Up to $4P^2$ GPUs, where each rail fits two tiers & Per-rail Clos & An RNG that is 1:1 on a permutation of non-adjacent switches needs at least $3G/P$ switches, the fully populated two-tier Clos count (Proposition~\ref{prop:bound}). No tested RNG costs less (\S\ref{sec:cost}). \\
- & Above $4P^2$ GPUs, up to the 262,144 our LPs reached & RNG, if its routing reaches the LP split & A per-rail RNG saves 15.0--29.5\% and an all-rail RNG 3.1--19.8\% of switches against the three-tier per-rail Clos. The same designs have ECMP $r$ of 2.2--12.1 (\S\ref{sec:cost}, Figure~\ref{fig:crossover}). \\
+ & Above $4P^2$ GPUs, up to the 262,144 our LPs reached & RNG, if its routing reaches the LP split & Random samples give savings of 15.0--29.5\% per rail and 3.1--19.8\% all-rail against the ideal Clos. At both first wins, resizing to pass the added adversarial sample saves 27.6\% against the wired Clos (\S\ref{sec:cost}, Figure~\ref{fig:crossover}). \\
  & Larger switch radix & Per-rail Clos up to a larger size & Doubling $P$ quadruples the boundary (\S\ref{sec:cost}, derived). \\
 \midrule
-Routing intelligence & ECMP or oblivious spray & Clos & The tree takes 1.17 on both collectives, the RNG 1.95 and 1.75. Under ECMP the RNG exceeds $r=1$ at 134 of 1,038 collective points and the tree at none (\S\ref{sec:capacity}). \\
+Routing intelligence & ECMP or oblivious spray & Clos & The tree takes 1.17 on both collectives, the RNG 1.95 and 1.75. Mean ECMP $r$ exceeds 1 at 134 of 788 active RNG points and none of 314 active tree points (\S\ref{sec:capacity}). \\
  & Load-aware spray or switch-local weights & Clos & REPS takes 1.60 and 1.62 on the RNG, hose weights 1.82 and 1.57, and shortest-path weights 4.84 and 2.68 (\S\ref{sec:weighted}). \\
  & A controller that knows the job's traffic matrix & Either, with headroom on the RNG & Oracle weights take 1.14 and 1.01 on the RNG against the tree's 1.16 and 1.10 under REPS, with LP $r$ of 0.70 and 0.68. They need per-destination weight groups and a new LP for each job or failure (\S\ref{sec:discussion}). \\
 \midrule

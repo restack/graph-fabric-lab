@@ -4,8 +4,8 @@ Every count is a function of one endpoint count E on P-port switches, 400G NICs 
   clos(E, P):  the non-blocking k-tier folded Clos (fat tree) for E endpoints, k the fewest tiers with
                E <= 2 (P/2)^k. Tiers below the top have ceil(2E/P) switches (P/2 down, P/2 up), the top
                ceil(E/P) (all P down); one switch when E <= P. Links k E (E NIC links, E per tier
-               boundary), ports used (2k - 1) E. Exact when the tiers divide evenly (every power-of-two
-               E here); elsewhere a tier can need one switch more for even wiring.
+               boundary), ports used (2k - 1) E. This port-count model is optimistic when a spine
+               cannot divide its ports evenly among pods. crossover_audit builds those reference planes.
   bound(E, P): P3-U1's capacity bound for a simple-graph RNG at 1:1, n >= 3E/(P + 1).
   model(E, P): the RNG as P3-U1 sized it before its LP: the first nonblocking_search candidate, in
                ascending n, that passes its capacity prune and whose Model 7.3 end-to-end ratio at
@@ -49,6 +49,7 @@ def tiers(endpoints: int, ports: int) -> int:
 
 
 def clos(endpoints: int, ports: int) -> dict:
+    """Ideal tier counts for the registered comparison. Wiring can require extra switches."""
     k = tiers(endpoints, ports)
     layers = [1] if k == 1 else [math.ceil(2 * endpoints / ports)] * (k - 1) + [math.ceil(endpoints / ports)]
     return {"tiers": k, "layers": layers, "switches": sum(layers), "links": k * endpoints,

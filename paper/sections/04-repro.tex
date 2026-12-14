@@ -1,6 +1,6 @@
 \section{Reproducing RNG}\label{sec:repro}
 
-Before using rnglab on AI traffic we checked it against the RNG paper. We read targets from the paper's figures and text, recorded comparison tolerances, and ran each figure's setting. Of 113 criteria, 107 passed. Table~\ref{tab:repro} summarizes the result per figure, and Appendix~\ref{app:repro} gives the values, and Appendix~\ref{app:rules} identifies the tolerances chosen after diagnostics.
+Before using rnglab on AI traffic we checked it against the RNG paper. Phase~1 (U0--U8, including U6b) passed 107 of 113 mixed checks. These include software tests, an empty run, connectivity and routing checks, and comparisons with published values. Some tolerances followed diagnostic runs (Appendix~\ref{app:rules}). These checks have different purposes, so the fraction cannot estimate the share of published numbers reproduced. Table~\ref{tab:repro} summarizes agreement by figure. Appendix~\ref{app:repro} gives the measurements.
 
 \begin{table}[t]
 \caption{RNG paper versus rnglab, one row per figure. \emph{Yes} is within the tolerance of our pass criterion, \emph{part} has some panels or cells within it, \emph{dir.}\ matches the direction or ordering but not the values, and \emph{no} matches neither. Appendix~\ref{app:repro} has the values.}

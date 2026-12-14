@@ -95,6 +95,7 @@ class Fabric:
     spraypoint: SpraypointConfig | None  # None: ECMP shortest path
 
     def route(self, topo: Topology) -> Routing:
+        """Recompute paths on the surviving graph with the intact run's Spraypoint seed."""
         return shortest.build(topo) if self.spraypoint is None else build(topo, self.spraypoint)
 
 

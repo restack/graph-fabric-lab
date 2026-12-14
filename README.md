@@ -13,7 +13,7 @@ With **eight rails** (independent network planes) and **P ports per switch**, th
 | For traffic that stays within each rail | What the experiments found |
 | --- | --- |
 | Up to **4P² GPUs** | A separate Clos per rail has the lowest switch count among the designs tested and carries the collectives with an even split. |
-| Above **4P² GPUs** | A separate RNG per rail uses **15–30% fewer switches** than the three-tier per-rail Clos on sampled random permutations, assuming routing can match the split from a linear program (LP). Adversarial permutations overloaded some designs that passed sampling. |
+| Above **4P² GPUs** | A separate RNG per rail uses **15–30% fewer switches** than the ideal three-tier per-rail Clos on sampled random permutations under linear-program (LP) splitting. Both first wins failed extra adversarial tests. [Enlarged designs](docs/experiments/p3u8-crossover-audit.md) passed those samples with **27.6% fewer switches** than each balanced Clos we wired in the model. |
 
 Failures preserve that distinction. Job-specific reweighting helps the RNG tolerate random link loss, and reweighting the Clos narrows the gap. The design map also covers traffic that crosses rails. [Full design map](paper/sections/08-design-map.tex) · [Switch-count crossover](phase3/notes/u8.md) · [Failure results](phase3/notes/u10.md)
 
@@ -49,7 +49,7 @@ Run `uv run pytest` for the software tests and `uv run python scripts/gates.py` 
 }
 ```
 
-Claude Code helped implement the software, run experiments, and draft the paper. Codex helped revise the manuscript. Yeongpil Yoon reviewed the methods, results, and claims. [Acknowledgements](paper/sections/12-availability.tex)
+Claude Code helped implement the software, run experiments, and draft the paper. Codex helped revise the code and manuscript and run follow-up experiments. Yeongpil Yoon reviewed the methods, results, and claims. [Acknowledgements](paper/sections/12-availability.tex)
 
 ## License
 

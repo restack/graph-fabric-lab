@@ -17,6 +17,9 @@ from pathlib import Path
 
 import numpy as np
 
+from rnglab import attachment, local_weights, oversub
+from rnglab.experiments import htsim_weighted as hw
+
 UNIT = "P3-U9"
 REPO = Path(__file__).resolve().parents[2]
 U5_RUN = REPO / "results/p3u5-weighted/20261208T130616Z-dcb2f25/result.json"
@@ -66,6 +69,7 @@ def check(gate, newest_result, notes) -> None:
         gate(UNIT, "p3u9-sensitivity run", False, "no result.json", "run experiments/p3u9-sensitivity.yaml")
         return
     sruns = sens["result"]["records"]
+    _replay_local(gate, [record, sens])
     _forwarding(gate, "Part B", sens, sruns)
     scheme = next(m for m in sens["config"]["modes"] if m in SCHEMES)
     gate(UNIT, "Part B runs Part A's best scheme", scheme == best, f"Part B runs {scheme}, Part A's best {best}", best)
@@ -198,3 +202,27 @@ def _table(notes, part, runs, p3u5) -> None:
                              f"ECMP {p3u5._mmm([x['ecmp_over_nic'] for x in c])}; fabric hops "
                              f"{p3u5._mmm([r['forwarding']['fabric_hops'] for r in rs])}; slowest pair "
                              f"{p3u5._mmm([r['slowest']['sim'] for r in rs])}")
+
+
+def _replay_local(gate, records):
+    """Recompute each requested P3-U9 split directly, bypassing the shared checkpoint."""
+    gaps = []
+    for run in records:
+        config = run["config"]
+        design = json.dumps(config["design"], sort_keys=True)
+        for seed in run["seeds"]:
+            topo, att, routing = hw._fabric(design, "rng", seed)
+            splits = {k: local_weights.split(topo, routing, spec) for k, spec in config["weightings"].items()}
+            for row in run["result"]["statics"]:
+                if row["fabric"] != "rng" or row["seed"] != seed:
+                    continue
+                spec = hw._spec(config, row["workload"], row["size_scale"])
+                phases, _ = hw._workload(att, topo.n, spec, 1, seed)
+                demand = attachment.switch_traffic(att, phases[0])
+                for name, split in splits.items():
+                    actual = oversub.split_load(topo, routing, demand, split).r
+                    stored = row["phases"][0]["split_r"].get(name, float("inf"))
+                    gaps.append(abs(actual - stored))
+    gate(UNIT, "local split loads without checkpoints", len(gaps) == 34 and max(gaps) < 1e-9,
+         f"{len(gaps)} comparisons, max gap {max(gaps, default=float('inf')):.2g}",
+         "27 distributed and 7 sensitivity static loads, absolute error < 1e-9")

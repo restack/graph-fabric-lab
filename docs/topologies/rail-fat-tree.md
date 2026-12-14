@@ -12,9 +12,9 @@
 - **NIC 하나가 포트 하나다.** 400G NIC을 400G 포트에 꽂는다고 보고 NIC 용량을 링크 1로 둔다. P포트 스위치는 포트를 NIC과 패브릭 링크로 나눠 쓴다.
 - **rail 그룹**: 서버 P/2대의 NIC i가 그룹의 leaf i에 모인다. 서버당 GPU 8개면 그룹은 leaf 8개, GPU 4P개다. leaf는 아래 P/2(NIC), 위 P/2다. rail-only 논문은 이런 rail 스위치만 남기고 spine을 없앤다 [문헌 R14 초록]. Meta의 AI Zone은 랙 스위치(RTSW) 위 2단 Clos라 이 저장소의 `per_rack` 배치에 가깝다 [문헌 R13 §3 p.5]. 그룹 크기를 P/2 서버로 고정한 것은 이 저장소의 선택이다 [추론].
 - **2계층**: leaf L = 2G/P개가 P포트 spine 아래 들어가면(L ≤ P) 모든 leaf를 모든 spine에 병렬 링크 c개로 잇는다. c는 P/2의 약수 중 L·c ≤ P인 가장 큰 값이고 spine은 P/(2c)개다. L이 P를 나누면 spine 포트를 다 쓴다.
-- **3계층**: L > P면 `fattree.topology(P, 1, pods, tors_per_pod=a)`에 leaf를 ToR로 넣는다. pod은 leaf a개(기본 P/2, rail 그룹 단위), aggregation은 아래 P/2·위 P/2, spine은 P를 모두 아래로 쓴다. pod 크기를 바꿔도 스위치 수는 같다.
+- **3계층**: L > P면 `fattree.topology(P, 1, pods, tors_per_pod=a, balance_pods=True)`에 leaf를 ToR로 넣는다. pod은 leaf a개(기본 gcd(L, P/2), rail 그룹 단위)이고 aggregation은 아래 P/2·위 P/2다. 각 spine에서 pod별 링크 수를 같게 맞추므로 일부 포트를 비울 수 있다.
 - **non-blocking**: 모든 계층에서 위 = 아래이고 배선이 고르다. 그래서 어떤 스위치 순열도 LP r = ECMP r = 1이다 [측정, `tests/test_p3u0_aifabric.py`, `experiments/p3u0-designs.yaml`].
-- **스위치 수**: L이 P를 나눌 때 2계층 2G/P + G/P = 3G/P, 3계층 2G/P + 2G/P + G/P = 5G/P다. 패브릭 링크는 계층 경계마다 GPU 수만큼이다.
+- **스위치 수**: 스위치 포트를 전부 사용할 때 2계층 2G/P + G/P = 3G/P, 3계층 2G/P + 2G/P + G/P = 5G/P다. 패브릭 링크는 계층 경계마다 GPU 수만큼이다.
 - **번호와 endpoint**: leaf가 0..L−1(rail 그룹 순서, 그룹 안은 rail 순서), 그 뒤 aggregation, spine이다. leaf만 endpoint이고 `capacity`는 붙은 NIC 용량의 합 P/2다.
 
 ## Attachment와 스위치 수요
@@ -38,7 +38,7 @@
 | 항목 | 값 |
 |---|---|
 | 함수 | `aifabric.rail_fat_tree(gpus, ports, *, gpus_per_server=8, tiers=None, leaves_per_pod=None)` → `(Topology, Attachment)` |
-| 기본값 | leaf가 P개 이하면 2계층, 넘으면 3계층. pod은 leaf P/2개 |
+| 기본값 | leaf가 P개 이하면 2계층, 넘으면 3계층. pod은 leaf gcd(L, P/2)개 |
 | 실험 설정 | `gpus`, `ports`, `gpus_per_server` (`experiments/p3u0-designs.yaml`) |
 | 오류 | GPU 수가 rail 그룹(4P GPU)을 채우지 못할 때, 2계층을 강제했는데 leaf가 P개를 넘을 때, pod이 rail 그룹 단위가 아닐 때 |
 | `meta` | `gpus`, `ports`, `gpus_per_server`, `tiers`(계층별 스위치 수), 2계층 `leaf_spine_links`, 3계층 `pods`, `leaves_per_pod`, `leaf_aggregation_links`, `spine_pod_links`, `attachment` |
@@ -68,7 +68,7 @@ rail마다 독립된 leaf–spine이다. 서버의 NIC r만 모아 rail plane r�
 | 함수 | `aifabric.per_rail_clos(gpus, ports, *, gpus_per_server=8, tiers=None)` → `(Topology, Attachment)` |
 | plane | `rail_fat_tree(G/8, P, gpus_per_server=1, tiers=tiers)` 하나가 rail 하나다. leaf는 아래 P/2(NIC r), 위 P/2다 |
 | 계층 | rail의 leaf 2G/(8P)개가 P포트 spine 아래 들어가면(rail당 NIC ≤ P²/2) 2계층, 넘으면 3계층. `tiers`로 강제할 수 있다 |
-| 스위치 수 | 2계층 plane이면 3G/P, 3계층이면 5G/P. 패브릭 링크는 계층 경계마다 GPU 수만큼이고 모든 포트를 쓴다 |
+| 스위치 수 | 각 계층의 포트를 채울 수 있을 때 2계층 3G/P, 3계층 5G/P. 실제 수는 plane의 계층별 합계에 rail 수를 곱한다 |
 | 번호 | plane 순서. plane r는 노드 [r·m, (r+1)·m)이고 그 안은 leaf, (aggregation,) spine 순서다. m은 `meta["plane_switches"]` |
 | `Attachment` | GPU g는 서버 g // 8의 NIC g % 8이고, plane (g % 8)의 leaf (g // 8) // (P/2)에 붙는다. `meta["placement"]`는 `rail_planes` |
 | `meta` | `gpus`, `ports`, `gpus_per_server`, `planes`, `plane_switches`, `plane_tiers`(plane 하나의 계층별 수), `tiers`(전체), `attachment` |
@@ -76,7 +76,7 @@ rail마다 독립된 leaf–spine이다. 서버의 NIC r만 모아 rail plane r�
 
 - **rail에 맞춘 트래픽만 간다.** NIC r에서 NIC r로 가는 트래픽은 같은 plane 안에서 끝난다. rail이 다른 GPU로 가려면 서버 안 NVLink로 먼저 rail을 맞춰야 한다(NCCL의 PXN) [추론]. `collectives.ring_allreduce`와 패킷 시뮬레이션의 MoE all-to-all(rail r끼리 묶은 expert 그룹)은 rail에 맞춰져 있고, `collectives.switch_permutation`은 rail을 건넌다.
 - **크기별 수**: P3-U1의 여섯 크기에서 모두 2계층 plane이라 3G/P다. 64포트 GPU 1K·4K·16K는 48, 192, 768, 128포트는 24, 96, 384다. 2계층 rail fat tree가 되는 크기(64포트 1K, 128포트 1K·4K)에서는 그 트리와 스위치 수가 같다 [측정, `experiments/p3u7-rail-clos.yaml`].
-- **1:1**: leaf 순열에서 LP r = ECMP r = 1이다. 각 leaf의 위 P/2와 아래 P/2가 같기 때문이다 [측정, `tests/test_p3u7_rail_clos.py`].
+- **1:1**: leaf 순열에서 LP r = ECMP r = 1이다. leaf의 위 P/2와 아래 P/2가 같고 각 spine이 pod마다 같은 링크 수를 갖도록 배선한다 [측정, `tests/test_p3u7_rail_clos.py`].
 
 ### 어느 크기에서 세 번째 계층이 필요한가
 
@@ -84,12 +84,14 @@ rail마다 독립된 leaf–spine이다. 서버의 NIC r만 모아 rail plane r�
 
 아래 GPU 구간은 per-rail Clos보다 스위치가 적어지는 지점을 **(마지막으로 패배를 확인한 크기, 처음으로 RNG의 순열 LP 통과와 절감을 함께 확인한 크기]**로 나타낸다. 두 크기 사이에는 모델만 계산한 점도 있다 [측정, `phase3/notes/u8.md` 5–6절].
 
-| 포트 | RNG | 교차점 구간 (GPU) | 첫 LP 승리의 스위치 수 (RNG / per-rail Clos) |
+| 포트 | RNG | 교차점 구간 (GPU) | 첫 무작위 LP 승리의 스위치 수 (RNG / 이상적 per-rail Clos) |
 |---:|---|---|---:|
 | 64 | per-rail RNG | (16,384, 20,480] | 1,136 / 1,600 |
 | 64 | all-rail RNG | (16,384, 32,768] | 2,176 / 2,560 |
 | 128 | per-rail RNG | (65,536, 81,920] | 2,256 / 3,200 |
 | 128 | all-rail RNG | (32,768, 81,920] | 2,568 / 3,200 |
+
+[두 rail별 교차점의 사후 검증](../experiments/p3u8-crossover-audit.md)에서는 pod 5개에 같은 수의 링크를 연결해 rail당 spine 43·82개, 전체 스위치 1,624·3,216개를 썼다. 위 표의 1,136·2,256개 설계는 적대적 순열에서 실패한다. 추가 표본을 통과한 1,176·2,328개 설계의 절감률은 이 배선 기준으로 각각 27.6%다.
 
 128포트 all-rail RNG의 GPU 65,536개 점은 모델에서만 패배했다. 그래서 그 행의 구간은 더 넓다. 비용 비교에서 per-rail 두 설계는 rail 안 수요를, all-rail RNG는 rail 사이 수요까지 실을 수 있다 [측정, `phase3/notes/u8.md` 2·6절].
 

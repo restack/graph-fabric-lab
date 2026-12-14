@@ -69,6 +69,12 @@ def check(gate, newest_result, notes) -> None:
     # approximation rows of run 20261208T052419Z lost the RNG placement name to a key collision
     # that the code has since fixed; the H1 verdict did not depend on it.
     summary = collective_lp._summary(res["curves"], record["config"])
+    counts = summary["overload"]
+    gate("P3-U2", "single-job ECMP overload by mean, active and full grid", counts == {
+        "rail_fat_tree": {"grid": 519, "active": 314, "over": 0},
+        "rng/per_rack": {"grid": 519, "active": 438, "over": 109},
+        "rng/rail": {"grid": 519, "active": 350, "over": 25}},
+        str(counts), "RNG 134/788 active (134/1038 total), shared tree 0/314 active (0/519 total)")
     same = summary["h1"] == res["summary"]["h1"] and summary["cases"] == res["summary"]["cases"]
     gate("P3-U2", "H1 rule from stored curves = stored verdict", same,
          f"LP {summary['h1']['lp']['verdict']} {summary['h1']['lp']['holds']}/{summary['h1']['lp']['cases']}, ECMP "

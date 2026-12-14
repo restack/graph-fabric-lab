@@ -9,13 +9,13 @@ Paths are relative to the repository root. U0 through U10 refer to the numbered 
 | Amazon deployment, direct ToR graph, passive shuffle, distributed routing, 9–45% reported saving and training as future work | RNG abstract, §§1, 2, 5, 9.4; s2r:35–38,59,84–86,128–129,245. Priority at hyperscale is the author's qualified literature assessment, rw:72–80. |
 | More than a decade of expander research | Jellyfish (2012), Xpander (2016), Kassing (2017), Namyar (2021); bibliography and §10 below. |
 | Even split serves intact connected Clos planes. An all-rail RNG connects different rails. Routing must approach an optimized split to obtain the measured performance | U0:36–55; U2:13–18; U7:29–48; U5:131–151; U9:68–105,115–124. A conclusion about the tested routes and matrices. Finite hashes can collide (U4:157–159). |
-| Per-rail cost threshold, 15–30% savings, three adversarial results | §5 rows below, U7:63–68,98–106; U8:15–19,132–159. The cost crossover refers to the per-rail Clos and sampled permutations. |
+| Per-rail crossover intervals, 15–30% savings against the ideal Clos, five overloaded designs and two enlarged designs | §5 rows below, U7:63–68,98–106; U8:15–19,132–159. The original cost sweep uses the ideal per-rail Clos. Table 9 and U8 §10 give the two post-hoc comparisons against wired layouts. |
 | 4,096 GPUs, oblivious 1.95/1.75, oracle 1.14/1.01, controller requirements | U5:74–85,95–117,153–160; the packet reference is the all-rail tree. |
 | Abstract (rewritten by the coordinator 2026-12-09): even spray, REPS and two switch-local weightings take 1.57–4.84× the NIC bound on ring and all-to-all at 4,096 GPUs (min hose all-to-all 1.57, max shortest/agnostic ring 4.84); job-specific weights 1.14/1.01 | U5:74–85 (oblivious 1.95/1.75, REPS 1.60/1.62, agnostic 4.84/2.62, oracle 1.14/1.01); U9 Part A table (shortest 4.84/2.68, hose 1.82/1.57) |
 | Abstract, conclusion and README (scoped 2026-12-09 after reader feedback): "path diversity by itself"; among the splitting and transport schemes evaluated, only oracle weights let the RNG match the all-rail tree on both packet-level collectives | §6 Table (06-capacity.tex:70–84): oracle 1.14/1.01 against tree 1.16–1.17/1.10–1.17; every other RNG row ≥1.49 on at least one collective. Same scope as the design map (08-design-map.tex:31). |
 | Conclusion: packet-level validation of the cost-saving per-rail RNGs above the tier boundary remains future work | U8:169–176; §9 Simulation fidelity (no packet simulation of the per-rail Clos; crossover sizes are LP-only). |
 | Abstract: failure tolerance does not reverse the results | U10 verdict under the pre-registered rule (even spray degrades less only from a slower baseline; oracle MIXED); the coordinator removed the earlier abstract's oracle-vs-ECMP 1.11 vs 5.33 comparison as unfair (Clos judged on plain ECMP, RNG has more switches) |
-| 134/1,038 even-split points; exact fluid realization; worst modeled 1.11 versus 5.33 at 10% failed links, 232 RNG switches versus 192 in the per-rail Clos | U2:17; U5:30–35; U10:26–30,78–105. These failure results assume routing has converged. |
+| 134/788 active RNG points (1,038 total), tree 0/314 active; exact fluid realization; worst modeled 1.11 versus 5.33 at 10% failed links, 232 RNG switches versus 192 in the per-rail Clos | U2:17; U5:30–35; U10:26–30,78–105. These failure results assume routing has converged. |
 | Scope, release contents and decision history | §3 and Appendix A below; `experiments/*.yaml`, `results/`, `.audit/`, `decisions.tsv`. The four axes and mixed-traffic question come from `phase3/PLAN.md` §8. |
 
 ## 2. Background
@@ -47,8 +47,8 @@ Paths are relative to the repository root. U0 through U10 refer to the numbered 
 
 | Paper and table claims | Evidence |
 |---|---|
-| 107/113 and meaning of retrospective pass, partial and directional judgments | P1:5,39–49,53–76. Table 2 is a qualitative summary. Table 9 gives the individual metrics. |
-| Figure 7, p=2 CDF and p=16 three-hop share; 62 distinct neighbors inferred; two wiring choices, 0.9253/0.9256 | P1:31,49,57–58; sp:15–25. |
+| 107/113 mixed Phase 1 checks (U0–U8 including U6b), plus retrospective figure judgments | P1:5,39–49,53–76. Table 2 is a qualitative summary. Table 10 gives the individual metrics. `scripts/gates.py` counts software (U0), structural (e.g. U7) and numerical checks together, including post-hoc tolerances. |
+| Figure 7, p=2 CDF and p=16 three-hop share; 62 distinct neighbors inferred; two wiring choices, 0.9253/0.9256 | P1:31,49,57–58, sp:15–25. `scripts/gates.py` tests all seed extrema against 0.920 ± 0.015. The later 0.925 pixel reading is diagnostic. |
 | Figure 11 default, model and LP errors by panel, mean bias, h tolerance miss; interpretation of n panel | P1:35,60–64. Secondary model selection is an inference from the smaller error. |
 | Figure 12 cuts, quartiles, 17 versus 35 first hops and tie sensitivity; routing entries at 10K | P1:32,65–69. |
 | Appendix F.3: 12 above the one-sided threshold, 4 within ±0.05, 8 above by up to 0.42 | `phase1/notes/u3.md`:42–55, random_regular column; `phase0/README.md`:11. |
@@ -71,7 +71,8 @@ Paths are relative to the repository root. U0 through U10 refer to the numbered 
 | p=1…45 for 216/224; best worst r 1.0773/1.0465; four h=8 probes for 224 | U7:108–118. |
 | Figure 2, model lines and validity, lower bound, all/per-rail LP dots, two-/three-/four-tier steps and equivalent endpoint problems | U8:23–44,58–79,109–111,132–159; `results/p3u8-crossover/20261209T025926Z-81058d9/result.json` → result.curve; `results/p3u8-figure/20261209T063733Z-db25cb3/result.json` → result.lp_points. |
 | 4P² boundary (size model of §2: eight rails, P-port leaf-spine planes, half of each leaf's ports up; P²/2 NICs per two-tier plane) and first per-rail LP wins (1,136/1,600 and 2,256/3,200); 15.0/22.5% at 262,144; all-rail 15.0/3.1/19.8%; model-only points | U8:15–19,83–109,132–159. Bound applies to designs admitting the specified permutation. For the 128-port all-rail RNG at 65,536 GPUs the loss is model-only. |
-| Search sample exception, discrete pruning, 1/(P+1) theoretical margin, 7% switch-count stress test (4,960 versus 5,120) | U8:48–56,113–128,169–176. The 7% increase is a sensitivity assumption. |
+| Search sample exception, discrete pruning, 1/(P+1) theoretical margin | U8:48–56,113–128,169–176. |
+| Table 9 and §5.3, two five-pod layouts, full versus balanced ECMP, 60 LPs and per-hop replay | U8 §10, `results/p3u8-crossover-audit/20261214T023447Z-ae40bcb/result.json` → result.cases[].clos and designs[].records, stats, saving. Post-hoc check with the original p=3, h=4 and one 3% increase rounded up. Ideal denominators 1,600/3,200, wired 1,624/3,216. Passing counts 1,176/2,328, savings 26.5%/27.25% ideal and 27.59%/27.61% wired. |
 | Effective hop estimate 2.44–2.45, 2.76, 3.17; savings approximation 31/25/17%; scale inference, oversubscription τ and 0.545/0.8 examples; ECMP 2.2–12.1 | U8:161–175; U1:79–82. L_eff is inferred from capacity use, not a packet hop count. |
 
 ## 6. Usable capacity
@@ -79,7 +80,7 @@ Paths are relative to the repository root. U0 through U10 refer to the numbered 
 | Claim | Evidence |
 |---|---|
 | Figure 3, sampled design, three placements, job shares, group sizes and skew | U2:24–49,64–94; `p3u2-collectives` result.curves[64p-4096][ring][placement].single by attachment, load and seed statistic. |
-| H1, 19/126 crossings, 15 shuffled after pilot, NIC-bound ties, 17/18, 134/1,038 with 109/25 by attachment, ECMP/LP range and median | U2:13–18,53–62. The all-rail tree's maximum LP value is 1.00001. Inferences about NIC concentration use the eight-leaf attachment. |
+| H1, 19/126 crossings, 15 shuffled after pilot, NIC-bound ties, 17/18, 134/788 active points (134/1,038 full), 109/438 per-rack and 25/350 rail, tree 0/314 (519 total), ECMP/LP range and median | U2:13–18,53–62. `scripts/gate_units/p3u2.py` recomputes `_summary(curves, config).overload` on single-job collectives by seed mean. Ratios use 2,364 runs with demand. The all-rail tree's maximum LP value is 1.00001. Inferences about NIC concentration use the eight-leaf attachment. |
 | Original clique/hubs/matchings r at every f, comparison with uniform collective mean r | U2:19–20,114–121; s2r:160–166. |
 | Transport design, traffic size, trigger, table 4 (all cells), single-QP collisions and H3 threshold/ranges | U4:26–71,86–171; `results/p3u4-transport/20261208T052445Z-c4f3b90/result.json` → result.summary[design,fabric,workload,mode].completion.t_over_nic.mean. |
 | REPS closes 41% of sparse-ring gap; trimming inference; inverse slowest-pair rates, mean ring/max-min difference | U4:157–160,173–184,190–218. |
@@ -88,6 +89,7 @@ Paths are relative to the repository root. U0 through U10 refer to the numbered 
 | Table 5 and Figure 4, every baseline, bar, reference, error bar, mode and workload | U5:89–129; U9:62–105. `results/p3u5-weighted/20261208T130616Z-dcb2f25` and `results/p3u9-distributed/20261209T024450Z-b7d7dee`, result.summary[fabric,workload,mode].completion: t_over_nic (mean, min, max), split_over_nic, ecmp_over_nic and fluid_over_nic. |
 | Verdicts, tree correction 1.10, 1.15/1.30 thresholds, times and headroom, slowest-pair rate 0.712 versus mean 0.898 | U5:17–24,95–105,119–149; U9:113–124. |
 | Hops for the two collectives under spray/REPS, oracle and hose; relative load errors; seed-1 link decomposition, 1.27/5.0/20%, 0.83 and 0.75+0.87 | U9:46–56,68–105,107–111; U5:131–135. Causal interpretation of imbalance and transport residual is an inference. |
+| Static weight checkpoint correction and 34 recomputed loads | U9 final section, `scripts/gate_units/p3u9.py` checks 27 distributed and 7 sensitivity loads against result.statics. Archived packet timings retained. |
 | p=d model fallback, p=4 ratios, eight of 231 nodes, five single-seed changes, half-queue 1.99 to 1.58, invariant verdict versus mode-order flips | U6:23–37,95–109; U9:126–169. |
 
 ## 7. Failures
@@ -98,7 +100,7 @@ Paths are relative to the repository root. U0 through U10 refer to the numbered 
 | 4,096 GPUs, eight planes, roles, link counts, routing rebuild, role samples, nested link trials, workload differences and pxn1/pxn7 | U10:22–62. Rates are static after convergence; fluid checks use a separate max-min model. |
 | Rule, baseline denominators, 1% decision margin, fluid exception and no triggered packet run | U10:64–76,107–125. |
 | Table 6, every cell, including intact, single-link and backup treatments | U10:80–105,136–147; `results/p3u10-failures/20261209T063817Z-70b27af/result.json` → result.slowdowns. Maximum self or over_clos by fabric, model, loss fraction, method and treatment across seed, instance and workload. In particular max over_clos for RNG/tor/ecmp/pxn7 is 2.882022. |
-| Slowdowns and absolute time for spray, oracle and Clos LP, headroom, 8/7 and 4/3, bundle loss, hash redraw, leaf and ToR NIC counts, 1.65 mean versus 2.07 worst | U10:80–105,127–147,159–166. All-rail tree and hash-redraw mechanisms are interpretations. |
+| Slowdowns and absolute time for spray, oracle and Clos LP, headroom, 8/7 and 4/3, bundle loss, fixed-seed rebuilds, leaf and ToR NIC counts, 1.65 mean versus 2.07 worst | U10:80–105,127–147,159–166. `scripts/gate_units/p3u10.py` → `_seed_control` regenerates the seed-1 permutation for trial index 1. Changed next-hop rows 6.207%/28.218%, r 2.733696 → 2.988142/3.350455, intact seed-2 control 3.130435. No causal decomposition. |
 | Resource disparity 21% more switches and 30% more inter-switch links; 64 spines, static solve delays, stale weights, sensitivity 1.206/1.857 | U10:26–30,120–125,159–166. Frequency scaling is a conditional inference. |
 
 ## 8. Design map
@@ -110,7 +112,7 @@ Each fit is an inference conditional on the stated traffic and routing. Sources 
 | Rail-aligned collectives | U7:31–48 (within-rail LP/ECMP; three switch ratios); U8:15–19 (tier scope). |
 | Cross-rail traffic without PXN | U7:31–48 (path availability and three-way counts); U8:27–42,175–176 (connectivity); `phase3/PLAN.md` §8 (mixed traffic deferred). |
 | At/below tier boundary | U7:77–94 (conditional proof), U8:132–159 (sampled, proved and model-only losses). |
-| Above tier boundary | U8:15–19,83–101,132–159,174 (savings ranges and ECMP gap). |
+| Above tier boundary | U8:15–19,83–101,132–159,174 (ideal counts), U8 §10 and Table 9 (resized sample against balanced wiring). |
 | Larger radix | U8:40–44,178–186; doubling P multiplies 4P² by four. |
 | ECMP or oblivious spray | U2:17; U5:95–117 (all-rail tree packet reference). |
 | Load-aware or local weights | U9:68–92,113–124 (REPS, hose, shortest). |
@@ -168,9 +170,9 @@ Each fit is an inference conditional on the stated traffic and routing. Sources 
 | Weighted splitting | U5:17–24,139–149,162–165; `.audit/p3u5.tsv`, 9b522b2. |
 | Smallest p | U6:15–35,95–116; `.audit/p3u6.tsv`, 02ba956. |
 | Review checks | U7:4–27,87–94,108–136; `.audit/p3u7.tsv`, 1964cdd. |
-| Tier crossover | U8:46–56,103–109,132–159; `.audit/p3u8.tsv` preregister/correction/rebuild rows (1807c85, 81058d9, 281f297). |
+| Tier crossover | U8:46–56,103–109,132–159; `.audit/p3u8.tsv` preregister/correction/rebuild rows (1807c85, 81058d9, 281f297). Post-hoc review and result rows correspond to Table 9. |
 | Switch-local and sensitivity | U9:13–25,115–124,151–169; `.audit/p3u9.tsv`, 83dcf7f. |
-| Failures | U10:10,64–76,107–125,127–134; `.audit/p3u10.tsv`, 70b27af and post-run hash observation. |
+| Failures | U10:10,64–76,107–125,127–134; `.audit/p3u10.tsv`, 70b27af and the correction to the post-run hash interpretation. |
 
 ## Front matter and artifact availability
 

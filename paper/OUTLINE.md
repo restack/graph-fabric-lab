@@ -15,9 +15,9 @@ A cost-saving, non-blocking RNG (AWS's flat quasi-random fabric) can match a rai
 
 ## Contributions
 
-1. An independent, open reimplementation of RNG (graph generator with ShuffleBox constraints, Spraypoint, oversubscription LP, closed-form model) that reproduces the paper's Figures 7, 11, 12, 13 and 14, with the hidden parameters that decide them (Phase 1).
-2. A 1:1 cost comparison against a rail-optimized fat tree at 1K-16K GPUs: savings of at most 27.5%, only where the tree needs three tiers, and a capacity bound that caps them near 41% (P3-U1).
-3. Collective traffic analysis (ring all-reduce, MoE all-to-all, parameter server) under LP and ECMP: under ECMP the RNG exceeds r = 1 at 134 of 1,038 points while the tree never does; NIC placement, not topology, decides small jobs (P3-U2).
+1. An independent, open reimplementation of RNG (graph generator with ShuffleBox constraints, Spraypoint, oversubscription LP, closed-form model) checked against Figures 7, 11, 12, 13 and 14 with discrepancies and sensitivity to unspecified parameters reported per figure (Phase 1).
+2. A 1:1 cost comparison against a rail-optimized fat tree at 1K-16K GPUs: savings of at most 27.5%, only where the tree needs three tiers, and a capacity bound that caps them near 41% (P3-U1). At the first two per-rail wins above the tier boundary, the enlarged RNGs save 27.6% against balanced Clos layouts on the expanded sample (P3-U8, Table 9).
+3. Collective traffic analysis (ring all-reduce, MoE all-to-all, parameter server) under LP and ECMP: mean ECMP r exceeds 1 at 134 of 788 active RNG points (1,038 total) and 0 of 314 active tree points (519 total). NIC placement, not topology, decides small jobs (P3-U2).
 4. Packet-level results on uet-htsim with a Spraypoint switch: single path hurts both fabrics alike; under spray the tree reaches its NIC bound while the sparse RNG stays near its ECMP even split (P3-U3, P3-U4).
 5. A weighted-split experiment: LP weights solved for the job bring the RNG to the NIC bound on ring and all-to-all (1.14, 1.01), REPS stays at 1.6, traffic-agnostic weights are worse than even spray (P3-U5).
 

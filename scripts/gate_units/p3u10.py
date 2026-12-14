@@ -106,6 +106,7 @@ def check(gate, newest_result, notes) -> None:
     config, result = record["config"], record["result"]
     recs, rows = result["records"], result["slowdowns"]
     _checks(gate, config, recs, rows)
+    _seed_control(gate, config)
     for routing in ("rng even", "rng oracle"):
         j = judge(rows, routing)
         cells = "; ".join(f"{c} S {j['classes'][c]['S']['rng']:.3f}/{j['classes'][c]['S']['clos']:.3f} "
@@ -192,3 +193,38 @@ def _reproduction(gate, recs) -> None:
          len(diffs) == 18 and max(diffs) <= 1e-6 and len(clos) == 6 and max(clos) <= 1e-9,
          f"RNG {len(diffs)} values max rel diff {max(diffs, default=float('nan')):.1e}; Clos {len(clos)} max abs diff "
          f"{max(clos, default=float('nan')):.1e}", "<= 1e-6 (RNG), <= 1e-9 (Clos)")
+
+
+def _seed_control(gate, config):
+    """Post-hoc control for the seed-1 permutation in section 7.2."""
+    from dataclasses import replace
+
+    import numpy as np
+
+    from rnglab import attachment, failures, oversub
+    from rnglab.experiments import rail_failures as rf
+
+    fab = rf._fabric(json.dumps(config["design"], sort_keys=True), "rng", 1)
+    flows = rf.workload_flows(fab, config["workloads"]["permutation"], 1)
+    demand = attachment.switch_traffic(fab.att, flows)
+    base = fab.route(fab.topo)
+    control = replace(fab, spraypoint=replace(fab.spraypoint, seed=2)).route(fab.topo)
+    intact = oversub.ecmp(fab.topo, base, demand).r
+    alternate = oversub.ecmp(fab.topo, control, demand).r
+    measured = [f"intact r {intact:.6f} (seed 2 control {alternate:.6f})"]
+    passed = base.meta["seed"] == 1 and control.meta["seed"] == 2
+    passed &= (round(intact, 3), round(alternate, 3)) == (2.734, 3.130)
+    expected = {0.01: (6.2, 2.988), 0.05: (28.2, 3.350)}
+    for state in rf.state_specs(config, "rng", 1):
+        if state["model"] != "random" or state["k"] != 1 or state["x"] not in expected:
+            continue
+        links, nodes = rf.failed(fab, state, 1)
+        topo = failures.fail(fab.topo, links=links, nodes=nodes)
+        route = fab.route(topo)
+        changed = np.any(base.next_hop != route.next_hop, axis=2).mean()
+        load = oversub.ecmp(topo, route, demand).r
+        passed &= route.meta["seed"] == 1 and (round(100 * changed, 1), round(load, 3)) == expected[state["x"]]
+        measured.append(f"{state['x']:.0%} links, seed {route.meta['seed']}, {changed:.3%} rows changed, "
+                        f"r {load:.6f}")
+    gate(UNIT, "post-hoc fixed hash seed control", passed and len(measured) == 3, ", ".join(measured),
+         "seed 1 retained at 1% and 5% loss, changed next-hop rows, seed 2 only on intact control")

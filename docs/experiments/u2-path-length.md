@@ -7,7 +7,7 @@
 - 게이트: [`scripts/gates.py`](../../scripts/gates.py)의 U2 행(검증기, L-p4 레벨 크기 64/256/679/0, L-p4 경로 길이 1/2/3/4홉이 외부 구현 0.1/6.3/25.6/68.0%와 ±1%p, Figure 7 p=2·p=16 누적값 ±0.015). [`u5.py`](../../scripts/gate_units/u5.py)는 Model 7.2와 비교하려고, [`u7.py`](../../scripts/gate_units/u7.py)는 ShuffleBox와 비교하려고 이 결과를 읽는다
 - 보고와 노트: [Phase 1 보고, 재현 표](../../phase1/README.md#재현-표), [남은 차이](../../phase1/README.md#남은-차이), [Phase 1 계획 4절](../../phase1/PLAN.md#4-단위와-통과-기준). U2는 단위 노트가 없다
 
-variant 다섯 개는 Phase 0 결정 D6의 S2·S3 해석 플래그다. case마다 seed별로 같은 그래프에서 variant를 모두 돈다. configuration model case는 default만 돈다. L-p4는 0.10/6.31/25.63/67.97%로 외부 구현과 맞고, Figure 7 p=2도 맞는다 [측정]. p=16 누적 3홉은 0.938로 논문 0.925보다 0.013 높아 FAIL이다 [측정]. 같은 설정의 configuration model 그래프는 0.9256이다. 이 값은 노드당 서로 다른 이웃 수가 정한다 [측정, 원인 해석은 추론].
+variant 다섯 개는 Phase 0 결정 D6의 S2·S3 해석 플래그다. case마다 seed별로 같은 그래프에서 variant를 모두 돈다. configuration model case는 default만 돈다. L-p4는 0.10/6.31/25.63/67.97%로 외부 구현과 맞고, Figure 7 p=2도 맞는다 [측정]. p=16 누적 3홉 0.938은 당초 기준 0.920 ± 0.015를 넘어 FAIL이다. 이후 픽셀 판독 0.925와는 0.013 차이로 허용 범위 안이지만 판정은 바꾸지 않았다 [측정]. 같은 설정의 configuration model 그래프는 0.9256이다. 이 값은 노드당 서로 다른 이웃 수가 정한다 [측정, 원인 해석은 추론].
 
 <!-- generated:start -->
 

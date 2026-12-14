@@ -158,7 +158,7 @@ def _specs(config: dict, cand: ns.Candidate) -> list[dict]:
             if config.get("search", True):
                 for m in (0, 1):
                     add("search", s, m)
-            lo, hi = config["held_out_matrices"]
+            lo, hi = config.get("held_out_matrices", (2, 1))
             for m in range(lo, hi + 1):
                 add("held_out", s, m)
             for kind, draws in config.get("adversarial", {}).items():

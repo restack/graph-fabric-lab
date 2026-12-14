@@ -41,6 +41,7 @@
 | `p3u7-permutations-232` | Phase 3 P3-U7 | 5절의 "가장 작은 1:1 RNG"가 정말 1:1인가(리뷰 M1) | - | ToR 232 | 13분 37초 | [p3u7-permutations-232.md](p3u7-permutations-232.md) |
 | `p3u7-permutations-464` | Phase 3 P3-U7 | 5절의 "가장 작은 1:1 RNG"가 정말 1:1인가(리뷰 M1) | - | ToR 464 | 9분 39초 | [p3u7-permutations-464.md](p3u7-permutations-464.md) |
 | `p3u7-rail-clos` | Phase 3 P3-U7 | 5절과 8절의 스위치 비용 비교(리뷰 M2) | - | - | 2분 35초 | [p3u7-rail-clos.md](p3u7-rail-clos.md) |
+| `p3u8-crossover-audit` | Phase 3 P3-U8 | §5.3의 첫 두 rail별 RNG 비용 절감 지점에 대한 사후 검증 | random regular, rail-optimized fat-tree | - | 3분 30초 | [p3u8-crossover-audit.md](p3u8-crossover-audit.md) |
 | `p3u8-crossover` | Phase 3 P3-U8 | 리뷰 뒤 방향의 설계 지도(PLAN 8절) | random regular, rail-optimized fat-tree | - | 26분 30초 | [p3u8-crossover.md](p3u8-crossover.md) |
 | `p3u8-figure` | Phase 3 P3-U8 | 없음 | - | - | 0.1초 | [p3u8-figure.md](p3u8-figure.md) |
 | `p3u8-finish` | Phase 3 P3-U8 | (p3u8-crossover.md)와 같다 | random regular, rail-optimized fat-tree | - | 3분 20초 | [p3u8-finish.md](p3u8-finish.md) |
