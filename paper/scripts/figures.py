@@ -11,15 +11,17 @@ checks the built main.pdf for labels below 7 pt.
 - Figure 1 is a restack-style SVG (paper/figures/src/fig1-fabrics.svg). Its colours are CSS custom
   properties, so Chromium renders it with the light colour scheme and prints it to PDF.
 - Figure 2 redraws P3-U8's tier-crossover figure from the same stored runs: the closed forms and
-  model curves of p3u8-crossover and the LP-verified designs that p3u8-figure collected.
+  model curves of p3u8-crossover, LP points from p3u8-figure and the clean 131072 rerun.
 - Figure 3 is the ring row of P3-U2's collectives figure, drawn by the report's own plotting
   function at the printed size.
 - Figure 4 redraws the P3-U5 report figure from the same stored results, with the same marks, seed
   ranges and references (LP bound, ECMP even split, max-min), and adds P3-U9's hose weights.
+- Figure 5 pairs the RNG and balanced Clos times by seed in each P3-U11 plane.
 """
 
 import json
 import os
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -30,15 +32,24 @@ from playwright.sync_api import sync_playwright
 from rnglab.experiments import collective_lp
 from rnglab.experiments.figure13 import COLORS
 from rnglab.experiments.tier_crossover import RAILS
+from rnglab.experiments.tier_crossover_figure import lp_points
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+from gate_units import p3u11  # noqa: E402
+
 OUT = ROOT / "paper" / "figures"
 RESULTS = ROOT / "results"
 P3U2_RUN = RESULTS / "p3u2-collectives" / "20261208T052419Z-eb6b6ec" / "result.json"
 P3U5_RUN = RESULTS / "p3u5-weighted" / "20261208T130616Z-dcb2f25" / "result.json"
 P3U8_RUN = RESULTS / "p3u8-crossover" / "20261209T025926Z-81058d9" / "result.json"
 P3U8_FIGURE_RUN = RESULTS / "p3u8-figure" / "20261209T063733Z-db25cb3" / "result.json"
+P3U8_RETRY = RESULTS / "p3u8-resume-131072" / "20261215T050459Z-b7ae8d7" / "result.json"
 P3U9_RUN = RESULTS / "p3u9-distributed" / "20261209T024450Z-b7d7dee" / "result.json"
+P3U11_RUNS = {
+    20480: RESULTS / "p3u11-packets-20480" / "20261215T071917Z-ce21b6b" / "result.json",
+    81920: RESULTS / "p3u11-packets-81920" / "20261215T095631Z-62a2b3a" / "result.json",
+}
 
 TEXTWIDTH = 506.295 / 72.27  # acmart sigconf \textwidth in inches
 COLUMNWIDTH = 241.14749 / 72.27  # and \columnwidth
@@ -75,6 +86,11 @@ def crossover(pdf: Path) -> None:
     """P3-U8: switches per P GPUs against GPU count, one panel per port count, text wide."""
     curve = json.loads(P3U8_RUN.read_text())["result"]["curve"]
     points = json.loads(P3U8_FIGURE_RUN.read_text())["result"]["lp_points"]
+    retry = json.loads(P3U8_RETRY.read_text())
+    check, = retry["result"]["checks"]
+    if retry["git"]["dirty"] or not check["found"] or not check["found"]["routing"]["verify_ok"]:
+        raise ValueError("Expected the verified 131072-GPU crossover result")
+    points.extend(q for q in lp_points([check], []) if q["rng"] == "all_rail")
     ports = sorted({r["ports"] for r in curve})
     fig = Figure(figsize=(TEXTWIDTH, 2.75), layout="constrained")
     fig.get_layout_engine().set(h_pad=0.02, w_pad=0.02, wspace=0.03)
@@ -204,6 +220,45 @@ def weighted(pdf: Path) -> None:
     _finish(fig, axes, [1, 1.5, 2, 3, 5, 10, 20, 50], pdf, ncols=3, top=1.4 * top)
 
 
+def rail_packets(pdf: Path) -> None:
+    """Plot mean paired times and the observed range, with the pre-registered cutoff."""
+    fig = Figure(figsize=(COLUMNWIDTH, 2.12))
+    ax = fig.add_axes((0.27, 0.23, 0.685, 0.59))
+    ax.set_xlim(0.6, 1.6)
+    ax.set_ylim(-0.48, 3.48)
+    ax.set_xticks([0.6, 0.8, 1.0, 1.15, 1.4, 1.6], ["0.6", "0.8", "1", "1.15", "1.4", "1.6"])
+    ax.set_xlabel("Completion time, RNG / Clos")
+    ax.axvline(1, color="#242424", lw=0.8)
+    ax.axvline(p3u11.THRESHOLD, color="#616161", lw=0.8, ls="--")
+    ax.axhline(1.5, color="#bdbdbd", lw=0.5)
+    labels = []
+    modes = [("oracle", "Oracle weights", "#106397", "o"), ("oblivious", "Even spray", "#b6410d", "s")]
+    for gpus, source in P3U11_RUNS.items():
+        audit = p3u11.judge(json.loads(source.read_text()), gpus)
+        if not audit["validity"]["ok"] or audit["validity"]["nonoptimal"]:
+            raise ValueError(f"Incomplete packet comparison at {gpus} GPUs")
+        for workload, title in (("ring", "Ring"), ("all_to_all", "MoE")):
+            y = 3 - len(labels)
+            labels.append(f"{gpus:,}    {title}")
+            for i, (mode, label, color, marker) in enumerate(modes):
+                cell = audit["cells"][mode, workload]
+                lo, mean, hi = (cell[k] for k in ("min", "mean", "max"))
+                center = y + (0.12 if i == 0 else -0.12)
+                ax.errorbar(mean, center, xerr=[[mean - lo], [hi - mean]], fmt=marker, ms=3.3,
+                            lw=1, capsize=2, color=color, label=label if y == 3 else None)
+                left = 0.90 < mean < 1 or mean > 1.4
+                ax.annotate(f"{mean:.3f}", (lo if left else hi, center), xytext=(-4 if left else 4, 0),
+                            textcoords="offset points", ha="right" if left else "left", va="center",
+                            color=color, fontsize=7)
+    ax.set_yticks([3, 2, 1, 0], labels)
+    ax.tick_params(axis="y", length=0)
+    ax.tick_params(axis="x", length=2, pad=3)
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    ax.spines["bottom"].set_linewidth(0.6)
+    fig.legend(loc="upper center", frameon=False, ncols=2, handletextpad=0.4, columnspacing=1.0)
+    fig.savefig(pdf)
+
+
 def main() -> None:
     os.environ.setdefault("SOURCE_DATE_EPOCH", "0")  # reproducible PDF dates
     OUT.mkdir(parents=True, exist_ok=True)
@@ -212,6 +267,7 @@ def main() -> None:
         crossover(OUT / "fig2-crossover.pdf")
         ring_row(OUT / "fig3-collectives.pdf")
         weighted(OUT / "fig4-weighted.pdf")
+        rail_packets(OUT / "fig5-rail-packets.pdf")
     for pdf in sorted(OUT.glob("*.pdf")):
         print(pdf.relative_to(ROOT), pdf.stat().st_size)
 

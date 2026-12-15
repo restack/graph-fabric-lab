@@ -5,7 +5,9 @@
 | 0. Source cross-check and survey | done 2026-12-07; operator decided D1 (one-sided F.3 gate) and D6 (S1-S6 defaults, S2/S3 flags) | `phase0/README.md` |
 | 1. Reproduction | done 2026-12-08, 107/113 mixed software, structural and numerical checks passed; operator approved Phase 2 | `phase1/README.md` |
 | 2. Failures and expansion | done 2026-12-08, 133/149 gates PASS overall; operator approved Phase 3 | `phase2/README.md` |
-| 3. AI fabric | done 2026-12-08 for the chosen scope (1:1 cost, collectives, transport); H4 deadlock and RQ5 slicing deferred; waiting for operator | `phase3/README.md` |
+| 3. AI fabric | Original scope completed 2026-12-08 (1:1 cost, collectives, transport). H4 deadlock and RQ5 slicing deferred. | `phase3/README.md` |
+| 3. Follow-up · P3-U11 | done 2026-12-16 · registered rule applied at both resized crossovers (one isolated rail, seeds 1-3): RNG with oracle LP weights MEETS the 1.15 paired-time bar on ring and MoE all-to-all (20,480: 0.961 and 0.764; 81,920: 0.959 and 0.699). RNG with even spray FAILS (1.464 and 1.293; 1.500 and 1.211). 18/18 runs, 12/12 LPs Optimal, 0 unfinished, untraced or illegal at each scale. 81,920 resumed on one worker after an OOM; U8 LP verdicts unchanged | `phase3/notes/u11.md` |
+| 3. Follow-up · P3-U12 | done 2026-12-15 · 131,072 GPUs, 128 ports, all-rail RNG. The registered verdict remains unresolved with 7 passes and 2 Unknown solver statuses. The largest replayed load was 0.98331 across the 9 registered permutations and 0.98580 across 5 additional search permutations. No worst-case guarantee. | `phase3/notes/u12.md` |
 
 ## Publishing
 
