@@ -1,0 +1,18 @@
+# P3-U12: adversarial full-rate switch permutations on the P3-U8 section 11.1 design
+# (128 ports, 131,072 GPUs, all-rail RNG n=4176, d=96, NIC 31/32, Spraypoint p=96, h=4).
+# Classes, verdicts and early stops are registered in phase3/notes/u12.md before the run.
+experiment: p3u12-adversarial-131072
+kind: adversarial_audit
+source: results/p3u8-resume-131072/20261215T050459Z-b7ae8d7/result.json
+expect: {endpoints: 131072, ports: 128, placement: rail, n: 4176, d: 96, c_lo: 31, c_hi: 32, count_hi: 1616, p: 96, h: 4}
+seeds: [1, 2, 3]
+adversarial: {counting: 3}
+pass_tolerance: 1.0e-4
+workers: 3
+min_free_gb: 12
+memory_wait_s: 3600
+lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1, time_limit: 3600}
+budget: {process_s: 3595, post_reserve_s: 240}
+certificate: {scale_bits: 16}
+dual_adversary: true
+search: {rounds: 3}
