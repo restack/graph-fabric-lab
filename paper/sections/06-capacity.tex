@@ -1,6 +1,6 @@
 \section{Usable capacity}\label{sec:capacity}
 
-Section~\ref{sec:cost} counted capacity under the LP split. This section asks how much of it ECMP, transports and switch weights use. The Clos side needs no such question for our workloads, because its LP and ECMP values agree.
+Section~\ref{sec:cost} counted capacity under the LP split. This section asks how much of it ECMP, transports and switch weights use. On the intact Clos, agreement between LP and ECMP loads leaves open how close packet times come to the NIC bound.
 
 \subsection{Collectives under LP and ECMP}\label{sec:collectives}
 
@@ -93,3 +93,18 @@ Tree, REPS & 1.16 & 1.10 & 1.15 \\
 \paragraph{The oracle permutation still has a slow pair} On the long-lived permutation the oracle takes 1.40, against the tree's 1.15--1.16. Its max-min time on its own paths is 1.03, so we infer that transport accounts for most of the remaining delay. Pairs average 0.898 of line rate while the slowest gets 0.712.
 
 \paragraph{The verdict holds across $p$ and simulation settings} The search chose $p = d$ for this design, because RNG Model~7.3 accepted no smaller $p$, and $p=d$ was the worst choice at RNG Figure~14's 8,192-server point (Appendix~\ref{app:repro}). At the smallest sampled 1:1 $p$, $p=4$, the verdict holds. Oracle weights give 0.99, 0.92 and 1.23 times the tree and REPS 1.33, 1.46 and 3.23. At this size $p$ changes how about 8 of 231 nodes point per destination. With seed 1 at 400~Gb/s, at half and double message size and at half and double queue size, oracle weights stay at 1.01--1.13 on the collectives, and both verdicts hold. The order of even spray and REPS does not. With half-size queues, oblivious spray on the ring falls from 1.99 to 1.58 and ties REPS, so the gap between the two depends on queue size and is not a property of the RNG.
+
+\subsection{Packet times on the resized RNGs}\label{sec:planes}
+
+Do the designs that save 27.6\% of switches also deliver comparable packet times? We simulated one complete rail from each eight-rail layout in Table~\ref{tab:crossoveraudit}. At 20,480 GPUs the plane connects 2,560 NICs through 147 RNG switches ($d=46$) or 203 Clos switches. At 81,920 GPUs it connects 10,240 NICs through 291 RNG switches ($d=92$) or 402 Clos switches. Both RNGs use $p=3,h=4$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig5-rail-packets.pdf}
+\caption{One rail of each resized design. Rows give the full cluster GPU count and collective. Points show the mean of three paired time ratios and bars span the seeds. The solid line marks parity with the wired Clos using even spray. The dashed line marks the 1.15 limit. Lower is faster.}
+\label{fig:railpackets}
+\end{figure}
+
+We kept the full job's traffic on that rail. Each ring edge carries $2(G-1)/G$ times 100~MB divided by eight. Each GPU splits 16~MB evenly over eight MoE group members on the same rail. Seven shares cross the network in each direction, for 14~MB each in dispatch and combine. For each seed we used the same server order or groups on both fabrics and divided the RNG completion time by the Clos time. We required the mean of these ratios to be at most 1.15 on \emph{each} collective. Both fabrics used oblivious spray with 32,768 entropies. We also tested oracle weights on the RNG. All 36 packet runs finished without missing traces or forbidden hops. The solver reported optimal solutions for all 24 reference LPs.
+
+Only the oracle met the time criterion at both sizes (Figure~\ref{fig:railpackets}). The largest gap was on the larger MoE job. The oracle RNG averaged 2.31~ms and the Clos 3.30~ms against the same 2.28~ms NIC bound. The Clos has $r_{\mathrm{ECMP}}=1$ here, yet its packets took 1.45 times that bound. The comparison therefore depends on the Clos transport. It does not establish a higher line rate for the RNG. We did not test adaptive spraying on the Clos in this comparison.
