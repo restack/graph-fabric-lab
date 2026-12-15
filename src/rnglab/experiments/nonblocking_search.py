@@ -229,26 +229,32 @@ def first_pass(passes, size: int, start: int) -> tuple[int | None, int]:
 class Jobs:
     """LP jobs shared across searches by their arguments."""
 
-    def __init__(self, pool, lp_options: dict, log):
+    def __init__(self, pool, lp_options: dict, log, *, job=None, serial=False):
         self.pool, self.lp_options, self.log = pool, lp_options, log
+        self.job = job or _job
+        self.serial = serial
         self.lock = threading.Lock()
         self.futures: dict[str, object] = {}
         self.t0 = time.perf_counter()
 
     def run(self, specs: list[dict]) -> list[dict]:
+        if self.serial and len(specs) > 1:
+            # With one worker a failed LP must stop its check before another LP starts.
+            return [self.run([spec])[0] for spec in specs]
         futures = []
         with self.lock:
             for spec in specs:
                 key = json.dumps(spec, sort_keys=True)
                 if key not in self.futures:
-                    future = self.pool.submit(_job, spec, self.lp_options)
+                    future = self.pool.submit(self.job, spec, self.lp_options)
                     future.add_done_callback(self._logged)
                     self.futures[key] = future
                 futures.append(self.futures[key])
         records = [f.result() for f in futures]
-        bad = [r for r in records if r["status"] != "Optimal"]
+        bad = [r for r in records if r["status"] != "Optimal" or not r["verify_ok"]]
         if bad:  # a time limit or a solver failure stops the run: its r decides nothing
-            raise RuntimeError(f"LP {bad[0]['status']} after {bad[0]['lp_s']:.0f} s: "
+            reason = bad[0]["status"] if bad[0]["status"] != "Optimal" else "routing verification failed"
+            raise RuntimeError(f"LP {reason} after {bad[0]['lp_s']:.0f} s: "
                                f"{ {k: bad[0][k] for k in ('n', 'd', 'p', 'h', 'seed', 'matrix')} }")
         return records
 
@@ -256,9 +262,13 @@ class Jobs:
         return [self.futures[k].result() for k in sorted(self.futures)]
 
     def _logged(self, future) -> None:
-        if future.exception() is not None:
+        if future.cancelled() or future.exception() is not None:
             return
         r = future.result()
+        if r.get("r_feasible") is None:
+            self.log.warning("LP %s at n=%d p=%d h=%d seed %d matrix %d after %.1f s", r["status"],
+                             r["n"], r["p"], r["h"], r["seed"], r["matrix"], r["lp_s"])
+            return
         self.log.info("[%d LPs, %.0f s] n=%d d=%d c=%d..%d p=%d h=%d seed %d matrix %d: LP r %.5f (%s, %d cols, "
                       "%.0f s) ECMP r %.3f verify %s", len(self.futures), time.perf_counter() - self.t0, r["n"], r["d"],
                       r["c_lo"], r["c_hi"], r["p"], r["h"], r["seed"], r["matrix"], r["r_feasible"], r["status"],
@@ -279,6 +289,7 @@ def _job(spec: dict, lp_options: dict) -> dict:
     return {**spec, "verify_ok": report.ok, "r": result.r, "r_feasible": result.r_feasible,
             "r_dual": 1 / result.dual_bound if result.dual_bound > 0 else float("inf"), "status": result.status,
             "columns": result.size["columns"], "build_s": t1 - t0, "lp_s": lp_s,
+            "matrix_s": result.timing["build_s"], "solve_s": result.timing["solve_s"],
             "peak_rss_mb": result.timing["peak_rss_mb"], "ecmp_r": oversub.ecmp(topo, routing, tr).r,
             "routing_sha": hashlib.sha1(routing.next_hop.tobytes()).hexdigest()[:12]}
 

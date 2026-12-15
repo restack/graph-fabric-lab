@@ -26,7 +26,7 @@ def check(gate, newest_result, notes) -> None:
         return
     result = record["result"]
     runs = result["records"]
-    seeds = len(record["seeds"])
+    seeds = sorted(record["seeds"])
 
     illegal = sum(r["forwarding"]["illegal"] for r in runs)
     gate(UNIT, "V1 forwarding follows the routing", illegal == 0,
@@ -40,23 +40,77 @@ def check(gate, newest_result, notes) -> None:
         mine = [r for r in runs if r["fabric"] == fabric]
         spray = [r for r in mine if r["mode"] == SPRAY]
         gaps = [r["forwarding"]["peak_load"] / r["static"]["ecmp_r"] - 1 for r in spray]
-        gate(UNIT, f"V3 {fabric} spray split = ECMP even split", len(spray) == seeds and max(map(abs, gaps)) <= SPLIT_TOL,
+        gate(UNIT, f"V3 {fabric} spray split = ECMP even split",
+             sorted(r["seed"] for r in spray) == seeds and _within(gaps, SPLIT_TOL),
              f"peak load / oversub.ecmp r - 1: {_span(gaps)} over {len(spray)} seeds; L1 load gap "
              f"{_span([r['forwarding']['load_l1_gap'] for r in spray])}", f"|.| <= {SPLIT_TOL}, every seed")
         for mode in ("single-1", SPRAY):
-            share = [r["most_loaded"]["ratio"] - 1 for r in mine if r["mode"] == mode]
-            gate(UNIT, f"V4 {fabric} {mode} most loaded flows = model", len(share) == seeds
-                 and max(map(abs, share)) <= SHARE_TOL,
-                 f"rate x load - 1: {_span(share)}", f"|.| <= {SHARE_TOL}, every seed")
+            sample = [r for r in mine if r["mode"] == mode]
+            share = _share_errors(sample)
+            gate(UNIT, f"V4 {fabric} {mode} most loaded flows = model",
+                 sorted(r["seed"] for r in sample) == seeds and _within(share, SHARE_TOL),
+                 f"rate x load - 1: {_span(share)} ({len(share)} links across {len(sample)} seeds)",
+                 f"|.| <= {SHARE_TOL}, every recorded peak link and seed")
+            for r in sample:
+                links = r.get("hot_links", [])
+                if len(links) > 1:
+                    notes.append(_tie_note(r))
 
     tree = [r for r in runs if r["fabric"] == "fat_tree" and r["mode"] == SPRAY]
     lam = [r["most_loaded"]["per_demand_rate"] * r["static"]["lp_r"] - 1 for r in tree]
     agg = [r["rates"]["sim"]["mean"] / r["static"]["maxmin_even"]["mean"] - 1 for r in tree]
-    gate(UNIT, "V5 fat tree spray reaches its LP", len(tree) == seeds and max(map(abs, lam)) <= SHARE_TOL
-         and max(map(abs, agg)) <= AGG_TOL,
+    gate(UNIT, "V5 fat tree spray reaches its LP", sorted(r["seed"] for r in tree) == seeds
+         and _within(lam, SHARE_TOL) and _within(agg, AGG_TOL),
          f"most loaded rate x LP r - 1: {_span(lam)}; mean rate / even max-min mean - 1: {_span(agg)}",
          f"|.| <= {SHARE_TOL} and <= {AGG_TOL}, every seed")
     _notes(result, notes)
+    if "followup" in record["config"]:
+        _followup(gate, record, notes)
+
+
+def _within(errors, tol):
+    return bool(errors) and all(abs(error) <= tol for error in errors)
+
+
+def _share_errors(rows):
+    # Archived records have only the first maximum. New runs test every maximum.
+    return [link["ratio"] - 1 for r in rows for link in r.get("hot_links", [r["most_loaded"]])]
+
+
+def _tie_note(r):
+    links = r["hot_links"]
+    errors = _share_errors([r])
+    detail = ", ".join(f'{h["link"]}: goodput {h["ratio"]:.4f}, utilization {h["utilization"]:.4f}, '
+                       f'min flow peak elsewhere {h["min_peak_other_utilization"]:.4f}' for h in links)
+    return (f'P3-U3 {r["fabric"]} {r["mode"]} seed {r["seed"]} peak ties: {detail}. '
+            f'Errors {_span(errors)}, median {np.median(errors):+.4f}, worst absolute {max(map(abs, errors)):.4f}')
+
+
+def _followup(gate, record, notes):
+    """Keep the original calls. Check the longer run on independent seeds, show paired repeats separately."""
+    cfg = record["config"]["followup"]
+    original, holdout = sorted(record["seeds"]), sorted(cfg["holdout_seeds"])
+    for fabric, mode, label, tol in (("fat_tree", SPRAY, "V3", SPLIT_TOL), ("rng", "single-1", "V4", SHARE_TOL)):
+        rows = [r for r in record["result"]["followup"] if r["fabric"] == fabric and r["mode"] == mode]
+        paired = [r for r in rows if r["seed"] in original]
+        fresh = [r for r in rows if r["seed"] in holdout]
+        valid = (sorted(r["seed"] for r in rows) == sorted(original + holdout)
+                 and len(set(original + holdout)) == len(original) + len(holdout)
+                 and all(r["forwarding"]["illegal"] == 0 and r["hot_links"]
+                         and (mode != "single-1" or r["forwarding"]["multipath"] == 0)
+                         and np.isclose(r["sim"]["simulated_s"], 0.008)
+                         and np.isclose(r["sim"]["window_s"], 0.007) for r in rows))
+        def errors(sample):
+            if label == "V4":
+                return _share_errors(sample)
+            return [r["forwarding"]["peak_load"] / r["static"]["ecmp_r"] - 1 for r in sample]
+
+        gaps = errors(fresh)
+        gate(UNIT, f"{label} {fabric} {mode} 8 ms holdout", valid and _within(gaps, tol),
+             f"seeds {holdout}: {_span(gaps)}; paired repeats {original}: {_span(errors(paired))}",
+             f"|.| <= {tol} on every holdout seed, 8 ms trace, 7 ms byte window, valid forwarding")
+        if label == "V4":
+            notes.extend("8 ms " + _tie_note(r) for r in rows if len(r.get("hot_links", [])) > 1)
 
 
 def _notes(result: dict, notes: list) -> None:

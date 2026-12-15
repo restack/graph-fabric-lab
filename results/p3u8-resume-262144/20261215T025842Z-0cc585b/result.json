@@ -1,0 +1,291 @@
+{
+  "experiment": "p3u8-resume-262144",
+  "kind": "tier_crossover",
+  "run": "20261215T025842Z-0cc585b",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "git": {
+    "commit": "0cc585b1853a006d9d632079f374b7d2097761eb",
+    "dirty": true
+  },
+  "started_utc": "2026-12-15T02:58:42+00:00",
+  "elapsed_s": 3600.499,
+  "environment": {
+    "python": "3.13.9",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "networkx": "3.7"
+  },
+  "config": {
+    "experiment": "p3u8-resume-262144",
+    "kind": "tier_crossover",
+    "ports": [
+      128
+    ],
+    "gpus": [
+      262144
+    ],
+    "curve": {
+      "lo": 262144,
+      "hi": 262144,
+      "per_octave": 1
+    },
+    "routing": {
+      "spraypoint": {
+        "h": [
+          2,
+          4
+        ]
+      }
+    },
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "matrices": 2,
+    "workers": 1,
+    "prune_model_above": 1.1,
+    "pass_tolerance": 0.0001,
+    "step": 0.03,
+    "lp_checks": [
+      {
+        "endpoints": 262144,
+        "ports": 128,
+        "rng": "all_rail",
+        "h": [
+          4
+        ],
+        "matrices": 1
+      }
+    ],
+    "lp": {
+      "solver": "pdlp",
+      "tolerance": 1e-05,
+      "threads": 1,
+      "time_limit": 3600
+    }
+  },
+  "result": {
+    "table": [
+      {
+        "gpus": 262144,
+        "ports": 128,
+        "per_rail_endpoints": 32768,
+        "all_rail_tree": {
+          "tiers": 3,
+          "layers": [
+            4096,
+            4096,
+            2048
+          ],
+          "switches": 10240,
+          "links": 786432,
+          "ports_used": 1310720
+        },
+        "per_rail_clos": {
+          "tiers": 3,
+          "layers": [
+            512,
+            512,
+            256
+          ],
+          "switches": 10240,
+          "links": 786432,
+          "ports_used": 1310720,
+          "per_rail": {
+            "tiers": 3,
+            "layers": [
+              512,
+              512,
+              256
+            ],
+            "switches": 1280,
+            "links": 98304,
+            "ports_used": 163840
+          }
+        },
+        "rng_bound": {
+          "switches": 6096.372093023256,
+          "links": 521239.81395348837,
+          "ports_used": 780335.6279069767
+        },
+        "all_rail_rng": {
+          "n": 8184,
+          "d": 95,
+          "c_lo": 32,
+          "c_hi": 33,
+          "count_hi": 256,
+          "switches": 8184,
+          "links": 650884,
+          "ports_used": 1039624,
+          "model_ratio": {
+            "2": 1.0018000982547302,
+            "4": 0.9997326194930827
+          },
+          "regime_d_much_less_than_n": true
+        },
+        "per_rail_rng": {
+          "switches": 7648,
+          "links": 617776,
+          "ports_used": 973408,
+          "per_rail": {
+            "n": 956,
+            "d": 93,
+            "c_lo": 34,
+            "c_hi": 35,
+            "count_hi": 264,
+            "switches": 956,
+            "links": 77222,
+            "ports_used": 121676,
+            "model_ratio": {
+              "2": 1.0699729143564842,
+              "4": 0.9982052394284342
+            },
+            "regime_d_much_less_than_n": true
+          }
+        }
+      }
+    ],
+    "curve": [
+      {
+        "gpus": 262144,
+        "ports": 128,
+        "per_rail_endpoints": 32768,
+        "all_rail_tree": {
+          "tiers": 3,
+          "layers": [
+            4096,
+            4096,
+            2048
+          ],
+          "switches": 10240,
+          "links": 786432,
+          "ports_used": 1310720
+        },
+        "per_rail_clos": {
+          "tiers": 3,
+          "layers": [
+            512,
+            512,
+            256
+          ],
+          "switches": 10240,
+          "links": 786432,
+          "ports_used": 1310720,
+          "per_rail": {
+            "tiers": 3,
+            "layers": [
+              512,
+              512,
+              256
+            ],
+            "switches": 1280,
+            "links": 98304,
+            "ports_used": 163840
+          }
+        },
+        "rng_bound": {
+          "switches": 6096.372093023256,
+          "links": 521239.81395348837,
+          "ports_used": 780335.6279069767
+        },
+        "all_rail_rng": {
+          "n": 8184,
+          "d": 95,
+          "c_lo": 32,
+          "c_hi": 33,
+          "count_hi": 256,
+          "switches": 8184,
+          "links": 650884,
+          "ports_used": 1039624,
+          "model_ratio": {
+            "2": 1.0018000982547302,
+            "4": 0.9997326194930827
+          },
+          "regime_d_much_less_than_n": true
+        },
+        "per_rail_rng": {
+          "switches": 7648,
+          "links": 617776,
+          "ports_used": 973408,
+          "per_rail": {
+            "n": 956,
+            "d": 93,
+            "c_lo": 34,
+            "c_hi": 35,
+            "count_hi": 264,
+            "switches": 956,
+            "links": 77222,
+            "ports_used": 121676,
+            "model_ratio": {
+              "2": 1.0699729143564842,
+              "4": 0.9982052394284342
+            },
+            "regime_d_much_less_than_n": true
+          }
+        }
+      }
+    ],
+    "checks": [
+      {
+        "endpoints": 262144,
+        "ports": 128,
+        "rng": "all_rail",
+        "h": [
+          4
+        ],
+        "matrices": 1,
+        "clos": {
+          "tiers": 3,
+          "layers": [
+            4096,
+            4096,
+            2048
+          ],
+          "switches": 10240,
+          "links": 786432,
+          "ports_used": 1310720
+        },
+        "model": {
+          "n": 8184,
+          "d": 95,
+          "c_lo": 32,
+          "c_hi": 33,
+          "count_hi": 256,
+          "switches": 8184,
+          "links": 650884,
+          "ports_used": 1039624,
+          "model_ratio": {
+            "4": 0.9997326194930827
+          },
+          "regime_d_much_less_than_n": true
+        },
+        "tried": [],
+        "trail": [],
+        "found": null,
+        "error": "LP Time limit reached after 3600 s: {'n': 8184, 'd': 95, 'p': 86, 'h': 4, 'seed': 1, 'matrix': 0}"
+      }
+    ],
+    "lps": [
+      {
+        "n": 8184,
+        "d": 95,
+        "c_lo": 32,
+        "c_hi": 33,
+        "count_hi": 256,
+        "p": 86,
+        "h": 4,
+        "seed": 1,
+        "matrix": 0,
+        "status": "Time limit reached",
+        "lp_s": 3600.4582635709085,
+        "verify_ok": false,
+        "r_feasible": null
+      }
+    ]
+  }
+}

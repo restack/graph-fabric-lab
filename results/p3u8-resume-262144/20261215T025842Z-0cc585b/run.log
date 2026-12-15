@@ -1,0 +1,6 @@
+2026-12-15 11:58:42,338 INFO experiment p3u8-resume-262144 kind tier_crossover seeds [1, 2, 3]
+2026-12-15 11:58:42,338 INFO git commit 0cc585b1853a006d9d632079f374b7d2097761eb (dirty code tree)
+2026-12-15 11:58:43,050 INFO 128p 262144 GPUs: all-rail tree 10240 (3 tiers), per-rail Clos 10240 (3 tiers), bound 6096, all-rail RNG model 8184, per-rail RNG model 7648
+2026-12-15 12:58:43,540 WARNING LP Time limit reached at n=8184 p=86 h=4 seed 1 matrix 0 after 3600.5 s
+2026-12-15 12:58:43,540 INFO 128p-262144-all_rail-h4: stopped at n=8184: LP Time limit reached after 3600 s: {'n': 8184, 'd': 95, 'p': 86, 'h': 4, 'seed': 1, 'matrix': 0}
+2026-12-15 12:58:43,542 INFO done in 3600.5 s

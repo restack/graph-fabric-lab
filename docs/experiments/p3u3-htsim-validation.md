@@ -9,7 +9,9 @@
 
 연결마다 패킷이 지난 링크를 GraphSwitch가 세고, 실험이 그 기록을 라우팅 표와 대조한다. 정적 모델은 링크 부하를 예측하고 패킷 시뮬레이터는 링크가 그 부하로 차는지를 보여 준다. flow 사이 몫은 transport가 정하므로 flow별 속도와 max-min 모델의 차이, 연결 수와 spray에 따른 최대 부하 변화는 게이트가 아니라 노트로 낸다. 속도 측정은 풀이 끝난 뒤 n=32–256 random regular(호스트 8개씩)에서 하나씩 돈다.
 
-게이트 9개 중 7개가 PASS다. 규칙을 어긴 전달은 0이고 spray의 최대 링크 부하는 RNG에서 ECMP r의 [−0.7%, +1.1%] 안이다 [측정]. FAIL은 V3 fat-tree(동률 링크의 극값으로 +3.3%)와 V4 RNG single-1(seed 3의 가장 붐비는 링크가 86%만 참)이다 [측정, 추론]. 연결 하나가 경로 하나를 쓰면 최대 부하가 RNG에서 ECMP r의 1.37배이고, 연결 16개면 0.99배다. NSCC 아래 가장 느린 flow는 어느 모드에서도 LP λ 0.368의 절반에 못 미친다(가장 높은 것이 single-16의 0.176) [측정]. 자세한 표는 [P3-U3 노트 4절](../../phase3/notes/u3.md#4-검증)에 있다.
+기존 게이트 9개 중 7개가 PASS다. 규칙을 어긴 전달은 0이고 spray의 최대 링크 부하는 RNG에서 ECMP r의 [−0.7%, +1.1%] 안이다 [측정]. FAIL은 V3 fat-tree(동률 링크의 극값으로 +3.3%)와 V4 RNG single-1(seed 3의 가장 붐비는 링크가 86%만 참)이다 [측정, 추론]. 연결 하나가 경로 하나를 쓰면 최대 부하가 RNG에서 ECMP r의 1.37배이고, 연결 16개면 0.99배다. NSCC 아래 가장 느린 flow는 어느 모드에서도 LP λ 0.368의 절반에 못 미친다(가장 높은 것이 single-16의 0.176) [측정]. 자세한 표는 [P3-U3 노트 4절](../../phase3/notes/u3.md#4-검증)에 있다.
+
+추가 검증은 8 ms 동안 경로를 기록하고 마지막 7 ms의 수신율을 잰다. 기존 시드 1–3과 별도로 시드 4–6을 검사했다. 새 시드에서 V3 fat-tree 최대 절대 오차 1.685%, V4 RNG single-1 최대 절대 오차 1.462%로 두 검사를 통과했다. V4는 최대 부하가 같은 모든 링크를 확인한다. 기존 시드 3의 79번 링크는 8 ms에서도 오차가 −12.77%다.
 
 <!-- generated:start -->
 
@@ -25,6 +27,11 @@
 | `workers` | `8` |
 | `sim.end_us` | `2000` |
 | `sim.window_us` | `[1000, 2000]` |
+| `followup.sim.end_us` | `8000` |
+| `followup.sim.window_us` | `[1000, 8000]` |
+| `followup.holdout_seeds` | `[4, 5, 6]` |
+| `followup.modes.fat_tree` | `oblivious-32768` |
+| `followup.modes.rng` | `single-1` |
 | `fabrics.rng.rng.n` | `32` |
 | `fabrics.rng.rng.d` | `8` |
 | `fabrics.rng.rng.p` | `4` |
@@ -71,13 +78,13 @@ uv run rnglab run experiments/p3u3-htsim-validation.yaml
 
 | 항목 | 값 |
 | --- | --- |
-| 실행 | `20261208T033637Z-305afb2` |
-| commit | `305afb2` |
-| 시작 (UTC) | 2026-12-08T03:36:37+00:00 |
-| 걸린 시간 | 5분 40초 (340.181 s) |
+| 실행 | `20261215T025536Z-0cc585b` |
+| commit | `0cc585b` (dirty) |
+| 시작 (UTC) | 2026-12-15T02:55:36+00:00 |
+| 걸린 시간 | 1분 3초 (63.283 s) |
 | seed | `[1, 2, 3]` |
 | 환경 | python 3.13.9, numpy 2.5.5, scipy 1.18.1, networkx 3.7. 기계 정보는 기록하지 않는다 |
 | 실행 config | 현재 yaml과 같다 |
-| 결과 | [`results/p3u3-htsim-validation/20261208T033637Z-305afb2/result.json`](../../results/p3u3-htsim-validation/20261208T033637Z-305afb2/result.json), [`run.log`](../../results/p3u3-htsim-validation/20261208T033637Z-305afb2/run.log) |
+| 결과 | [`results/p3u3-htsim-validation/20261215T025536Z-0cc585b/result.json`](../../results/p3u3-htsim-validation/20261215T025536Z-0cc585b/result.json), [`run.log`](../../results/p3u3-htsim-validation/20261215T025536Z-0cc585b/run.log) |
 
 <!-- generated:end -->

@@ -1,0 +1,571 @@
+{
+  "experiment": "p3u8-resume-131072",
+  "kind": "tier_crossover",
+  "run": "20261215T025811Z-0cc585b",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "git": {
+    "commit": "0cc585b1853a006d9d632079f374b7d2097761eb",
+    "dirty": true
+  },
+  "started_utc": "2026-12-15T02:58:11+00:00",
+  "elapsed_s": 7269.442,
+  "environment": {
+    "python": "3.13.9",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "networkx": "3.7"
+  },
+  "config": {
+    "experiment": "p3u8-resume-131072",
+    "kind": "tier_crossover",
+    "ports": [
+      128
+    ],
+    "gpus": [
+      131072
+    ],
+    "curve": {
+      "lo": 131072,
+      "hi": 131072,
+      "per_octave": 1
+    },
+    "routing": {
+      "spraypoint": {
+        "h": [
+          2,
+          4
+        ]
+      }
+    },
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "matrices": 2,
+    "workers": 3,
+    "prune_model_above": 1.1,
+    "pass_tolerance": 0.0001,
+    "step": 0.03,
+    "lp_checks": [
+      {
+        "endpoints": 131072,
+        "ports": 128,
+        "rng": "all_rail",
+        "h": [
+          4
+        ],
+        "start_factor": 1.03
+      }
+    ],
+    "lp": {
+      "solver": "pdlp",
+      "tolerance": 1e-05,
+      "threads": 1,
+      "time_limit": 3600
+    }
+  },
+  "result": {
+    "table": [
+      {
+        "gpus": 131072,
+        "ports": 128,
+        "per_rail_endpoints": 16384,
+        "all_rail_tree": {
+          "tiers": 3,
+          "layers": [
+            2048,
+            2048,
+            1024
+          ],
+          "switches": 5120,
+          "links": 393216,
+          "ports_used": 655360
+        },
+        "per_rail_clos": {
+          "tiers": 3,
+          "layers": [
+            256,
+            256,
+            128
+          ],
+          "switches": 5120,
+          "links": 393216,
+          "ports_used": 655360,
+          "per_rail": {
+            "tiers": 3,
+            "layers": [
+              256,
+              256,
+              128
+            ],
+            "switches": 640,
+            "links": 49152,
+            "ports_used": 81920
+          }
+        },
+        "rng_bound": {
+          "switches": 3048.186046511628,
+          "links": 260619.90697674418,
+          "ports_used": 390167.81395348837
+        },
+        "all_rail_rng": {
+          "n": 4048,
+          "d": 95,
+          "c_lo": 32,
+          "c_hi": 33,
+          "count_hi": 1536,
+          "switches": 4048,
+          "links": 323352,
+          "ports_used": 515632,
+          "model_ratio": {
+            "2": 1.0062203148913387,
+            "4": 0.9982498052529062
+          },
+          "regime_d_much_less_than_n": true
+        },
+        "per_rail_rng": {
+          "switches": 3760,
+          "links": 305912,
+          "ports_used": 480752,
+          "per_rail": {
+            "n": 470,
+            "d": 93,
+            "c_lo": 34,
+            "c_hi": 35,
+            "count_hi": 404,
+            "switches": 470,
+            "links": 38239,
+            "ports_used": 60094,
+            "model_ratio": {
+              "2": 1.1202807891565594,
+              "4": 0.9922276809171829
+            },
+            "regime_d_much_less_than_n": false
+          }
+        }
+      }
+    ],
+    "curve": [
+      {
+        "gpus": 131072,
+        "ports": 128,
+        "per_rail_endpoints": 16384,
+        "all_rail_tree": {
+          "tiers": 3,
+          "layers": [
+            2048,
+            2048,
+            1024
+          ],
+          "switches": 5120,
+          "links": 393216,
+          "ports_used": 655360
+        },
+        "per_rail_clos": {
+          "tiers": 3,
+          "layers": [
+            256,
+            256,
+            128
+          ],
+          "switches": 5120,
+          "links": 393216,
+          "ports_used": 655360,
+          "per_rail": {
+            "tiers": 3,
+            "layers": [
+              256,
+              256,
+              128
+            ],
+            "switches": 640,
+            "links": 49152,
+            "ports_used": 81920
+          }
+        },
+        "rng_bound": {
+          "switches": 3048.186046511628,
+          "links": 260619.90697674418,
+          "ports_used": 390167.81395348837
+        },
+        "all_rail_rng": {
+          "n": 4048,
+          "d": 95,
+          "c_lo": 32,
+          "c_hi": 33,
+          "count_hi": 1536,
+          "switches": 4048,
+          "links": 323352,
+          "ports_used": 515632,
+          "model_ratio": {
+            "2": 1.0062203148913387,
+            "4": 0.9982498052529062
+          },
+          "regime_d_much_less_than_n": true
+        },
+        "per_rail_rng": {
+          "switches": 3760,
+          "links": 305912,
+          "ports_used": 480752,
+          "per_rail": {
+            "n": 470,
+            "d": 93,
+            "c_lo": 34,
+            "c_hi": 35,
+            "count_hi": 404,
+            "switches": 470,
+            "links": 38239,
+            "ports_used": 60094,
+            "model_ratio": {
+              "2": 1.1202807891565594,
+              "4": 0.9922276809171829
+            },
+            "regime_d_much_less_than_n": false
+          }
+        }
+      }
+    ],
+    "checks": [
+      {
+        "endpoints": 131072,
+        "ports": 128,
+        "rng": "all_rail",
+        "h": [
+          4
+        ],
+        "start_factor": 1.03,
+        "clos": {
+          "tiers": 3,
+          "layers": [
+            2048,
+            2048,
+            1024
+          ],
+          "switches": 5120,
+          "links": 393216,
+          "ports_used": 655360
+        },
+        "model": {
+          "n": 4048,
+          "d": 95,
+          "c_lo": 32,
+          "c_hi": 33,
+          "count_hi": 1536,
+          "switches": 4048,
+          "links": 323352,
+          "ports_used": 515632,
+          "model_ratio": {
+            "4": 0.9982498052529062
+          },
+          "regime_d_much_less_than_n": true
+        },
+        "tried": [
+          {
+            "n": 4176,
+            "d": 96,
+            "screen": [
+              {
+                "p": 40,
+                "h": 4,
+                "p_rule": "p_lo",
+                "r_feasible": 0.9687356591447096,
+                "ecmp_r": 15.529947916666666,
+                "routing_sha": "d9231b9a02b9"
+              },
+              {
+                "p": 96,
+                "h": 4,
+                "p_rule": "d",
+                "r_feasible": 0.9640681177306238,
+                "ecmp_r": 15.529296875,
+                "routing_sha": "fadb19c16bee"
+              }
+            ],
+            "confirmed": {
+              "p": 96,
+              "h": 4,
+              "p_rule": "d",
+              "lps": 6,
+              "r_feasible": {
+                "mean": 0.9641919602414823,
+                "min": 0.9639284888771347,
+                "max": 0.9645977938202677
+              },
+              "ecmp_r": {
+                "mean": 15.24916811342593,
+                "min": 14.789062499999996,
+                "max": 15.535590277777777
+              },
+              "status": [
+                "Optimal"
+              ],
+              "verify_ok": true
+            }
+          }
+        ],
+        "trail": [
+          {
+            "step": "screen",
+            "n": 4176,
+            "d": 96,
+            "pass": true,
+            "routings": [
+              {
+                "p": 40,
+                "h": 4,
+                "p_rule": "p_lo",
+                "r_feasible": 0.9687356591447096,
+                "ecmp_r": 15.529947916666666,
+                "routing_sha": "d9231b9a02b9"
+              },
+              {
+                "p": 96,
+                "h": 4,
+                "p_rule": "d",
+                "r_feasible": 0.9640681177306238,
+                "ecmp_r": 15.529296875,
+                "routing_sha": "fadb19c16bee"
+              }
+            ]
+          },
+          {
+            "step": "confirm",
+            "n": 4176,
+            "d": 96,
+            "pass": true,
+            "p": 96,
+            "h": 4,
+            "p_rule": "d",
+            "lps": 6,
+            "r_feasible": {
+              "mean": 0.9641919602414823,
+              "min": 0.9639284888771347,
+              "max": 0.9645977938202677
+            },
+            "ecmp_r": {
+              "mean": 15.24916811342593,
+              "min": 14.789062499999996,
+              "max": 15.535590277777777
+            },
+            "status": [
+              "Optimal"
+            ],
+            "verify_ok": true
+          }
+        ],
+        "found": {
+          "n": 4176,
+          "d": 96,
+          "c_lo": 31,
+          "c_hi": 32,
+          "count_hi": 1616,
+          "switches": 4176,
+          "links": 331520,
+          "ports_used": 531968,
+          "routing": {
+            "p": 96,
+            "h": 4,
+            "p_rule": "d",
+            "lps": 6,
+            "r_feasible": {
+              "mean": 0.9641919602414823,
+              "min": 0.9639284888771347,
+              "max": 0.9645977938202677
+            },
+            "ecmp_r": {
+              "mean": 15.24916811342593,
+              "min": 14.789062499999996,
+              "max": 15.535590277777777
+            },
+            "status": [
+              "Optimal"
+            ],
+            "verify_ok": true
+          }
+        }
+      }
+    ],
+    "lps": [
+      {
+        "n": 4176,
+        "d": 96,
+        "c_lo": 31,
+        "c_hi": 32,
+        "count_hi": 1616,
+        "p": 40,
+        "h": 4,
+        "seed": 1,
+        "matrix": 0,
+        "verify_ok": true,
+        "r": 0.9687008845612135,
+        "r_feasible": 0.9687356591447096,
+        "r_dual": 0.9687014903209656,
+        "status": "Optimal",
+        "columns": 2513202,
+        "build_s": 116.03283833304886,
+        "lp_s": 2255.973235692014,
+        "matrix_s": 10.026898201089352,
+        "solve_s": 2245.7723780348897,
+        "peak_rss_mb": 3706.92578125,
+        "ecmp_r": 15.529947916666666,
+        "routing_sha": "d9231b9a02b9",
+        "wall_s": 2387.6594928200357
+      },
+      {
+        "n": 4176,
+        "d": 96,
+        "c_lo": 31,
+        "c_hi": 32,
+        "count_hi": 1616,
+        "p": 96,
+        "h": 4,
+        "seed": 1,
+        "matrix": 0,
+        "verify_ok": true,
+        "r": 0.9640490332809906,
+        "r_feasible": 0.9640681177306238,
+        "r_dual": 0.9640507140770382,
+        "status": "Optimal",
+        "columns": 2147153,
+        "build_s": 103.7144537079148,
+        "lp_s": 2595.888462173054,
+        "matrix_s": 6.587983761099167,
+        "solve_s": 2589.1625870539574,
+        "peak_rss_mb": 3411.546875,
+        "ecmp_r": 15.529296875,
+        "routing_sha": "fadb19c16bee",
+        "wall_s": 2709.309407155961
+      },
+      {
+        "n": 4176,
+        "d": 96,
+        "c_lo": 31,
+        "c_hi": 32,
+        "count_hi": 1616,
+        "p": 96,
+        "h": 4,
+        "seed": 2,
+        "matrix": 0,
+        "verify_ok": true,
+        "r": 0.964561959214969,
+        "r_feasible": 0.9645977938202677,
+        "r_dual": 0.964563969592652,
+        "status": "Optimal",
+        "columns": 2151450,
+        "build_s": 113.65454305894673,
+        "lp_s": 1975.56467351201,
+        "matrix_s": 8.46062199305743,
+        "solve_s": 1966.9601333600003,
+        "peak_rss_mb": 3414.67578125,
+        "ecmp_r": 15.42447916666667,
+        "routing_sha": "269c8fe68d17",
+        "wall_s": 2100.2388621730497
+      },
+      {
+        "n": 4176,
+        "d": 96,
+        "c_lo": 31,
+        "c_hi": 32,
+        "count_hi": 1616,
+        "p": 96,
+        "h": 4,
+        "seed": 3,
+        "matrix": 0,
+        "verify_ok": true,
+        "r": 0.963897578741333,
+        "r_feasible": 0.9639284888771347,
+        "r_dual": 0.9638990960978825,
+        "status": "Optimal",
+        "columns": 2147852,
+        "build_s": 106.01510188204702,
+        "lp_s": 2151.856267650961,
+        "matrix_s": 7.7590518820798025,
+        "solve_s": 2143.9565981159685,
+        "peak_rss_mb": 3414.3125,
+        "ecmp_r": 14.789062499999996,
+        "routing_sha": "922306f85367",
+        "wall_s": 2267.6763368530665
+      },
+      {
+        "n": 4176,
+        "d": 96,
+        "c_lo": 31,
+        "c_hi": 32,
+        "count_hi": 1616,
+        "p": 96,
+        "h": 4,
+        "seed": 1,
+        "matrix": 1,
+        "verify_ok": true,
+        "r": 0.9640336874447106,
+        "r_feasible": 0.9640612069517265,
+        "r_dual": 0.964035463225206,
+        "status": "Optimal",
+        "columns": 2141917,
+        "build_s": 113.70445087004919,
+        "lp_s": 2888.8259195679566,
+        "matrix_s": 8.64106013707351,
+        "solve_s": 2880.0530548859388,
+        "peak_rss_mb": 3407.984375,
+        "ecmp_r": 15.05772569444445,
+        "routing_sha": "fadb19c16bee",
+        "wall_s": 3013.5548121600877
+      },
+      {
+        "n": 4176,
+        "d": 96,
+        "c_lo": 31,
+        "c_hi": 32,
+        "count_hi": 1616,
+        "p": 96,
+        "h": 4,
+        "seed": 2,
+        "matrix": 1,
+        "verify_ok": true,
+        "r": 0.9643731183099636,
+        "r_feasible": 0.9644036782493179,
+        "r_dual": 0.964375328170408,
+        "status": "Optimal",
+        "columns": 2144935,
+        "build_s": 113.0112683599582,
+        "lp_s": 2207.344847167027,
+        "matrix_s": 8.34912890708074,
+        "solve_s": 2198.85145628592,
+        "peak_rss_mb": 3410.75390625,
+        "ecmp_r": 15.535590277777777,
+        "routing_sha": "269c8fe68d17",
+        "wall_s": 2331.569456923986
+      },
+      {
+        "n": 4176,
+        "d": 96,
+        "c_lo": 31,
+        "c_hi": 32,
+        "count_hi": 1616,
+        "p": 96,
+        "h": 4,
+        "seed": 3,
+        "matrix": 1,
+        "verify_ok": true,
+        "r": 0.9640700770530138,
+        "r_feasible": 0.9640924758198234,
+        "r_dual": 0.9640718731368955,
+        "status": "Optimal",
+        "columns": 2146034,
+        "build_s": 106.34742451598868,
+        "lp_s": 2113.1925795749994,
+        "matrix_s": 7.709116569953039,
+        "solve_s": 2105.3606753030326,
+        "peak_rss_mb": 3412.33203125,
+        "ecmp_r": 15.158854166666664,
+        "routing_sha": "922306f85367",
+        "wall_s": 2228.5397669159574
+      }
+    ]
+  }
+}

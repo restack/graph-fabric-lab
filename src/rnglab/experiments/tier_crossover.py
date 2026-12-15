@@ -30,10 +30,11 @@ checks go on. A check that fails at every step below the Clos count is an LP los
 """
 
 import math
-import multiprocessing
 import os
-from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
+from rnglab.experiments.lp_checkpoint import LPWorker
 from rnglab.experiments.nonblocking_search import Candidate, Case, Jobs, Search, candidate, model_ratio, prune
 from rnglab.model import regime
 
@@ -103,7 +104,7 @@ def fabrics(gpus: int, ports: int, hs) -> dict:
     }
 
 
-def run(config: dict, log) -> dict:
+def run(config: dict, log, *, run_dir: Path | None = None, resume_from: Path | None = None) -> dict:
     hs = config["routing"]["spraypoint"]["h"]
     table = [fabrics(g, p, hs) for p in config["ports"] for g in config["gpus"]]
     for row in table:
@@ -113,8 +114,8 @@ def run(config: dict, log) -> dict:
                  row["per_rail_clos"]["tiers"], row["rng_bound"]["switches"], row["all_rail_rng"]["switches"],
                  row["per_rail_rng"]["switches"])
     curve = [fabrics(g, p, hs) for p in config["ports"] for g in curve_gpus(config["curve"], p)]
-    checks = _checks(config, log) if config.get("lp_checks") else []
-    return {"table": table, "curve": curve, "checks": checks}
+    checks, lps = _checks(config, log, run_dir, resume_from) if config.get("lp_checks") else ([], [])
+    return {"table": table, "curve": curve, "checks": checks, "lps": lps}
 
 
 def curve_gpus(spec: dict, ports: int) -> list[int]:
@@ -125,19 +126,20 @@ def curve_gpus(spec: dict, ports: int) -> list[int]:
     return sorted({max(unit, round(lo * 2 ** (i / k) / unit) * unit) for i in range(steps + 1)})
 
 
-def _checks(config: dict, log) -> list[dict]:
+def _checks(config: dict, log, run_dir: Path | None, resume_from: Path | None) -> tuple[list[dict], list[dict]]:
     """Checks marked `small` get their own pool of `small_workers`, so they never queue behind the big LPs."""
     for var in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
         os.environ.setdefault(var, "1")
-    spawn = multiprocessing.get_context("spawn")
-    big = ProcessPoolExecutor(config.get("workers", 1), mp_context=spawn)
-    small = ProcessPoolExecutor(config.get("small_workers", 1), mp_context=spawn)
+    worker = LPWorker(run_dir, resume_from)
+    big = ThreadPoolExecutor(config.get("workers", 1))
+    small = ThreadPoolExecutor(config.get("small_workers", 1))
     try:
-        jobs = {False: Jobs(big, config.get("lp", {}), log), True: Jobs(small, config.get("lp", {}), log)}
+        jobs = {k: Jobs(pool, config.get("lp", {}), log, job=worker, serial=config.get(name, 1) == 1)
+                for k, pool, name in ((False, big, "workers"), (True, small, "small_workers"))}
         with ThreadPoolExecutor(len(config["lp_checks"])) as threads:
             futures = [threads.submit(check, spec, config, jobs[bool(spec.get("small"))], log)
                        for spec in config["lp_checks"]]
-            return [f.result() for f in futures]
+            return [f.result() for f in futures], jobs[False].records() + jobs[True].records()
     finally:
         big.shutdown(cancel_futures=True)
         small.shutdown(cancel_futures=True)

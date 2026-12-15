@@ -34,13 +34,17 @@ def main(argv: list[str] | None = None) -> int:
     run_parser = commands.add_parser("run", help="run one experiment config")
     run_parser.add_argument("config", type=Path)
     run_parser.add_argument("--results", type=Path, default=Path("results"))
+    run_parser.add_argument("--resume-from", type=Path, help="prior tier_crossover run directory with LP checkpoints")
     args = parser.parse_args(argv)
-    print(run(args.config, args.results))
+    print(run(args.config, args.results, resume_from=args.resume_from))
     return 0
 
 
-def run(config_path: Path, results_root: Path) -> Path:
+def run(config_path: Path, results_root: Path, *, resume_from: Path | None = None) -> Path:
     config = _parse_config(config_path)
+    if resume_from is not None:
+        if config["kind"] != "tier_crossover" or not (resume_from / "lp").is_dir():
+            raise ValueError("--resume-from requires a tier_crossover run directory with LP checkpoints")
     commit, dirty = _git_state(config_path.resolve().parent)
     started = datetime.now(UTC)
     run_name = f"{started:%Y%m%dT%H%M%SZ}-{commit[:7]}"
@@ -54,7 +58,10 @@ def run(config_path: Path, results_root: Path) -> Path:
         log.info("git commit %s%s", commit, " (dirty code tree)" if dirty else "")
         experiment = importlib.import_module(f"rnglab.experiments.{config['kind']}")
         t0 = time.perf_counter()
-        result = experiment.run(config, log)
+        if config["kind"] == "tier_crossover":
+            result = experiment.run(config, log, run_dir=run_dir, resume_from=resume_from)
+        else:
+            result = experiment.run(config, log)
         elapsed = time.perf_counter() - t0
         log.info("done in %.1f s", elapsed)
     finally:

@@ -16,10 +16,14 @@ past the tier boundary (G > 4 P^2) and the boundary size itself is a loss: the m
 """
 
 import json
+import logging
+import math
 import re
 import subprocess
 import sys
 from pathlib import Path
+
+import yaml
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "src"))
@@ -28,6 +32,7 @@ from rnglab.experiments import tier_crossover as tc  # noqa: E402
 UNIT = "P3-U8"
 LP_HOUR = 3600.0
 RUNS = ("p3u8-crossover", "p3u8-large", "p3u8-finish")
+RETRIES = ("p3u8-resume-131072", "p3u8-resume-262144")
 P3U1_RUN = REPO / "results/p3u1-ai-search/20261208T043159Z-55b1f9e/result.json"
 
 
@@ -50,9 +55,14 @@ def check(gate, newest_result, notes) -> None:
              bool(lps) and other <= stopped and all(v for *_, v in lps) and slowest < LP_HOUR
              and not record["git"]["dirty"],
              f"{len(lps)} LPs, {other} not Optimal, {stopped} checks stopped, verify {all(v for *_, v in lps)}, "
-             f"slowest {slowest:.0f} s, commit {record['git']['commit'][:7]}{' dirty' if record['git']['dirty'] else ''}",
+             f"slowest {slowest:.3f} s, commit {record['git']['commit'][:7]}{' dirty' if record['git']['dirty'] else ''}",
              "non-Optimal <= stopped checks, verify True, < 3600 s, clean")
     checks = [c for record in records.values() if record for c in record["result"]["checks"]]
+    # Follow-ups can complete a size. They never erase the archived run's time violation.
+    for run in RETRIES:
+        retry = newest_result(run)
+        if retry is not None:
+            checks.extend(_retry_checks(retry, notes))
     for run, record in records.items():
         if record:
             _check_rows(gate, run, record["result"]["checks"], checks)
@@ -136,23 +146,71 @@ def _audit(gate, record) -> None:
              f"15 LPs per design, both pass random, only n={enlarged} passes the extra sample")
 
 
+class _Replay:
+    """Supply only measured, verified optima to the original screen and confirm algorithm."""
+
+    def __init__(self, lps):
+        self.rows = lps
+
+    def run(self, specs):
+        out = []
+        for spec in specs:
+            matches = [r for r in self.rows if all(r[k] == v for k, v in spec.items())]
+            if len(matches) != 1:
+                raise RuntimeError("missing or duplicate LP")
+            row = matches[0]
+            if (row["status"] != "Optimal" or not row["verify_ok"] or not 0 <= row["lp_s"] < LP_HOUR
+                    or not 0 < row["r_feasible"] < math.inf):
+                raise RuntimeError("unverified LP, invalid ratio or time limit")
+            out.append(row)
+        return out
+
+
+def _retry_checks(record, notes):
+    """A retry starts at the first unfinished candidate and repeats the full remaining search."""
+    name = record["experiment"]
+    expected = yaml.safe_load((REPO / "experiments" / f"{name}.yaml").read_text())
+    checked = record["result"]["checks"]
+    lps = record["result"]["lps"]
+    reasons = []
+    if record["config"] != expected or len(checked) != 1:
+        reasons.append("configuration or check count mismatch")
+    elif checked[0].get("error"):
+        reasons.append(checked[0]["error"])
+    else:
+        replay = tc.check(expected["lp_checks"][0], expected, _Replay(lps), logging.getLogger(__name__))
+        if replay.get("error") or not replay["tried"] or replay != checked[0]:
+            reasons.append(replay.get("error", "incomplete or inconsistent search"))
+    if record["git"]["dirty"]:
+        reasons.append("dirty code tree")
+    found = checked[0].get("found") if checked else None
+    outcome = f"n={found['n']}" if found else "no confirmed design"
+    notes.append(f"P3-U8 {name}: {len(lps)} LPs, {outcome}, "
+                 + ("diagnostic only: " + ", ".join(reasons) if reasons else "verified"))
+    return [] if reasons else checked
+
+
 def _check_rows(gate, run: str, checks: list[dict], every: list[dict]) -> None:
     """A check concludes with a design or with every step failed; one stopped by a non-Optimal LP passes
     only when another check of the same size, ports and RNG concluded."""
-    key = lambda c: (c["endpoints"], c["ports"], c["rng"])  # noqa: E731
-    concluded = {key(c) for c in every if c["tried"] and not c.get("error")}
+    key = lambda c: (c["endpoints"], c["ports"], c["rng"], tuple(c["h"]))  # noqa: E731
+    concluded = {key(c): c for c in every if c["tried"] and not c.get("error")}
     for c in checks:
         found, clos = c["found"], c["clos"]["switches"]
         tried = ", ".join(f"n={t['n']} {_step(t)}" for t in c["tried"])
-        if found:
+        if c.get("error") or not c["tried"]:
+            measured = (f"inconclusive in this run (model n {c['model']['n']}, Clos {clos}); "
+                        f"tried {tried or 'no completed screen'}; stopped: {c.get('error') or 'no results'}")
+            if key(c) in concluded:
+                other = concluded[key(c)]["found"]
+                measured += f"; resolved by another run at n={other['n']}" if other else "; exhausted in another run"
+        elif found:
             r = found["routing"]
             measured = (f"n {found['n']} d {found['d']} (model n {c['model']['n']}), p {r['p']} h {r['h']}, worst r "
                         f"{r['r_feasible']['max']:.4f} over {r['lps']} LPs; Clos {clos}, saving "
                         f"{1 - found['n'] / clos:.1%}; tried {tried}")
         else:
-            measured = f"no 1:1 design under Clos {clos} (model n {c['model']['n']}); tried {tried}"
-        if c.get("error"):
-            measured += f"; stopped: {c['error']}"
+            measured = f"all sampled steps under Clos {clos} failed (model n {c['model']['n']}); tried {tried}"
         gate(UNIT, f"{run} check E={c['endpoints']} {c['ports']}p {c['rng']}: concluded", key(c) in concluded,
              measured, "an LP-verified design under the Clos count, or every step failed (here or in another run)")
 
@@ -160,11 +218,14 @@ def _check_rows(gate, run: str, checks: list[dict], every: list[dict]) -> None:
 def _step(t: dict) -> str:
     if t["confirmed"]:
         return "pass"
-    return "screen pass, not confirmed" if t.get("screen_pass") else "fail"
+    passed = t.get("screen_pass", any(r["r_feasible"] <= 1.0001 for r in t.get("screen", [])))
+    return "screen pass, not confirmed" if passed else "fail"
 
 
 def _lp_lines(record: dict) -> list[tuple[str, float, bool]]:
-    """(status, seconds, verify) per LP from run.log; the result keeps each check's r, not LP times."""
+    """Prefer exact, structured times. Pre-checkpoint runs only kept rounded seconds in run.log."""
+    if "lps" in record["result"]:
+        return [(r["status"], r["lp_s"], r["verify_ok"]) for r in record["result"]["lps"]]
     log = REPO / "results" / record["experiment"] / record["run"] / "run.log"
     pattern = re.compile(r"LP r [\d.]+ \(([^,]+), \d+ cols, (\d+) s\) ECMP r [\d.]+ verify (\w+)")
     return [(m[0], float(m[1]), m[2] == "True") for m in pattern.findall(log.read_text())]
