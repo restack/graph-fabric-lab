@@ -19,7 +19,7 @@
 | `p3u1-figure14-lp` | Phase 3 P3-U1 | Figure 14의 1:1 막대 | - | - | 51분 9초 | [p3u1-figure14-lp.md](p3u1-figure14-lp.md) |
 | `p3u10-failures` | Phase 3 P3-U10 | 장애 시 collective 완료 시간(phase3/PLAN.md 8절 P3-U10) | - | ToR 232 | 49분 46초 | [p3u10-failures.md](p3u10-failures.md) |
 | `p3u10-figure` | Phase 3 P3-U10 | 장애 시 collective 완료 시간 그림(P3-U10) | - | - | 0.2초 | [p3u10-figure.md](p3u10-figure.md) |
-| `p3u11-packets-20480` | Phase 3 P3-U11 | RQ4 | - | ToR 147 | - | [p3u11-packets-20480.md](p3u11-packets-20480.md) |
+| `p3u11-packets-20480` | Phase 3 P3-U11 | RQ4 | - | ToR 147 | 25분 45초 | [p3u11-packets-20480.md](p3u11-packets-20480.md) |
 | `p3u11-packets-81920` | Phase 3 P3-U11 | RQ4 | - | ToR 291 | - | [p3u11-packets-81920.md](p3u11-packets-81920.md) |
 | `p3u2-collectives` | Phase 3 P3-U2 | RQ3·RQ4 정적 분석과 H1 | random regular, rail-optimized fat-tree | - | 3시간 36분 | [p3u2-collectives.md](p3u2-collectives.md) |
 | `p3u3-htsim-validation` | Phase 3 P3-U3 | 없음 | random regular, fat-tree | ToR 32 | 1분 3초 | [p3u3-htsim-validation.md](p3u3-htsim-validation.md) |

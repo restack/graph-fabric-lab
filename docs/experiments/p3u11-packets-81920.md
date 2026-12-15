@@ -48,7 +48,7 @@
 uv run rnglab run experiments/p3u11-packets-81920.yaml
 ```
 
-이 실험의 `result.json`을 읽는 게이트: 없음.
+이 실험의 `result.json`을 읽는 게이트: [`scripts/gate_units/p3u11.py`](../../scripts/gate_units/p3u11.py).
 
 ## 최근 실행
 

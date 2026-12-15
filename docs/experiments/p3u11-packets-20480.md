@@ -48,10 +48,19 @@
 uv run rnglab run experiments/p3u11-packets-20480.yaml
 ```
 
-이 실험의 `result.json`을 읽는 게이트: 없음.
+이 실험의 `result.json`을 읽는 게이트: [`scripts/gate_units/p3u11.py`](../../scripts/gate_units/p3u11.py).
 
 ## 최근 실행
 
-`results/`에 git이 무시하지 않는 실행 기록이 없다.
+| 항목 | 값 |
+| --- | --- |
+| 실행 | `20261215T071917Z-ce21b6b` |
+| commit | `ce21b6b` |
+| 시작 (UTC) | 2026-12-15T07:19:17+00:00 |
+| 걸린 시간 | 25분 45초 (1545.027 s) |
+| seed | `[1, 2, 3]` |
+| 환경 | python 3.13.9, numpy 2.5.5, scipy 1.18.1, networkx 3.7. 기계 정보는 기록하지 않는다 |
+| 실행 config | 현재 yaml과 같다 |
+| 결과 | [`results/p3u11-packets-20480/20261215T071917Z-ce21b6b/result.json`](../../results/p3u11-packets-20480/20261215T071917Z-ce21b6b/result.json), [`run.log`](../../results/p3u11-packets-20480/20261215T071917Z-ce21b6b/run.log) |
 
 <!-- generated:end -->
