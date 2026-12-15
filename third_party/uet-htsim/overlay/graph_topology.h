@@ -57,6 +57,7 @@ struct GraphSpec {
 };
 
 struct GraphQueues {
+    bool watch_pfc = false;
     queue_type qt;           // COMPOSITE (trimming, ECN) or LOSSLESS_INPUT (PFC, optional ECN)
     mem_b queuesize;
     bool ecn;                // COMPOSITE: mark between ecn_low and ecn_high
@@ -64,6 +65,8 @@ struct GraphQueues {
     uint16_t trim_size;
     bool disable_trim;
 };
+
+class WatchedOutput;
 
 class GraphTopology {
 public:
@@ -80,6 +83,8 @@ public:
     BaseQueue* hostQueue(uint32_t h) const { return _host_up_queue[h]; }
     linkspeed_bps hostSpeed(uint32_t h) const { return _linkspeed * _spec.host_speed[h]; }
     uint32_t hosts() const { return _spec.host_switch.size(); }
+    void startPfcWindow();
+    void writePfcWindow(const std::string& path);
 
     std::vector<uint64_t> link_bytes;  // per directed link, bytes that arrived over it (see GraphSwitch)
 
@@ -91,6 +96,7 @@ private:
     GraphQueues _queues;
     EventList& _eventlist;
     std::vector<GraphSwitch*> _switches;
+    std::vector<WatchedOutput*> _watched;
     std::vector<BaseQueue*> _host_up_queue;
     std::vector<Pipe*> _host_up_pipe;
 };

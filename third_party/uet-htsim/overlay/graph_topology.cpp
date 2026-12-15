@@ -2,13 +2,88 @@
 #include "graph_topology.h"
 
 #include <cassert>
+#include <deque>
 #include <fstream>
+#include <map>
 #include <sstream>
+#include <stdexcept>
 #include "compositequeue.h"
 #include "fat_tree_switch.h"  // freeBSDHash
 #include "main.h"  // FEEDER_BUFFER
 #include "queue_lossless_input.h"
 #include "queue_lossless_output.h"
+
+// Mirror the upstream FIFO's virtual input references without modifying packet service.
+// A packet stops charging that input only when its output completes service.
+class WatchedOutput final : public LosslessOutputQueue {
+public:
+    using LosslessOutputQueue::LosslessOutputQueue;
+
+    void receivePacket(Packet& pkt, VirtualQueue* prev) override {
+        if (pkt.type() != ETH_PAUSE)
+            waiting.emplace_back(prev, pkt.size());
+        LosslessOutputQueue::receivePacket(pkt, prev);
+        if (!is_paused()) continuous = false;
+    }
+
+    void completeService() override {
+        continuous = false;
+        if (waiting.empty()) throw std::logic_error("PFC monitor missing packet");
+        waiting.pop_front();
+        LosslessOutputQueue::completeService();
+    }
+
+    void startWindow() {
+        continuous = is_paused();
+        initial = waiting.size();
+        checkBytes();
+    }
+
+    void checkBytes() const {
+        mem_b total = 0;
+        for (const auto& entry : waiting) total += entry.second;
+        if (total != queuesize()) throw std::logic_error("PFC monitor byte mismatch");
+    }
+
+    bool continuous = false;
+    size_t initial = 0;
+    std::deque<std::pair<VirtualQueue*, uint32_t>> waiting;
+};
+
+void GraphTopology::startPfcWindow() {
+    for (auto q : _watched) q->startWindow();
+}
+
+void GraphTopology::writePfcWindow(const std::string& path) {
+    std::ofstream out(path);
+    out << "low_bytes " << LosslessInputQueue::_low_threshold << "\n";
+    std::map<VirtualQueue*, uint32_t> incoming;
+    for (uint32_t i = 0; i < _watched.size(); i++) {
+        auto q = _watched[i];
+        q->checkBytes();
+        auto input = dynamic_cast<LosslessInputQueue*>(q->getRemoteEndpoint());
+        if (!input) throw std::logic_error("PFC monitor missing remote input");
+        incoming[input] = i;
+    }
+    for (uint32_t i = 0; i < _watched.size(); i++) {
+        auto q = _watched[i];
+        if (!q->continuous) continue;
+        out << "paused " << i << "\n";
+        // Keep only packets already present at the start. No departures throughout.
+        std::map<uint32_t, uint64_t> bytes;
+        for (size_t k = 0; k < q->initial; k++) {
+            auto [input, size] = q->waiting[k];
+            auto it = incoming.find(input);
+            if (it != incoming.end()) bytes[it->second] += size;  // exclude host ingress
+        }
+        for (auto [in, size] : bytes) out << "held " << in << " " << i << " " << size << "\n";
+    }
+    out.close();
+    if (!out) {
+        cerr << "Could not write PFC record " << path << endl;
+        exit(1);
+    }
+}
 
 namespace {
 
@@ -112,7 +187,14 @@ GraphTopology::GraphTopology(const GraphSpec& spec, linkspeed_bps linkspeed, con
         for (uint32_t dir = 0; dir < 2; dir++) {
             uint32_t tail = dir ? spec.links[i].second : spec.links[i].first;
             uint32_t head = dir ? spec.links[i].first : spec.links[i].second;
-            BaseQueue* q = allocQueue(linkspeed);
+            BaseQueue* q;
+            if (queues.watch_pfc) {
+                auto watched = new WatchedOutput(linkspeed, queues.queuesize, eventlist, nullptr);
+                _watched.push_back(watched);
+                q = watched;
+            } else {
+                q = allocQueue(linkspeed);
+            }
             q->setName("L" + ntoa(i) + (dir ? "<" : ">") + "S" + ntoa(tail) + "->S" + ntoa(head));
             Pipe* p = new Pipe(hop_latency, eventlist);
             p->setName("Pipe-L" + ntoa(i) + (dir ? "<" : ">"));

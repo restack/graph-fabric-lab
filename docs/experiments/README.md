@@ -22,6 +22,7 @@
 | `p3u11-packets-20480` | Phase 3 P3-U11 | RQ4 | - | ToR 147 | 25분 45초 | [p3u11-packets-20480.md](p3u11-packets-20480.md) |
 | `p3u11-packets-81920` | Phase 3 P3-U11 | RQ4 | - | ToR 291 | 6시간 20분 | [p3u11-packets-81920.md](p3u11-packets-81920.md) |
 | `p3u12-adversarial-131072` | Phase 3 P3-U12 | RQ3 | random regular | ToR 4176 | 33분 40초 | [p3u12-adversarial-131072.md](p3u12-adversarial-131072.md) |
+| `p3u13-pfc-dependencies` | Phase 3 P3-U13 | H4 · Spraypoint의 버퍼 의존 순환과 PFC 정지 | random regular, rail-optimized fat-tree | - | - | [p3u13-pfc-dependencies.md](p3u13-pfc-dependencies.md) |
 | `p3u2-collectives` | Phase 3 P3-U2 | RQ3·RQ4 정적 분석과 H1 | random regular, rail-optimized fat-tree | - | 3시간 36분 | [p3u2-collectives.md](p3u2-collectives.md) |
 | `p3u3-htsim-validation` | Phase 3 P3-U3 | 없음 | random regular, fat-tree | ToR 32 | 1분 3초 | [p3u3-htsim-validation.md](p3u3-htsim-validation.md) |
 | `p3u4-figure` | Phase 3 P3-U4 | 없음 | - | - | 0.5초 | [p3u4-figure.md](p3u4-figure.md) |

@@ -47,6 +47,7 @@ KIND_TOPOLOGIES = {
     "shufflebox_compare": ["random_regular", "shufflebox"],
     "ai_fabrics": ["random_regular", "rail_fat_tree"],
     "collective_lp": ["random_regular", "rail_fat_tree"],
+    "pfc_dependencies": ["random_regular", "rail_fat_tree"],
     "tier_crossover": ["random_regular", "rail_fat_tree"],
     "crossover_audit": ["random_regular", "rail_fat_tree"],
     "tier_crossover_figure": [],

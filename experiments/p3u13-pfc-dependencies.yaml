@@ -1,0 +1,7 @@
+# U4 sparse permutation, one connection per pair, sequential RoCE/PFC runs.
+experiment: p3u13-pfc-dependencies
+kind: pfc_dependencies
+seeds: [1, 2, 3]
+design: {gpus: 1024, ports: 32, nics: 8, p: 4, h: 2}
+fabrics: [rng, fat_tree]
+workload: {kind: permutation, end_us: 2000, window_us: [1000, 2000]}
