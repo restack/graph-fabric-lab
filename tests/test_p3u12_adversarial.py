@@ -285,3 +285,115 @@ def test_design_rejects_a_routing_the_source_did_not_record(tmp_path):
         aa.design(config | {"seeds": [1, 2]})
     with pytest.raises(ValueError):
         aa.design(config | {"expect": config["expect"] | {"n": 72}})
+
+
+RUN = ROOT / "results/p3u12-adversarial-131072/20261215T075051Z-49cab77/result.json"
+
+
+def gate_rows(gate, record) -> dict:
+    rows = {}
+    gate.check(lambda unit, name, ok, measured, target: rows.__setitem__(name, ok), lambda experiment: record, [])
+    return rows
+
+
+def _first(rows, status):
+    return next(r for r in rows if r.get("lp") and r["lp"].get("status") == status)
+
+
+def _drop_lp_sha(out):
+    del _first(out["matrices"], "Optimal")["lp"]["traffic_sha"]
+
+
+def _drop_unknown_lp_sha(out):
+    del _first(out["matrices"], "Unknown")["lp"]["traffic_sha"]
+
+
+def _other_lp_sha(out):
+    _first(out["matrices"], "Optimal")["lp"]["traffic_sha"] = "000000000000"
+
+
+def _drop_certificate_sha(out):
+    del out["matrices"][0]["certificate"]["traffic_sha"]
+
+
+def _other_certificate_sha(out):
+    out["matrices"][4]["certificate"]["traffic_sha"] = out["matrices"][3]["prepared"]["traffic_sha"]
+
+
+def _other_prepared_sigma(out):
+    out["matrices"][2]["prepared"]["sigma"] = out["matrices"][5]["prepared"]["sigma"]
+
+
+def _other_lp_routing(out):
+    out["matrices"][1]["lp"]["routing_sha"] = "fadb19c16bee" if out["matrices"][1]["seed"] != 1 else "269c8fe68d17"
+
+
+def _drop_lp_routing(out):
+    del out["matrices"][7]["lp"]["routing_sha"]
+
+
+def _lower_certificate_float(out):
+    out["matrices"][0]["certificate"]["r_lb"] -= 1e-3
+
+
+def _raise_certificate_fraction(out):
+    out["matrices"][0]["certificate"]["num"] += 10**6  # class unchanged, but no longer r_lb
+
+
+def _other_adversary_float(out):
+    out["matrices"][6]["adversary"]["r_lb"] += 1e-6
+
+
+def _other_proposal_fraction(out):
+    next(r for r in out["search"] if r.get("proposal"))["proposal"]["den"] -= 1
+
+
+def _drop_search_lp_sha(out):
+    del _first(out["search"], "Optimal")["lp"]["traffic_sha"]
+
+
+def _other_search_sigma(out):
+    _first(out["search"], "Unknown")["sigma"] = out["matrices"][0]["prepared"]["sigma"]
+
+
+def _other_search_certificate_sha(out):
+    _first(out["search"], "Optimal")["certificate"]["traffic_sha"] = "000000000000"
+
+
+def _other_search_routing(out):
+    row = _first(out["search"], "Unknown")
+    row["lp"]["routing_sha"] = "fadb19c16bee" if row["seed"] != 1 else "269c8fe68d17"
+
+
+@pytest.mark.parametrize("tamper, broken", [
+    (_drop_lp_sha, "nine registered counting matrices"),
+    (_drop_unknown_lp_sha, "nine registered counting matrices"),
+    (_other_lp_sha, "nine registered counting matrices"),
+    (_drop_certificate_sha, "nine registered counting matrices"),
+    (_other_certificate_sha, "nine registered counting matrices"),
+    (_other_prepared_sigma, "nine registered counting matrices"),
+    (_other_lp_routing, "design and routings are P3-U8's"),
+    (_drop_lp_routing, "design and routings are P3-U8's"),
+    (_lower_certificate_float, "certificates below realized splits"),
+    (_raise_certificate_fraction, "certificates below realized splits"),
+    (_other_adversary_float, "certificates below realized splits"),
+    (_other_proposal_fraction, "certificates below realized splits"),
+    (_drop_search_lp_sha, "search LPs follow the same rule"),
+    (_other_search_sigma, "search LPs follow the same rule"),
+    (_other_search_certificate_sha, "search LPs follow the same rule"),
+    (_other_search_routing, "design and routings are P3-U8's"),
+])
+def test_gate_catches_a_tampered_record(gate, tamper, broken):
+    record = json.loads(RUN.read_text())
+    assert all(gate_rows(gate, record).values())
+    tamper(record["result"])
+    rows = gate_rows(gate, record)
+    assert rows[broken] is False
+
+
+def test_gate_keeps_the_recorded_run_at_nine_of_nine(gate):
+    record = json.loads(RUN.read_text())
+    rows = gate_rows(gate, record)
+    assert len(rows) == 9 and all(rows.values())
+    out = record["result"]
+    assert out["verdict"] == "unresolved" and [r["class"] for r in out["matrices"]].count("pass") == 7
