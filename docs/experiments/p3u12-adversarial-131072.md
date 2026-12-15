@@ -8,6 +8,8 @@
 
 U8의 1:1 판정은 무작위 스위치 순열 6개에 대한 것이다. 이 실험은 같은 그래프와 경로에서 적대적 순열 9개를 푼다. 행렬마다 LP의 `r_feasible`, LP 분할을 실제로 적용한 `r_split`, 라우팅과 무관한 counting 하한, LP 쌍대 길이로 만든 약쌍대 하한을 기록한다. 통과는 LP 최적 상태에서 `r_feasible`과 `r_split`이 모두 1.0001 이하일 때다. 약쌍대 하한이 1.0001을 넘으면 그 순열은 이 경로의 어떤 분할로도 나를 수 없다는 증명이다. 시간 제한에 걸린 LP는 미결이고, 그 뒤로는 새 LP를 시작하지 않는다. 판정 규칙은 [노트](../../phase3/notes/u12.md) 4–5절에 실행 전에 고정했다. 기록된 증명서는 `uv run --frozen python scripts/p3u12_verify_certificates.py`로 따로 검산한다.
 
+첫 실행(49cab77)의 등록 판정은 미결이다. 통과 7개이고 2개는 HiGHS가 Unknown으로 끝냈다. 증명서와 실제 분할로 보면 9개 모두 r가 0.98248–0.98331 사이에 있다. 보조 탐색 LP 5개에서도 1을 넘는 증명서는 없었다(최대 r ≥ 0.98536). 자세한 값과 해석은 [노트](../../phase3/notes/u12.md) 9절에 있다.
+
 중단되면 직전 실행 폴더를 주어 검증된 최적 LP와 쌍대 값을 재사용한다.
 
 ```bash
@@ -61,6 +63,15 @@ uv run rnglab run experiments/p3u12-adversarial-131072.yaml
 
 ## 최근 실행
 
-`results/`에 git이 무시하지 않는 실행 기록이 없다.
+| 항목 | 값 |
+| --- | --- |
+| 실행 | `20261215T075051Z-49cab77` |
+| commit | `49cab77` |
+| 시작 (UTC) | 2026-12-15T07:50:51+00:00 |
+| 걸린 시간 | 33분 40초 (2019.815 s) |
+| seed | `[1, 2, 3]` |
+| 환경 | python 3.13.9, numpy 2.5.5, scipy 1.18.1, networkx 3.7. 기계 정보는 기록하지 않는다 |
+| 실행 config | 현재 yaml과 같다 |
+| 결과 | [`results/p3u12-adversarial-131072/20261215T075051Z-49cab77/result.json`](../../results/p3u12-adversarial-131072/20261215T075051Z-49cab77/result.json), [`run.log`](../../results/p3u12-adversarial-131072/20261215T075051Z-49cab77/run.log) |
 
 <!-- generated:end -->
