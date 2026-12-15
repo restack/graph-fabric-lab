@@ -26,6 +26,7 @@
  *                                and PFC thresholds stay where they are
  *   -no_ecn                      UEC: no ECN marking
  *   -pfc_pkts LOW HIGH [lossless input thresholds, default 0.5 and 1 BDP]
+ *   -pfc_window FILE   record continuously paused fabric outputs and retained bytes (PFC only)
  *   -dcqcn_k PKTS [BDP/5]        DCQCN marking threshold
  *   -lossy                       RoCE/DCQCN on drop-tail queues instead of PFC (lossless input)
  *   -trace                       write per-(flow, link) data packet counts, all and untrimmed
@@ -71,7 +72,7 @@ EventList eventlist;
 namespace {
 
 struct Options {
-    string graph, tm, out, weights;
+    string graph, tm, out, weights, pfc_window;
     string transport = "uec";
     string lb = "single";
     uint32_t paths = 256;
@@ -124,6 +125,7 @@ Options parse(int argc, char** argv) {
         else if (a == "-pfc_pkts") { need(i, 2); o.pfc_pkts[0] = atof(argv[++i]); o.pfc_pkts[1] = atof(argv[++i]); }
         else if (a == "-dcqcn_k") { need(i, 1); o.dcqcn_k = atoi(argv[++i]); }
         else if (a == "-trace") { o.trace = true; }
+        else if (a == "-pfc_window") { need(i, 1); o.pfc_window = argv[++i]; }
         else if (a == "-weights") { need(i, 1); o.weights = argv[++i]; }
         else if (a == "-lossy") { o.lossy = true; }
         else if (a == "-stdout") { need(i, 1); o.stdout_path = argv[++i]; }
@@ -260,6 +262,9 @@ int main(int argc, char** argv) {
         }
     }
 
+    queues.watch_pfc = !o.pfc_window.empty();
+    if (queues.watch_pfc && queues.qt != LOSSLESS_INPUT)
+        usage("-pfc_window requires lossless input queues");
     GraphTopology topo(spec, linkspeed, queues, hop_latency, switch_latency, o.seed, eventlist);
     if (!o.weights.empty())
         topo.loadWeights(o.weights);
@@ -353,10 +358,12 @@ int main(int argc, char** argv) {
     At window_start(timeFromUs(o.window_us[0]), [&] {
         for (Flow& f : flows) f.rx[0] = f.received();
         link_at_start = topo.link_bytes;
+        if (queues.watch_pfc) topo.startPfcWindow();
     });
     At window_end(timeFromUs(o.window_us[1]), [&] {
         for (Flow& f : flows) f.rx[1] = f.received();
         link_in_window = topo.link_bytes;
+        if (queues.watch_pfc) topo.writePfcWindow(o.pfc_window);
         for (size_t i = 0; i < link_in_window.size(); i++) link_in_window[i] -= link_at_start[i];
     });
 

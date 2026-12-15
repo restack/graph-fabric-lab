@@ -108,3 +108,25 @@ Do the designs that save 27.6\% of switches also deliver comparable packet times
 We kept the full job's traffic on that rail. Each ring edge carries $2(G-1)/G$ times 100~MB divided by eight. Each GPU splits 16~MB evenly over eight MoE group members on the same rail. Seven shares cross the network in each direction, for 14~MB each in dispatch and combine. For each seed we used the same server order or groups on both fabrics and divided the RNG completion time by the Clos time. We required the mean of these ratios to be at most 1.15 on \emph{each} collective. Both fabrics used oblivious spray with 32,768 entropies. We also tested oracle weights on the RNG. All 36 packet runs finished without missing traces or forbidden hops. The solver reported optimal solutions for all 24 reference LPs.
 
 Only the oracle met the time criterion at both sizes (Figure~\ref{fig:railpackets}). The largest gap was on the larger MoE job. The oracle RNG averaged 2.31~ms and the Clos 3.30~ms against the same 2.28~ms NIC bound. The Clos has $r_{\mathrm{ECMP}}=1$ here, yet its packets took 1.45 times that bound. The comparison therefore depends on the Clos transport. It does not establish a higher line rate for the RNG. We did not test adaptive spraying on the Clos in this comparison.
+
+\subsection{Circular waits under priority flow control}\label{sec:pfc}
+
+We replayed the 1,024-GPU sparse permutations of \S\ref{sec:transport} with single-path RoCE and PFC. During 1--2~ms, 215, 48 and 4 of 1,024 RNG pairs ran below 0.001 of line rate on seeds 1--3. No Clos pair did. All six replays matched the original event counts, mean rates and slow-pair counts.
+
+\paragraph{Which paths permit a cycle?} A directed link represents the input buffer at its receiving switch. We add $a\to b$ if a path can use link $b$ immediately after $a$. For distinct ToRs $u,v,w$ connected as $u$--$v$--$w$, a packet from $u$ to $w$ may spray to $v$, which must then point directly to its neighbor $w$. Applying this construction around a simple physical cycle gives a dependency cycle across source--destination pairs without any packet looping or reversing direction.
+
+On each seed, all 3,072 directed RNG links formed one strongly connected component over all ToR pairs. Even restricting paths to the permutation and its replies left 3,067, 3,069 and 3,071 links on cycles. None of the 4,096 directed Clos links lay on a cycle in either test.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig6-pfc-cycles.pdf}
+\caption{Circular waits in the 1,024-GPU RNG. Circles give switch IDs. Each arrow shows how many KiB from that link waited for the next output throughout the window. Values round to the nearest KiB. Both minima (bold) exceed the 86~KiB resume threshold. The right panel is post hoc.}
+\Description{Seven links on seed 1 retain 106 to 191 KiB each. Six links on seed 2 retain 87 to 187 KiB each in the later window.}
+\label{fig:pfc}
+\end{figure}
+
+\paragraph{Which buffers blocked one another?} Each packet occupies input space until its output finishes transmitting it. We selected outputs that stayed paused and completed no transmissions during the window. For each corresponding input we summed the bytes already queued at the start for outputs still in the set. We iteratively removed links below the resume threshold of 88,064 bytes until the set stabilized. Every remaining input held enough bytes waiting for other paused outputs to prevent its own link from resuming.
+
+On seed~1, 266 outputs stayed paused, 250 survived pruning and seven formed a cycle (Figure~\ref{fig:pfc}). For example, 116,480 bytes from switch~10 waited at switch~11 for the output to switch~43. Seeds~2 and~3 had 68 and 8 paused outputs but no surviving cycle. The Clos had no continuously paused outputs.
+
+We then replayed the same RNG inputs for 3~ms and examined the last millisecond. This post-hoc check found the same cycle and byte counts on seed~1 and a six-link cycle on seed~2. Seed~3 had 32 slow pairs and no detected cycle.

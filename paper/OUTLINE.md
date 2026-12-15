@@ -11,7 +11,7 @@
 
 ## Core claim
 
-The resized per-rail RNGs use 27.6% fewer switches than the wired Clos layouts. With weights calculated for each job, one plane completed the tested collectives faster than the Clos using even spray. With even spray on both fabrics, the RNG was slower. These tests cover synthetic traffic and sampled permutations.
+The resized per-rail RNGs use 27.6% fewer switches than the wired Clos layouts. With weights calculated for each job, one plane completed the tested collectives faster than the Clos using even spray. With even spray on both fabrics, the RNG was slower. With single-path RoCE and PFC at 1,024 GPUs, seven channels blocked one another for a millisecond on the first seed. These tests cover synthetic traffic and sampled permutations.
 
 ## Contributions
 
@@ -30,10 +30,10 @@ The resized per-rail RNGs use 27.6% fewer switches than the wired Clos layouts. 
 | 3 Method | rnglab: Topology, Routing, Attachment; LP formulation; ECMP fluid; htsim GraphSwitch and its validation; designs; traffic; pre-registered decision rules | phase1/PLAN.md, phase2/PLAN.md, phase3/PLAN.md, phase3/notes/u0.md, u3.md |
 | 4 Reproducing RNG | Table: paper vs ours for Figs 7, 11, 12, 13, 14; hidden parameters (mean degree 62, Fig 14 is model arithmetic, pod size and normalization decide the failure slide) | phase1/README.md, phase2/README.md |
 | 5 Switch cost | Sampled 1:1, capacity bounds, crossover, wired Clos layouts and adversarial tests | phase3/notes/u1.md, u7.md, u8.md, u12.md |
-| 6 Usable capacity | Collectives, transport modes, weighted splitting and packet tests on one rail | phase3/notes/u2.md, u4.md, u5.md, u6.md, u9.md, u11.md |
+| 6 Usable capacity | Collectives, transport modes, weighted splitting, packet tests on one rail and RoCE/PFC queue measurements | phase3/notes/u2.md, u4.md, u5.md, u6.md, u9.md, u11.md, u13.md |
 | 7 Failures | Static and fluid completion times after failures | phase2/README.md, phase3/notes/u10.md |
-| 8 Design map | Rail alignment, radix, routing and failures | paper/CLAIMS.md §8 |
-| 9 Discussion and limits | LP and simulation only, one congestion control, permutation-sampled 1:1, the PFC stall observation, correlated failures (panel strands a room) | phase2/README.md, phase3/README.md |
+| 8 Design map | Rail alignment, radix, routing, lossless transport and failures | paper/CLAIMS.md §8 |
+| 9 Discussion and limits | LP and simulation only, NSCC completion times, permutation-sampled 1:1, finite PFC observation windows, correlated failures (panel strands a room) | phase2/README.md, phase3/README.md, phase3/notes/u13.md |
 | 10 Related work | Jellyfish, Xpander, Kassing et al. HYB, Namyar et al., TopoOpt, MoX, ACOS, MoSE, rail-optimized and rail-only fabrics, UEC | phase0/related-work.md |
 | 11 Conclusion | | |
 
@@ -46,6 +46,7 @@ The resized per-rail RNGs use 27.6% fewer switches than the wired Clos layouts. 
 | 3 | Ring LP and ECMP load by job share | P3-U2 |
 | 4 | Completion times by routing scheme at 4,096 GPUs | P3-U5 and P3-U9 |
 | 5 | Paired RNG/Clos times on one rail of the two resized designs | P3-U11 |
+| 6 | Paused channels and retained KiB in the registered and post-hoc RoCE windows | P3-U13 |
 
 See `CLAIMS.md` for the source records of all figures and tables.
 

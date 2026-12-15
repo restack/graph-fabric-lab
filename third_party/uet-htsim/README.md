@@ -14,6 +14,10 @@ Build with `third_party/uet-htsim/build.sh` (about 10 s with 12 jobs, g++ 13, CM
 
 `overlay/main_graph.cpp` lists the binary's options, and `overlay/graph_topology.h` defines the graph file. `src/rnglab/htsim_export.py` writes both input files and parses the output.
 
+## PFC observation
+
+With lossless input queues, `-pfc_window FILE` records the resume threshold in bytes and identifies directed fabric outputs that stayed paused without completing service throughout `-window_us`. A `held A B N` row counts the N bytes already queued on output B at the start that still charge the input on directed link A. Host inputs and packets added later are excluded. The monitor checks its byte count against the upstream FIFO at both boundaries. See the [P3-U13 analysis](../../phase3/notes/u13.md).
+
 ## Known upstream limits at this commit
 
 - `UecSrc` sends nothing for a flow of size 0, so `htsim_graph` gives UEC flows of size 0 a size of 2^40 bytes.

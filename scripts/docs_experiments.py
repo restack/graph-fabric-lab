@@ -65,6 +65,8 @@ def walk(value):
 
 
 def topologies(config: dict) -> list[str]:
+    if config["kind"] == "pfc_dependencies":
+        return [{"rng": "random_regular", "fat_tree": "rail_fat_tree"}[f] for f in config["fabrics"]]
     if config["kind"] in KIND_TOPOLOGIES:
         return KIND_TOPOLOGIES[config["kind"]]
     found = set()
