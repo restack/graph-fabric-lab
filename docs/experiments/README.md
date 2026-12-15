@@ -46,7 +46,7 @@
 | `p3u8-figure` | Phase 3 P3-U8 | 없음 | - | - | 0.1초 | [p3u8-figure.md](p3u8-figure.md) |
 | `p3u8-finish` | Phase 3 P3-U8 | (p3u8-crossover.md)와 같다 | random regular, rail-optimized fat-tree | - | 3분 20초 | [p3u8-finish.md](p3u8-finish.md) |
 | `p3u8-large` | Phase 3 P3-U8 | (p3u8-crossover.md)와 같다 | random regular, rail-optimized fat-tree | - | 1시간 47분 | [p3u8-large.md](p3u8-large.md) |
-| `p3u8-resume-131072` | Phase 3 P3-U8 | (p3u8-large.md)의 128포트 GPU 131,072개에서 rail 전체 RNG와 rail별 Clos 비교 | random regular, rail-optimized fat-tree | - | 2시간 1분 | [p3u8-resume-131072.md](p3u8-resume-131072.md) |
+| `p3u8-resume-131072` | Phase 3 P3-U8 | (p3u8-large.md)의 128포트 GPU 131,072개에서 rail 전체 RNG와 rail별 Clos 비교 | random regular, rail-optimized fat-tree | - | 1시간 51분 | [p3u8-resume-131072.md](p3u8-resume-131072.md) |
 | `p3u8-resume-262144` | Phase 3 P3-U8 | (p3u8-large.md)의 128포트 GPU 262,144개에서 rail 전체 RNG와 rail별 Clos 비교 | random regular, rail-optimized fat-tree | - | 1시간 0분 | [p3u8-resume-262144.md](p3u8-resume-262144.md) |
 | `p3u9-distributed` | Phase 3 P3-U9 | 없음 | - | ToR 232 | 1시간 9분 | [p3u9-distributed.md](p3u9-distributed.md) |
 | `p3u9-figure` | Phase 3 P3-U9 | 없음 | - | - | 0.4초 | [p3u9-figure.md](p3u9-figure.md) |
