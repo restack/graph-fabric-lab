@@ -1,0 +1,15 @@
+2026-12-16 02:37:29,914 INFO experiment p3u13-pfc-dependencies kind pfc_dependencies seeds [1, 2, 3]
+2026-12-16 02:37:29,915 INFO git commit 65f9ec347cd59904e4549a6b77ab333a57063d05
+2026-12-16 02:37:30,621 INFO seed 1 rng
+2026-12-16 02:37:41,873 INFO 215 slow pairs, 266 paused outputs, 7 channels on persistent cycles
+2026-12-16 02:37:41,874 INFO seed 1 fat_tree
+2026-12-16 02:38:11,840 INFO 0 slow pairs, 0 paused outputs, 0 channels on persistent cycles
+2026-12-16 02:38:11,840 INFO seed 2 rng
+2026-12-16 02:38:27,448 INFO 48 slow pairs, 68 paused outputs, 0 channels on persistent cycles
+2026-12-16 02:38:27,448 INFO seed 2 fat_tree
+2026-12-16 02:38:56,743 INFO 0 slow pairs, 0 paused outputs, 0 channels on persistent cycles
+2026-12-16 02:38:56,744 INFO seed 3 rng
+2026-12-16 02:39:15,012 INFO 4 slow pairs, 8 paused outputs, 0 channels on persistent cycles
+2026-12-16 02:39:15,013 INFO seed 3 fat_tree
+2026-12-16 02:39:43,674 INFO 0 slow pairs, 0 paused outputs, 0 channels on persistent cycles
+2026-12-16 02:39:43,675 INFO done in 133.1 s
