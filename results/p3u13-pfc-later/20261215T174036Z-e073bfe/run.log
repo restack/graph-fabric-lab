@@ -1,0 +1,9 @@
+2026-12-16 02:40:36,878 INFO experiment p3u13-pfc-later kind pfc_dependencies seeds [1, 2, 3]
+2026-12-16 02:40:36,878 INFO git commit e073bfe69df5fa804503c184b8308d0d5bc0c496
+2026-12-16 02:40:37,605 INFO seed 1 rng
+2026-12-16 02:40:53,379 INFO 308 slow pairs, 361 paused outputs, 7 channels on persistent cycles
+2026-12-16 02:40:53,379 INFO seed 2 rng
+2026-12-16 02:41:16,692 INFO 91 slow pairs, 92 paused outputs, 6 channels on persistent cycles
+2026-12-16 02:41:16,692 INFO seed 3 rng
+2026-12-16 02:41:42,852 INFO 32 slow pairs, 39 paused outputs, 0 channels on persistent cycles
+2026-12-16 02:41:42,852 INFO done in 65.2 s

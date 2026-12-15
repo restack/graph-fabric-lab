@@ -2,7 +2,7 @@
 
 - 작성일: 2026-12-08
 - 범위: 운영자가 고른 두 묶음. 1:1 비용과 collective LP/ECMP(브리프 Phase 3의 1, 2번), transport 패킷 시뮬레이션(3번). deadlock 분석(4번, H4)과 슬라이스(5번, RQ5)는 미뤘다.
-- 상태: 완료. 단위 다섯 개(P3-U0–U4)를 main에 합쳤다. Phase 4나 논문 작업 전 운영자 확인 대기.
+- 상태: 최초 범위(P3-U0–U4) 완료. 2026-12-16에 [P3-U13](notes/u13.md)으로 H4를 분석했다. 슬라이스(RQ5)는 남아 있다.
 
 ## 설정과 토폴로지
 
@@ -97,9 +97,11 @@ RQ4의 남은 질문은 "sparse RNG가 LP 용량에 닿으려면 무엇이 필�
 
 ![가중 분할별 collective 완료 시간](figures/p3u5-completion.svg)
 
-## H4 쪽 관찰 (분석은 미룸)
+## H4 · 버퍼 의존 순환
 
-PFC 위 RoCE를 쓰면 Spraypoint에서 flow가 멈춘다. P3-U3의 작은 그래프에서 256개 중 232개, P3-U4의 sparse 순열에서 seed별로 1,024쌍 중 215, 48, 4개가 멈췄다. fat-tree에서는 멈춘 쌍이 없었다 [측정]. buffer dependency graph 분석으로 원인을 확인하는 것은 미뤘다.
+PFC 위 RoCE를 쓴 [P3-U4](notes/u4.md) sparse 순열에서 시드별 1,024쌍 중 215·48·4개가 선로 속도의 0.001 미만이었다. [P3-U13](notes/u13.md)에서 이 결과를 재현했다. Spraypoint의 허용 경로에는 세 시드 모두 버퍼 의존 순환이 있었다. 1–2 ms 내내 출력이 멈추고 서로의 재개를 막을 만큼 바이트가 남은 순환은 시드 1에서 7개 채널로 확인됐다. Clos에는 저속 쌍과 순환이 없었다 [측정].
+
+같은 입력을 쓴 2–3 ms 사후 검사에서 시드 1은 같은 순환을 보였고 시드 2에는 6개 채널의 순환이 있었다. 시드 3에는 두 구간 모두 이런 증거가 없었다. 저속 쌍만으로 교착을 판정하지 않는다 [측정, 추론].
 
 ## 완료 기준 대조
 
@@ -108,7 +110,7 @@ PFC 위 RoCE를 쓰면 Spraypoint에서 flow가 멈춘다. P3-U3의 작은 그�
 | 1. 1:1 비용 비교, NIC 배치 변수 | 완료(P3-U0, U1) |
 | 2. collective 트래픽 행렬, f sweep, 논문 패턴과 비교 | 완료(P3-U2) |
 | 3. transport 축(QP 1/4/16, flowlet, packet spray) | 완료(P3-U3, U4). GPU 1,024개 규모 |
-| 4. lossless 분석 | 미룸. 위 관찰만 있음 |
+| 4. lossless 분석 | [P3-U13](notes/u13.md)에서 H4 정적 분석과 PFC 큐 관측 완료 |
 | 5. 슬라이스 | 미룸 |
 
 ## 결과를 본 뒤 정하거나 바꾼 것
@@ -129,6 +131,5 @@ PFC 위 RoCE를 쓰면 Spraypoint에서 flow가 멈춘다. P3-U3의 작은 그�
 ## 다음 단계 후보
 
 - **논문(arXiv 개인 제출)**: 중심 주장은 "비용 절감이 나는 sparse RNG가 AI collective에서 LP 용량에 닿으려면 잡 트래픽에 맞춘 가중 분할이 필요하다. 균등 spray, REPS, 행렬 무관 가중치로는 부족하다"이다. 한계도 함께 적는다. 순열에서는 oracle도 1.40이고, ring은 기준에 걸치며, 시험한 행렬 무관 가중치는 하나이고, 혼잡 제어는 UEC 기본 하나다. 관련 연구(Jellyfish, Kassing 등의 HYB, MoX)와의 차이는 ToR 수준 RNG, AI collective, 실제 transport 방식 위의 측정이다.
-- **H4**: Spraypoint 경로 집합의 buffer dependency graph에서 사이클을 찾는다. PFC 관찰이 출발점이다.
 - **RQ5 슬라이스**.
 - **공개 전 정리**: 2026-12-09에 끝냈다. 언론 기사·발표 사본과 `paper/paper-review.md`를 git 이력에서 지웠다. RNG 논문(CC BY 4.0)은 남겼다. 목록은 `sources/README.md`, 옛 커밋 id 대응은 `docs/commit-map.tsv`에 있다.

@@ -47,7 +47,6 @@ KIND_TOPOLOGIES = {
     "shufflebox_compare": ["random_regular", "shufflebox"],
     "ai_fabrics": ["random_regular", "rail_fat_tree"],
     "collective_lp": ["random_regular", "rail_fat_tree"],
-    "pfc_dependencies": ["random_regular", "rail_fat_tree"],
     "tier_crossover": ["random_regular", "rail_fat_tree"],
     "crossover_audit": ["random_regular", "rail_fat_tree"],
     "tier_crossover_figure": [],
@@ -66,6 +65,8 @@ def walk(value):
 
 
 def topologies(config: dict) -> list[str]:
+    if config["kind"] == "pfc_dependencies":
+        return [{"rng": "random_regular", "fat_tree": "rail_fat_tree"}[f] for f in config["fabrics"]]
     if config["kind"] in KIND_TOPOLOGIES:
         return KIND_TOPOLOGIES[config["kind"]]
     found = set()

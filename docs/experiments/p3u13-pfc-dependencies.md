@@ -10,6 +10,8 @@
 방향별 물리 링크를 정점으로 두고 허용 경로의 연속 링크가 순환을 만드는지 본다.
 실제 1–2 ms 내내 멈춘 출력에 남은 바이트로 재개 임계값을 유지하는 순환은 따로 집계한다.
 
+시드 3개 모두 RNG의 방향별 링크 3,072개가 정적 순환에 속했다. 관측 구간 내내 서로의 재개를 막은 순환 채널은 7·0·0개였다. 대조군은 두 검사 모두 순환이 없었다. [2–3 ms 후속 관측](p3u13-pfc-later.md)은 별도 결과다.
+
 <!-- generated:start -->
 
 ## 설정
@@ -37,7 +39,7 @@
 uv run rnglab run experiments/p3u13-pfc-dependencies.yaml
 ```
 
-이 실험의 `result.json`을 읽는 게이트: 없음.
+이 실험의 `result.json`을 읽는 게이트: [`scripts/gate_units/p3u13.py`](../../scripts/gate_units/p3u13.py).
 
 ## 최근 실행
 

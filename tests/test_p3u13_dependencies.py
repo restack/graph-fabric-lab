@@ -39,6 +39,13 @@ def test_reachable_turns_equal_exhaustive_paths(spray):
         visit(s, t, [])
     got = audit.turns(links, routing, pairs)
     assert got.keys() == expected
+    if spray:
+        # For u != w, spraying u -> v toward w forces v (WP0) to point to w.
+        for i in range(links.fabric):
+            for j in np.flatnonzero(links.tail[:links.fabric] == links.head[i]):
+                if links.tail[i] != links.head[j]:
+                    assert (i, j) in got
+        assert audit.describe(links, got)["cycle_without_reversals"]
     for edge, pair in got.items():
         expected.clear()
         visit(*pair, [])

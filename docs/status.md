@@ -8,18 +8,15 @@
 | 3. AI fabric | Original scope completed 2026-12-08 (1:1 cost, collectives, transport). H4 deadlock and RQ5 slicing deferred. | `phase3/README.md` |
 | 3. Follow-up · P3-U11 | done 2026-12-16 · registered rule applied at both resized crossovers (one isolated rail, seeds 1-3): RNG with oracle LP weights MEETS the 1.15 paired-time bar on ring and MoE all-to-all (20,480: 0.961 and 0.764; 81,920: 0.959 and 0.699). RNG with even spray FAILS (1.464 and 1.293; 1.500 and 1.211). 18/18 runs, 12/12 LPs Optimal, 0 unfinished, untraced or illegal at each scale. 81,920 resumed on one worker after an OOM; U8 LP verdicts unchanged | `phase3/notes/u11.md` |
 | 3. Follow-up · P3-U12 | done 2026-12-15 · 131,072 GPUs, 128 ports, all-rail RNG. The registered verdict remains unresolved with 7 passes and 2 Unknown solver statuses. The largest replayed load was 0.98331 across the 9 registered permutations and 0.98580 across 5 additional search permutations. No worst-case guarantee. | `phase3/notes/u12.md` |
-
-## Current follow-up
-
-P3-U13 is testing H4 on the U4 sparse permutation. The study separates static routing cycles from persistent PFC queue dependencies in the original 1–2 ms observation window. See [the plan](../phase3/notes/u13.md).
+| 3. Follow-up · P3-U13 | done 2026-12-16 · H4 supported for the U4 sparse sample. Static cycles on all three RNGs and none on the Clos. Continuously paused queues held enough bytes to sustain a seven-channel cycle in RNG seed 1 during 1–2 ms. A separate 2–3 ms check repeated that cycle and found a six-channel cycle in seed 2. The low rates on seed 3 remain unexplained. | [phase3/notes/u13.md](../phase3/notes/u13.md) |
 
 ## Publishing
 
 The repo stays private until every phase is done (operator, 2026-12-07). On 2026-12-09 the press text, talk captions and slide frames were untracked. They stay local, and `sources/README.md` links their originals. The RNG paper stays tracked under its CC BY 4.0 license. Earlier commits still hold those copies and `paper/paper-review.md`, which holds personal details. Removing them from history rewrites 317 of 319 commits, and tracked files cite 123 commits, including 96 result directory names. The operator chose a filtered history in a new repository. On 2026-12-09 git-filter-repo removed those paths: 319 commits remain, and 68cd8d9, which only added the review, was pruned. The old repository became the private `restack/graph-fabric-lab-archive`. A new private `restack/graph-fabric-lab` holds the filtered history. `docs/commit-map.tsv` maps the development ids cited in files to published commits. Tagged v1.0.0 (09e26e5) and made public on 2026-12-09. The archive stays private. v1.0.1 (2026-12-10) brings docs/topologies and docs/routing up to date with Phase 3.
 
-## Resume note (updated 2026-12-09)
+## Resume note (updated 2026-12-16)
 
 - Phase 3 units U7-U10 are merged. The paper is final on main: `paper/main.pdf` is tracked, and reader feedback was applied in 2184273. README, LICENSE, NOTICE and CITATION.cff are in place.
 - Next: submit to arXiv (cs.NI, endorser needed). The draft email to the RNG authors is `paper/outreach/rng-authors-email.md` and has not been sent. After submission, put the arXiv link and id in README.md and CITATION.cff.
-- Deferred: H4 deadlock analysis, RQ5 slicing, mixed traffic.
+- H4 results are in U13. The next question listed in the Phase 3 plan is RQ5, the cost of reserving a 1:1 GPU slice. Mixed traffic is still open.
 - Gotchas: build htsim with `third_party/uet-htsim/build.sh`; commit only after pytest and `scripts/docs_experiments.py --check`; rebuild and commit `paper/main.pdf` with every paper change; list unmerged files with `git diff --name-only --diff-filter=U`.
