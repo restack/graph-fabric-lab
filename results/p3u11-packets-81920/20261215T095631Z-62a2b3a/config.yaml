@@ -1,0 +1,18 @@
+# P3-U11: the resized per-rail winner of p3u8-crossover-audit, versus its wired Clos.
+# Full job GPU count, one plane of 10240 NICs. Packet times are per plane.
+# Run third_party/uet-htsim/build.sh, then uv run --frozen rnglab run experiments/p3u11-packets-81920.yaml
+experiment: p3u11-packets-81920
+kind: htsim_weighted
+seeds: [1, 2, 3]
+workers: 1  # 3 ran out of memory: parsing one Clos all-to-all trace (1.9 GB) holds 30-40 GB
+lp_workers: 3
+checkpoint: results/p3u11-packets-81920-checkpoint
+sim: {end_us: 100000}
+lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1, time_limit: 3600}
+design: {gpus: 81920, ports: 128, placement: per_rail, tors: 291, p: 3, h: 4}
+workloads:
+  ring: {kind: ring, size: 100.0e+6}
+  all_to_all: {kind: all_to_all, servers_per_group: 8, size: 16.0e+6}
+modes:
+  oblivious: {lb: oblivious, paths: 32768}
+  oracle: {lb: oblivious, paths: 32768, weights: oracle, fabrics: [rng]}

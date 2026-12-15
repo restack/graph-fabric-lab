@@ -4,6 +4,7 @@
 - [기존 적대적 순열 표본](p3u8-crossover-audit.md)을 통과한 128포트 [random regular](../topologies/rng-random-regular.md) RNG 291대(d=92, [Spraypoint](../routing/spraypoint.md) p=3, h=4)와 균형 배선한 [Clos](../topologies/rail-fat-tree.md) 402대([ECMP](../routing/shortest-path.md))를 비교한다.
 - 8개 레일 중 하나에 연결된 NIC 10,240개를 모두 사용한다. 전체 작업의 ring 전송량과 MoE 그룹 구성을 보존한다. 나머지 레일의 완료 시간과 전체 학습 시간은 측정하지 않는다.
 - [P3-U5](p3u5-weighted.md)의 NSCC, 메시지 크기와 시드를 사용한다. 양쪽에 균등 분할을 적용하고 RNG는 해당 트래픽의 LP 가중치도 비교한다. 판정 기준은 [실험 계획](../../phase3/notes/u11.md)에 기록했다.
+- Clos all-to-all 작업 하나가 1.9 GB htsim 추적을 해석할 때 약 40 GiB를 쓴다. 처음 worker 3개로 돌린 실행은 메모리 부족으로 멈췄다. 그래서 worker를 1개로 두고 체크포인트에서 이어 돌렸다([실험 노트](../../phase3/notes/u11.md) 7절).
 
 <!-- generated:start -->
 
@@ -52,6 +53,15 @@ uv run rnglab run experiments/p3u11-packets-81920.yaml
 
 ## 최근 실행
 
-`results/`에 git이 무시하지 않는 실행 기록이 없다.
+| 항목 | 값 |
+| --- | --- |
+| 실행 | `20261215T095631Z-62a2b3a` |
+| commit | `62a2b3a` |
+| 시작 (UTC) | 2026-12-15T09:56:31+00:00 |
+| 걸린 시간 | 6시간 20분 (22807.457 s) |
+| seed | `[1, 2, 3]` |
+| 환경 | python 3.13.9, numpy 2.5.5, scipy 1.18.1, networkx 3.7. 기계 정보는 기록하지 않는다 |
+| 실행 config | 현재 yaml과 같다 |
+| 결과 | [`results/p3u11-packets-81920/20261215T095631Z-62a2b3a/result.json`](../../results/p3u11-packets-81920/20261215T095631Z-62a2b3a/result.json), [`run.log`](../../results/p3u11-packets-81920/20261215T095631Z-62a2b3a/run.log) |
 
 <!-- generated:end -->

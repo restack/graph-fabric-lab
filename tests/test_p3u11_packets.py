@@ -2,6 +2,7 @@
 
 import importlib.util
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -190,8 +191,22 @@ def test_rule_refuses_runs_off_the_registered_plan(gate, name):
     assert j["modes"] == {"oblivious": "INVALID", "oracle": "INVALID"}
 
 
-RUNS = {20480: ROOT / "results/p3u11-packets-20480/20261215T071917Z-ce21b6b/result.json"}
-VERDICTS = {20480: {"oblivious": "FAILS", "oracle": "MEETS"}}
+RUNS = {20480: ROOT / "results/p3u11-packets-20480/20261215T071917Z-ce21b6b/result.json",
+        81920: ROOT / "results/p3u11-packets-81920/20261215T095631Z-62a2b3a/result.json"}
+VERDICTS = {20480: {"oblivious": "FAILS", "oracle": "MEETS"}, 81920: {"oblivious": "FAILS", "oracle": "MEETS"}}
+# The 81920 run resumed from the checkpoint of 20261215T072341Z-ce21b6b, stopped after an OOM at 6/18.
+RESUMED = {81920: ROOT / "results/p3u11-packets-81920/20261215T072341Z-ce21b6b/run.log"}
+LOG_LINE = re.compile(r"\] base (\S+) (\S+) (\S+) seed (\d)( \(checkpoint\))?: T/t_nic ([0-9.]+) \(lp ([0-9.]+) "
+                      r"ecmp ([0-9.]+) split ([0-9.]+) fluid ([0-9.]+)\), LP link gap ([0-9.]+), slowest ([0-9.]+), "
+                      r"illegal (\d+) multipath (\d+), (\d+) conns")
+
+
+def logged(record: dict) -> list[str]:
+    c = record["completion"]
+    return [f"{c['t_over_nic']:.3f}", f"{c['lp_over_nic']:.2f}", f"{c['ecmp_over_nic']:.2f}",
+            f"{c['split_over_nic']:.2f}", f"{c['fluid_over_nic']:.2f}", f"{record['lp_gap']['l1']:.3f}",
+            f"{record['slowest']['sim']:.3f}", str(record["forwarding"]["illegal"]),
+            str(record["forwarding"]["multipath"]), str(record["connections"])]
 
 
 def stored(gpus):
@@ -205,6 +220,23 @@ def test_stored_run_passes_the_plan_checks_and_keeps_its_verdict(gate, gpus):
     j = gate.judge(stored(gpus), gpus)
     assert j["validity"]["ok"] and j["validity"]["optimal"] == j["validity"]["lps"] == 12
     assert j["modes"] == VERDICTS[gpus]
+
+
+@pytest.mark.parametrize("gpus", sorted(RUNS))
+def test_stored_records_match_their_run_logs(gpus):
+    rec = stored(gpus)
+    lines = {(m[1], m[2], m[3], int(m[4])): m for m in LOG_LINE.finditer(RUNS[gpus].with_name("run.log").read_text())}
+    runs = rec["result"]["records"]
+    assert len(lines) == len(runs) == 18
+    for r in runs:
+        m = lines[r["fabric"], r["workload"], r["mode"], r["seed"]]
+        assert [m[i] for i in range(6, 16)] == logged(r) and bool(m[5]) == r["from_checkpoint"]
+    if gpus in RESUMED:  # what the resumed run read back is what the stopped run logged
+        first = {(m[1], m[2], m[3], int(m[4])): m for m in LOG_LINE.finditer(RESUMED[gpus].read_text())}
+        reused = [r for r in runs if r["from_checkpoint"]]
+        assert len(first) == len(reused) == 6
+        assert all([first[r["fabric"], r["workload"], r["mode"], r["seed"]][i] for i in range(6, 16)] == logged(r)
+                   for r in reused)
 
 
 @pytest.mark.parametrize("gpus", sorted(RUNS))

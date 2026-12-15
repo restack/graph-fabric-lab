@@ -1,0 +1,2565 @@
+{
+  "experiment": "p3u11-packets-81920",
+  "kind": "htsim_weighted",
+  "run": "20261215T095631Z-62a2b3a",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "git": {
+    "commit": "62a2b3a9e93663464501c0551419cb93637f1c4d",
+    "dirty": false
+  },
+  "started_utc": "2026-12-15T09:56:31+00:00",
+  "elapsed_s": 22807.457,
+  "environment": {
+    "python": "3.13.9",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "networkx": "3.7"
+  },
+  "config": {
+    "experiment": "p3u11-packets-81920",
+    "kind": "htsim_weighted",
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "workers": 1,
+    "lp_workers": 3,
+    "checkpoint": "results/p3u11-packets-81920-checkpoint",
+    "sim": {
+      "end_us": 100000
+    },
+    "lp": {
+      "solver": "pdlp",
+      "tolerance": 1e-05,
+      "threads": 1,
+      "time_limit": 3600
+    },
+    "design": {
+      "gpus": 81920,
+      "ports": 128,
+      "placement": "per_rail",
+      "tors": 291,
+      "p": 3,
+      "h": 4
+    },
+    "workloads": {
+      "ring": {
+        "kind": "ring",
+        "size": 100000000.0
+      },
+      "all_to_all": {
+        "kind": "all_to_all",
+        "servers_per_group": 8,
+        "size": 16000000.0
+      }
+    },
+    "modes": {
+      "oblivious": {
+        "lb": "oblivious",
+        "paths": 32768
+      },
+      "oracle": {
+        "lb": "oblivious",
+        "paths": 32768,
+        "weights": "oracle",
+        "fabrics": [
+          "rng"
+        ]
+      }
+    }
+  },
+  "result": {
+    "htsim_commit": "65ea315b25725df9791a5b93b61cbd6938cba0a8",
+    "agnostic": {},
+    "local": [],
+    "statics": [
+      {
+        "fabric": "fat_tree",
+        "workload": "all_to_all",
+        "seed": 1,
+        "size_scale": 1.0,
+        "static_key": "ffeb1d6b6a50ed7c",
+        "weights": {},
+        "phases": [
+          {
+            "lp_r": 1.0000000942896696,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.0000000000000029,
+            "split_r": {
+              "oracle": 1.000000000000002
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 23944,
+            "lp_s": 208.9688759839628,
+            "lp_columns": 2409729
+          },
+          {
+            "lp_r": 1.0000000942896696,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.0000000000000029,
+            "split_r": {
+              "oracle": 1.000000000000002
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 23944,
+            "lp_s": 208.9688759839628,
+            "lp_columns": 2409729
+          }
+        ],
+        "from_checkpoint": true
+      },
+      {
+        "fabric": "fat_tree",
+        "workload": "all_to_all",
+        "seed": 2,
+        "size_scale": 1.0,
+        "static_key": "ffeb1d6b6a50ed7c",
+        "weights": {},
+        "phases": [
+          {
+            "lp_r": 1.0000021478610075,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.000000000000003,
+            "split_r": {
+              "oracle": 1.0000000000000016
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 23962,
+            "lp_s": 310.1599617629545,
+            "lp_columns": 2410305
+          },
+          {
+            "lp_r": 1.0000021478610075,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.000000000000003,
+            "split_r": {
+              "oracle": 1.0000000000000016
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 23962,
+            "lp_s": 310.1599617629545,
+            "lp_columns": 2410305
+          }
+        ],
+        "from_checkpoint": true
+      },
+      {
+        "fabric": "fat_tree",
+        "workload": "all_to_all",
+        "seed": 3,
+        "size_scale": 1.0,
+        "static_key": "ffeb1d6b6a50ed7c",
+        "weights": {},
+        "phases": [
+          {
+            "lp_r": 1.0000050763819293,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.0000000000000027,
+            "split_r": {
+              "oracle": 1.0000000000000013
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 23944,
+            "lp_s": 323.9659508449258,
+            "lp_columns": 2409729
+          },
+          {
+            "lp_r": 1.0000050763819293,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.0000000000000027,
+            "split_r": {
+              "oracle": 1.0000000000000013
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 23944,
+            "lp_s": 323.9659508449258,
+            "lp_columns": 2409729
+          }
+        ],
+        "from_checkpoint": true
+      },
+      {
+        "fabric": "fat_tree",
+        "workload": "ring",
+        "seed": 1,
+        "size_scale": 1.0,
+        "static_key": "4f3d3fc1ddd7f6bd",
+        "weights": {},
+        "phases": [
+          {
+            "lp_r": 1.0000016710481754,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.0,
+            "split_r": {
+              "oracle": 1.0000000000000009
+            },
+            "peak_nic_bytes": 24999694.824218754,
+            "pairs": 8455,
+            "lp_s": 117.79673005000222,
+            "lp_columns": 1914081
+          }
+        ],
+        "from_checkpoint": true
+      },
+      {
+        "fabric": "fat_tree",
+        "workload": "ring",
+        "seed": 2,
+        "size_scale": 1.0,
+        "static_key": "4f3d3fc1ddd7f6bd",
+        "weights": {},
+        "phases": [
+          {
+            "lp_r": 0.9999994546972975,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.0,
+            "split_r": {
+              "oracle": 1.0000000000000007
+            },
+            "peak_nic_bytes": 24999694.824218754,
+            "pairs": 8482,
+            "lp_s": 129.5414829599904,
+            "lp_columns": 1914945
+          }
+        ],
+        "from_checkpoint": true
+      },
+      {
+        "fabric": "fat_tree",
+        "workload": "ring",
+        "seed": 3,
+        "size_scale": 1.0,
+        "static_key": "4f3d3fc1ddd7f6bd",
+        "weights": {},
+        "phases": [
+          {
+            "lp_r": 0.9999997441540505,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.0,
+            "split_r": {
+              "oracle": 1.0000000000000009
+            },
+            "peak_nic_bytes": 24999694.824218754,
+            "pairs": 8391,
+            "lp_s": 95.7710324950749,
+            "lp_columns": 1912033
+          }
+        ],
+        "from_checkpoint": true
+      },
+      {
+        "fabric": "rng",
+        "workload": "all_to_all",
+        "seed": 1,
+        "size_scale": 1.0,
+        "static_key": "c1e42d324fb2f728",
+        "weights": {
+          "oracle": "results/p3u11-packets-81920-checkpoint/static/rng-all_to_all-1-c1e42d324fb2f728.weights"
+        },
+        "phases": [
+          {
+            "lp_r": 0.6406203268064841,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.6265527950310563,
+            "split_r": {
+              "oracle": 0.6406196490944761
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 48078,
+            "lp_s": 449.021133084083,
+            "lp_columns": 4680421
+          },
+          {
+            "lp_r": 0.6406203268064841,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.6265527950310563,
+            "split_r": {
+              "oracle": 0.6406196490944761
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 48078,
+            "lp_s": 449.021133084083,
+            "lp_columns": 4680421
+          }
+        ],
+        "from_checkpoint": true
+      },
+      {
+        "fabric": "rng",
+        "workload": "all_to_all",
+        "seed": 2,
+        "size_scale": 1.0,
+        "static_key": "c1e42d324fb2f728",
+        "weights": {
+          "oracle": "results/p3u11-packets-81920-checkpoint/static/rng-all_to_all-2-c1e42d324fb2f728.weights"
+        },
+        "phases": [
+          {
+            "lp_r": 0.6418520364474319,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5733695652173916,
+            "split_r": {
+              "oracle": 0.6418654312403621
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 48104,
+            "lp_s": 273.89521532598883,
+            "lp_columns": 4682813
+          },
+          {
+            "lp_r": 0.6418520364474319,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5733695652173916,
+            "split_r": {
+              "oracle": 0.6418654312403621
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 48104,
+            "lp_s": 273.89521532598883,
+            "lp_columns": 4682813
+          }
+        ],
+        "from_checkpoint": true
+      },
+      {
+        "fabric": "rng",
+        "workload": "all_to_all",
+        "seed": 3,
+        "size_scale": 1.0,
+        "static_key": "c1e42d324fb2f728",
+        "weights": {
+          "oracle": "results/p3u11-packets-81920-checkpoint/static/rng-all_to_all-3-c1e42d324fb2f728.weights"
+        },
+        "phases": [
+          {
+            "lp_r": 0.6419178873011425,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5535714285714293,
+            "split_r": {
+              "oracle": 0.6419174778495693
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 48558,
+            "lp_s": 322.7497161079664,
+            "lp_columns": 4724581
+          },
+          {
+            "lp_r": 0.6419178873011425,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5535714285714293,
+            "split_r": {
+              "oracle": 0.6419174778495693
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 48558,
+            "lp_s": 322.7497161079664,
+            "lp_columns": 4724581
+          }
+        ],
+        "from_checkpoint": true
+      },
+      {
+        "fabric": "rng",
+        "workload": "ring",
+        "seed": 1,
+        "size_scale": 1.0,
+        "static_key": "d697bcadcfcb3095",
+        "weights": {
+          "oracle": "results/p3u11-packets-81920-checkpoint/static/rng-ring-1-d697bcadcfcb3095.weights"
+        },
+        "phases": [
+          {
+            "lp_r": 0.6863252708766528,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5652173913043472,
+            "split_r": {
+              "oracle": 0.6863244981319082
+            },
+            "peak_nic_bytes": 24999694.824218754,
+            "pairs": 9672,
+            "lp_s": 50.34824995696545,
+            "lp_columns": 1147069
+          }
+        ],
+        "from_checkpoint": true
+      },
+      {
+        "fabric": "rng",
+        "workload": "ring",
+        "seed": 2,
+        "size_scale": 1.0,
+        "static_key": "d697bcadcfcb3095",
+        "weights": {
+          "oracle": "results/p3u11-packets-81920-checkpoint/static/rng-ring-2-d697bcadcfcb3095.weights"
+        },
+        "phases": [
+          {
+            "lp_r": 0.683796837207912,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.6413043478260867,
+            "split_r": {
+              "oracle": 0.6838145271246789
+            },
+            "peak_nic_bytes": 24999694.824218754,
+            "pairs": 9628,
+            "lp_s": 63.82019090198446,
+            "lp_columns": 1143021
+          }
+        ],
+        "from_checkpoint": true
+      },
+      {
+        "fabric": "rng",
+        "workload": "ring",
+        "seed": 3,
+        "size_scale": 1.0,
+        "static_key": "d697bcadcfcb3095",
+        "weights": {
+          "oracle": "results/p3u11-packets-81920-checkpoint/static/rng-ring-3-d697bcadcfcb3095.weights"
+        },
+        "phases": [
+          {
+            "lp_r": 0.6834471303624678,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5815217391304341,
+            "split_r": {
+              "oracle": 0.683489823541629
+            },
+            "peak_nic_bytes": 24999694.824218754,
+            "pairs": 9667,
+            "lp_s": 42.851675651967525,
+            "lp_columns": 1146609
+          }
+        ],
+        "from_checkpoint": true
+      }
+    ],
+    "records": [
+      {
+        "fabric": "rng",
+        "workload": "ring",
+        "mode": "oblivious",
+        "variant": "base",
+        "seed": 1,
+        "lb": "oblivious",
+        "paths": 32768,
+        "weights": "even",
+        "connections_per_pair": 1,
+        "connections": 10240,
+        "switches": 291,
+        "hosts": 10240,
+        "key": "6d66e809ccd637789aff87cc",
+        "phases": [
+          {
+            "lp_r": 0.6863252708766528,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5652173913043472,
+            "split_r": {
+              "oracle": 0.6863244981319082
+            },
+            "peak_nic_bytes": 24999694.824218754,
+            "pairs": 9672,
+            "lp_s": 50.34824995696545,
+            "lp_columns": 1147069
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 2.671478656869713
+        },
+        "completion": {
+          "t_s": 0.00356860888,
+          "t_nic_s": 0.00203194368,
+          "t_over_nic": 1.7562538347519554,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.5652173913043472,
+          "split_over_nic": 1.5652173913043472,
+          "paths_over_nic": 1.5713664589445004,
+          "fluid_over_nic": 1.5713664589445018,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 1.571366458944501
+        },
+        "slowest": {
+          "sim": 0.5693937745287458,
+          "sim_mean": 0.7976976303943915,
+          "lp": 1.0,
+          "ecmp": 0.6388888888888892,
+          "fluid": 0.6363887903472926,
+          "fluid_mean": 0.7175231614114627
+        },
+        "imbalance": {
+          "sim": 1.2974084399207622,
+          "realized": 1.537823983187446,
+          "lp": 1.000003349473052,
+          "ecmp": 1.5317572483130544
+        },
+        "lp_gap": {
+          "l1": 0.48892655515408945,
+          "peak": 2.289535282623725
+        },
+        "sim": {
+          "events": 1269747384,
+          "wall_s": 1605.48,
+          "process_s": 1611.1805677349912,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": false
+      },
+      {
+        "fabric": "rng",
+        "workload": "ring",
+        "mode": "oblivious",
+        "variant": "base",
+        "seed": 2,
+        "lb": "oblivious",
+        "paths": 32768,
+        "weights": "even",
+        "connections_per_pair": 1,
+        "connections": 10240,
+        "switches": 291,
+        "hosts": 10240,
+        "key": "cf46afdf92a7a6cf0d2f7b18",
+        "phases": [
+          {
+            "lp_r": 0.683796837207912,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.6413043478260867,
+            "split_r": {
+              "oracle": 0.6838145271246789
+            },
+            "peak_nic_bytes": 24999694.824218754,
+            "pairs": 9628,
+            "lp_s": 63.82019090198446,
+            "lp_columns": 1143021
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 2.6696965502532235
+        },
+        "completion": {
+          "t_s": 0.00361360288,
+          "t_nic_s": 0.00203194368,
+          "t_over_nic": 1.7783971650237866,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.6413043478260867,
+          "split_over_nic": 1.6413043478260867,
+          "paths_over_nic": 1.6463764611375433,
+          "fluid_over_nic": 1.6463764611375418,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 1.6463764611375418
+        },
+        "slowest": {
+          "sim": 0.5623040902601892,
+          "sim_mean": 0.7982979609392125,
+          "lp": 1.0,
+          "ecmp": 0.6092715231788081,
+          "fluid": 0.6073944954904563,
+          "fluid_mean": 0.7227176974272811
+        },
+        "imbalance": {
+          "sim": 1.302915845077811,
+          "realized": 1.6123083664093645,
+          "lp": 1.0000135765893483,
+          "ecmp": 1.6073787409905893
+        },
+        "lp_gap": {
+          "l1": 0.49348589988826885,
+          "peak": 2.4076611427664427
+        },
+        "sim": {
+          "events": 1268356545,
+          "wall_s": 1570.15,
+          "process_s": 1576.314876592951,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": false
+      },
+      {
+        "fabric": "rng",
+        "workload": "ring",
+        "mode": "oblivious",
+        "variant": "base",
+        "seed": 3,
+        "lb": "oblivious",
+        "paths": 32768,
+        "weights": "even",
+        "connections_per_pair": 1,
+        "connections": 10240,
+        "switches": 291,
+        "hosts": 10240,
+        "key": "23709705d40b372d5fad3f9d",
+        "phases": [
+          {
+            "lp_r": 0.6834471303624678,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5815217391304341,
+            "split_r": {
+              "oracle": 0.683489823541629
+            },
+            "peak_nic_bytes": 24999694.824218754,
+            "pairs": 9667,
+            "lp_s": 42.851675651967525,
+            "lp_columns": 1146609
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 2.6701110952682963
+        },
+        "completion": {
+          "t_s": 0.0036187729599999998,
+          "t_nic_s": 0.00203194368,
+          "t_over_nic": 1.7809415662544348,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.5815217391304341,
+          "split_over_nic": 1.5815217391304341,
+          "paths_over_nic": 1.5833977271433592,
+          "fluid_over_nic": 1.5833977271433588,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 1.5833977271433588
+        },
+        "slowest": {
+          "sim": 0.5615007358737422,
+          "sim_mean": 0.7988504967374537,
+          "lp": 1.0,
+          "ecmp": 0.6323024054982821,
+          "fluid": 0.6315532622395014,
+          "fluid_mean": 0.7231795068633936
+        },
+        "imbalance": {
+          "sim": 1.2991231748210308,
+          "realized": 1.5503920953640649,
+          "lp": 1.0000398085999678,
+          "ecmp": 1.5485479850683967
+        },
+        "lp_gap": {
+          "l1": 0.49449009823825996,
+          "peak": 2.3166841036470567
+        },
+        "sim": {
+          "events": 1268177706,
+          "wall_s": 1566.99,
+          "process_s": 1574.889902491006,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": false
+      },
+      {
+        "fabric": "rng",
+        "workload": "ring",
+        "mode": "oracle",
+        "variant": "base",
+        "seed": 1,
+        "lb": "oblivious",
+        "paths": 32768,
+        "weights": "oracle",
+        "connections_per_pair": 1,
+        "connections": 10240,
+        "switches": 291,
+        "hosts": 10240,
+        "key": "38d04acb4a6d5888537f3d44",
+        "phases": [
+          {
+            "lp_r": 0.6863252708766528,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5652173913043472,
+            "split_r": {
+              "oracle": 0.6863244981319082
+            },
+            "peak_nic_bytes": 24999694.824218754,
+            "pairs": 9672,
+            "lp_s": 50.34824995696545,
+            "lp_columns": 1147069
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.794358268827608
+        },
+        "completion": {
+          "t_s": 0.00230095128,
+          "t_nic_s": 0.00203194368,
+          "t_over_nic": 1.1323892992939648,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.5652173913043472,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 1.0
+        },
+        "slowest": {
+          "sim": 0.8830885284976568,
+          "sim_mean": 0.9799674805163615,
+          "lp": 1.0,
+          "ecmp": 0.6388888888888892,
+          "fluid": 1.0,
+          "fluid_mean": 1.0
+        },
+        "imbalance": {
+          "sim": 1.0585039718413416,
+          "realized": 1.0590038184779393,
+          "lp": 1.000003349473052,
+          "ecmp": 1.5317572483130544
+        },
+        "lp_gap": {
+          "l1": 0.011431549262198514,
+          "peak": 1.0589993376022238
+        },
+        "sim": {
+          "events": 958700550,
+          "wall_s": 1166,
+          "process_s": 1167.2476478419267,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": false
+      },
+      {
+        "fabric": "rng",
+        "workload": "ring",
+        "mode": "oracle",
+        "variant": "base",
+        "seed": 2,
+        "lb": "oblivious",
+        "paths": 32768,
+        "weights": "oracle",
+        "connections_per_pair": 1,
+        "connections": 10240,
+        "switches": 291,
+        "hosts": 10240,
+        "key": "7bf082d4168e8029ba8cd40b",
+        "phases": [
+          {
+            "lp_r": 0.683796837207912,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.6413043478260867,
+            "split_r": {
+              "oracle": 0.6838145271246789
+            },
+            "peak_nic_bytes": 24999694.824218754,
+            "pairs": 9628,
+            "lp_s": 63.82019090198446,
+            "lp_columns": 1143021
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.7877975358057168
+        },
+        "completion": {
+          "t_s": 0.00229069504,
+          "t_nic_s": 0.00203194368,
+          "t_over_nic": 1.1273417971899693,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.6413043478260867,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 1.0
+        },
+        "slowest": {
+          "sim": 0.8870424235955913,
+          "sim_mean": 0.9795660557237479,
+          "lp": 1.0,
+          "ecmp": 0.6092715231788081,
+          "fluid": 1.0,
+          "fluid_mean": 1.0
+        },
+        "imbalance": {
+          "sim": 1.0603830653229442,
+          "realized": 1.060531766367711,
+          "lp": 1.0000135765893483,
+          "ecmp": 1.6073787409905893
+        },
+        "lp_gap": {
+          "l1": 0.011387622460958199,
+          "peak": 1.0605407777255804
+        },
+        "sim": {
+          "events": 958056012,
+          "wall_s": 1179.52,
+          "process_s": 1180.6880412449827,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": false
+      },
+      {
+        "fabric": "rng",
+        "workload": "ring",
+        "mode": "oracle",
+        "variant": "base",
+        "seed": 3,
+        "lb": "oblivious",
+        "paths": 32768,
+        "weights": "oracle",
+        "connections_per_pair": 1,
+        "connections": 10240,
+        "switches": 291,
+        "hosts": 10240,
+        "key": "db0cb7e58714d32aa7c85a05",
+        "phases": [
+          {
+            "lp_r": 0.6834471303624678,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5815217391304341,
+            "split_r": {
+              "oracle": 0.683489823541629
+            },
+            "peak_nic_bytes": 24999694.824218754,
+            "pairs": 9667,
+            "lp_s": 42.851675651967525,
+            "lp_columns": 1146609
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.7868164849923402
+        },
+        "completion": {
+          "t_s": 0.0023121435999999998,
+          "t_nic_s": 0.00203194368,
+          "t_over_nic": 1.137897483457809,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.5815217391304341,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 1.0
+        },
+        "slowest": {
+          "sim": 0.8788137899393447,
+          "sim_mean": 0.9798121882147293,
+          "lp": 1.0,
+          "ecmp": 0.6323024054982821,
+          "fluid": 1.0,
+          "fluid_mean": 1.0
+        },
+        "imbalance": {
+          "sim": 1.063328132921471,
+          "realized": 1.0641815364542382,
+          "lp": 1.0000398085999678,
+          "ecmp": 1.5485479850683967
+        },
+        "lp_gap": {
+          "l1": 0.01143178432825889,
+          "peak": 1.0641224655051584
+        },
+        "sim": {
+          "events": 958002198,
+          "wall_s": 1168.31,
+          "process_s": 1169.4798757969402,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": false
+      },
+      {
+        "fabric": "rng",
+        "workload": "all_to_all",
+        "mode": "oblivious",
+        "variant": "base",
+        "seed": 1,
+        "lb": "oblivious",
+        "paths": 32768,
+        "weights": "even",
+        "connections_per_pair": 1,
+        "connections": 143360,
+        "switches": 291,
+        "hosts": 10240,
+        "key": "81cd1856332d5bea5e42c351",
+        "phases": [
+          {
+            "lp_r": 0.6406203268064841,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.6265527950310563,
+            "split_r": {
+              "oracle": 0.6406196490944761
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 48078,
+            "lp_s": 449.021133084083,
+            "lp_columns": 4680421
+          },
+          {
+            "lp_r": 0.6406203268064841,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.6265527950310563,
+            "split_r": {
+              "oracle": 0.6406196490944761
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 48078,
+            "lp_s": 449.021133084083,
+            "lp_columns": 4680421
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 2.6693489407481925
+        },
+        "completion": {
+          "t_s": 0.0040267072,
+          "t_nic_s": 0.00227999744,
+          "t_over_nic": 1.7661016321141132,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.6265527950310563,
+          "split_over_nic": 1.6265527950310563,
+          "paths_over_nic": 1.6235414443395335,
+          "fluid_over_nic": 1.6491614231477816,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.0565953345946945,
+          "sim_mean": 0.13032693780039117,
+          "lp": 1.0,
+          "ecmp": 0.614797136038186,
+          "fluid": 0.07845561553951941,
+          "fluid_mean": 0.10645663227856789
+        },
+        "imbalance": {
+          "sim": 1.230259872242378,
+          "realized": 1.5901529162878079,
+          "lp": 1.0000009846636904,
+          "ecmp": 1.593122225679974
+        },
+        "lp_gap": {
+          "l1": 0.5937739725040896,
+          "peak": 2.5343301487498384
+        },
+        "sim": {
+          "events": 1668733982,
+          "wall_s": 3073.2,
+          "process_s": 3233.086256645969,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": true
+      },
+      {
+        "fabric": "rng",
+        "workload": "all_to_all",
+        "mode": "oblivious",
+        "variant": "base",
+        "seed": 2,
+        "lb": "oblivious",
+        "paths": 32768,
+        "weights": "even",
+        "connections_per_pair": 1,
+        "connections": 143360,
+        "switches": 291,
+        "hosts": 10240,
+        "key": "99c6f127d7453ad457ade45c",
+        "phases": [
+          {
+            "lp_r": 0.6418520364474319,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5733695652173916,
+            "split_r": {
+              "oracle": 0.6418654312403621
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 48104,
+            "lp_s": 273.89521532598883,
+            "lp_columns": 4682813
+          },
+          {
+            "lp_r": 0.6418520364474319,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5733695652173916,
+            "split_r": {
+              "oracle": 0.6418654312403621
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 48104,
+            "lp_s": 273.89521532598883,
+            "lp_columns": 4682813
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 2.6711851499314583
+        },
+        "completion": {
+          "t_s": 0.0039687407999999995,
+          "t_nic_s": 0.00227999744,
+          "t_over_nic": 1.74067774391887,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.5733695652173916,
+          "split_over_nic": 1.5733695652173916,
+          "paths_over_nic": 1.5750742027938118,
+          "fluid_over_nic": 1.6005895910651338,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.05779042861923449,
+          "sim_mean": 0.13008536961425643,
+          "lp": 1.0,
+          "ecmp": 0.6355785837651121,
+          "fluid": 0.08404393324250618,
+          "fluid_mean": 0.10623324494291154
+        },
+        "imbalance": {
+          "sim": 1.2171544476937457,
+          "realized": 1.5416219544747138,
+          "lp": 1.0000135853891867,
+          "ecmp": 1.539904281677176
+        },
+        "lp_gap": {
+          "l1": 0.5918096321551265,
+          "peak": 2.453909542925817
+        },
+        "sim": {
+          "events": 1670469381,
+          "wall_s": 3074.21,
+          "process_s": 3233.628431810066,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": true
+      },
+      {
+        "fabric": "rng",
+        "workload": "all_to_all",
+        "mode": "oblivious",
+        "variant": "base",
+        "seed": 3,
+        "lb": "oblivious",
+        "paths": 32768,
+        "weights": "even",
+        "connections_per_pair": 1,
+        "connections": 143360,
+        "switches": 291,
+        "hosts": 10240,
+        "key": "57f41072e202a4e42e0785b4",
+        "phases": [
+          {
+            "lp_r": 0.6419178873011425,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5535714285714293,
+            "split_r": {
+              "oracle": 0.6419174778495693
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 48558,
+            "lp_s": 322.7497161079664,
+            "lp_columns": 4724581
+          },
+          {
+            "lp_r": 0.6419178873011425,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5535714285714293,
+            "split_r": {
+              "oracle": 0.6419174778495693
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 48558,
+            "lp_s": 322.7497161079664,
+            "lp_columns": 4724581
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 2.671294665656974
+        },
+        "completion": {
+          "t_s": 0.00399378176,
+          "t_nic_s": 0.00227999744,
+          "t_over_nic": 1.7516606334435179,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.5535714285714293,
+          "split_over_nic": 1.5535714285714293,
+          "paths_over_nic": 1.5508470396848166,
+          "fluid_over_nic": 1.5818095346128604,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.05722969537125061,
+          "sim_mean": 0.1301887876340679,
+          "lp": 1.0,
+          "ecmp": 0.6436781609195399,
+          "fluid": 0.08490432455953253,
+          "fluid_mean": 0.10676525142508747
+        },
+        "imbalance": {
+          "sim": 1.2193498781431886,
+          "realized": 1.517847110402474,
+          "lp": 1.0000006617635908,
+          "ecmp": 1.5204649303020072
+        },
+        "lp_gap": {
+          "l1": 0.5917146452236542,
+          "peak": 2.4159604791234712
+        },
+        "sim": {
+          "events": 1669374910,
+          "wall_s": 3071.54,
+          "process_s": 3232.2983501889976,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": true
+      },
+      {
+        "fabric": "rng",
+        "workload": "all_to_all",
+        "mode": "oracle",
+        "variant": "base",
+        "seed": 1,
+        "lb": "oblivious",
+        "paths": 32768,
+        "weights": "oracle",
+        "connections_per_pair": 1,
+        "connections": 143360,
+        "switches": 291,
+        "hosts": 10240,
+        "key": "1e29798f52c7c71f1db47db8",
+        "phases": [
+          {
+            "lp_r": 0.6406203268064841,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.6265527950310563,
+            "split_r": {
+              "oracle": 0.6406196490944761
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 48078,
+            "lp_s": 449.021133084083,
+            "lp_columns": 4680421
+          },
+          {
+            "lp_r": 0.6406203268064841,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.6265527950310563,
+            "split_r": {
+              "oracle": 0.6406196490944761
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 48078,
+            "lp_s": 449.021133084083,
+            "lp_columns": 4680421
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.6748565331722476
+        },
+        "completion": {
+          "t_s": 0.00230775488,
+          "t_nic_s": 0.00227999744,
+          "t_over_nic": 1.012174329458896,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.6265527950310563,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.1410190441435428,
+          "sim_mean": 0.14143217210628667,
+          "lp": 1.0,
+          "ecmp": 0.614797136038186,
+          "fluid": 0.14285714285714285,
+          "fluid_mean": 0.1428571428571428
+        },
+        "imbalance": {
+          "sim": 1.0594302084593679,
+          "realized": 1.059587360768437,
+          "lp": 1.0000009846636904,
+          "ecmp": 1.593122225679974
+        },
+        "lp_gap": {
+          "l1": 0.010499660659762334,
+          "peak": 1.0595789743130544
+        },
+        "sim": {
+          "events": 983619676,
+          "wall_s": 1315.92,
+          "process_s": 1328.1687598209828,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": true
+      },
+      {
+        "fabric": "rng",
+        "workload": "all_to_all",
+        "mode": "oracle",
+        "variant": "base",
+        "seed": 2,
+        "lb": "oblivious",
+        "paths": 32768,
+        "weights": "oracle",
+        "connections_per_pair": 1,
+        "connections": 143360,
+        "switches": 291,
+        "hosts": 10240,
+        "key": "249cb55a160d8499cc841962",
+        "phases": [
+          {
+            "lp_r": 0.6418520364474319,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5733695652173916,
+            "split_r": {
+              "oracle": 0.6418654312403621
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 48104,
+            "lp_s": 273.89521532598883,
+            "lp_columns": 4682813
+          },
+          {
+            "lp_r": 0.6418520364474319,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5733695652173916,
+            "split_r": {
+              "oracle": 0.6418654312403621
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 48104,
+            "lp_s": 273.89521532598883,
+            "lp_columns": 4682813
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.678120452626473
+        },
+        "completion": {
+          "t_s": 0.00230770016,
+          "t_nic_s": 0.00227999744,
+          "t_over_nic": 1.0121503294319487,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.5733695652173916,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.141018418946025,
+          "sim_mean": 0.14143100271796644,
+          "lp": 1.0,
+          "ecmp": 0.6355785837651121,
+          "fluid": 0.14285714285714285,
+          "fluid_mean": 0.1428571428571428
+        },
+        "imbalance": {
+          "sim": 1.0714753457208086,
+          "realized": 1.0720806228208053,
+          "lp": 1.0000135853891867,
+          "ecmp": 1.539904281677176
+        },
+        "lp_gap": {
+          "l1": 0.01042873651871072,
+          "peak": 1.072080133709046
+        },
+        "sim": {
+          "events": 984498985,
+          "wall_s": 1321.69,
+          "process_s": 1334.2589046258945,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": true
+      },
+      {
+        "fabric": "rng",
+        "workload": "all_to_all",
+        "mode": "oracle",
+        "variant": "base",
+        "seed": 3,
+        "lb": "oblivious",
+        "paths": 32768,
+        "weights": "oracle",
+        "connections_per_pair": 1,
+        "connections": 143360,
+        "switches": 291,
+        "hosts": 10240,
+        "key": "4825614e502e2f7eadee9308",
+        "phases": [
+          {
+            "lp_r": 0.6419178873011425,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5535714285714293,
+            "split_r": {
+              "oracle": 0.6419174778495693
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 48558,
+            "lp_s": 322.7497161079664,
+            "lp_columns": 4724581
+          },
+          {
+            "lp_r": 0.6419178873011425,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5535714285714293,
+            "split_r": {
+              "oracle": 0.6419174778495693
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 48558,
+            "lp_s": 322.7497161079664,
+            "lp_columns": 4724581
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.6782513580366125
+        },
+        "completion": {
+          "t_s": 0.00230776,
+          "t_nic_s": 0.00227999744,
+          "t_over_nic": 1.0121765750754526,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.5535714285714293,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.14097634807968037,
+          "sim_mean": 0.14143049347327993,
+          "lp": 1.0,
+          "ecmp": 0.6436781609195399,
+          "fluid": 0.14285714285714285,
+          "fluid_mean": 0.1428571428571428
+        },
+        "imbalance": {
+          "sim": 1.049840204225097,
+          "realized": 1.0496077554494432,
+          "lp": 1.0000006617635908,
+          "ecmp": 1.5204649303020072
+        },
+        "lp_gap": {
+          "l1": 0.010473640836928779,
+          "peak": 1.0496005241855713
+        },
+        "sim": {
+          "events": 984530341,
+          "wall_s": 1312.07,
+          "process_s": 1324.3520305000711,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": true
+      },
+      {
+        "fabric": "fat_tree",
+        "workload": "ring",
+        "mode": "oblivious",
+        "variant": "base",
+        "seed": 1,
+        "lb": "oblivious",
+        "paths": 32768,
+        "weights": "even",
+        "connections_per_pair": 1,
+        "connections": 10240,
+        "switches": 402,
+        "hosts": 10240,
+        "key": "6b5c83a2092009ba674200a2",
+        "phases": [
+          {
+            "lp_r": 1.0000016710481754,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.0,
+            "split_r": {
+              "oracle": 1.0000000000000009
+            },
+            "peak_nic_bytes": 24999694.824218754,
+            "pairs": 8455,
+            "lp_s": 117.79673005000222,
+            "lp_columns": 1914081
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 3.5939453125
+        },
+        "completion": {
+          "t_s": 0.00239006648,
+          "t_nic_s": 0.00203194368,
+          "t_over_nic": 1.1762464203732261,
+          "lp_over_nic": 1.0000016710481754,
+          "ecmp_over_nic": 1.0,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0500674712844122,
+          "fluid_over_nic": 1.0500674712844125,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 1.0500674712844122
+        },
+        "slowest": {
+          "sim": 0.8501619921467624,
+          "sim_mean": 0.9239445668253528,
+          "lp": 0.999998328954617,
+          "ecmp": 1.0,
+          "fluid": 0.9523197578693001,
+          "fluid_mean": 0.9732814835777454
+        },
+        "imbalance": {
+          "sim": 1.1687606252931257,
+          "realized": 1.1687072339495033,
+          "lp": 1.1129952828211764,
+          "ecmp": 1.1129829900548882
+        },
+        "lp_gap": {
+          "l1": 0.01057114597821351,
+          "peak": 1.0500640614301668
+        },
+        "sim": {
+          "events": 1457560206,
+          "wall_s": 2079.04,
+          "process_s": 2145.866833092994,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": false
+      },
+      {
+        "fabric": "fat_tree",
+        "workload": "ring",
+        "mode": "oblivious",
+        "variant": "base",
+        "seed": 2,
+        "lb": "oblivious",
+        "paths": 32768,
+        "weights": "even",
+        "connections_per_pair": 1,
+        "connections": 10240,
+        "switches": 402,
+        "hosts": 10240,
+        "key": "f061d9f476f7c27362ab54fe",
+        "phases": [
+          {
+            "lp_r": 0.9999994546972975,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.0,
+            "split_r": {
+              "oracle": 1.0000000000000007
+            },
+            "peak_nic_bytes": 24999694.824218754,
+            "pairs": 8482,
+            "lp_s": 129.5414829599904,
+            "lp_columns": 1914945
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 3.5837890625
+        },
+        "completion": {
+          "t_s": 0.00240007096,
+          "t_nic_s": 0.00203194368,
+          "t_over_nic": 1.1811700214053176,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.0,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.045675778081383,
+          "fluid_over_nic": 1.0456757780813828,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 1.0456757780813826
+        },
+        "slowest": {
+          "sim": 0.8466181683228233,
+          "sim_mean": 0.9250595917465511,
+          "lp": 1.0,
+          "ecmp": 1.0,
+          "fluid": 0.9563193687385692,
+          "fluid_mean": 0.9733055198829635
+        },
+        "imbalance": {
+          "sim": 1.166076242659854,
+          "realized": 1.1671175505535327,
+          "lp": 1.1161353236804694,
+          "ecmp": 1.1161371191890566
+        },
+        "lp_gap": {
+          "l1": 0.010606620965649459,
+          "peak": 1.0456757136822927
+        },
+        "sim": {
+          "events": 1454162928,
+          "wall_s": 2057.88,
+          "process_s": 2119.7461365179624,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": false
+      },
+      {
+        "fabric": "fat_tree",
+        "workload": "ring",
+        "mode": "oblivious",
+        "variant": "base",
+        "seed": 3,
+        "lb": "oblivious",
+        "paths": 32768,
+        "weights": "even",
+        "connections_per_pair": 1,
+        "connections": 10240,
+        "switches": 402,
+        "hosts": 10240,
+        "key": "73b084050cf48e7b9da23f45",
+        "phases": [
+          {
+            "lp_r": 0.9999997441540505,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.0,
+            "split_r": {
+              "oracle": 1.0000000000000009
+            },
+            "peak_nic_bytes": 24999694.824218754,
+            "pairs": 8391,
+            "lp_s": 95.7710324950749,
+            "lp_columns": 1912033
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 3.585546875
+        },
+        "completion": {
+          "t_s": 0.00241161592,
+          "t_nic_s": 0.00203194368,
+          "t_over_nic": 1.1868517536864014,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.0,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.046666871747331,
+          "fluid_over_nic": 1.046666871747331,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 1.046666871747331
+        },
+        "slowest": {
+          "sim": 0.8425652124572142,
+          "sim_mean": 0.9247635542799124,
+          "lp": 1.0,
+          "ecmp": 1.0,
+          "fluid": 0.9554138255379916,
+          "fluid_mean": 0.9739240883100837
+        },
+        "imbalance": {
+          "sim": 1.1665215146306074,
+          "realized": 1.1676510258952717,
+          "lp": 1.1155889663679854,
+          "ecmp": 1.115589933543959
+        },
+        "lp_gap": {
+          "l1": 0.010626814821924666,
+          "peak": 1.0466641635300227
+        },
+        "sim": {
+          "events": 1454779542,
+          "wall_s": 2077.52,
+          "process_s": 2146.1657468690537,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": false
+      },
+      {
+        "fabric": "fat_tree",
+        "workload": "all_to_all",
+        "mode": "oblivious",
+        "variant": "base",
+        "seed": 1,
+        "lb": "oblivious",
+        "paths": 32768,
+        "weights": "even",
+        "connections_per_pair": 1,
+        "connections": 143360,
+        "switches": 402,
+        "hosts": 10240,
+        "key": "26b59701d7da522bb2cec82b",
+        "phases": [
+          {
+            "lp_r": 1.0000000942896696,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.0000000000000029,
+            "split_r": {
+              "oracle": 1.000000000000002
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 23944,
+            "lp_s": 208.9688759839628,
+            "lp_columns": 2409729
+          },
+          {
+            "lp_r": 1.0000000942896696,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.0000000000000029,
+            "split_r": {
+              "oracle": 1.000000000000002
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 23944,
+            "lp_s": 208.9688759839628,
+            "lp_columns": 2409729
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 3.5781808035714286
+        },
+        "completion": {
+          "t_s": 0.0032786784,
+          "t_nic_s": 0.00227999744,
+          "t_over_nic": 1.4380184567224776,
+          "lp_over_nic": 1.0000000942896696,
+          "ecmp_over_nic": 1.0000000000000029,
+          "split_over_nic": 1.0000000000000029,
+          "paths_over_nic": 1.0401406514272766,
+          "fluid_over_nic": 1.0687549853726983,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.07680955869457798,
+          "sim_mean": 0.14167647870867017,
+          "lp": 0.9999999057103393,
+          "ecmp": 0.9999999999999971,
+          "fluid": 0.13262317403519397,
+          "fluid_mean": 0.13821406331215372
+        },
+        "imbalance": {
+          "sim": 1.1603159823757303,
+          "realized": 1.1627591880087171,
+          "lp": 1.1178866477010645,
+          "ecmp": 1.1178864958437986
+        },
+        "lp_gap": {
+          "l1": 0.010060440626844013,
+          "peak": 1.040140553352766
+        },
+        "sim": {
+          "events": 1863844835,
+          "wall_s": 2335.09,
+          "process_s": 2600.7114386219764,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": false
+      },
+      {
+        "fabric": "fat_tree",
+        "workload": "all_to_all",
+        "mode": "oblivious",
+        "variant": "base",
+        "seed": 2,
+        "lb": "oblivious",
+        "paths": 32768,
+        "weights": "even",
+        "connections_per_pair": 1,
+        "connections": 143360,
+        "switches": 402,
+        "hosts": 10240,
+        "key": "cd2606c8df36f51f7a6237ad",
+        "phases": [
+          {
+            "lp_r": 1.0000021478610075,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.000000000000003,
+            "split_r": {
+              "oracle": 1.0000000000000016
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 23962,
+            "lp_s": 310.1599617629545,
+            "lp_columns": 2410305
+          },
+          {
+            "lp_r": 1.0000021478610075,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.000000000000003,
+            "split_r": {
+              "oracle": 1.0000000000000016
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 23962,
+            "lp_s": 310.1599617629545,
+            "lp_columns": 2410305
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 3.5901785714285714
+        },
+        "completion": {
+          "t_s": 0.00329819648,
+          "t_nic_s": 0.00227999744,
+          "t_over_nic": 1.4465790277378556,
+          "lp_over_nic": 1.0000021478610075,
+          "ecmp_over_nic": 1.000000000000003,
+          "split_over_nic": 1.000000000000003,
+          "paths_over_nic": 1.0497481086246938,
+          "fluid_over_nic": 1.07752915766962,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.07600854761616019,
+          "sim_mean": 0.14163174566116435,
+          "lp": 0.9999978521436058,
+          "ecmp": 0.9999999999999969,
+          "fluid": 0.13051395525231027,
+          "fluid_mean": 0.13814734873754847
+        },
+        "imbalance": {
+          "sim": 1.1542133488339184,
+          "realized": 1.1695775992635202,
+          "lp": 1.1141523975238479,
+          "ecmp": 1.1141507087789142
+        },
+        "lp_gap": {
+          "l1": 0.00995611699528596,
+          "peak": 1.049745853916505
+        },
+        "sim": {
+          "events": 1869384072,
+          "wall_s": 2389.91,
+          "process_s": 2615.4799213769147,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": false
+      },
+      {
+        "fabric": "fat_tree",
+        "workload": "all_to_all",
+        "mode": "oblivious",
+        "variant": "base",
+        "seed": 3,
+        "lb": "oblivious",
+        "paths": 32768,
+        "weights": "even",
+        "connections_per_pair": 1,
+        "connections": 143360,
+        "switches": 402,
+        "hosts": 10240,
+        "key": "d16c607fe941d64da32d05be",
+        "phases": [
+          {
+            "lp_r": 1.0000050763819293,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.0000000000000027,
+            "split_r": {
+              "oracle": 1.0000000000000013
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 23944,
+            "lp_s": 323.9659508449258,
+            "lp_columns": 2409729
+          },
+          {
+            "lp_r": 1.0000050763819293,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.0000000000000027,
+            "split_r": {
+              "oracle": 1.0000000000000013
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 23944,
+            "lp_s": 323.9659508449258,
+            "lp_columns": 2409729
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 3.579854910714286
+        },
+        "completion": {
+          "t_s": 0.00332539328,
+          "t_nic_s": 0.00227999744,
+          "t_over_nic": 1.458507462183817,
+          "lp_over_nic": 1.0000050763819293,
+          "ecmp_over_nic": 1.0000000000000027,
+          "split_over_nic": 1.0000000000000027,
+          "paths_over_nic": 1.053807771974233,
+          "fluid_over_nic": 1.079678175547165,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.07511043090559984,
+          "sim_mean": 0.1415942920544277,
+          "lp": 0.9999949236438402,
+          "ecmp": 0.9999999999999973,
+          "fluid": 0.13104661610545115,
+          "fluid_mean": 0.13808643079184282
+        },
+        "imbalance": {
+          "sim": 1.1614603423701018,
+          "realized": 1.1774865722297834,
+          "lp": 1.1173705106160503,
+          "ecmp": 1.1173637199731912
+        },
+        "lp_gap": {
+          "l1": 0.010002476668611456,
+          "peak": 1.0538024224706581
+        },
+        "sim": {
+          "events": 1866844805,
+          "wall_s": 2341.69,
+          "process_s": 2573.6291437810287,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "from_checkpoint": false
+      }
+    ],
+    "summary": [
+      {
+        "design": "base",
+        "fabric": "rng",
+        "workload": "ring",
+        "mode": "oblivious",
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "completion.t_s": {
+          "mean": 0.00360032824,
+          "min": 0.00356860888,
+          "max": 0.0036187729599999998
+        },
+        "completion.t_nic_s": {
+          "mean": 0.00203194368,
+          "min": 0.00203194368,
+          "max": 0.00203194368
+        },
+        "completion.t_over_nic": {
+          "mean": 1.7718641886767257,
+          "min": 1.7562538347519554,
+          "max": 1.7809415662544348
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 1.5960144927536224,
+          "min": 1.5652173913043472,
+          "max": 1.6413043478260867
+        },
+        "completion.split_over_nic": {
+          "mean": 1.5960144927536224,
+          "min": 1.5652173913043472,
+          "max": 1.6413043478260867
+        },
+        "completion.paths_over_nic": {
+          "mean": 1.600380215741801,
+          "min": 1.5713664589445004,
+          "max": 1.6463764611375433
+        },
+        "completion.fluid_over_nic": {
+          "mean": 1.6003802157418008,
+          "min": 1.5713664589445018,
+          "max": 1.6463764611375418
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "completion.fluid_coupled_over_nic": {
+          "mean": 1.6003802157418006,
+          "min": 1.571366458944501,
+          "max": 1.6463764611375418
+        },
+        "slowest.sim": {
+          "mean": 0.5643995335542257,
+          "min": 0.5615007358737422,
+          "max": 0.5693937745287458
+        },
+        "slowest.sim_mean": {
+          "mean": 0.7982820293570191,
+          "min": 0.7976976303943915,
+          "max": 0.7988504967374537
+        },
+        "slowest.lp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.ecmp": {
+          "mean": 0.6268209391886598,
+          "min": 0.6092715231788081,
+          "max": 0.6388888888888892
+        },
+        "slowest.fluid": {
+          "mean": 0.6251121826924168,
+          "min": 0.6073944954904563,
+          "max": 0.6363887903472926
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.7211401219007124,
+          "min": 0.7175231614114627,
+          "max": 0.7231795068633936
+        },
+        "imbalance.sim": {
+          "mean": 1.299815819939868,
+          "min": 1.2974084399207622,
+          "max": 1.302915845077811
+        },
+        "imbalance.realized": {
+          "mean": 1.566841481653625,
+          "min": 1.537823983187446,
+          "max": 1.6123083664093645
+        },
+        "imbalance.lp": {
+          "mean": 1.0000189115541227,
+          "min": 1.000003349473052,
+          "max": 1.0000398085999678
+        },
+        "imbalance.ecmp": {
+          "mean": 1.5625613247906802,
+          "min": 1.5317572483130544,
+          "max": 1.6073787409905893
+        }
+      },
+      {
+        "design": "base",
+        "fabric": "rng",
+        "workload": "ring",
+        "mode": "oracle",
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "completion.t_s": {
+          "mean": 0.002301263306666667,
+          "min": 0.00229069504,
+          "max": 0.0023121435999999998
+        },
+        "completion.t_nic_s": {
+          "mean": 0.00203194368,
+          "min": 0.00203194368,
+          "max": 0.00203194368
+        },
+        "completion.t_over_nic": {
+          "mean": 1.1325428599805811,
+          "min": 1.1273417971899693,
+          "max": 1.137897483457809
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 1.5960144927536224,
+          "min": 1.5652173913043472,
+          "max": 1.6413043478260867
+        },
+        "completion.split_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.paths_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.fluid_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "completion.fluid_coupled_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.sim": {
+          "mean": 0.882981580677531,
+          "min": 0.8788137899393447,
+          "max": 0.8870424235955913
+        },
+        "slowest.sim_mean": {
+          "mean": 0.9797819081516129,
+          "min": 0.9795660557237479,
+          "max": 0.9799674805163615
+        },
+        "slowest.lp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.ecmp": {
+          "mean": 0.6268209391886598,
+          "min": 0.6092715231788081,
+          "max": 0.6388888888888892
+        },
+        "slowest.fluid": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.fluid_mean": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "imbalance.sim": {
+          "mean": 1.0607383900285856,
+          "min": 1.0585039718413416,
+          "max": 1.063328132921471
+        },
+        "imbalance.realized": {
+          "mean": 1.061239040433296,
+          "min": 1.0590038184779393,
+          "max": 1.0641815364542382
+        },
+        "imbalance.lp": {
+          "mean": 1.0000189115541227,
+          "min": 1.000003349473052,
+          "max": 1.0000398085999678
+        },
+        "imbalance.ecmp": {
+          "mean": 1.5625613247906802,
+          "min": 1.5317572483130544,
+          "max": 1.6073787409905893
+        }
+      },
+      {
+        "design": "base",
+        "fabric": "rng",
+        "workload": "all_to_all",
+        "mode": "oblivious",
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "completion.t_s": {
+          "mean": 0.003996409919999999,
+          "min": 0.0039687407999999995,
+          "max": 0.0040267072
+        },
+        "completion.t_nic_s": {
+          "mean": 0.00227999744,
+          "min": 0.00227999744,
+          "max": 0.00227999744
+        },
+        "completion.t_over_nic": {
+          "mean": 1.7528133364921672,
+          "min": 1.74067774391887,
+          "max": 1.7661016321141132
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 1.584497929606626,
+          "min": 1.5535714285714293,
+          "max": 1.6265527950310563
+        },
+        "completion.split_over_nic": {
+          "mean": 1.584497929606626,
+          "min": 1.5535714285714293,
+          "max": 1.6265527950310563
+        },
+        "completion.paths_over_nic": {
+          "mean": 1.5831542289393872,
+          "min": 1.5508470396848166,
+          "max": 1.6235414443395335
+        },
+        "completion.fluid_over_nic": {
+          "mean": 1.6105201829419251,
+          "min": 1.5818095346128604,
+          "max": 1.6491614231477816
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "slowest.sim": {
+          "mean": 0.05720515286172653,
+          "min": 0.0565953345946945,
+          "max": 0.05779042861923449
+        },
+        "slowest.sim_mean": {
+          "mean": 0.13020036501623852,
+          "min": 0.13008536961425643,
+          "max": 0.13032693780039117
+        },
+        "slowest.lp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.ecmp": {
+          "mean": 0.6313512935742793,
+          "min": 0.614797136038186,
+          "max": 0.6436781609195399
+        },
+        "slowest.fluid": {
+          "mean": 0.08246795778051938,
+          "min": 0.07845561553951941,
+          "max": 0.08490432455953253
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.10648504288218896,
+          "min": 0.10623324494291154,
+          "max": 0.10676525142508747
+        },
+        "imbalance.sim": {
+          "mean": 1.2222547326931041,
+          "min": 1.2171544476937457,
+          "max": 1.230259872242378
+        },
+        "imbalance.realized": {
+          "mean": 1.5498739937216655,
+          "min": 1.517847110402474,
+          "max": 1.5901529162878079
+        },
+        "imbalance.lp": {
+          "mean": 1.0000050772721558,
+          "min": 1.0000006617635908,
+          "max": 1.0000135853891867
+        },
+        "imbalance.ecmp": {
+          "mean": 1.5511638125530525,
+          "min": 1.5204649303020072,
+          "max": 1.593122225679974
+        }
+      },
+      {
+        "design": "base",
+        "fabric": "rng",
+        "workload": "all_to_all",
+        "mode": "oracle",
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "completion.t_s": {
+          "mean": 0.0023077383466666664,
+          "min": 0.00230770016,
+          "max": 0.00230776
+        },
+        "completion.t_nic_s": {
+          "mean": 0.00227999744,
+          "min": 0.00227999744,
+          "max": 0.00227999744
+        },
+        "completion.t_over_nic": {
+          "mean": 1.0121670779887657,
+          "min": 1.0121503294319487,
+          "max": 1.0121765750754526
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 1.584497929606626,
+          "min": 1.5535714285714293,
+          "max": 1.6265527950310563
+        },
+        "completion.split_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.paths_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.fluid_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "slowest.sim": {
+          "mean": 0.14100460372308274,
+          "min": 0.14097634807968037,
+          "max": 0.1410190441435428
+        },
+        "slowest.sim_mean": {
+          "mean": 0.14143122276584433,
+          "min": 0.14143049347327993,
+          "max": 0.14143217210628667
+        },
+        "slowest.lp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.ecmp": {
+          "mean": 0.6313512935742793,
+          "min": 0.614797136038186,
+          "max": 0.6436781609195399
+        },
+        "slowest.fluid": {
+          "mean": 0.14285714285714285,
+          "min": 0.14285714285714285,
+          "max": 0.14285714285714285
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.1428571428571428,
+          "min": 0.1428571428571428,
+          "max": 0.1428571428571428
+        },
+        "imbalance.sim": {
+          "mean": 1.0602485861350912,
+          "min": 1.049840204225097,
+          "max": 1.0714753457208086
+        },
+        "imbalance.realized": {
+          "mean": 1.0604252463462285,
+          "min": 1.0496077554494432,
+          "max": 1.0720806228208053
+        },
+        "imbalance.lp": {
+          "mean": 1.0000050772721558,
+          "min": 1.0000006617635908,
+          "max": 1.0000135853891867
+        },
+        "imbalance.ecmp": {
+          "mean": 1.5511638125530525,
+          "min": 1.5204649303020072,
+          "max": 1.593122225679974
+        }
+      },
+      {
+        "design": "base",
+        "fabric": "fat_tree",
+        "workload": "ring",
+        "mode": "oblivious",
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "completion.t_s": {
+          "mean": 0.0024005844533333334,
+          "min": 0.00239006648,
+          "max": 0.00241161592
+        },
+        "completion.t_nic_s": {
+          "mean": 0.00203194368,
+          "min": 0.00203194368,
+          "max": 0.00203194368
+        },
+        "completion.t_over_nic": {
+          "mean": 1.1814227318216484,
+          "min": 1.1762464203732261,
+          "max": 1.1868517536864014
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0000005570160584,
+          "min": 1.0,
+          "max": 1.0000016710481754
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.split_over_nic": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "completion.paths_over_nic": {
+          "mean": 1.0474700403710422,
+          "min": 1.045675778081383,
+          "max": 1.0500674712844122
+        },
+        "completion.fluid_over_nic": {
+          "mean": 1.0474700403710422,
+          "min": 1.0456757780813828,
+          "max": 1.0500674712844125
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "completion.fluid_coupled_over_nic": {
+          "mean": 1.047470040371042,
+          "min": 1.0456757780813826,
+          "max": 1.0500674712844122
+        },
+        "slowest.sim": {
+          "mean": 0.8464484576422665,
+          "min": 0.8425652124572142,
+          "max": 0.8501619921467624
+        },
+        "slowest.sim_mean": {
+          "mean": 0.9245892376172721,
+          "min": 0.9239445668253528,
+          "max": 0.9250595917465511
+        },
+        "slowest.lp": {
+          "mean": 0.9999994429848723,
+          "min": 0.999998328954617,
+          "max": 1.0
+        },
+        "slowest.ecmp": {
+          "mean": 1.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "slowest.fluid": {
+          "mean": 0.9546843173819536,
+          "min": 0.9523197578693001,
+          "max": 0.9563193687385692
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.9735036972569309,
+          "min": 0.9732814835777454,
+          "max": 0.9739240883100837
+        },
+        "imbalance.sim": {
+          "mean": 1.1671194608611957,
+          "min": 1.166076242659854,
+          "max": 1.1687606252931257
+        },
+        "imbalance.realized": {
+          "mean": 1.1678252701327692,
+          "min": 1.1671175505535327,
+          "max": 1.1687072339495033
+        },
+        "imbalance.lp": {
+          "mean": 1.114906524289877,
+          "min": 1.1129952828211764,
+          "max": 1.1161353236804694
+        },
+        "imbalance.ecmp": {
+          "mean": 1.1149033475959678,
+          "min": 1.1129829900548882,
+          "max": 1.1161371191890566
+        }
+      },
+      {
+        "design": "base",
+        "fabric": "fat_tree",
+        "workload": "all_to_all",
+        "mode": "oblivious",
+        "seeds": [
+          1,
+          2,
+          3
+        ],
+        "completion.t_s": {
+          "mean": 0.003300756053333333,
+          "min": 0.0032786784,
+          "max": 0.00332539328
+        },
+        "completion.t_nic_s": {
+          "mean": 0.00227999744,
+          "min": 0.00227999744,
+          "max": 0.00227999744
+        },
+        "completion.t_over_nic": {
+          "mean": 1.4477016488813834,
+          "min": 1.4380184567224776,
+          "max": 1.458507462183817
+        },
+        "completion.lp_over_nic": {
+          "mean": 1.0000024395108689,
+          "min": 1.0000000942896696,
+          "max": 1.0000050763819293
+        },
+        "completion.ecmp_over_nic": {
+          "mean": 1.0000000000000029,
+          "min": 1.0000000000000027,
+          "max": 1.000000000000003
+        },
+        "completion.split_over_nic": {
+          "mean": 1.0000000000000029,
+          "min": 1.0000000000000027,
+          "max": 1.000000000000003
+        },
+        "completion.paths_over_nic": {
+          "mean": 1.0478988440087345,
+          "min": 1.0401406514272766,
+          "max": 1.053807771974233
+        },
+        "completion.fluid_over_nic": {
+          "mean": 1.0753207728631609,
+          "min": 1.0687549853726983,
+          "max": 1.079678175547165
+        },
+        "completion.unfinished": {
+          "mean": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "slowest.sim": {
+          "mean": 0.07597617907211267,
+          "min": 0.07511043090559984,
+          "max": 0.07680955869457798
+        },
+        "slowest.sim_mean": {
+          "mean": 0.14163417214142074,
+          "min": 0.1415942920544277,
+          "max": 0.14167647870867017
+        },
+        "slowest.lp": {
+          "mean": 0.9999975604992617,
+          "min": 0.9999949236438402,
+          "max": 0.9999999057103393
+        },
+        "slowest.ecmp": {
+          "mean": 0.999999999999997,
+          "min": 0.9999999999999969,
+          "max": 0.9999999999999973
+        },
+        "slowest.fluid": {
+          "mean": 0.1313945817976518,
+          "min": 0.13051395525231027,
+          "max": 0.13262317403519397
+        },
+        "slowest.fluid_mean": {
+          "mean": 0.13814928094718168,
+          "min": 0.13808643079184282,
+          "max": 0.13821406331215372
+        },
+        "imbalance.sim": {
+          "mean": 1.1586632245265835,
+          "min": 1.1542133488339184,
+          "max": 1.1614603423701018
+        },
+        "imbalance.realized": {
+          "mean": 1.169941119834007,
+          "min": 1.1627591880087171,
+          "max": 1.1774865722297834
+        },
+        "imbalance.lp": {
+          "mean": 1.1164698519469873,
+          "min": 1.1141523975238479,
+          "max": 1.1178866477010645
+        },
+        "imbalance.ecmp": {
+          "mean": 1.1164669748653013,
+          "min": 1.1141507087789142,
+          "max": 1.1178864958437986
+        }
+      }
+    ]
+  }
+}
