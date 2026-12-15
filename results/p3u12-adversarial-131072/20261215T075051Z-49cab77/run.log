@@ -1,0 +1,80 @@
+2026-12-15 16:50:51,416 INFO experiment p3u12-adversarial-131072 kind adversarial_audit seeds [1, 2, 3]
+2026-12-15 16:50:51,416 INFO git commit 49cab77fb09714750258c2e8a0441d59927de856
+2026-12-15 16:50:52,321 INFO design {'n': 4176, 'd': 96, 'c_lo': 31, 'c_hi': 32, 'count_hi': 1616, 'p': 96, 'h': 4, 'endpoints': 131072, 'ports': 128, 'placement': 'rail', 'source_run': '20261215T050459Z-b7ae8d7', 'routing_sha': {'1': 'fadb19c16bee', '2': '269c8fe68d17', '3': '922306f85367'}}; 9 matrices, 3 workers, tolerance 0.0001, process budget 3595 s
+2026-12-15 16:53:04,347 INFO seed 1 draw 0: 8bd96b5755ae r_count 0.98084, arc floor 393216 of 400896, hop bound 0.98084, 0 adjacent, 4176 without common neighbour
+2026-12-15 16:53:04,347 INFO seed 1 draw 1: f30869114457 r_count 0.98084, arc floor 393216 of 400896, hop bound 0.98084, 0 adjacent, 4176 without common neighbour
+2026-12-15 16:53:04,347 INFO seed 1 draw 2: 85772cfc1f0f r_count 0.98084, arc floor 393216 of 400896, hop bound 0.98084, 0 adjacent, 4176 without common neighbour
+2026-12-15 16:53:04,347 INFO seed 1: hop-count adversary bound 0.98084 (132 s)
+2026-12-15 16:53:04,347 INFO seed 2 draw 0: eede8cc8b51d r_count 0.98084, arc floor 393216 of 400896, hop bound 0.98084, 0 adjacent, 4176 without common neighbour
+2026-12-15 16:53:04,347 INFO seed 2 draw 1: db07321c7a8e r_count 0.98084, arc floor 393216 of 400896, hop bound 0.98084, 0 adjacent, 4176 without common neighbour
+2026-12-15 16:53:04,347 INFO seed 2 draw 2: bf1174162427 r_count 0.98084, arc floor 393216 of 400896, hop bound 0.98084, 0 adjacent, 4176 without common neighbour
+2026-12-15 16:53:04,347 INFO seed 2: hop-count adversary bound 0.98084 (131 s)
+2026-12-15 16:53:04,347 INFO seed 3 draw 0: 529c57338077 r_count 0.98084, arc floor 393216 of 400896, hop bound 0.98084, 0 adjacent, 4176 without common neighbour
+2026-12-15 16:53:04,347 INFO seed 3 draw 1: 6947461a3d86 r_count 0.98084, arc floor 393216 of 400896, hop bound 0.98084, 0 adjacent, 4176 without common neighbour
+2026-12-15 16:53:04,347 INFO seed 3 draw 2: e922ce847bf2 r_count 0.98084, arc floor 393216 of 400896, hop bound 0.98084, 0 adjacent, 4176 without common neighbour
+2026-12-15 16:53:04,347 INFO seed 3: hop-count adversary bound 0.98084 (132 s)
+2026-12-15 16:53:04,348 INFO start LP seed 1 draw 0 (MemAvailable 36.6 GB)
+2026-12-15 16:53:04,348 INFO start LP seed 2 draw 0 (MemAvailable 36.6 GB)
+2026-12-15 16:53:04,348 INFO start LP seed 3 draw 0 (MemAvailable 36.6 GB)
+2026-12-15 16:57:10,688 INFO [246 s] LP seed 3 draw 0: Unknown r_feasible 0.98272 r_split 0.98284 r_dual 0.98267 ECMP 3.17904 (solve 103 s, wall 246 s)
+2026-12-15 16:57:14,756 INFO [250 s] LP seed 2 draw 0: Optimal r_feasible 0.98274 r_split 0.98296 r_dual 0.98266 ECMP 3.02908 (solve 116 s, wall 250 s)
+2026-12-15 16:57:53,371 INFO [289 s] LP seed 1 draw 0: Optimal r_feasible 0.98265 r_split 0.98266 r_dual 0.98264 ECMP 3.11220 (solve 160 s, wall 289 s)
+2026-12-15 16:58:20,418 INFO certificate seed 3 draw 0: r >= 0.98260 (11827112840/12036595459); dual adversary r >= 0.98260, 4173 pairs shared
+2026-12-15 16:58:20,419 INFO start LP seed 1 draw 1 (MemAvailable 35.7 GB)
+2026-12-15 16:58:24,362 INFO certificate seed 2 draw 0: r >= 0.98255 (11643820289/11850567096); dual adversary r >= 0.98255, 4176 pairs shared
+2026-12-15 16:58:24,362 INFO start LP seed 2 draw 1 (MemAvailable 36.1 GB)
+2026-12-15 16:59:00,686 INFO certificate seed 1 draw 0: r >= 0.98257 (10949113596/11143312153); dual adversary r >= 0.98257, 4174 pairs shared
+2026-12-15 16:59:00,686 INFO start LP seed 3 draw 1 (MemAvailable 36.0 GB)
+2026-12-15 17:02:41,551 INFO [577 s] LP seed 1 draw 1: Optimal r_feasible 0.98302 r_split 0.98331 r_dual 0.98279 ECMP 3.00434 (solve 121 s, wall 261 s)
+2026-12-15 17:02:52,191 INFO [588 s] LP seed 2 draw 1: Unknown r_feasible 0.98267 r_split 0.98279 r_dual 0.98261 ECMP 3.41081 (solve 136 s, wall 268 s)
+2026-12-15 17:02:56,281 INFO [592 s] LP seed 3 draw 1: Optimal r_feasible 0.98284 r_split 0.98319 r_dual 0.98277 ECMP 3.34635 (solve 103 s, wall 236 s)
+2026-12-15 17:03:51,352 INFO certificate seed 1 draw 1: r >= 0.98270 (12099941114/12313008111); dual adversary r >= 0.98270, 4176 pairs shared
+2026-12-15 17:03:51,352 INFO start LP seed 1 draw 2 (MemAvailable 33.7 GB)
+2026-12-15 17:04:02,801 INFO certificate seed 2 draw 1: r >= 0.98253 (10462761783/10648766195); dual adversary r >= 0.98253, 4171 pairs shared
+2026-12-15 17:04:02,802 INFO start LP seed 2 draw 2 (MemAvailable 34.9 GB)
+2026-12-15 17:04:06,711 INFO certificate seed 3 draw 1: r >= 0.98268 (12324727716/12541901085); dual adversary r >= 0.98268, 4172 pairs shared
+2026-12-15 17:04:06,711 INFO start LP seed 3 draw 2 (MemAvailable 35.0 GB)
+2026-12-15 17:07:58,889 INFO [895 s] LP seed 3 draw 2: Optimal r_feasible 0.98309 r_split 0.98328 r_dual 0.98266 ECMP 3.20920 (solve 89 s, wall 232 s)
+2026-12-15 17:07:59,920 INFO [896 s] LP seed 2 draw 2: Optimal r_feasible 0.98260 r_split 0.98266 r_dual 0.98258 ECMP 3.43967 (solve 98 s, wall 237 s)
+2026-12-15 17:08:10,415 INFO [906 s] LP seed 1 draw 2: Optimal r_feasible 0.98287 r_split 0.98305 r_dual 0.98264 ECMP 3.09158 (solve 133 s, wall 259 s)
+2026-12-15 17:09:10,214 INFO certificate seed 3 draw 2: r >= 0.98258 (12041668222/12255153761); dual adversary r >= 0.98258, 4176 pairs shared
+2026-12-15 17:09:11,768 INFO certificate seed 2 draw 2: r >= 0.98248 (11937456254/12150356477); dual adversary r >= 0.98248, 4173 pairs shared
+2026-12-15 17:09:19,339 INFO certificate seed 1 draw 2: r >= 0.98254 (11232610733/11432173015); dual adversary r >= 0.98254, 4173 pairs shared
+2026-12-15 17:09:19,340 INFO start LP seed 3 search 0 (MemAvailable 34.8 GB)
+2026-12-15 17:10:26,167 INFO seed 2 search 0: mixture of 3 LPs gives r >= 0.89937, new
+2026-12-15 17:10:26,167 INFO start LP seed 2 search 0 (MemAvailable 32.7 GB)
+2026-12-15 17:10:26,481 INFO seed 1 search 0: mixture of 3 LPs gives r >= 0.89922, new
+2026-12-15 17:10:26,482 INFO start LP seed 1 search 0 (MemAvailable 33.5 GB)
+2026-12-15 17:13:32,429 INFO [1228 s] LP seed 3 search 0: Unknown r_feasible 0.98282 r_split 0.98294 r_dual 0.98278 ECMP 3.34635 (solve 109 s, wall 253 s)
+2026-12-15 17:14:51,257 INFO [1307 s] LP seed 1 search 0: Optimal r_feasible 0.98442 r_split 0.98449 r_dual 0.98439 ECMP 3.36502 (solve 123 s, wall 265 s)
+2026-12-15 17:14:54,202 INFO certificate seed 3 search 0: r >= 0.98270 (12332141717/12549200973); dual adversary r >= 0.98270, 4176 pairs shared
+2026-12-15 17:15:37,750 INFO [1353 s] LP seed 2 search 0: Optimal r_feasible 0.98439 r_split 0.98448 r_dual 0.98430 ECMP 3.36198 (solve 180 s, wall 312 s)
+2026-12-15 17:15:59,025 INFO seed 3 search 1: mixture of 4 LPs gives r >= 0.90393, new
+2026-12-15 17:15:59,025 INFO start LP seed 3 search 1 (MemAvailable 32.1 GB)
+2026-12-15 17:16:01,288 INFO certificate seed 1 search 0: r >= 0.98425 (12008683763/12200795735); dual adversary r >= 0.98425, 4176 pairs shared
+2026-12-15 17:16:44,452 INFO certificate seed 2 search 0: r >= 0.98420 (10049989823/10211363225); dual adversary r >= 0.98420, 4176 pairs shared
+2026-12-15 17:17:03,333 INFO seed 1 search 1: mixture of 4 LPs gives r >= 0.92075, repeat
+2026-12-15 17:17:46,258 INFO seed 2 search 1: mixture of 4 LPs gives r >= 0.92084, new
+2026-12-15 17:17:46,259 INFO start LP seed 2 search 1 (MemAvailable 31.0 GB)
+2026-12-15 17:20:18,928 INFO [1635 s] LP seed 3 search 1: Unknown r_feasible 0.98571 r_split 0.98580 r_dual 0.98551 ECMP 3.26324 (solve 132 s, wall 260 s)
+2026-12-15 17:21:29,018 INFO certificate seed 3 search 1: r >= 0.98536 (11938228241/12115619310); dual adversary r >= 0.98536, 4176 pairs shared
+2026-12-15 17:22:29,505 INFO [1765 s] LP seed 2 search 1: Optimal r_feasible 0.98437 r_split 0.98453 r_dual 0.98431 ECMP 3.36198 (solve 155 s, wall 283 s)
+2026-12-15 17:22:32,826 INFO seed 3 search 2: mixture of 5 LPs gives r >= 0.92043, repeat
+2026-12-15 17:23:33,715 INFO certificate seed 2 search 1: r >= 0.98420 (10000107842/10160620368); dual adversary r >= 0.98420, 4176 pairs shared
+2026-12-15 17:24:32,128 INFO seed 2 search 2: mixture of 5 LPs gives r >= 0.93356, repeat
+2026-12-15 17:24:32,129 INFO seed 1 draw 0: pass
+2026-12-15 17:24:32,129 INFO seed 2 draw 0: pass
+2026-12-15 17:24:32,129 INFO seed 3 draw 0: unresolved
+2026-12-15 17:24:32,129 INFO seed 1 draw 1: pass
+2026-12-15 17:24:32,129 INFO seed 2 draw 1: unresolved
+2026-12-15 17:24:32,129 INFO seed 3 draw 1: pass
+2026-12-15 17:24:32,129 INFO seed 1 draw 2: pass
+2026-12-15 17:24:32,129 INFO seed 2 draw 2: pass
+2026-12-15 17:24:32,129 INFO seed 3 draw 2: pass
+2026-12-15 17:24:32,129 INFO seed 1 search 0 (mixture): pass
+2026-12-15 17:24:32,129 INFO seed 2 search 0 (mixture): pass
+2026-12-15 17:24:32,129 INFO seed 2 search 1 (mixture): pass
+2026-12-15 17:24:32,129 INFO seed 3 search 0 (best_response): unresolved
+2026-12-15 17:24:32,129 INFO seed 3 search 1 (mixture): unresolved
+2026-12-15 17:24:32,130 INFO verdict unresolved over 9 matrices {'pass': 7, 'unresolved': 2}; secondary {'search_lps': 5, 'search_classes': {'pass': 3, 'unresolved': 2}, 'search_r_feasible': {'mean': 0.9843967146758451, 'min': 0.9843723039122304, 'max': 0.9844235371346511, 'count': 3}, 'search_r_split': {'mean': 0.9845004857678784, 'min': 0.9844773955381834, 'max': 0.9845312821955068, 'count': 3}, 'search_r_lb': {'mean': 0.9841430274200503, 'min': 0.9827033405180927, 'max': 0.9853584811092914, 'count': 5}, 'certified_counterexamples': 0, 'above_line_rate': 0, 'max_certified_r_lb': {'num': 11938228241, 'den': 12115619310, 'value': 0.9853584811092914}}; early stop: none
+2026-12-15 17:24:32,130 INFO done in 2019.8 s
