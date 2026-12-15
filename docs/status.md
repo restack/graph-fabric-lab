@@ -6,6 +6,7 @@
 | 1. Reproduction | done 2026-12-08, 107/113 mixed software, structural and numerical checks passed; operator approved Phase 2 | `phase1/README.md` |
 | 2. Failures and expansion | done 2026-12-08, 133/149 gates PASS overall; operator approved Phase 3 | `phase2/README.md` |
 | 3. AI fabric | done 2026-12-08 for the chosen scope (1:1 cost, collectives, transport); H4 deadlock and RQ5 slicing deferred; waiting for operator | `phase3/README.md` |
+| 3. Follow-up · P3-U11 | running · paired single-plane packet tests at the two resized crossovers | `phase3/notes/u11.md` |
 
 ## Publishing
 

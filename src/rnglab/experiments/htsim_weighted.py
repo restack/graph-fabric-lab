@@ -7,6 +7,10 @@ random d-regular graph with d = ports - the larger NIC count), routed by Spraypo
 the run seed); the graph of seed s is P3-U1's graph seed s. The tree is aifabric.rail_fat_tree(gpus,
 ports) with shortest.build. Hosts are GPU NICs.
 
+For placement per_rail, gpus is the eight-rail total and tors the count on one
+rail. Simulate one isolated plane of each fabric with the full job's bytes on
+that rail. Its completion time does not estimate the slowest of eight planes.
+
 `workloads` are P3-U4's (htsim_transport._workload) except the permutation: switches of equal NIC
 count are deranged as in P3-U1 (nonblocking_search.switch_permutation at traffic seed (seed, 1), its
 matrix 0), and NIC j of a switch sends to NIC j of its partner, rotated by one when the two share a
@@ -60,6 +64,7 @@ from rnglab import htsim_export as hx
 from rnglab.experiments import htsim_transport as ht
 from rnglab.experiments import nonblocking_search as ns
 from rnglab.experiments.htsim_validation import _illegal, _multipath
+from rnglab.experiments.tier_crossover import RAILS
 from rnglab.spraypoint import SpraypointConfig, build
 from rnglab.traffic import GpuTraffic, Traffic
 
@@ -166,6 +171,12 @@ def _spec(config: dict, workload: str, scale: float) -> dict:
     spec = dict(config["workloads"][workload])
     if scale != 1.0:
         spec["size"] = spec["size"] * scale
+    design = config["design"]
+    if design["placement"] == "per_rail" and spec["kind"] == "ring":
+        # ring_allreduce assigns 2(G-1)/G * size / R to each network edge.
+        # Its single-plane call has G/R ranks and one channel instead.
+        g = design["gpus"]
+        spec["size"] *= (g - 1) / (RAILS * (g - RAILS))
     return spec
 
 
@@ -176,14 +187,25 @@ def _weightings(config: dict) -> set:
 @cache
 def _fabric(design_json: str, fabric: str, seed: int):
     design = json.loads(design_json)
+    plane = design["placement"] == "per_rail"
+    gpus = design["gpus"]
+    if plane:
+        gpus, remainder = divmod(gpus, RAILS)
+        if remainder or gpus < 2:
+            raise ValueError("per_rail needs whole servers and at least two endpoints per plane")
     if fabric == "fat_tree":
-        topo, att = aifabric.rail_fat_tree(design["gpus"], design["ports"])
+        topo, att = aifabric.rail_fat_tree(gpus, design["ports"], gpus_per_server=1 if plane else RAILS)
         return topo, att, shortest.build(topo)
-    case = ns.Case("p3u5", design["placement"], design["gpus"], design["ports"], (design["h"],), {})
+    case = ns.Case("p3u5", "figure14" if plane else design["placement"], gpus, design["ports"], (design["h"],), {})
     cand = ns.candidate(case, design["tors"])
     if isinstance(cand, str):
         raise ValueError(f"no RNG with {design['tors']} ToRs: {cand}")
-    att = ns.attachment_for(case, cand)
+    if plane:
+        att = attachment.Attachment(gpus=gpus, server=np.arange(gpus), rail=np.zeros(gpus, dtype=np.int32),
+                                    switch=np.repeat(np.arange(cand.n), cand.capacity().astype(int)),
+                                    nic_capacity=1.0, meta={"placement": "per_rail"})
+    else:
+        att = ns.attachment_for(case, cand)
     topo = attachment.attach(aifabric.regular(cand.n, cand.d, seed), att)
     return topo, att, build(topo, SpraypointConfig(p=design["p"], h=design["h"], seed=seed))
 
