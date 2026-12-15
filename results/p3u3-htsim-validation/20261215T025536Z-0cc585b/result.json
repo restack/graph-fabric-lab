@@ -1,0 +1,4660 @@
+{
+  "experiment": "p3u3-htsim-validation",
+  "kind": "htsim_validation",
+  "run": "20261215T025536Z-0cc585b",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "git": {
+    "commit": "0cc585b1853a006d9d632079f374b7d2097761eb",
+    "dirty": true
+  },
+  "started_utc": "2026-12-15T02:55:36+00:00",
+  "elapsed_s": 63.283,
+  "environment": {
+    "python": "3.13.9",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "networkx": "3.7"
+  },
+  "config": {
+    "experiment": "p3u3-htsim-validation",
+    "kind": "htsim_validation",
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "workers": 8,
+    "sim": {
+      "end_us": 2000,
+      "window_us": [
+        1000,
+        2000
+      ]
+    },
+    "followup": {
+      "sim": {
+        "end_us": 8000,
+        "window_us": [
+          1000,
+          8000
+        ]
+      },
+      "holdout_seeds": [
+        4,
+        5,
+        6
+      ],
+      "modes": {
+        "fat_tree": "oblivious-32768",
+        "rng": "single-1"
+      }
+    },
+    "fabrics": {
+      "rng": {
+        "rng": {
+          "n": 32,
+          "d": 8,
+          "p": 4,
+          "h": 2
+        },
+        "hosts_per_switch": 8
+      },
+      "fat_tree": {
+        "fat_tree": {
+          "ports": 8,
+          "oversub": 3,
+          "pods": 4
+        },
+        "hosts_per_switch": 4
+      }
+    },
+    "modes": {
+      "single-1": {
+        "lb": "single",
+        "connections": 1
+      },
+      "single-4": {
+        "lb": "single",
+        "connections": 4
+      },
+      "single-16": {
+        "lb": "single",
+        "connections": 16
+      },
+      "flowlet": {
+        "lb": "flowlet",
+        "connections": 1
+      },
+      "oblivious-32768": {
+        "lb": "oblivious",
+        "paths": 32768
+      },
+      "oblivious-256": {
+        "lb": "oblivious",
+        "paths": 256
+      },
+      "reps-256": {
+        "lb": "reps",
+        "paths": 256
+      }
+    },
+    "speed": {
+      "sizes": [
+        32,
+        64,
+        128,
+        256
+      ],
+      "d": 8,
+      "p": 4,
+      "h": 2,
+      "seed": 1,
+      "hosts_per_switch": 8,
+      "end_us": 1000,
+      "modes": {
+        "single-1": {
+          "lb": "single"
+        },
+        "oblivious-256": {
+          "lb": "oblivious",
+          "paths": 256
+        }
+      }
+    }
+  },
+  "result": {
+    "htsim_commit": "65ea315b25725df9791a5b93b61cbd6938cba0a8",
+    "records": [
+      {
+        "fabric": "fat_tree",
+        "seed": 1,
+        "mode": "single-1",
+        "lb": "single",
+        "paths": null,
+        "connections": 1,
+        "switches": 44,
+        "hosts": 96,
+        "flows": 96,
+        "static": {
+          "lp_r": 3.0000000004089165,
+          "lp_status": "Optimal",
+          "ecmp_r": 3.0,
+          "maxmin_even": {
+            "min": 0.3333333333333333,
+            "p10": 0.3333333333333333,
+            "median": 0.3888888888888889,
+            "mean": 0.48148148148148157,
+            "max": 1.0,
+            "jain": 0.8047619047619049
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "peak_load": 5.0,
+          "even_peak_load": 3.0,
+          "load_l1_gap": 0.5482954545454546,
+          "source_links_per_flow": 1.0
+        },
+        "hot_links": [
+          {
+            "link": 192,
+            "load": 5.0,
+            "flows": 5,
+            "ratio": 0.9814016000000001,
+            "per_demand_rate": 0.19628032,
+            "utilization": 1.00013568,
+            "min_peak_other_utilization": 0.80494592
+          },
+          {
+            "link": 208,
+            "load": 5.0,
+            "flows": 5,
+            "ratio": 0.9774694400000001,
+            "per_demand_rate": 0.19549388800000003,
+            "utilization": 1.00013056,
+            "min_peak_other_utilization": 0.92074496
+          },
+          {
+            "link": 213,
+            "load": 5.0,
+            "flows": 5,
+            "ratio": 0.9764864,
+            "per_demand_rate": 0.19529728,
+            "utilization": 1.00000768,
+            "min_peak_other_utilization": 0.92539904
+          },
+          {
+            "link": 231,
+            "load": 5.0,
+            "flows": 5,
+            "ratio": 0.98074624,
+            "per_demand_rate": 0.196149248,
+            "utilization": 0.9998848,
+            "min_peak_other_utilization": 0.4838656
+          },
+          {
+            "link": 235,
+            "load": 5.0,
+            "flows": 5,
+            "ratio": 0.99909632,
+            "per_demand_rate": 0.199819264,
+            "utilization": 1.00012544,
+            "min_peak_other_utilization": 0.5834752
+          }
+        ],
+        "most_loaded": {
+          "link": 213,
+          "load": 5.0,
+          "flows": 5,
+          "ratio": 0.9764864,
+          "per_demand_rate": 0.19529728,
+          "utilization": 1.00000768,
+          "min_peak_other_utilization": 0.92539904
+        },
+        "rates": {
+          "sim": {
+            "min": 0.01736704,
+            "p10": 0.05455872,
+            "median": 0.31834112000000003,
+            "mean": 0.3941819733333334,
+            "max": 0.99811328,
+            "jain": 0.6389369226439354
+          },
+          "maxmin_traced": {
+            "min": 0.2,
+            "p10": 0.2,
+            "median": 0.25,
+            "mean": 0.371875,
+            "max": 1.0,
+            "jain": 0.7087009549512147
+          }
+        },
+        "sim": {
+          "events": 6588721,
+          "wall_s": 0.754987,
+          "process_s": 0.760110437986441,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "fat_tree",
+        "seed": 1,
+        "mode": "single-4",
+        "lb": "single",
+        "paths": null,
+        "connections": 4,
+        "switches": 44,
+        "hosts": 96,
+        "flows": 384,
+        "static": {
+          "lp_r": 3.0000000004089165,
+          "lp_status": "Optimal",
+          "ecmp_r": 3.0,
+          "maxmin_even": {
+            "min": 0.3333333333333333,
+            "p10": 0.3333333333333333,
+            "median": 0.3888888888888889,
+            "mean": 0.48148148148148157,
+            "max": 1.0,
+            "jain": 0.8047619047619049
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "peak_load": 4.75,
+          "even_peak_load": 3.0,
+          "load_l1_gap": 0.2727272727272727,
+          "source_links_per_flow": 1.0
+        },
+        "hot_links": [
+          {
+            "link": 220,
+            "load": 4.75,
+            "flows": 19,
+            "ratio": 0.98238464,
+            "per_demand_rate": 0.20681781894736842,
+            "utilization": 0.99977728,
+            "min_peak_other_utilization": 0.998528
+          }
+        ],
+        "most_loaded": {
+          "link": 220,
+          "load": 4.75,
+          "flows": 19,
+          "ratio": 0.98238464,
+          "per_demand_rate": 0.20681781894736842,
+          "utilization": 0.99977728,
+          "min_peak_other_utilization": 0.998528
+        },
+        "rates": {
+          "sim": {
+            "min": 0.13828096,
+            "p10": 0.2433024,
+            "median": 0.40189951999999995,
+            "mean": 0.4889565866666666,
+            "max": 0.99352576,
+            "jain": 0.7871324036090406
+          },
+          "maxmin_traced": {
+            "min": 0.2761904761904762,
+            "p10": 0.28844079896711483,
+            "median": 0.3616052733815892,
+            "mean": 0.4598119784858115,
+            "max": 1.0,
+            "jain": 0.8056766548650486
+          }
+        },
+        "sim": {
+          "events": 8805642,
+          "wall_s": 1.11151,
+          "process_s": 1.1216833260841668,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "fat_tree",
+        "seed": 1,
+        "mode": "single-16",
+        "lb": "single",
+        "paths": null,
+        "connections": 16,
+        "switches": 44,
+        "hosts": 96,
+        "flows": 1536,
+        "static": {
+          "lp_r": 3.0000000004089165,
+          "lp_status": "Optimal",
+          "ecmp_r": 3.0,
+          "maxmin_even": {
+            "min": 0.3333333333333333,
+            "p10": 0.3333333333333333,
+            "median": 0.3888888888888889,
+            "mean": 0.48148148148148157,
+            "max": 1.0,
+            "jain": 0.8047619047619049
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "peak_load": 3.4375,
+          "even_peak_load": 3.0,
+          "load_l1_gap": 0.14595170454545456,
+          "source_links_per_flow": 1.0
+        },
+        "hot_links": [
+          {
+            "link": 235,
+            "load": 3.4375,
+            "flows": 55,
+            "ratio": 0.9745203199999999,
+            "per_demand_rate": 0.2834968203636363,
+            "utilization": 1.00000256,
+            "min_peak_other_utilization": 0.99897344
+          },
+          {
+            "link": 236,
+            "load": 3.4375,
+            "flows": 55,
+            "ratio": 0.9820569600000001,
+            "per_demand_rate": 0.28568929745454547,
+            "utilization": 0.99980288,
+            "min_peak_other_utilization": 0.99401216
+          }
+        ],
+        "most_loaded": {
+          "link": 235,
+          "load": 3.4375,
+          "flows": 55,
+          "ratio": 0.9745203199999999,
+          "per_demand_rate": 0.2834968203636363,
+          "utilization": 1.00000256,
+          "min_peak_other_utilization": 0.99897344
+        },
+        "rates": {
+          "sim": {
+            "min": 0.22577152,
+            "p10": 0.26165247999999997,
+            "median": 0.42958848000000005,
+            "mean": 0.49112063999999994,
+            "max": 0.99155968,
+            "jain": 0.8043947161719538
+          },
+          "maxmin_traced": {
+            "min": 0.31242879691222114,
+            "p10": 0.32390782878798285,
+            "median": 0.37627400457893057,
+            "mean": 0.4848960306668509,
+            "max": 1.0000000000000004,
+            "jain": 0.8058415477429884
+          }
+        },
+        "sim": {
+          "events": 9412678,
+          "wall_s": 1.40239,
+          "process_s": 1.430098338983953,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "fat_tree",
+        "seed": 1,
+        "mode": "flowlet",
+        "lb": "flowlet",
+        "paths": null,
+        "connections": 1,
+        "switches": 44,
+        "hosts": 96,
+        "flows": 96,
+        "static": {
+          "lp_r": 3.0000000004089165,
+          "lp_status": "Optimal",
+          "ecmp_r": 3.0,
+          "maxmin_even": {
+            "min": 0.3333333333333333,
+            "p10": 0.3333333333333333,
+            "median": 0.3888888888888889,
+            "mean": 0.48148148148148157,
+            "max": 1.0,
+            "jain": 0.8047619047619049
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 51,
+          "peak_load": 4.174070908340936,
+          "even_peak_load": 3.0,
+          "load_l1_gap": 0.3776954438576683,
+          "source_links_per_flow": 2.0625
+        },
+        "hot_links": [
+          {
+            "link": 214,
+            "load": 4.174070908340936,
+            "flows": 10,
+            "ratio": 1.0646985969045875,
+            "per_demand_rate": 0.2550743914716514,
+            "utilization": 0.98369024,
+            "min_peak_other_utilization": 0.9924864
+          }
+        ],
+        "most_loaded": {
+          "link": 214,
+          "load": 4.174070908340936,
+          "flows": 10,
+          "ratio": 1.0646985969045875,
+          "per_demand_rate": 0.2550743914716514,
+          "utilization": 0.98369024,
+          "min_peak_other_utilization": 0.9924864
+        },
+        "rates": {
+          "sim": {
+            "min": 0.04816896,
+            "p10": 0.14204928,
+            "median": 0.44056576000000003,
+            "mean": 0.41270954666666665,
+            "max": 0.9928704,
+            "jain": 0.790631509972495
+          },
+          "maxmin_traced": {
+            "min": 0.23957427220551675,
+            "p10": 0.24515861950368487,
+            "median": 0.32834373576605524,
+            "mean": 0.3952752322838518,
+            "max": 1.0000000000000002,
+            "jain": 0.8548637131962268
+          }
+        },
+        "sim": {
+          "events": 7343433,
+          "wall_s": 0.829235,
+          "process_s": 0.8346787020564079,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "fat_tree",
+        "seed": 1,
+        "mode": "oblivious-32768",
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 1,
+        "switches": 44,
+        "hosts": 96,
+        "flows": 96,
+        "static": {
+          "lp_r": 3.0000000004089165,
+          "lp_status": "Optimal",
+          "ecmp_r": 3.0,
+          "maxmin_even": {
+            "min": 0.3333333333333333,
+            "p10": 0.3333333333333333,
+            "median": 0.3888888888888889,
+            "mean": 0.48148148148148157,
+            "max": 1.0,
+            "jain": 0.8047619047619049
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 96,
+          "peak_load": 3.0389471712421354,
+          "even_peak_load": 3.0,
+          "load_l1_gap": 0.010405690602590369,
+          "source_links_per_flow": 4.0
+        },
+        "hot_links": [
+          {
+            "link": 226,
+            "load": 3.0389471712421354,
+            "flows": 24,
+            "ratio": 0.9829959543273128,
+            "per_demand_rate": 0.32346595677262935,
+            "utilization": 0.988544,
+            "min_peak_other_utilization": 0.99429888
+          }
+        ],
+        "most_loaded": {
+          "link": 226,
+          "load": 3.0389471712421354,
+          "flows": 24,
+          "ratio": 0.9829959543273128,
+          "per_demand_rate": 0.32346595677262935,
+          "utilization": 0.988544,
+          "min_peak_other_utilization": 0.99429888
+        },
+        "rates": {
+          "sim": {
+            "min": 0.1835008,
+            "p10": 0.25165824000000003,
+            "median": 0.42811392000000004,
+            "mean": 0.4800682666666667,
+            "max": 0.9699328,
+            "jain": 0.8066983137441677
+          },
+          "maxmin_traced": {
+            "min": 0.3290613306684306,
+            "p10": 0.3290613306684306,
+            "median": 0.3845400119400011,
+            "mean": 0.4775328852678091,
+            "max": 0.9958239513837972,
+            "jain": 0.8047485867630418
+          }
+        },
+        "sim": {
+          "events": 7757206,
+          "wall_s": 0.978682,
+          "process_s": 0.9861786550609395,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "fat_tree",
+        "seed": 1,
+        "mode": "oblivious-256",
+        "lb": "oblivious",
+        "paths": 256,
+        "connections": 1,
+        "switches": 44,
+        "hosts": 96,
+        "flows": 96,
+        "static": {
+          "lp_r": 3.0000000004089165,
+          "lp_status": "Optimal",
+          "ecmp_r": 3.0,
+          "maxmin_even": {
+            "min": 0.3333333333333333,
+            "p10": 0.3333333333333333,
+            "median": 0.3888888888888889,
+            "mean": 0.48148148148148157,
+            "max": 1.0,
+            "jain": 0.8047619047619049
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 96,
+          "peak_load": 3.113815242972692,
+          "even_peak_load": 3.0,
+          "load_l1_gap": 0.03617835573183626,
+          "source_links_per_flow": 4.0
+        },
+        "hot_links": [
+          {
+            "link": 239,
+            "load": 3.113815242972692,
+            "flows": 24,
+            "ratio": 0.9816517954670355,
+            "per_demand_rate": 0.3152569175972926,
+            "utilization": 0.9989888,
+            "min_peak_other_utilization": 0.99980288
+          }
+        ],
+        "most_loaded": {
+          "link": 239,
+          "load": 3.113815242972692,
+          "flows": 24,
+          "ratio": 0.9816517954670355,
+          "per_demand_rate": 0.3152569175972926,
+          "utilization": 0.9989888,
+          "min_peak_other_utilization": 0.99980288
+        },
+        "rates": {
+          "sim": {
+            "min": 0.10125312,
+            "p10": 0.22773759999999998,
+            "median": 0.44122112,
+            "mean": 0.47670954666666665,
+            "max": 0.9715712,
+            "jain": 0.8061821200033177
+          },
+          "maxmin_traced": {
+            "min": 0.3211494330811104,
+            "p10": 0.3211494330811104,
+            "median": 0.3568295414691436,
+            "mean": 0.4549062662460773,
+            "max": 0.9767207176078844,
+            "jain": 0.80175269423644
+          }
+        },
+        "sim": {
+          "events": 7720816,
+          "wall_s": 0.968896,
+          "process_s": 0.9762712189694867,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "fat_tree",
+        "seed": 1,
+        "mode": "reps-256",
+        "lb": "reps",
+        "paths": 256,
+        "connections": 1,
+        "switches": 44,
+        "hosts": 96,
+        "flows": 96,
+        "static": {
+          "lp_r": 3.0000000004089165,
+          "lp_status": "Optimal",
+          "ecmp_r": 3.0,
+          "maxmin_even": {
+            "min": 0.3333333333333333,
+            "p10": 0.3333333333333333,
+            "median": 0.3888888888888889,
+            "mean": 0.48148148148148157,
+            "max": 1.0,
+            "jain": 0.8047619047619049
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 96,
+          "peak_load": 3.0271314641949183,
+          "even_peak_load": 3.0,
+          "load_l1_gap": 0.026046361228256997,
+          "source_links_per_flow": 4.0
+        },
+        "hot_links": [
+          {
+            "link": 229,
+            "load": 3.0271314641949183,
+            "flows": 24,
+            "ratio": 0.9837772436426492,
+            "per_demand_rate": 0.3249866268706272,
+            "utilization": 0.99516416,
+            "min_peak_other_utilization": 0.99895808
+          }
+        ],
+        "most_loaded": {
+          "link": 229,
+          "load": 3.0271314641949183,
+          "flows": 24,
+          "ratio": 0.9837772436426492,
+          "per_demand_rate": 0.3249866268706272,
+          "utilization": 0.99516416,
+          "min_peak_other_utilization": 0.99895808
+        },
+        "rates": {
+          "sim": {
+            "min": 0.17170432,
+            "p10": 0.25100288,
+            "median": 0.42893312,
+            "mean": 0.48635562666666665,
+            "max": 0.97517568,
+            "jain": 0.8122979487715789
+          },
+          "maxmin_traced": {
+            "min": 0.3303457454121357,
+            "p10": 0.3303457454121357,
+            "median": 0.3843278859261674,
+            "mean": 0.47357886507094515,
+            "max": 0.9842595390749821,
+            "jain": 0.8121330039142785
+          }
+        },
+        "sim": {
+          "events": 7948823,
+          "wall_s": 1.06548,
+          "process_s": 1.0727798170410097,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "fat_tree",
+        "seed": 2,
+        "mode": "single-1",
+        "lb": "single",
+        "paths": null,
+        "connections": 1,
+        "switches": 44,
+        "hosts": 96,
+        "flows": 96,
+        "static": {
+          "lp_r": 2.500000000465207,
+          "lp_status": "Optimal",
+          "ecmp_r": 2.5,
+          "maxmin_even": {
+            "min": 0.4,
+            "p10": 0.4,
+            "median": 0.4,
+            "mean": 0.525,
+            "max": 1.0,
+            "jain": 0.8227611940298507
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "peak_load": 6.0,
+          "even_peak_load": 2.5,
+          "load_l1_gap": 0.5377906976744186,
+          "source_links_per_flow": 1.0
+        },
+        "hot_links": [
+          {
+            "link": 251,
+            "load": 6.0,
+            "flows": 6,
+            "ratio": 0.9859891199999999,
+            "per_demand_rate": 0.16433151999999998,
+            "utilization": 1.00008448,
+            "min_peak_other_utilization": 0.41061888
+          }
+        ],
+        "most_loaded": {
+          "link": 251,
+          "load": 6.0,
+          "flows": 6,
+          "ratio": 0.9859891199999999,
+          "per_demand_rate": 0.16433151999999998,
+          "utilization": 1.00008448,
+          "min_peak_other_utilization": 0.41061888
+        },
+        "rates": {
+          "sim": {
+            "min": 0.00950272,
+            "p10": 0.051773440000000004,
+            "median": 0.39927808,
+            "mean": 0.41212928000000004,
+            "max": 0.99516416,
+            "jain": 0.6332848397006794
+          },
+          "maxmin_traced": {
+            "min": 0.16666666666666666,
+            "p10": 0.2,
+            "median": 0.26666666666666666,
+            "mean": 0.3782986111111111,
+            "max": 1.0,
+            "jain": 0.726362667851356
+          }
+        },
+        "sim": {
+          "events": 6847927,
+          "wall_s": 0.791702,
+          "process_s": 0.7976565320277587,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "fat_tree",
+        "seed": 2,
+        "mode": "single-4",
+        "lb": "single",
+        "paths": null,
+        "connections": 4,
+        "switches": 44,
+        "hosts": 96,
+        "flows": 384,
+        "static": {
+          "lp_r": 2.500000000465207,
+          "lp_status": "Optimal",
+          "ecmp_r": 2.5,
+          "maxmin_even": {
+            "min": 0.4,
+            "p10": 0.4,
+            "median": 0.4,
+            "mean": 0.525,
+            "max": 1.0,
+            "jain": 0.8227611940298507
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "peak_load": 4.5,
+          "even_peak_load": 2.5,
+          "load_l1_gap": 0.31540697674418605,
+          "source_links_per_flow": 1.0
+        },
+        "hot_links": [
+          {
+            "link": 234,
+            "load": 4.5,
+            "flows": 18,
+            "ratio": 0.98271232,
+            "per_demand_rate": 0.21838051555555554,
+            "utilization": 0.999936,
+            "min_peak_other_utilization": 0.99771904
+          }
+        ],
+        "most_loaded": {
+          "link": 234,
+          "load": 4.5,
+          "flows": 18,
+          "ratio": 0.98271232,
+          "per_demand_rate": 0.21838051555555554,
+          "utilization": 0.999936,
+          "min_peak_other_utilization": 0.99771904
+        },
+        "rates": {
+          "sim": {
+            "min": 0.2228224,
+            "p10": 0.28655616,
+            "median": 0.42270719999999995,
+            "mean": 0.5307528533333333,
+            "max": 0.9945088000000001,
+            "jain": 0.808269356724291
+          },
+          "maxmin_traced": {
+            "min": 0.23888888888888887,
+            "p10": 0.3275402837902838,
+            "median": 0.3847780691530692,
+            "mean": 0.5039644891930772,
+            "max": 1.0000000000000004,
+            "jain": 0.8190746448106119
+          }
+        },
+        "sim": {
+          "events": 9217916,
+          "wall_s": 1.13529,
+          "process_s": 1.1446984220528975,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "fat_tree",
+        "seed": 2,
+        "mode": "single-16",
+        "lb": "single",
+        "paths": null,
+        "connections": 16,
+        "switches": 44,
+        "hosts": 96,
+        "flows": 1536,
+        "static": {
+          "lp_r": 2.500000000465207,
+          "lp_status": "Optimal",
+          "ecmp_r": 2.5,
+          "maxmin_even": {
+            "min": 0.4,
+            "p10": 0.4,
+            "median": 0.4,
+            "mean": 0.525,
+            "max": 1.0,
+            "jain": 0.8227611940298507
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "peak_load": 3.75,
+          "even_peak_load": 2.5,
+          "load_l1_gap": 0.15515988372093023,
+          "source_links_per_flow": 1.0
+        },
+        "hot_links": [
+          {
+            "link": 226,
+            "load": 3.75,
+            "flows": 60,
+            "ratio": 0.9833676800000002,
+            "per_demand_rate": 0.2622313813333334,
+            "utilization": 1.0001152,
+            "min_peak_other_utilization": 0.99391488
+          }
+        ],
+        "most_loaded": {
+          "link": 226,
+          "load": 3.75,
+          "flows": 60,
+          "ratio": 0.9833676800000002,
+          "per_demand_rate": 0.2622313813333334,
+          "utilization": 1.0001152,
+          "min_peak_other_utilization": 0.99391488
+        },
+        "rates": {
+          "sim": {
+            "min": 0.28966912,
+            "p10": 0.33390591999999997,
+            "median": 0.43106303999999995,
+            "mean": 0.5326677333333333,
+            "max": 0.99188736,
+            "jain": 0.8269956834889125
+          },
+          "maxmin_traced": {
+            "min": 0.35639552872625657,
+            "p10": 0.37652775762438473,
+            "median": 0.4098436147876079,
+            "mean": 0.5300430560654567,
+            "max": 1.0000000000000004,
+            "jain": 0.826744493940442
+          }
+        },
+        "sim": {
+          "events": 9883192,
+          "wall_s": 1.45137,
+          "process_s": 1.4768462020438164,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "fat_tree",
+        "seed": 2,
+        "mode": "flowlet",
+        "lb": "flowlet",
+        "paths": null,
+        "connections": 1,
+        "switches": 44,
+        "hosts": 96,
+        "flows": 96,
+        "static": {
+          "lp_r": 2.500000000465207,
+          "lp_status": "Optimal",
+          "ecmp_r": 2.5,
+          "maxmin_even": {
+            "min": 0.4,
+            "p10": 0.4,
+            "median": 0.4,
+            "mean": 0.525,
+            "max": 1.0,
+            "jain": 0.8227611940298507
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 35,
+          "peak_load": 3.5342135368234944,
+          "even_peak_load": 2.5,
+          "load_l1_gap": 0.3507533181925917,
+          "source_links_per_flow": 1.8020833333333333
+        },
+        "hot_links": [
+          {
+            "link": 216,
+            "load": 3.5342135368234944,
+            "flows": 10,
+            "ratio": 1.0405848754359395,
+            "per_demand_rate": 0.2944318062827646,
+            "utilization": 0.98902528,
+            "min_peak_other_utilization": 0.97694208
+          }
+        ],
+        "most_loaded": {
+          "link": 216,
+          "load": 3.5342135368234944,
+          "flows": 10,
+          "ratio": 1.0405848754359395,
+          "per_demand_rate": 0.2944318062827646,
+          "utilization": 0.98902528,
+          "min_peak_other_utilization": 0.97694208
+        },
+        "rates": {
+          "sim": {
+            "min": 0.06356992,
+            "p10": 0.14811136,
+            "median": 0.45826047999999997,
+            "mean": 0.4623086933333333,
+            "max": 0.99549184,
+            "jain": 0.7834991507076063
+          },
+          "maxmin_traced": {
+            "min": 0.2829483814661598,
+            "p10": 0.2951002424545266,
+            "median": 0.41542432672807217,
+            "mean": 0.4498637594756896,
+            "max": 0.9999999999999998,
+            "jain": 0.8560784251351705
+          }
+        },
+        "sim": {
+          "events": 7684446,
+          "wall_s": 0.884528,
+          "process_s": 0.8901118980720639,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "fat_tree",
+        "seed": 2,
+        "mode": "oblivious-32768",
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 1,
+        "switches": 44,
+        "hosts": 96,
+        "flows": 96,
+        "static": {
+          "lp_r": 2.500000000465207,
+          "lp_status": "Optimal",
+          "ecmp_r": 2.5,
+          "maxmin_even": {
+            "min": 0.4,
+            "p10": 0.4,
+            "median": 0.4,
+            "mean": 0.525,
+            "max": 1.0,
+            "jain": 0.8227611940298507
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 96,
+          "peak_load": 2.5822189490961844,
+          "even_peak_load": 2.5,
+          "load_l1_gap": 0.012292409452744096,
+          "source_links_per_flow": 4.0
+        },
+        "hot_links": [
+          {
+            "link": 236,
+            "load": 2.5822189490961844,
+            "flows": 20,
+            "ratio": 0.9817540070233304,
+            "per_demand_rate": 0.3801978168299629,
+            "utilization": 0.99505152,
+            "min_peak_other_utilization": 0.99115008
+          }
+        ],
+        "most_loaded": {
+          "link": 236,
+          "load": 2.5822189490961844,
+          "flows": 20,
+          "ratio": 0.9817540070233304,
+          "per_demand_rate": 0.3801978168299629,
+          "utilization": 0.99505152,
+          "min_peak_other_utilization": 0.99115008
+        },
+        "rates": {
+          "sim": {
+            "min": 0.25985024,
+            "p10": 0.31162368,
+            "median": 0.4407296,
+            "mean": 0.51946496,
+            "max": 0.96698368,
+            "jain": 0.8313348578764309
+          },
+          "maxmin_traced": {
+            "min": 0.3872638299513738,
+            "p10": 0.3872638299513738,
+            "median": 0.39428056380591386,
+            "mean": 0.5169687636779793,
+            "max": 0.9964136999751061,
+            "jain": 0.8191354424755922
+          }
+        },
+        "sim": {
+          "events": 8092405,
+          "wall_s": 1.02173,
+          "process_s": 1.028624587925151,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "fat_tree",
+        "seed": 2,
+        "mode": "oblivious-256",
+        "lb": "oblivious",
+        "paths": 256,
+        "connections": 1,
+        "switches": 44,
+        "hosts": 96,
+        "flows": 96,
+        "static": {
+          "lp_r": 2.500000000465207,
+          "lp_status": "Optimal",
+          "ecmp_r": 2.5,
+          "maxmin_even": {
+            "min": 0.4,
+            "p10": 0.4,
+            "median": 0.4,
+            "mean": 0.525,
+            "max": 1.0,
+            "jain": 0.8227611940298507
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 96,
+          "peak_load": 2.668800966126687,
+          "even_peak_load": 2.5,
+          "load_l1_gap": 0.03378176654477601,
+          "source_links_per_flow": 4.0
+        },
+        "hot_links": [
+          {
+            "link": 241,
+            "load": 2.668800966126687,
+            "flows": 20,
+            "ratio": 0.9859585276046344,
+            "per_demand_rate": 0.36943876299459916,
+            "utilization": 1.00002816,
+            "min_peak_other_utilization": 0.99986432
+          }
+        ],
+        "most_loaded": {
+          "link": 241,
+          "load": 2.668800966126687,
+          "flows": 20,
+          "ratio": 0.9859585276046344,
+          "per_demand_rate": 0.36943876299459916,
+          "utilization": 1.00002816,
+          "min_peak_other_utilization": 0.99986432
+        },
+        "rates": {
+          "sim": {
+            "min": 0.17498112,
+            "p10": 0.29671424,
+            "median": 0.4268032,
+            "mean": 0.51467264,
+            "max": 0.97943552,
+            "jain": 0.8264859530111699
+          },
+          "maxmin_traced": {
+            "min": 0.37470010416375515,
+            "p10": 0.37470010416375515,
+            "median": 0.38444044010209943,
+            "mean": 0.5036419162233814,
+            "max": 0.9867843731081959,
+            "jain": 0.82388129424666
+          }
+        },
+        "sim": {
+          "events": 8054548,
+          "wall_s": 1.07119,
+          "process_s": 1.0810749980155379,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "fat_tree",
+        "seed": 2,
+        "mode": "reps-256",
+        "lb": "reps",
+        "paths": 256,
+        "connections": 1,
+        "switches": 44,
+        "hosts": 96,
+        "flows": 96,
+        "static": {
+          "lp_r": 2.500000000465207,
+          "lp_status": "Optimal",
+          "ecmp_r": 2.5,
+          "maxmin_even": {
+            "min": 0.4,
+            "p10": 0.4,
+            "median": 0.4,
+            "mean": 0.525,
+            "max": 1.0,
+            "jain": 0.8227611940298507
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 96,
+          "peak_load": 2.5573351279056817,
+          "even_peak_load": 2.5,
+          "load_l1_gap": 0.022783473148170277,
+          "source_links_per_flow": 4.0
+        },
+        "hot_links": [
+          {
+            "link": 248,
+            "load": 2.5573351279056817,
+            "flows": 20,
+            "ratio": 0.9840156117366576,
+            "per_demand_rate": 0.38478164281210686,
+            "utilization": 0.99428864,
+            "min_peak_other_utilization": 0.99766272
+          }
+        ],
+        "most_loaded": {
+          "link": 248,
+          "load": 2.5573351279056817,
+          "flows": 20,
+          "ratio": 0.9840156117366576,
+          "per_demand_rate": 0.38478164281210686,
+          "utilization": 0.99428864,
+          "min_peak_other_utilization": 0.99766272
+        },
+        "rates": {
+          "sim": {
+            "min": 0.26509312,
+            "p10": 0.32014336,
+            "median": 0.43089920000000004,
+            "mean": 0.5245098666666667,
+            "max": 0.97910784,
+            "jain": 0.8368883417581
+          },
+          "maxmin_traced": {
+            "min": 0.3910320509377062,
+            "p10": 0.3910320509377062,
+            "median": 0.39679091968039043,
+            "mean": 0.5166624075283034,
+            "max": 0.9780731285227484,
+            "jain": 0.8329355283669139
+          }
+        },
+        "sim": {
+          "events": 8283163,
+          "wall_s": 1.02632,
+          "process_s": 1.0331339499680325,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "fat_tree",
+        "seed": 3,
+        "mode": "single-1",
+        "lb": "single",
+        "paths": null,
+        "connections": 1,
+        "switches": 44,
+        "hosts": 96,
+        "flows": 96,
+        "static": {
+          "lp_r": 2.500000001215457,
+          "lp_status": "Optimal",
+          "ecmp_r": 2.5,
+          "maxmin_even": {
+            "min": 0.4,
+            "p10": 0.4,
+            "median": 0.4,
+            "mean": 0.525,
+            "max": 1.0,
+            "jain": 0.8227611940298507
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "peak_load": 7.0,
+          "even_peak_load": 2.5,
+          "load_l1_gap": 0.5,
+          "source_links_per_flow": 1.0
+        },
+        "hot_links": [
+          {
+            "link": 198,
+            "load": 7.0,
+            "flows": 7,
+            "ratio": 0.99155968,
+            "per_demand_rate": 0.14165138285714288,
+            "utilization": 0.99994624,
+            "min_peak_other_utilization": 0.25760768
+          }
+        ],
+        "most_loaded": {
+          "link": 198,
+          "load": 7.0,
+          "flows": 7,
+          "ratio": 0.99155968,
+          "per_demand_rate": 0.14165138285714288,
+          "utilization": 0.99994624,
+          "min_peak_other_utilization": 0.25760768
+        },
+        "rates": {
+          "sim": {
+            "min": 0.01671168,
+            "p10": 0.09699328,
+            "median": 0.35110912,
+            "mean": 0.38925312,
+            "max": 0.99680256,
+            "jain": 0.67062336977627
+          },
+          "maxmin_traced": {
+            "min": 0.14285714285714285,
+            "p10": 0.2,
+            "median": 0.26666666666666666,
+            "mean": 0.3697916666666667,
+            "max": 1.0,
+            "jain": 0.7114827089693558
+          }
+        },
+        "sim": {
+          "events": 6553315,
+          "wall_s": 0.74821,
+          "process_s": 0.7537922080373392,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "fat_tree",
+        "seed": 3,
+        "mode": "single-4",
+        "lb": "single",
+        "paths": null,
+        "connections": 4,
+        "switches": 44,
+        "hosts": 96,
+        "flows": 384,
+        "static": {
+          "lp_r": 2.500000001215457,
+          "lp_status": "Optimal",
+          "ecmp_r": 2.5,
+          "maxmin_even": {
+            "min": 0.4,
+            "p10": 0.4,
+            "median": 0.4,
+            "mean": 0.525,
+            "max": 1.0,
+            "jain": 0.8227611940298507
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "peak_load": 4.25,
+          "even_peak_load": 2.5,
+          "load_l1_gap": 0.29505813953488375,
+          "source_links_per_flow": 1.0
+        },
+        "hot_links": [
+          {
+            "link": 213,
+            "load": 4.25,
+            "flows": 17,
+            "ratio": 0.9876275200000001,
+            "per_demand_rate": 0.23238294588235298,
+            "utilization": 0.99999744,
+            "min_peak_other_utilization": 0.99973632
+          },
+          {
+            "link": 220,
+            "load": 4.25,
+            "flows": 17,
+            "ratio": 0.9823846399999999,
+            "per_demand_rate": 0.23114932705882352,
+            "utilization": 0.99874304,
+            "min_peak_other_utilization": 0.99970048
+          }
+        ],
+        "most_loaded": {
+          "link": 220,
+          "load": 4.25,
+          "flows": 17,
+          "ratio": 0.9823846399999999,
+          "per_demand_rate": 0.23114932705882352,
+          "utilization": 0.99874304,
+          "min_peak_other_utilization": 0.99970048
+        },
+        "rates": {
+          "sim": {
+            "min": 0.22216703999999998,
+            "p10": 0.2686976,
+            "median": 0.42483712000000007,
+            "mean": 0.5278856533333334,
+            "max": 0.9945088000000001,
+            "jain": 0.813404697830409
+          },
+          "maxmin_traced": {
+            "min": 0.25157563025210083,
+            "p10": 0.29742153271565036,
+            "median": 0.41372076127459523,
+            "mean": 0.5007393906110422,
+            "max": 0.9999999999999996,
+            "jain": 0.8245436583221486
+          }
+        },
+        "sim": {
+          "events": 9257729,
+          "wall_s": 1.13835,
+          "process_s": 1.1474308390170336,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "fat_tree",
+        "seed": 3,
+        "mode": "single-16",
+        "lb": "single",
+        "paths": null,
+        "connections": 16,
+        "switches": 44,
+        "hosts": 96,
+        "flows": 1536,
+        "static": {
+          "lp_r": 2.500000001215457,
+          "lp_status": "Optimal",
+          "ecmp_r": 2.5,
+          "maxmin_even": {
+            "min": 0.4,
+            "p10": 0.4,
+            "median": 0.4,
+            "mean": 0.525,
+            "max": 1.0,
+            "jain": 0.8227611940298507
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "peak_load": 3.5,
+          "even_peak_load": 2.5,
+          "load_l1_gap": 0.15479651162790697,
+          "source_links_per_flow": 1.0
+        },
+        "hot_links": [
+          {
+            "link": 249,
+            "load": 3.5,
+            "flows": 56,
+            "ratio": 0.9817292799999999,
+            "per_demand_rate": 0.28049408,
+            "utilization": 0.99956224,
+            "min_peak_other_utilization": 0.99905536
+          }
+        ],
+        "most_loaded": {
+          "link": 249,
+          "load": 3.5,
+          "flows": 56,
+          "ratio": 0.9817292799999999,
+          "per_demand_rate": 0.28049408,
+          "utilization": 0.99956224,
+          "min_peak_other_utilization": 0.99905536
+        },
+        "rates": {
+          "sim": {
+            "min": 0.30015488,
+            "p10": 0.33619968,
+            "median": 0.42696703999999996,
+            "mean": 0.5324322133333333,
+            "max": 0.9928703999999999,
+            "jain": 0.8278974976304871
+          },
+          "maxmin_traced": {
+            "min": 0.34887172885032114,
+            "p10": 0.36917089794864155,
+            "median": 0.40464373224480676,
+            "mean": 0.534213742092053,
+            "max": 1.0,
+            "jain": 0.8277070907569853
+          }
+        },
+        "sim": {
+          "events": 9835262,
+          "wall_s": 1.36028,
+          "process_s": 1.3857677599880844,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "fat_tree",
+        "seed": 3,
+        "mode": "flowlet",
+        "lb": "flowlet",
+        "paths": null,
+        "connections": 1,
+        "switches": 44,
+        "hosts": 96,
+        "flows": 96,
+        "static": {
+          "lp_r": 2.500000001215457,
+          "lp_status": "Optimal",
+          "ecmp_r": 2.5,
+          "maxmin_even": {
+            "min": 0.4,
+            "p10": 0.4,
+            "median": 0.4,
+            "mean": 0.525,
+            "max": 1.0,
+            "jain": 0.8227611940298507
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 44,
+          "peak_load": 3.17352762013771,
+          "even_peak_load": 2.5,
+          "load_l1_gap": 0.3575399538221037,
+          "source_links_per_flow": 1.9270833333333333
+        },
+        "hot_links": [
+          {
+            "link": 192,
+            "load": 3.17352762013771,
+            "flows": 6,
+            "ratio": 0.9834987377039772,
+            "per_demand_rate": 0.30990709879540923,
+            "utilization": 0.99876352,
+            "min_peak_other_utilization": 0.9728768
+          }
+        ],
+        "most_loaded": {
+          "link": 192,
+          "load": 3.17352762013771,
+          "flows": 6,
+          "ratio": 0.9834987377039772,
+          "per_demand_rate": 0.30990709879540923,
+          "utilization": 0.99876352,
+          "min_peak_other_utilization": 0.9728768
+        },
+        "rates": {
+          "sim": {
+            "min": 0.0671744,
+            "p10": 0.14467072,
+            "median": 0.44498944,
+            "mean": 0.45894656000000006,
+            "max": 0.9945088,
+            "jain": 0.8013245276981202
+          },
+          "maxmin_traced": {
+            "min": 0.3151067580614303,
+            "p10": 0.31985053450656714,
+            "median": 0.38910559414235774,
+            "mean": 0.44400890865462656,
+            "max": 1.0,
+            "jain": 0.8534767016319169
+          }
+        },
+        "sim": {
+          "events": 7630914,
+          "wall_s": 0.853671,
+          "process_s": 0.8591881840256974,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "fat_tree",
+        "seed": 3,
+        "mode": "oblivious-32768",
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 1,
+        "switches": 44,
+        "hosts": 96,
+        "flows": 96,
+        "static": {
+          "lp_r": 2.500000001215457,
+          "lp_status": "Optimal",
+          "ecmp_r": 2.5,
+          "maxmin_even": {
+            "min": 0.4,
+            "p10": 0.4,
+            "median": 0.4,
+            "mean": 0.525,
+            "max": 1.0,
+            "jain": 0.8227611940298507
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 96,
+          "peak_load": 2.553987303482957,
+          "even_peak_load": 2.5,
+          "load_l1_gap": 0.012801467799894535,
+          "source_links_per_flow": 4.0
+        },
+        "hot_links": [
+          {
+            "link": 200,
+            "load": 2.553987303482957,
+            "flows": 20,
+            "ratio": 0.9839357261299486,
+            "per_demand_rate": 0.3852547445275561,
+            "utilization": 0.99110912,
+            "min_peak_other_utilization": 0.98548736
+          }
+        ],
+        "most_loaded": {
+          "link": 200,
+          "load": 2.553987303482957,
+          "flows": 20,
+          "ratio": 0.9839357261299486,
+          "per_demand_rate": 0.3852547445275561,
+          "utilization": 0.99110912,
+          "min_peak_other_utilization": 0.98548736
+        },
+        "rates": {
+          "sim": {
+            "min": 0.19365888,
+            "p10": 0.3080192,
+            "median": 0.43565056,
+            "mean": 0.5195332266666667,
+            "max": 0.9764864,
+            "jain": 0.8295444972788648
+          },
+          "maxmin_traced": {
+            "min": 0.3915446246096317,
+            "p10": 0.3915446246096317,
+            "median": 0.39594517600824575,
+            "mean": 0.5181004758564588,
+            "max": 0.9943067873949469,
+            "jain": 0.8219981402182129
+          }
+        },
+        "sim": {
+          "events": 8095450,
+          "wall_s": 1.00073,
+          "process_s": 1.007010204019025,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "fat_tree",
+        "seed": 3,
+        "mode": "oblivious-256",
+        "lb": "oblivious",
+        "paths": 256,
+        "connections": 1,
+        "switches": 44,
+        "hosts": 96,
+        "flows": 96,
+        "static": {
+          "lp_r": 2.500000001215457,
+          "lp_status": "Optimal",
+          "ecmp_r": 2.5,
+          "maxmin_even": {
+            "min": 0.4,
+            "p10": 0.4,
+            "median": 0.4,
+            "mean": 0.525,
+            "max": 1.0,
+            "jain": 0.8227611940298507
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 96,
+          "peak_load": 2.6464705885617654,
+          "even_peak_load": 2.5,
+          "load_l1_gap": 0.04137957324286096,
+          "source_links_per_flow": 4.0
+        },
+        "hot_links": [
+          {
+            "link": 215,
+            "load": 2.6464705885617654,
+            "flows": 20,
+            "ratio": 0.9880313360761419,
+            "per_demand_rate": 0.3733392467486636,
+            "utilization": 0.99987968,
+            "min_peak_other_utilization": 1.00001792
+          }
+        ],
+        "most_loaded": {
+          "link": 215,
+          "load": 2.6464705885617654,
+          "flows": 20,
+          "ratio": 0.9880313360761419,
+          "per_demand_rate": 0.3733392467486636,
+          "utilization": 0.99987968,
+          "min_peak_other_utilization": 1.00001792
+        },
+        "rates": {
+          "sim": {
+            "min": 0.21757952,
+            "p10": 0.30015488,
+            "median": 0.43040767999999996,
+            "mean": 0.5124676266666667,
+            "max": 0.96370688,
+            "jain": 0.8311260535463678
+          },
+          "maxmin_traced": {
+            "min": 0.3778617470082877,
+            "p10": 0.3778617470082877,
+            "median": 0.3828678389010525,
+            "mean": 0.5003790343691533,
+            "max": 0.9669078648234711,
+            "jain": 0.8261038282054434
+          }
+        },
+        "sim": {
+          "events": 8040430,
+          "wall_s": 0.98529,
+          "process_s": 0.9917472570668906,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "fat_tree",
+        "seed": 3,
+        "mode": "reps-256",
+        "lb": "reps",
+        "paths": 256,
+        "connections": 1,
+        "switches": 44,
+        "hosts": 96,
+        "flows": 96,
+        "static": {
+          "lp_r": 2.500000001215457,
+          "lp_status": "Optimal",
+          "ecmp_r": 2.5,
+          "maxmin_even": {
+            "min": 0.4,
+            "p10": 0.4,
+            "median": 0.4,
+            "mean": 0.525,
+            "max": 1.0,
+            "jain": 0.8227611940298507
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 96,
+          "peak_load": 2.5359689487530983,
+          "even_peak_load": 2.5,
+          "load_l1_gap": 0.026476860118913044,
+          "source_links_per_flow": 4.0
+        },
+        "hot_links": [
+          {
+            "link": 250,
+            "load": 2.5359689487530983,
+            "flows": 20,
+            "ratio": 0.9748218981443706,
+            "per_demand_rate": 0.38439819960085764,
+            "utilization": 0.99668992,
+            "min_peak_other_utilization": 0.99611648
+          }
+        ],
+        "most_loaded": {
+          "link": 250,
+          "load": 2.5359689487530983,
+          "flows": 20,
+          "ratio": 0.9748218981443706,
+          "per_demand_rate": 0.38439819960085764,
+          "utilization": 0.99668992,
+          "min_peak_other_utilization": 0.99611648
+        },
+        "rates": {
+          "sim": {
+            "min": 0.2260992,
+            "p10": 0.31145984,
+            "median": 0.44384256,
+            "mean": 0.5251242666666668,
+            "max": 0.98369536,
+            "jain": 0.8369214848811115
+          },
+          "maxmin_traced": {
+            "min": 0.39432659476831783,
+            "p10": 0.39432659476831783,
+            "median": 0.3966286610726261,
+            "mean": 0.5156773888955213,
+            "max": 0.9777602375209995,
+            "jain": 0.8338472996324561
+          }
+        },
+        "sim": {
+          "events": 8314523,
+          "wall_s": 1.02339,
+          "process_s": 1.0301480919588357,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "rng",
+        "seed": 1,
+        "mode": "single-1",
+        "lb": "single",
+        "paths": null,
+        "connections": 1,
+        "switches": 32,
+        "hosts": 256,
+        "flows": 256,
+        "static": {
+          "lp_r": 2.7128082121528743,
+          "lp_status": "Optimal",
+          "ecmp_r": 6.25,
+          "maxmin_even": {
+            "min": 0.16,
+            "p10": 0.16,
+            "median": 0.18597402597402596,
+            "mean": 0.20632125925604183,
+            "max": 0.3254545454545455,
+            "jain": 0.955429048798284
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "peak_load": 10.0,
+          "even_peak_load": 6.25,
+          "load_l1_gap": 0.4637883008356546,
+          "source_links_per_flow": 1.09765625
+        },
+        "hot_links": [
+          {
+            "link": 129,
+            "load": 10.0,
+            "flows": 10,
+            "ratio": 0.9817292799999999,
+            "per_demand_rate": 0.09817292799999999,
+            "utilization": 0.99976704,
+            "min_peak_other_utilization": 0.43177472
+          }
+        ],
+        "most_loaded": {
+          "link": 129,
+          "load": 10.0,
+          "flows": 10,
+          "ratio": 0.9817292799999999,
+          "per_demand_rate": 0.09817292799999999,
+          "utilization": 0.99976704,
+          "min_peak_other_utilization": 0.43177472
+        },
+        "rates": {
+          "sim": {
+            "min": 0.00884736,
+            "p10": 0.024412160000000002,
+            "median": 0.21200896,
+            "mean": 0.2689216,
+            "max": 0.96206848,
+            "jain": 0.5600455569070999
+          },
+          "maxmin_traced": {
+            "min": 0.1,
+            "p10": 0.125,
+            "median": 0.2,
+            "mean": 0.23627135261656745,
+            "max": 0.7625,
+            "jain": 0.7396988362466043
+          }
+        },
+        "sim": {
+          "events": 11362467,
+          "wall_s": 1.71383,
+          "process_s": 1.7222484779777005,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "rng",
+        "seed": 1,
+        "mode": "single-4",
+        "lb": "single",
+        "paths": null,
+        "connections": 4,
+        "switches": 32,
+        "hosts": 256,
+        "flows": 1024,
+        "static": {
+          "lp_r": 2.7128082121528743,
+          "lp_status": "Optimal",
+          "ecmp_r": 6.25,
+          "maxmin_even": {
+            "min": 0.16,
+            "p10": 0.16,
+            "median": 0.18597402597402596,
+            "mean": 0.20632125925604183,
+            "max": 0.3254545454545455,
+            "jain": 0.955429048798284
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "peak_load": 8.0,
+          "even_peak_load": 6.25,
+          "load_l1_gap": 0.21692200557103064,
+          "source_links_per_flow": 1.0830078125
+        },
+        "hot_links": [
+          {
+            "link": 228,
+            "load": 8.0,
+            "flows": 32,
+            "ratio": 0.9804185600000002,
+            "per_demand_rate": 0.12255232000000002,
+            "utilization": 0.99996672,
+            "min_peak_other_utilization": 0.95258624
+          }
+        ],
+        "most_loaded": {
+          "link": 228,
+          "load": 8.0,
+          "flows": 32,
+          "ratio": 0.9804185600000002,
+          "per_demand_rate": 0.12255232000000002,
+          "utilization": 0.99996672,
+          "min_peak_other_utilization": 0.95258624
+        },
+        "rates": {
+          "sim": {
+            "min": 0.03407872,
+            "p10": 0.16056320000000002,
+            "median": 0.33046528,
+            "mean": 0.34380544,
+            "max": 0.8539340799999999,
+            "jain": 0.8336319587809469
+          },
+          "maxmin_traced": {
+            "min": 0.125,
+            "p10": 0.20090403469079937,
+            "median": 0.27524519303318323,
+            "mean": 0.2962237095698731,
+            "max": 0.7307526524595851,
+            "jain": 0.9111649560990884
+          }
+        },
+        "sim": {
+          "events": 15109051,
+          "wall_s": 2.87739,
+          "process_s": 2.8958852919749916,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "rng",
+        "seed": 1,
+        "mode": "single-16",
+        "lb": "single",
+        "paths": null,
+        "connections": 16,
+        "switches": 32,
+        "hosts": 256,
+        "flows": 4096,
+        "static": {
+          "lp_r": 2.7128082121528743,
+          "lp_status": "Optimal",
+          "ecmp_r": 6.25,
+          "maxmin_even": {
+            "min": 0.16,
+            "p10": 0.16,
+            "median": 0.18597402597402596,
+            "mean": 0.20632125925604183,
+            "max": 0.3254545454545455,
+            "jain": 0.955429048798284
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "peak_load": 6.0,
+          "even_peak_load": 6.25,
+          "load_l1_gap": 0.10628481894150418,
+          "source_links_per_flow": 1.082763671875
+        },
+        "hot_links": [
+          {
+            "link": 129,
+            "load": 6.0,
+            "flows": 96,
+            "ratio": 0.9702604800000001,
+            "per_demand_rate": 0.16171008,
+            "utilization": 1.00025344,
+            "min_peak_other_utilization": 0.32918016
+          }
+        ],
+        "most_loaded": {
+          "link": 129,
+          "load": 6.0,
+          "flows": 96,
+          "ratio": 0.9702604800000001,
+          "per_demand_rate": 0.16171008,
+          "utilization": 1.00025344,
+          "min_peak_other_utilization": 0.32918016
+        },
+        "rates": {
+          "sim": {
+            "min": 0.1818624,
+            "p10": 0.24199168,
+            "median": 0.31473664,
+            "mean": 0.32253952,
+            "max": 0.51707904,
+            "jain": 0.9610372475812129
+          },
+          "maxmin_traced": {
+            "min": 0.18457338152105596,
+            "p10": 0.23690244471358618,
+            "median": 0.2915538687062945,
+            "mean": 0.29380785348879856,
+            "max": 0.5101157492820301,
+            "jain": 0.9707554632545852
+          }
+        },
+        "sim": {
+          "events": 15899051,
+          "wall_s": 4.2842,
+          "process_s": 4.345604541013017,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "rng",
+        "seed": 1,
+        "mode": "flowlet",
+        "lb": "flowlet",
+        "paths": null,
+        "connections": 1,
+        "switches": 32,
+        "hosts": 256,
+        "flows": 256,
+        "static": {
+          "lp_r": 2.7128082121528743,
+          "lp_status": "Optimal",
+          "ecmp_r": 6.25,
+          "maxmin_even": {
+            "min": 0.16,
+            "p10": 0.16,
+            "median": 0.18597402597402596,
+            "mean": 0.20632125925604183,
+            "max": 0.3254545454545455,
+            "jain": 0.955429048798284
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 164,
+          "peak_load": 4.149355951115828,
+          "even_peak_load": 6.25,
+          "load_l1_gap": 0.24397386754981043,
+          "source_links_per_flow": 4.5234375
+        },
+        "hot_links": [
+          {
+            "link": 103,
+            "load": 4.149355951115828,
+            "flows": 17,
+            "ratio": 1.0512010020429043,
+            "per_demand_rate": 0.25334076286229906,
+            "utilization": 0.97931776,
+            "min_peak_other_utilization": 0.99288576
+          }
+        ],
+        "most_loaded": {
+          "link": 103,
+          "load": 4.149355951115828,
+          "flows": 17,
+          "ratio": 1.0512010020429043,
+          "per_demand_rate": 0.25334076286229906,
+          "utilization": 0.97931776,
+          "min_peak_other_utilization": 0.99288576
+        },
+        "rates": {
+          "sim": {
+            "min": 0.02981888,
+            "p10": 0.07487488,
+            "median": 0.3325952,
+            "mean": 0.34811392,
+            "max": 0.92667904,
+            "jain": 0.7375204313106126
+          },
+          "maxmin_traced": {
+            "min": 0.24100125700979788,
+            "p10": 0.24131388647303398,
+            "median": 0.27516533275340965,
+            "mean": 0.31301930588034355,
+            "max": 0.671065038241815,
+            "jain": 0.9188339249440541
+          }
+        },
+        "sim": {
+          "events": 13532353,
+          "wall_s": 2.08158,
+          "process_s": 2.091649253037758,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "rng",
+        "seed": 1,
+        "mode": "oblivious-32768",
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 1,
+        "switches": 32,
+        "hosts": 256,
+        "flows": 256,
+        "static": {
+          "lp_r": 2.7128082121528743,
+          "lp_status": "Optimal",
+          "ecmp_r": 6.25,
+          "maxmin_even": {
+            "min": 0.16,
+            "p10": 0.16,
+            "median": 0.18597402597402596,
+            "mean": 0.20632125925604183,
+            "max": 0.3254545454545455,
+            "jain": 0.955429048798284
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 256,
+          "peak_load": 6.3170125011049905,
+          "even_peak_load": 6.25,
+          "load_l1_gap": 0.01892200081973226,
+          "source_links_per_flow": 8.0
+        },
+        "hot_links": [
+          {
+            "link": 215,
+            "load": 6.3170125011049905,
+            "flows": 40,
+            "ratio": 0.9749385408029222,
+            "per_demand_rate": 0.15433538252969786,
+            "utilization": 0.99995136,
+            "min_peak_other_utilization": 0.99949568
+          }
+        ],
+        "most_loaded": {
+          "link": 215,
+          "load": 6.3170125011049905,
+          "flows": 40,
+          "ratio": 0.9749385408029222,
+          "per_demand_rate": 0.15433538252969786,
+          "utilization": 0.99995136,
+          "min_peak_other_utilization": 0.99949568
+        },
+        "rates": {
+          "sim": {
+            "min": 0.06750208,
+            "p10": 0.13664256000000002,
+            "median": 0.23429119999999998,
+            "mean": 0.23612160000000001,
+            "max": 0.4308992,
+            "jain": 0.9032948667373825
+          },
+          "maxmin_traced": {
+            "min": 0.15830267865151082,
+            "p10": 0.15830267865151082,
+            "median": 0.2013697421017413,
+            "mean": 0.2036174512711767,
+            "max": 0.2953673377940275,
+            "jain": 0.9665166812980688
+          }
+        },
+        "sim": {
+          "events": 9593644,
+          "wall_s": 1.63822,
+          "process_s": 1.6519036509562284,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "rng",
+        "seed": 1,
+        "mode": "oblivious-256",
+        "lb": "oblivious",
+        "paths": 256,
+        "connections": 1,
+        "switches": 32,
+        "hosts": 256,
+        "flows": 256,
+        "static": {
+          "lp_r": 2.7128082121528743,
+          "lp_status": "Optimal",
+          "ecmp_r": 6.25,
+          "maxmin_even": {
+            "min": 0.16,
+            "p10": 0.16,
+            "median": 0.18597402597402596,
+            "mean": 0.20632125925604183,
+            "max": 0.3254545454545455,
+            "jain": 0.955429048798284
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 256,
+          "peak_load": 6.157967906844631,
+          "even_peak_load": 6.25,
+          "load_l1_gap": 0.031646599371233416,
+          "source_links_per_flow": 8.0
+        },
+        "hot_links": [
+          {
+            "link": 215,
+            "load": 6.157967906844631,
+            "flows": 40,
+            "ratio": 0.9884082762752474,
+            "per_demand_rate": 0.1605088385044397,
+            "utilization": 0.99992064,
+            "min_peak_other_utilization": 0.99993088
+          }
+        ],
+        "most_loaded": {
+          "link": 215,
+          "load": 6.157967906844631,
+          "flows": 40,
+          "ratio": 0.9884082762752474,
+          "per_demand_rate": 0.1605088385044397,
+          "utilization": 0.99992064,
+          "min_peak_other_utilization": 0.99993088
+        },
+        "rates": {
+          "sim": {
+            "min": 0.06651904,
+            "p10": 0.12599296,
+            "median": 0.24018944,
+            "mean": 0.24072063999999999,
+            "max": 0.5029888,
+            "jain": 0.893190959481148
+          },
+          "maxmin_traced": {
+            "min": 0.162391232810501,
+            "p10": 0.162391232810501,
+            "median": 0.197781165294324,
+            "mean": 0.20719634471130696,
+            "max": 0.3111205916975277,
+            "jain": 0.9647521192932906
+          }
+        },
+        "sim": {
+          "events": 9796144,
+          "wall_s": 1.67587,
+          "process_s": 1.689507081056945,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "rng",
+        "seed": 1,
+        "mode": "reps-256",
+        "lb": "reps",
+        "paths": 256,
+        "connections": 1,
+        "switches": 32,
+        "hosts": 256,
+        "flows": 256,
+        "static": {
+          "lp_r": 2.7128082121528743,
+          "lp_status": "Optimal",
+          "ecmp_r": 6.25,
+          "maxmin_even": {
+            "min": 0.16,
+            "p10": 0.16,
+            "median": 0.18597402597402596,
+            "mean": 0.20632125925604183,
+            "max": 0.3254545454545455,
+            "jain": 0.955429048798284
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 256,
+          "peak_load": 4.947644867185138,
+          "even_peak_load": 6.25,
+          "load_l1_gap": 0.10815729286480232,
+          "source_links_per_flow": 8.0
+        },
+        "hot_links": [
+          {
+            "link": 129,
+            "load": 4.947644867185138,
+            "flows": 40,
+            "ratio": 0.9847118223988524,
+            "per_demand_rate": 0.19902637493848344,
+            "utilization": 0.99985408,
+            "min_peak_other_utilization": 1.00011008
+          }
+        ],
+        "most_loaded": {
+          "link": 129,
+          "load": 4.947644867185138,
+          "flows": 40,
+          "ratio": 0.9847118223988524,
+          "per_demand_rate": 0.19902637493848344,
+          "utilization": 0.99985408,
+          "min_peak_other_utilization": 1.00011008
+        },
+        "rates": {
+          "sim": {
+            "min": 0.0671744,
+            "p10": 0.16531456,
+            "median": 0.27525120000000003,
+            "mean": 0.2797568,
+            "max": 0.52199424,
+            "jain": 0.9130592562321852
+          },
+          "maxmin_traced": {
+            "min": 0.20211636583547468,
+            "p10": 0.20211636583547468,
+            "median": 0.2505289175456778,
+            "mean": 0.25211977417472897,
+            "max": 0.33111623347120994,
+            "jain": 0.981750867250365
+          }
+        },
+        "sim": {
+          "events": 11140087,
+          "wall_s": 2.04686,
+          "process_s": 2.060526262037456,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "rng",
+        "seed": 2,
+        "mode": "single-1",
+        "lb": "single",
+        "paths": null,
+        "connections": 1,
+        "switches": 32,
+        "hosts": 256,
+        "flows": 256,
+        "static": {
+          "lp_r": 2.8035998350093663,
+          "lp_status": "Optimal",
+          "ecmp_r": 7.75,
+          "maxmin_even": {
+            "min": 0.12903225806451613,
+            "p10": 0.12903225806451613,
+            "median": 0.17391304347826086,
+            "mean": 0.20033396741627807,
+            "max": 0.34888337468982633,
+            "jain": 0.9194080073869862
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "peak_load": 9.0,
+          "even_peak_load": 7.75,
+          "load_l1_gap": 0.4132231404958678,
+          "source_links_per_flow": 1.078125
+        },
+        "hot_links": [
+          {
+            "link": 79,
+            "load": 9.0,
+            "flows": 9,
+            "ratio": 0.9745203200000001,
+            "per_demand_rate": 0.10828003555555557,
+            "utilization": 0.9999616,
+            "min_peak_other_utilization": 0.62754304
+          }
+        ],
+        "most_loaded": {
+          "link": 79,
+          "load": 9.0,
+          "flows": 9,
+          "ratio": 0.9745203200000001,
+          "per_demand_rate": 0.10828003555555557,
+          "utilization": 0.9999616,
+          "min_peak_other_utilization": 0.62754304
+        },
+        "rates": {
+          "sim": {
+            "min": 0.00851968,
+            "p10": 0.03293184,
+            "median": 0.23429119999999998,
+            "mean": 0.26676352,
+            "max": 0.91062272,
+            "jain": 0.6191625114339282
+          },
+          "maxmin_traced": {
+            "min": 0.1111111111111111,
+            "p10": 0.14285714285714288,
+            "median": 0.2,
+            "mean": 0.2368357824900794,
+            "max": 0.8000000000000004,
+            "jain": 0.8248324698664978
+          }
+        },
+        "sim": {
+          "events": 11513121,
+          "wall_s": 1.68676,
+          "process_s": 1.6950803430518135,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "rng",
+        "seed": 2,
+        "mode": "single-4",
+        "lb": "single",
+        "paths": null,
+        "connections": 4,
+        "switches": 32,
+        "hosts": 256,
+        "flows": 1024,
+        "static": {
+          "lp_r": 2.8035998350093663,
+          "lp_status": "Optimal",
+          "ecmp_r": 7.75,
+          "maxmin_even": {
+            "min": 0.12903225806451613,
+            "p10": 0.12903225806451613,
+            "median": 0.17391304347826086,
+            "mean": 0.20033396741627807,
+            "max": 0.34888337468982633,
+            "jain": 0.9194080073869862
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "peak_load": 6.5,
+          "even_peak_load": 7.75,
+          "load_l1_gap": 0.22245179063360881,
+          "source_links_per_flow": 1.09375
+        },
+        "hot_links": [
+          {
+            "link": 128,
+            "load": 6.5,
+            "flows": 26,
+            "ratio": 0.9787801599999999,
+            "per_demand_rate": 0.15058156307692305,
+            "utilization": 1.00009472,
+            "min_peak_other_utilization": 0.0
+          }
+        ],
+        "most_loaded": {
+          "link": 128,
+          "load": 6.5,
+          "flows": 26,
+          "ratio": 0.9787801599999999,
+          "per_demand_rate": 0.15058156307692305,
+          "utilization": 1.00009472,
+          "min_peak_other_utilization": 0.0
+        },
+        "rates": {
+          "sim": {
+            "min": 0.052756479999999994,
+            "p10": 0.16646144000000002,
+            "median": 0.30605312,
+            "mean": 0.33189632,
+            "max": 0.8316518399999999,
+            "jain": 0.842095865696032
+          },
+          "maxmin_traced": {
+            "min": 0.16562384983437614,
+            "p10": 0.20202131318550082,
+            "median": 0.270599738294465,
+            "mean": 0.28870769895366744,
+            "max": 0.6574509803921564,
+            "jain": 0.9233987465242807
+          }
+        },
+        "sim": {
+          "events": 14793876,
+          "wall_s": 2.88666,
+          "process_s": 2.9062105379998684,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "rng",
+        "seed": 2,
+        "mode": "single-16",
+        "lb": "single",
+        "paths": null,
+        "connections": 16,
+        "switches": 32,
+        "hosts": 256,
+        "flows": 4096,
+        "static": {
+          "lp_r": 2.8035998350093663,
+          "lp_status": "Optimal",
+          "ecmp_r": 7.75,
+          "maxmin_even": {
+            "min": 0.12903225806451613,
+            "p10": 0.12903225806451613,
+            "median": 0.17391304347826086,
+            "mean": 0.20033396741627807,
+            "max": 0.34888337468982633,
+            "jain": 0.9194080073869862
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "peak_load": 8.0,
+          "even_peak_load": 7.75,
+          "load_l1_gap": 0.11518595041322315,
+          "source_links_per_flow": 1.099609375
+        },
+        "hot_links": [
+          {
+            "link": 128,
+            "load": 8.0,
+            "flows": 128,
+            "ratio": 0.9660006400000003,
+            "per_demand_rate": 0.12075008000000004,
+            "utilization": 0.99970048,
+            "min_peak_other_utilization": 0.0
+          }
+        ],
+        "most_loaded": {
+          "link": 128,
+          "load": 8.0,
+          "flows": 128,
+          "ratio": 0.9660006400000003,
+          "per_demand_rate": 0.12075008000000004,
+          "utilization": 0.99970048,
+          "min_peak_other_utilization": 0.0
+        },
+        "rates": {
+          "sim": {
+            "min": 0.16089088,
+            "p10": 0.22904832000000003,
+            "median": 0.31178752,
+            "mean": 0.31650560000000005,
+            "max": 0.57311232,
+            "jain": 0.9474001460075895
+          },
+          "maxmin_traced": {
+            "min": 0.14857625482625483,
+            "p10": 0.2332446043268923,
+            "median": 0.2897736343830051,
+            "mean": 0.297435914098187,
+            "max": 0.5909435668037208,
+            "jain": 0.9584822211443719
+          }
+        },
+        "sim": {
+          "events": 15920790,
+          "wall_s": 4.42764,
+          "process_s": 4.488041551085189,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "rng",
+        "seed": 2,
+        "mode": "flowlet",
+        "lb": "flowlet",
+        "paths": null,
+        "connections": 1,
+        "switches": 32,
+        "hosts": 256,
+        "flows": 256,
+        "static": {
+          "lp_r": 2.8035998350093663,
+          "lp_status": "Optimal",
+          "ecmp_r": 7.75,
+          "maxmin_even": {
+            "min": 0.12903225806451613,
+            "p10": 0.12903225806451613,
+            "median": 0.17391304347826086,
+            "mean": 0.20033396741627807,
+            "max": 0.34888337468982633,
+            "jain": 0.9194080073869862
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 167,
+          "peak_load": 4.971193235737739,
+          "even_peak_load": 7.75,
+          "load_l1_gap": 0.2171294822982135,
+          "source_links_per_flow": 4.6796875
+        },
+        "hot_links": [
+          {
+            "link": 47,
+            "load": 4.971193235737739,
+            "flows": 37,
+            "ratio": 0.8673561228138574,
+            "per_demand_rate": 0.1744764449264341,
+            "utilization": 0.89796096,
+            "min_peak_other_utilization": 1.00002304
+          }
+        ],
+        "most_loaded": {
+          "link": 47,
+          "load": 4.971193235737739,
+          "flows": 37,
+          "ratio": 0.8673561228138574,
+          "per_demand_rate": 0.1744764449264341,
+          "utilization": 0.89796096,
+          "min_peak_other_utilization": 1.00002304
+        },
+        "rates": {
+          "sim": {
+            "min": 0.032768,
+            "p10": 0.06488064,
+            "median": 0.32833535999999997,
+            "mean": 0.33366399999999996,
+            "max": 0.93454336,
+            "jain": 0.7094808685931264
+          },
+          "maxmin_traced": {
+            "min": 0.20115894767699513,
+            "p10": 0.20115894767699513,
+            "median": 0.26537871337365976,
+            "mean": 0.30060515299019697,
+            "max": 0.7472758580253809,
+            "jain": 0.8761339639832285
+          }
+        },
+        "sim": {
+          "events": 13442459,
+          "wall_s": 2.05911,
+          "process_s": 2.069332921062596,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "rng",
+        "seed": 2,
+        "mode": "oblivious-32768",
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 1,
+        "switches": 32,
+        "hosts": 256,
+        "flows": 256,
+        "static": {
+          "lp_r": 2.8035998350093663,
+          "lp_status": "Optimal",
+          "ecmp_r": 7.75,
+          "maxmin_even": {
+            "min": 0.12903225806451613,
+            "p10": 0.12903225806451613,
+            "median": 0.17391304347826086,
+            "mean": 0.20033396741627807,
+            "max": 0.34888337468982633,
+            "jain": 0.9194080073869862
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 256,
+          "peak_load": 7.754762590020213,
+          "even_peak_load": 7.75,
+          "load_l1_gap": 0.014700929302284001,
+          "source_links_per_flow": 8.0
+        },
+        "hot_links": [
+          {
+            "link": 128,
+            "load": 7.754762590020213,
+            "flows": 40,
+            "ratio": 0.9431378110091243,
+            "per_demand_rate": 0.12162046227216171,
+            "utilization": 1.00003328,
+            "min_peak_other_utilization": 0.97025024
+          }
+        ],
+        "most_loaded": {
+          "link": 128,
+          "load": 7.754762590020213,
+          "flows": 40,
+          "ratio": 0.9431378110091243,
+          "per_demand_rate": 0.12162046227216171,
+          "utilization": 1.00003328,
+          "min_peak_other_utilization": 0.97025024
+        },
+        "rates": {
+          "sim": {
+            "min": 0.032768,
+            "p10": 0.12091392000000001,
+            "median": 0.23314432000000002,
+            "mean": 0.23790335999999998,
+            "max": 0.48103424,
+            "jain": 0.8761418732327849
+          },
+          "maxmin_traced": {
+            "min": 0.12895301286037095,
+            "p10": 0.12895301286037095,
+            "median": 0.17415381199969182,
+            "mean": 0.20181857639850215,
+            "max": 0.35761147385019865,
+            "jain": 0.9164119627367885
+          }
+        },
+        "sim": {
+          "events": 9823965,
+          "wall_s": 1.70185,
+          "process_s": 1.716154669993557,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "rng",
+        "seed": 2,
+        "mode": "oblivious-256",
+        "lb": "oblivious",
+        "paths": 256,
+        "connections": 1,
+        "switches": 32,
+        "hosts": 256,
+        "flows": 256,
+        "static": {
+          "lp_r": 2.8035998350093663,
+          "lp_status": "Optimal",
+          "ecmp_r": 7.75,
+          "maxmin_even": {
+            "min": 0.12903225806451613,
+            "p10": 0.12903225806451613,
+            "median": 0.17391304347826086,
+            "mean": 0.20033396741627807,
+            "max": 0.34888337468982633,
+            "jain": 0.9194080073869862
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 256,
+          "peak_load": 7.635665358512042,
+          "even_peak_load": 7.75,
+          "load_l1_gap": 0.029115091472402793,
+          "source_links_per_flow": 8.0
+        },
+        "hot_links": [
+          {
+            "link": 128,
+            "load": 7.635665358512042,
+            "flows": 40,
+            "ratio": 0.9629477329288567,
+            "per_demand_rate": 0.12611183017016162,
+            "utilization": 0.9999872,
+            "min_peak_other_utilization": 0.98202624
+          }
+        ],
+        "most_loaded": {
+          "link": 128,
+          "load": 7.635665358512042,
+          "flows": 40,
+          "ratio": 0.9629477329288567,
+          "per_demand_rate": 0.12611183017016162,
+          "utilization": 0.9999872,
+          "min_peak_other_utilization": 0.98202624
+        },
+        "rates": {
+          "sim": {
+            "min": 0.03637248,
+            "p10": 0.10928128000000001,
+            "median": 0.23592960000000002,
+            "mean": 0.23830656,
+            "max": 0.5062656,
+            "jain": 0.8609804421638109
+          },
+          "maxmin_traced": {
+            "min": 0.13096435648338436,
+            "p10": 0.13096435648338436,
+            "median": 0.18012022435239566,
+            "mean": 0.20048360124619424,
+            "max": 0.36515795800290024,
+            "jain": 0.9176309455103946
+          }
+        },
+        "sim": {
+          "events": 9851689,
+          "wall_s": 1.78751,
+          "process_s": 1.8009101849747822,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "rng",
+        "seed": 2,
+        "mode": "reps-256",
+        "lb": "reps",
+        "paths": 256,
+        "connections": 1,
+        "switches": 32,
+        "hosts": 256,
+        "flows": 256,
+        "static": {
+          "lp_r": 2.8035998350093663,
+          "lp_status": "Optimal",
+          "ecmp_r": 7.75,
+          "maxmin_even": {
+            "min": 0.12903225806451613,
+            "p10": 0.12903225806451613,
+            "median": 0.17391304347826086,
+            "mean": 0.20033396741627807,
+            "max": 0.34888337468982633,
+            "jain": 0.9194080073869862
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 256,
+          "peak_load": 5.943847464128194,
+          "even_peak_load": 7.75,
+          "load_l1_gap": 0.11237521619209728,
+          "source_links_per_flow": 8.0
+        },
+        "hot_links": [
+          {
+            "link": 128,
+            "load": 5.943847464128194,
+            "flows": 40,
+            "ratio": 0.9629168506566258,
+            "per_demand_rate": 0.16200228159755783,
+            "utilization": 1.00005376,
+            "min_peak_other_utilization": 0.99649536
+          }
+        ],
+        "most_loaded": {
+          "link": 128,
+          "load": 5.943847464128194,
+          "flows": 40,
+          "ratio": 0.9629168506566258,
+          "per_demand_rate": 0.16200228159755783,
+          "utilization": 1.00005376,
+          "min_peak_other_utilization": 0.99649536
+        },
+        "rates": {
+          "sim": {
+            "min": 0.05210112,
+            "p10": 0.14450688,
+            "median": 0.28540928,
+            "mean": 0.28067584,
+            "max": 0.57737216,
+            "jain": 0.9010022297608998
+          },
+          "maxmin_traced": {
+            "min": 0.16824119495581194,
+            "p10": 0.16824119495581194,
+            "median": 0.24489722100840525,
+            "mean": 0.2463429883750929,
+            "max": 0.3907795662626029,
+            "jain": 0.9407772520928489
+          }
+        },
+        "sim": {
+          "events": 11281517,
+          "wall_s": 2.07148,
+          "process_s": 2.0849900930188596,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "rng",
+        "seed": 3,
+        "mode": "single-1",
+        "lb": "single",
+        "paths": null,
+        "connections": 1,
+        "switches": 32,
+        "hosts": 256,
+        "flows": 256,
+        "static": {
+          "lp_r": 2.6257743142330323,
+          "lp_status": "Optimal",
+          "ecmp_r": 6.0,
+          "maxmin_even": {
+            "min": 0.16666666666666666,
+            "p10": 0.16666666666666666,
+            "median": 0.20454545454545456,
+            "mean": 0.21294545596016182,
+            "max": 0.2857142857142857,
+            "jain": 0.9767763443949838
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "peak_load": 8.0,
+          "even_peak_load": 6.0,
+          "load_l1_gap": 0.413447782546495,
+          "source_links_per_flow": 1.0703125
+        },
+        "hot_links": [
+          {
+            "link": 79,
+            "load": 8.0,
+            "flows": 8,
+            "ratio": 0.8500019200000001,
+            "per_demand_rate": 0.10625024000000001,
+            "utilization": 0.85574656,
+            "min_peak_other_utilization": 0.99974656
+          },
+          {
+            "link": 235,
+            "load": 8.0,
+            "flows": 8,
+            "ratio": 0.9794355200000001,
+            "per_demand_rate": 0.12242944000000001,
+            "utilization": 0.99997184,
+            "min_peak_other_utilization": 0.60220416
+          }
+        ],
+        "most_loaded": {
+          "link": 79,
+          "load": 8.0,
+          "flows": 8,
+          "ratio": 0.8500019200000001,
+          "per_demand_rate": 0.10625024000000001,
+          "utilization": 0.85574656,
+          "min_peak_other_utilization": 0.99974656
+        },
+        "rates": {
+          "sim": {
+            "min": 0.01015808,
+            "p10": 0.0385024,
+            "median": 0.25690112,
+            "mean": 0.28977408000000004,
+            "max": 0.9109504,
+            "jain": 0.6406353085909706
+          },
+          "maxmin_traced": {
+            "min": 0.125,
+            "p10": 0.14285714285714285,
+            "median": 0.24999999999999997,
+            "mean": 0.2582625454695767,
+            "max": 0.75,
+            "jain": 0.8642681844443688
+          }
+        },
+        "sim": {
+          "events": 12316050,
+          "wall_s": 1.91341,
+          "process_s": 1.922233794000931,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "rng",
+        "seed": 3,
+        "mode": "single-4",
+        "lb": "single",
+        "paths": null,
+        "connections": 4,
+        "switches": 32,
+        "hosts": 256,
+        "flows": 1024,
+        "static": {
+          "lp_r": 2.6257743142330323,
+          "lp_status": "Optimal",
+          "ecmp_r": 6.0,
+          "maxmin_even": {
+            "min": 0.16666666666666666,
+            "p10": 0.16666666666666666,
+            "median": 0.20454545454545456,
+            "mean": 0.21294545596016182,
+            "max": 0.2857142857142857,
+            "jain": 0.9767763443949838
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "peak_load": 7.5,
+          "even_peak_load": 6.0,
+          "load_l1_gap": 0.21030042918454936,
+          "source_links_per_flow": 1.103515625
+        },
+        "hot_links": [
+          {
+            "link": 86,
+            "load": 7.5,
+            "flows": 30,
+            "ratio": 0.9764863999999999,
+            "per_demand_rate": 0.13019818666666666,
+            "utilization": 0.9998592,
+            "min_peak_other_utilization": 0.0
+          }
+        ],
+        "most_loaded": {
+          "link": 86,
+          "load": 7.5,
+          "flows": 30,
+          "ratio": 0.9764863999999999,
+          "per_demand_rate": 0.13019818666666666,
+          "utilization": 0.9998592,
+          "min_peak_other_utilization": 0.0
+        },
+        "rates": {
+          "sim": {
+            "min": 0.06815744,
+            "p10": 0.17334272,
+            "median": 0.32636928,
+            "mean": 0.35208192,
+            "max": 0.78741504,
+            "jain": 0.8408382967223964
+          },
+          "maxmin_traced": {
+            "min": 0.13333333333333333,
+            "p10": 0.2142252182179587,
+            "median": 0.2923958651809529,
+            "mean": 0.3079878318680017,
+            "max": 0.6919114539111793,
+            "jain": 0.9208786123090601
+          }
+        },
+        "sim": {
+          "events": 15248636,
+          "wall_s": 3.02006,
+          "process_s": 3.038821925991215,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "rng",
+        "seed": 3,
+        "mode": "single-16",
+        "lb": "single",
+        "paths": null,
+        "connections": 16,
+        "switches": 32,
+        "hosts": 256,
+        "flows": 4096,
+        "static": {
+          "lp_r": 2.6257743142330323,
+          "lp_status": "Optimal",
+          "ecmp_r": 6.0,
+          "maxmin_even": {
+            "min": 0.16666666666666666,
+            "p10": 0.16666666666666666,
+            "median": 0.20454545454545456,
+            "mean": 0.21294545596016182,
+            "max": 0.2857142857142857,
+            "jain": 0.9767763443949838
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "peak_load": 5.9375,
+          "even_peak_load": 6.0,
+          "load_l1_gap": 0.1109620886981402,
+          "source_links_per_flow": 1.103271484375
+        },
+        "hot_links": [
+          {
+            "link": 102,
+            "load": 5.9375,
+            "flows": 95,
+            "ratio": 0.9768140800000003,
+            "per_demand_rate": 0.1645160555789474,
+            "utilization": 1.00004352,
+            "min_peak_other_utilization": 0.0
+          }
+        ],
+        "most_loaded": {
+          "link": 102,
+          "load": 5.9375,
+          "flows": 95,
+          "ratio": 0.9768140800000003,
+          "per_demand_rate": 0.1645160555789474,
+          "utilization": 1.00004352,
+          "min_peak_other_utilization": 0.0
+        },
+        "rates": {
+          "sim": {
+            "min": 0.18382848,
+            "p10": 0.25247744,
+            "median": 0.33095680000000005,
+            "mean": 0.33622784,
+            "max": 0.56786944,
+            "jain": 0.9618106877168043
+          },
+          "maxmin_traced": {
+            "min": 0.19244455215523726,
+            "p10": 0.2518135383731873,
+            "median": 0.3121557115275842,
+            "mean": 0.3150257789189734,
+            "max": 0.5154686532708499,
+            "jain": 0.9709653097231039
+          }
+        },
+        "sim": {
+          "events": 16309253,
+          "wall_s": 4.28123,
+          "process_s": 4.347863525967114,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "rng",
+        "seed": 3,
+        "mode": "flowlet",
+        "lb": "flowlet",
+        "paths": null,
+        "connections": 1,
+        "switches": 32,
+        "hosts": 256,
+        "flows": 256,
+        "static": {
+          "lp_r": 2.6257743142330323,
+          "lp_status": "Optimal",
+          "ecmp_r": 6.0,
+          "maxmin_even": {
+            "min": 0.16666666666666666,
+            "p10": 0.16666666666666666,
+            "median": 0.20454545454545456,
+            "mean": 0.21294545596016182,
+            "max": 0.2857142857142857,
+            "jain": 0.9767763443949838
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 154,
+          "peak_load": 4.478616290974831,
+          "even_peak_load": 6.0,
+          "load_l1_gap": 0.24493353665845277,
+          "source_links_per_flow": 4.21875
+        },
+        "hot_links": [
+          {
+            "link": 7,
+            "load": 4.478616290974831,
+            "flows": 17,
+            "ratio": 1.069848249135713,
+            "per_demand_rate": 0.23887919384646508,
+            "utilization": 0.999808,
+            "min_peak_other_utilization": 0.61915136
+          }
+        ],
+        "most_loaded": {
+          "link": 7,
+          "load": 4.478616290974831,
+          "flows": 17,
+          "ratio": 1.069848249135713,
+          "per_demand_rate": 0.23887919384646508,
+          "utilization": 0.999808,
+          "min_peak_other_utilization": 0.61915136
+        },
+        "rates": {
+          "sim": {
+            "min": 0.03080192,
+            "p10": 0.06914048,
+            "median": 0.39157759999999997,
+            "mean": 0.35994879999999996,
+            "max": 0.95125504,
+            "jain": 0.7489819135810369
+          },
+          "maxmin_traced": {
+            "min": 0.2232832497874777,
+            "p10": 0.22474369867511276,
+            "median": 0.29586503899195876,
+            "mean": 0.3303782197889167,
+            "max": 0.9369025043833856,
+            "jain": 0.9114686075509023
+          }
+        },
+        "sim": {
+          "events": 13969997,
+          "wall_s": 2.22266,
+          "process_s": 2.232893529930152,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "rng",
+        "seed": 3,
+        "mode": "oblivious-32768",
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 1,
+        "switches": 32,
+        "hosts": 256,
+        "flows": 256,
+        "static": {
+          "lp_r": 2.6257743142330323,
+          "lp_status": "Optimal",
+          "ecmp_r": 6.0,
+          "maxmin_even": {
+            "min": 0.16666666666666666,
+            "p10": 0.16666666666666666,
+            "median": 0.20454545454545456,
+            "mean": 0.21294545596016182,
+            "max": 0.2857142857142857,
+            "jain": 0.9767763443949838
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 256,
+          "peak_load": 5.960388456900058,
+          "even_peak_load": 6.0,
+          "load_l1_gap": 0.013287816859593895,
+          "source_links_per_flow": 8.0
+        },
+        "hot_links": [
+          {
+            "link": 102,
+            "load": 5.960388456900058,
+            "flows": 32,
+            "ratio": 0.9690320587203897,
+            "per_demand_rate": 0.16257867515305774,
+            "utilization": 0.99980288,
+            "min_peak_other_utilization": 0.98190848
+          }
+        ],
+        "most_loaded": {
+          "link": 102,
+          "load": 5.960388456900058,
+          "flows": 32,
+          "ratio": 0.9690320587203897,
+          "per_demand_rate": 0.16257867515305774,
+          "utilization": 0.99980288,
+          "min_peak_other_utilization": 0.98190848
+        },
+        "rates": {
+          "sim": {
+            "min": 0.08421376,
+            "p10": 0.14843904000000002,
+            "median": 0.24346624,
+            "mean": 0.24507008,
+            "max": 0.4685824,
+            "jain": 0.9052587945762843
+          },
+          "maxmin_traced": {
+            "min": 0.16777429981805086,
+            "p10": 0.16777429981805086,
+            "median": 0.20246641597639442,
+            "mean": 0.21465666701108355,
+            "max": 0.2987222336511386,
+            "jain": 0.9735693690701163
+          }
+        },
+        "sim": {
+          "events": 9988000,
+          "wall_s": 1.76561,
+          "process_s": 1.7795537089696154,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "rng",
+        "seed": 3,
+        "mode": "oblivious-256",
+        "lb": "oblivious",
+        "paths": 256,
+        "connections": 1,
+        "switches": 32,
+        "hosts": 256,
+        "flows": 256,
+        "static": {
+          "lp_r": 2.6257743142330323,
+          "lp_status": "Optimal",
+          "ecmp_r": 6.0,
+          "maxmin_even": {
+            "min": 0.16666666666666666,
+            "p10": 0.16666666666666666,
+            "median": 0.20454545454545456,
+            "mean": 0.21294545596016182,
+            "max": 0.2857142857142857,
+            "jain": 0.9767763443949838
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 256,
+          "peak_load": 6.025262344417536,
+          "even_peak_load": 6.0,
+          "load_l1_gap": 0.024723699257211854,
+          "source_links_per_flow": 8.0
+        },
+        "hot_links": [
+          {
+            "link": 102,
+            "load": 6.025262344417536,
+            "flows": 32,
+            "ratio": 0.984739542376924,
+            "per_demand_rate": 0.1634351313000163,
+            "utilization": 0.99995136,
+            "min_peak_other_utilization": 0.99459584
+          }
+        ],
+        "most_loaded": {
+          "link": 102,
+          "load": 6.025262344417536,
+          "flows": 32,
+          "ratio": 0.984739542376924,
+          "per_demand_rate": 0.1634351313000163,
+          "utilization": 0.99995136,
+          "min_peak_other_utilization": 0.99459584
+        },
+        "rates": {
+          "sim": {
+            "min": 0.06193152,
+            "p10": 0.14319616000000002,
+            "median": 0.24559616,
+            "mean": 0.24595072,
+            "max": 0.4685824,
+            "jain": 0.8983515952358369
+          },
+          "maxmin_traced": {
+            "min": 0.1659678770545999,
+            "p10": 0.1659678770545999,
+            "median": 0.20513561425113216,
+            "mean": 0.21430065337831788,
+            "max": 0.2789326644616636,
+            "jain": 0.9795037827011381
+          }
+        },
+        "sim": {
+          "events": 10018035,
+          "wall_s": 1.72175,
+          "process_s": 1.7350999891059473,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      },
+      {
+        "fabric": "rng",
+        "seed": 3,
+        "mode": "reps-256",
+        "lb": "reps",
+        "paths": 256,
+        "connections": 1,
+        "switches": 32,
+        "hosts": 256,
+        "flows": 256,
+        "static": {
+          "lp_r": 2.6257743142330323,
+          "lp_status": "Optimal",
+          "ecmp_r": 6.0,
+          "maxmin_even": {
+            "min": 0.16666666666666666,
+            "p10": 0.16666666666666666,
+            "median": 0.20454545454545456,
+            "mean": 0.21294545596016182,
+            "max": 0.2857142857142857,
+            "jain": 0.9767763443949838
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 256,
+          "peak_load": 4.464258496091755,
+          "even_peak_load": 6.0,
+          "load_l1_gap": 0.12047394541557271,
+          "source_links_per_flow": 8.0
+        },
+        "hot_links": [
+          {
+            "link": 102,
+            "load": 4.464258496091755,
+            "flows": 32,
+            "ratio": 0.9872034936019449,
+            "per_demand_rate": 0.22113493079896568,
+            "utilization": 1.00015104,
+            "min_peak_other_utilization": 0.99997184
+          }
+        ],
+        "most_loaded": {
+          "link": 102,
+          "load": 4.464258496091755,
+          "flows": 32,
+          "ratio": 0.9872034936019449,
+          "per_demand_rate": 0.22113493079896568,
+          "utilization": 1.00015104,
+          "min_peak_other_utilization": 0.99997184
+        },
+        "rates": {
+          "sim": {
+            "min": 0.09469952,
+            "p10": 0.18137088,
+            "median": 0.299008,
+            "mean": 0.29375104,
+            "max": 0.5111808,
+            "jain": 0.9254577160298723
+          },
+          "maxmin_traced": {
+            "min": 0.22400136570842663,
+            "p10": 0.22400136570842663,
+            "median": 0.2663877141477675,
+            "mean": 0.270577533049183,
+            "max": 0.3458254603913631,
+            "jain": 0.9848612579793659
+          }
+        },
+        "sim": {
+          "events": 11548759,
+          "wall_s": 2.13317,
+          "process_s": 2.1455451770452783,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.002,
+          "window_s": 0.001
+        }
+      }
+    ],
+    "speed": [
+      {
+        "n": 32,
+        "d": 8,
+        "hosts": 256,
+        "mode": "single-1",
+        "export_s": 0.0020595520036295056,
+        "events": 5742878,
+        "wall_s": 0.741345,
+        "process_s": 0.7493964489549398,
+        "simulated_s": 0.001,
+        "events_per_s": 7746566.038753886,
+        "simulated_us_per_wall_s": 1348.8996351226485,
+        "mean_rate": 0.26847487999999997
+      },
+      {
+        "n": 32,
+        "d": 8,
+        "hosts": 256,
+        "mode": "oblivious-256",
+        "export_s": 0.002047891030088067,
+        "events": 5016216,
+        "wall_s": 0.666789,
+        "process_s": 0.6744639539392665,
+        "simulated_s": 0.001,
+        "events_per_s": 7522943.539860436,
+        "simulated_us_per_wall_s": 1499.7248004991086,
+        "mean_rate": 0.24131840000000002
+      },
+      {
+        "n": 64,
+        "d": 8,
+        "hosts": 512,
+        "mode": "single-1",
+        "export_s": 0.007460366003215313,
+        "events": 11182853,
+        "wall_s": 1.83556,
+        "process_s": 1.8502925670472905,
+        "simulated_s": 0.001,
+        "events_per_s": 6092338.577872693,
+        "simulated_us_per_wall_s": 544.7928697509207,
+        "mean_rate": 0.23361536
+      },
+      {
+        "n": 64,
+        "d": 8,
+        "hosts": 512,
+        "mode": "oblivious-256",
+        "export_s": 0.007536267046816647,
+        "events": 9499455,
+        "wall_s": 1.66405,
+        "process_s": 1.6796867359662428,
+        "simulated_s": 0.001,
+        "events_per_s": 5708635.557825786,
+        "simulated_us_per_wall_s": 600.9434812655869,
+        "mean_rate": 0.20411903999999997
+      },
+      {
+        "n": 128,
+        "d": 8,
+        "hosts": 1024,
+        "mode": "single-1",
+        "export_s": 0.028244606917724013,
+        "events": 21430881,
+        "wall_s": 5.17261,
+        "process_s": 5.201954404008575,
+        "simulated_s": 0.001,
+        "events_per_s": 4143146.496642894,
+        "simulated_us_per_wall_s": 193.32599983373964,
+        "mean_rate": 0.20512768
+      },
+      {
+        "n": 128,
+        "d": 8,
+        "hosts": 1024,
+        "mode": "oblivious-256",
+        "export_s": 0.017414874979294837,
+        "events": 17823252,
+        "wall_s": 4.33781,
+        "process_s": 4.366416548960842,
+        "simulated_s": 0.001,
+        "events_per_s": 4108813.4335067696,
+        "simulated_us_per_wall_s": 230.5310744361786,
+        "mean_rate": 0.17075200000000001
+      },
+      {
+        "n": 256,
+        "d": 8,
+        "hosts": 2048,
+        "mode": "single-1",
+        "export_s": 0.07301023800391704,
+        "events": 41055726,
+        "wall_s": 16.2652,
+        "process_s": 16.33045105205383,
+        "simulated_s": 0.001,
+        "events_per_s": 2524145.1688266974,
+        "simulated_us_per_wall_s": 61.48095320069842,
+        "mean_rate": 0.17947712
+      },
+      {
+        "n": 256,
+        "d": 8,
+        "hosts": 2048,
+        "mode": "oblivious-256",
+        "export_s": 0.07329076994210482,
+        "events": 34606067,
+        "wall_s": 12.95,
+        "process_s": 13.018529214081354,
+        "simulated_s": 0.001,
+        "events_per_s": 2672283.1660231664,
+        "simulated_us_per_wall_s": 77.22007722007723,
+        "mean_rate": 0.1517984
+      }
+    ],
+    "followup": [
+      {
+        "fabric": "fat_tree",
+        "seed": 1,
+        "mode": "oblivious-32768",
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 1,
+        "switches": 44,
+        "hosts": 96,
+        "flows": 96,
+        "static": {
+          "lp_r": 3.0000000004089165,
+          "lp_status": "Optimal",
+          "ecmp_r": 3.0,
+          "maxmin_even": {
+            "min": 0.3333333333333333,
+            "p10": 0.3333333333333333,
+            "median": 0.3888888888888889,
+            "mean": 0.48148148148148157,
+            "max": 1.0,
+            "jain": 0.8047619047619049
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 96,
+          "peak_load": 3.0279853808392563,
+          "even_peak_load": 3.0,
+          "load_l1_gap": 0.006312883187382757,
+          "source_links_per_flow": 4.0
+        },
+        "hot_links": [
+          {
+            "link": 231,
+            "load": 3.0279853808392563,
+            "flows": 24,
+            "ratio": 0.9742846188329735,
+            "per_demand_rate": 0.3217600140998482,
+            "utilization": 0.9881270857142858,
+            "min_peak_other_utilization": 0.98202624
+          }
+        ],
+        "most_loaded": {
+          "link": 231,
+          "load": 3.0279853808392563,
+          "flows": 24,
+          "ratio": 0.9742846188329735,
+          "per_demand_rate": 0.3217600140998482,
+          "utilization": 0.9881270857142858,
+          "min_peak_other_utilization": 0.98202624
+        },
+        "rates": {
+          "sim": {
+            "min": 0.20840448,
+            "p10": 0.2474218057142857,
+            "median": 0.42610102857142856,
+            "mean": 0.47977374476190476,
+            "max": 0.9615067428571428,
+            "jain": 0.8109517248426824
+          },
+          "maxmin_traced": {
+            "min": 0.3302525852099172,
+            "p10": 0.3302525852099172,
+            "median": 0.38368354289481144,
+            "mean": 0.4772571484480072,
+            "max": 0.99662523517965,
+            "jain": 0.8040366946990304
+          }
+        },
+        "sim": {
+          "events": 30781949,
+          "wall_s": 3.86413,
+          "process_s": 3.872620190959424,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.008,
+          "window_s": 0.007
+        }
+      },
+      {
+        "fabric": "fat_tree",
+        "seed": 2,
+        "mode": "oblivious-32768",
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 1,
+        "switches": 44,
+        "hosts": 96,
+        "flows": 96,
+        "static": {
+          "lp_r": 2.500000000465207,
+          "lp_status": "Optimal",
+          "ecmp_r": 2.5,
+          "maxmin_even": {
+            "min": 0.4,
+            "p10": 0.4,
+            "median": 0.4,
+            "mean": 0.525,
+            "max": 1.0,
+            "jain": 0.8227611940298507
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 96,
+          "peak_load": 2.5213820061483787,
+          "even_peak_load": 2.5,
+          "load_l1_gap": 0.00582153824609222,
+          "source_links_per_flow": 4.0
+        },
+        "hot_links": [
+          {
+            "link": 249,
+            "load": 2.5213820061483787,
+            "flows": 20,
+            "ratio": 0.9691049165125721,
+            "per_demand_rate": 0.3843546571481093,
+            "utilization": 0.9775016228571428,
+            "min_peak_other_utilization": 0.9793579885714285
+          }
+        ],
+        "most_loaded": {
+          "link": 249,
+          "load": 2.5213820061483787,
+          "flows": 20,
+          "ratio": 0.9691049165125721,
+          "per_demand_rate": 0.3843546571481093,
+          "utilization": 0.9775016228571428,
+          "min_peak_other_utilization": 0.9793579885714285
+        },
+        "rates": {
+          "sim": {
+            "min": 0.29683126857142855,
+            "p10": 0.33334418285714285,
+            "median": 0.4235498057142857,
+            "mean": 0.5191363047619048,
+            "max": 0.9658602057142858,
+            "jain": 0.8328617796494013
+          },
+          "maxmin_traced": {
+            "min": 0.3966078910539952,
+            "p10": 0.3966078910539952,
+            "median": 0.3978273115290685,
+            "mean": 0.5218258757782253,
+            "max": 0.9983348421871273,
+            "jain": 0.8226884691628212
+          }
+        },
+        "sim": {
+          "events": 32195116,
+          "wall_s": 4.19477,
+          "process_s": 4.202847211970948,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.008,
+          "window_s": 0.007
+        }
+      },
+      {
+        "fabric": "fat_tree",
+        "seed": 3,
+        "mode": "oblivious-32768",
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 1,
+        "switches": 44,
+        "hosts": 96,
+        "flows": 96,
+        "static": {
+          "lp_r": 2.500000001215457,
+          "lp_status": "Optimal",
+          "ecmp_r": 2.5,
+          "maxmin_even": {
+            "min": 0.4,
+            "p10": 0.4,
+            "median": 0.4,
+            "mean": 0.525,
+            "max": 1.0,
+            "jain": 0.8227611940298507
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 96,
+          "peak_load": 2.536333555614038,
+          "even_peak_load": 2.5,
+          "load_l1_gap": 0.00553140688168044,
+          "source_links_per_flow": 4.0
+        },
+        "hot_links": [
+          {
+            "link": 240,
+            "load": 2.536333555614038,
+            "flows": 20,
+            "ratio": 0.9764931017884105,
+            "per_demand_rate": 0.3850018463174907,
+            "utilization": 0.9872120685714285,
+            "min_peak_other_utilization": 0.987283017142857
+          }
+        ],
+        "most_loaded": {
+          "link": 240,
+          "load": 2.536333555614038,
+          "flows": 20,
+          "ratio": 0.9764931017884105,
+          "per_demand_rate": 0.3850018463174907,
+          "utilization": 0.9872120685714285,
+          "min_peak_other_utilization": 0.987283017142857
+        },
+        "rates": {
+          "sim": {
+            "min": 0.27810669714285713,
+            "p10": 0.3287566628571429,
+            "median": 0.4472832,
+            "mean": 0.5190933942857142,
+            "max": 0.9644090514285715,
+            "jain": 0.8337709007425846
+          },
+          "maxmin_traced": {
+            "min": 0.3942699089347116,
+            "p10": 0.3942699089347116,
+            "median": 0.3977896294920441,
+            "mean": 0.5221458000612186,
+            "max": 0.9978681193336063,
+            "jain": 0.8223254219609045
+          }
+        },
+        "sim": {
+          "events": 32204123,
+          "wall_s": 4.04642,
+          "process_s": 4.053863981971517,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.008,
+          "window_s": 0.007
+        }
+      },
+      {
+        "fabric": "fat_tree",
+        "seed": 4,
+        "mode": "oblivious-32768",
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 1,
+        "switches": 44,
+        "hosts": 96,
+        "flows": 96,
+        "static": {
+          "lp_r": 2.0000000299178766,
+          "lp_status": "Optimal",
+          "ecmp_r": 2.0,
+          "maxmin_even": {
+            "min": 0.5,
+            "p10": 0.5,
+            "median": 0.5,
+            "mean": 0.6666666666666666,
+            "max": 1.0,
+            "jain": 0.8888888888888888
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 96,
+          "peak_load": 2.0195099831105545,
+          "even_peak_load": 2.0,
+          "load_l1_gap": 0.005333172417790505,
+          "source_links_per_flow": 4.0
+        },
+        "hot_links": [
+          {
+            "link": 234,
+            "load": 2.0195099831105545,
+            "flows": 16,
+            "ratio": 0.9701538301520096,
+            "per_demand_rate": 0.48039070777839293,
+            "utilization": 0.97942528,
+            "min_peak_other_utilization": 0.9818404571428571
+          }
+        ],
+        "most_loaded": {
+          "link": 234,
+          "load": 2.0195099831105545,
+          "flows": 16,
+          "ratio": 0.9701538301520096,
+          "per_demand_rate": 0.48039070777839293,
+          "utilization": 0.97942528,
+          "min_peak_other_utilization": 0.9818404571428571
+        },
+        "rates": {
+          "sim": {
+            "min": 0.41872822857142855,
+            "p10": 0.45503049142857144,
+            "median": 0.50364416,
+            "mean": 0.6376101790476191,
+            "max": 0.9682475885714286,
+            "jain": 0.8901841777344986
+          },
+          "maxmin_traced": {
+            "min": 0.4951696244946251,
+            "p10": 0.4951696244946251,
+            "median": 0.49733024222993805,
+            "mean": 0.6622910267659509,
+            "max": 0.9964317202929683,
+            "jain": 0.8887970750811938
+          }
+        },
+        "sim": {
+          "events": 36127871,
+          "wall_s": 4.69339,
+          "process_s": 4.7008856809698045,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.008,
+          "window_s": 0.007
+        }
+      },
+      {
+        "fabric": "fat_tree",
+        "seed": 5,
+        "mode": "oblivious-32768",
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 1,
+        "switches": 44,
+        "hosts": 96,
+        "flows": 96,
+        "static": {
+          "lp_r": 2.500000001473755,
+          "lp_status": "Optimal",
+          "ecmp_r": 2.5,
+          "maxmin_even": {
+            "min": 0.4,
+            "p10": 0.4,
+            "median": 0.4,
+            "mean": 0.525,
+            "max": 1.0,
+            "jain": 0.8227611940298507
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 96,
+          "peak_load": 2.5293889265209226,
+          "even_peak_load": 2.5,
+          "load_l1_gap": 0.0059244001354079034,
+          "source_links_per_flow": 4.0
+        },
+        "hot_links": [
+          {
+            "link": 213,
+            "load": 2.5293889265209226,
+            "flows": 20,
+            "ratio": 0.9717326298223052,
+            "per_demand_rate": 0.38417683403037833,
+            "utilization": 0.986197577142857,
+            "min_peak_other_utilization": 0.9850660571428571
+          }
+        ],
+        "most_loaded": {
+          "link": 213,
+          "load": 2.5293889265209226,
+          "flows": 20,
+          "ratio": 0.9717326298223052,
+          "per_demand_rate": 0.38417683403037833,
+          "utilization": 0.986197577142857,
+          "min_peak_other_utilization": 0.9850660571428571
+        },
+        "rates": {
+          "sim": {
+            "min": 0.17919414857142857,
+            "p10": 0.31953481142857143,
+            "median": 0.45109833142857136,
+            "mean": 0.5189705142857143,
+            "max": 0.9667028114285715,
+            "jain": 0.831162566727488
+          },
+          "maxmin_traced": {
+            "min": 0.3953524068658993,
+            "p10": 0.3953524068658993,
+            "median": 0.39734167197289716,
+            "mean": 0.5209250150323609,
+            "max": 0.9975348466898868,
+            "jain": 0.8219448541054295
+          }
+        },
+        "sim": {
+          "events": 32128053,
+          "wall_s": 4.05335,
+          "process_s": 4.0606070179492235,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.008,
+          "window_s": 0.007
+        }
+      },
+      {
+        "fabric": "fat_tree",
+        "seed": 6,
+        "mode": "oblivious-32768",
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 1,
+        "switches": 44,
+        "hosts": 96,
+        "flows": 96,
+        "static": {
+          "lp_r": 3.000000000085785,
+          "lp_status": "Optimal",
+          "ecmp_r": 3.0,
+          "maxmin_even": {
+            "min": 0.3333333333333333,
+            "p10": 0.3333333333333333,
+            "median": 0.3888888888888889,
+            "mean": 0.4907407407407407,
+            "max": 1.0,
+            "jain": 0.8099769319492502
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 96,
+          "peak_load": 3.050564472771693,
+          "even_peak_load": 3.0,
+          "load_l1_gap": 0.005925450163940207,
+          "source_links_per_flow": 4.0
+        },
+        "hot_links": [
+          {
+            "link": 252,
+            "load": 3.050564472771693,
+            "flows": 24,
+            "ratio": 0.9776091635578028,
+            "per_demand_rate": 0.32046828456949905,
+            "utilization": 0.9901290057142857,
+            "min_peak_other_utilization": 0.9813979428571428
+          }
+        ],
+        "most_loaded": {
+          "link": 252,
+          "load": 3.050564472771693,
+          "flows": 24,
+          "ratio": 0.9776091635578028,
+          "per_demand_rate": 0.32046828456949905,
+          "utilization": 0.9901290057142857,
+          "min_peak_other_utilization": 0.9813979428571428
+        },
+        "rates": {
+          "sim": {
+            "min": 0.22291602285714288,
+            "p10": 0.2767491657142857,
+            "median": 0.40615936,
+            "mean": 0.47934268952380954,
+            "max": 0.9599619657142857,
+            "jain": 0.8135155482048647
+          },
+          "maxmin_traced": {
+            "min": 0.32780818400189926,
+            "p10": 0.32780818400189926,
+            "median": 0.3851904214980678,
+            "mean": 0.4865262958086351,
+            "max": 0.9949984185995195,
+            "jain": 0.8080516990791387
+          }
+        },
+        "sim": {
+          "events": 30661210,
+          "wall_s": 3.91127,
+          "process_s": 3.919345048023388,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.008,
+          "window_s": 0.007
+        }
+      },
+      {
+        "fabric": "rng",
+        "seed": 1,
+        "mode": "single-1",
+        "lb": "single",
+        "paths": null,
+        "connections": 1,
+        "switches": 32,
+        "hosts": 256,
+        "flows": 256,
+        "static": {
+          "lp_r": 2.7128082121528743,
+          "lp_status": "Optimal",
+          "ecmp_r": 6.25,
+          "maxmin_even": {
+            "min": 0.16,
+            "p10": 0.16,
+            "median": 0.18597402597402596,
+            "mean": 0.20632125925604183,
+            "max": 0.3254545454545455,
+            "jain": 0.955429048798284
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "peak_load": 10.0,
+          "even_peak_load": 6.25,
+          "load_l1_gap": 0.4637883008356546,
+          "source_links_per_flow": 1.09765625
+        },
+        "hot_links": [
+          {
+            "link": 129,
+            "load": 10.0,
+            "flows": 10,
+            "ratio": 0.9843039085714285,
+            "per_demand_rate": 0.09843039085714285,
+            "utilization": 0.9999725714285714,
+            "min_peak_other_utilization": 0.4273781028571429
+          }
+        ],
+        "most_loaded": {
+          "link": 129,
+          "load": 10.0,
+          "flows": 10,
+          "ratio": 0.9843039085714285,
+          "per_demand_rate": 0.09843039085714285,
+          "utilization": 0.9999725714285714,
+          "min_peak_other_utilization": 0.4273781028571429
+        },
+        "rates": {
+          "sim": {
+            "min": 0.00950272,
+            "p10": 0.0262144,
+            "median": 0.21406866285714285,
+            "mean": 0.26908086857142854,
+            "max": 0.955748937142857,
+            "jain": 0.5578920992996735
+          },
+          "maxmin_traced": {
+            "min": 0.1,
+            "p10": 0.125,
+            "median": 0.2,
+            "mean": 0.23627135261656745,
+            "max": 0.7625,
+            "jain": 0.7396988362466043
+          }
+        },
+        "sim": {
+          "events": 45012616,
+          "wall_s": 6.40153,
+          "process_s": 6.410041355993599,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.008,
+          "window_s": 0.007
+        }
+      },
+      {
+        "fabric": "rng",
+        "seed": 2,
+        "mode": "single-1",
+        "lb": "single",
+        "paths": null,
+        "connections": 1,
+        "switches": 32,
+        "hosts": 256,
+        "flows": 256,
+        "static": {
+          "lp_r": 2.8035998350093663,
+          "lp_status": "Optimal",
+          "ecmp_r": 7.75,
+          "maxmin_even": {
+            "min": 0.12903225806451613,
+            "p10": 0.12903225806451613,
+            "median": 0.17391304347826086,
+            "mean": 0.20033396741627807,
+            "max": 0.34888337468982633,
+            "jain": 0.9194080073869862
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "peak_load": 9.0,
+          "even_peak_load": 7.75,
+          "load_l1_gap": 0.4132231404958678,
+          "source_links_per_flow": 1.078125
+        },
+        "hot_links": [
+          {
+            "link": 79,
+            "load": 9.0,
+            "flows": 9,
+            "ratio": 0.9744266971428571,
+            "per_demand_rate": 0.10826963301587302,
+            "utilization": 0.99999744,
+            "min_peak_other_utilization": 0.58831872
+          }
+        ],
+        "most_loaded": {
+          "link": 79,
+          "load": 9.0,
+          "flows": 9,
+          "ratio": 0.9744266971428571,
+          "per_demand_rate": 0.10826963301587302,
+          "utilization": 0.99999744,
+          "min_peak_other_utilization": 0.58831872
+        },
+        "rates": {
+          "sim": {
+            "min": 0.008379245714285714,
+            "p10": 0.035108571428571426,
+            "median": 0.2310378057142857,
+            "mean": 0.2665649371428571,
+            "max": 0.89063424,
+            "jain": 0.6253749855252363
+          },
+          "maxmin_traced": {
+            "min": 0.1111111111111111,
+            "p10": 0.14285714285714288,
+            "median": 0.2,
+            "mean": 0.2368357824900794,
+            "max": 0.8000000000000004,
+            "jain": 0.8248324698664978
+          }
+        },
+        "sim": {
+          "events": 45831779,
+          "wall_s": 6.36613,
+          "process_s": 6.374880513991229,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.008,
+          "window_s": 0.007
+        }
+      },
+      {
+        "fabric": "rng",
+        "seed": 3,
+        "mode": "single-1",
+        "lb": "single",
+        "paths": null,
+        "connections": 1,
+        "switches": 32,
+        "hosts": 256,
+        "flows": 256,
+        "static": {
+          "lp_r": 2.6257743142330323,
+          "lp_status": "Optimal",
+          "ecmp_r": 6.0,
+          "maxmin_even": {
+            "min": 0.16666666666666666,
+            "p10": 0.16666666666666666,
+            "median": 0.20454545454545456,
+            "mean": 0.21294545596016182,
+            "max": 0.2857142857142857,
+            "jain": 0.9767763443949838
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "peak_load": 8.0,
+          "even_peak_load": 6.0,
+          "load_l1_gap": 0.413447782546495,
+          "source_links_per_flow": 1.0703125
+        },
+        "hot_links": [
+          {
+            "link": 79,
+            "load": 8.0,
+            "flows": 8,
+            "ratio": 0.8723309714285714,
+            "per_demand_rate": 0.10904137142857143,
+            "utilization": 0.87659008,
+            "min_peak_other_utilization": 0.9999572114285715
+          },
+          {
+            "link": 235,
+            "load": 8.0,
+            "flows": 8,
+            "ratio": 0.9789205942857143,
+            "per_demand_rate": 0.12236507428571429,
+            "utilization": 0.9999901257142857,
+            "min_peak_other_utilization": 0.6050377142857143
+          }
+        ],
+        "most_loaded": {
+          "link": 79,
+          "load": 8.0,
+          "flows": 8,
+          "ratio": 0.8723309714285714,
+          "per_demand_rate": 0.10904137142857143,
+          "utilization": 0.87659008,
+          "min_peak_other_utilization": 0.9999572114285715
+        },
+        "rates": {
+          "sim": {
+            "min": 0.00884736,
+            "p10": 0.032908434285714286,
+            "median": 0.2605992228571429,
+            "mean": 0.2896850285714286,
+            "max": 0.916099657142857,
+            "jain": 0.6415399068423078
+          },
+          "maxmin_traced": {
+            "min": 0.125,
+            "p10": 0.14285714285714285,
+            "median": 0.24999999999999997,
+            "mean": 0.2582625454695767,
+            "max": 0.75,
+            "jain": 0.8642681844443688
+          }
+        },
+        "sim": {
+          "events": 48975910,
+          "wall_s": 7.20558,
+          "process_s": 7.2142422259785235,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.008,
+          "window_s": 0.007
+        }
+      },
+      {
+        "fabric": "rng",
+        "seed": 4,
+        "mode": "single-1",
+        "lb": "single",
+        "paths": null,
+        "connections": 1,
+        "switches": 32,
+        "hosts": 256,
+        "flows": 256,
+        "static": {
+          "lp_r": 2.730997947518077,
+          "lp_status": "Optimal",
+          "ecmp_r": 5.5,
+          "maxmin_even": {
+            "min": 0.18181818181818182,
+            "p10": 0.18181818181818182,
+            "median": 0.19999999999999998,
+            "mean": 0.21244471858108221,
+            "max": 0.3701867156412611,
+            "jain": 0.9674509559256029
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "peak_load": 9.0,
+          "even_peak_load": 5.5,
+          "load_l1_gap": 0.4147727272727273,
+          "source_links_per_flow": 1.109375
+        },
+        "hot_links": [
+          {
+            "link": 62,
+            "load": 9.0,
+            "flows": 9,
+            "ratio": 0.9853805714285715,
+            "per_demand_rate": 0.10948673015873017,
+            "utilization": 0.9888168228571428,
+            "min_peak_other_utilization": 0.9993208685714285
+          },
+          {
+            "link": 241,
+            "load": 9.0,
+            "flows": 9,
+            "ratio": 0.9861763657142857,
+            "per_demand_rate": 0.10957515174603175,
+            "utilization": 0.9999879314285715,
+            "min_peak_other_utilization": 0.9147713828571428
+          }
+        ],
+        "most_loaded": {
+          "link": 62,
+          "load": 9.0,
+          "flows": 9,
+          "ratio": 0.9853805714285715,
+          "per_demand_rate": 0.10948673015873017,
+          "utilization": 0.9888168228571428,
+          "min_peak_other_utilization": 0.9993208685714285
+        },
+        "rates": {
+          "sim": {
+            "min": 0.010251702857142858,
+            "p10": 0.028554971428571427,
+            "median": 0.22769078857142855,
+            "mean": 0.28840758857142856,
+            "max": 0.957715017142857,
+            "jain": 0.5913108621415754
+          },
+          "maxmin_traced": {
+            "min": 0.1111111111111111,
+            "p10": 0.13194444444444445,
+            "median": 0.20833333333333334,
+            "mean": 0.2568231491815476,
+            "max": 0.8750000000000002,
+            "jain": 0.756471909407833
+          }
+        },
+        "sim": {
+          "events": 48123517,
+          "wall_s": 7.01726,
+          "process_s": 7.025221891934052,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.008,
+          "window_s": 0.007
+        }
+      },
+      {
+        "fabric": "rng",
+        "seed": 5,
+        "mode": "single-1",
+        "lb": "single",
+        "paths": null,
+        "connections": 1,
+        "switches": 32,
+        "hosts": 256,
+        "flows": 256,
+        "static": {
+          "lp_r": 2.821594737262892,
+          "lp_status": "Optimal",
+          "ecmp_r": 6.5,
+          "maxmin_even": {
+            "min": 0.15384615384615385,
+            "p10": 0.15384615384615385,
+            "median": 0.1818181818181818,
+            "mean": 0.19541424681694564,
+            "max": 0.35422910422910425,
+            "jain": 0.9478370717112232
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "peak_load": 11.0,
+          "even_peak_load": 6.5,
+          "load_l1_gap": 0.43015214384508993,
+          "source_links_per_flow": 1.09765625
+        },
+        "hot_links": [
+          {
+            "link": 100,
+            "load": 11.0,
+            "flows": 11,
+            "ratio": 0.9952577828571426,
+            "per_demand_rate": 0.09047798025974024,
+            "utilization": 0.9999798857142858,
+            "min_peak_other_utilization": 0.46506422857142854
+          },
+          {
+            "link": 187,
+            "load": 11.0,
+            "flows": 11,
+            "ratio": 0.991466057142857,
+            "per_demand_rate": 0.09013327792207791,
+            "utilization": 0.9999579428571428,
+            "min_peak_other_utilization": 0.18771382857142857
+          }
+        ],
+        "most_loaded": {
+          "link": 187,
+          "load": 11.0,
+          "flows": 11,
+          "ratio": 0.991466057142857,
+          "per_demand_rate": 0.09013327792207791,
+          "utilization": 0.9999579428571428,
+          "min_peak_other_utilization": 0.18771382857142857
+        },
+        "rates": {
+          "sim": {
+            "min": 0.00814518857142857,
+            "p10": 0.017273417142857142,
+            "median": 0.1946185142857143,
+            "mean": 0.25263817142857137,
+            "max": 0.9618812342857143,
+            "jain": 0.5565125508239229
+          },
+          "maxmin_traced": {
+            "min": 0.09090909090909091,
+            "p10": 0.11363636363636363,
+            "median": 0.19999999999999998,
+            "mean": 0.21901802624458871,
+            "max": 0.8333333333333334,
+            "jain": 0.7767399019691213
+          }
+        },
+        "sim": {
+          "events": 43094934,
+          "wall_s": 6.23607,
+          "process_s": 6.244647628045641,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.008,
+          "window_s": 0.007
+        }
+      },
+      {
+        "fabric": "rng",
+        "seed": 6,
+        "mode": "single-1",
+        "lb": "single",
+        "paths": null,
+        "connections": 1,
+        "switches": 32,
+        "hosts": 256,
+        "flows": 256,
+        "static": {
+          "lp_r": 2.7187418232326284,
+          "lp_status": "Optimal",
+          "ecmp_r": 5.5,
+          "maxmin_even": {
+            "min": 0.18181818181818182,
+            "p10": 0.18181818181818182,
+            "median": 0.2177822177822178,
+            "mean": 0.22093479437229444,
+            "max": 0.31868131868131877,
+            "jain": 0.974503981223652
+          }
+        },
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "peak_load": 10.0,
+          "even_peak_load": 5.5,
+          "load_l1_gap": 0.4427966101694915,
+          "source_links_per_flow": 1.10546875
+        },
+        "hot_links": [
+          {
+            "link": 89,
+            "load": 10.0,
+            "flows": 10,
+            "ratio": 0.9885169371428572,
+            "per_demand_rate": 0.09885169371428572,
+            "utilization": 1.0000164571428571,
+            "min_peak_other_utilization": 0.8319275885714286
+          }
+        ],
+        "most_loaded": {
+          "link": 89,
+          "load": 10.0,
+          "flows": 10,
+          "ratio": 0.9885169371428572,
+          "per_demand_rate": 0.09885169371428572,
+          "utilization": 1.0000164571428571,
+          "min_peak_other_utilization": 0.8319275885714286
+        },
+        "rates": {
+          "sim": {
+            "min": 0.008987794285714286,
+            "p10": 0.0237568,
+            "median": 0.18598180571428571,
+            "mean": 0.2782944914285714,
+            "max": 0.9922618514285715,
+            "jain": 0.5502407704916799
+          },
+          "maxmin_traced": {
+            "min": 0.1,
+            "p10": 0.11111111111111112,
+            "median": 0.2,
+            "mean": 0.24279203869047616,
+            "max": 1.0000000000000002,
+            "jain": 0.7230016070488173
+          }
+        },
+        "sim": {
+          "events": 45571687,
+          "wall_s": 6.58381,
+          "process_s": 6.592091958038509,
+          "rtt_ps": 13996800,
+          "bdp_pkt": 43,
+          "queue_bytes": 176128,
+          "simulated_s": 0.008,
+          "window_s": 0.007
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+# Separate follow-up to p3u8-large/20261209T031946Z-81058d9. The original
+# 131072 screen failed at n=4048, while 262144 never completed a screen.
+experiment: p3u8-resume-262144
+kind: tier_crossover
+ports: [128]
+gpus: [262144]
+curve: {lo: 262144, hi: 262144, per_octave: 1}
+routing: {spraypoint: {h: [2, 4]}}
+seeds: [1, 2, 3]
+matrices: 2
+workers: 1
+prune_model_above: 1.1
+pass_tolerance: 1.0e-4
+step: 0.03
+lp_checks:
+  - {endpoints: 262144, ports: 128, rng: all_rail, h: [4], matrices: 1}
+lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1, time_limit: 3600}

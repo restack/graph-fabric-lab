@@ -1,0 +1,14 @@
+2026-12-15 14:04:59,794 INFO experiment p3u8-resume-131072 kind tier_crossover seeds [1, 2, 3]
+2026-12-15 14:04:59,794 INFO git commit b7ae8d7e736236cdc6ff4174ffd0c6af84bcac15
+2026-12-15 14:05:00,556 INFO 128p 131072 GPUs: all-rail tree 5120 (3 tiers), per-rail Clos 5120 (3 tiers), bound 3048, all-rail RNG model 4048, per-rail RNG model 3760
+2026-12-15 14:38:38,588 INFO [2 LPs, 2018 s] n=4176 d=96 c=31..32 p=40 h=4 seed 1 matrix 0: LP r 0.96874 (Optimal, 2513202 cols, 1895 s) ECMP r 15.530 verify True
+2026-12-15 14:42:40,628 INFO [2 LPs, 2260 s] n=4176 d=96 c=31..32 p=96 h=4 seed 1 matrix 0: LP r 0.96407 (Optimal, 2147153 cols, 2158 s) ECMP r 15.529 verify True
+2026-12-15 14:42:40,628 INFO 128p-131072-all_rail-h4: screen n=4176 d=96 c=31..32: p=40 h=4 0.9687, p=96 h=4 0.9641 -> pass
+2026-12-15 15:15:04,530 INFO [7 LPs, 4204 s] n=4176 d=96 c=31..32 p=96 h=4 seed 2 matrix 0: LP r 0.96460 (Optimal, 2151450 cols, 1835 s) ECMP r 15.424 verify True
+2026-12-15 15:18:57,133 INFO [7 LPs, 4437 s] n=4176 d=96 c=31..32 p=96 h=4 seed 2 matrix 1: LP r 0.96440 (Optimal, 2144935 cols, 2067 s) ECMP r 15.536 verify True
+2026-12-15 15:30:38,268 INFO [7 LPs, 5138 s] n=4176 d=96 c=31..32 p=96 h=4 seed 1 matrix 1: LP r 0.96406 (Optimal, 2141917 cols, 2769 s) ECMP r 15.058 verify True
+2026-12-15 15:53:18,485 INFO [7 LPs, 6498 s] n=4176 d=96 c=31..32 p=96 h=4 seed 3 matrix 0: LP r 0.96393 (Optimal, 2147852 cols, 2177 s) ECMP r 14.789 verify True
+2026-12-15 15:56:24,989 INFO [7 LPs, 6684 s] n=4176 d=96 c=31..32 p=96 h=4 seed 3 matrix 1: LP r 0.96409 (Optimal, 2146034 cols, 2133 s) ECMP r 15.159 verify True
+2026-12-15 15:56:24,989 INFO 128p-131072-all_rail-h4: confirm n=4176 p=96 h=4 over 6 LPs: r 0.9642 [0.9639, 0.9646] -> pass
+2026-12-15 15:56:24,989 INFO 128p-131072-all_rail-h4: LP-verified 1:1 at n=4176 d=96 (model n 4048), Clos 5120
+2026-12-15 15:56:24,990 INFO done in 6684.4 s

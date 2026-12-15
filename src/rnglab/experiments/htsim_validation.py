@@ -14,11 +14,12 @@ which links each connection's packets took, and the record holds:
                switch on more than one link (a Spraypoint source may use two: spray, then point
                after a return), the realized peak link load next to oversub.ecmp r, and the L1
                gap between realized and even-split link loads
-  most_loaded  on the realized hottest fabric link, the goodput of the connections on it, each
+  hot_links    on every realized hottest fabric link, the goodput of the connections on it, each
                weighted by the share of its delivered packets that came over the link (all of it
                for one entropy), divided by the link's load to give a rate per unit of demand;
                times the load (ratio) it is 1 when the link the model makes hottest is full of
-               the flows the model puts there
+               the flows the model puts there. most_loaded retains the worst absolute error.
+               The trace spans the simulation, goodput and utilization only the byte window.
   rates        per host pair (its connections summed), in NIC units: min, p10, median, mean,
                Jain index, and the same for the max-min fluid model on the traced paths
   static       LP and ECMP r of the ToR permutation, and the max-min model on the even split
@@ -47,19 +48,31 @@ def run(config: dict, log) -> dict:
         os.environ.setdefault(var, "1")
     sim = config["sim"]
     jobs = [(name, seed, mode) for name in config["fabrics"] for seed in config["seeds"] for mode in config["modes"]]
-    log.info("%d htsim runs in %d workers, htsim %s", len(jobs), config.get("workers", 1), _commit())
-    records = []
+    followup = config.get("followup")
+    extra = []
+    if followup:
+        seeds = config["seeds"] + followup["holdout_seeds"]
+        if len(set(seeds)) != len(seeds):
+            raise ValueError("follow-up seeds must be distinct from each other and the original seeds")
+        extra = [(name, seed, mode) for name, mode in followup["modes"].items() for seed in seeds]
+    total = len(jobs) + len(extra)
+    log.info("%d htsim runs in %d workers, htsim %s", total, config.get("workers", 1), _commit())
+    records, longer = [], []
     t0 = time.perf_counter()
     context = multiprocessing.get_context("spawn")
     with ProcessPoolExecutor(config.get("workers", 1), mp_context=context) as pool:
-        futures = [pool.submit(_one, config["fabrics"][name], sim, seed, mode, config["modes"][mode], name)
-                   for name, seed, mode in jobs]
+        futures = {}
+        for batch, target in ((extra, longer), (jobs, records)):
+            for name, seed, mode in batch:
+                window = followup["sim"] if target is longer else sim
+                future = pool.submit(_one, config["fabrics"][name], window, seed, mode, config["modes"][mode], name)
+                futures[future] = target
         for done, future in enumerate(as_completed(futures), start=1):
             r = future.result()
-            records.append(r)
-            log.info("[%d/%d %.0f s] %s seed %d %s: illegal %d, multipath %d, peak load %.2f (ECMP r %.2f, LP r %.2f), "
+            futures[future].append(r)
+            log.info("[%d/%d %.0f s] %s seed %d %s %g us: illegal %d, multipath %d, peak load %.2f (ECMP r %.2f, LP r %.2f), "
                      "most loaded %.3f, min %.3f mean %.3f (max-min on paths %.3f / %.3f), %d events in %.1f s",
-                     done, len(jobs), time.perf_counter() - t0, r["fabric"], r["seed"], r["mode"],
+                     done, total, time.perf_counter() - t0, r["fabric"], r["seed"], r["mode"], r["sim"]["simulated_s"] * 1e6,
                      r["forwarding"]["illegal"], r["forwarding"]["multipath"], r["forwarding"]["peak_load"],
                      r["static"]["ecmp_r"], r["static"]["lp_r"], r["most_loaded"]["ratio"], r["rates"]["sim"]["min"],
                      r["rates"]["sim"]["mean"], r["rates"]["maxmin_traced"]["min"], r["rates"]["maxmin_traced"]["mean"],
@@ -67,7 +80,27 @@ def run(config: dict, log) -> dict:
     records.sort(key=lambda r: (r["fabric"], r["seed"], list(config["modes"]).index(r["mode"])))
     speed = [_speed(config["speed"], sim, n, mode, log) for n in config["speed"]["sizes"]
              for mode in config["speed"]["modes"]]
-    return {"htsim_commit": _commit(), "records": records, "speed": speed}
+    longer.sort(key=lambda r: (r["fabric"], r["seed"]))
+    return {"htsim_commit": _commit(), "records": records, "speed": speed, "followup": longer}
+
+
+def _hot_links(load, traced, carried, rate, utilization, fabric: int) -> list[dict]:
+    """Evaluate all exact ties, including a link whose flows also cross another bottleneck."""
+    ids = np.flatnonzero(load[:fabric] == load[:fabric].max())
+    ratios = carried[:, ids].T @ rate
+    rows = []
+    paths = traced[:, :fabric].tocsr()
+    for link, ratio in zip(ids, ratios):
+        flows = paths[:, [link]].nonzero()[0]
+        # Remove the link being measured before looking for congestion on the same flows.
+        other = utilization[:fabric].copy()
+        other[link] = 0
+        busiest = [other[paths.indices[paths.indptr[f]:paths.indptr[f+1]]].max() for f in flows]
+        rows.append({"link": int(link), "load": float(load[link]), "flows": len(flows),
+                     "ratio": float(ratio), "per_demand_rate": float(ratio / load[link]),
+                     "utilization": float(utilization[link]),
+                     "min_peak_other_utilization": float(min(busiest))})
+    return rows
 
 
 def _one(spec: dict, sim: dict, seed: int, mode_name: str, mode: dict, fabric_name: str) -> dict:
@@ -98,10 +131,8 @@ def _one(spec: dict, sim: dict, seed: int, mode_name: str, mode: dict, fabric_na
         traced = scipy.sparse.csr_array((np.ones_like(traced.data), traced.indices, traced.indptr), shape=traced.shape)
         carried = traced
     load = traced.T @ weight
-    hot = int(np.argmax(load[: exported.fabric]))
     rate = res.rate()
-    on_hot = float(carried[:, [hot]].toarray().ravel() @ rate)
-    per_demand = on_hot / float(load[hot])
+    hot = _hot_links(load, traced, carried, rate, res.utilization(exported), exported.fabric)
     even = fluid.ecmp_fractions(topo, routing, hosts, exported, pair_src, pair_dst)
     even_load = np.asarray(even.sum(axis=0)).ravel()[: exported.fabric]
     model_traced = fluid.maxmin(traced, exported.capacity)
@@ -119,9 +150,8 @@ def _one(spec: dict, sim: dict, seed: int, mode_name: str, mode: dict, fabric_na
             "load_l1_gap": float(np.abs(load[: exported.fabric] - even_load).sum() / even_load.sum()),
             "source_links_per_flow": _source_links(res.trace, exported, hosts, src),
         },
-        "most_loaded": {"link": hot, "load": float(load[hot]), "per_demand_rate": per_demand, "ratio": on_hot,
-                        "utilization": float(res.utilization(exported)[hot]),
-                        "flows": int((traced[:, [hot]].toarray() > 0).sum())},
+        "hot_links": hot,
+        "most_loaded": max(hot, key=lambda row: abs(row["ratio"] - 1)),
         "rates": {"sim": _stats(_per_pair(rate, conns)), "maxmin_traced": _stats(_per_pair(model_traced, conns))},
         "sim": {k: res.header[k] for k in ("events", "wall_s", "process_s", "rtt_ps", "bdp_pkt", "queue_bytes")}
                | {"simulated_s": res.header["end_ps"] * 1e-12, "window_s": res.window_s},

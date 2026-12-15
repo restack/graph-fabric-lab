@@ -7,6 +7,12 @@ kind: htsim_validation
 seeds: [1, 2, 3]
 workers: 8
 sim: {end_us: 2000, window_us: [1000, 2000]}  # UEC NSCC, 100 Gbps links, MTU 4096, 1 us hops (htsim_graph defaults)
+# Fixed before looking at seeds 4–6. V3 counts packets over the entire run.
+# V4 measures delivered bytes after the same 1 ms warmup as the registered run.
+followup:
+  sim: {end_us: 8000, window_us: [1000, 8000]}
+  holdout_seeds: [4, 5, 6]
+  modes: {fat_tree: oblivious-32768, rng: single-1}
 fabrics:
   rng: {rng: {n: 32, d: 8, p: 4, h: 2}, hosts_per_switch: 8}
   fat_tree: {fat_tree: {ports: 8, oversub: 3, pods: 4}, hosts_per_switch: 4}

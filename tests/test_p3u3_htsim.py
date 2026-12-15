@@ -1,4 +1,6 @@
 import dataclasses
+import importlib.util
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -41,8 +43,8 @@ def test_graph_file_lists_each_physical_link_hosts_and_next_hops(tmp_path):
     f = sections((tmp_path / "g.txt").read_text())
 
     assert f["htsim-graph"] == "1" and f["switches"] == "4" and f["first_hop"] == "next_hop"
-    assert sorted(tuple(sorted(map(int, l))) for l in f["links"]) == [(0, 1), (0, 1), (0, 3), (1, 2), (2, 3)]
-    assert [l for l in f["hosts"]] == [[str(s), "1"] for s in (0, 0, 1, 1, 2, 2, 3, 3)]
+    assert sorted(tuple(sorted(map(int, link))) for link in f["links"]) == [(0, 1), (0, 1), (0, 3), (1, 2), (2, 3)]
+    assert f["hosts"] == [[str(s), "1"] for s in (0, 0, 1, 1, 2, 2, 3, 3)]
     routes = {(int(t), int(u)): sorted(map(int, v)) for t, u, *v in f["routes"]}
     assert routes[(2, 0)] == [1, 3]  # two shortest ways round the ring
     assert routes[(0, 1)] == [0]
@@ -70,6 +72,58 @@ def test_maxmin_by_hand():
     # A demand cap frees capacity for the others.
     capped = scipy.sparse.csr_array(np.array([[1, 0], [1, 0.0]]))
     assert np.allclose(fluid.maxmin(capped, np.array([1.0, 1.0]), demand=np.array([0.2, 5.0])), [0.2, 0.8])
+
+
+def test_all_peak_links_are_measured_independently_of_id():
+    # Equal demand on two links, different bottlenecks and goodput. A hotter host link is excluded.
+    paths = np.array([[1, 0, 1, 1], [1, 0, 0, 1], [0, 1, 0, 1], [0, 1, 0, 1]])
+    rates = np.array([0.4, 0.45, 0.49, 0.49])
+    util = np.array([0.86, 1.0, 0.99, 1.0])
+    for order in ([0, 1, 2, 3], [1, 0, 2, 3]):
+        trace = scipy.sparse.csr_array(paths[:, order])
+        rows = htsim_validation._hot_links(trace.sum(axis=0), trace, trace, rates, util[order], 3)
+        assert {r["link"] for r in rows} == {0, 1}
+        assert sorted(r["ratio"] for r in rows) == pytest.approx([0.85, 0.98])
+        assert all(r["flows"] == 2 and r["load"] == 2 for r in rows)
+        assert rows[order.index(0)]["utilization"] == 0.86
+        assert rows[order.index(0)]["min_peak_other_utilization"] == 0
+
+
+@pytest.fixture(scope="module")
+def p3u3():
+    path = Path(__file__).resolve().parents[1] / "scripts/gate_units/p3u3.py"
+    spec = importlib.util.spec_from_file_location("p3u3_gate", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_v4_checks_all_ties_even_if_first_link_passes(p3u3):
+    good = {"ratio": 0.98}
+    bad = {"ratio": 0.85}
+    assert p3u3._share_errors([{"most_loaded": good}]) == pytest.approx([-0.02])
+    for links in ([good, bad], [bad, good]):
+        gaps = p3u3._share_errors([{"most_loaded": good, "hot_links": links}])
+        assert not p3u3._within(gaps, p3u3.SHARE_TOL)
+
+
+def test_followup_rejects_missing_or_repeated_seeds_and_wrong_window(p3u3):
+    cfg = {"followup": {"holdout_seeds": [4, 5, 6]}}
+    rows = [{"seed": s, "fabric": "fat_tree", "mode": p3u3.SPRAY, "forwarding": {"illegal": 0, "peak_load": 2},
+             "static": {"ecmp_r": 2}, "hot_links": [{"ratio": 1}], "sim": {"simulated_s": 0.008, "window_s": 0.007}}
+            for s in range(1, 7)]
+
+    def passes(sample):
+        gates = []
+        record = {"seeds": [1, 2, 3], "config": cfg, "result": {"followup": sample}}
+        p3u3._followup(lambda *args: gates.append(args[2]), record, [])
+        return gates[0]
+
+    assert passes(rows)
+    assert not passes(rows[:-1])
+    assert not passes(rows[:-1] + [rows[4]])
+    rows[3]["sim"]["window_s"] = 0.001
+    assert not passes(rows)
 
 
 @pytest.mark.parametrize("kind", ["spraypoint", "shortest"])

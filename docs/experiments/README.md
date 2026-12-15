@@ -20,7 +20,7 @@
 | `p3u10-failures` | Phase 3 P3-U10 | 장애 시 collective 완료 시간(phase3/PLAN.md 8절 P3-U10) | - | ToR 232 | 49분 46초 | [p3u10-failures.md](p3u10-failures.md) |
 | `p3u10-figure` | Phase 3 P3-U10 | 장애 시 collective 완료 시간 그림(P3-U10) | - | - | 0.2초 | [p3u10-figure.md](p3u10-figure.md) |
 | `p3u2-collectives` | Phase 3 P3-U2 | RQ3·RQ4 정적 분석과 H1 | random regular, rail-optimized fat-tree | - | 3시간 36분 | [p3u2-collectives.md](p3u2-collectives.md) |
-| `p3u3-htsim-validation` | Phase 3 P3-U3 | 없음 | random regular, fat-tree | ToR 32 | 5분 40초 | [p3u3-htsim-validation.md](p3u3-htsim-validation.md) |
+| `p3u3-htsim-validation` | Phase 3 P3-U3 | 없음 | random regular, fat-tree | ToR 32 | 1분 3초 | [p3u3-htsim-validation.md](p3u3-htsim-validation.md) |
 | `p3u4-figure` | Phase 3 P3-U4 | 없음 | - | - | 0.5초 | [p3u4-figure.md](p3u4-figure.md) |
 | `p3u4-steady-state` | Phase 3 P3-U4 | 없음 | - | - | 16분 23초 | [p3u4-steady-state.md](p3u4-steady-state.md) |
 | `p3u4-transport` | Phase 3 P3-U4 | 없음 | - | - | 3시간 1분 | [p3u4-transport.md](p3u4-transport.md) |
@@ -46,6 +46,8 @@
 | `p3u8-figure` | Phase 3 P3-U8 | 없음 | - | - | 0.1초 | [p3u8-figure.md](p3u8-figure.md) |
 | `p3u8-finish` | Phase 3 P3-U8 | (p3u8-crossover.md)와 같다 | random regular, rail-optimized fat-tree | - | 3분 20초 | [p3u8-finish.md](p3u8-finish.md) |
 | `p3u8-large` | Phase 3 P3-U8 | (p3u8-crossover.md)와 같다 | random regular, rail-optimized fat-tree | - | 1시간 47분 | [p3u8-large.md](p3u8-large.md) |
+| `p3u8-resume-131072` | Phase 3 P3-U8 | (p3u8-large.md)의 128포트 GPU 131,072개에서 rail 전체 RNG와 rail별 Clos 비교 | random regular, rail-optimized fat-tree | - | 1시간 51분 | [p3u8-resume-131072.md](p3u8-resume-131072.md) |
+| `p3u8-resume-262144` | Phase 3 P3-U8 | (p3u8-large.md)의 128포트 GPU 262,144개에서 rail 전체 RNG와 rail별 Clos 비교 | random regular, rail-optimized fat-tree | - | 1시간 0분 | [p3u8-resume-262144.md](p3u8-resume-262144.md) |
 | `p3u9-distributed` | Phase 3 P3-U9 | 없음 | - | ToR 232 | 1시간 9분 | [p3u9-distributed.md](p3u9-distributed.md) |
 | `p3u9-figure` | Phase 3 P3-U9 | 없음 | - | - | 0.4초 | [p3u9-figure.md](p3u9-figure.md) |
 | `p3u9-sensitivity-figure` | Phase 3 P3-U9 | 없음 | - | - | 0.2초 | [p3u9-sensitivity-figure.md](p3u9-sensitivity-figure.md) |
