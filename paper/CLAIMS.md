@@ -40,6 +40,7 @@ Paths are relative to the repository root. U0 through U10 refer to the numbered 
 | Demand normalization, attachment, exclusion of intrahost traffic, one job, synthetic ring aggregation, QPs, uniform packet MoE versus LP skew, 100/400 Gb/s | U2:37–49; U4:40–71,173–184; U9:126–149. Ring coupling check compares two fluid models. |
 | Six-sample search, equal NIC classes, tolerance and larger crossover exception | U1:24–33; U7:50–69; U8:83–96,169–175. |
 | Simulator pin, forwarding and entropy hash, weighted pick and validation | U3:13–21,39–51,80–104; U5:37–48,59–72. All 74 earlier runs match with unit weights. Of 42 validation runs none use a forbidden link. RNG spray error −0.7% to +1.1%. |
+| Two missed checks at 2 ms and 12 follow-up runs at 8 ms | `results/p3u3-htsim-validation/20261215T025536Z-0cc585b/result.json` → result.records and result.followup. V3 uses peak_load/ecmp_r − 1, V4 uses hot_links[].ratio − 1 for every tied peak. Seeds 1–3 include +3.289% for fat-tree spray and −15.000% for single-path RNG (−12.767% at 8 ms). New seeds 4–6 have maximum absolute errors 1.68548% and 1.46194%. See `scripts/gate_units/p3u3.py` and `experiments/p3u3-htsim-validation.yaml`. |
 | Packet parameters, 64-byte trim, optional trimming, 10 μs gap, 32,768/256 entropies, three seeds and time definitions | U4:54–72,86–89; U5:17,90–91; `third_party/uet-htsim/overlay/main_graph.cpp` (COMPOSITE queue and trim_size); Ultra Ethernet overview §§1,3. |
 | Table 1, every design and parameter | U2:24–33 and `results/p3u2-collectives/20261208T052419Z-eb6b6ec/config.yaml` (three designs, h=2); U4:26–36 (dense/sparse); U5:74–85, U6:23–35 (weighted); U10:24–30 (failures). |
 
@@ -69,8 +70,10 @@ Paths are relative to the repository root. U0 through U10 refer to the numbered 
 | 232-ToR p=4/46 samples, counts and range, pair cuts, average common neighbors, 10,672 arcs, LP versus counting bound | U7:50–75, gate C2. Maximum across ordinary and nonadjacent tests is 0.9962. Nine adversarial LPs per p reach 1.0741; routing-independent floor at least 1.064. |
 | 464/1,016-ToR maxima and worst-case size scans: 248/1,024/488, 23/25/21% | U7:87–94,98–106. The sizes pass a necessary condition on the scanned graph seeds. Worst-case sufficiency remains untested. |
 | p=1…45 for 216/224; best worst r 1.0773/1.0465; four h=8 probes for 224 | U7:108–118. |
-| Figure 2, model lines and validity, lower bound, all/per-rail LP dots, two-/three-/four-tier steps and equivalent endpoint problems | U8:23–44,58–79,109–111,132–159; `results/p3u8-crossover/20261209T025926Z-81058d9/result.json` → result.curve; `results/p3u8-figure/20261209T063733Z-db25cb3/result.json` → result.lp_points. |
-| 4P² boundary (size model of §2: eight rails, P-port leaf-spine planes, half of each leaf's ports up; P²/2 NICs per two-tier plane) and first per-rail LP wins (1,136/1,600 and 2,256/3,200); 15.0/22.5% at 262,144; all-rail 15.0/3.1/19.8%; model-only points | U8:15–19,83–109,132–159. Bound applies to designs admitting the specified permutation. For the 128-port all-rail RNG at 65,536 GPUs the loss is model-only. |
+| Figure 2, model lines and validity, lower bound, all/per-rail LP dots, two-/three-/four-tier steps and equivalent endpoint problems | U8:23–44,58–79,109–111,132–159; `results/p3u8-crossover/20261209T025926Z-81058d9/result.json` → result.curve; `results/p3u8-figure/20261209T063733Z-db25cb3/result.json` → result.lp_points, plus the clean 131,072-GPU check below. |
+| 4P² boundary (size model of §2: eight rails, P-port leaf-spine planes, half of each leaf's ports up; P²/2 NICs per two-tier plane) and first per-rail LP wins (1,136/1,600 and 2,256/3,200); 15.0/22.5% at 262,144; all-rail 15.0/3.1/19.8/18.44%; model-only points | U8:15–19,83–109,132–159. Bound applies to designs admitting the specified permutation. For the 128-port all-rail RNG at 65,536 GPUs the loss is model-only. |
+| 128-port all-rail follow-up, Figure 2 and design map | U8 §11.1 and `results/p3u8-resume-131072/20261215T050459Z-b7ae8d7/result.json` → result.checks[0].found.routing, result.lps and git. Seven distinct optima including six p=96 confirmation LPs. Worst feasible r 0.964598, ECMP 14.78906–15.53559. Savings (5,120 − 4,176)/5,120 = 18.4375% against the ideal per-rail Clos. The 4,048-switch screen failed in p3u8-large (U8 §5). |
+| Inconclusive all-rail check at 262,144 GPUs | U8 §11 and `results/p3u8-resume-262144/20261215T025842Z-0cc585b/result.json` → result.lps[0].status, r_feasible null. The per-rail result at this GPU count is a separate, smaller LP. |
 | Search sample exception, discrete pruning, 1/(P+1) theoretical margin | U8:48–56,113–128,169–176. |
 | Table 9 and §5.3, two five-pod layouts, full versus balanced ECMP, 60 LPs and per-hop replay | U8 §10, `results/p3u8-crossover-audit/20261214T023447Z-ae40bcb/result.json` → result.cases[].clos and designs[].records, stats, saving. Post-hoc check with the original p=3, h=4 and one 3% increase rounded up. Ideal denominators 1,600/3,200, wired 1,624/3,216. Passing counts 1,176/2,328, savings 26.5%/27.25% ideal and 27.59%/27.61% wired. |
 | Effective hop estimate 2.44–2.45, 2.76, 3.17; savings approximation 31/25/17%; scale inference, oversubscription τ and 0.545/0.8 examples; ECMP 2.2–12.1 | U8:161–175; U1:79–82. L_eff is inferred from capacity use, not a packet hop count. |
@@ -165,18 +168,20 @@ Each fit is an inference conditional on the stated traffic and routing. Sources 
 | Phase 2 | P2:24–37,88–100 lists the four commits, normalization tie, sample reduction, added cut, omitted failure size, expansion tolerances and wiring choice. |
 | Cost search | U1:12–16,22–34,65–75,77–82; `.audit/p3u1.tsv`, preregister and budget rows. |
 | Collective LP | U2:13–20,53–62,123–128; `.audit/p3u2.tsv`, b9b05b3. |
-| Simulator validation | U3:87–111; validation config/gates commit 4b7f28a. Seven of nine checks pass; both failures and both measurement fixes are identified in the note. |
+| Simulator validation | U3:87–111; validation config/gates commit 4b7f28a. Seven of nine checks pass; both failures and both measurement fixes are identified in the note. The 8 ms held-out checks in §3 count separately. |
 | Transport | U4:14–24,162–171; `.audit/p3u4.tsv`, ea6feed. |
 | Weighted splitting | U5:17–24,139–149,162–165; `.audit/p3u5.tsv`, 9b522b2. |
 | Smallest p | U6:15–35,95–116; `.audit/p3u6.tsv`, 02ba956. |
 | Review checks | U7:4–27,87–94,108–136; `.audit/p3u7.tsv`, 1964cdd. |
-| Tier crossover | U8:46–56,103–109,132–159; `.audit/p3u8.tsv` preregister/correction/rebuild rows (1807c85, 81058d9, 281f297). Post-hoc review and result rows correspond to Table 9. |
+| Tier crossover | U8:46–56,103–109,132–159; `.audit/p3u8.tsv` preregister/correction/rebuild rows (1807c85, 81058d9, 281f297). Post-hoc review and result rows correspond to Table 9. Follow-up rows and U8 §11 document the two separate retries. |
 | Switch-local and sensitivity | U9:13–25,115–124,151–169; `.audit/p3u9.tsv`, 83dcf7f. |
 | Failures | U10:10,64–76,107–125,127–134; `.audit/p3u10.tsv`, 70b27af and the correction to the post-run hash interpretation. |
 
 ## Front matter and artifact availability
 
 Commit-map sentence: `docs/commit-map.tsv` (320 development commits; 319 map to published commits, and 68cd8d9 was pruned because it only added `paper/paper-review.md`). It was generated from git-filter-repo's commit map on 2026-12-09. All 123 commit ids cited in tracked files map to published commits (`decisions.tsv`, 2026-12-09 history-cleanup row).
+
+The dirty flags are in the cited crossover audit, simulator validation and retry records (git.dirty). The clean 131,072-GPU rerun is identified in U8 §11.1. See `src/rnglab/experiments/lp_checkpoint.py` for per-LP recovery and `scripts/gate_units/p3u8.py` for replay.
 
 The title and author details follow the rewrite brief and the author's release decision (`decisions.tsv`, 2026-12-08T18:57:08Z). The release contents follow `src/rnglab/`, `tests/`, `third_party/uet-htsim/build.sh`, `experiments/`, the run-output rules in `.gitignore` and `docs/status.md`:12. The Claude acknowledgement follows the same release decision. The Codex acknowledgement describes this revision. The paper makes no hardware or end-to-end training measurement claim.
 

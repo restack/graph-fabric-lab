@@ -11,7 +11,7 @@ checks the built main.pdf for labels below 7 pt.
 - Figure 1 is a restack-style SVG (paper/figures/src/fig1-fabrics.svg). Its colours are CSS custom
   properties, so Chromium renders it with the light colour scheme and prints it to PDF.
 - Figure 2 redraws P3-U8's tier-crossover figure from the same stored runs: the closed forms and
-  model curves of p3u8-crossover and the LP-verified designs that p3u8-figure collected.
+  model curves of p3u8-crossover, LP points from p3u8-figure and the clean 131072 rerun.
 - Figure 3 is the ring row of P3-U2's collectives figure, drawn by the report's own plotting
   function at the printed size.
 - Figure 4 redraws the P3-U5 report figure from the same stored results, with the same marks, seed
@@ -30,6 +30,7 @@ from playwright.sync_api import sync_playwright
 from rnglab.experiments import collective_lp
 from rnglab.experiments.figure13 import COLORS
 from rnglab.experiments.tier_crossover import RAILS
+from rnglab.experiments.tier_crossover_figure import lp_points
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "paper" / "figures"
@@ -38,6 +39,7 @@ P3U2_RUN = RESULTS / "p3u2-collectives" / "20261208T052419Z-eb6b6ec" / "result.j
 P3U5_RUN = RESULTS / "p3u5-weighted" / "20261208T130616Z-dcb2f25" / "result.json"
 P3U8_RUN = RESULTS / "p3u8-crossover" / "20261209T025926Z-81058d9" / "result.json"
 P3U8_FIGURE_RUN = RESULTS / "p3u8-figure" / "20261209T063733Z-db25cb3" / "result.json"
+P3U8_RETRY = RESULTS / "p3u8-resume-131072" / "20261215T050459Z-b7ae8d7" / "result.json"
 P3U9_RUN = RESULTS / "p3u9-distributed" / "20261209T024450Z-b7d7dee" / "result.json"
 
 TEXTWIDTH = 506.295 / 72.27  # acmart sigconf \textwidth in inches
@@ -75,6 +77,11 @@ def crossover(pdf: Path) -> None:
     """P3-U8: switches per P GPUs against GPU count, one panel per port count, text wide."""
     curve = json.loads(P3U8_RUN.read_text())["result"]["curve"]
     points = json.loads(P3U8_FIGURE_RUN.read_text())["result"]["lp_points"]
+    retry = json.loads(P3U8_RETRY.read_text())
+    check, = retry["result"]["checks"]
+    if retry["git"]["dirty"] or not check["found"] or not check["found"]["routing"]["verify_ok"]:
+        raise ValueError("Expected the verified 131072-GPU crossover result")
+    points.extend(q for q in lp_points([check], []) if q["rng"] == "all_rail")
     ports = sorted({r["ports"] for r in curve})
     fig = Figure(figsize=(TEXTWIDTH, 2.75), layout="constrained")
     fig.get_layout_engine().set(h_pad=0.02, w_pad=0.02, wspace=0.03)
