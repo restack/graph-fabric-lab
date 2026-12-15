@@ -1,6 +1,6 @@
 \section{Pre-registered rules and changes after seeing data}\label{app:rules}
 
-The audit logs and experiment plans distinguish rules fixed before the full run from choices made after a pilot or diagnostic run. Table~\ref{tab:rules} gives the commit, the verdict the rule returned and the changes relevant to the reported results. The two follow-up plans appear in the repository under \texttt{phase3/notes/} as \texttt{u11.md} and \texttt{u12.md}.
+Table~\ref{tab:rules} separates decisions made before each full run from later changes. The follow-up plans are in \texttt{phase3/notes/u11.md}, \texttt{u12.md} and \texttt{u13.md}.
 
 \begin{table}[!ht]
 \centering
@@ -14,7 +14,7 @@ The audit logs and experiment plans distinguish rules fixed before the full run 
 Unit, section & Rule, commit & Verdict & Changes after seeing data \\
 \midrule
 Reproduction, \S\ref{sec:repro} & Tolerances per figure & 107 of 113 mixed Phase~1 checks pass & We changed the ECMP check after a worst value of 12.2 and set the entry-count range after one measurement. A reduced-scale matching of 3.14 informed the $\pm 0.2$ tolerance. A diagnostic run informed the $\pm 0.15$ tolerance and 24-ToR pods at paper scale. We chose the Figure~11 $h$-panel shape after losing $h=16$ and the ShuffleBox wiring after measuring two options. \\
-Failure units, \S\ref{sec:failures} & b412570, 1b06c66, 69ef7b0, 461995b & The RNG curve matches the talk. The fat-tree mean differs. H5 fails on $r$ and holds on isolated demand & The normalization rule was recorded at the same time as an exploratory run showing clique flipping under it. Failure samples went from 8 to 5 for time. A tie-handling bug was fixed after the run, with the same result. A same-pod cut was added to one bound after a first run. Failures of 2\% were dropped for time. Expansion tolerances were set after a seed-1 LP probe, and the ShuffleBox wiring was chosen after testing four combinations. \\
+Failure units, \S\ref{sec:failures} & b412570, 1b06c66, 69ef7b0, 461995b & The RNG curve matches the talk. The fat-tree mean differs. H5 fails on $r$ and holds on isolated demand & We recorded the normalization rule during a pilot that reversed the clique ordering. For time, we cut samples from 8 to 5 and dropped 2\% failures. Fixing the tie bug preserved the result. We added a same-pod cut after one run, set expansion tolerances after a seed-1 probe and tried four wirings before choosing one. \\
 Cost search, \S\ref{sec:cost} & Savings below 45\%, 55b1f9e & H2 holds, 27.5\% $<$ 45\%, but the bound meant it could not fail & The run for RNG Figure~14's 131,072-server point was stopped twice for the LP budget and rerun with the 32-port points only. \\
 Collectives, \S\ref{sec:collectives} & 5\% crossing margins and disjoint seed ranges, b9b05b3 & Holds in 19 of 126 cases under the LP, all ties at the NIC bound. No crossings under ECMP & Shuffled placement was added, and the filled-fabric check and the case aggregation changed, after the 1,024-GPU pilot. The tree's LP check went from a relative to an absolute $10^{-4}$. Tree LPs were solved on a sample and certified elsewhere by matching bounds. \\
 Simulator validation, \S\ref{sec:method} & Nine checks, 4b7f28a & 7 of 9 original checks pass. Both 8~ms checks pass on new seeds. & We fixed two measurement bugs and kept the tolerances. After two failures at 2~ms we added 12 runs at 8~ms and checked all tied links. Seed~3 still missed the goodput target. \\
@@ -27,6 +27,7 @@ Switch-local weights and sensitivity, \S\ref{sec:weighted} & 83dcf7f & Neither l
 Failures, \S\ref{sec:failures} & 70b27af & Even spray degrades more gracefully but is slower after a switch or 1\% failure. Oracle verdict mixed & The seed stays fixed across failure states. We checked sensitivity to a separate seed change after the run. \\
 One rail, \S\ref{sec:planes} & ce21b6b & Only the oracle meets the 1.15 ratio limit on both collectives at both sizes & At 81,920 GPUs we reduced concurrency from three workers to one after memory exhaustion (62a2b3a). \\
 All-rail adversary, \S\ref{sec:cost} & 49cab77 & 7 pass and 2 remain unresolved at 131,072 GPUs & Five extra permutations guided by dual prices are outside the nine-case verdict. We retained both \texttt{Unknown} calls. \\
+PFC, \S\ref{sec:pfc} & All RNGs cyclic, Clos acyclic, 65f9ec3 & H4 holds on all three seeds. & We knew the slow-pair counts before testing for cycles. After the 1--2~ms replay we added a 2--3~ms RNG check (\texttt{e073bfe}). \\
 \bottomrule
 \end{tabular}
 \end{table}

@@ -17,6 +17,7 @@ checks the built main.pdf for labels below 7 pt.
 - Figure 4 redraws the P3-U5 report figure from the same stored results, with the same marks, seed
   ranges and references (LP bound, ECMP even split, max-min), and adds P3-U9's hose weights.
 - Figure 5 pairs the RNG and balanced Clos times by seed in each P3-U11 plane.
+- Figure 6 follows the paused links in the two observed P3-U13 cycles.
 """
 
 import json
@@ -50,6 +51,10 @@ P3U11_RUNS = {
     20480: RESULTS / "p3u11-packets-20480" / "20261215T071917Z-ce21b6b" / "result.json",
     81920: RESULTS / "p3u11-packets-81920" / "20261215T095631Z-62a2b3a" / "result.json",
 }
+P3U13_RUNS = (
+    RESULTS / "p3u13-pfc-dependencies" / "20261215T173729Z-65f9ec3" / "result.json",
+    RESULTS / "p3u13-pfc-later" / "20261215T174036Z-e073bfe" / "result.json",
+)
 
 TEXTWIDTH = 506.295 / 72.27  # acmart sigconf \textwidth in inches
 COLUMNWIDTH = 241.14749 / 72.27  # and \columnwidth
@@ -259,6 +264,44 @@ def rail_packets(pdf: Path) -> None:
     fig.savefig(pdf)
 
 
+def pfc_cycles(pdf: Path) -> None:
+    """Arrows are physical channels. Each label counts bytes held for the next output."""
+    fig = Figure(figsize=(COLUMNWIDTH, COLUMNWIDTH / 2))
+    for i, source in enumerate(P3U13_RUNS):
+        seed = i + 1
+        record = json.loads(source.read_text())
+        row, = [r for r in record["result"]["records"] if r["fabric"] == "rng" and r["seed"] == seed]
+        cycle = row["persistent"]["cycle"]
+        obs = row["observation"]
+        if record["git"]["dirty"] or len(cycle) != row["persistent"]["cyclic_channels"] or not cycle:
+            raise ValueError(f"Expected one recorded PFC cycle for seed {seed}")
+        for edge, following in zip(cycle, cycle[1:] + cycle[:1]):
+            a, b, u, v, w, size = edge
+            if ([a, b, size] not in obs["held"] or a not in obs["paused"] or size < obs["low_bytes"]
+                    or (b, v, w) != (following[0], following[2], following[3])):
+                raise ValueError(f"Broken PFC cycle at {u} -> {v}")
+        ax = fig.add_axes((0.5 * i, 0, 0.5, 1), xlim=(-60, 60), ylim=(-60, 60))
+        ax.set_axis_off()
+        angles = np.pi / 2 - np.arange(len(cycle)) * 2 * np.pi / len(cycle)
+        points = np.column_stack((np.cos(angles), np.sin(angles)))
+        minimum = min(edge[-1] for edge in cycle)
+        for j, edge in enumerate(cycle):
+            here, nxt = points[j], points[(j + 1) % len(cycle)]
+            color = "#a73c0b" if edge[-1] == minimum else "#125981"
+            ax.text(*(38 * here), str(edge[2]), ha="center", va="center", fontsize=7.2,
+                    bbox=dict(boxstyle="circle,pad=0.22", facecolor="#f0f4f7", edgecolor="#648499", lw=0.6))
+            ax.annotate("", xy=38 * nxt, xytext=38 * here,
+                        arrowprops=dict(arrowstyle="-|>", color=color, lw=1.25,
+                                        shrinkA=10.2, shrinkB=10.2, mutation_scale=8))
+            label = (here + nxt) / np.linalg.norm(here + nxt)
+            ax.text(*(50 * label), f"{edge[-1] / 1024:.0f}", color=color, ha="center", va="center",
+                    fontweight="bold" if edge[-1] == minimum else "normal", fontsize=7.3)
+        start, end = (ps // 10**9 for ps in row["sim"]["window_ps"])
+        ax.text(0, 5, f"Seed {seed}", ha="center", va="center", fontweight="bold")
+        ax.text(0, -5, f"{start}–{end} ms", ha="center", va="center", fontsize=7.5)
+    fig.savefig(pdf)
+
+
 def main() -> None:
     os.environ.setdefault("SOURCE_DATE_EPOCH", "0")  # reproducible PDF dates
     OUT.mkdir(parents=True, exist_ok=True)
@@ -268,6 +311,7 @@ def main() -> None:
         ring_row(OUT / "fig3-collectives.pdf")
         weighted(OUT / "fig4-weighted.pdf")
         rail_packets(OUT / "fig5-rail-packets.pdf")
+        pfc_cycles(OUT / "fig6-pfc-cycles.pdf")
     for pdf in sorted(OUT.glob("*.pdf")):
         print(pdf.relative_to(ROOT), pdf.stat().st_size)
 

@@ -1,6 +1,6 @@
 # Claims ledger
 
-Paths are relative to the repository root. U0 through U12 refer to the numbered files in `phase3/notes/` (for example, U7:63–68 means lines 63–68 of `phase3/notes/u7.md`). P1, P2 and P3 refer to the respective phase README files. `s2r` is `phase0/section2-revised.md`, `rw` is `phase0/related-work.md`, and `sp` is `docs/routing/spraypoint.md`. Result paths below are fields of the stored `result.json`. Table rows cite the source for every cell, including denominators and reference fabrics.
+Paths are relative to the repository root. U0 through U13 refer to the numbered files in `phase3/notes/` (for example, U7:63–68 means lines 63–68 of `phase3/notes/u7.md`). P1, P2 and P3 refer to the respective phase README files. `s2r` is `phase0/section2-revised.md`, `rw` is `phase0/related-work.md`, and `sp` is `docs/routing/spraypoint.md`. Result paths below are fields of the stored `result.json`. Table rows cite the source for every cell, including denominators and reference fabrics.
 
 ## Abstract, introduction and conclusion
 
@@ -15,8 +15,9 @@ Paths are relative to the repository root. U0 through U12 refer to the numbered 
 | Among the schemes tested at 4,096 GPUs, only the oracle matches the all-rail tree on both packet-level collectives | §6 Table 5. The separate, larger comparisons in Figure 5 use one plane of each fabric and include only even and oracle spray on the RNG. |
 | Abstract and conclusion, resized designs at 20,480 and 81,920 GPUs | U8 §10, U11 §§1–6 and Figure 5 below. The 0.70–0.96 and 1.21–1.50 ranges are the extremes of four means of paired ratios for each mode, rounded to two decimals. The latter gives 21–50% longer. No controller costs or slowest-rail estimate. |
 | Abstract and introduction, inconclusive test at 131,072 GPUs | U12 §§4, 9.1–9.3 and §5 below. This tests the single graph spanning all rails, independently of the two per-rail packet experiments. |
+| Abstract, introduction and conclusion, a seven-channel wait over 1 ms at 1,024 GPUs | U13 §§1, 4–5 and §6.5 below. The sparse RNG permutation had LP r of 0.914–0.921 on seeds 1–3 (rounded, U4 records for roce-pfc, phases[0].lp_r). The cycle is from the first seed. The conclusion concerns one simulated clock interval. |
 | 134/788 active RNG points (1,038 total), tree 0/314 active; exact fluid realization; worst modeled 1.11 versus 5.33 at 10% failed links, 232 RNG switches versus 192 in the per-rail Clos | U2:17; U5:30–35; U10:26–30,78–105. These failure results assume routing has converged. |
-| Scope, release contents and decision history | §3 and Appendix A below; `experiments/*.yaml`, `results/`, `.audit/`, `decisions.tsv`. The four axes and mixed-traffic question come from `phase3/PLAN.md` §8. |
+| Scope, release contents and decision history | §3 and Appendix A below; `experiments/*.yaml`, `results/`, `.audit/`, `decisions.tsv`. The original four axes and mixed-traffic question come from `phase3/PLAN.md` §8. U13 adds lossless transport. |
 
 ## 2. Background
 
@@ -43,6 +44,7 @@ Paths are relative to the repository root. U0 through U12 refer to the numbered 
 | Two missed checks at 2 ms and 12 follow-up runs at 8 ms | `results/p3u3-htsim-validation/20261215T025536Z-0cc585b/result.json` → result.records and result.followup. V3 uses peak_load/ecmp_r − 1, V4 uses hot_links[].ratio − 1 for every tied peak. Seeds 1–3 include +3.289% for fat-tree spray and −15.000% for single-path RNG (−12.767% at 8 ms). New seeds 4–6 have maximum absolute errors 1.68548% and 1.46194%. See `scripts/gate_units/p3u3.py` and `experiments/p3u3-htsim-validation.yaml`. |
 | Packet parameters, 64-byte trim, optional trimming, 10 μs gap, 32,768/256 entropies, three seeds and time definitions | U4:54–72,86–89; U5:17,90–91; `third_party/uet-htsim/overlay/main_graph.cpp` (COMPOSITE queue and trim_size); Ultra Ethernet overview §§1,3. |
 | Table 1, every design and parameter | U2:24–33 and `results/p3u2-collectives/20261208T052419Z-eb6b6ec/config.yaml` (three designs, h=2); U4:26–36 (dense/sparse); U5:74–85, U6:23–35 (weighted); U10:24–30 (failures). |
+| RoCE replay with one lossless class and one path per connection | U13 §§1–2, U4 §5. The upstream uet-htsim commit 65ea315 uses a single class in `sim/eth_pause_packet.h`. See `third_party/uet-htsim/overlay/graph_topology.cpp` for virtual input accounting and `main_graph.cpp` for the window boundaries. |
 
 ## 4. Reproduction and Appendix B
 
@@ -100,6 +102,11 @@ Paths are relative to the repository root. U0 through U12 refer to the numbered 
 | Per-rail workloads and time criterion | U11 plan in ce21b6b. `htsim_weighted._spec` preserves the full ring's per-edge bytes. `collectives.all_to_all` divides 16 MB into eight equal shares including self. `tests/test_p3u11_packets.py` compares rail 0 of the eight-rail schedules with both single-plane inputs. |
 | Each point, bar and time ratio in Figure 5 | U11 §4, `scripts/gate_units/p3u11.py` → paired and judge. Divide completion.t_s by the same seed's fat_tree oblivious time before taking the mean and extremes. At 20,480 GPUs the oracle means for ring/MoE are 0.961/0.764 and even means 1.464/1.293. At 81,920 the pairs are 0.959/0.699 and 1.500/1.211. Threshold 1.15 applies to each workload. |
 | Larger MoE means of 2.31 and 3.30 ms, NIC bound 2.28 ms and Clos time ratio 1.45 | U11 §§3, 5, larger run above → records for all_to_all, completion.t_s, t_nic_s, t_over_nic and phases[].ecmp_r. Interpreting the time gap as dependent on transport is an inference. |
+| §6.5, registered sample, 1–2 ms | U13 §§1, 4–5. `results/p3u13-pfc-dependencies/20261215T173729Z-65f9ec3/result.json` → result.records, keyed by fabric and seed. Compare stalled, mean_rate and sim.events to `results/p3u4-transport/20261208T052445Z-c4f3b90/result.json` → result.records for mode roce-pfc. RNG stalled counts 215/48/4 of 1,024. All three Clos counts are zero. |
+| Permitted cycles and the two-hop construction | U13 §4, `src/rnglab/experiments/pfc_dependencies.py` → turns and describe. The spray step admits every neighbor. A WP0 points to its destination. On all pairs the RNG's largest cyclic component contains all 3,072 channels. For permutation pairs plus replies the cyclic counts are 3,067/3,069/3,071. Both Clos counts are zero of 4,096 per seed. |
+| Paused outputs and pruning | U13 §5. The registered observation.paused arrays have lengths 266/68/8 for the RNG and 0/0/0 for the Clos. The RNG's persistent.retained_channels lengths are 250/0/0. Cyclic counts are 7/0/0. The resume threshold in observation.low_bytes is 88,064 B = 86 KiB. The simulator resumes strictly below it. |
+| Post-hoc 2–3 ms replay | U13 §§3, 5. `results/p3u13-pfc-later/20261215T174036Z-e073bfe/result.json` → result.records. The RNG graph and demand hashes match the original by seed. Seed 1 repeats the seven-link cycle and byte counts, seed 2 has six cyclic channels, and seed 3 has 32 slow pairs with no detected cycle. |
+| Figure 6, switch IDs and all 13 labels | Both U13 records above → persistent.cycle. Each row contains the incoming and outgoing link IDs, three consecutive switch IDs and the bytes from the first link queued for the second throughout the window. Match against observation.held. For seed 1 in the registered replay and seed 2 in the post-hoc replay, `paper/scripts/figures.py` → pfc_cycles divides by 1,024 and rounds to whole KiB. The first turn on seed 1 held 116,480 B at switch 11. The minima were 108,800 B and 89,152 B. |
 
 ## 7. Failures
 
@@ -126,6 +133,7 @@ Each fit is an inference conditional on the stated traffic and routing. Sources 
 | ECMP or oblivious spray | U2:17; U5:95–117 (all-rail tree packet reference). |
 | Load-aware or local weights | U9:68–92,113–124 (REPS, hose, shortest). |
 | Known traffic matrix | U5:30–48,95–117,137–149,153–160; U10:159–163. |
+| Lossless transport | U13 §§4–5 and Figure 6. The design preference is conditional on the up-down routing and single lossless class in the sparse 1,024-GPU experiment. |
 | Random link failures | U10:26–30,80–105,159–166. The optimized Clos column bounds what reweighting could recover. |
 | NIC-bearing switch failure | U10:83–105,136–147 and Table 6 result key. Static times tie only for the two trees and oracle. |
 | Panel versus pod | P2:33–35,55–76. One panel isolates live demand. Removing a pod also removes servers. |
@@ -137,7 +145,7 @@ Each fit is an inference conditional on the stated traffic and routing. Sources 
 | 231 groups of 46 spray links and up to 231 groups of four next hops per ToR; 17–18 servers, shared weights, integer precision, 10–82 s per LP, centralized matrix and update requirements | U5:37–52,74–85,153–160; WCMP (group replication and finite table space). Group counts derive from n−1, d and h. Deployment and controller implications are inferences. |
 | Two tested local rules, untested combined REPS and weights, residuals 14% and 40% versus tree's 10–17%, same-path max-min 1.00–1.08 | U5:95–129,131–137,153–160; U9:113–124,171–178. Attribution to transport is an inference. |
 | Ring pattern predictable, MoE matrices may vary across iterations with token routing and expert load; synthetic workloads use fixed matrices; tens-of-seconds LP cannot follow per-iteration changes; agnostic weights 2.62 on the all-to-all; nearby-matrix weights and stale interval untested | Tutel abstract (token routing determines expert workload at runtime, arXiv 2206.03382); 06-capacity.tex:63 (one switch-level matrix per run); U5:74–85 (agnostic 2.62); U5:153–160. The deployment consequence is an inference. |
-| PFC diagnostic results and memory limitation; interpretation of possible cyclic dependencies | U3:155–159 (4 GB after 57 s); U4:220–229 (pairs below 0.001 of line rate); Flattened Clos abstract and design (§10). No cycle search in this study. |
+| PFC observation limits and DCQCN memory use | U3:155–159 (232/256 on the smaller validation RNG and 4 GB after 57 s in the upstream test), U13 §§1, 5 (finite windows and unexplained seed-3 stalls), Flattened Clos abstract and design (§10). |
 | Fidelity, scales, one seed in sensitivity, single-plane scope of the per-rail packet comparisons, proxy-design limits, sample and counting limitations | U4:231–237; U5:153–160; U7:146–152; U8:169–176; U9:126–149, U10:120–125, U11 §§2, 6 (including maximum LP time of 449 s), U12 §9.6. |
 | Out-of-scope costs, production benchmark and mixed loads | U8:169–176; `phase0/paper-unknowns.md`:350–351; `phase3/PLAN.md` §8. |
 
@@ -184,10 +192,13 @@ Each fit is an inference conditional on the stated traffic and routing. Sources 
 | Failures | U10:10,64–76,107–125,127–134; `.audit/p3u10.tsv`, 70b27af and the correction to the post-run hash interpretation. |
 | One rail | U11 plan and decisions.tsv at ce21b6b. U11 §7 documents the interrupted run, the change from three to one packet worker at 62a2b3a and the 12 LPs and six packet runs marked from_checkpoint. The original log is in `results/p3u11-packets-81920/20261215T072341Z-ce21b6b/`. |
 | All-rail adversary | U12 §§1–8 in 49cab77. The pilot used seed 99. The five supplementary solves are distinct from the registered three graph seeds × three draws. U12 §9.8 records the rounding corrections and the additional integrity checks. |
+| PFC | U13 §§1–2 in 65f9ec3 fixed the static H4 criterion after the original U4 flow rates were known. U13 §3 in e073bfe specified the additional window after the first six replays. The later runs are an exploratory check using the same RNG seeds. |
 
 ## Front matter and artifact availability
 
 Commit-map sentence: `docs/commit-map.tsv` (320 development commits; 319 map to published commits, and 68cd8d9 was pruned because it only added `paper/paper-review.md`). It was generated from git-filter-repo's commit map on 2026-12-09. All 123 commit ids cited in tracked files map to published commits (`decisions.tsv`, 2026-12-09 history-cleanup row).
+
+The PFC artifacts retain link IDs and per-turn bytes in the two records listed under §6.5. The source copy and license for the RNG paper are documented in `sources/README.md`.
 
 The dirty flags are in the cited crossover audit, simulator validation and retry records (git.dirty). The clean 131,072-GPU rerun is identified in U8 §11.1. See `src/rnglab/experiments/lp_checkpoint.py` for per-LP recovery and `scripts/gate_units/p3u8.py` for replay.
 
