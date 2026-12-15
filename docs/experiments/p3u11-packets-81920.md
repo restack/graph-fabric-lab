@@ -16,7 +16,7 @@
 | `experiment` | `p3u11-packets-81920` |
 | `kind` | `htsim_weighted` |
 | `seeds` | `[1, 2, 3]` |
-| `workers` | `3` |
+| `workers` | `1` |
 | `lp_workers` | `3` |
 | `checkpoint` | `results/p3u11-packets-81920-checkpoint` |
 | `sim.end_us` | `100000` |
