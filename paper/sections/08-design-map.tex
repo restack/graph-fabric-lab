@@ -1,7 +1,7 @@
 \section{The design map}\label{sec:map}
 
 \begin{table*}[t]
-\caption{The design map. Each row is one condition, the fabric that our evidence favors under it, and the numbers behind it. RNG switch savings assume the LP split on sampled permutations. Routing rows use the NIC bound at 4,096 GPUs. The size comparison uses one rail of the wired Clos as the packet reference. Failure slowdowns use the reference named in each row.}
+\caption{The design map. Each row is one condition, the fabric that our evidence favors under it, and the numbers behind it. RNG switch savings assume the LP split on sampled permutations. Routing rows use the NIC bound at 4,096 GPUs. The size comparison reports mean times on one rail in units of the NIC bound. Failure slowdowns use the reference named in each row.}
 \label{tab:map}
 \footnotesize
 \renewcommand{\arraystretch}{1.12}
@@ -14,7 +14,7 @@ Rail alignment & Collectives stay within rails and each plane fits in two tiers 
  & Traffic crosses rails without PXN & All-rail tree, or all-rail RNG with matrix-aware weights & A per-rail Clos has paths for 7.8--13.3\% of demand in the tested permutations that span rails. The RNG saves 20.6--27.5\% of switches against the three-tier tree (\S\ref{sec:cost}). Mixed traffic is untested (\S\ref{sec:discussion}). \\
 \midrule
 Size versus radix & Up to $4P^2$ GPUs, where each rail fits two tiers & Per-rail Clos & An RNG that is 1:1 on a permutation of non-adjacent switches needs at least $3G/P$ switches, the fully populated two-tier Clos count (Proposition~\ref{prop:bound}). No tested RNG costs less (\S\ref{sec:cost}). \\
- & Above $4P^2$ GPUs, tested to 262,144 per-rail and 131,072 all-rail & RNG, if its routing reaches the LP split & Random samples give savings of 15.0--29.5\% per rail and 3.1--19.8\% all-rail against the ideal Clos. The two resized RNGs save 27.6\% against the wired Clos. On one rail the mean time ratios are 0.70--0.96 with oracle weights and 1.21--1.50 with even spray (Figures~\ref{fig:crossover} and~\ref{fig:railpackets}). \\
+ & Above $4P^2$ GPUs, tested to 262,144 per-rail and 131,072 all-rail & RNG, if its routing reaches the LP split & Random samples give savings of 15.0--29.5\% per rail and 3.1--19.8\% all-rail against the ideal Clos. The two resized RNGs save 27.6\% against the wired Clos. Even spray takes 1.71--1.77 on the RNG and 1.18--1.45 on the Clos. The oracle RNG takes 1.01--1.13 (Figures~\ref{fig:crossover} and~\ref{fig:railpackets}). \\
  & Larger switch radix & Per-rail Clos up to a larger size & Doubling $P$ quadruples the boundary (\S\ref{sec:cost}, derived). \\
 \midrule
 Routing intelligence & ECMP or oblivious spray & Clos & The tree takes 1.17 on both collectives, the RNG 1.95 and 1.75. Mean ECMP $r$ exceeds 1 at 134 of 788 active RNG points and none of 314 active tree points (\S\ref{sec:capacity}). \\
