@@ -1,0 +1,278 @@
+{
+  "experiment": "p3u16-pilot",
+  "kind": "weight_precision",
+  "run": "20261216T125822Z-5cbff88",
+  "seeds": [
+    1
+  ],
+  "git": {
+    "commit": "5cbff882095ae3ff31a124d7966e75a926f98ce1",
+    "dirty": false
+  },
+  "started_utc": "2026-12-16T12:58:22+00:00",
+  "elapsed_s": 569.863,
+  "environment": {
+    "python": "3.13.9",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "networkx": "3.7"
+  },
+  "config": {
+    "experiment": "p3u16-pilot",
+    "kind": "weight_precision",
+    "seeds": [
+      1
+    ],
+    "checkpoint": "results/p3u16-pilot-checkpoint",
+    "tmpdir": "results/p3u16-tmp",
+    "sim": {
+      "end_us": 100000
+    },
+    "lp": {
+      "solver": "pdlp",
+      "tolerance": 1e-05,
+      "threads": 1,
+      "time_limit": 3600
+    },
+    "design": {
+      "gpus": 4096,
+      "ports": 64,
+      "placement": "rail",
+      "tors": 232,
+      "p": 46,
+      "h": 4
+    },
+    "workloads": {
+      "ring": {
+        "kind": "ring",
+        "size": 100000000.0
+      },
+      "all_to_all": {
+        "kind": "all_to_all",
+        "servers_per_group": 8,
+        "size": 16000000.0
+      }
+    },
+    "transport": {
+      "lb": "oblivious",
+      "paths": 32768
+    },
+    "conditions": {
+      "q16": {
+        "interpretation": "exporter",
+        "bits": 16,
+        "packets": true
+      }
+    },
+    "jobs": [
+      {
+        "workload": "all_to_all",
+        "seed": 1
+      }
+    ]
+  },
+  "result": {
+    "htsim_commit": "65ea315b25725df9791a5b93b61cbd6938cba0a8",
+    "binary_sha256": "995519798a55cd67e2a431ebb9d36b9f75d7a9c93b1a98660406437c63a77434",
+    "statics": [
+      {
+        "workload": "all_to_all",
+        "seed": 1,
+        "static_key": "2fa53b0363f6e47f",
+        "lp_r": 0.6784955324891743,
+        "lp_status": "Optimal",
+        "lp_dual_bound": 1.4738450959715426,
+        "lp_r_feasible": 0.678585504674298,
+        "lp_columns": 478977,
+        "lp_size": {
+          "columns": 478977,
+          "rows": 70640,
+          "nonzeros": 1431460,
+          "pointing_columns": 181632,
+          "spray_columns": 297344,
+          "conservation_rows": 53504,
+          "spray_rows": 6464,
+          "capacity_rows": 10672
+        },
+        "lp_timing": {
+          "build_s": 0.07216131791938096,
+          "solve_s": 11.93464294297155,
+          "peak_rss_mb": 476.09375,
+          "ipm_iterations": 0,
+          "simplex_iterations": 0
+        },
+        "lp_s": 12.114574798033573,
+        "ecmp_r": 1.4635093167701863,
+        "pairs": 6464,
+        "peak_nic_bytes": 14000000.0,
+        "phases": 2,
+        "lp_from_checkpoint": false,
+        "full_r": 0.6787337268323781,
+        "conditions": {
+          "q16": {
+            "interpretation": "exporter",
+            "bits": 16,
+            "file": "results/p3u16-pilot-checkpoint/static/all_to_all-1-2fa53b0363f6e47f-q16.weights",
+            "sha256": "d17760c6f507d558d7f121a98222c290348583a0885556ede27981a3eb607142",
+            "table_sha256": "9e8271bedf76922296a170fe0d94bd698f7625c91515e714f2fb1161ebd895a5",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 47128,
+              "spray_U": 613,
+              "spray_W": 5851,
+              "point_E": 51806,
+              "point_U": 1089,
+              "point_W": 697
+            },
+            "r_hat": 0.6787346736471667,
+            "rho": 1.0000013949723598,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 6464,
+                "entries_positive": 56606,
+                "entries_dropped": 1,
+                "groups_with_drop": 1,
+                "dropped_flow_fraction": 1.3008496271115545e-09,
+                "moved_flow_fraction": 1.6935018369919805e-05,
+                "max_dropped_share": 5.135010985192354e-06,
+                "max_share_error": 4.6641296606031446e-05,
+                "flow": 3947.4285714285716
+              },
+              "point": {
+                "groups": 11906,
+                "entries_positive": 13760,
+                "entries_dropped": 0,
+                "groups_with_drop": 0,
+                "dropped_flow_fraction": 0.0,
+                "moved_flow_fraction": 3.1847385313758596e-09,
+                "max_dropped_share": 0.0,
+                "max_share_error": 1.5490295678044497e-05,
+                "flow": 3292.944345918379
+              },
+              "weights": {
+                "lines": {
+                  "spray": 6464,
+                  "point": 1786
+                },
+                "entries": 60245,
+                "max": 65533,
+                "at_or_above_2_to_bits": 0,
+                "total_min": 1,
+                "total_max": 65539
+              }
+            }
+          }
+        },
+        "split_r": {
+          "q16": 0.6787346736471667
+        }
+      }
+    ],
+    "slot_trigger": {},
+    "records": [
+      {
+        "workload": "all_to_all",
+        "seed": 1,
+        "condition": "q16",
+        "interpretation": "exporter",
+        "bits": 16,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 57344,
+        "switches": 232,
+        "hosts": 4096,
+        "key": "e86280d9d09bdd2418c4632a",
+        "inputs": {
+          "graph_sha256": "d56bfe7c3bb5335d756d13fc0ed5a11d50c9238346b49d0be383979c9936a410",
+          "matrix_sha256": "c831938b755d08deac78fb96dce3877ef8a46b278ac74bad2f5538f58642126e",
+          "weights_sha256": "d17760c6f507d558d7f121a98222c290348583a0885556ede27981a3eb607142",
+          "table_sha256": "9e8271bedf76922296a170fe0d94bd698f7625c91515e714f2fb1161ebd895a5"
+        },
+        "phases": [
+          {
+            "lp_r": 0.6784955324891743,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.4635093167701863,
+            "split_r": {
+              "q16": 0.6787346736471667
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 6464
+          },
+          {
+            "lp_r": 0.6784955324891743,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.4635093167701863,
+            "split_r": {
+              "q16": 0.6787346736471667
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 6464
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.7676278443540707,
+          "off_support": 0
+        },
+        "completion": {
+          "t_s": 0.00230833024,
+          "t_nic_s": 0.00227999744,
+          "t_over_nic": 1.0124266806194306,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.4635093167701863,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.1408974694390574,
+          "sim_mean": 0.14138493358445256,
+          "lp": 1.0,
+          "ecmp": 0.683289124668435,
+          "fluid": 0.14285714285714285,
+          "fluid_mean": 0.14285714285714282
+        },
+        "imbalance": {
+          "sim": 1.0495439525316481,
+          "realized": 1.0492499037811391,
+          "lp": 1.0002054228525001,
+          "ecmp": 1.4160728796693676
+        },
+        "lp_gap": {
+          "l1": 0.01002126818667033,
+          "peak": 1.049009267909321
+        },
+        "q_gap": {
+          "l1": 0.010021176521090473,
+          "peak": 1.0487787218047837
+        },
+        "sim": {
+          "events": 403413136,
+          "wall_s": 551.965,
+          "process_s": 554.9152573300526,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "resources": {
+          "children_maxrss_kb": 1290368,
+          "self_maxrss_kb": 594372
+        },
+        "from_checkpoint": false
+      }
+    ],
+    "resources": {
+      "self_maxrss_kb": 594372,
+      "children_maxrss_kb": 1290368,
+      "cgroup_memory_peak_bytes": 1495121920,
+      "elapsed_s": 569.8624134330312
+    }
+  }
+}
