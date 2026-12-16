@@ -91,7 +91,7 @@ L0은 기록 커밋 바이너리로 upstream 실험 10개를 기록된 명령줄
 uv run rnglab run experiments/p3u19-reps-calibration.yaml
 ```
 
-이 실험의 `result.json`을 읽는 게이트: 없음.
+이 실험의 `result.json`을 읽는 게이트: [`scripts/gate_units/p3u19.py`](../../scripts/gate_units/p3u19.py).
 
 ## 최근 실행
 
