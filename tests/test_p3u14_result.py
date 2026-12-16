@@ -3,7 +3,7 @@
 import importlib.util
 import json
 from collections import Counter, defaultdict
-from itertools import pairwise
+from itertools import pairwise, permutations
 from pathlib import Path
 from statistics import mean
 
@@ -103,14 +103,39 @@ def test_reported_summary(record):
     assert found == EXPECTED
 
 
+def star_walks(plan, m):
+    """One walk per ordered GPU pair per star. A GPU center has a zero-length arm."""
+    for root, arms in zip(plan["centers"], plan["arms"], strict=True):
+        arm = {p[0]: p for p in arms}
+        arm[root] = [root]
+        for s, t in permutations(range(m), 2):
+            yield s, t, arm[s] + arm[t][::-1][1:]
+
+
+def test_each_directed_link_carries_at_most_one_row_or_column(record):
+    """Each demand contributes once at most, so the 1/K split bounds every arc by K/K."""
+    for case in record["result"]["cases"]:
+        plan, m = case["plan"], case["racks"]
+        if plan["state"] != "certified":
+            continue
+        by_arc = defaultdict(set)
+        for s, t, walk in star_walks(plan, m):
+            assert walk[0] == s and walk[-1] == t
+            for arc in pairwise(walk):
+                assert (s, t) not in by_arc[arc]
+                by_arc[arc].add((s, t))
+        assert len(by_arc) == 2 * plan["links"]
+        for pairs in by_arc.values():
+            assert len({s for s, _ in pairs}) == 1 or len({t for _, t in pairs}) == 1
+
+
 def route(plan, m, matrix):
     """Directed physical load when every GPU demand is split evenly over the stored stars."""
     load = Counter()
-    for root, arms in zip(plan["centers"], plan["arms"], strict=True):
-        arm = {p[0]: p for p in arms}
-        for s, t in zip(*np.nonzero(matrix), strict=True):
-            walk = (arm[s] if s != root else [root]) + (arm[t][::-1] if t != root else [root])[1:]
-            load.update({hop: matrix[s, t] / K for hop in pairwise(walk)})
+    for s, t, walk in star_walks(plan, m):
+        if matrix[s, t]:
+            for hop in pairwise(walk):
+                load[hop] += matrix[s, t] / K
     return load
 
 
