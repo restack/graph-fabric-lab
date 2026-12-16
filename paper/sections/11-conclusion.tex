@@ -1,9 +1,9 @@
 \section{Conclusion}\label{sec:conclusion}
 
-For synthetic collectives confined to individual rails, the intact per-rail Clos carried full-rate demand with an even split. No tested RNG used fewer switches while each rail fit in two tiers. Above $4P^2$ GPUs on $P$-port switches, the tested per-rail RNGs saved 15--30\% of switches against the ideal Clos under LP splitting on sampled random permutations. Both first wins failed additional adversarial tests. Increasing the switch count per rail from 142 to 147 and from 282 to 291 passed the expanded samples with 27.6\% savings against both wired Clos designs.
+No tested RNG used fewer switches than a two-tier Clos per rail, which carries rail-aligned traffic at full rate with even splitting. The boundary of $4P^2$ GPUs for eight rails grows quadratically with the equal-rate port count $P$. At 256 ports it would reach 262,144 GPUs. We tested the crossover at 64 and 128 ports.
+
+Above the boundary, per-rail RNGs saved 15--30\% of switches against an ideal Clos on sampled permutations with LP splitting. Adversarial permutations overloaded the first two winners. The enlarged designs passed the expanded sample with 27.6\% fewer switches and 34--35\% fewer fabric links than the wired Clos.
 
 The hardware savings come with a routing requirement. On one rail of each enlarged design, even packet spraying took 21--50\% longer on the RNG than on the Clos. With weights computed for the exact job matrix, both collectives finished within 14\% of the NIC bound on the RNG. We excluded the time to compute and install the weights. Whether a controller can track changing demand remains open.
 
-At 4,096 GPUs, of the splits and transports we tested, only the all-rail RNG with weights computed from the exact traffic matrix matched the all-rail tree's packet completion times on both collectives. In the failure model, those weights preserved the NIC bound for both collectives after 10\% random link loss. The RNG had 232 switches to the per-rail Clos's 192, and reoptimizing the Clos also reduced its slowdown. Whether a controller can estimate demand, update weights in time and preserve these gains under mixed traffic remains open.
-
-Lossless operation adds a separate constraint. At 1,024 GPUs, the sparse RNG carried the permutation in the LP, yet seven channels blocked one another for a millisecond under RoCE with PFC. The up-down Clos routing admitted no such cycle.
+A lossless deployment also needs a way to prevent circular waits. At 1,024 GPUs, the sparse RNG carried the permutation in the LP, yet seven channels blocked one another for a millisecond under RoCE with PFC. The up-down Clos routing admitted no such cycle.

@@ -80,6 +80,7 @@ Paths are relative to the repository root. U0 through U13 refer to the numbered 
 | Inconclusive all-rail check at 262,144 GPUs | U8 §11 and `results/p3u8-resume-262144/20261215T025842Z-0cc585b/result.json` → result.lps[0].status, r_feasible null. The per-rail result at this GPU count is a separate, smaller LP. |
 | Search sample exception, discrete pruning, 1/(P+1) theoretical margin | U8:48–56,113–128,169–176. |
 | Table 9 and §5.3, two five-pod layouts, full versus balanced ECMP, 60 LPs and per-hop replay | U8 §10, `results/p3u8-crossover-audit/20261214T023447Z-ae40bcb/result.json` → result.cases[].clos and designs[].records, stats, saving. Post-hoc check with the original p=3, h=4 and one 3% increase rounded up. Ideal denominators 1,600/3,200, wired 1,624/3,216. Passing counts 1,176/2,328, savings 26.5%/27.25% ideal and 27.59%/27.61% wired. |
+| Fabric links, resized 64- and 128-port designs | U8 §10 and U11 §4. With 8 planes, 147 or 291 ToRs per plane and degree 46 or 92, count 8nd/2 links. The balanced three-tier Clos has G links per tier transition, confirmed by half the sum of directed arc capacities from aifabric.per_rail_clos. The totals are 27,048 / 40,960 and 107,088 / 163,840. Adding G NIC links to each side changes 34.0% and 34.6% savings to 22.6% and 23.1%. No optical cost estimate. |
 | Effective hop bound 2.44–2.45, 2.76, 3.17 and illustrative savings of 31/25/17%. Oversubscription τ, 0.545/0.8 examples and ECMP 2.2–12.1 | U8:161–175, U1:79–82. For demand G and nd arcs, peak load r bounds the mean GL/(nd). Hence L ≤ rnd/G. If nd = nP − G, the difference between (4 − L_eff)/5 and 1 − nP/(5G) is exactly (1 − r)nd/(5G). The expression reuses n and does not independently predict it. |
 
 ## 6. Usable capacity
@@ -129,7 +130,7 @@ Each fit is an inference conditional on the stated traffic and routing. Sources 
 | Cross-rail traffic without PXN | U7:31–48 (path availability and three-way counts); U8:27–42,175–176 (connectivity); `phase3/PLAN.md` §8 (mixed traffic deferred). |
 | At/below tier boundary | U7:77–94 (conditional proof), U8:132–159 (sampled, proved and model-only losses). |
 | Above tier boundary | U8:15–19,83–101,132–159,174 (ideal counts), U8 §10 and Table 9 (resized sample against balanced wiring), U11 §4 and Figure 5 (paired packet times), U8 §11.1 and U12 §9 (extent of all-rail testing). |
-| Larger radix | U8:40–44,178–186; doubling P multiplies 4P² by four. |
+| Larger radix | U8:40–44,178–186; doubling P multiplies 4P² by four. At P = 256 the eight-rail boundary is 262,144 GPUs by substitution only. |
 | ECMP or oblivious spray | U2:17; U5:95–117 (all-rail tree packet reference). |
 | Load-aware or local weights | U9:68–92,113–124 (REPS, hose, shortest). |
 | Known traffic matrix | U5:30–48,95–117,137–149,153–160; U10:159–163. |
