@@ -48,6 +48,15 @@ uv run rnglab run experiments/p3u18-unrestricted-flow.yaml
 
 ## 최근 실행
 
-`results/`에 git이 무시하지 않는 실행 기록이 없다.
+| 항목 | 값 |
+| --- | --- |
+| 실행 | `20261216T150045Z-f903331` |
+| commit | `f903331` |
+| 시작 (UTC) | 2026-12-16T15:00:45+00:00 |
+| 걸린 시간 | 38분 53초 (2333.447 s) |
+| seed | `[1, 2, 3, 4, 5]` |
+| 환경 | python 3.13.9, numpy 2.5.5, scipy 1.18.1, networkx 3.7. 기계 정보는 기록하지 않는다 |
+| 실행 config | 현재 yaml과 같다 |
+| 결과 | [`results/p3u18-unrestricted-flow/20261216T150045Z-f903331/result.json`](../../results/p3u18-unrestricted-flow/20261216T150045Z-f903331/result.json), [`run.log`](../../results/p3u18-unrestricted-flow/20261216T150045Z-f903331/run.log) |
 
 <!-- generated:end -->
