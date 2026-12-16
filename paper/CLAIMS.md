@@ -14,10 +14,11 @@ Paths are relative to the repository root. U0 through U19 refer to the numbered 
 | 4,096 GPUs, ring and MoE times of 1.57–4.84 times the NIC bound with even spray, REPS or local weights, 1.14/1.01 with job-specific weights | U5:74–85 (oblivious 1.95/1.75, REPS 1.60/1.62, oracle 1.14/1.01) and U9 Part A (shortest 4.84/2.68, hose 1.82/1.57). |
 | At 4,096 GPUs the tested weights that match the all-rail tree on both collectives derive from the target LP | §6 Table 5 and U15–U16 below. The separate, larger comparisons in Figure 5 use one plane of each fabric and include only even and oracle spray on the RNG. |
 | Abstract, §6.4, design map and conclusion, one rail at 20,480 and 81,920 GPUs | U11 §§3–5. Group the 36 stored records by fabric, mode, workload and scale. Average completion.t_s / completion.t_nic_s across three seeds per group. The four mean values per mode span 1.0120–1.1325 for oracle RNG, 1.1755–1.4477 for even Clos and 1.7129–1.7719 for even RNG. The four Clos REPS means span 1.1671–1.3861 (U17 §§3–4). Figure 5 uses the common NIC bound. The text also averages same-seed RNG/Clos ratios, giving 0.70–0.96 and 1.21–1.50 (21–50% longer). Those two ranges use the even-spray Clos. Controller costs and the slowest of eight rails are excluded. |
+| Abstract, introduction, design map and conclusion, weights for the job and for another placement | U15 §§12–18, U16 results §§3–8, §6.3 and Appendix C below. Compare mean paired times to even spray and to the present matrix's oracle separately. Statements about precision concern the two collective workloads at 4,096 GPUs. |
 | Introduction, inconclusive test at 131,072 GPUs | U12 §§4, 9.1–9.3 and §5 below. This tests the single graph spanning all rails, independently of the two per-rail packet experiments. |
 | Abstract, introduction and conclusion, a seven-channel wait over 1 ms at 1,024 GPUs | U13 §§1, 4–5 and §6.5 below. The sparse RNG permutation had LP r of 0.914–0.921 on seeds 1–3 (rounded, U4 records for roce-pfc, phases[0].lp_r). The cycle is from the first seed. The conclusion concerns one simulated clock interval. |
 | 134/788 active RNG points (1,038 total), tree 0/314 active; exact fluid realization; worst modeled 1.11 versus 5.33 at 10% failed links, 232 RNG switches versus 192 in the per-rail Clos | U2:17; U5:30–35; U10:26–30,78–105. These failure results assume routing has converged. |
-| Scope, release contents and decision history | §3 and Appendix A below; `experiments/*.yaml`, `results/`, `.audit/`, `decisions.tsv`. The original four axes and mixed-traffic question come from `phase3/PLAN.md` §8. U13 adds lossless transport and U14 adds bandwidth reservations. |
+| Scope, release contents and decision history | §3 and Appendices A and C below; `experiments/*.yaml`, `results/`, `.audit/`, `decisions.tsv`. The original four axes and mixed-traffic question come from `phase3/PLAN.md` §8. U13 adds lossless transport and U14 adds bandwidth reservations. U15–U19 extend the tests of routing, reservation costs and simulator fidelity. |
 
 ## 2. Background
 
@@ -46,7 +47,7 @@ Paths are relative to the repository root. U0 through U19 refer to the numbered 
 | Table 1, every design and parameter | U2:24–33 and `results/p3u2-collectives/20261208T052419Z-eb6b6ec/config.yaml` (three designs, h=2); U4:26–36 (dense/sparse); U5:74–85, U6:23–35 (weighted); U10:24–30 (failures). |
 | RoCE replay with one lossless class and one path per connection | U13 §§1–2, U4 §5. The upstream uet-htsim commit 65ea315 uses a single class in `sim/eth_pause_packet.h`. See `third_party/uet-htsim/overlay/graph_topology.cpp` for virtual input accounting and `main_graph.cpp` for the window boundaries. |
 
-### 3.1. Upstream fat-tree comparison
+### Upstream fat-tree comparison (§3.4)
 
 | Claim | Evidence |
 |---|---|
@@ -224,6 +225,15 @@ The public IDs below resolve on the main branch. Sixteen of the original 22 IDs 
 | All-rail adversary | U12 §§1–8 in 49cab77. The pilot used seed 99. The five supplementary solves are distinct from the registered three graph seeds × three draws. U12 §9.8 records the rounding corrections and the additional integrity checks. |
 | PFC | U13 §§1–2 in 65f9ec3 fixed the static H4 criterion after the original U4 flow rates were known. U13 §3 in e073bfe specified the additional window after the first six replays. The later runs are an exploratory check using the same RNG seeds. |
 | GPU reservation | U14 §§1–3 at 5cf7f75. The post-run review tested every ordered pair on the stored stars and distinguished the outside cut from measured overload at 16 racks. |
+
+## Appendix C. Follow-up comparisons
+
+| Claim | Evidence |
+|---|---|
+| Table 12, all 36 values | U15 §§5–6, 14–16 (plan `8462b71`) and U16 results §§3–5 (plan `3ceff2a`). Group U15 result.cells by workload and divide t.transfer by t.oblivious or t.oracle before aggregation. Compute the gain retained per seed, then average. Group U16 result.records by workload and seed and divide each completion.t_s by q16. Report the mean, minimum and maximum of each set of three ratios. U16 plan §§4–6 specify the conditional slot test and the rehash control. |
+| Table 13, all 36 values | U17 §§3–4 and the plan at `c223477`. Use the same U11 and U17 records as Figure 5. Divide REPS by even Clos within seed, and each RNG time by Clos REPS. Take the mean and range separately by scale and workload. U17 §2 documents the three control replays. |
+| Background flow bounds and post-hoc construction | U18 §§3–4 at `0327bdd` and §§8–9. All directed links have unit capacity, each of 112 pairs sends eight units. The path-length dual and center cut bound the optimum from below. `f178da5` is the separate exact construction. |
+| Simulator comparison rules and four normalized Welch intervals | U19 §§1.6–1.7 at `5b3e76f` and §§2.2–2.4. For 20 independent samples per implementation, use the per-run maximum flow time, unequal-variance standard error and Welch–Satterthwaite degrees of freedom. Divide the difference and interval endpoints by the upstream mean. The static equality test is independent of the four comparisons. |
 
 ## Front matter and artifact availability
 

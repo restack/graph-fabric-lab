@@ -33,7 +33,7 @@ Two of nine checks failed at 2~ms. Peak fat-tree load under spray exceeded the e
 
 \paragraph{Comparison with the upstream simulator} We reproduced uet-htsim's load-balancing validation at the commit that recorded it (\texttt{26582774}) and at our pinned commit~\cite{uethtsim}. Both upstream builds matched all ten rows at the reported precision, including the shortest and longest flow completion times and sender counters. The test sends 2~MB per host in a permutation on a 1,024-host, three-tier fat tree with NSCC and 128 entropies.
 
-Our overlay supports four of these settings. At the pinned commit we compared the two implementations over 20 seeds each, using independent samples because the switches hash packets differently. For each run we measured the last of 1,024 flows to finish. Relative to upstream, the mean of these maxima changed by $-0.67\%$ for REPS, $+0.98\%$ for even spray, $+0.23\%$ for bitmap and $-0.11\%$ for mixed spraying. For REPS the means were 209.77 and 211.18~$\mu$s, respectively. All four Welch 95\% intervals for the difference in means, divided by the upstream sample mean, lay within $\pm3\%$.
+Our overlay supports four of these settings. At the pinned commit we compared the two implementations over 20 seeds each, using independent samples because the switches hash packets differently. For each run we measured the last of 1,024 flows to finish. Relative to upstream, the mean of these maxima changed by $-0.67\%$ for REPS, $+0.98\%$ for even spray, $+0.23\%$ for bitmap and $-0.11\%$ for mixed spraying. For REPS the overlay averaged 209.77~$\mu$s and upstream averaged 211.18~$\mu$s. All four Welch 95\% intervals for the difference in means, divided by the upstream sample mean, lay within $\pm3\%$.
 
 One independent check failed. Truncating a serialization time in the overlay gave a round-trip time of 14,022,719~ps versus 14,022,720~ps upstream. We retained this discrepancy. The timing comparison covers one fat-tree permutation. It excludes the six settings requiring per-packet selective acknowledgments or 500-packet queues.
 
@@ -60,4 +60,4 @@ Use & GPUs, ports & Tree (tiers) & RNG ToRs & NICs/ToR & $d$, $p$, $h$ \\
 
 \subsection{Decision rules}
 
-We recorded decision rules in versioned experiment plans and audit logs before the corresponding full runs. Some choices followed pilot measurements. Appendix~\ref{app:rules} lists the rules, identifies the relevant public commits and distinguishes later checks from the tests that determined each outcome.
+We recorded decision rules in versioned experiment plans and audit logs before the corresponding full runs. Some choices followed pilot measurements. Appendices~\ref{app:rules} and~\ref{app:followup} identify the plan commits and distinguish later checks from the tests that determined each outcome.
