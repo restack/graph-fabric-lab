@@ -1,0 +1,22 @@
+# P3-U16 pilot: the heavier workload's 16-bit control alone (all-to-all, seed 1, P3-U5's oracle
+# file), with its own checkpoint, to measure peak memory and run time inside the 14 GiB scope
+# before the full run (phase3/notes/u16.md section 10). Its T is a P3-U5 control value, so it
+# shows no quantized outcome; the full run does not reuse its checkpoint.
+#   systemd-run --user --scope -p MemoryMax=14G -p MemorySwapMax=0 \
+#     uv run --frozen rnglab run experiments/p3u16-pilot.yaml
+experiment: p3u16-pilot
+kind: weight_precision
+seeds: [1]
+checkpoint: results/p3u16-pilot-checkpoint
+tmpdir: results/p3u16-tmp
+sim: {end_us: 100000}
+lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1, time_limit: 3600}
+design: {gpus: 4096, ports: 64, placement: rail, tors: 232, p: 46, h: 4}
+workloads:
+  ring: {kind: ring, size: 100.0e+6}
+  all_to_all: {kind: all_to_all, servers_per_group: 8, size: 16.0e+6}
+transport: {lb: oblivious, paths: 32768}
+conditions:
+  q16: {interpretation: exporter, bits: 16, packets: true}
+jobs:
+  - {workload: all_to_all, seed: 1}

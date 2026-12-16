@@ -1,0 +1,7 @@
+2026-12-16 21:58:22,262 INFO experiment p3u16-pilot kind weight_precision seeds [1]
+2026-12-16 21:58:22,263 INFO git commit 5cbff882095ae3ff31a124d7966e75a926f98ce1
+2026-12-16 21:58:37,511 INFO static all_to_all seed 1: LP r 0.678496 (Optimal, 478977 columns, 12 s), full split r 0.678734, ECMP r 1.4635
+2026-12-16 21:58:37,511 INFO   q16: r_hat 0.678735 (x1.0000 of full), 1 dropped entries, dropped flow 1.30e-09, moved flow 1.69e-05, file = rule True, sha256 d17760c6f507
+2026-12-16 21:58:37,512 INFO 1 htsim runs, one at a time, htsim 65ea315b25725df9791a5b93b61cbd6938cba0a8, checkpoint results/p3u16-pilot-checkpoint
+2026-12-16 22:07:52,903 INFO [1/1 570 s] all_to_all seed 1 q16: T/t_nic 1.0124 (split 1.0000, paths max-min 1.0000), LP link gap 0.0100, q gap 0.0100, slowest 0.141, illegal 0 off-support 0 untraced 0 unfinished 0, 403.4 M events in 552 s, htsim peak RSS so far 1.23 GB
+2026-12-16 22:07:52,913 INFO done in 569.9 s

@@ -1,6 +1,6 @@
 \section{Decision rules and post-hoc changes}\label{app:rules}
 
-Table~\ref{tab:rules} uses public commit IDs. The experiment notes in \texttt{phase3/notes/} give the plans and reproduction commands.
+Table~\ref{tab:rules} lists plan commits for the original tests. Appendix~\ref{app:followup} gives the five follow-up studies. The experiment notes in \texttt{phase3/notes/} give the plans and reproduction commands.
 
 \begin{table}[!ht]
 \centering
@@ -92,3 +92,61 @@ Talk & 30\% failed, fat tree & 1.15 & 1.06 & no \\
 \paragraph{Where the reproduction diverges} For Figure~7 at $p=16$ the original reading was $0.920\pm0.015$. All seed values (0.9379--0.9381) exceeded 0.935. A later pixel reading of 0.925 would put them within tolerance, but we retain the original decision. At $p=16$, ShuffleBox and configuration-model graphs, which lose some links to merged parallel paths, give 0.9253 and 0.9256. We chose the ShuffleBox wiring after measuring two options, so that match is not independent evidence. For RNG Figure~12's 64-shortest paths, Yen's algorithm concentrates the first hops on about 17 neighbors. A uniform tie rule gives 35 but breaks the 8-shortest curve, and we found no rule that fits both. At 192 ToRs the matchings never cross, and clique and hubs keep the paper's direction but cross about twice as late. The NANOG talk shows the RNG degrading more gently than the fat tree under random link failures~\cite{rngtalk2026}. Our RNG curve matches the slide, but our fat-tree mean stays below it at large failure fractions. Two definitions of the slide's ``ideal'' tied under our pre-set selection rule, and under the other definition the direction matches. The worst pod's remaining uplinks set the tree's $r$ in all 164 states, so pod size also moves its curve.
 
 \paragraph{The paper's 1:1 points under the LP} With 32-port switches, RNG Figure~14's 2,048-server point passes the sampled LP test and keeps its 20\% saving. The 4,096-server point is not 1:1 under any routing we tried ($r$ = 1.036--1.143), and the smallest sampled 1:1 RNG there saves 16.4\% with $h=4$ or 11.9\% with the paper's $h=2$. At 8,192 servers the published size, rounded to 1,172 switches to give even total degree, passes only at $h=4$, $p=8$ (8.4\% saving). At $h=2$ a larger sampled design saves 2.8\%. These points lie at or beyond the edge of the range where the paper checked the model by LP, and the observed LP-to-model discrepancy ranges from $-1\%$ to $+12\%$ when the 8,192-server $p=d$ case is excluded. The RNG \S7.4 rule of taking the largest $p$ is the worst choice at 8,192 servers ($r$ up to 1.75 at $p=d=25$, against a mean of 1.02 at $p=8$, $h=2$). We infer that with $p=d$ each WP0 node takes all its other neighbors into WP1, which leaves sources adjacent to the destination few paths.
+
+\clearpage
+\section{Follow-up comparisons and decision rules}\label{app:followup}
+
+Tables~\ref{tab:precision} and~\ref{tab:adaptive} report the mean [minimum, maximum] of three within-seed time ratios. Each comparison holds the target workload fixed. These ranges measure variation across the three seeds.
+
+\begin{table}[!ht]
+\centering
+\caption{Changing the source or representation of RNG weights at 4,096 GPUs. The oracle uses the target matrix and rounds at scale $2^{16}$. The last row checks sensitivity to the hash mapping at high precision.}
+\label{tab:precision}
+\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Test & Reference & Ring all-reduce & MoE all-to-all \\
+\midrule
+Other placement & Even spray & 1.5805 [1.4631, 1.8101] & 1.5581 [1.2751, 2.0187] \\
+Other placement & Oracle & 2.7139 [2.4579, 3.0729] & 2.6946 [2.1610, 3.5026] \\
+\midrule
+Scale $2^7$ & Oracle & 1.0066 [0.9987, 1.0151] & 0.9998 [0.9997, 1.0000] \\
+Scale $2^6$ & Oracle & 1.0125 [1.0008, 1.0264] & 0.9999 [0.9997, 1.0001] \\
+64 slots & Oracle & 1.0038 [1.0022, 1.0069] & 0.9999 [0.9999, 0.9999] \\
+Scale $2^{17}$ & Oracle & 1.0011 [0.9888, 1.0094] & 1.0001 [0.9999, 1.0003] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Placement (\textup{\texttt{8462b71}})} We required a mean time ratio to the oracle of at most 1.10 for successful transfer. For partial transfer we required at least half the oracle's gain over even spray. We computed the fraction $(T_{\rm even}-T_{\rm reuse})/(T_{\rm even}-T_{\rm oracle})$ per seed. The averages were $-1.40$ for ring and $-1.32$ for MoE. Both were negative, indicating harm. We examined individual pairs on the busiest link after observing the result.
+
+\paragraph{Precision (\textup{\texttt{3ceff2a}})} For each scale we required a mean ratio of at most 1.03 on both workloads. The plan added packet runs with exactly $2^b$ slots if their peak fluid load exceeded one or exceeded that of rounding at scale $2^b$ by more than 0.02 on any input. Only 64 slots triggered this test. We evaluated 128 slots in the fluid model alone.
+
+\begin{table}[!ht]
+\centering
+\caption{Changing the Clos baseline on one rail. The first ratio compares the two Clos modes. The other ratios pair the same RNG runs with the new Clos REPS measurements.}
+\label{tab:adaptive}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rlrrr@{}}
+\toprule
+GPUs & Job & Clos REPS / even & RNG oracle / Clos REPS & RNG even / Clos REPS \\
+\midrule
+20,480 & Ring & 0.993 [0.984, 1.008] & 0.968 [0.960, 0.978] & 1.475 [1.414, 1.584] \\
+20,480 & MoE & 0.945 [0.899, 0.996] & 0.809 [0.799, 0.828] & 1.369 [1.331, 1.408] \\
+81,920 & Ring & 1.016 [1.005, 1.029] & 0.944 [0.936, 0.950] & 1.476 [1.452, 1.498] \\
+81,920 & MoE & 0.957 [0.872, 1.008] & 0.734 [0.689, 0.807] & 1.271 [1.192, 1.408] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Clos REPS (\textup{\texttt{c223477}})} We retained the 1.15 criterion for the two RNG columns. For the first column, a mean change of at least 5\% and the same direction on all seeds counted as faster or slower. Smaller mean changes counted as similar. The larger ring was slower on every seed but met the similarity rule.
+
+\paragraph{Background flows (\textup{\texttt{0327bdd}})} For any nonnegative link lengths $\ell$ with positive total length, routing eight units per pair on unit-capacity arcs requires
+\[
+ r^* \geq \frac{8\sum_{(s,t)}\mathrm{dist}_{\ell}(s,t)}{\sum_a\ell_a}.
+\]
+Here the sum in the numerator runs over the background pairs. Each unit of flow must traverse at least its shortest-path distance, and no arc carries more than $r^*$ in an optimal flow. We combined this bound with the center cut and checked feasible path loads against $1+10^{-4}$. The separate construction at \texttt{f178da5} established equality at one after the original solves left a small gap.
+
+\paragraph{Simulator comparison (\textup{\texttt{5b3e76f}})} For REPS, even, bitmap and mixed spray, respectively, the normalized 95\% intervals in \S\ref{sec:method} were $[-1.82,0.48]$, $[-0.94,2.90]$, $[-0.20,0.66]$ and $[-0.45,0.24]$ percent. The plan required mean maximum and median flow times within 3\% and 2\% of upstream, respectively. The mean ratio of maximum to minimum time and the ratio of mean maximum time to that under even spray each had to agree within 0.03. All four comparisons passed. Exact equality of the round-trip time was a separate check.

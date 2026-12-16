@@ -1,0 +1,13 @@
+# P3-U18 post-hoc / RQ5 follow-up. Exact r* = 1 at the outside relays, 16 GPU racks. See phase3/notes/u18.md.
+experiment: p3u18-relay-exact
+kind: relay_exact
+seeds: [1, 2, 3, 4, 5]
+source:
+  record: results/p3u14-gpu-slice/20261216T004522Z-5cf7f75/result.json
+  sha256: 42c6e347c2d29631d36482d88054fc214d19112bf010e31719171cd4f3b6b255
+fabric: {n: 128, d: 24, nics: 8}
+gpu_racks: 16
+policies: [outside]
+permutations: [1, 2, 3]
+lp: {solver: ipm, crossover: true, tolerance: 1.0e-9, threads: 1, time_limit: 3600}
+certificate: {denominator: 10000, digits: 10}
