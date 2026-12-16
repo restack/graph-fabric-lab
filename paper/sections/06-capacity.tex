@@ -8,6 +8,7 @@ Section~\ref{sec:cost} counted capacity under the LP split. This section asks ho
 \centering
 \includegraphics[width=\textwidth]{figures/fig3-collectives.pdf}
 \caption{Oversubscription $r$ for ring all-reduce on the 64-port, 4,096-GPU designs. One job occupies a fraction $f$ of the servers. Solid lines are LP values, dashed lines ECMP values, and shading spans the LP seed range. The all-rail tree's LP and ECMP curves coincide. Columns are job placements. Below $r=1$ the NICs set the completion time.}
+\Description{Ring load versus occupied server fraction for two attachment schemes and three placements. The Clos curves coincide across splits. On the RNG the even split can exceed the NIC threshold while the LP stays below it.}
 \label{fig:collectives}
 \end{figure*}
 
@@ -53,6 +54,7 @@ ECMP even split & 2.92 / 1.00 & 1.76 / 1.00 & 1.56 / 1.00 & 1.41 / 1.00 \\
 \centering
 \includegraphics[width=\textwidth]{figures/fig4-weighted.pdf}
 \caption{Completion time over the NIC bound on the 232-ToR RNG ($h=4$) and the all-rail tree (320 switches), 4,096 GPUs, log scale. Oracle weights come from the LP of the simulated matrix, agnostic weights from the LP of a uniform all-to-all, and hose weights from the topology alone. Bars are seed means with seed ranges. Diamonds mark each split's fluid time including the NIC bound and black dashes the max-min time on the run's paths. The permutation panel plots the inverse of the slowest pair's rate.}
+\Description{Bars compare ring, all-to-all and permutation times. Job-specific weights give the RNG its lowest times on both collectives. On a permutation, two of the alternative weights reach 51.4 times the NIC bound.}
 \label{fig:weighted}
 \end{figure*}
 
@@ -102,6 +104,7 @@ Do the designs that save 27.6\% of switches also deliver comparable packet times
 \centering
 \includegraphics[width=\columnwidth]{figures/fig5-rail-packets.pdf}
 \caption{One rail of each resized design. Rows give the full cluster GPU count and collective. Points show the mean of three paired time ratios and bars span the seeds. The solid line marks parity with the wired Clos using even spray. The dashed line marks the 1.15 limit. Lower is faster.}
+\Description{All four mean RNG-to-Clos ratios with even spray exceed the 1.15 criterion, ranging from 1.21 to 1.50. With exact traffic weights on the RNG, they range from 0.70 to 0.96. The Clos always uses even spray.}
 \label{fig:railpackets}
 \end{figure}
 

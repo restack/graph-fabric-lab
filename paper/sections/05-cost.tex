@@ -70,6 +70,7 @@ Pairwise path capacity alone does not predict the permutation result. Every with
 \centering
 \includegraphics[width=\textwidth]{figures/fig2-crossover.pdf}
 \caption{Switch count times $P$ per GPU against GPU count, on logarithmic axes. Steps are the ideal full-port counts of the per-rail Clos and the all-rail tree, and the dotted gray line is the RNG bound $3G/(P+1)$ that allows direct links. Colored lines are the RNG sizes that RNG Model~7.3 gives, dotted where its assumption $d \ll n$ fails. Dots show designs that passed the random LP sample, including the 128-port all-rail rerun at 128K GPUs. The two first per-rail winners fail the later adversarial test. A per-rail RNG builds one RNG per rail and carries the same traffic as the per-rail Clos, and an all-rail RNG connects endpoints on different rails. The vertical line marks $4P^2$ GPUs, above which each rail needs three tiers. These RNG sizes hold under the LP split only.}
+\Description{Step curves show when a Clos adds a tier. The per-rail RNG samples first fall below the per-rail Clos steps at 20,480 GPUs for 64 ports and 81,920 GPUs for 128 ports.}
 \label{fig:crossover}
 \end{figure*}
 

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Builds the arXiv source package from the committed paper.
 #
-# arXiv compiles TeX itself but does not run BibTeX, so the package carries the
-# main.bbl that tectonic's BibTeX run produces, next to main.tex, the sections,
-# the figures the paper includes and refs.bib. Only committed files go in, so
+# arXiv uses main.bbl when present. Ship Tectonic's generated bibliography
+# alongside main.tex, the sections, cited figures and refs.bib so the build
+# uses the same references as the paper. Only committed files go in, so
 # local notes in paper/ never reach the archive.
 #
 # Usage: paper/scripts/arxiv_package.sh   ->  paper/arxiv-source.tar.gz
@@ -16,7 +16,14 @@ trap 'rm -rf "$work"' EXIT
 
 git -C "$repo" archive HEAD paper | tar -x -C "$work"
 cd "$work/paper"
-tectonic -X compile main.tex --keep-intermediates > /dev/null 2>&1
+if ! tectonic -X compile main.tex --keep-intermediates --keep-logs >build.log 2>&1; then
+    tail -n 30 build.log >&2
+    exit 1
+fi
+if ! grep -Fq '\bibitem' main.bbl || grep -Ei 'undefined (references|citations)|multiply defined labels|There were undefined' main.log; then
+    echo "Check the bibliography and cross-references before submitting." >&2
+    exit 1
+fi
 figures=$(grep -ho 'figures/[A-Za-z0-9_.-]*\.pdf' main.tex sections/*.tex | sort -u)
 tar -czf "$out" main.tex main.bbl refs.bib sections $figures
 

@@ -1,7 +1,7 @@
 # Paper outline
 
 - Target: arXiv, individual submission, primary cs.NI, cross-list cs.DC (see `docs/status.md`).
-- Format: acmart `sigconf,nonacm`, 17 pages including references and appendices. Built with `tectonic paper/main.tex`.
+- Format: acmart `sigconf,nonacm`, 18 pages including references and appendices. Built with `tectonic paper/main.tex`.
 - Author: Yeongpil Yoon, affiliation "Independent Researcher".
 - Rule for every claim: it cites a phase report section, a unit note, or a result file. Inferences are written as such.
 
@@ -32,7 +32,7 @@ The resized per-rail RNGs save 27.6% of switches and 34–35% of fabric links ag
 | 3 Method | rnglab: Topology, Routing, Attachment; LP formulation; ECMP fluid; htsim GraphSwitch and its validation; designs; traffic; decision rules and post-hoc changes | phase1/PLAN.md, phase2/PLAN.md, phase3/PLAN.md, phase3/notes/u0.md, u3.md |
 | 4 Reproducing RNG | Table: paper vs ours for Figs 7, 11, 12, 13, 14; hidden parameters (mean degree 62, Fig 14 is model arithmetic, pod size and normalization decide the failure slide) | phase1/README.md, phase2/README.md |
 | 5 Switch cost | Sampled 1:1, capacity bounds, crossover, wired Clos layouts and adversarial tests | phase3/notes/u1.md, u7.md, u8.md, u12.md |
-| 6 Usable capacity | Collectives, transport modes, weighted splitting, packet tests on one rail RoCE/PFC queue measurements and GPU reservations | phase3/notes/u2.md, u4.md, u5.md, u6.md, u9.md, u11.md, u13.md, u14.md |
+| 6 Usable capacity | Collectives, transport modes, weighted splitting, packet tests on one rail, RoCE/PFC queue measurements and GPU reservations | phase3/notes/u2.md, u4.md, u5.md, u6.md, u9.md, u11.md, u13.md, u14.md |
 | 7 Failures | Static and fluid completion times after failures | phase2/README.md, phase3/notes/u10.md |
 | 8 Design map | Rail alignment, radix, routing, reservations, lossless transport and failures | paper/CLAIMS.md §8 |
 | 9 Discussion and limits | LP and simulation only, NSCC completion times, permutation-sampled 1:1, finite PFC observation windows, correlated failures (panel strands a room) | phase2/README.md, phase3/README.md, phase3/notes/u13.md |
@@ -52,8 +52,8 @@ The resized per-rail RNGs save 27.6% of switches and 34–35% of fabric links ag
 
 See `CLAIMS.md` for the source records of all figures and tables.
 
-## Open before submission
+## Submission checklist
 
 - Endorser in cs.NI (operator).
 - Public repository: the paper cites https://github.com/restack/graph-fabric-lab. History was cleaned on 2026-12-09 (press and talk copies and `paper/paper-review.md` removed; `docs/commit-map.tsv`). The RNG paper stays (CC BY 4.0, `sources/README.md`).
-- A license for the code and the paper (the operator decides).
+- The code is Apache-2.0. The paper, figures and data are CC BY 4.0. Build the submission source with `paper/scripts/arxiv_package.sh` from the intended commit.
