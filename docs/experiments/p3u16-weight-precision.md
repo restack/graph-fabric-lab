@@ -72,6 +72,15 @@ uv run rnglab run experiments/p3u16-weight-precision.yaml
 
 ## 최근 실행
 
-`results/`에 git이 무시하지 않는 실행 기록이 없다.
+| 항목 | 값 |
+| --- | --- |
+| 실행 | `20261216T130822Z-baf6367` |
+| commit | `baf6367` |
+| 시작 (UTC) | 2026-12-16T13:08:22+00:00 |
+| 걸린 시간 | 3시간 44분 (13487.936 s) |
+| seed | `[1, 2, 3]` |
+| 환경 | python 3.13.9, numpy 2.5.5, scipy 1.18.1, networkx 3.7. 기계 정보는 기록하지 않는다 |
+| 실행 config | 현재 yaml과 같다 |
+| 결과 | [`results/p3u16-weight-precision/20261216T130822Z-baf6367/result.json`](../../results/p3u16-weight-precision/20261216T130822Z-baf6367/result.json), [`run.log`](../../results/p3u16-weight-precision/20261216T130822Z-baf6367/run.log) |
 
 <!-- generated:end -->

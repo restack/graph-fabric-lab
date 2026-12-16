@@ -1,0 +1,29 @@
+# P3-U16: P3-U5's oracle LP weights at 6 and 7 bits, against a 16-bit control replay and a 17-bit
+# rehash control, on the same 232-ToR rail RNG (64 ports, 4,096 GPUs, d = 46, Spraypoint p = 46,
+# h = 4), ring and MoE all-to-all, seeds 1-3, oblivious spray over 32768 entropies
+# (src/rnglab/experiments/weight_precision.py). The conditions, thresholds and invalid-run rules
+# were fixed in phase3/notes/u16.md before this run; scripts/gate_units/p3u16.py applies them.
+# Needs third_party/uet-htsim/build.sh. One LP or htsim run at a time; about 4-6 h. Run it inside
+# a 14 GiB memory scope; a rerun resumes from the checkpoint directory:
+#   systemd-run --user --scope -p MemoryMax=14G -p MemorySwapMax=0 \
+#     uv run --frozen rnglab run experiments/p3u16-weight-precision.yaml
+experiment: p3u16-weight-precision
+kind: weight_precision
+seeds: [1, 2, 3]
+checkpoint: results/p3u16-checkpoint
+tmpdir: results/p3u16-tmp
+sim: {end_us: 100000}  # UEC NSCC, 100 Gbps, MTU 4096, 1 us hops (htsim_graph defaults), as P3-U5
+lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1, time_limit: 3600}
+design: {gpus: 4096, ports: 64, placement: rail, tors: 232, p: 46, h: 4}
+workloads:
+  ring: {kind: ring, size: 100.0e+6}  # P3-U5's: 25 MB per ring edge
+  all_to_all: {kind: all_to_all, servers_per_group: 8, size: 16.0e+6}  # P3-U5's: dispatch + combine
+transport: {lb: oblivious, paths: 32768}
+conditions:  # packet runs per (workload, seed) in this order
+  q16: {interpretation: exporter, bits: 16, packets: true}  # P3-U5's file, the paired control
+  scale16: {interpretation: scale, bits: 16, packets: false}  # must equal q16
+  scale17: {interpretation: scale, bits: 17, packets: true}  # rehash control
+  scale7: {interpretation: scale, bits: 7, packets: true}
+  scale6: {interpretation: scale, bits: 6, packets: true}
+  slots7: {interpretation: slots, bits: 7, packets: conditional}
+  slots6: {interpretation: slots, bits: 6, packets: conditional}

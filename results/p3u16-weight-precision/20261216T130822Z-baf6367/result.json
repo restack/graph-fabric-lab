@@ -1,0 +1,5683 @@
+{
+  "experiment": "p3u16-weight-precision",
+  "kind": "weight_precision",
+  "run": "20261216T130822Z-baf6367",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "git": {
+    "commit": "baf6367c5e1a99ed619cad228c81dc5009a1029e",
+    "dirty": false
+  },
+  "started_utc": "2026-12-16T13:08:22+00:00",
+  "elapsed_s": 13487.936,
+  "environment": {
+    "python": "3.13.9",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "networkx": "3.7"
+  },
+  "config": {
+    "experiment": "p3u16-weight-precision",
+    "kind": "weight_precision",
+    "seeds": [
+      1,
+      2,
+      3
+    ],
+    "checkpoint": "results/p3u16-checkpoint",
+    "tmpdir": "results/p3u16-tmp",
+    "sim": {
+      "end_us": 100000
+    },
+    "lp": {
+      "solver": "pdlp",
+      "tolerance": 1e-05,
+      "threads": 1,
+      "time_limit": 3600
+    },
+    "design": {
+      "gpus": 4096,
+      "ports": 64,
+      "placement": "rail",
+      "tors": 232,
+      "p": 46,
+      "h": 4
+    },
+    "workloads": {
+      "ring": {
+        "kind": "ring",
+        "size": 100000000.0
+      },
+      "all_to_all": {
+        "kind": "all_to_all",
+        "servers_per_group": 8,
+        "size": 16000000.0
+      }
+    },
+    "transport": {
+      "lb": "oblivious",
+      "paths": 32768
+    },
+    "conditions": {
+      "q16": {
+        "interpretation": "exporter",
+        "bits": 16,
+        "packets": true
+      },
+      "scale16": {
+        "interpretation": "scale",
+        "bits": 16,
+        "packets": false
+      },
+      "scale17": {
+        "interpretation": "scale",
+        "bits": 17,
+        "packets": true
+      },
+      "scale7": {
+        "interpretation": "scale",
+        "bits": 7,
+        "packets": true
+      },
+      "scale6": {
+        "interpretation": "scale",
+        "bits": 6,
+        "packets": true
+      },
+      "slots7": {
+        "interpretation": "slots",
+        "bits": 7,
+        "packets": "conditional"
+      },
+      "slots6": {
+        "interpretation": "slots",
+        "bits": 6,
+        "packets": "conditional"
+      }
+    }
+  },
+  "result": {
+    "htsim_commit": "65ea315b25725df9791a5b93b61cbd6938cba0a8",
+    "binary_sha256": "995519798a55cd67e2a431ebb9d36b9f75d7a9c93b1a98660406437c63a77434",
+    "statics": [
+      {
+        "workload": "ring",
+        "seed": 1,
+        "static_key": "f1f31d84d0fe6c44",
+        "lp_r": 0.7009277542563028,
+        "lp_status": "Optimal",
+        "lp_dual_bound": 1.4266804659789118,
+        "lp_r_feasible": 0.7009592724362457,
+        "lp_columns": 314952,
+        "lp_size": {
+          "columns": 314952,
+          "rows": 64991,
+          "nonzeros": 936661,
+          "pointing_columns": 172535,
+          "spray_columns": 142416,
+          "conservation_rows": 51223,
+          "spray_rows": 3096,
+          "capacity_rows": 10672
+        },
+        "lp_timing": {
+          "build_s": 0.05582836095709354,
+          "solve_s": 50.342545150080696,
+          "peak_rss_mb": 355.8984375,
+          "ipm_iterations": 0,
+          "simplex_iterations": 0
+        },
+        "lp_s": 50.49604806606658,
+        "ecmp_r": 1.4963768115942033,
+        "pairs": 3096,
+        "peak_nic_bytes": 24993896.484375,
+        "phases": 1,
+        "lp_from_checkpoint": false,
+        "full_r": 0.7010014322498392,
+        "conditions": {
+          "q16": {
+            "interpretation": "exporter",
+            "bits": 16,
+            "file": "results/p3u16-checkpoint/static/ring-1-f1f31d84d0fe6c44-q16.weights",
+            "sha256": "c7e2b2a9c47ca6f6494c9c251a5ed3fcce3b2c5651b6e246686d54ba7e000a0a",
+            "table_sha256": "5916b28fc1bee50d94fd08aaa2310894cd5ba798cf19cf6d58f9a09bc165039b",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 50496,
+              "spray_U": 0,
+              "spray_W": 3096,
+              "point_E": 53061,
+              "point_U": 514,
+              "point_W": 17
+            },
+            "r_hat": 0.7010040283203125,
+            "rho": 1.000003703373993,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 3096,
+                "entries_positive": 13042,
+                "entries_dropped": 98,
+                "groups_with_drop": 93,
+                "dropped_flow_fraction": 5.9373416364164384e-08,
+                "moved_flow_fraction": 7.995326662305848e-06,
+                "max_dropped_share": 7.131369850079296e-06,
+                "max_share_error": 1.4750391218787406e-05,
+                "flow": 3920.0
+              },
+              "point": {
+                "groups": 8562,
+                "entries_positive": 8646,
+                "entries_dropped": 0,
+                "groups_with_drop": 0,
+                "dropped_flow_fraction": 0.0,
+                "moved_flow_fraction": 6.443607402280488e-09,
+                "max_dropped_share": 0.0,
+                "max_share_error": 7.338977740578567e-06,
+                "flow": 3560.300883744204
+              },
+              "weights": {
+                "lines": {
+                  "spray": 3096,
+                  "point": 531
+                },
+                "entries": 13496,
+                "max": 65495,
+                "at_or_above_2_to_bits": 0,
+                "total_min": 1,
+                "total_max": 65538
+              }
+            }
+          },
+          "scale16": {
+            "interpretation": "scale",
+            "bits": 16,
+            "file": "results/p3u16-checkpoint/static/ring-1-f1f31d84d0fe6c44-scale16.weights",
+            "sha256": "c7e2b2a9c47ca6f6494c9c251a5ed3fcce3b2c5651b6e246686d54ba7e000a0a",
+            "table_sha256": "5916b28fc1bee50d94fd08aaa2310894cd5ba798cf19cf6d58f9a09bc165039b",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 50496,
+              "spray_U": 0,
+              "spray_W": 3096,
+              "point_E": 53061,
+              "point_U": 514,
+              "point_W": 17
+            },
+            "r_hat": 0.7010040283203125,
+            "rho": 1.000003703373993,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 3096,
+                "entries_positive": 13042,
+                "entries_dropped": 98,
+                "groups_with_drop": 93,
+                "dropped_flow_fraction": 5.9373416364164384e-08,
+                "moved_flow_fraction": 7.995326662305848e-06,
+                "max_dropped_share": 7.131369850079296e-06,
+                "max_share_error": 1.4750391218787406e-05,
+                "flow": 3920.0
+              },
+              "point": {
+                "groups": 8562,
+                "entries_positive": 8646,
+                "entries_dropped": 0,
+                "groups_with_drop": 0,
+                "dropped_flow_fraction": 0.0,
+                "moved_flow_fraction": 6.443607402280488e-09,
+                "max_dropped_share": 0.0,
+                "max_share_error": 7.338977740578567e-06,
+                "flow": 3560.300883744204
+              },
+              "weights": {
+                "lines": {
+                  "spray": 3096,
+                  "point": 531
+                },
+                "entries": 13496,
+                "max": 65495,
+                "at_or_above_2_to_bits": 0,
+                "total_min": 1,
+                "total_max": 65538
+              }
+            }
+          },
+          "scale17": {
+            "interpretation": "scale",
+            "bits": 17,
+            "file": "results/p3u16-checkpoint/static/ring-1-f1f31d84d0fe6c44-scale17.weights",
+            "sha256": "04f916abe456639c2f74749f91a6f122674602eefd40d3c0e575ed179dd57a97",
+            "table_sha256": "5462f135e84883a30126acde020fece21ad67be6c87b721e824016b4472bd72a",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 50496,
+              "spray_U": 0,
+              "spray_W": 3096,
+              "point_E": 53061,
+              "point_U": 514,
+              "point_W": 17
+            },
+            "r_hat": 0.7010034358872597,
+            "rho": 1.0000028582501095,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 3096,
+                "entries_positive": 13042,
+                "entries_dropped": 79,
+                "groups_with_drop": 76,
+                "dropped_flow_fraction": 2.796527664993286e-08,
+                "moved_flow_fraction": 4.081806884058913e-06,
+                "max_dropped_share": 3.6674460418583305e-06,
+                "max_share_error": 8.1240858309517e-06,
+                "flow": 3920.0
+              },
+              "point": {
+                "groups": 8562,
+                "entries_positive": 8646,
+                "entries_dropped": 0,
+                "groups_with_drop": 0,
+                "dropped_flow_fraction": 0.0,
+                "moved_flow_fraction": 2.6231998758089667e-09,
+                "max_dropped_share": 0.0,
+                "max_share_error": 3.798531668985916e-06,
+                "flow": 3560.300883744204
+              },
+              "weights": {
+                "lines": {
+                  "spray": 3096,
+                  "point": 531
+                },
+                "entries": 13515,
+                "max": 130990,
+                "at_or_above_2_to_bits": 0,
+                "total_min": 1,
+                "total_max": 131075
+              }
+            }
+          },
+          "scale7": {
+            "interpretation": "scale",
+            "bits": 7,
+            "file": "results/p3u16-checkpoint/static/ring-1-f1f31d84d0fe6c44-scale7.weights",
+            "sha256": "ccabb4adf548a0dfcb3919fcbbaa5b53af7c70d679d6b56229c5f6a432f76484",
+            "table_sha256": "a74d3659bc6b82217a1b7ace6aec8367d90ebca4fb45e616f0f2dd3b4f29aab4",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 50496,
+              "spray_U": 0,
+              "spray_W": 3096,
+              "point_E": 53061,
+              "point_U": 514,
+              "point_W": 17
+            },
+            "r_hat": 0.7228100393700787,
+            "rho": 1.0311106455948964,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 3096,
+                "entries_positive": 13042,
+                "entries_dropped": 288,
+                "groups_with_drop": 264,
+                "dropped_flow_fraction": 0.00010408455305046068,
+                "moved_flow_fraction": 0.00412570643876546,
+                "max_dropped_share": 0.0038682741309945534,
+                "max_share_error": 0.007839994537746087,
+                "flow": 3920.0
+              },
+              "point": {
+                "groups": 8562,
+                "entries_positive": 8646,
+                "entries_dropped": 1,
+                "groups_with_drop": 1,
+                "dropped_flow_fraction": 2.0744823477959233e-08,
+                "moved_flow_fraction": 2.43820430757509e-06,
+                "max_dropped_share": 0.000626852571029435,
+                "max_share_error": 0.003790461004590906,
+                "flow": 3560.300883744204
+              },
+              "weights": {
+                "lines": {
+                  "spray": 3096,
+                  "point": 531
+                },
+                "entries": 13305,
+                "max": 128,
+                "at_or_above_2_to_bits": 1,
+                "total_min": 1,
+                "total_max": 130
+              }
+            }
+          },
+          "scale6": {
+            "interpretation": "scale",
+            "bits": 6,
+            "file": "results/p3u16-checkpoint/static/ring-1-f1f31d84d0fe6c44-scale6.weights",
+            "sha256": "76921c0561ca8c7c0b07d41fc98998bb5150983a6af4d69997758cd8642ffdd3",
+            "table_sha256": "483b6ad8854cc30dd992c52caff7cd8a65f145f21d05402fd47961d9b8c81359",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 50496,
+              "spray_U": 0,
+              "spray_W": 3096,
+              "point_E": 53061,
+              "point_U": 514,
+              "point_W": 17
+            },
+            "r_hat": 0.75,
+            "rho": 1.0698979566887639,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 3096,
+                "entries_positive": 13042,
+                "entries_dropped": 412,
+                "groups_with_drop": 376,
+                "dropped_flow_fraction": 0.00037942452934534594,
+                "moved_flow_fraction": 0.008195531907575992,
+                "max_dropped_share": 0.007733540574421724,
+                "max_share_error": 0.014959896692612329,
+                "flow": 3920.0
+              },
+              "point": {
+                "groups": 8562,
+                "entries_positive": 8646,
+                "entries_dropped": 1,
+                "groups_with_drop": 1,
+                "dropped_flow_fraction": 2.0744823477959233e-08,
+                "moved_flow_fraction": 5.2821457838849245e-06,
+                "max_dropped_share": 0.000626852571029435,
+                "max_share_error": 0.007791174986249594,
+                "flow": 3560.300883744204
+              },
+              "weights": {
+                "lines": {
+                  "spray": 3096,
+                  "point": 531
+                },
+                "entries": 13181,
+                "max": 64,
+                "at_or_above_2_to_bits": 1,
+                "total_min": 1,
+                "total_max": 66
+              }
+            }
+          },
+          "slots7": {
+            "interpretation": "slots",
+            "bits": 7,
+            "file": "results/p3u16-checkpoint/static/ring-1-f1f31d84d0fe6c44-slots7.weights",
+            "sha256": "c4c17959ad7fad0c1704cbb13f59658a8d617bd7cdfaaeade085f3b89f6e1815",
+            "table_sha256": "16e885a50acebb2ad5393b4c9113f2fbf4f2934b364d305eac840eee21ff5ac2",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 50496,
+              "spray_U": 0,
+              "spray_W": 3096,
+              "point_E": 53061,
+              "point_U": 514,
+              "point_W": 17
+            },
+            "r_hat": 0.7265625,
+            "rho": 1.03646364554224,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 3096,
+                "entries_positive": 13042,
+                "entries_dropped": 294,
+                "groups_with_drop": 269,
+                "dropped_flow_fraction": 0.00011200144299468237,
+                "moved_flow_fraction": 0.004586817987979176,
+                "max_dropped_share": 0.005237331162194522,
+                "max_share_error": 0.005949161093729172,
+                "flow": 3920.0
+              },
+              "point": {
+                "groups": 8562,
+                "entries_positive": 8646,
+                "entries_dropped": 1,
+                "groups_with_drop": 1,
+                "dropped_flow_fraction": 2.0744823477959233e-08,
+                "moved_flow_fraction": 2.7639172027424005e-06,
+                "max_dropped_share": 0.000626852571029435,
+                "max_share_error": 0.00466526177150095,
+                "flow": 3560.300883744204
+              },
+              "weights": {
+                "lines": {
+                  "spray": 3096,
+                  "point": 531
+                },
+                "entries": 13299,
+                "max": 128,
+                "at_or_above_2_to_bits": 1,
+                "total_min": 1,
+                "total_max": 128
+              }
+            }
+          },
+          "slots6": {
+            "interpretation": "slots",
+            "bits": 6,
+            "file": "results/p3u16-checkpoint/static/ring-1-f1f31d84d0fe6c44-slots6.weights",
+            "sha256": "0fc43debfc936780a457dd414f5fa7ade95d80c91eb250a2a9c060eb86097958",
+            "table_sha256": "2f55ab2433e95c94c3900b2f5219cb00311d8605589aa844451b0b89bbb38599",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 50496,
+              "spray_U": 0,
+              "spray_W": 3096,
+              "point_E": 53061,
+              "point_U": 514,
+              "point_W": 17
+            },
+            "r_hat": 0.78125,
+            "rho": 1.1144770382174625,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 3096,
+                "entries_positive": 13042,
+                "entries_dropped": 420,
+                "groups_with_drop": 385,
+                "dropped_flow_fraction": 0.0004092029370903944,
+                "moved_flow_fraction": 0.009310808582455867,
+                "max_dropped_share": 0.010585201691723117,
+                "max_share_error": 0.011291445910755954,
+                "flow": 3920.0
+              },
+              "point": {
+                "groups": 8562,
+                "entries_positive": 8646,
+                "entries_dropped": 1,
+                "groups_with_drop": 1,
+                "dropped_flow_fraction": 2.0744823477959233e-08,
+                "moved_flow_fraction": 5.349647988548474e-06,
+                "max_dropped_share": 0.000626852571029435,
+                "max_share_error": 0.008025028784051313,
+                "flow": 3560.300883744204
+              },
+              "weights": {
+                "lines": {
+                  "spray": 3096,
+                  "point": 531
+                },
+                "entries": 13173,
+                "max": 64,
+                "at_or_above_2_to_bits": 1,
+                "total_min": 1,
+                "total_max": 64
+              }
+            }
+          }
+        },
+        "split_r": {
+          "q16": 0.7010040283203125,
+          "scale16": 0.7010040283203125,
+          "scale17": 0.7010034358872597,
+          "scale7": 0.7228100393700787,
+          "scale6": 0.75,
+          "slots7": 0.7265625,
+          "slots6": 0.78125
+        }
+      },
+      {
+        "workload": "all_to_all",
+        "seed": 1,
+        "static_key": "2fa53b0363f6e47f",
+        "lp_r": 0.6784955324891743,
+        "lp_status": "Optimal",
+        "lp_dual_bound": 1.4738450959715426,
+        "lp_r_feasible": 0.678585504674298,
+        "lp_columns": 478977,
+        "lp_size": {
+          "columns": 478977,
+          "rows": 70640,
+          "nonzeros": 1431460,
+          "pointing_columns": 181632,
+          "spray_columns": 297344,
+          "conservation_rows": 53504,
+          "spray_rows": 6464,
+          "capacity_rows": 10672
+        },
+        "lp_timing": {
+          "build_s": 0.05926613602787256,
+          "solve_s": 9.620999159058556,
+          "peak_rss_mb": 478.48828125,
+          "ipm_iterations": 0,
+          "simplex_iterations": 0
+        },
+        "lp_s": 9.809011103003286,
+        "ecmp_r": 1.4635093167701863,
+        "pairs": 6464,
+        "peak_nic_bytes": 14000000.0,
+        "phases": 2,
+        "lp_from_checkpoint": false,
+        "full_r": 0.6787337268323781,
+        "conditions": {
+          "q16": {
+            "interpretation": "exporter",
+            "bits": 16,
+            "file": "results/p3u16-checkpoint/static/all_to_all-1-2fa53b0363f6e47f-q16.weights",
+            "sha256": "d17760c6f507d558d7f121a98222c290348583a0885556ede27981a3eb607142",
+            "table_sha256": "9e8271bedf76922296a170fe0d94bd698f7625c91515e714f2fb1161ebd895a5",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 47128,
+              "spray_U": 613,
+              "spray_W": 5851,
+              "point_E": 51806,
+              "point_U": 1089,
+              "point_W": 697
+            },
+            "r_hat": 0.6787346736471667,
+            "rho": 1.0000013949723598,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 6464,
+                "entries_positive": 56606,
+                "entries_dropped": 1,
+                "groups_with_drop": 1,
+                "dropped_flow_fraction": 1.3008496271115545e-09,
+                "moved_flow_fraction": 1.6935018369919805e-05,
+                "max_dropped_share": 5.135010985192354e-06,
+                "max_share_error": 4.6641296606031446e-05,
+                "flow": 3947.4285714285716
+              },
+              "point": {
+                "groups": 11906,
+                "entries_positive": 13760,
+                "entries_dropped": 0,
+                "groups_with_drop": 0,
+                "dropped_flow_fraction": 0.0,
+                "moved_flow_fraction": 3.1847385313758596e-09,
+                "max_dropped_share": 0.0,
+                "max_share_error": 1.5490295678044497e-05,
+                "flow": 3292.944345918379
+              },
+              "weights": {
+                "lines": {
+                  "spray": 6464,
+                  "point": 1786
+                },
+                "entries": 60245,
+                "max": 65533,
+                "at_or_above_2_to_bits": 0,
+                "total_min": 1,
+                "total_max": 65539
+              }
+            }
+          },
+          "scale16": {
+            "interpretation": "scale",
+            "bits": 16,
+            "file": "results/p3u16-checkpoint/static/all_to_all-1-2fa53b0363f6e47f-scale16.weights",
+            "sha256": "d17760c6f507d558d7f121a98222c290348583a0885556ede27981a3eb607142",
+            "table_sha256": "9e8271bedf76922296a170fe0d94bd698f7625c91515e714f2fb1161ebd895a5",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 47128,
+              "spray_U": 613,
+              "spray_W": 5851,
+              "point_E": 51806,
+              "point_U": 1089,
+              "point_W": 697
+            },
+            "r_hat": 0.6787346736471667,
+            "rho": 1.0000013949723598,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 6464,
+                "entries_positive": 56606,
+                "entries_dropped": 1,
+                "groups_with_drop": 1,
+                "dropped_flow_fraction": 1.3008496271115545e-09,
+                "moved_flow_fraction": 1.6935018369919805e-05,
+                "max_dropped_share": 5.135010985192354e-06,
+                "max_share_error": 4.6641296606031446e-05,
+                "flow": 3947.4285714285716
+              },
+              "point": {
+                "groups": 11906,
+                "entries_positive": 13760,
+                "entries_dropped": 0,
+                "groups_with_drop": 0,
+                "dropped_flow_fraction": 0.0,
+                "moved_flow_fraction": 3.1847385313758596e-09,
+                "max_dropped_share": 0.0,
+                "max_share_error": 1.5490295678044497e-05,
+                "flow": 3292.944345918379
+              },
+              "weights": {
+                "lines": {
+                  "spray": 6464,
+                  "point": 1786
+                },
+                "entries": 60245,
+                "max": 65533,
+                "at_or_above_2_to_bits": 0,
+                "total_min": 1,
+                "total_max": 65539
+              }
+            }
+          },
+          "scale17": {
+            "interpretation": "scale",
+            "bits": 17,
+            "file": "results/p3u16-checkpoint/static/all_to_all-1-2fa53b0363f6e47f-scale17.weights",
+            "sha256": "2eeb398ea5fed14e88186756507570a5eb917ecfa25cdd1533c7c217001de1d4",
+            "table_sha256": "3b0acb2ee3febc080cf93f8364dd56a9fd7d0a44de62fa5f3ceaaf66d467219d",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 47128,
+              "spray_U": 613,
+              "spray_W": 5851,
+              "point_E": 51806,
+              "point_U": 1089,
+              "point_W": 697
+            },
+            "r_hat": 0.6787291947548602,
+            "rho": 0.9999933227459624,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 6464,
+                "entries_positive": 56606,
+                "entries_dropped": 0,
+                "groups_with_drop": 0,
+                "dropped_flow_fraction": 0.0,
+                "moved_flow_fraction": 8.393553363521198e-06,
+                "max_dropped_share": 0.0,
+                "max_share_error": 2.098288044061203e-05,
+                "flow": 3947.4285714285716
+              },
+              "point": {
+                "groups": 11906,
+                "entries_positive": 13760,
+                "entries_dropped": 0,
+                "groups_with_drop": 0,
+                "dropped_flow_fraction": 0.0,
+                "moved_flow_fraction": 1.642956805838984e-09,
+                "max_dropped_share": 0.0,
+                "max_share_error": 6.800704177800654e-06,
+                "flow": 3292.944345918379
+              },
+              "weights": {
+                "lines": {
+                  "spray": 6464,
+                  "point": 1786
+                },
+                "entries": 60246,
+                "max": 131066,
+                "at_or_above_2_to_bits": 0,
+                "total_min": 1,
+                "total_max": 131075
+              }
+            }
+          },
+          "scale7": {
+            "interpretation": "scale",
+            "bits": 7,
+            "file": "results/p3u16-checkpoint/static/all_to_all-1-2fa53b0363f6e47f-scale7.weights",
+            "sha256": "4e005027ae8e0fca31a84d2baac30184b30b0779d65aac7196c8a33c372869fc",
+            "table_sha256": "5aa65ee98f28c1528f0026bd18c4f9a93f1c2159e456baad4b79d4d96c781694",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 47128,
+              "spray_U": 613,
+              "spray_W": 5851,
+              "point_E": 51806,
+              "point_U": 1089,
+              "point_W": 697
+            },
+            "r_hat": 0.7004608294930875,
+            "rho": 1.0320112318008845,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 6464,
+                "entries_positive": 56606,
+                "entries_dropped": 8592,
+                "groups_with_drop": 3528,
+                "dropped_flow_fraction": 0.001547149967407857,
+                "moved_flow_fraction": 0.00811752369351285,
+                "max_dropped_share": 0.003905566094677741,
+                "max_share_error": 0.028526993066240625,
+                "flow": 3947.4285714285716
+              },
+              "point": {
+                "groups": 11906,
+                "entries_positive": 13760,
+                "entries_dropped": 2,
+                "groups_with_drop": 1,
+                "dropped_flow_fraction": 7.861427036584858e-08,
+                "moved_flow_fraction": 1.6633925416087678e-06,
+                "max_dropped_share": 0.0025695355043174497,
+                "max_share_error": 0.007417266448168758,
+                "flow": 3292.944345918379
+              },
+              "weights": {
+                "lines": {
+                  "spray": 6464,
+                  "point": 1786
+                },
+                "entries": 51652,
+                "max": 128,
+                "at_or_above_2_to_bits": 34,
+                "total_min": 1,
+                "total_max": 131
+              }
+            }
+          },
+          "scale6": {
+            "interpretation": "scale",
+            "bits": 6,
+            "file": "results/p3u16-checkpoint/static/all_to_all-1-2fa53b0363f6e47f-scale6.weights",
+            "sha256": "1d6a79d4b1a5b8a395775474a5f1259138fd308f8b4751a208d12d9c0c5a6268",
+            "table_sha256": "aed8650a5323f6d96e6a9ece285411812716a63052a030bcd719e83872b94e7c",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 47128,
+              "spray_U": 613,
+              "spray_W": 5851,
+              "point_E": 51806,
+              "point_U": 1089,
+              "point_W": 697
+            },
+            "r_hat": 0.7142857142857143,
+            "rho": 1.0523798745337967,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 6464,
+                "entries_positive": 56606,
+                "entries_dropped": 11958,
+                "groups_with_drop": 4090,
+                "dropped_flow_fraction": 0.004530367739161688,
+                "moved_flow_fraction": 0.016223762743096243,
+                "max_dropped_share": 0.00781135701968022,
+                "max_share_error": 0.051102194344845975,
+                "flow": 3947.4285714285716
+              },
+              "point": {
+                "groups": 11906,
+                "entries_positive": 13760,
+                "entries_dropped": 6,
+                "groups_with_drop": 4,
+                "dropped_flow_fraction": 6.770671888578052e-07,
+                "moved_flow_fraction": 3.3994585481181973e-06,
+                "max_dropped_share": 0.00713450790314794,
+                "max_share_error": 0.013757705452145608,
+                "flow": 3292.944345918379
+              },
+              "weights": {
+                "lines": {
+                  "spray": 6464,
+                  "point": 1786
+                },
+                "entries": 48282,
+                "max": 64,
+                "at_or_above_2_to_bits": 55,
+                "total_min": 1,
+                "total_max": 67
+              }
+            }
+          },
+          "slots7": {
+            "interpretation": "slots",
+            "bits": 7,
+            "file": "results/p3u16-checkpoint/static/all_to_all-1-2fa53b0363f6e47f-slots7.weights",
+            "sha256": "a43ef4141c048c38cc9ce587378c73fcb88bbeb0cf700b2e466c57e7010374b3",
+            "table_sha256": "21f27dc404e1d905e78247524713e547060df8e5bcfdb4b4a8c9330cbc0a2b7b",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 47128,
+              "spray_U": 613,
+              "spray_W": 5851,
+              "point_E": 51806,
+              "point_U": 1089,
+              "point_W": 697
+            },
+            "r_hat": 0.6997767857142857,
+            "rho": 1.031003408332329,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 6464,
+                "entries_positive": 56606,
+                "entries_dropped": 8499,
+                "groups_with_drop": 3545,
+                "dropped_flow_fraction": 0.0015412727854448671,
+                "moved_flow_fraction": 0.008497709008587947,
+                "max_dropped_share": 0.005429427234298848,
+                "max_share_error": 0.006547034627446435,
+                "flow": 3947.4285714285716
+              },
+              "point": {
+                "groups": 11906,
+                "entries_positive": 13760,
+                "entries_dropped": 2,
+                "groups_with_drop": 2,
+                "dropped_flow_fraction": 1.8118436746056183e-07,
+                "moved_flow_fraction": 1.8497844349625326e-06,
+                "max_dropped_share": 0.003992671622822114,
+                "max_share_error": 0.005649300397762888,
+                "flow": 3292.944345918379
+              },
+              "weights": {
+                "lines": {
+                  "spray": 6464,
+                  "point": 1786
+                },
+                "entries": 51745,
+                "max": 128,
+                "at_or_above_2_to_bits": 40,
+                "total_min": 1,
+                "total_max": 128
+              }
+            }
+          },
+          "slots6": {
+            "interpretation": "slots",
+            "bits": 6,
+            "file": "results/p3u16-checkpoint/static/all_to_all-1-2fa53b0363f6e47f-slots6.weights",
+            "sha256": "1cc5c77232b0b0b76eefb3f75f56d30f0e5b92303512913fd267767712fd25a9",
+            "table_sha256": "8e11abbc74b9bb16ec4f6cca5bb611fdcece285481ea0bba22bff25d58b1958d",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 47128,
+              "spray_U": 613,
+              "spray_W": 5851,
+              "point_E": 51806,
+              "point_U": 1089,
+              "point_W": 697
+            },
+            "r_hat": 0.7254464285714285,
+            "rho": 1.068823310073387,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 6464,
+                "entries_positive": 56606,
+                "entries_dropped": 11499,
+                "groups_with_drop": 4112,
+                "dropped_flow_fraction": 0.004078356003260009,
+                "moved_flow_fraction": 0.01677978358998118,
+                "max_dropped_share": 0.01145064397117467,
+                "max_share_error": 0.01327545615384421,
+                "flow": 3947.4285714285716
+              },
+              "point": {
+                "groups": 11906,
+                "entries_positive": 13760,
+                "entries_dropped": 6,
+                "groups_with_drop": 4,
+                "dropped_flow_fraction": 6.770671888578052e-07,
+                "moved_flow_fraction": 3.711269277232581e-06,
+                "max_dropped_share": 0.00713450790314794,
+                "max_share_error": 0.011165543914776754,
+                "flow": 3292.944345918379
+              },
+              "weights": {
+                "lines": {
+                  "spray": 6464,
+                  "point": 1786
+                },
+                "entries": 48741,
+                "max": 64,
+                "at_or_above_2_to_bits": 63,
+                "total_min": 1,
+                "total_max": 64
+              }
+            }
+          }
+        },
+        "split_r": {
+          "q16": 0.6787346736471667,
+          "scale16": 0.6787346736471667,
+          "scale17": 0.6787291947548602,
+          "scale7": 0.7004608294930875,
+          "scale6": 0.7142857142857143,
+          "slots7": 0.6997767857142857,
+          "slots6": 0.7254464285714285
+        }
+      },
+      {
+        "workload": "ring",
+        "seed": 2,
+        "static_key": "a1cde9666174ef07",
+        "lp_r": 0.7024798684190614,
+        "lp_status": "Optimal",
+        "lp_dual_bound": 1.4235283770292175,
+        "lp_r_feasible": 0.7025172412861463,
+        "lp_columns": 309647,
+        "lp_size": {
+          "columns": 309647,
+          "rows": 64933,
+          "nonzeros": 920665,
+          "pointing_columns": 172750,
+          "spray_columns": 136896,
+          "conservation_rows": 51285,
+          "spray_rows": 2976,
+          "capacity_rows": 10672
+        },
+        "lp_timing": {
+          "build_s": 0.0366174359805882,
+          "solve_s": 40.560474926023744,
+          "peak_rss_mb": 363.6171875,
+          "ipm_iterations": 0,
+          "simplex_iterations": 0
+        },
+        "lp_s": 40.7245602409821,
+        "ecmp_r": 1.6938405797101448,
+        "pairs": 2976,
+        "peak_nic_bytes": 24993896.484375,
+        "phases": 1,
+        "lp_from_checkpoint": false,
+        "full_r": 0.7025593424921697,
+        "conditions": {
+          "q16": {
+            "interpretation": "exporter",
+            "bits": 16,
+            "file": "results/p3u16-checkpoint/static/ring-2-a1cde9666174ef07-q16.weights",
+            "sha256": "a9bf8f35744276dc3e1ce05b4f86931ed3ca40993161c6119712c3f32edd69f8",
+            "table_sha256": "f9ee3f05400bd9a4e5d0e69fde2df1b7eed3dc5147bfc3e1e56ddf870404b9b1",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 50616,
+              "spray_U": 0,
+              "spray_W": 2976,
+              "point_E": 52920,
+              "point_U": 648,
+              "point_W": 24
+            },
+            "r_hat": 0.7025604248046875,
+            "rho": 1.000001540528255,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 2976,
+                "entries_positive": 12887,
+                "entries_dropped": 78,
+                "groups_with_drop": 77,
+                "dropped_flow_fraction": 5.639617355458259e-08,
+                "moved_flow_fraction": 8.39063446631862e-06,
+                "max_dropped_share": 7.511679819841205e-06,
+                "max_share_error": 1.8356073561598407e-05,
+                "flow": 3904.0
+              },
+              "point": {
+                "groups": 8808,
+                "entries_positive": 8916,
+                "entries_dropped": 0,
+                "groups_with_drop": 0,
+                "dropped_flow_fraction": 0.0,
+                "moved_flow_fraction": 5.334934145446318e-09,
+                "max_dropped_share": 0.0,
+                "max_share_error": 6.981999218669266e-06,
+                "flow": 3592.864925187727
+              },
+              "weights": {
+                "lines": {
+                  "spray": 2976,
+                  "point": 672
+                },
+                "entries": 13508,
+                "max": 65528,
+                "at_or_above_2_to_bits": 0,
+                "total_min": 1,
+                "total_max": 65538
+              }
+            }
+          },
+          "scale16": {
+            "interpretation": "scale",
+            "bits": 16,
+            "file": "results/p3u16-checkpoint/static/ring-2-a1cde9666174ef07-scale16.weights",
+            "sha256": "a9bf8f35744276dc3e1ce05b4f86931ed3ca40993161c6119712c3f32edd69f8",
+            "table_sha256": "f9ee3f05400bd9a4e5d0e69fde2df1b7eed3dc5147bfc3e1e56ddf870404b9b1",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 50616,
+              "spray_U": 0,
+              "spray_W": 2976,
+              "point_E": 52920,
+              "point_U": 648,
+              "point_W": 24
+            },
+            "r_hat": 0.7025604248046875,
+            "rho": 1.000001540528255,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 2976,
+                "entries_positive": 12887,
+                "entries_dropped": 78,
+                "groups_with_drop": 77,
+                "dropped_flow_fraction": 5.639617355458259e-08,
+                "moved_flow_fraction": 8.39063446631862e-06,
+                "max_dropped_share": 7.511679819841205e-06,
+                "max_share_error": 1.8356073561598407e-05,
+                "flow": 3904.0
+              },
+              "point": {
+                "groups": 8808,
+                "entries_positive": 8916,
+                "entries_dropped": 0,
+                "groups_with_drop": 0,
+                "dropped_flow_fraction": 0.0,
+                "moved_flow_fraction": 5.334934145446318e-09,
+                "max_dropped_share": 0.0,
+                "max_share_error": 6.981999218669266e-06,
+                "flow": 3592.864925187727
+              },
+              "weights": {
+                "lines": {
+                  "spray": 2976,
+                  "point": 672
+                },
+                "entries": 13508,
+                "max": 65528,
+                "at_or_above_2_to_bits": 0,
+                "total_min": 1,
+                "total_max": 65538
+              }
+            }
+          },
+          "scale17": {
+            "interpretation": "scale",
+            "bits": 17,
+            "file": "results/p3u16-checkpoint/static/ring-2-a1cde9666174ef07-scale17.weights",
+            "sha256": "a8ba8dbda8725fcc8b68030b5f15cbd6b7072bd276f308288c896d0dab916ba2",
+            "table_sha256": "65bd5f8bcb07e476d3c2bd53a4a7b3b32a7b30d5764d5dbb85f70045e5b13d18",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 50616,
+              "spray_U": 0,
+              "spray_W": 2976,
+              "point_E": 52920,
+              "point_U": 648,
+              "point_W": 24
+            },
+            "r_hat": 0.7025604248046875,
+            "rho": 1.000001540528255,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 2976,
+                "entries_positive": 12887,
+                "entries_dropped": 65,
+                "groups_with_drop": 64,
+                "dropped_flow_fraction": 3.143317057550071e-08,
+                "moved_flow_fraction": 4.2326251643915284e-06,
+                "max_dropped_share": 3.4886517993375866e-06,
+                "max_share_error": 8.259872717686356e-06,
+                "flow": 3904.0
+              },
+              "point": {
+                "groups": 8808,
+                "entries_positive": 8916,
+                "entries_dropped": 0,
+                "groups_with_drop": 0,
+                "dropped_flow_fraction": 0.0,
+                "moved_flow_fraction": 3.3135022311476585e-09,
+                "max_dropped_share": 0.0,
+                "max_share_error": 3.8044280513856166e-06,
+                "flow": 3592.864925187727
+              },
+              "weights": {
+                "lines": {
+                  "spray": 2976,
+                  "point": 672
+                },
+                "entries": 13521,
+                "max": 131056,
+                "at_or_above_2_to_bits": 0,
+                "total_min": 1,
+                "total_max": 131074
+              }
+            }
+          },
+          "scale7": {
+            "interpretation": "scale",
+            "bits": 7,
+            "file": "results/p3u16-checkpoint/static/ring-2-a1cde9666174ef07-scale7.weights",
+            "sha256": "3e1ccefd5accb054ae3637f82c462b3fd0149fcbf45606d9962813f96d1d27ea",
+            "table_sha256": "24e60eca9756348504e5d47815d895447393f85346801a40ea8a5db88de77d88",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 50616,
+              "spray_U": 0,
+              "spray_W": 2976,
+              "point_E": 52920,
+              "point_U": 648,
+              "point_W": 24
+            },
+            "r_hat": 0.7328685794726241,
+            "rho": 1.0431411770469656,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 2976,
+                "entries_positive": 12887,
+                "entries_dropped": 265,
+                "groups_with_drop": 255,
+                "dropped_flow_fraction": 0.00011917408153295204,
+                "moved_flow_fraction": 0.004059356726609769,
+                "max_dropped_share": 0.003903010285323527,
+                "max_share_error": 0.007664265250165281,
+                "flow": 3904.0
+              },
+              "point": {
+                "groups": 8808,
+                "entries_positive": 8916,
+                "entries_dropped": 2,
+                "groups_with_drop": 2,
+                "dropped_flow_fraction": 8.232766457565935e-08,
+                "moved_flow_fraction": 3.974065847857387e-06,
+                "max_dropped_share": 0.0011177165680423644,
+                "max_share_error": 0.003431876142811263,
+                "flow": 3592.864925187727
+              },
+              "weights": {
+                "lines": {
+                  "spray": 2976,
+                  "point": 672
+                },
+                "entries": 13319,
+                "max": 128,
+                "at_or_above_2_to_bits": 2,
+                "total_min": 1,
+                "total_max": 130
+              }
+            }
+          },
+          "scale6": {
+            "interpretation": "scale",
+            "bits": 6,
+            "file": "results/p3u16-checkpoint/static/ring-2-a1cde9666174ef07-scale6.weights",
+            "sha256": "be824f3b1dbb7139933910ac00f07765ecd1bac84b70e391877fd8f2b1f97dd5",
+            "table_sha256": "77bcb17491acee114418b7d84528d43e7b4c7f7cb6f5da6f15cb5512d807bcd3",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 50616,
+              "spray_U": 0,
+              "spray_W": 2976,
+              "point_E": 52920,
+              "point_U": 648,
+              "point_W": 24
+            },
+            "r_hat": 0.751984126984127,
+            "rho": 1.0703496224484528,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 2976,
+                "entries_positive": 12887,
+                "entries_dropped": 411,
+                "groups_with_drop": 382,
+                "dropped_flow_fraction": 0.0004864129643106667,
+                "moved_flow_fraction": 0.008406039380851174,
+                "max_dropped_share": 0.007780093412690212,
+                "max_share_error": 0.016125778916577516,
+                "flow": 3904.0
+              },
+              "point": {
+                "groups": 8808,
+                "entries_positive": 8916,
+                "entries_dropped": 2,
+                "groups_with_drop": 2,
+                "dropped_flow_fraction": 8.232766457565935e-08,
+                "moved_flow_fraction": 7.34777287952349e-06,
+                "max_dropped_share": 0.0011177165680423644,
+                "max_share_error": 0.006876080220138248,
+                "flow": 3592.864925187727
+              },
+              "weights": {
+                "lines": {
+                  "spray": 2976,
+                  "point": 672
+                },
+                "entries": 13173,
+                "max": 64,
+                "at_or_above_2_to_bits": 2,
+                "total_min": 1,
+                "total_max": 66
+              }
+            }
+          },
+          "slots7": {
+            "interpretation": "slots",
+            "bits": 7,
+            "file": "results/p3u16-checkpoint/static/ring-2-a1cde9666174ef07-slots7.weights",
+            "sha256": "3d8024289d20845cf3ca54149097c57925b0472aec1d5543c6b6a5b30395d971",
+            "table_sha256": "9c3009c95f0e84e6ee0e032a813810374312b5949c1ec218bbb1c1d2f401044e",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 50616,
+              "spray_U": 0,
+              "spray_W": 2976,
+              "point_E": 52920,
+              "point_U": 648,
+              "point_W": 24
+            },
+            "r_hat": 0.7265625,
+            "rho": 1.0341653096842818,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 2976,
+                "entries_positive": 12887,
+                "entries_dropped": 268,
+                "groups_with_drop": 259,
+                "dropped_flow_fraction": 0.00012932329384448754,
+                "moved_flow_fraction": 0.0043974003248895025,
+                "max_dropped_share": 0.005343652596968511,
+                "max_share_error": 0.0057271310299572865,
+                "flow": 3904.0
+              },
+              "point": {
+                "groups": 8808,
+                "entries_positive": 8916,
+                "entries_dropped": 2,
+                "groups_with_drop": 2,
+                "dropped_flow_fraction": 8.232766457565935e-08,
+                "moved_flow_fraction": 3.974065847857387e-06,
+                "max_dropped_share": 0.0011177165680423644,
+                "max_share_error": 0.003431876142811263,
+                "flow": 3592.864925187727
+              },
+              "weights": {
+                "lines": {
+                  "spray": 2976,
+                  "point": 672
+                },
+                "entries": 13316,
+                "max": 128,
+                "at_or_above_2_to_bits": 2,
+                "total_min": 1,
+                "total_max": 128
+              }
+            }
+          },
+          "slots6": {
+            "interpretation": "slots",
+            "bits": 6,
+            "file": "results/p3u16-checkpoint/static/ring-2-a1cde9666174ef07-slots6.weights",
+            "sha256": "bfe19b2236bcaa793e08711fb905364639f3606998f47799c07091504a0a1477",
+            "table_sha256": "d38f75861801568281b87b70e67ea7a72d4572f6595f0ab3801b4c4fcdc03b57",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 50616,
+              "spray_U": 0,
+              "spray_W": 2976,
+              "point_E": 52920,
+              "point_U": 648,
+              "point_W": 24
+            },
+            "r_hat": 0.765625,
+            "rho": 1.0897655951511787,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 2976,
+                "entries_positive": 12887,
+                "entries_dropped": 398,
+                "groups_with_drop": 374,
+                "dropped_flow_fraction": 0.00044975963341918233,
+                "moved_flow_fraction": 0.009502789680244712,
+                "max_dropped_share": 0.009956722920694591,
+                "max_share_error": 0.011587828234488728,
+                "flow": 3904.0
+              },
+              "point": {
+                "groups": 8808,
+                "entries_positive": 8916,
+                "entries_dropped": 2,
+                "groups_with_drop": 2,
+                "dropped_flow_fraction": 8.232766457565935e-08,
+                "moved_flow_fraction": 7.34777287952349e-06,
+                "max_dropped_share": 0.0011177165680423644,
+                "max_share_error": 0.006876080220138248,
+                "flow": 3592.864925187727
+              },
+              "weights": {
+                "lines": {
+                  "spray": 2976,
+                  "point": 672
+                },
+                "entries": 13186,
+                "max": 64,
+                "at_or_above_2_to_bits": 2,
+                "total_min": 1,
+                "total_max": 64
+              }
+            }
+          }
+        },
+        "split_r": {
+          "q16": 0.7025604248046875,
+          "scale16": 0.7025604248046875,
+          "scale17": 0.7025604248046875,
+          "scale7": 0.7328685794726241,
+          "scale6": 0.751984126984127,
+          "slots7": 0.7265625,
+          "slots6": 0.765625
+        }
+      },
+      {
+        "workload": "all_to_all",
+        "seed": 2,
+        "static_key": "0bc130a811334d10",
+        "lp_r": 0.6774604710310593,
+        "lp_status": "Optimal",
+        "lp_dual_bound": 1.47610538851941,
+        "lp_r_feasible": 0.6775779660204719,
+        "lp_columns": 478313,
+        "lp_size": {
+          "columns": 478313,
+          "rows": 70650,
+          "nonzeros": 1429434,
+          "pointing_columns": 181704,
+          "spray_columns": 296608,
+          "conservation_rows": 53530,
+          "spray_rows": 6448,
+          "capacity_rows": 10672
+        },
+        "lp_timing": {
+          "build_s": 0.05190327297896147,
+          "solve_s": 10.565126652945764,
+          "peak_rss_mb": 487.95703125,
+          "ipm_iterations": 0,
+          "simplex_iterations": 0
+        },
+        "lp_s": 10.729722880991176,
+        "ecmp_r": 1.5683229813664599,
+        "pairs": 6448,
+        "peak_nic_bytes": 14000000.0,
+        "phases": 2,
+        "lp_from_checkpoint": false,
+        "full_r": 0.6777815356719722,
+        "conditions": {
+          "q16": {
+            "interpretation": "exporter",
+            "bits": 16,
+            "file": "results/p3u16-checkpoint/static/all_to_all-2-0bc130a811334d10-q16.weights",
+            "sha256": "7f33a172f1da2979aa6c82a02b02ec203d6628935830569bd310a548c8ff5690",
+            "table_sha256": "c3dafe6e68edfa2faf27fe9e8d78a3ef92df850ada098f164f2abfaa3af26bd6",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 47144,
+              "spray_U": 598,
+              "spray_W": 5850,
+              "point_E": 51514,
+              "point_U": 1246,
+              "point_W": 832
+            },
+            "r_hat": 0.6777801513671874,
+            "rho": 0.9999979575944283,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 6448,
+                "entries_positive": 56232,
+                "entries_dropped": 4,
+                "groups_with_drop": 3,
+                "dropped_flow_fraction": 5.932060162955113e-09,
+                "moved_flow_fraction": 1.6814599463196393e-05,
+                "max_dropped_share": 7.036744550379969e-06,
+                "max_share_error": 4.68332105000302e-05,
+                "flow": 3954.2857142857138
+              },
+              "point": {
+                "groups": 12179,
+                "entries_positive": 14325,
+                "entries_dropped": 1,
+                "groups_with_drop": 1,
+                "dropped_flow_fraction": 6.645485033759148e-12,
+                "moved_flow_fraction": 2.8201673541515374e-09,
+                "max_dropped_share": 6.291415568792369e-06,
+                "max_share_error": 1.182253337428385e-05,
+                "flow": 3274.6671164330837
+              },
+              "weights": {
+                "lines": {
+                  "spray": 6448,
+                  "point": 2078
+                },
+                "entries": 60451,
+                "max": 65516,
+                "at_or_above_2_to_bits": 0,
+                "total_min": 1,
+                "total_max": 65539
+              }
+            }
+          },
+          "scale16": {
+            "interpretation": "scale",
+            "bits": 16,
+            "file": "results/p3u16-checkpoint/static/all_to_all-2-0bc130a811334d10-scale16.weights",
+            "sha256": "7f33a172f1da2979aa6c82a02b02ec203d6628935830569bd310a548c8ff5690",
+            "table_sha256": "c3dafe6e68edfa2faf27fe9e8d78a3ef92df850ada098f164f2abfaa3af26bd6",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 47144,
+              "spray_U": 598,
+              "spray_W": 5850,
+              "point_E": 51514,
+              "point_U": 1246,
+              "point_W": 832
+            },
+            "r_hat": 0.6777801513671874,
+            "rho": 0.9999979575944283,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 6448,
+                "entries_positive": 56232,
+                "entries_dropped": 4,
+                "groups_with_drop": 3,
+                "dropped_flow_fraction": 5.932060162955113e-09,
+                "moved_flow_fraction": 1.6814599463196393e-05,
+                "max_dropped_share": 7.036744550379969e-06,
+                "max_share_error": 4.68332105000302e-05,
+                "flow": 3954.2857142857138
+              },
+              "point": {
+                "groups": 12179,
+                "entries_positive": 14325,
+                "entries_dropped": 1,
+                "groups_with_drop": 1,
+                "dropped_flow_fraction": 6.645485033759148e-12,
+                "moved_flow_fraction": 2.8201673541515374e-09,
+                "max_dropped_share": 6.291415568792369e-06,
+                "max_share_error": 1.182253337428385e-05,
+                "flow": 3274.6671164330837
+              },
+              "weights": {
+                "lines": {
+                  "spray": 6448,
+                  "point": 2078
+                },
+                "entries": 60451,
+                "max": 65516,
+                "at_or_above_2_to_bits": 0,
+                "total_min": 1,
+                "total_max": 65539
+              }
+            }
+          },
+          "scale17": {
+            "interpretation": "scale",
+            "bits": 17,
+            "file": "results/p3u16-checkpoint/static/all_to_all-2-0bc130a811334d10-scale17.weights",
+            "sha256": "c59a931ee57ed007e6be6a95d5662a4d5c4836db717c34648dd97c648e9537fd",
+            "table_sha256": "8d381f96eb74ca4cb957b68e2142537bdb65e61cdf876b4f6e74789c9af49d82",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 47144,
+              "spray_U": 598,
+              "spray_W": 5850,
+              "point_E": 51514,
+              "point_U": 1246,
+              "point_W": 832
+            },
+            "r_hat": 0.6777758481300359,
+            "rho": 0.9999916085912097,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 6448,
+                "entries_positive": 56232,
+                "entries_dropped": 1,
+                "groups_with_drop": 1,
+                "dropped_flow_fraction": 9.263952822548282e-10,
+                "moved_flow_fraction": 8.448848872209683e-06,
+                "max_dropped_share": 2.564262141281364e-06,
+                "max_share_error": 2.3779070405738345e-05,
+                "flow": 3954.2857142857138
+              },
+              "point": {
+                "groups": 12179,
+                "entries_positive": 14325,
+                "entries_dropped": 0,
+                "groups_with_drop": 0,
+                "dropped_flow_fraction": 0.0,
+                "moved_flow_fraction": 1.6369736825759476e-09,
+                "max_dropped_share": 0.0,
+                "max_share_error": 6.8410616900216326e-06,
+                "flow": 3274.6671164330837
+              },
+              "weights": {
+                "lines": {
+                  "spray": 6448,
+                  "point": 2078
+                },
+                "entries": 60455,
+                "max": 131032,
+                "at_or_above_2_to_bits": 0,
+                "total_min": 1,
+                "total_max": 131076
+              }
+            }
+          },
+          "scale7": {
+            "interpretation": "scale",
+            "bits": 7,
+            "file": "results/p3u16-checkpoint/static/all_to_all-2-0bc130a811334d10-scale7.weights",
+            "sha256": "072dffb6b9741dc05ae21616a4d96c54d12c78aae901a9b31e3002696b4d2996",
+            "table_sha256": "ddecb592b22107d6a80b1a3e8c6f897f5fbb07dc82f961a97963681e599c70f4",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 47144,
+              "spray_U": 598,
+              "spray_W": 5850,
+              "point_E": 51514,
+              "point_U": 1246,
+              "point_W": 832
+            },
+            "r_hat": 0.7038327526132404,
+            "rho": 1.03843600861071,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 6448,
+                "entries_positive": 56232,
+                "entries_dropped": 8774,
+                "groups_with_drop": 3524,
+                "dropped_flow_fraction": 0.0011299017430431437,
+                "moved_flow_fraction": 0.007832356934989737,
+                "max_dropped_share": 0.0039060518444381386,
+                "max_share_error": 0.030764064081550302,
+                "flow": 3954.2857142857138
+              },
+              "point": {
+                "groups": 12179,
+                "entries_positive": 14325,
+                "entries_dropped": 19,
+                "groups_with_drop": 13,
+                "dropped_flow_fraction": 1.728159482929271e-08,
+                "moved_flow_fraction": 1.519212582141209e-06,
+                "max_dropped_share": 0.0035905471030507666,
+                "max_share_error": 0.00549716315377069,
+                "flow": 3274.6671164330837
+              },
+              "weights": {
+                "lines": {
+                  "spray": 6448,
+                  "point": 2078
+                },
+                "entries": 51663,
+                "max": 128,
+                "at_or_above_2_to_bits": 30,
+                "total_min": 1,
+                "total_max": 131
+              }
+            }
+          },
+          "scale6": {
+            "interpretation": "scale",
+            "bits": 6,
+            "file": "results/p3u16-checkpoint/static/all_to_all-2-0bc130a811334d10-scale6.weights",
+            "sha256": "844c03036959dad5092192e918e984f9095c29373ce20b1529769c5377b15c40",
+            "table_sha256": "1f408e36432638ce1d9405cf41cd4c5394f93b208fd163f8d6c6c46d0703a599",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 47144,
+              "spray_U": 598,
+              "spray_W": 5850,
+              "point_E": 51514,
+              "point_U": 1246,
+              "point_W": 832
+            },
+            "r_hat": 0.7409200968523002,
+            "rho": 1.0931547377101836,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 6448,
+                "entries_positive": 56232,
+                "entries_dropped": 10726,
+                "groups_with_drop": 3879,
+                "dropped_flow_fraction": 0.002950381351295501,
+                "moved_flow_fraction": 0.015463664861191884,
+                "max_dropped_share": 0.007808880253938968,
+                "max_share_error": 0.07403263236045343,
+                "flow": 3954.2857142857138
+              },
+              "point": {
+                "groups": 12179,
+                "entries_positive": 14325,
+                "entries_dropped": 28,
+                "groups_with_drop": 19,
+                "dropped_flow_fraction": 5.761784326841379e-07,
+                "moved_flow_fraction": 3.3393693101103582e-06,
+                "max_dropped_share": 0.007644046773234451,
+                "max_share_error": 0.02032859170042678,
+                "flow": 3274.6671164330837
+              },
+              "weights": {
+                "lines": {
+                  "spray": 6448,
+                  "point": 2078
+                },
+                "entries": 49702,
+                "max": 64,
+                "at_or_above_2_to_bits": 57,
+                "total_min": 1,
+                "total_max": 67
+              }
+            }
+          },
+          "slots7": {
+            "interpretation": "slots",
+            "bits": 7,
+            "file": "results/p3u16-checkpoint/static/all_to_all-2-0bc130a811334d10-slots7.weights",
+            "sha256": "735b766838386c9fb57d4ab024f805b14ce500856ad02e5f21e88a1306895962",
+            "table_sha256": "700a98be4d76b8ac3ee4dcbc2a07be63e29253f2841a11110ecb4413df7edeba",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 47144,
+              "spray_U": 598,
+              "spray_W": 5850,
+              "point_E": 51514,
+              "point_U": 1246,
+              "point_W": 832
+            },
+            "r_hat": 0.6997767857142857,
+            "rho": 1.032451828332129,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 6448,
+                "entries_positive": 56232,
+                "entries_dropped": 8615,
+                "groups_with_drop": 3526,
+                "dropped_flow_fraction": 0.0010664168936028817,
+                "moved_flow_fraction": 0.008210532104667477,
+                "max_dropped_share": 0.005510462957229997,
+                "max_share_error": 0.007037883390866058,
+                "flow": 3954.2857142857138
+              },
+              "point": {
+                "groups": 12179,
+                "entries_positive": 14325,
+                "entries_dropped": 20,
+                "groups_with_drop": 14,
+                "dropped_flow_fraction": 2.014174240690413e-08,
+                "moved_flow_fraction": 1.789158558504678e-06,
+                "max_dropped_share": 0.005359347166453841,
+                "max_share_error": 0.005421540735792041,
+                "flow": 3274.6671164330837
+              },
+              "weights": {
+                "lines": {
+                  "spray": 6448,
+                  "point": 2078
+                },
+                "entries": 51821,
+                "max": 128,
+                "at_or_above_2_to_bits": 42,
+                "total_min": 1,
+                "total_max": 128
+              }
+            }
+          },
+          "slots6": {
+            "interpretation": "slots",
+            "bits": 6,
+            "file": "results/p3u16-checkpoint/static/all_to_all-2-0bc130a811334d10-slots6.weights",
+            "sha256": "65ea69ed02291742353436782e8245ddee19bf4769733702885a79d6fff1a88c",
+            "table_sha256": "82ef35b8915ab9e0b07899de1dc3cc1596c19c9146e8639ceebcd7c18440f25c",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 47144,
+              "spray_U": 598,
+              "spray_W": 5850,
+              "point_E": 51514,
+              "point_U": 1246,
+              "point_W": 832
+            },
+            "r_hat": 0.71875,
+            "rho": 1.0604449401050893,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 6448,
+                "entries_positive": 56232,
+                "entries_dropped": 10508,
+                "groups_with_drop": 3896,
+                "dropped_flow_fraction": 0.0027600283388478186,
+                "moved_flow_fraction": 0.016157309611809882,
+                "max_dropped_share": 0.010863724455836126,
+                "max_share_error": 0.013837607285681314,
+                "flow": 3954.2857142857138
+              },
+              "point": {
+                "groups": 12179,
+                "entries_positive": 14325,
+                "entries_dropped": 26,
+                "groups_with_drop": 18,
+                "dropped_flow_fraction": 3.775674761076955e-07,
+                "moved_flow_fraction": 3.708934914635504e-06,
+                "max_dropped_share": 0.006670869662740107,
+                "max_share_error": 0.010909192630772488,
+                "flow": 3274.6671164330837
+              },
+              "weights": {
+                "lines": {
+                  "spray": 6448,
+                  "point": 2078
+                },
+                "entries": 49922,
+                "max": 64,
+                "at_or_above_2_to_bits": 71,
+                "total_min": 1,
+                "total_max": 64
+              }
+            }
+          }
+        },
+        "split_r": {
+          "q16": 0.6777801513671874,
+          "scale16": 0.6777801513671874,
+          "scale17": 0.6777758481300359,
+          "scale7": 0.7038327526132404,
+          "scale6": 0.7409200968523002,
+          "slots7": 0.6997767857142857,
+          "slots6": 0.71875
+        }
+      },
+      {
+        "workload": "ring",
+        "seed": 3,
+        "static_key": "aceb536b126f6e2e",
+        "lp_r": 0.7172243799854225,
+        "lp_status": "Optimal",
+        "lp_dual_bound": 1.3942643323480186,
+        "lp_r_feasible": 0.7172578154657772,
+        "lp_columns": 316123,
+        "lp_size": {
+          "columns": 316123,
+          "rows": 65117,
+          "nonzeros": 940227,
+          "pointing_columns": 172970,
+          "spray_columns": 143152,
+          "conservation_rows": 51333,
+          "spray_rows": 3112,
+          "capacity_rows": 10672
+        },
+        "lp_timing": {
+          "build_s": 0.03503467596601695,
+          "solve_s": 55.307626624940895,
+          "peak_rss_mb": 374.96484375,
+          "ipm_iterations": 0,
+          "simplex_iterations": 0
+        },
+        "lp_s": 55.46542006498203,
+        "ecmp_r": 1.5380434782608694,
+        "pairs": 3112,
+        "peak_nic_bytes": 24993896.484375,
+        "phases": 1,
+        "lp_from_checkpoint": false,
+        "full_r": 0.7173042840435679,
+        "conditions": {
+          "q16": {
+            "interpretation": "exporter",
+            "bits": 16,
+            "file": "results/p3u16-checkpoint/static/ring-3-aceb536b126f6e2e-q16.weights",
+            "sha256": "8ce8ced76af39b27a75cf9506a176d555ad31244328dfed9d3481988cd772ff6",
+            "table_sha256": "72e6a5774195489b075686a631f094cd96d2a4676d12a150100f741d9d53bcea",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 50480,
+              "spray_U": 0,
+              "spray_W": 3112,
+              "point_E": 52673,
+              "point_U": 904,
+              "point_W": 15
+            },
+            "r_hat": 0.7173070452256398,
+            "rho": 1.0000038493873984,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 3112,
+                "entries_positive": 13356,
+                "entries_dropped": 305,
+                "groups_with_drop": 281,
+                "dropped_flow_fraction": 1.6202239735413956e-07,
+                "moved_flow_fraction": 8.128544614439144e-06,
+                "max_dropped_share": 7.606502753099407e-06,
+                "max_share_error": 1.840829871280203e-05,
+                "flow": 4000.0
+              },
+              "point": {
+                "groups": 8874,
+                "entries_positive": 9241,
+                "entries_dropped": 0,
+                "groups_with_drop": 0,
+                "dropped_flow_fraction": 0.0,
+                "moved_flow_fraction": 4.768490274247996e-09,
+                "max_dropped_share": 0.0,
+                "max_share_error": 9.687022905158216e-06,
+                "flow": 3654.2175154415527
+              },
+              "weights": {
+                "lines": {
+                  "spray": 3112,
+                  "point": 919
+                },
+                "entries": 13988,
+                "max": 65535,
+                "at_or_above_2_to_bits": 0,
+                "total_min": 1,
+                "total_max": 65538
+              }
+            }
+          },
+          "scale16": {
+            "interpretation": "scale",
+            "bits": 16,
+            "file": "results/p3u16-checkpoint/static/ring-3-aceb536b126f6e2e-scale16.weights",
+            "sha256": "8ce8ced76af39b27a75cf9506a176d555ad31244328dfed9d3481988cd772ff6",
+            "table_sha256": "72e6a5774195489b075686a631f094cd96d2a4676d12a150100f741d9d53bcea",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 50480,
+              "spray_U": 0,
+              "spray_W": 3112,
+              "point_E": 52673,
+              "point_U": 904,
+              "point_W": 15
+            },
+            "r_hat": 0.7173070452256398,
+            "rho": 1.0000038493873984,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 3112,
+                "entries_positive": 13356,
+                "entries_dropped": 305,
+                "groups_with_drop": 281,
+                "dropped_flow_fraction": 1.6202239735413956e-07,
+                "moved_flow_fraction": 8.128544614439144e-06,
+                "max_dropped_share": 7.606502753099407e-06,
+                "max_share_error": 1.840829871280203e-05,
+                "flow": 4000.0
+              },
+              "point": {
+                "groups": 8874,
+                "entries_positive": 9241,
+                "entries_dropped": 0,
+                "groups_with_drop": 0,
+                "dropped_flow_fraction": 0.0,
+                "moved_flow_fraction": 4.768490274247996e-09,
+                "max_dropped_share": 0.0,
+                "max_share_error": 9.687022905158216e-06,
+                "flow": 3654.2175154415527
+              },
+              "weights": {
+                "lines": {
+                  "spray": 3112,
+                  "point": 919
+                },
+                "entries": 13988,
+                "max": 65535,
+                "at_or_above_2_to_bits": 0,
+                "total_min": 1,
+                "total_max": 65538
+              }
+            }
+          },
+          "scale17": {
+            "interpretation": "scale",
+            "bits": 17,
+            "file": "results/p3u16-checkpoint/static/ring-3-aceb536b126f6e2e-scale17.weights",
+            "sha256": "1038d3adf7f2324ba91bb8437b223539f4facf8a9d4baf9b97f55b3808a8204f",
+            "table_sha256": "820c49c2ea6dbcf0f4458d8359f5b8515798d1e254d96d93abc9537445c6817d",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 50480,
+              "spray_U": 0,
+              "spray_W": 3112,
+              "point_E": 52673,
+              "point_U": 904,
+              "point_W": 15
+            },
+            "r_hat": 0.7173080444335938,
+            "rho": 1.000005242391701,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 3112,
+                "entries_positive": 13356,
+                "entries_dropped": 266,
+                "groups_with_drop": 244,
+                "dropped_flow_fraction": 1.0235235904816141e-07,
+                "moved_flow_fraction": 4.141229161957527e-06,
+                "max_dropped_share": 3.779117382690781e-06,
+                "max_share_error": 8.59178858625409e-06,
+                "flow": 4000.0
+              },
+              "point": {
+                "groups": 8874,
+                "entries_positive": 9241,
+                "entries_dropped": 0,
+                "groups_with_drop": 0,
+                "dropped_flow_fraction": 0.0,
+                "moved_flow_fraction": 3.058562920052752e-09,
+                "max_dropped_share": 0.0,
+                "max_share_error": 5.276073497650913e-06,
+                "flow": 3654.2175154415527
+              },
+              "weights": {
+                "lines": {
+                  "spray": 3112,
+                  "point": 919
+                },
+                "entries": 14027,
+                "max": 131070,
+                "at_or_above_2_to_bits": 0,
+                "total_min": 1,
+                "total_max": 131074
+              }
+            }
+          },
+          "scale7": {
+            "interpretation": "scale",
+            "bits": 7,
+            "file": "results/p3u16-checkpoint/static/ring-3-aceb536b126f6e2e-scale7.weights",
+            "sha256": "02c856e872f1b3200bf3697b23a5f6cb69f5005b2d1f721b554ed6271a194fa0",
+            "table_sha256": "292b06ce476de2512f4d3896d8be99ff03e7c912e1325bab55dd43a9a0f94556",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 50480,
+              "spray_U": 0,
+              "spray_W": 3112,
+              "point_E": 52673,
+              "point_U": 904,
+              "point_W": 15
+            },
+            "r_hat": 0.7478365384615384,
+            "rho": 1.0425652754307486,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 3112,
+                "entries_positive": 13356,
+                "entries_dropped": 633,
+                "groups_with_drop": 549,
+                "dropped_flow_fraction": 0.000140846456392335,
+                "moved_flow_fraction": 0.004075338260433,
+                "max_dropped_share": 0.0039037125904748645,
+                "max_share_error": 0.00889564505177165,
+                "flow": 4000.0
+              },
+              "point": {
+                "groups": 8874,
+                "entries_positive": 9241,
+                "entries_dropped": 4,
+                "groups_with_drop": 4,
+                "dropped_flow_fraction": 3.535662796384946e-08,
+                "moved_flow_fraction": 2.57664694110605e-06,
+                "max_dropped_share": 0.0002023567150492863,
+                "max_share_error": 0.0038613463407539683,
+                "flow": 3654.2175154415527
+              },
+              "weights": {
+                "lines": {
+                  "spray": 3112,
+                  "point": 919
+                },
+                "entries": 13656,
+                "max": 128,
+                "at_or_above_2_to_bits": 2,
+                "total_min": 1,
+                "total_max": 130
+              }
+            }
+          },
+          "scale6": {
+            "interpretation": "scale",
+            "bits": 6,
+            "file": "results/p3u16-checkpoint/static/ring-3-aceb536b126f6e2e-scale6.weights",
+            "sha256": "a7a997332b6514d5a2b65a2fe0bf507183ad7d744fe2b8c278849b6edaab042e",
+            "table_sha256": "db19e2e8a4cdeea5c2de9860c6bf67ddc37d23af71b092936d10c0931db72b34",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 50480,
+              "spray_U": 0,
+              "spray_W": 3112,
+              "point_E": 52673,
+              "point_U": 904,
+              "point_W": 15
+            },
+            "r_hat": 0.7835297766749381,
+            "rho": 1.0923255222428696,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 3112,
+                "entries_positive": 13356,
+                "entries_dropped": 796,
+                "groups_with_drop": 680,
+                "dropped_flow_fraction": 0.0004737255496798505,
+                "moved_flow_fraction": 0.007908040283969372,
+                "max_dropped_share": 0.00779540134399346,
+                "max_share_error": 0.015607468418875836,
+                "flow": 4000.0
+              },
+              "point": {
+                "groups": 8874,
+                "entries_positive": 9241,
+                "entries_dropped": 4,
+                "groups_with_drop": 4,
+                "dropped_flow_fraction": 3.535662796384946e-08,
+                "moved_flow_fraction": 4.977978545573613e-06,
+                "max_dropped_share": 0.0002023567150492863,
+                "max_share_error": 0.007387080065948459,
+                "flow": 3654.2175154415527
+              },
+              "weights": {
+                "lines": {
+                  "spray": 3112,
+                  "point": 919
+                },
+                "entries": 13493,
+                "max": 64,
+                "at_or_above_2_to_bits": 2,
+                "total_min": 1,
+                "total_max": 66
+              }
+            }
+          },
+          "slots7": {
+            "interpretation": "slots",
+            "bits": 7,
+            "file": "results/p3u16-checkpoint/static/ring-3-aceb536b126f6e2e-slots7.weights",
+            "sha256": "39d00073ce6050e85ec17a02373d852d08b41eb11f4fc8324ce55ce7394ef1ba",
+            "table_sha256": "4d05090ab4830f0d70d8ff2baec3017f757855526bb5511778d0c8649867d73d",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 50480,
+              "spray_U": 0,
+              "spray_W": 3112,
+              "point_E": 52673,
+              "point_U": 904,
+              "point_W": 15
+            },
+            "r_hat": 0.75,
+            "rho": 1.045581375552535,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 3112,
+                "entries_positive": 13356,
+                "entries_dropped": 637,
+                "groups_with_drop": 550,
+                "dropped_flow_fraction": 0.0001463375474643655,
+                "moved_flow_fraction": 0.004548824485732084,
+                "max_dropped_share": 0.005740398708525322,
+                "max_share_error": 0.005740398708525322,
+                "flow": 4000.0
+              },
+              "point": {
+                "groups": 8874,
+                "entries_positive": 9241,
+                "entries_dropped": 4,
+                "groups_with_drop": 4,
+                "dropped_flow_fraction": 3.535662796384946e-08,
+                "moved_flow_fraction": 2.57664694110605e-06,
+                "max_dropped_share": 0.0002023567150492863,
+                "max_share_error": 0.0038613463407539683,
+                "flow": 3654.2175154415527
+              },
+              "weights": {
+                "lines": {
+                  "spray": 3112,
+                  "point": 919
+                },
+                "entries": 13652,
+                "max": 128,
+                "at_or_above_2_to_bits": 2,
+                "total_min": 1,
+                "total_max": 128
+              }
+            }
+          },
+          "slots6": {
+            "interpretation": "slots",
+            "bits": 6,
+            "file": "results/p3u16-checkpoint/static/ring-3-aceb536b126f6e2e-slots6.weights",
+            "sha256": "ccd30fed63e873f62a3972b0881d07df2cd44a7422d593e0db81501f07e65263",
+            "table_sha256": "4142cf0b66d884a7976dc7d9836e1e1d193ac949acd082d30d5e5f308175761e",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 50480,
+              "spray_U": 0,
+              "spray_W": 3112,
+              "point_E": 52673,
+              "point_U": 904,
+              "point_W": 15
+            },
+            "r_hat": 0.765625,
+            "rho": 1.067364320876546,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 3112,
+                "entries_positive": 13356,
+                "entries_dropped": 789,
+                "groups_with_drop": 678,
+                "dropped_flow_fraction": 0.00047181826945455815,
+                "moved_flow_fraction": 0.008683457084364743,
+                "max_dropped_share": 0.010604271965333,
+                "max_share_error": 0.011212226743836928,
+                "flow": 4000.0
+              },
+              "point": {
+                "groups": 8874,
+                "entries_positive": 9241,
+                "entries_dropped": 4,
+                "groups_with_drop": 4,
+                "dropped_flow_fraction": 3.535662796384946e-08,
+                "moved_flow_fraction": 4.977978545573613e-06,
+                "max_dropped_share": 0.0002023567150492863,
+                "max_share_error": 0.007387080065948459,
+                "flow": 3654.2175154415527
+              },
+              "weights": {
+                "lines": {
+                  "spray": 3112,
+                  "point": 919
+                },
+                "entries": 13500,
+                "max": 64,
+                "at_or_above_2_to_bits": 2,
+                "total_min": 1,
+                "total_max": 64
+              }
+            }
+          }
+        },
+        "split_r": {
+          "q16": 0.7173070452256398,
+          "scale16": 0.7173070452256398,
+          "scale17": 0.7173080444335938,
+          "scale7": 0.7478365384615384,
+          "scale6": 0.7835297766749381,
+          "slots7": 0.75,
+          "slots6": 0.765625
+        }
+      },
+      {
+        "workload": "all_to_all",
+        "seed": 3,
+        "static_key": "86dae0b584f385d8",
+        "lp_r": 0.6804220813781081,
+        "lp_status": "Optimal",
+        "lp_dual_bound": 1.4696798795632384,
+        "lp_r_feasible": 0.6805736852467646,
+        "lp_columns": 477703,
+        "lp_size": {
+          "columns": 477703,
+          "rows": 70658,
+          "nonzeros": 1427628,
+          "pointing_columns": 181830,
+          "spray_columns": 295872,
+          "conservation_rows": 53554,
+          "spray_rows": 6432,
+          "capacity_rows": 10672
+        },
+        "lp_timing": {
+          "build_s": 0.05592968198470771,
+          "solve_s": 11.519067101064138,
+          "peak_rss_mb": 492.46484375,
+          "ipm_iterations": 0,
+          "simplex_iterations": 0
+        },
+        "lp_s": 11.710656872950494,
+        "ecmp_r": 1.438664596273292,
+        "pairs": 6432,
+        "peak_nic_bytes": 14000000.0,
+        "phases": 2,
+        "lp_from_checkpoint": false,
+        "full_r": 0.6807780192795961,
+        "conditions": {
+          "q16": {
+            "interpretation": "exporter",
+            "bits": 16,
+            "file": "results/p3u16-checkpoint/static/all_to_all-3-86dae0b584f385d8-q16.weights",
+            "sha256": "627ab909821ed47978b79ce447a1f7de0e667e342059531caa24acee133c17ae",
+            "table_sha256": "084fcb63e8934a4cd16980a1421303ed89cd78463bb4cba9c8e2500885e74f9e",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 47160,
+              "spray_U": 639,
+              "spray_W": 5793,
+              "point_E": 51997,
+              "point_U": 888,
+              "point_W": 707
+            },
+            "r_hat": 0.680780055892381,
+            "rho": 1.0000029915959787,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 6432,
+                "entries_positive": 54841,
+                "entries_dropped": 1,
+                "groups_with_drop": 1,
+                "dropped_flow_fraction": 1.6293275179115113e-09,
+                "moved_flow_fraction": 1.6350903511441222e-05,
+                "max_dropped_share": 6.446550705153888e-06,
+                "max_share_error": 3.254172913769171e-05,
+                "flow": 3956.5714285714284
+              },
+              "point": {
+                "groups": 11702,
+                "entries_positive": 13621,
+                "entries_dropped": 0,
+                "groups_with_drop": 0,
+                "dropped_flow_fraction": 0.0,
+                "moved_flow_fraction": 3.5784798123898203e-09,
+                "max_dropped_share": 0.0,
+                "max_share_error": 1.3212375503890428e-05,
+                "flow": 3304.302863934926
+              },
+              "weights": {
+                "lines": {
+                  "spray": 6432,
+                  "point": 1595
+                },
+                "entries": 58351,
+                "max": 65534,
+                "at_or_above_2_to_bits": 0,
+                "total_min": 1,
+                "total_max": 65539
+              }
+            }
+          },
+          "scale16": {
+            "interpretation": "scale",
+            "bits": 16,
+            "file": "results/p3u16-checkpoint/static/all_to_all-3-86dae0b584f385d8-scale16.weights",
+            "sha256": "627ab909821ed47978b79ce447a1f7de0e667e342059531caa24acee133c17ae",
+            "table_sha256": "084fcb63e8934a4cd16980a1421303ed89cd78463bb4cba9c8e2500885e74f9e",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 47160,
+              "spray_U": 639,
+              "spray_W": 5793,
+              "point_E": 51997,
+              "point_U": 888,
+              "point_W": 707
+            },
+            "r_hat": 0.680780055892381,
+            "rho": 1.0000029915959787,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 6432,
+                "entries_positive": 54841,
+                "entries_dropped": 1,
+                "groups_with_drop": 1,
+                "dropped_flow_fraction": 1.6293275179115113e-09,
+                "moved_flow_fraction": 1.6350903511441222e-05,
+                "max_dropped_share": 6.446550705153888e-06,
+                "max_share_error": 3.254172913769171e-05,
+                "flow": 3956.5714285714284
+              },
+              "point": {
+                "groups": 11702,
+                "entries_positive": 13621,
+                "entries_dropped": 0,
+                "groups_with_drop": 0,
+                "dropped_flow_fraction": 0.0,
+                "moved_flow_fraction": 3.5784798123898203e-09,
+                "max_dropped_share": 0.0,
+                "max_share_error": 1.3212375503890428e-05,
+                "flow": 3304.302863934926
+              },
+              "weights": {
+                "lines": {
+                  "spray": 6432,
+                  "point": 1595
+                },
+                "entries": 58351,
+                "max": 65534,
+                "at_or_above_2_to_bits": 0,
+                "total_min": 1,
+                "total_max": 65539
+              }
+            }
+          },
+          "scale17": {
+            "interpretation": "scale",
+            "bits": 17,
+            "file": "results/p3u16-checkpoint/static/all_to_all-3-86dae0b584f385d8-scale17.weights",
+            "sha256": "dda4ccc4d5f30d3145635463f44288034cd7fce76a9e6f2d19f23d27dd2ff87e",
+            "table_sha256": "74f10025dfffd0c4d1527c4c7f4ff55f799b63940a8a28f85f4043a1274ed4ab",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 47160,
+              "spray_U": 639,
+              "spray_W": 5793,
+              "point_E": 51997,
+              "point_U": 888,
+              "point_W": 707
+            },
+            "r_hat": 0.6807730782642162,
+            "rho": 0.9999927421050033,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 6432,
+                "entries_positive": 54841,
+                "entries_dropped": 0,
+                "groups_with_drop": 0,
+                "dropped_flow_fraction": 0.0,
+                "moved_flow_fraction": 8.181941591409624e-06,
+                "max_dropped_share": 0.0,
+                "max_share_error": 1.8361660308330308e-05,
+                "flow": 3956.5714285714284
+              },
+              "point": {
+                "groups": 11702,
+                "entries_positive": 13621,
+                "entries_dropped": 0,
+                "groups_with_drop": 0,
+                "dropped_flow_fraction": 0.0,
+                "moved_flow_fraction": 1.8522985475915754e-09,
+                "max_dropped_share": 0.0,
+                "max_share_error": 6.2595664921394345e-06,
+                "flow": 3304.302863934926
+              },
+              "weights": {
+                "lines": {
+                  "spray": 6432,
+                  "point": 1595
+                },
+                "entries": 58352,
+                "max": 131067,
+                "at_or_above_2_to_bits": 0,
+                "total_min": 1,
+                "total_max": 131075
+              }
+            }
+          },
+          "scale7": {
+            "interpretation": "scale",
+            "bits": 7,
+            "file": "results/p3u16-checkpoint/static/all_to_all-3-86dae0b584f385d8-scale7.weights",
+            "sha256": "29fe23bfbfb59068e0cd0a2282b4be71ccd032db3bf19e0ea88e01c91ae39060",
+            "table_sha256": "c2d49c1f355a7fc2fe208d6e0dd056620ef5f9b5b06ca4f36e844b859e97bcac",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 47160,
+              "spray_U": 639,
+              "spray_W": 5793,
+              "point_E": 51997,
+              "point_U": 888,
+              "point_W": 707
+            },
+            "r_hat": 0.6994285714285714,
+            "rho": 1.027395937619595,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 6432,
+                "entries_positive": 54841,
+                "entries_dropped": 5893,
+                "groups_with_drop": 2867,
+                "dropped_flow_fraction": 0.0009801106077507666,
+                "moved_flow_fraction": 0.007891200304587157,
+                "max_dropped_share": 0.0039029261172148564,
+                "max_share_error": 0.02407353541025703,
+                "flow": 3956.5714285714284
+              },
+              "point": {
+                "groups": 11702,
+                "entries_positive": 13621,
+                "entries_dropped": 0,
+                "groups_with_drop": 0,
+                "dropped_flow_fraction": 0.0,
+                "moved_flow_fraction": 1.7297173036508873e-06,
+                "max_dropped_share": 0.0,
+                "max_share_error": 0.008466348919553113,
+                "flow": 3304.302863934926
+              },
+              "weights": {
+                "lines": {
+                  "spray": 6432,
+                  "point": 1595
+                },
+                "entries": 52459,
+                "max": 128,
+                "at_or_above_2_to_bits": 12,
+                "total_min": 1,
+                "total_max": 131
+              }
+            }
+          },
+          "scale6": {
+            "interpretation": "scale",
+            "bits": 6,
+            "file": "results/p3u16-checkpoint/static/all_to_all-3-86dae0b584f385d8-scale6.weights",
+            "sha256": "c7c581e0e28043d0861e403ca34d67a904d41fd44493a753b5c6186483d3899e",
+            "table_sha256": "bd48bde6ea64a6f0ca7d44eb9cd79eb086b99212f8eb5fe9d7ecb8629241a3df",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 47160,
+              "spray_U": 639,
+              "spray_W": 5793,
+              "point_E": 51997,
+              "point_U": 888,
+              "point_W": 707
+            },
+            "r_hat": 0.7177590266875981,
+            "rho": 1.0543216824878328,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 6432,
+                "entries_positive": 54841,
+                "entries_dropped": 7754,
+                "groups_with_drop": 3287,
+                "dropped_flow_fraction": 0.002758007263985399,
+                "moved_flow_fraction": 0.01584477699114173,
+                "max_dropped_share": 0.007806269578643866,
+                "max_share_error": 0.050164782921268025,
+                "flow": 3956.5714285714284
+              },
+              "point": {
+                "groups": 11702,
+                "entries_positive": 13621,
+                "entries_dropped": 4,
+                "groups_with_drop": 3,
+                "dropped_flow_fraction": 1.4400458154451656e-08,
+                "moved_flow_fraction": 4.1922253520762e-06,
+                "max_dropped_share": 0.007415121324081934,
+                "max_share_error": 0.017174061331895252,
+                "flow": 3304.302863934926
+              },
+              "weights": {
+                "lines": {
+                  "spray": 6432,
+                  "point": 1595
+                },
+                "entries": 50594,
+                "max": 64,
+                "at_or_above_2_to_bits": 33,
+                "total_min": 1,
+                "total_max": 67
+              }
+            }
+          },
+          "slots7": {
+            "interpretation": "slots",
+            "bits": 7,
+            "file": "results/p3u16-checkpoint/static/all_to_all-3-86dae0b584f385d8-slots7.weights",
+            "sha256": "8736cc63a773ad557597827728c7f9e7cecbad16f1b6ff4cf2655f482f239e98",
+            "table_sha256": "e69c97e7e5b57a49478894b16a2c59dbb8711231b598af71d70a31a2a4636ea1",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 47160,
+              "spray_U": 639,
+              "spray_W": 5793,
+              "point_E": 51997,
+              "point_U": 888,
+              "point_W": 707
+            },
+            "r_hat": 0.7020089285714286,
+            "rho": 1.0311862438130701,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 6432,
+                "entries_positive": 54841,
+                "entries_dropped": 5838,
+                "groups_with_drop": 2898,
+                "dropped_flow_fraction": 0.0009763427925557899,
+                "moved_flow_fraction": 0.00830205349429085,
+                "max_dropped_share": 0.005658295050765148,
+                "max_share_error": 0.006986774346132587,
+                "flow": 3956.5714285714284
+              },
+              "point": {
+                "groups": 11702,
+                "entries_positive": 13621,
+                "entries_dropped": 0,
+                "groups_with_drop": 0,
+                "dropped_flow_fraction": 0.0,
+                "moved_flow_fraction": 2.005672664655375e-06,
+                "max_dropped_share": 0.0,
+                "max_share_error": 0.005507531321016057,
+                "flow": 3304.302863934926
+              },
+              "weights": {
+                "lines": {
+                  "spray": 6432,
+                  "point": 1595
+                },
+                "entries": 52514,
+                "max": 128,
+                "at_or_above_2_to_bits": 22,
+                "total_min": 1,
+                "total_max": 128
+              }
+            }
+          },
+          "slots6": {
+            "interpretation": "slots",
+            "bits": 6,
+            "file": "results/p3u16-checkpoint/static/all_to_all-3-86dae0b584f385d8-slots6.weights",
+            "sha256": "10c620d0480dc26a1a1a733b156395c3e155cf52cdc7a966393cc89378b0f7b9",
+            "table_sha256": "33251980bb9b888a7fc530e3ac409a049983674bfd29f317e1a2fb2ee48cae4a",
+            "matches_rule": true,
+            "classes": {
+              "spray_E": 47160,
+              "spray_U": 639,
+              "spray_W": 5793,
+              "point_E": 51997,
+              "point_U": 888,
+              "point_W": 707
+            },
+            "r_hat": 0.7299107142857142,
+            "rho": 1.0721713886387088,
+            "bound": 1.0,
+            "support": {
+              "spray": {
+                "groups": 6432,
+                "entries_positive": 54841,
+                "entries_dropped": 7518,
+                "groups_with_drop": 3338,
+                "dropped_flow_fraction": 0.002550159874552574,
+                "moved_flow_fraction": 0.01647212631519735,
+                "max_dropped_share": 0.011294058781305535,
+                "max_share_error": 0.013035913894693258,
+                "flow": 3956.5714285714284
+              },
+              "point": {
+                "groups": 11702,
+                "entries_positive": 13621,
+                "entries_dropped": 4,
+                "groups_with_drop": 4,
+                "dropped_flow_fraction": 2.908873563729752e-07,
+                "moved_flow_fraction": 4.361075514917971e-06,
+                "max_dropped_share": 0.008289166154600743,
+                "max_share_error": 0.011470922612069279,
+                "flow": 3304.302863934926
+              },
+              "weights": {
+                "lines": {
+                  "spray": 6432,
+                  "point": 1595
+                },
+                "entries": 50830,
+                "max": 64,
+                "at_or_above_2_to_bits": 37,
+                "total_min": 1,
+                "total_max": 64
+              }
+            }
+          }
+        },
+        "split_r": {
+          "q16": 0.680780055892381,
+          "scale16": 0.680780055892381,
+          "scale17": 0.6807730782642162,
+          "scale7": 0.6994285714285714,
+          "scale6": 0.7177590266875981,
+          "slots7": 0.7020089285714286,
+          "slots6": 0.7299107142857142
+        }
+      }
+    ],
+    "slot_trigger": {
+      "slots7": {
+        "scale": "scale7",
+        "max_gap": 0.003752460629921295,
+        "max_r_hat": 0.75,
+        "fires": false
+      },
+      "slots6": {
+        "scale": "scale6",
+        "max_gap": 0.03125,
+        "max_r_hat": 0.78125,
+        "fires": true
+      }
+    },
+    "records": [
+      {
+        "workload": "ring",
+        "seed": 1,
+        "condition": "q16",
+        "interpretation": "exporter",
+        "bits": 16,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 4096,
+        "switches": 232,
+        "hosts": 4096,
+        "key": "fd472f726598c4afae143b3a",
+        "inputs": {
+          "graph_sha256": "d56bfe7c3bb5335d756d13fc0ed5a11d50c9238346b49d0be383979c9936a410",
+          "matrix_sha256": "b0ee904343178e76d69c52175a0982fc7265a82abefeb3d2425fb7e1afa392da",
+          "weights_sha256": "c7e2b2a9c47ca6f6494c9c251a5ed3fcce3b2c5651b6e246686d54ba7e000a0a",
+          "table_sha256": "5916b28fc1bee50d94fd08aaa2310894cd5ba798cf19cf6d58f9a09bc165039b"
+        },
+        "phases": [
+          {
+            "lp_r": 0.7009277542563028,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.4963768115942033,
+            "split_r": {
+              "q16": 0.7010040283203125,
+              "scale16": 0.7010040283203125,
+              "scale17": 0.7010034358872597,
+              "scale7": 0.7228100393700787,
+              "scale6": 0.75,
+              "slots7": 0.7265625,
+              "slots6": 0.78125
+            },
+            "peak_nic_bytes": 24993896.484375,
+            "pairs": 3096
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.8262233497212252,
+          "off_support": 0
+        },
+        "completion": {
+          "t_s": 0.00227466496,
+          "t_nic_s": 0.00203128832,
+          "t_over_nic": 1.1198139316825295,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.4963768115942033,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 1.0
+        },
+        "slowest": {
+          "sim": 0.8930055000275733,
+          "sim_mean": 0.9843219652976787,
+          "lp": 1.0,
+          "ecmp": 0.6682808716707019,
+          "fluid": 1.0,
+          "fluid_mean": 1.0
+        },
+        "imbalance": {
+          "sim": 1.0453651124511845,
+          "realized": 1.0467206616923543,
+          "lp": 1.0000449724755427,
+          "ecmp": 1.4587920671485695
+        },
+        "lp_gap": {
+          "l1": 0.009819924241980046,
+          "peak": 1.0466609617283371
+        },
+        "q_gap": {
+          "l1": 0.009820169843521404,
+          "peak": 1.046594137238366
+        },
+        "sim": {
+          "events": 376469760,
+          "wall_s": 468.929,
+          "process_s": 469.1984014690388,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "resources": {
+          "children_maxrss_kb": 504284,
+          "self_maxrss_kb": 504284
+        },
+        "from_checkpoint": false
+      },
+      {
+        "workload": "ring",
+        "seed": 1,
+        "condition": "scale17",
+        "interpretation": "scale",
+        "bits": 17,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 4096,
+        "switches": 232,
+        "hosts": 4096,
+        "key": "057f3bfd4768a469035d1305",
+        "inputs": {
+          "graph_sha256": "d56bfe7c3bb5335d756d13fc0ed5a11d50c9238346b49d0be383979c9936a410",
+          "matrix_sha256": "b0ee904343178e76d69c52175a0982fc7265a82abefeb3d2425fb7e1afa392da",
+          "weights_sha256": "04f916abe456639c2f74749f91a6f122674602eefd40d3c0e575ed179dd57a97",
+          "table_sha256": "5462f135e84883a30126acde020fece21ad67be6c87b721e824016b4472bd72a"
+        },
+        "phases": [
+          {
+            "lp_r": 0.7009277542563028,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.4963768115942033,
+            "split_r": {
+              "q16": 0.7010040283203125,
+              "scale16": 0.7010040283203125,
+              "scale17": 0.7010034358872597,
+              "scale7": 0.7228100393700787,
+              "scale6": 0.75,
+              "slots7": 0.7265625,
+              "slots6": 0.78125
+            },
+            "peak_nic_bytes": 24993896.484375,
+            "pairs": 3096
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.8262382762088643,
+          "off_support": 0
+        },
+        "completion": {
+          "t_s": 0.0022862688,
+          "t_nic_s": 0.00203128832,
+          "t_over_nic": 1.1255264836062269,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.4963768115942033,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 1.0
+        },
+        "slowest": {
+          "sim": 0.8884730964268068,
+          "sim_mean": 0.9840751341674592,
+          "lp": 1.0,
+          "ecmp": 0.6682808716707019,
+          "fluid": 1.0,
+          "fluid_mean": 1.0
+        },
+        "imbalance": {
+          "sim": 1.0505891930979463,
+          "realized": 1.0492437320636445,
+          "lp": 1.0000449724755427,
+          "ecmp": 1.4587920671485695
+        },
+        "lp_gap": {
+          "l1": 0.009725197874700178,
+          "peak": 1.0491924636146635
+        },
+        "q_gap": {
+          "l1": 0.00972536129669135,
+          "peak": 1.0491263641384
+        },
+        "sim": {
+          "events": 376574880,
+          "wall_s": 431.407,
+          "process_s": 431.6231442100834,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "resources": {
+          "children_maxrss_kb": 504284,
+          "self_maxrss_kb": 504284
+        },
+        "from_checkpoint": false
+      },
+      {
+        "workload": "ring",
+        "seed": 1,
+        "condition": "scale7",
+        "interpretation": "scale",
+        "bits": 7,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 4096,
+        "switches": 232,
+        "hosts": 4096,
+        "key": "ff883146e972591a1ac1ce30",
+        "inputs": {
+          "graph_sha256": "d56bfe7c3bb5335d756d13fc0ed5a11d50c9238346b49d0be383979c9936a410",
+          "matrix_sha256": "b0ee904343178e76d69c52175a0982fc7265a82abefeb3d2425fb7e1afa392da",
+          "weights_sha256": "ccabb4adf548a0dfcb3919fcbbaa5b53af7c70d679d6b56229c5f6a432f76484",
+          "table_sha256": "a74d3659bc6b82217a1b7ace6aec8367d90ebca4fb45e616f0f2dd3b4f29aab4"
+        },
+        "phases": [
+          {
+            "lp_r": 0.7009277542563028,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.4963768115942033,
+            "split_r": {
+              "q16": 0.7010040283203125,
+              "scale16": 0.7010040283203125,
+              "scale17": 0.7010034358872597,
+              "scale7": 0.7228100393700787,
+              "scale6": 0.75,
+              "slots7": 0.7265625,
+              "slots6": 0.78125
+            },
+            "peak_nic_bytes": 24993896.484375,
+            "pairs": 3096
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.8260819222354412,
+          "off_support": 0
+        },
+        "completion": {
+          "t_s": 0.00230900928,
+          "t_nic_s": 0.00203128832,
+          "t_over_nic": 1.1367215856388126,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.4963768115942033,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 1.0
+        },
+        "slowest": {
+          "sim": 0.8797228913692369,
+          "sim_mean": 0.9841504871450191,
+          "lp": 1.0,
+          "ecmp": 0.6682808716707019,
+          "fluid": 1.0,
+          "fluid_mean": 1.0
+        },
+        "imbalance": {
+          "sim": 1.0674296544678115,
+          "realized": 1.0698184773937653,
+          "lp": 1.0000449724755427,
+          "ecmp": 1.4587920671485695
+        },
+        "lp_gap": {
+          "l1": 0.011177198495097695,
+          "peak": 1.0696746152403938
+        },
+        "q_gap": {
+          "l1": 0.009821541056482913,
+          "peak": 1.037338026870613
+        },
+        "sim": {
+          "events": 376479282,
+          "wall_s": 420.575,
+          "process_s": 420.792348341085,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "resources": {
+          "children_maxrss_kb": 504284,
+          "self_maxrss_kb": 504284
+        },
+        "from_checkpoint": false
+      },
+      {
+        "workload": "ring",
+        "seed": 1,
+        "condition": "scale6",
+        "interpretation": "scale",
+        "bits": 6,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 4096,
+        "switches": 232,
+        "hosts": 4096,
+        "key": "fab01893c426625b77d30c4f",
+        "inputs": {
+          "graph_sha256": "d56bfe7c3bb5335d756d13fc0ed5a11d50c9238346b49d0be383979c9936a410",
+          "matrix_sha256": "b0ee904343178e76d69c52175a0982fc7265a82abefeb3d2425fb7e1afa392da",
+          "weights_sha256": "76921c0561ca8c7c0b07d41fc98998bb5150983a6af4d69997758cd8642ffdd3",
+          "table_sha256": "483b6ad8854cc30dd992c52caff7cd8a65f145f21d05402fd47961d9b8c81359"
+        },
+        "phases": [
+          {
+            "lp_r": 0.7009277542563028,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.4963768115942033,
+            "split_r": {
+              "q16": 0.7010040283203125,
+              "scale16": 0.7010040283203125,
+              "scale17": 0.7010034358872597,
+              "scale7": 0.7228100393700787,
+              "scale6": 0.75,
+              "slots7": 0.7265625,
+              "slots6": 0.78125
+            },
+            "peak_nic_bytes": 24993896.484375,
+            "pairs": 3096
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.8264214112155186,
+          "off_support": 0
+        },
+        "completion": {
+          "t_s": 0.00227642592,
+          "t_nic_s": 0.00203128832,
+          "t_over_nic": 1.1206808494817713,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.4963768115942033,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 1.0
+        },
+        "slowest": {
+          "sim": 0.8923147035683023,
+          "sim_mean": 0.9841324580498205,
+          "lp": 1.0,
+          "ecmp": 0.6682808716707019,
+          "fluid": 1.0,
+          "fluid_mean": 1.0
+        },
+        "imbalance": {
+          "sim": 1.0734486109900119,
+          "realized": 1.0739919925573462,
+          "lp": 1.0000449724755427,
+          "ecmp": 1.4587920671485695
+        },
+        "lp_gap": {
+          "l1": 0.015162845148857344,
+          "peak": 1.0740472094076845
+        },
+        "q_gap": {
+          "l1": 0.009926630271061884,
+          "peak": 1.0038178006247875
+        },
+        "sim": {
+          "events": 376551816,
+          "wall_s": 407.448,
+          "process_s": 407.66184151603375,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "resources": {
+          "children_maxrss_kb": 504284,
+          "self_maxrss_kb": 504284
+        },
+        "from_checkpoint": false
+      },
+      {
+        "workload": "ring",
+        "seed": 1,
+        "condition": "slots6",
+        "interpretation": "slots",
+        "bits": 6,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 4096,
+        "switches": 232,
+        "hosts": 4096,
+        "key": "c7af767ae5847bc5a0c0ef94",
+        "inputs": {
+          "graph_sha256": "d56bfe7c3bb5335d756d13fc0ed5a11d50c9238346b49d0be383979c9936a410",
+          "matrix_sha256": "b0ee904343178e76d69c52175a0982fc7265a82abefeb3d2425fb7e1afa392da",
+          "weights_sha256": "0fc43debfc936780a457dd414f5fa7ade95d80c91eb250a2a9c060eb86097958",
+          "table_sha256": "2f55ab2433e95c94c3900b2f5219cb00311d8605589aa844451b0b89bbb38599"
+        },
+        "phases": [
+          {
+            "lp_r": 0.7009277542563028,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.4963768115942033,
+            "split_r": {
+              "q16": 0.7010040283203125,
+              "scale16": 0.7010040283203125,
+              "scale17": 0.7010034358872597,
+              "scale7": 0.7228100393700787,
+              "scale6": 0.75,
+              "slots7": 0.7265625,
+              "slots6": 0.78125
+            },
+            "peak_nic_bytes": 24993896.484375,
+            "pairs": 3096
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.8261426521666801,
+          "off_support": 0
+        },
+        "completion": {
+          "t_s": 0.00229040832,
+          "t_nic_s": 0.00203128832,
+          "t_over_nic": 1.1275643626996288,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.4963768115942033,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 1.0
+        },
+        "slowest": {
+          "sim": 0.8868673337686793,
+          "sim_mean": 0.9842280750918928,
+          "lp": 1.0,
+          "ecmp": 0.6682808716707019,
+          "fluid": 1.0,
+          "fluid_mean": 1.0
+        },
+        "imbalance": {
+          "sim": 1.1274379052593988,
+          "realized": 1.1289339765213677,
+          "lp": 1.0000449724755427,
+          "ecmp": 1.4587920671485695
+        },
+        "lp_gap": {
+          "l1": 0.01633841186068544,
+          "peak": 1.1288197047663793
+        },
+        "q_gap": {
+          "l1": 0.009876931666268853,
+          "peak": 1.012808497874866
+        },
+        "sim": {
+          "events": 376525584,
+          "wall_s": 408.336,
+          "process_s": 408.5464764069766,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "resources": {
+          "children_maxrss_kb": 504284,
+          "self_maxrss_kb": 504284
+        },
+        "from_checkpoint": false
+      },
+      {
+        "workload": "all_to_all",
+        "seed": 1,
+        "condition": "q16",
+        "interpretation": "exporter",
+        "bits": 16,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 57344,
+        "switches": 232,
+        "hosts": 4096,
+        "key": "e86280d9d09bdd2418c4632a",
+        "inputs": {
+          "graph_sha256": "d56bfe7c3bb5335d756d13fc0ed5a11d50c9238346b49d0be383979c9936a410",
+          "matrix_sha256": "c831938b755d08deac78fb96dce3877ef8a46b278ac74bad2f5538f58642126e",
+          "weights_sha256": "d17760c6f507d558d7f121a98222c290348583a0885556ede27981a3eb607142",
+          "table_sha256": "9e8271bedf76922296a170fe0d94bd698f7625c91515e714f2fb1161ebd895a5"
+        },
+        "phases": [
+          {
+            "lp_r": 0.6784955324891743,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.4635093167701863,
+            "split_r": {
+              "q16": 0.6787346736471667,
+              "scale16": 0.6787346736471667,
+              "scale17": 0.6787291947548602,
+              "scale7": 0.7004608294930875,
+              "scale6": 0.7142857142857143,
+              "slots7": 0.6997767857142857,
+              "slots6": 0.7254464285714285
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 6464
+          },
+          {
+            "lp_r": 0.6784955324891743,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.4635093167701863,
+            "split_r": {
+              "q16": 0.6787346736471667,
+              "scale16": 0.6787346736471667,
+              "scale17": 0.6787291947548602,
+              "scale7": 0.7004608294930875,
+              "scale6": 0.7142857142857143,
+              "slots7": 0.6997767857142857,
+              "slots6": 0.7254464285714285
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 6464
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.7676278443540707,
+          "off_support": 0
+        },
+        "completion": {
+          "t_s": 0.00230833024,
+          "t_nic_s": 0.00227999744,
+          "t_over_nic": 1.0124266806194306,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.4635093167701863,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.1408974694390574,
+          "sim_mean": 0.14138493358445256,
+          "lp": 1.0,
+          "ecmp": 0.683289124668435,
+          "fluid": 0.14285714285714285,
+          "fluid_mean": 0.14285714285714282
+        },
+        "imbalance": {
+          "sim": 1.0495439525316481,
+          "realized": 1.0492499037811391,
+          "lp": 1.0002054228525001,
+          "ecmp": 1.4160728796693676
+        },
+        "lp_gap": {
+          "l1": 0.01002126818667033,
+          "peak": 1.049009267909321
+        },
+        "q_gap": {
+          "l1": 0.010021176521090473,
+          "peak": 1.0487787218047837
+        },
+        "sim": {
+          "events": 403413136,
+          "wall_s": 474.215,
+          "process_s": 476.86938683502376,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "resources": {
+          "children_maxrss_kb": 1290224,
+          "self_maxrss_kb": 596748
+        },
+        "from_checkpoint": false
+      },
+      {
+        "workload": "all_to_all",
+        "seed": 1,
+        "condition": "scale17",
+        "interpretation": "scale",
+        "bits": 17,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 57344,
+        "switches": 232,
+        "hosts": 4096,
+        "key": "5efd8d2527830be8b608f008",
+        "inputs": {
+          "graph_sha256": "d56bfe7c3bb5335d756d13fc0ed5a11d50c9238346b49d0be383979c9936a410",
+          "matrix_sha256": "c831938b755d08deac78fb96dce3877ef8a46b278ac74bad2f5538f58642126e",
+          "weights_sha256": "2eeb398ea5fed14e88186756507570a5eb917ecfa25cdd1533c7c217001de1d4",
+          "table_sha256": "3b0acb2ee3febc080cf93f8364dd56a9fd7d0a44de62fa5f3ceaaf66d467219d"
+        },
+        "phases": [
+          {
+            "lp_r": 0.6784955324891743,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.4635093167701863,
+            "split_r": {
+              "q16": 0.6787346736471667,
+              "scale16": 0.6787346736471667,
+              "scale17": 0.6787291947548602,
+              "scale7": 0.7004608294930875,
+              "scale6": 0.7142857142857143,
+              "slots7": 0.6997767857142857,
+              "slots6": 0.7254464285714285
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 6464
+          },
+          {
+            "lp_r": 0.6784955324891743,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.4635093167701863,
+            "split_r": {
+              "q16": 0.6787346736471667,
+              "scale16": 0.6787346736471667,
+              "scale17": 0.6787291947548602,
+              "scale7": 0.7004608294930875,
+              "scale6": 0.7142857142857143,
+              "slots7": 0.6997767857142857,
+              "slots6": 0.7254464285714285
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 6464
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.7676755286181376,
+          "off_support": 0
+        },
+        "completion": {
+          "t_s": 0.00230810976,
+          "t_nic_s": 0.00227999744,
+          "t_over_nic": 1.0123299787564672,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.4635093167701863,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.1410134566373535,
+          "sim_mean": 0.14138503081353884,
+          "lp": 1.0,
+          "ecmp": 0.683289124668435,
+          "fluid": 0.14285714285714285,
+          "fluid_mean": 0.14285714285714282
+        },
+        "imbalance": {
+          "sim": 1.051375093592498,
+          "realized": 1.051128119711554,
+          "lp": 1.0002054228525001,
+          "ecmp": 1.4160728796693676
+        },
+        "lp_gap": {
+          "l1": 0.009825519040457404,
+          "peak": 1.050915402254401
+        },
+        "q_gap": {
+          "l1": 0.00982554070434527,
+          "peak": 1.0506929186483016
+        },
+        "sim": {
+          "events": 403414675,
+          "wall_s": 451.992,
+          "process_s": 454.5515667080181,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "resources": {
+          "children_maxrss_kb": 1290224,
+          "self_maxrss_kb": 597112
+        },
+        "from_checkpoint": false
+      },
+      {
+        "workload": "all_to_all",
+        "seed": 1,
+        "condition": "scale7",
+        "interpretation": "scale",
+        "bits": 7,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 57344,
+        "switches": 232,
+        "hosts": 4096,
+        "key": "d4498fa604360e3058dda761",
+        "inputs": {
+          "graph_sha256": "d56bfe7c3bb5335d756d13fc0ed5a11d50c9238346b49d0be383979c9936a410",
+          "matrix_sha256": "c831938b755d08deac78fb96dce3877ef8a46b278ac74bad2f5538f58642126e",
+          "weights_sha256": "4e005027ae8e0fca31a84d2baac30184b30b0779d65aac7196c8a33c372869fc",
+          "table_sha256": "5aa65ee98f28c1528f0026bd18c4f9a93f1c2159e456baad4b79d4d96c781694"
+        },
+        "phases": [
+          {
+            "lp_r": 0.6784955324891743,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.4635093167701863,
+            "split_r": {
+              "q16": 0.6787346736471667,
+              "scale16": 0.6787346736471667,
+              "scale17": 0.6787291947548602,
+              "scale7": 0.7004608294930875,
+              "scale6": 0.7142857142857143,
+              "slots7": 0.6997767857142857,
+              "slots6": 0.7254464285714285
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 6464
+          },
+          {
+            "lp_r": 0.6784955324891743,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.4635093167701863,
+            "split_r": {
+              "q16": 0.6787346736471667,
+              "scale16": 0.6787346736471667,
+              "scale17": 0.6787291947548602,
+              "scale7": 0.7004608294930875,
+              "scale6": 0.7142857142857143,
+              "slots7": 0.6997767857142857,
+              "slots6": 0.7254464285714285
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 6464
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.7670537384463028,
+          "off_support": 0
+        },
+        "completion": {
+          "t_s": 0.0023077872,
+          "t_nic_s": 0.00227999744,
+          "t_over_nic": 1.012188504913409,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.4635093167701863,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.14097427838796792,
+          "sim_mean": 0.14138560688845386,
+          "lp": 1.0,
+          "ecmp": 0.683289124668435,
+          "fluid": 0.14285714285714285,
+          "fluid_mean": 0.14285714285714282
+        },
+        "imbalance": {
+          "sim": 1.0628501353218593,
+          "realized": 1.0635768668100645,
+          "lp": 1.0002054228525001,
+          "ecmp": 1.4160728796693676
+        },
+        "lp_gap": {
+          "l1": 0.011752878530420096,
+          "peak": 1.062987586439911
+        },
+        "q_gap": {
+          "l1": 0.009866473167512317,
+          "peak": 1.0297905856189766
+        },
+        "sim": {
+          "events": 403353343,
+          "wall_s": 520.368,
+          "process_s": 523.3064739629626,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "resources": {
+          "children_maxrss_kb": 1290224,
+          "self_maxrss_kb": 597112
+        },
+        "from_checkpoint": false
+      },
+      {
+        "workload": "all_to_all",
+        "seed": 1,
+        "condition": "scale6",
+        "interpretation": "scale",
+        "bits": 6,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 57344,
+        "switches": 232,
+        "hosts": 4096,
+        "key": "068811b429bd08477a8910a7",
+        "inputs": {
+          "graph_sha256": "d56bfe7c3bb5335d756d13fc0ed5a11d50c9238346b49d0be383979c9936a410",
+          "matrix_sha256": "c831938b755d08deac78fb96dce3877ef8a46b278ac74bad2f5538f58642126e",
+          "weights_sha256": "1d6a79d4b1a5b8a395775474a5f1259138fd308f8b4751a208d12d9c0c5a6268",
+          "table_sha256": "aed8650a5323f6d96e6a9ece285411812716a63052a030bcd719e83872b94e7c"
+        },
+        "phases": [
+          {
+            "lp_r": 0.6784955324891743,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.4635093167701863,
+            "split_r": {
+              "q16": 0.6787346736471667,
+              "scale16": 0.6787346736471667,
+              "scale17": 0.6787291947548602,
+              "scale7": 0.7004608294930875,
+              "scale6": 0.7142857142857143,
+              "slots7": 0.6997767857142857,
+              "slots6": 0.7254464285714285
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 6464
+          },
+          {
+            "lp_r": 0.6784955324891743,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.4635093167701863,
+            "split_r": {
+              "q16": 0.6787346736471667,
+              "scale16": 0.6787346736471667,
+              "scale17": 0.6787291947548602,
+              "scale7": 0.7004608294930875,
+              "scale6": 0.7142857142857143,
+              "slots7": 0.6997767857142857,
+              "slots6": 0.7254464285714285
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 6464
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.7658327195314745,
+          "off_support": 0
+        },
+        "completion": {
+          "t_s": 0.00230778208,
+          "t_nic_s": 0.00227999744,
+          "t_over_nic": 1.0121862592968525,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.4635093167701863,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.1410171685676198,
+          "sim_mean": 0.14138674355134753,
+          "lp": 1.0,
+          "ecmp": 0.683289124668435,
+          "fluid": 0.14285714285714285,
+          "fluid_mean": 0.14285714285714282
+        },
+        "imbalance": {
+          "sim": 1.072722239067672,
+          "realized": 1.0727945632110019,
+          "lp": 1.0002054228525001,
+          "ecmp": 1.4160728796693676
+        },
+        "lp_gap": {
+          "l1": 0.015623174459818359,
+          "peak": 1.0714592946402692
+        },
+        "q_gap": {
+          "l1": 0.009791179358710598,
+          "peak": 1.017907444668008
+        },
+        "sim": {
+          "events": 403220998,
+          "wall_s": 482.849,
+          "process_s": 485.44239370303694,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "resources": {
+          "children_maxrss_kb": 1290224,
+          "self_maxrss_kb": 597112
+        },
+        "from_checkpoint": false
+      },
+      {
+        "workload": "all_to_all",
+        "seed": 1,
+        "condition": "slots6",
+        "interpretation": "slots",
+        "bits": 6,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 57344,
+        "switches": 232,
+        "hosts": 4096,
+        "key": "1291f6e05253542bf61eb873",
+        "inputs": {
+          "graph_sha256": "d56bfe7c3bb5335d756d13fc0ed5a11d50c9238346b49d0be383979c9936a410",
+          "matrix_sha256": "c831938b755d08deac78fb96dce3877ef8a46b278ac74bad2f5538f58642126e",
+          "weights_sha256": "1cc5c77232b0b0b76eefb3f75f56d30f0e5b92303512913fd267767712fd25a9",
+          "table_sha256": "8e11abbc74b9bb16ec4f6cca5bb611fdcece285481ea0bba22bff25d58b1958d"
+        },
+        "phases": [
+          {
+            "lp_r": 0.6784955324891743,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.4635093167701863,
+            "split_r": {
+              "q16": 0.6787346736471667,
+              "scale16": 0.6787346736471667,
+              "scale17": 0.6787291947548602,
+              "scale7": 0.7004608294930875,
+              "scale6": 0.7142857142857143,
+              "slots7": 0.6997767857142857,
+              "slots6": 0.7254464285714285
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 6464
+          },
+          {
+            "lp_r": 0.6784955324891743,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.4635093167701863,
+            "split_r": {
+              "q16": 0.6787346736471667,
+              "scale16": 0.6787346736471667,
+              "scale17": 0.6787291947548602,
+              "scale7": 0.7004608294930875,
+              "scale6": 0.7142857142857143,
+              "slots7": 0.6997767857142857,
+              "slots6": 0.7254464285714285
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 6464
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.7667824398960728,
+          "off_support": 0
+        },
+        "completion": {
+          "t_s": 0.00230807392,
+          "t_nic_s": 0.00227999744,
+          "t_over_nic": 1.012314259440572,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.4635093167701863,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.1409890409144918,
+          "sim_mean": 0.14138652084341086,
+          "lp": 1.0,
+          "ecmp": 0.683289124668435,
+          "fluid": 0.14285714285714285,
+          "fluid_mean": 0.14285714285714282
+        },
+        "imbalance": {
+          "sim": 1.0831408270850582,
+          "realized": 1.0834508514178518,
+          "lp": 1.0002054228525001,
+          "ecmp": 1.4160728796693676
+        },
+        "lp_gap": {
+          "l1": 0.015695840781978176,
+          "peak": 1.0826843080057431
+        },
+        "q_gap": {
+          "l1": 0.00986898511090007,
+          "peak": 1.0127472527472525
+        },
+        "sim": {
+          "events": 403318462,
+          "wall_s": 457.227,
+          "process_s": 459.8392256429652,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "resources": {
+          "children_maxrss_kb": 1290224,
+          "self_maxrss_kb": 597112
+        },
+        "from_checkpoint": false
+      },
+      {
+        "workload": "ring",
+        "seed": 2,
+        "condition": "q16",
+        "interpretation": "exporter",
+        "bits": 16,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 4096,
+        "switches": 232,
+        "hosts": 4096,
+        "key": "40c057c68d8543209b5b1b63",
+        "inputs": {
+          "graph_sha256": "e517410ff14861c90a5c327c37b996d6d5881d6d699d49af7a628bd5ddb774c0",
+          "matrix_sha256": "346388cff02a62d00e2b4ebda3c24c89c3eabb47e25bb696a350d1fc9eb33f0c",
+          "weights_sha256": "a9bf8f35744276dc3e1ce05b4f86931ed3ca40993161c6119712c3f32edd69f8",
+          "table_sha256": "f9ee3f05400bd9a4e5d0e69fde2df1b7eed3dc5147bfc3e1e56ddf870404b9b1"
+        },
+        "phases": [
+          {
+            "lp_r": 0.7024798684190614,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.6938405797101448,
+            "split_r": {
+              "q16": 0.7025604248046875,
+              "scale16": 0.7025604248046875,
+              "scale17": 0.7025604248046875,
+              "scale7": 0.7328685794726241,
+              "scale6": 0.751984126984127,
+              "slots7": 0.7265625,
+              "slots6": 0.765625
+            },
+            "peak_nic_bytes": 24993896.484375,
+            "pairs": 2976
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.8301935591300007,
+          "off_support": 0
+        },
+        "completion": {
+          "t_s": 0.0023307248,
+          "t_nic_s": 0.00203128832,
+          "t_over_nic": 1.1474121014982255,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.6938405797101448,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 1.0
+        },
+        "slowest": {
+          "sim": 0.8715264539168245,
+          "sim_mean": 0.9829770308450173,
+          "lp": 1.0,
+          "ecmp": 0.5903743315508022,
+          "fluid": 1.0,
+          "fluid_mean": 1.0
+        },
+        "imbalance": {
+          "sim": 1.0439671819519898,
+          "realized": 1.0449093282241568,
+          "lp": 1.0000532042270487,
+          "ecmp": 1.654177019446981
+        },
+        "lp_gap": {
+          "l1": 0.009899560372910302,
+          "peak": 1.0447990394558717
+        },
+        "q_gap": {
+          "l1": 0.009899441960240795,
+          "peak": 1.0447348199281286
+        },
+        "sim": {
+          "events": 378650847,
+          "wall_s": 408.912,
+          "process_s": 409.1251112270402,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "resources": {
+          "children_maxrss_kb": 1290224,
+          "self_maxrss_kb": 597112
+        },
+        "from_checkpoint": false
+      },
+      {
+        "workload": "ring",
+        "seed": 2,
+        "condition": "scale17",
+        "interpretation": "scale",
+        "bits": 17,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 4096,
+        "switches": 232,
+        "hosts": 4096,
+        "key": "484fbccad180db1121ae5c28",
+        "inputs": {
+          "graph_sha256": "e517410ff14861c90a5c327c37b996d6d5881d6d699d49af7a628bd5ddb774c0",
+          "matrix_sha256": "346388cff02a62d00e2b4ebda3c24c89c3eabb47e25bb696a350d1fc9eb33f0c",
+          "weights_sha256": "a8ba8dbda8725fcc8b68030b5f15cbd6b7072bd276f308288c896d0dab916ba2",
+          "table_sha256": "65bd5f8bcb07e476d3c2bd53a4a7b3b32a7b30d5764d5dbb85f70045e5b13d18"
+        },
+        "phases": [
+          {
+            "lp_r": 0.7024798684190614,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.6938405797101448,
+            "split_r": {
+              "q16": 0.7025604248046875,
+              "scale16": 0.7025604248046875,
+              "scale17": 0.7025604248046875,
+              "scale7": 0.7328685794726241,
+              "scale6": 0.751984126984127,
+              "slots7": 0.7265625,
+              "slots6": 0.765625
+            },
+            "peak_nic_bytes": 24993896.484375,
+            "pairs": 2976
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.830237314612236,
+          "off_support": 0
+        },
+        "completion": {
+          "t_s": 0.00230467488,
+          "t_nic_s": 0.00203128832,
+          "t_over_nic": 1.134587767432247,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.6938405797101448,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 1.0
+        },
+        "slowest": {
+          "sim": 0.8813773854297401,
+          "sim_mean": 0.9831226074665208,
+          "lp": 1.0,
+          "ecmp": 0.5903743315508022,
+          "fluid": 1.0,
+          "fluid_mean": 1.0
+        },
+        "imbalance": {
+          "sim": 1.0444217589389133,
+          "realized": 1.0455732823122248,
+          "lp": 1.0000532042270487,
+          "ecmp": 1.654177019446981
+        },
+        "lp_gap": {
+          "l1": 0.009734950686292702,
+          "peak": 1.045487917943425
+        },
+        "q_gap": {
+          "l1": 0.009734852627279578,
+          "peak": 1.045423656073136
+        },
+        "sim": {
+          "events": 378641184,
+          "wall_s": 403.428,
+          "process_s": 403.6426283540204,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "resources": {
+          "children_maxrss_kb": 1290224,
+          "self_maxrss_kb": 597112
+        },
+        "from_checkpoint": false
+      },
+      {
+        "workload": "ring",
+        "seed": 2,
+        "condition": "scale7",
+        "interpretation": "scale",
+        "bits": 7,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 4096,
+        "switches": 232,
+        "hosts": 4096,
+        "key": "7b2bb55472f3b39a1c2e0083",
+        "inputs": {
+          "graph_sha256": "e517410ff14861c90a5c327c37b996d6d5881d6d699d49af7a628bd5ddb774c0",
+          "matrix_sha256": "346388cff02a62d00e2b4ebda3c24c89c3eabb47e25bb696a350d1fc9eb33f0c",
+          "weights_sha256": "3e1ccefd5accb054ae3637f82c462b3fd0149fcbf45606d9962813f96d1d27ea",
+          "table_sha256": "24e60eca9756348504e5d47815d895447393f85346801a40ea8a5db88de77d88"
+        },
+        "phases": [
+          {
+            "lp_r": 0.7024798684190614,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.6938405797101448,
+            "split_r": {
+              "q16": 0.7025604248046875,
+              "scale16": 0.7025604248046875,
+              "scale17": 0.7025604248046875,
+              "scale7": 0.7328685794726241,
+              "scale6": 0.751984126984127,
+              "slots7": 0.7265625,
+              "slots6": 0.765625
+            },
+            "peak_nic_bytes": 24993896.484375,
+            "pairs": 2976
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.8302740991490563,
+          "off_support": 0
+        },
+        "completion": {
+          "t_s": 0.00232780704,
+          "t_nic_s": 0.00203128832,
+          "t_over_nic": 1.1459756929040974,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.6938405797101448,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 1.0
+        },
+        "slowest": {
+          "sim": 0.8726188576180266,
+          "sim_mean": 0.9832013377445016,
+          "lp": 1.0,
+          "ecmp": 0.5903743315508022,
+          "fluid": 1.0,
+          "fluid_mean": 1.0
+        },
+        "imbalance": {
+          "sim": 1.0628033094769231,
+          "realized": 1.064382772846326,
+          "lp": 1.0000532042270487,
+          "ecmp": 1.654177019446981
+        },
+        "lp_gap": {
+          "l1": 0.011295086178477881,
+          "peak": 1.0643172632698825
+        },
+        "q_gap": {
+          "l1": 0.009804971914306695,
+          "peak": 1.0202391650950962
+        },
+        "sim": {
+          "events": 378636612,
+          "wall_s": 423.88,
+          "process_s": 424.09814355592243,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "resources": {
+          "children_maxrss_kb": 1290224,
+          "self_maxrss_kb": 597112
+        },
+        "from_checkpoint": false
+      },
+      {
+        "workload": "ring",
+        "seed": 2,
+        "condition": "scale6",
+        "interpretation": "scale",
+        "bits": 6,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 4096,
+        "switches": 232,
+        "hosts": 4096,
+        "key": "71e6055bc73c8fb9979420bf",
+        "inputs": {
+          "graph_sha256": "e517410ff14861c90a5c327c37b996d6d5881d6d699d49af7a628bd5ddb774c0",
+          "matrix_sha256": "346388cff02a62d00e2b4ebda3c24c89c3eabb47e25bb696a350d1fc9eb33f0c",
+          "weights_sha256": "be824f3b1dbb7139933910ac00f07765ecd1bac84b70e391877fd8f2b1f97dd5",
+          "table_sha256": "77bcb17491acee114418b7d84528d43e7b4c7f7cb6f5da6f15cb5512d807bcd3"
+        },
+        "phases": [
+          {
+            "lp_r": 0.7024798684190614,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.6938405797101448,
+            "split_r": {
+              "q16": 0.7025604248046875,
+              "scale16": 0.7025604248046875,
+              "scale17": 0.7025604248046875,
+              "scale7": 0.7328685794726241,
+              "scale6": 0.751984126984127,
+              "slots7": 0.7265625,
+              "slots6": 0.765625
+            },
+            "peak_nic_bytes": 24993896.484375,
+            "pairs": 2976
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.8305703840211123,
+          "off_support": 0
+        },
+        "completion": {
+          "t_s": 0.00239230688,
+          "t_nic_s": 0.00203128832,
+          "t_over_nic": 1.177728861257864,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.6938405797101448,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 1.0
+        },
+        "slowest": {
+          "sim": 0.8490918690164032,
+          "sim_mean": 0.9829687121640145,
+          "lp": 1.0,
+          "ecmp": 0.5903743315508022,
+          "fluid": 1.0,
+          "fluid_mean": 1.0
+        },
+        "imbalance": {
+          "sim": 1.0824673348225002,
+          "realized": 1.0844155736583163,
+          "lp": 1.0000532042270487,
+          "ecmp": 1.654177019446981
+        },
+        "lp_gap": {
+          "l1": 0.01521223471909041,
+          "peak": 1.0845243655714467
+        },
+        "q_gap": {
+          "l1": 0.009778117876237892,
+          "peak": 1.0131823772191713
+        },
+        "sim": {
+          "events": 378677259,
+          "wall_s": 424.837,
+          "process_s": 425.03458582097664,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "resources": {
+          "children_maxrss_kb": 1290224,
+          "self_maxrss_kb": 597112
+        },
+        "from_checkpoint": false
+      },
+      {
+        "workload": "ring",
+        "seed": 2,
+        "condition": "slots6",
+        "interpretation": "slots",
+        "bits": 6,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 4096,
+        "switches": 232,
+        "hosts": 4096,
+        "key": "33818da5c33ca86b36f8e6cf",
+        "inputs": {
+          "graph_sha256": "e517410ff14861c90a5c327c37b996d6d5881d6d699d49af7a628bd5ddb774c0",
+          "matrix_sha256": "346388cff02a62d00e2b4ebda3c24c89c3eabb47e25bb696a350d1fc9eb33f0c",
+          "weights_sha256": "bfe19b2236bcaa793e08711fb905364639f3606998f47799c07091504a0a1477",
+          "table_sha256": "d38f75861801568281b87b70e67ea7a72d4572f6595f0ab3801b4c4fcdc03b57"
+        },
+        "phases": [
+          {
+            "lp_r": 0.7024798684190614,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.6938405797101448,
+            "split_r": {
+              "q16": 0.7025604248046875,
+              "scale16": 0.7025604248046875,
+              "scale17": 0.7025604248046875,
+              "scale7": 0.7328685794726241,
+              "scale6": 0.751984126984127,
+              "slots7": 0.7265625,
+              "slots6": 0.765625
+            },
+            "peak_nic_bytes": 24993896.484375,
+            "pairs": 2976
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.8302726419457775,
+          "off_support": 0
+        },
+        "completion": {
+          "t_s": 0.00233599808,
+          "t_nic_s": 0.00203128832,
+          "t_over_nic": 1.150008128831263,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.6938405797101448,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 1.0
+        },
+        "slowest": {
+          "sim": 0.8695590708704692,
+          "sim_mean": 0.9829931579480842,
+          "lp": 1.0,
+          "ecmp": 0.5903743315508022,
+          "fluid": 1.0,
+          "fluid_mean": 1.0
+        },
+        "imbalance": {
+          "sim": 1.091391785954767,
+          "realized": 1.0891847920076336,
+          "lp": 1.0000532042270487,
+          "ecmp": 1.654177019446981
+        },
+        "lp_gap": {
+          "l1": 0.016511287365858367,
+          "peak": 1.0891168888218024
+        },
+        "q_gap": {
+          "l1": 0.009859144028591641,
+          "peak": 0.999344838756889
+        },
+        "sim": {
+          "events": 378634677,
+          "wall_s": 424.26,
+          "process_s": 424.5027629439719,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "resources": {
+          "children_maxrss_kb": 1290224,
+          "self_maxrss_kb": 597112
+        },
+        "from_checkpoint": false
+      },
+      {
+        "workload": "all_to_all",
+        "seed": 2,
+        "condition": "q16",
+        "interpretation": "exporter",
+        "bits": 16,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 57344,
+        "switches": 232,
+        "hosts": 4096,
+        "key": "22cbe672e47b3a10236817d1",
+        "inputs": {
+          "graph_sha256": "e517410ff14861c90a5c327c37b996d6d5881d6d699d49af7a628bd5ddb774c0",
+          "matrix_sha256": "999a53b1aa825b7a3b852cddd4da8621164afd0e444c883eaed500da80c7edbe",
+          "weights_sha256": "7f33a172f1da2979aa6c82a02b02ec203d6628935830569bd310a548c8ff5690",
+          "table_sha256": "c3dafe6e68edfa2faf27fe9e8d78a3ef92df850ada098f164f2abfaa3af26bd6"
+        },
+        "phases": [
+          {
+            "lp_r": 0.6774604710310593,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5683229813664599,
+            "split_r": {
+              "q16": 0.6777801513671874,
+              "scale16": 0.6777801513671874,
+              "scale17": 0.6777758481300359,
+              "scale7": 0.7038327526132404,
+              "scale6": 0.7409200968523002,
+              "slots7": 0.6997767857142857,
+              "slots6": 0.71875
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 6448
+          },
+          {
+            "lp_r": 0.6774604710310593,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5683229813664599,
+            "split_r": {
+              "q16": 0.6777801513671874,
+              "scale16": 0.6777801513671874,
+              "scale17": 0.6777758481300359,
+              "scale7": 0.7038327526132404,
+              "scale6": 0.7409200968523002,
+              "slots7": 0.6997767857142857,
+              "slots6": 0.71875
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 6448
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.7648723675759916,
+          "off_support": 0
+        },
+        "completion": {
+          "t_s": 0.0023084220799999998,
+          "t_nic_s": 0.00227999744,
+          "t_over_nic": 1.0124669613664126,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.5683229813664599,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.14101076072629984,
+          "sim_mean": 0.14138755871007652,
+          "lp": 1.0,
+          "ecmp": 0.6376237623762375,
+          "fluid": 0.14285714285714285,
+          "fluid_mean": 0.14285714285714282
+        },
+        "imbalance": {
+          "sim": 1.0521903884928305,
+          "realized": 1.0521611188941544,
+          "lp": 1.0002981489868905,
+          "ecmp": 1.5126176838427636
+        },
+        "lp_gap": {
+          "l1": 0.009752409967363002,
+          "peak": 1.0518417598727197
+        },
+        "q_gap": {
+          "l1": 0.009752665189612942,
+          "peak": 1.0515279900013528
+        },
+        "sim": {
+          "events": 403119229,
+          "wall_s": 464.758,
+          "process_s": 467.36288482602686,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "resources": {
+          "children_maxrss_kb": 1290224,
+          "self_maxrss_kb": 597112
+        },
+        "from_checkpoint": false
+      },
+      {
+        "workload": "all_to_all",
+        "seed": 2,
+        "condition": "scale17",
+        "interpretation": "scale",
+        "bits": 17,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 57344,
+        "switches": 232,
+        "hosts": 4096,
+        "key": "b9f965f4b75d8262bb82ee7e",
+        "inputs": {
+          "graph_sha256": "e517410ff14861c90a5c327c37b996d6d5881d6d699d49af7a628bd5ddb774c0",
+          "matrix_sha256": "999a53b1aa825b7a3b852cddd4da8621164afd0e444c883eaed500da80c7edbe",
+          "weights_sha256": "c59a931ee57ed007e6be6a95d5662a4d5c4836db717c34648dd97c648e9537fd",
+          "table_sha256": "8d381f96eb74ca4cb957b68e2142537bdb65e61cdf876b4f6e74789c9af49d82"
+        },
+        "phases": [
+          {
+            "lp_r": 0.6774604710310593,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5683229813664599,
+            "split_r": {
+              "q16": 0.6777801513671874,
+              "scale16": 0.6777801513671874,
+              "scale17": 0.6777758481300359,
+              "scale7": 0.7038327526132404,
+              "scale6": 0.7409200968523002,
+              "slots7": 0.6997767857142857,
+              "slots6": 0.71875
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 6448
+          },
+          {
+            "lp_r": 0.6774604710310593,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5683229813664599,
+            "split_r": {
+              "q16": 0.6777801513671874,
+              "scale16": 0.6777801513671874,
+              "scale17": 0.6777758481300359,
+              "scale7": 0.7038327526132404,
+              "scale6": 0.7409200968523002,
+              "slots7": 0.6997767857142857,
+              "slots6": 0.71875
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 6448
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.7648729289801308,
+          "off_support": 0
+        },
+        "completion": {
+          "t_s": 0.0023090704,
+          "t_nic_s": 0.00227999744,
+          "t_over_nic": 1.012751312562877,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.5683229813664599,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.14097697290421515,
+          "sim_mean": 0.14138672273957356,
+          "lp": 1.0,
+          "ecmp": 0.6376237623762375,
+          "fluid": 0.14285714285714285,
+          "fluid_mean": 0.14285714285714282
+        },
+        "imbalance": {
+          "sim": 1.0556946608558722,
+          "realized": 1.055767707641344,
+          "lp": 1.0002981489868905,
+          "ecmp": 1.5126176838427636
+        },
+        "lp_gap": {
+          "l1": 0.009926746307553984,
+          "peak": 1.055447589660547
+        },
+        "q_gap": {
+          "l1": 0.009926770848201651,
+          "peak": 1.0551394432487913
+        },
+        "sim": {
+          "events": 403113259,
+          "wall_s": 448.112,
+          "process_s": 450.78224133199546,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "resources": {
+          "children_maxrss_kb": 1290224,
+          "self_maxrss_kb": 597112
+        },
+        "from_checkpoint": false
+      },
+      {
+        "workload": "all_to_all",
+        "seed": 2,
+        "condition": "scale7",
+        "interpretation": "scale",
+        "bits": 7,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 57344,
+        "switches": 232,
+        "hosts": 4096,
+        "key": "78017cabb218f2aad968a751",
+        "inputs": {
+          "graph_sha256": "e517410ff14861c90a5c327c37b996d6d5881d6d699d49af7a628bd5ddb774c0",
+          "matrix_sha256": "999a53b1aa825b7a3b852cddd4da8621164afd0e444c883eaed500da80c7edbe",
+          "weights_sha256": "072dffb6b9741dc05ae21616a4d96c54d12c78aae901a9b31e3002696b4d2996",
+          "table_sha256": "ddecb592b22107d6a80b1a3e8c6f897f5fbb07dc82f961a97963681e599c70f4"
+        },
+        "phases": [
+          {
+            "lp_r": 0.6774604710310593,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5683229813664599,
+            "split_r": {
+              "q16": 0.6777801513671874,
+              "scale16": 0.6777801513671874,
+              "scale17": 0.6777758481300359,
+              "scale7": 0.7038327526132404,
+              "scale6": 0.7409200968523002,
+              "slots7": 0.6997767857142857,
+              "slots6": 0.71875
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 6448
+          },
+          {
+            "lp_r": 0.6774604710310593,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5683229813664599,
+            "split_r": {
+              "q16": 0.6777801513671874,
+              "scale16": 0.6777801513671874,
+              "scale17": 0.6777758481300359,
+              "scale7": 0.7038327526132404,
+              "scale6": 0.7409200968523002,
+              "slots7": 0.6997767857142857,
+              "slots6": 0.71875
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 6448
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.764226752816003,
+          "off_support": 0
+        },
+        "completion": {
+          "t_s": 0.0023077872,
+          "t_nic_s": 0.00227999744,
+          "t_over_nic": 1.012188504913409,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.5683229813664599,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.14101056537443188,
+          "sim_mean": 0.14138756811283365,
+          "lp": 1.0,
+          "ecmp": 0.6376237623762375,
+          "fluid": 0.14285714285714285,
+          "fluid_mean": 0.14285714285714282
+        },
+        "imbalance": {
+          "sim": 1.0703064421214692,
+          "realized": 1.0701628781597348,
+          "lp": 1.0002981489868905,
+          "ecmp": 1.5126176838427636
+        },
+        "lp_gap": {
+          "l1": 0.01180800518686463,
+          "peak": 1.0694466935427005
+        },
+        "q_gap": {
+          "l1": 0.009915815833995206,
+          "peak": 1.029553558977628
+        },
+        "sim": {
+          "events": 403045534,
+          "wall_s": 440.489,
+          "process_s": 443.1195226099808,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "resources": {
+          "children_maxrss_kb": 1290224,
+          "self_maxrss_kb": 597112
+        },
+        "from_checkpoint": false
+      },
+      {
+        "workload": "all_to_all",
+        "seed": 2,
+        "condition": "scale6",
+        "interpretation": "scale",
+        "bits": 6,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 57344,
+        "switches": 232,
+        "hosts": 4096,
+        "key": "3d9d1386882964f2eab12729",
+        "inputs": {
+          "graph_sha256": "e517410ff14861c90a5c327c37b996d6d5881d6d699d49af7a628bd5ddb774c0",
+          "matrix_sha256": "999a53b1aa825b7a3b852cddd4da8621164afd0e444c883eaed500da80c7edbe",
+          "weights_sha256": "844c03036959dad5092192e918e984f9095c29373ce20b1529769c5377b15c40",
+          "table_sha256": "1f408e36432638ce1d9405cf41cd4c5394f93b208fd163f8d6c6c46d0703a599"
+        },
+        "phases": [
+          {
+            "lp_r": 0.6774604710310593,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5683229813664599,
+            "split_r": {
+              "q16": 0.6777801513671874,
+              "scale16": 0.6777801513671874,
+              "scale17": 0.6777758481300359,
+              "scale7": 0.7038327526132404,
+              "scale6": 0.7409200968523002,
+              "slots7": 0.6997767857142857,
+              "slots6": 0.71875
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 6448
+          },
+          {
+            "lp_r": 0.6774604710310593,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5683229813664599,
+            "split_r": {
+              "q16": 0.6777801513671874,
+              "scale16": 0.6777801513671874,
+              "scale17": 0.6777758481300359,
+              "scale7": 0.7038327526132404,
+              "scale6": 0.7409200968523002,
+              "slots7": 0.6997767857142857,
+              "slots6": 0.71875
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 6448
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.7633358746227366,
+          "off_support": 0
+        },
+        "completion": {
+          "t_s": 0.00230781952,
+          "t_nic_s": 0.00227999744,
+          "t_over_nic": 1.0122026803679218,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.5683229813664599,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.14097634807968037,
+          "sim_mean": 0.14138686175860596,
+          "lp": 1.0,
+          "ecmp": 0.6376237623762375,
+          "fluid": 0.14285714285714285,
+          "fluid_mean": 0.14285714285714282
+        },
+        "imbalance": {
+          "sim": 1.0928023506565998,
+          "realized": 1.0921515973649274,
+          "lp": 1.0002981489868905,
+          "ecmp": 1.5126176838427636
+        },
+        "lp_gap": {
+          "l1": 0.015332160279575558,
+          "peak": 1.0908695646350868
+        },
+        "q_gap": {
+          "l1": 0.009777016757759027,
+          "peak": 0.9976098420588893
+        },
+        "sim": {
+          "events": 402951058,
+          "wall_s": 448.534,
+          "process_s": 450.9984059649287,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "resources": {
+          "children_maxrss_kb": 1290224,
+          "self_maxrss_kb": 597112
+        },
+        "from_checkpoint": false
+      },
+      {
+        "workload": "all_to_all",
+        "seed": 2,
+        "condition": "slots6",
+        "interpretation": "slots",
+        "bits": 6,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 57344,
+        "switches": 232,
+        "hosts": 4096,
+        "key": "f07d6860eb05a73b972c7b02",
+        "inputs": {
+          "graph_sha256": "e517410ff14861c90a5c327c37b996d6d5881d6d699d49af7a628bd5ddb774c0",
+          "matrix_sha256": "999a53b1aa825b7a3b852cddd4da8621164afd0e444c883eaed500da80c7edbe",
+          "weights_sha256": "65ea69ed02291742353436782e8245ddee19bf4769733702885a79d6fff1a88c",
+          "table_sha256": "82ef35b8915ab9e0b07899de1dc3cc1596c19c9146e8639ceebcd7c18440f25c"
+        },
+        "phases": [
+          {
+            "lp_r": 0.6774604710310593,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5683229813664599,
+            "split_r": {
+              "q16": 0.6777801513671874,
+              "scale16": 0.6777801513671874,
+              "scale17": 0.6777758481300359,
+              "scale7": 0.7038327526132404,
+              "scale6": 0.7409200968523002,
+              "slots7": 0.6997767857142857,
+              "slots6": 0.71875
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 6448
+          },
+          {
+            "lp_r": 0.6774604710310593,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5683229813664599,
+            "split_r": {
+              "q16": 0.6777801513671874,
+              "scale16": 0.6777801513671874,
+              "scale17": 0.6777758481300359,
+              "scale7": 0.7038327526132404,
+              "scale6": 0.7409200968523002,
+              "slots7": 0.6997767857142857,
+              "slots6": 0.71875
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 6448
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.763980191135653,
+          "off_support": 0
+        },
+        "completion": {
+          "t_s": 0.00230813024,
+          "t_nic_s": 0.00227999744,
+          "t_over_nic": 1.0123389612226934,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.5683229813664599,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.14101447251463542,
+          "sim_mean": 0.14138737528328288,
+          "lp": 1.0,
+          "ecmp": 0.6376237623762375,
+          "fluid": 0.14285714285714285,
+          "fluid_mean": 0.14285714285714282
+        },
+        "imbalance": {
+          "sim": 1.0901683251572813,
+          "realized": 1.0894176021070712,
+          "lp": 1.0002981489868905,
+          "ecmp": 1.5126176838427636
+        },
+        "lp_gap": {
+          "l1": 0.015433730672918597,
+          "peak": 1.088536380654728
+        },
+        "q_gap": {
+          "l1": 0.009868251905721244,
+          "peak": 1.0261819363385278
+        },
+        "sim": {
+          "events": 403022545,
+          "wall_s": 450.538,
+          "process_s": 452.9347952180542,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "resources": {
+          "children_maxrss_kb": 1290224,
+          "self_maxrss_kb": 597112
+        },
+        "from_checkpoint": false
+      },
+      {
+        "workload": "ring",
+        "seed": 3,
+        "condition": "q16",
+        "interpretation": "exporter",
+        "bits": 16,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 4096,
+        "switches": 232,
+        "hosts": 4096,
+        "key": "6064ea7bb9f49910f499389e",
+        "inputs": {
+          "graph_sha256": "614b69ab7833e0cf1f272cf0564e72075f033b7cec7463a0fecc10beae2bc9df",
+          "matrix_sha256": "e2297a4ad5ca099f44b2c80b89bdfeb62180fcfe9b91d53ac66b7030571d0401",
+          "weights_sha256": "8ce8ced76af39b27a75cf9506a176d555ad31244328dfed9d3481988cd772ff6",
+          "table_sha256": "72e6a5774195489b075686a631f094cd96d2a4676d12a150100f741d9d53bcea"
+        },
+        "phases": [
+          {
+            "lp_r": 0.7172243799854225,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5380434782608694,
+            "split_r": {
+              "q16": 0.7173070452256398,
+              "scale16": 0.7173070452256398,
+              "scale17": 0.7173080444335938,
+              "scale7": 0.7478365384615384,
+              "scale6": 0.7835297766749381,
+              "slots7": 0.75,
+              "slots6": 0.765625
+            },
+            "peak_nic_bytes": 24993896.484375,
+            "pairs": 3112
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.868666482560191,
+          "off_support": 0
+        },
+        "completion": {
+          "t_s": 0.0023120592,
+          "t_nic_s": 0.00203128832,
+          "t_over_nic": 1.1382230563901437,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.5380434782608694,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 1.0
+        },
+        "slowest": {
+          "sim": 0.87856241743291,
+          "sim_mean": 0.9835229970334984,
+          "lp": 1.0,
+          "ecmp": 0.6501766784452297,
+          "fluid": 1.0,
+          "fluid_mean": 1.0
+        },
+        "imbalance": {
+          "sim": 1.0492022924436113,
+          "realized": 1.0492623373979306,
+          "lp": 1.0000466251350073,
+          "ecmp": 1.4681574239713773
+        },
+        "lp_gap": {
+          "l1": 0.009702133257773013,
+          "peak": 1.0491913807916657
+        },
+        "q_gap": {
+          "l1": 0.009702168096631384,
+          "peak": 1.0491193733576525
+        },
+        "sim": {
+          "events": 382316349,
+          "wall_s": 408.219,
+          "process_s": 408.4320548430551,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "resources": {
+          "children_maxrss_kb": 1290224,
+          "self_maxrss_kb": 597112
+        },
+        "from_checkpoint": false
+      },
+      {
+        "workload": "ring",
+        "seed": 3,
+        "condition": "scale17",
+        "interpretation": "scale",
+        "bits": 17,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 4096,
+        "switches": 232,
+        "hosts": 4096,
+        "key": "4fe38fde432e0774ddd0f14e",
+        "inputs": {
+          "graph_sha256": "614b69ab7833e0cf1f272cf0564e72075f033b7cec7463a0fecc10beae2bc9df",
+          "matrix_sha256": "e2297a4ad5ca099f44b2c80b89bdfeb62180fcfe9b91d53ac66b7030571d0401",
+          "weights_sha256": "1038d3adf7f2324ba91bb8437b223539f4facf8a9d4baf9b97f55b3808a8204f",
+          "table_sha256": "820c49c2ea6dbcf0f4458d8359f5b8515798d1e254d96d93abc9537445c6817d"
+        },
+        "phases": [
+          {
+            "lp_r": 0.7172243799854225,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5380434782608694,
+            "split_r": {
+              "q16": 0.7173070452256398,
+              "scale16": 0.7173070452256398,
+              "scale17": 0.7173080444335938,
+              "scale7": 0.7478365384615384,
+              "scale6": 0.7835297766749381,
+              "slots7": 0.75,
+              "slots6": 0.765625
+            },
+            "peak_nic_bytes": 24993896.484375,
+            "pairs": 3112
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.8687003920743266,
+          "off_support": 0
+        },
+        "completion": {
+          "t_s": 0.00233381568,
+          "t_nic_s": 0.00203128832,
+          "t_over_nic": 1.1489337367922245,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.5380434782608694,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 1.0
+        },
+        "slowest": {
+          "sim": 0.8703722137988207,
+          "sim_mean": 0.9836094819221921,
+          "lp": 1.0,
+          "ecmp": 0.6501766784452297,
+          "fluid": 1.0,
+          "fluid_mean": 1.0
+        },
+        "imbalance": {
+          "sim": 1.0501889438366718,
+          "realized": 1.0501429701499099,
+          "lp": 1.0000466251350073,
+          "ecmp": 1.4681574239713773
+        },
+        "lp_gap": {
+          "l1": 0.009540336181133514,
+          "peak": 1.0500910089852706
+        },
+        "q_gap": {
+          "l1": 0.009540304054025872,
+          "peak": 1.0500174771353155
+        },
+        "sim": {
+          "events": 382287708,
+          "wall_s": 441.54,
+          "process_s": 441.74888404109515,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "resources": {
+          "children_maxrss_kb": 1290224,
+          "self_maxrss_kb": 597112
+        },
+        "from_checkpoint": false
+      },
+      {
+        "workload": "ring",
+        "seed": 3,
+        "condition": "scale7",
+        "interpretation": "scale",
+        "bits": 7,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 4096,
+        "switches": 232,
+        "hosts": 4096,
+        "key": "e7d905dd257cf2177742f598",
+        "inputs": {
+          "graph_sha256": "614b69ab7833e0cf1f272cf0564e72075f033b7cec7463a0fecc10beae2bc9df",
+          "matrix_sha256": "e2297a4ad5ca099f44b2c80b89bdfeb62180fcfe9b91d53ac66b7030571d0401",
+          "weights_sha256": "02c856e872f1b3200bf3697b23a5f6cb69f5005b2d1f721b554ed6271a194fa0",
+          "table_sha256": "292b06ce476de2512f4d3896d8be99ff03e7c912e1325bab55dd43a9a0f94556"
+        },
+        "phases": [
+          {
+            "lp_r": 0.7172243799854225,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5380434782608694,
+            "split_r": {
+              "q16": 0.7173070452256398,
+              "scale16": 0.7173070452256398,
+              "scale17": 0.7173080444335938,
+              "scale7": 0.7478365384615384,
+              "scale6": 0.7835297766749381,
+              "slots7": 0.75,
+              "slots6": 0.765625
+            },
+            "peak_nic_bytes": 24993896.484375,
+            "pairs": 3112
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.8686187886907162,
+          "off_support": 0
+        },
+        "completion": {
+          "t_s": 0.00232568864,
+          "t_nic_s": 0.00203128832,
+          "t_over_nic": 1.1449328079629777,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.5380434782608694,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 1.0
+        },
+        "slowest": {
+          "sim": 0.8734136999525439,
+          "sim_mean": 0.9834198505940066,
+          "lp": 1.0,
+          "ecmp": 0.6501766784452297,
+          "fluid": 1.0,
+          "fluid_mean": 1.0
+        },
+        "imbalance": {
+          "sim": 1.0575130855514123,
+          "realized": 1.0582862383308589,
+          "lp": 1.0000466251350073,
+          "ecmp": 1.4681574239713773
+        },
+        "lp_gap": {
+          "l1": 0.011054678513386835,
+          "peak": 1.0581876627277143
+        },
+        "q_gap": {
+          "l1": 0.009569098502535352,
+          "peak": 1.0149188121809753
+        },
+        "sim": {
+          "events": 382344204,
+          "wall_s": 437.316,
+          "process_s": 437.52637746802066,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "resources": {
+          "children_maxrss_kb": 1290224,
+          "self_maxrss_kb": 597112
+        },
+        "from_checkpoint": false
+      },
+      {
+        "workload": "ring",
+        "seed": 3,
+        "condition": "scale6",
+        "interpretation": "scale",
+        "bits": 6,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 4096,
+        "switches": 232,
+        "hosts": 4096,
+        "key": "6704939b84fd20ddae831e41",
+        "inputs": {
+          "graph_sha256": "614b69ab7833e0cf1f272cf0564e72075f033b7cec7463a0fecc10beae2bc9df",
+          "matrix_sha256": "e2297a4ad5ca099f44b2c80b89bdfeb62180fcfe9b91d53ac66b7030571d0401",
+          "weights_sha256": "a7a997332b6514d5a2b65a2fe0bf507183ad7d744fe2b8c278849b6edaab042e",
+          "table_sha256": "db19e2e8a4cdeea5c2de9860c6bf67ddc37d23af71b092936d10c0931db72b34"
+        },
+        "phases": [
+          {
+            "lp_r": 0.7172243799854225,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5380434782608694,
+            "split_r": {
+              "q16": 0.7173070452256398,
+              "scale16": 0.7173070452256398,
+              "scale17": 0.7173080444335938,
+              "scale7": 0.7478365384615384,
+              "scale6": 0.7835297766749381,
+              "slots7": 0.75,
+              "slots6": 0.765625
+            },
+            "peak_nic_bytes": 24993896.484375,
+            "pairs": 3112
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.8685591615079047,
+          "off_support": 0
+        },
+        "completion": {
+          "t_s": 0.0023357241599999998,
+          "t_nic_s": 0.00203128832,
+          "t_over_nic": 1.1498732784521695,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.5380434782608694,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 1.0
+        },
+        "slowest": {
+          "sim": 0.8696610476469961,
+          "sim_mean": 0.9834290488327158,
+          "lp": 1.0,
+          "ecmp": 0.6501766784452297,
+          "fluid": 1.0,
+          "fluid_mean": 1.0
+        },
+        "imbalance": {
+          "sim": 1.0902823746519406,
+          "realized": 1.092060285662617,
+          "lp": 1.0000466251350073,
+          "ecmp": 1.4681574239713773
+        },
+        "lp_gap": {
+          "l1": 0.014201057395127713,
+          "peak": 1.0919237199878966
+        },
+        "q_gap": {
+          "l1": 0.009622526418893614,
+          "peak": 0.9995674004597593
+        },
+        "sim": {
+          "events": 382303539,
+          "wall_s": 406.495,
+          "process_s": 406.7049366181018,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "resources": {
+          "children_maxrss_kb": 1290224,
+          "self_maxrss_kb": 597112
+        },
+        "from_checkpoint": false
+      },
+      {
+        "workload": "ring",
+        "seed": 3,
+        "condition": "slots6",
+        "interpretation": "slots",
+        "bits": 6,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 4096,
+        "switches": 232,
+        "hosts": 4096,
+        "key": "b212d4c0598006d588784618",
+        "inputs": {
+          "graph_sha256": "614b69ab7833e0cf1f272cf0564e72075f033b7cec7463a0fecc10beae2bc9df",
+          "matrix_sha256": "e2297a4ad5ca099f44b2c80b89bdfeb62180fcfe9b91d53ac66b7030571d0401",
+          "weights_sha256": "ccd30fed63e873f62a3972b0881d07df2cd44a7422d593e0db81501f07e65263",
+          "table_sha256": "4142cf0b66d884a7976dc7d9836e1e1d193ac949acd082d30d5e5f308175761e"
+        },
+        "phases": [
+          {
+            "lp_r": 0.7172243799854225,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.5380434782608694,
+            "split_r": {
+              "q16": 0.7173070452256398,
+              "scale16": 0.7173070452256398,
+              "scale17": 0.7173080444335938,
+              "scale7": 0.7478365384615384,
+              "scale6": 0.7835297766749381,
+              "slots7": 0.75,
+              "slots6": 0.765625
+            },
+            "peak_nic_bytes": 24993896.484375,
+            "pairs": 3112
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.8685199745548677,
+          "off_support": 0
+        },
+        "completion": {
+          "t_s": 0.00231715808,
+          "t_nic_s": 0.00203128832,
+          "t_over_nic": 1.1407332268813517,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.5380434782608694,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0,
+          "fluid_coupled_over_nic": 1.0
+        },
+        "slowest": {
+          "sim": 0.8766291508259981,
+          "sim_mean": 0.9834607536795325,
+          "lp": 1.0,
+          "ecmp": 0.6501766784452297,
+          "fluid": 1.0,
+          "fluid_mean": 1.0
+        },
+        "imbalance": {
+          "sim": 1.0985936189222398,
+          "realized": 1.100630904553673,
+          "lp": 1.0000466251350073,
+          "ecmp": 1.4681574239713773
+        },
+        "lp_gap": {
+          "l1": 0.014804883767333564,
+          "peak": 1.1004701878271426
+        },
+        "q_gap": {
+          "l1": 0.009576537933282116,
+          "peak": 1.0309496723671636
+        },
+        "sim": {
+          "events": 382324344,
+          "wall_s": 403.548,
+          "process_s": 403.76195347111207,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "resources": {
+          "children_maxrss_kb": 1290224,
+          "self_maxrss_kb": 597112
+        },
+        "from_checkpoint": false
+      },
+      {
+        "workload": "all_to_all",
+        "seed": 3,
+        "condition": "q16",
+        "interpretation": "exporter",
+        "bits": 16,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 57344,
+        "switches": 232,
+        "hosts": 4096,
+        "key": "af3c763619a01836495810d0",
+        "inputs": {
+          "graph_sha256": "614b69ab7833e0cf1f272cf0564e72075f033b7cec7463a0fecc10beae2bc9df",
+          "matrix_sha256": "fdb203c4bd1e316152ef5fff2a756e4a000db9db6f6194fbb71b72028cf0a546",
+          "weights_sha256": "627ab909821ed47978b79ce447a1f7de0e667e342059531caa24acee133c17ae",
+          "table_sha256": "084fcb63e8934a4cd16980a1421303ed89cd78463bb4cba9c8e2500885e74f9e"
+        },
+        "phases": [
+          {
+            "lp_r": 0.6804220813781081,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.438664596273292,
+            "split_r": {
+              "q16": 0.680780055892381,
+              "scale16": 0.680780055892381,
+              "scale17": 0.6807730782642162,
+              "scale7": 0.6994285714285714,
+              "scale6": 0.7177590266875981,
+              "slots7": 0.7020089285714286,
+              "slots6": 0.7299107142857142
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 6432
+          },
+          {
+            "lp_r": 0.6804220813781081,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.438664596273292,
+            "split_r": {
+              "q16": 0.680780055892381,
+              "scale16": 0.680780055892381,
+              "scale17": 0.6807730782642162,
+              "scale7": 0.6994285714285714,
+              "scale6": 0.7177590266875981,
+              "slots7": 0.7020089285714286,
+              "slots6": 0.7299107142857142
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 6432
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.7726369376976143,
+          "off_support": 0
+        },
+        "completion": {
+          "t_s": 0.0023081216,
+          "t_nic_s": 0.00227999744,
+          "t_over_nic": 1.0123351717447542,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.438664596273292,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.14101677782891553,
+          "sim_mean": 0.1413828286462843,
+          "lp": 1.0,
+          "ecmp": 0.6950890447922288,
+          "fluid": 0.14285714285714285,
+          "fluid_mean": 0.14285714285714282
+        },
+        "imbalance": {
+          "sim": 1.056031608312627,
+          "realized": 1.0566358385383896,
+          "lp": 1.0003039384210923,
+          "ecmp": 1.3879900411135357
+        },
+        "lp_gap": {
+          "l1": 0.0099081961263015,
+          "peak": 1.0562922907204864
+        },
+        "q_gap": {
+          "l1": 0.009908353912310949,
+          "peak": 1.0559720878589176
+        },
+        "sim": {
+          "events": 403951603,
+          "wall_s": 456,
+          "process_s": 458.8036264779512,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "resources": {
+          "children_maxrss_kb": 1290808,
+          "self_maxrss_kb": 601400
+        },
+        "from_checkpoint": false
+      },
+      {
+        "workload": "all_to_all",
+        "seed": 3,
+        "condition": "scale17",
+        "interpretation": "scale",
+        "bits": 17,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 57344,
+        "switches": 232,
+        "hosts": 4096,
+        "key": "1ddf3444355cf1fc0510f1ea",
+        "inputs": {
+          "graph_sha256": "614b69ab7833e0cf1f272cf0564e72075f033b7cec7463a0fecc10beae2bc9df",
+          "matrix_sha256": "fdb203c4bd1e316152ef5fff2a756e4a000db9db6f6194fbb71b72028cf0a546",
+          "weights_sha256": "dda4ccc4d5f30d3145635463f44288034cd7fce76a9e6f2d19f23d27dd2ff87e",
+          "table_sha256": "74f10025dfffd0c4d1527c4c7f4ff55f799b63940a8a28f85f4043a1274ed4ab"
+        },
+        "phases": [
+          {
+            "lp_r": 0.6804220813781081,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.438664596273292,
+            "split_r": {
+              "q16": 0.680780055892381,
+              "scale16": 0.680780055892381,
+              "scale17": 0.6807730782642162,
+              "scale7": 0.6994285714285714,
+              "scale6": 0.7177590266875981,
+              "slots7": 0.7020089285714286,
+              "slots6": 0.7299107142857142
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 6432
+          },
+          {
+            "lp_r": 0.6804220813781081,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.438664596273292,
+            "split_r": {
+              "q16": 0.680780055892381,
+              "scale16": 0.680780055892381,
+              "scale17": 0.6807730782642162,
+              "scale7": 0.6994285714285714,
+              "scale6": 0.7177590266875981,
+              "slots7": 0.7020089285714286,
+              "slots6": 0.7299107142857142
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 6432
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.772691393899109,
+          "off_support": 0
+        },
+        "completion": {
+          "t_s": 0.0023081216,
+          "t_nic_s": 0.00227999744,
+          "t_over_nic": 1.0123351717447542,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.438664596273292,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.1409750984472263,
+          "sim_mean": 0.14138305896892941,
+          "lp": 1.0,
+          "ecmp": 0.6950890447922288,
+          "fluid": 0.14285714285714285,
+          "fluid_mean": 0.14285714285714282
+        },
+        "imbalance": {
+          "sim": 1.0471159032609967,
+          "realized": 1.0468865148658646,
+          "lp": 1.0003039384210923,
+          "ecmp": 1.3879900411135357
+        },
+        "lp_gap": {
+          "l1": 0.009921696195699556,
+          "peak": 1.0465782872472478
+        },
+        "q_gap": {
+          "l1": 0.009921750819274888,
+          "peak": 1.0462717527949372
+        },
+        "sim": {
+          "events": 403952809,
+          "wall_s": 436.148,
+          "process_s": 438.72072995000053,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "resources": {
+          "children_maxrss_kb": 1291428,
+          "self_maxrss_kb": 601400
+        },
+        "from_checkpoint": false
+      },
+      {
+        "workload": "all_to_all",
+        "seed": 3,
+        "condition": "scale7",
+        "interpretation": "scale",
+        "bits": 7,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 57344,
+        "switches": 232,
+        "hosts": 4096,
+        "key": "dbf532b18ba01e583d90aa7b",
+        "inputs": {
+          "graph_sha256": "614b69ab7833e0cf1f272cf0564e72075f033b7cec7463a0fecc10beae2bc9df",
+          "matrix_sha256": "fdb203c4bd1e316152ef5fff2a756e4a000db9db6f6194fbb71b72028cf0a546",
+          "weights_sha256": "29fe23bfbfb59068e0cd0a2282b4be71ccd032db3bf19e0ea88e01c91ae39060",
+          "table_sha256": "c2d49c1f355a7fc2fe208d6e0dd056620ef5f9b5b06ca4f36e844b859e97bcac"
+        },
+        "phases": [
+          {
+            "lp_r": 0.6804220813781081,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.438664596273292,
+            "split_r": {
+              "q16": 0.680780055892381,
+              "scale16": 0.680780055892381,
+              "scale17": 0.6807730782642162,
+              "scale7": 0.6994285714285714,
+              "scale6": 0.7177590266875981,
+              "slots7": 0.7020089285714286,
+              "slots6": 0.7299107142857142
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 6432
+          },
+          {
+            "lp_r": 0.6804220813781081,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.438664596273292,
+            "split_r": {
+              "q16": 0.680780055892381,
+              "scale16": 0.680780055892381,
+              "scale17": 0.6807730782642162,
+              "scale7": 0.6994285714285714,
+              "scale6": 0.7177590266875981,
+              "slots7": 0.7020089285714286,
+              "slots6": 0.7299107142857142
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 6432
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.7721005511304433,
+          "off_support": 0
+        },
+        "completion": {
+          "t_s": 0.002308096,
+          "t_nic_s": 0.00227999744,
+          "t_over_nic": 1.0123239436619718,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.438664596273292,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.14101056537443188,
+          "sim_mean": 0.14138311955147148,
+          "lp": 1.0,
+          "ecmp": 0.6950890447922288,
+          "fluid": 0.14285714285714285,
+          "fluid_mean": 0.14285714285714282
+        },
+        "imbalance": {
+          "sim": 1.063484182831796,
+          "realized": 1.0637174768842312,
+          "lp": 1.0003039384210923,
+          "ecmp": 1.3879900411135357
+        },
+        "lp_gap": {
+          "l1": 0.011605087237233726,
+          "peak": 1.063049858354045
+        },
+        "q_gap": {
+          "l1": 0.009849517884109003,
+          "peak": 1.0343926302915534
+        },
+        "sim": {
+          "events": 403892287,
+          "wall_s": 452.797,
+          "process_s": 455.4142327129375,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "resources": {
+          "children_maxrss_kb": 1291428,
+          "self_maxrss_kb": 601400
+        },
+        "from_checkpoint": false
+      },
+      {
+        "workload": "all_to_all",
+        "seed": 3,
+        "condition": "scale6",
+        "interpretation": "scale",
+        "bits": 6,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 57344,
+        "switches": 232,
+        "hosts": 4096,
+        "key": "e8f4c6008dd1c1b3e5ed1a36",
+        "inputs": {
+          "graph_sha256": "614b69ab7833e0cf1f272cf0564e72075f033b7cec7463a0fecc10beae2bc9df",
+          "matrix_sha256": "fdb203c4bd1e316152ef5fff2a756e4a000db9db6f6194fbb71b72028cf0a546",
+          "weights_sha256": "c7c581e0e28043d0861e403ca34d67a904d41fd44493a753b5c6186483d3899e",
+          "table_sha256": "bd48bde6ea64a6f0ca7d44eb9cd79eb086b99212f8eb5fe9d7ecb8629241a3df"
+        },
+        "phases": [
+          {
+            "lp_r": 0.6804220813781081,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.438664596273292,
+            "split_r": {
+              "q16": 0.680780055892381,
+              "scale16": 0.680780055892381,
+              "scale17": 0.6807730782642162,
+              "scale7": 0.6994285714285714,
+              "scale6": 0.7177590266875981,
+              "slots7": 0.7020089285714286,
+              "slots6": 0.7299107142857142
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 6432
+          },
+          {
+            "lp_r": 0.6804220813781081,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.438664596273292,
+            "split_r": {
+              "q16": 0.680780055892381,
+              "scale16": 0.680780055892381,
+              "scale17": 0.6807730782642162,
+              "scale7": 0.6994285714285714,
+              "scale6": 0.7177590266875981,
+              "slots7": 0.7020089285714286,
+              "slots6": 0.7299107142857142
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 6432
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.7711465851470432,
+          "off_support": 0
+        },
+        "completion": {
+          "t_s": 0.0023084099199999998,
+          "t_nic_s": 0.00227999744,
+          "t_over_nic": 1.012461628027091,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.438664596273292,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.1409724040026315,
+          "sim_mean": 0.1413832690561176,
+          "lp": 1.0,
+          "ecmp": 0.6950890447922288,
+          "fluid": 0.14285714285714285,
+          "fluid_mean": 0.14285714285714282
+        },
+        "imbalance": {
+          "sim": 1.0809869294926546,
+          "realized": 1.0807812040111793,
+          "lp": 1.0003039384210923,
+          "ecmp": 1.3879900411135357
+        },
+        "lp_gap": {
+          "l1": 0.015573726248911754,
+          "peak": 1.0795214294608415
+        },
+        "q_gap": {
+          "l1": 0.009941661923073514,
+          "peak": 1.023594061842141
+        },
+        "sim": {
+          "events": 403789687,
+          "wall_s": 444.662,
+          "process_s": 447.19411424594,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "resources": {
+          "children_maxrss_kb": 1291428,
+          "self_maxrss_kb": 601400
+        },
+        "from_checkpoint": false
+      },
+      {
+        "workload": "all_to_all",
+        "seed": 3,
+        "condition": "slots6",
+        "interpretation": "slots",
+        "bits": 6,
+        "lb": "oblivious",
+        "paths": 32768,
+        "connections": 57344,
+        "switches": 232,
+        "hosts": 4096,
+        "key": "6d830e8f64448900c9cf7de1",
+        "inputs": {
+          "graph_sha256": "614b69ab7833e0cf1f272cf0564e72075f033b7cec7463a0fecc10beae2bc9df",
+          "matrix_sha256": "fdb203c4bd1e316152ef5fff2a756e4a000db9db6f6194fbb71b72028cf0a546",
+          "weights_sha256": "10c620d0480dc26a1a1a733b156395c3e155cf52cdc7a966393cc89378b0f7b9",
+          "table_sha256": "33251980bb9b888a7fc530e3ac409a049983674bfd29f317e1a2fb2ee48cae4a"
+        },
+        "phases": [
+          {
+            "lp_r": 0.6804220813781081,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.438664596273292,
+            "split_r": {
+              "q16": 0.680780055892381,
+              "scale16": 0.680780055892381,
+              "scale17": 0.6807730782642162,
+              "scale7": 0.6994285714285714,
+              "scale6": 0.7177590266875981,
+              "slots7": 0.7020089285714286,
+              "slots6": 0.7299107142857142
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 6432
+          },
+          {
+            "lp_r": 0.6804220813781081,
+            "lp_status": "Optimal",
+            "ecmp_r": 1.438664596273292,
+            "split_r": {
+              "q16": 0.680780055892381,
+              "scale16": 0.680780055892381,
+              "scale17": 0.6807730782642162,
+              "scale7": 0.6994285714285714,
+              "scale6": 0.7177590266875981,
+              "slots7": 0.7020089285714286,
+              "slots6": 0.7299107142857142
+            },
+            "peak_nic_bytes": 14000000.0,
+            "pairs": 6432
+          }
+        ],
+        "forwarding": {
+          "illegal": 0,
+          "multipath": 0,
+          "untraced": 0,
+          "fabric_hops": 1.7718579192790673,
+          "off_support": 0
+        },
+        "completion": {
+          "t_s": 0.00230779232,
+          "t_nic_s": 0.00227999744,
+          "t_over_nic": 1.0121907505299654,
+          "lp_over_nic": 1.0,
+          "ecmp_over_nic": 1.438664596273292,
+          "split_over_nic": 1.0,
+          "paths_over_nic": 1.0,
+          "fluid_over_nic": 1.0,
+          "unfinished": 0
+        },
+        "slowest": {
+          "sim": 0.14097884741105163,
+          "sim_mean": 0.14138275029558559,
+          "lp": 1.0,
+          "ecmp": 0.6950890447922288,
+          "fluid": 0.14285714285714285,
+          "fluid_mean": 0.14285714285714282
+        },
+        "imbalance": {
+          "sim": 1.085568622614921,
+          "realized": 1.0864760419513735,
+          "lp": 1.0003039384210923,
+          "ecmp": 1.3879900411135357
+        },
+        "lp_gap": {
+          "l1": 0.015435693212766475,
+          "peak": 1.0856454751287539
+        },
+        "q_gap": {
+          "l1": 0.009865820975909911,
+          "peak": 1.012263181535698
+        },
+        "sim": {
+          "events": 403866367,
+          "wall_s": 436.999,
+          "process_s": 439.5427386870142,
+          "rtt_ps": 11664000,
+          "bdp_pkt": 36,
+          "queue_bytes": 147456,
+          "simulated_s": 0.09999999999999999,
+          "window_s": 0.09999999999999999
+        },
+        "resources": {
+          "children_maxrss_kb": 1291428,
+          "self_maxrss_kb": 601400
+        },
+        "from_checkpoint": false
+      }
+    ],
+    "resources": {
+      "self_maxrss_kb": 601400,
+      "children_maxrss_kb": 1291428,
+      "cgroup_memory_peak_bytes": 1538215936,
+      "elapsed_s": 13487.935360728065
+    }
+  }
+}
