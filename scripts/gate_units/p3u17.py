@@ -12,6 +12,19 @@ stage-1 LPs once each, Optimal and equal to U11's, and the runs pair with the st
 (CONTROLS): same NIC bound, connections and Clos transport values, a U11 record that passes the P3-U11
 checks, and control reruns equal to the U11 Clos records in every field but key, timing and checkpoint.
 
+Both the U17 record and the U11 record it pairs with must also hold together on their own:
+  structure   every field the checks and rules read is present, of its type, and finite
+  timing      per run 0 < t_nic < T <= simulated time and T/t_nic = T / t_nic; every LP time finite,
+              non-negative and within the one-hour budget
+  provenance  a clean run of a commit in this repository whose experiments/<experiment>.yaml is the
+              record's config; the run name is the start time and that commit; results/<experiment>/<run>/
+              holds the same config.yaml and the run.log
+  log         run.log names the experiment, its seeds and that commit (not dirty), has one line per stage-1
+              LP and per run that matches the record at the logged precision, and the record's elapsed time
+  digest      the U11 record is byte for byte the pinned one (CONTROL_DIGESTS, canonical JSON)
+A scale whose records fail any check, or whose input is missing, zero, NaN or of the wrong type, gets
+INVALID on both rules and no ratio is computed.
+
 Then per scale, seed s pairs A(s) = T(Clos REPS)/T(Clos even) and B_m(s) = T(RNG m)/T(Clos REPS) for the
 RNG modes m of U11. Rule 1 is U11's rule on B: a mean of at most 1.15 is WITHIN, a mode MEETS when both
 workloads are; the word is compared with U11's. Rule 2 classes A per workload: FASTER (mean <= 0.95,
@@ -20,19 +33,30 @@ else MIXED. `judge` applies them as written; its rule rows pass once the rule co
 """
 
 import fnmatch
+import hashlib
 import importlib.util
 import json
+import math
+import re
+import subprocess
+from datetime import UTC, datetime
 from functools import cache
 from pathlib import Path
 
 import numpy as np
+import yaml
 
 UNIT = "P3-U17"
 REPO = Path(__file__).resolve().parents[2]
+RESULTS = REPO / "results"
 EXPERIMENTS = {20480: "p3u17-clos-reps-20480", 81920: "p3u17-clos-reps-81920"}
 # The stored U11 runs U17 pairs with, by directory: a later U11 rerun does not move the pairing.
 CONTROLS = {20480: REPO / "results/p3u11-packets-20480/20261215T071917Z-ce21b6b/result.json",
             81920: REPO / "results/p3u11-packets-81920/20261215T095631Z-62a2b3a/result.json"}
+# sha256 of each control's canonical JSON (control_digest): any change to the U11 record, on disk or in
+# memory, invalidates the scale.
+CONTROL_DIGESTS = {20480: "e983ed419f40eae0771f55f6811f7c149340492df5c9ce7f1ffc191b057bbde0",
+                   81920: "fce48fa64c8eecc9f31f43dae9208364a40906bfaca353e301e4d9c5de705f3e"}
 THRESHOLD = 1.15
 BAND = 0.05
 WORKLOADS = ("ring", "all_to_all")
@@ -49,6 +73,8 @@ RUN_KEYS = {"experiment", "workers", "lp_workers", "checkpoint"}
 VOLATILE = ("key", "from_checkpoint", "sim.wall_s", "sim.process_s", "phases.*.lp_s")
 TRANSPORT = ("rtt_ps", "bdp_pkt", "queue_bytes")
 LP_BUDGET_S = 3600.0
+RATIO_TOLERANCE = 1e-12  # T/t_nic is stored as T / t_nic; allow rounding only
+MALFORMED = (KeyError, TypeError, ValueError, ZeroDivisionError, AttributeError, IndexError, OverflowError)
 
 
 @cache
@@ -135,9 +161,272 @@ def _static_view(st: dict) -> dict:
             "phases": [{k: v for k, v in p.items() if k != "lp_s"} for p in st["phases"]]}
 
 
-def validity(record: dict, gpus: int, control: dict) -> dict:
-    """The plan's checks of one scale: settings, planned runs, integrity, the stage-1 LPs against U11's,
-    the pairing with the U11 records and the control reruns."""
+# --- the records on their own: structure, timing, provenance, log, digest --------------------------------
+
+
+def control_digest(control: dict) -> str:
+    """sha256 of a record's canonical JSON (sorted keys, no whitespace)."""
+    text = json.dumps(control, sort_keys=True, separators=(",", ":"), allow_nan=True)
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def _number(x) -> bool:
+    return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+
+
+def _integer(x) -> bool:
+    return isinstance(x, int) and not isinstance(x, bool)
+
+
+# Fields the checks and rules read, by section: (path, kind). kind: str, int, num (finite), bool, dict, list.
+TOP = (("experiment", str), ("run", str), ("started_utc", str), ("elapsed_s", "num"), ("git", dict),
+       ("git.commit", str), ("git.dirty", bool), ("config", dict), ("config.kind", str), ("config.seeds", list),
+       ("result", dict), ("result.records", list), ("result.statics", list))
+RUN = (("fabric", str), ("workload", str), ("mode", str), ("variant", str), ("seed", int), ("connections", int),
+       ("from_checkpoint", bool), ("completion.t_s", "num"), ("completion.t_nic_s", "num"),
+       ("completion.t_over_nic", "num"), ("completion.lp_over_nic", "num"), ("completion.ecmp_over_nic", "num"),
+       ("completion.split_over_nic", "num"), ("completion.fluid_over_nic", "num"), ("completion.unfinished", int),
+       ("forwarding.untraced", int), ("forwarding.illegal", int), ("forwarding.multipath", int),
+       ("lp_gap.l1", "num"), ("slowest.sim", "num"), ("imbalance.sim", "num"), ("sim.events", int), ("sim.wall_s", "num"),
+       ("sim.simulated_s", "num"), ("sim.rtt_ps", int), ("sim.bdp_pkt", int), ("sim.queue_bytes", int),
+       ("phases", list))
+STATIC = (("fabric", str), ("workload", str), ("seed", int), ("static_key", str), ("phases", list))
+PHASE = (("lp_status", str), ("lp_s", "num"), ("lp_r", "num"), ("ecmp_r", "num"), ("pairs", int))
+
+
+def _get(record, path: str):
+    value = record
+    for key in path.split("."):
+        if not isinstance(value, dict) or key not in value:
+            raise KeyError(path)
+        value = value[key]
+    return value
+
+
+def _fields(record, spec, where: str) -> list[str]:
+    out = []
+    for path, kind in spec:
+        try:
+            value = _get(record, path)
+        except KeyError:
+            out.append(f"{where}: {path} missing")
+            continue
+        ok = {"num": _number, int: _integer, bool: lambda x: isinstance(x, bool)}.get(
+            kind, lambda x: isinstance(x, kind))(value)
+        if not ok:
+            out.append(f"{where}: {path} is {value!r}")
+    return out
+
+
+def structure(record, label: str) -> list[str]:
+    """Every field the checks and rules read: present, of its type, numbers finite."""
+    if not isinstance(record, dict):
+        return [f"{label}: not a record"]
+    out = _fields(record, TOP, label)
+    if out:
+        return out
+    for i, r in enumerate(record["result"]["records"]):
+        where = f"{label} run {i}"
+        if not isinstance(r, dict):
+            out.append(f"{where}: not a record")
+            continue
+        out += _fields(r, RUN, where)
+        if isinstance(r.get("phases"), list):
+            out += [p for j, ph in enumerate(r["phases"]) for p in
+                    (_fields(ph, PHASE, f"{where} phase {j}") if isinstance(ph, dict) else [f"{where} phase {j}: bad"])]
+            if not r["phases"]:
+                out.append(f"{where}: no phases")
+    for i, st in enumerate(record["result"]["statics"]):
+        where = f"{label} stage-1 LP {i}"
+        if not isinstance(st, dict):
+            out.append(f"{where}: not a record")
+            continue
+        out += _fields(st, STATIC, where)
+        if isinstance(st.get("phases"), list):
+            out += [p for j, ph in enumerate(st["phases"]) for p in
+                    (_fields(ph, PHASE, f"{where} phase {j}") if isinstance(ph, dict) else [f"{where} phase {j}: bad"])]
+            if not st["phases"]:
+                out.append(f"{where}: no phases")
+    return out
+
+
+def timing(record: dict, label: str) -> list[str]:
+    """0 < t_nic < T <= simulated time, T/t_nic = T / t_nic, and finite LP times within budget."""
+    out = []
+    if not record["elapsed_s"] > 0:
+        out.append(f"{label}: elapsed {record['elapsed_s']!r}")
+    for r in record["result"]["records"]:
+        c, key = r["completion"], (r["fabric"], r["workload"], r["mode"], r["seed"])
+        t, nic, ratio = c["t_s"], c["t_nic_s"], c["t_over_nic"]
+        if not 0 < nic < t <= r["sim"]["simulated_s"]:
+            out.append(f"{label} {key}: t_nic {nic!r}, T {t!r}, simulated {r['sim']['simulated_s']!r}")
+        elif not math.isclose(ratio, t / nic, rel_tol=RATIO_TOLERANCE, abs_tol=0):
+            out.append(f"{label} {key}: T/t_nic {ratio!r} but T / t_nic = {t / nic!r}")
+    phases = [p for st in record["result"]["statics"] for p in st["phases"]]
+    phases += [p for r in record["result"]["records"] for p in r["phases"]]
+    bad = [p["lp_s"] for p in phases if not 0 <= p["lp_s"] <= LP_BUDGET_S]
+    if bad:
+        out.append(f"{label}: {len(bad)} LP times outside [0, {LP_BUDGET_S:.0f}] s, e.g. {bad[0]!r}")
+    return out
+
+
+@cache
+def _commit_exists(sha: str) -> bool:
+    done = subprocess.run(["git", "-C", str(REPO), "cat-file", "-e", f"{sha}^{{commit}}"], capture_output=True)
+    return done.returncode == 0
+
+
+@cache
+def _committed_config(sha: str, experiment: str):
+    done = subprocess.run(["git", "-C", str(REPO), "show", f"{sha}:experiments/{experiment}.yaml"],
+                          capture_output=True, text=True)
+    return yaml.safe_load(done.stdout) if done.returncode == 0 else None
+
+
+def _same(a, b) -> bool:
+    return json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True)
+
+
+def run_dir(record: dict, results: Path = RESULTS) -> Path:
+    return Path(results) / record["experiment"] / record["run"]
+
+
+def provenance(record: dict, label: str, results: Path = RESULTS) -> list[str]:
+    """A clean run of a real commit whose committed config is the record's, under its own run name."""
+    out = []
+    git, experiment, run = record["git"], record["experiment"], record["run"]
+    sha = git["commit"]
+    if git["dirty"] is not False:
+        out.append(f"{label}: dirty code tree")
+    if not re.fullmatch(r"[0-9a-f]{40}", sha) or not _commit_exists(sha):
+        return out + [f"{label}: commit {sha!r} is not a commit of this repository"]
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", experiment):
+        return out + [f"{label}: experiment name {experiment!r}"]
+    committed = _committed_config(sha, experiment)
+    if committed is None or not _same(committed, record["config"]):
+        out.append(f"{label}: config differs from experiments/{experiment}.yaml at {sha[:7]}")
+    try:
+        started = datetime.fromisoformat(record["started_utc"]).astimezone(UTC)
+        name = f"{started:%Y%m%dT%H%M%SZ}-{sha[:7]}"
+    except ValueError:
+        name = None
+    if run != name:
+        return out + [f"{label}: run name {run!r}, expected {name!r} from start time and commit"]
+    folder = run_dir(record, results)
+    try:
+        if not _same(yaml.safe_load((folder / "config.yaml").read_text()), record["config"]):
+            out.append(f"{label}: {folder.name}/config.yaml differs from the record's config")
+    except (OSError, yaml.YAMLError):
+        out.append(f"{label}: no readable config.yaml in results/{experiment}/{run}")
+    return out
+
+
+_MESSAGE = re.compile(r"^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d,\d{3} INFO (.*)$")
+_STATIC = re.compile(r"^static (\S+) (\S+) x1 seed (\d+): LP r ([0-9.]+) \((\w+)\), ECMP r ([0-9.]+), "
+                     r"split r .*, (\d+) pairs( \(checkpoint\))?$")
+_JOB = re.compile(r"^\[\d+/(\d+) \d+ s\] (\S+) (\S+) (\S+) (\S+) seed (\d+)( \(checkpoint\))?: T/t_nic ([0-9.]+) "
+                  r"\(lp ([0-9.]+) ecmp ([0-9.]+) split ([0-9.]+) fluid ([0-9.]+)\), LP link gap ([0-9.]+), "
+                  r"slowest ([0-9.]+), illegal (\d+) multipath (\d+), (\d+) conns, ([0-9.]+) M events in (\d+) s$")
+_DONE = re.compile(r"^done in ([0-9.]+) s$")
+
+
+def _job_fields(r: dict) -> list[str]:
+    c = r["completion"]
+    return [r["variant"], r["fabric"], r["workload"], r["mode"], str(r["seed"]),
+            " (checkpoint)" if r["from_checkpoint"] else "", f"{c['t_over_nic']:.3f}", f"{c['lp_over_nic']:.2f}",
+            f"{c['ecmp_over_nic']:.2f}", f"{c['split_over_nic']:.2f}", f"{c['fluid_over_nic']:.2f}",
+            f"{r['lp_gap']['l1']:.3f}", f"{r['slowest']['sim']:.3f}", str(r["forwarding"]["illegal"]),
+            str(r["forwarding"]["multipath"]), str(r["connections"]), f"{r['sim']['events'] / 1e6:.1f}",
+            f"{r['sim']['wall_s']:.0f}"]
+
+
+def _static_fields(st: dict) -> list[str]:
+    p = st["phases"][0]
+    return [f"{p['lp_r']:.4f}", p["lp_status"], f"{p['ecmp_r']:.4f}", str(p["pairs"]),
+            " (checkpoint)" if st.get("from_checkpoint") else ""]
+
+
+def log_check(record: dict, label: str, results: Path = RESULTS) -> list[str]:
+    """run.log against the record: header, commit, one line per stage-1 LP and per run, elapsed time."""
+    path = run_dir(record, results) / "run.log"
+    try:
+        lines = path.read_text().splitlines()
+    except OSError:
+        return [f"{label}: no run.log in results/{record['experiment']}/{record['run']}"]
+    messages = [m[1] for m in map(_MESSAGE.match, lines) if m]
+    config, out = record["config"], []
+    header = [f"experiment {record['experiment']} kind {config['kind']} seeds {config['seeds']}",
+              f"git commit {record['git']['commit']}"]
+    if messages[:2] != header:
+        out.append(f"{label}: run.log header {messages[:2]!r}")
+    statics, jobs, done = {}, {}, []
+    for msg in messages:
+        if m := _STATIC.match(msg):
+            statics.setdefault((m[1], m[2], int(m[3])), []).append([m[4], m[5], m[6], m[7], m[8] or ""])
+        elif m := _JOB.match(msg):
+            jobs.setdefault((m[3], m[4], m[5], int(m[6])), []).append((int(m[1]), [m[i] or "" for i in range(2, 20)]))
+        elif m := _DONE.match(msg):
+            done.append(m[1])
+    want = {(st["fabric"], st["workload"], st["seed"]): _static_fields(st) for st in record["result"]["statics"]}
+    if set(statics) != set(want) or any(len(v) != 1 or v[0] != want[k] for k, v in statics.items()):
+        out.append(f"{label}: run.log stage-1 lines differ from the record "
+                   f"({sorted(k for k in set(statics) | set(want) if statics.get(k, [None])[0] != want.get(k))[:3]})")
+    runs = record["result"]["records"]
+    want = {(r["fabric"], r["workload"], r["mode"], r["seed"]): _job_fields(r) for r in runs}
+    if set(jobs) != set(want) or any(len(v) != 1 or v[0] != (len(runs), want[k]) for k, v in jobs.items()):
+        bad = sorted(k for k in set(jobs) | set(want) if jobs.get(k, [(0, None)])[0] != (len(runs), want.get(k)))
+        out.append(f"{label}: run.log run lines differ from the record ({bad[:3]})")
+    if done != [f"{record['elapsed_s']:.1f}"]:
+        out.append(f"{label}: run.log end {done!r}, record elapsed {record['elapsed_s']!r}")
+    return out
+
+
+def integrity(record: dict, gpus: int, control: dict, results: Path = RESULTS) -> list[str]:
+    """Problems with either record on its own; empty when both hold together."""
+    out = []
+    if control_digest(control) != CONTROL_DIGESTS[gpus]:
+        out.append(f"U11 record is not the pinned {CONTROLS[gpus].relative_to(REPO)} (digest differs)")
+    for rec, label in ((record, "U17"), (control, "U11")):
+        out += timing(rec, label) + provenance(rec, label, results) + log_check(rec, label, results)
+    return out
+
+
+# --- validity and the rules ---------------------------------------------------------------------------------
+
+
+def _empty(gpus: int) -> dict:
+    """The validity record of a scale whose input could not be read: every check failed."""
+    return {
+        "config_diff": [], "foreign": [], "expected": len(expected_jobs(gpus)), "runs": 0, "duplicates": 0,
+        "missing": [], "unexpected": [], "unfinished": 0, "untraced": 0, "illegal": 0, "multipath": 0,
+        "clean": False, "commit": "", "statics": 0, "expected_statics": 6, "static_duplicates": 0,
+        "static_missing": [], "static_unexpected": [], "mixed_digests": [], "unmatched": [], "lps": 0,
+        "optimal": 0, "nonoptimal": [], "lp_max_s": float("nan"), "lp_over_budget": 0, "static_differs": [], "control_ok": False,
+        "control_nonoptimal": [], "unpaired": [], "nic_differs": [], "transport_differs": [], "below_nic": [],
+        "controls": 0, "expected_controls": len(CONTROL_RUNS[gpus]), "control_differs": {}, "malformed": [],
+        "integrity": [], "run_ok": False, "static_ok": False, "pair_ok": False, "reproduced": False,
+        "integrity_ok": False, "ok": False,
+    }
+
+
+def validity(record: dict, gpus: int, control: dict, results: Path = RESULTS) -> dict:
+    """The plan's checks of one scale: both records well formed and holding together, settings, planned runs,
+    integrity, the stage-1 LPs against U11's, the pairing with the U11 records and the control reruns."""
+    out = _empty(gpus)
+    out["malformed"] = structure(record, "U17") + structure(control, "U11")
+    if out["malformed"]:
+        return out
+    try:
+        out |= _checks(record, gpus, control)
+        out["integrity"] = integrity(record, gpus, control, results)
+    except MALFORMED as e:
+        return _empty(gpus) | {"malformed": [f"{type(e).__name__}: {e}"]}
+    out["integrity_ok"] = not out["integrity"]
+    out["ok"] = out["run_ok"] and out["static_ok"] and out["pair_ok"] and out["reproduced"] and out["integrity_ok"]
+    return out
+
+
+def _checks(record: dict, gpus: int, control: dict) -> dict:
     result = record["result"]
     runs, statics = result["records"], result["statics"]
     keys = [(r["fabric"], r["workload"], r["mode"], r["seed"]) for r in runs]
@@ -154,6 +443,7 @@ def validity(record: dict, gpus: int, control: dict) -> dict:
         lps.setdefault((r["fabric"], r["workload"], r["seed"]), set()).update(p["lp_status"] for p in r["phases"])
     nonoptimal = sorted({w for (_, w, _), status in lps.items() if status != {"Optimal"}})
     lp_s = [p["lp_s"] for st in statics for p in st["phases"]]
+    lp_bad = [t for t in lp_s + [p["lp_s"] for r in runs for p in r["phases"]] if not 0 <= t <= LP_BUDGET_S]
 
     # The U11 controls: their own checks, their Clos LPs, and the pairing fields.
     control_check = u11().validity(control, gpus)
@@ -188,15 +478,14 @@ def validity(record: dict, gpus: int, control: dict) -> dict:
         "untraced": sum(r["forwarding"]["untraced"] for r in runs),
         "illegal": sum(r["forwarding"]["illegal"] for r in runs),
         "multipath": sum(r["forwarding"]["multipath"] for r in runs),
-        "clean": not record["git"]["dirty"], "commit": record["git"]["commit"],
+        "clean": record["git"]["dirty"] is False, "commit": record["git"]["commit"],
         "statics": len(static_keys), "expected_statics": len(expected_statics),
         "static_duplicates": len(static_keys) - len(set(static_keys)),
         "static_missing": sorted(expected_statics - set(static_keys)),
         "static_unexpected": sorted(set(static_keys) - expected_statics),
         "mixed_digests": sorted(k for k, v in digests.items() if len(v) != 1),
         "unmatched": unmatched, "lps": len(lps), "optimal": sum(v == {"Optimal"} for v in lps.values()),
-        "nonoptimal": nonoptimal, "lp_max_s": max(lp_s, default=float("nan")),
-        "lp_over_budget": sum(t > LP_BUDGET_S for t in lp_s),
+        "nonoptimal": nonoptimal, "lp_max_s": max(lp_s, default=float("nan")), "lp_over_budget": len(lp_bad),
         "static_differs": static_differs, "control_ok": control_check["ok"],
         "control_nonoptimal": control_check["nonoptimal"], "unpaired": unpaired, "nic_differs": nic,
         "transport_differs": transport, "below_nic": below_nic,
@@ -213,7 +502,6 @@ def validity(record: dict, gpus: int, control: dict) -> dict:
     out["pair_ok"] = (out["control_ok"] and not out["unpaired"] and not out["nic_differs"]
                       and not out["transport_differs"])
     out["reproduced"] = out["controls"] == out["expected_controls"] and not out["control_differs"]
-    out["ok"] = out["run_ok"] and out["static_ok"] and out["pair_ok"] and out["reproduced"]
     return out
 
 
@@ -233,9 +521,22 @@ def _stat(values: list[float]) -> dict:
     return {"mean": float(np.mean(values)), "min": min(values), "max": max(values)} if values else {}
 
 
-def judge(record: dict, gpus: int, control: dict) -> dict:
+def _invalid(v: dict) -> dict:
+    """Both rules INVALID on a scale that failed its checks; no ratio is computed from its records."""
+    out = {"validity": v, "u11": {}, "effect": {}, "cells": {}, "modes": {m: "INVALID" for m in RNG_MODES},
+           "changes": {}}
+    for w in WORKLOADS:
+        out["effect"][w] = {"seeds": [], "a": {}, "recovered": {}, "t_over_nic": {}, "class": "INVALID"}
+        for m in RNG_MODES:
+            out["cells"][m, w] = {"pairs": [], "cell": "INVALID", "u11": None}
+    return out
+
+
+def judge(record: dict, gpus: int, control: dict, results: Path = RESULTS) -> dict:
     """Both rules on one scale, with U11's verdicts on the same controls beside them."""
-    v = validity(record, gpus, control)
+    v = validity(record, gpus, control, results)
+    if not v["ok"]:
+        return _invalid(v)
     before = u11().judge(control, gpus)
     stored, mine = _by_job(control["result"]["records"]), _by_job(record["result"]["records"])
     undecided = set(v["nonoptimal"]) | set(v["control_nonoptimal"])
@@ -243,27 +544,19 @@ def judge(record: dict, gpus: int, control: dict) -> dict:
     for w in WORKLOADS:
         rows = []
         for s in SEEDS:
-            reps, clos = mine.get((CLOS, w, "reps", s)), stored.get((CLOS, w, "oblivious", s))
-            if reps and clos:
-                t, even, nic = reps["completion"]["t_s"], clos["completion"]["t_s"], clos["completion"]["t_nic_s"]
-                rows.append({"seed": s, "a": t / even, "recovered": (even - t) / (even - nic),
-                             "t_over_nic": reps["completion"]["t_over_nic"], "even_over_nic": even / nic})
+            reps, clos = mine[CLOS, w, "reps", s], stored[CLOS, w, "oblivious", s]
+            t, even, nic = reps["completion"]["t_s"], clos["completion"]["t_s"], clos["completion"]["t_nic_s"]
+            rows.append({"seed": s, "a": t / even, "recovered": (even - t) / (even - nic),
+                         "t_over_nic": reps["completion"]["t_over_nic"], "even_over_nic": even / nic})
         a = [r["a"] for r in rows]
-        effect = {"seeds": rows, "a": _stat(a), "recovered": _stat([r["recovered"] for r in rows]),
-                  "t_over_nic": _stat([r["t_over_nic"] for r in rows])}
-        if not v["ok"] or len(rows) != len(SEEDS):
-            effect["class"] = "INVALID"
-        else:
-            effect["class"] = reps_effect(a)
-        out["effect"][w] = effect
+        out["effect"][w] = {"seeds": rows, "a": _stat(a), "recovered": _stat([r["recovered"] for r in rows]),
+                            "t_over_nic": _stat([r["t_over_nic"] for r in rows]), "class": reps_effect(a)}
     for m in RNG_MODES:
         for w in WORKLOADS:
             pairs = [(s, stored["rng", w, m, s]["completion"]["t_s"] / mine[CLOS, w, "reps", s]["completion"]["t_s"])
-                     for s in SEEDS if ("rng", w, m, s) in stored and (CLOS, w, "reps", s) in mine]
+                     for s in SEEDS]
             cell = {"pairs": pairs, **_stat([x for _, x in pairs])}
-            if not v["ok"] or len(pairs) != len(SEEDS):
-                cell["cell"] = "INVALID"
-            elif w in undecided:
+            if w in undecided:
                 cell["cell"] = "UNDECIDED"
             else:
                 cell["cell"] = "WITHIN" if cell["mean"] <= THRESHOLD else "SLOWER"
@@ -271,17 +564,9 @@ def judge(record: dict, gpus: int, control: dict) -> dict:
             cell["u11"] = before["cells"][m, w]["cell"]
             out["cells"][m, w] = cell
         words = [out["cells"][m, w]["cell"] for w in WORKLOADS]
-        if "INVALID" in words:
-            word = "INVALID"
-        elif "SLOWER" in words:
-            word = "FAILS"
-        elif "UNDECIDED" in words:
-            word = "UNDECIDED"
-        else:
-            word = "MEETS"
+        word = "FAILS" if "SLOWER" in words else "UNDECIDED" if "UNDECIDED" in words else "MEETS"
         out["modes"][m] = word
-        if word != "INVALID":
-            out["changes"][m] = "UNCHANGED" if word == before["modes"][m] else "CHANGED"
+        out["changes"][m] = "UNCHANGED" if word == before["modes"][m] else "CHANGED"
     return out
 
 
@@ -291,8 +576,10 @@ def spread(values) -> str:
 
 def check(gate, newest_result, notes) -> None:
     for gpus, name in EXPERIMENTS.items():
-        if not CONTROLS[gpus].exists():
-            gate(UNIT, f"{gpus} GPUs: U11 control run", False, f"{CONTROLS[gpus].relative_to(REPO)} missing",
+        try:
+            control = json.loads(CONTROLS[gpus].read_text())
+        except (OSError, ValueError) as e:
+            gate(UNIT, f"{gpus} GPUs: U11 control run", False, f"{CONTROLS[gpus].relative_to(REPO)}: {e}",
                  "the stored p3u11 result.json")
             continue
         record = newest_result(name)
@@ -300,22 +587,26 @@ def check(gate, newest_result, notes) -> None:
             gate(UNIT, f"{gpus} GPUs: Clos REPS run", False, "no result.json",
                  f"run experiments/{name}.yaml" + (" once the coordinator authorizes it" if gpus == 81920 else ""))
             continue
-        control = json.loads(CONTROLS[gpus].read_text())
         j = judge(record, gpus, control)
         v = j["validity"]
+        gate(UNIT, f"{gpus} GPUs: both records well formed and holding together (times, provenance, logs, U11 digest)",
+             not v["malformed"] and v["integrity_ok"],
+             f"malformed {v['malformed'][:3] or 'none'}; problems {v['integrity'][:3] or 'none'}",
+             "every field present and finite; 0 < t_nic < T, T/t_nic = T / t_nic, LP times in [0, 3600] s; a clean run "
+             "of a real commit with its committed config and run name; run.log matches; U11 record is the pinned one")
         gate(UNIT, f"{gpus} GPUs: every planned run present, finished, traced and on the routing", v["run_ok"],
              f"settings differing from the plan: {v['config_diff'] or 'none'}; {v['runs']} of {v['expected']} runs "
              f"({v['duplicates']} duplicate, missing {v['missing'] or 'none'}, unplanned {v['unexpected'] or 'none'}, "
              f"other plane or mode {v['foreign'] or 'none'}), {v['unfinished']} unfinished, {v['untraced']} untraced, "
              f"{v['illegal']} illegal, below t_nic {v['below_nic'] or 'none'}; clean tree {v['clean']} at "
-             f"{v['commit'][:7]}",
+             f"{str(v['commit'])[:7]}",
              f"registered settings, {v['expected']} runs once each, 0 unfinished, 0 untraced, 0 illegal, clean code")
         gate(UNIT, f"{gpus} GPUs: Clos stage-1 LPs once each, Optimal, within 1 h and equal to U11's",
              v["static_ok"] and not v["nonoptimal"],
              f"{v['statics']} of {v['expected_statics']} LPs ({v['static_duplicates']} duplicate, missing "
              f"{v['static_missing'] or 'none'}, unplanned {v['static_unexpected'] or 'none'}, mixed input keys "
              f"{v['mixed_digests'] or 'none'}, runs not on their LP {v['unmatched'] or 'none'}); {v['optimal']} of "
-             f"{v['lps']} Optimal, longest {v['lp_max_s']:.1f} s; differing from U11 {v['static_differs'] or 'none'}",
+             f"{v['lps']} Optimal, longest {v['lp_max_s']:.1f} s, {v['lp_over_budget']} outside [0, 3600] s; differing from U11 {v['static_differs'] or 'none'}",
              "6 LPs, all Optimal, each under 3600 s, equal to the U11 Clos LP records")
         gate(UNIT, f"{gpus} GPUs: runs pair with the stored U11 runs", v["pair_ok"],
              f"U11 run passes the P3-U11 checks {v['control_ok']}; unpaired {v['unpaired'] or 'none'}, NIC bound "
@@ -335,17 +626,17 @@ def check(gate, newest_result, notes) -> None:
             cells = "; ".join(f"{w} {j['cells'][m, w]['cell']} {spread([x for _, x in j['cells'][m, w]['pairs']])}"
                               f" (U11 {j['cells'][m, w]['u11']})" for w in WORKLOADS)
             gate(UNIT, f"{gpus} GPUs rule 1, RNG {m} / Clos REPS: {j['modes'][m]} "
-                       f"({j['changes'].get(m, 'not compared')} from U11 {j['u11'][m]})", j["modes"][m] != "INVALID",
+                       f"({j['changes'].get(m, 'not compared')} from U11 {j['u11'].get(m, 'not read')})",
+                 j["modes"][m] != "INVALID",
                  f"paired T ratio mean [min, max]: {cells}", f"pre-registered: mean <= {THRESHOLD} on both workloads")
-        _notes(gpus, record, j, notes)
+        if v["ok"]:
+            _notes(gpus, record, j, notes)
 
 
 def _notes(gpus: int, record: dict, j: dict, notes: list) -> None:
     runs = [r for r in record["result"]["records"] if r["mode"] == "reps"]
     for w in WORKLOADS:
         rs = [r for r in runs if r["workload"] == w]
-        if not rs:
-            continue
         c = [r["completion"] for r in rs]
         notes.append(f"{UNIT} {gpus} Clos REPS {w}: T {spread([1e3 * x['t_s'] for x in c])} ms, t_nic "
                      f"{1e3 * c[0]['t_nic_s']:.3f} ms, T/t_nic {spread([x['t_over_nic'] for x in c])}; max-min on paths "
@@ -354,6 +645,5 @@ def _notes(gpus: int, record: dict, j: dict, notes: list) -> None:
                      f"{spread([r['slowest']['sim'] for r in rs])}; {spread([r['sim']['events'] / 1e6 for r in rs])} M events")
         for m in RNG_MODES:
             cell = j["cells"][m, w]
-            if cell["pairs"]:
-                notes.append(f"{UNIT} {gpus} RNG {m} / Clos REPS {w}: {spread([x for _, x in cell['pairs']])}, "
-                             f"per seed {[round(x, 4) for _, x in cell['pairs']]}")
+            notes.append(f"{UNIT} {gpus} RNG {m} / Clos REPS {w}: {spread([x for _, x in cell['pairs']])}, "
+                         f"per seed {[round(x, 4) for _, x in cell['pairs']]}")

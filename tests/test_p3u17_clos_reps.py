@@ -4,7 +4,9 @@ import copy
 import importlib.util
 import json
 import re
+from datetime import datetime
 from pathlib import Path
+from typing import NamedTuple
 
 import numpy as np
 import pytest
@@ -89,27 +91,35 @@ def test_hop_candidates_per_entropy_budget():
 
 
 # --- the rules on synthetic records --------------------------------------------------------------------
+# Synthetic records carry real commits of this repository whose experiments/<experiment>.yaml is the
+# current file, so they pass the provenance check; `make` writes their run directory (config.yaml, run.log
+# in htsim_weighted's log format, result.json) under a temporary results root and pins the U11 digest.
 
 NIC = {"ring": 2.0e-3, "all_to_all": 2.25e-3}
 CLOS_EVEN = {"ring": [1.17, 1.18, 1.19], "all_to_all": [1.30, 1.35, 1.40]}  # T / t_nic
 RNG = {"oblivious": {"ring": [1.70, 1.75, 1.80], "all_to_all": [1.70, 1.72, 1.74]},
        "oracle": {"ring": [1.12, 1.13, 1.14], "all_to_all": [1.01, 1.01, 1.01]}}
 TRANSPORT = {"fat_tree": (13996800, 43, 176128), "rng": (11664000, 36, 147456)}
+PROVENANCE = {("p3u11", 20480): ("ce21b6b16e6e97f3e4517c78c1d638ce01d8de87", "2026-12-15T07:19:17+00:00"),
+              ("p3u11", 81920): ("62a2b3a9e93663464501c0551419cb93637f1c4d", "2026-12-15T09:56:31+00:00"),
+              ("p3u17", 20480): ("de950063d29d98046b53827fecfd2cafbf9d3df6", "2026-12-16T12:49:10+00:00"),
+              ("p3u17", 81920): ("1d176073a0045407803e25dc0b6b99a9625353df", "2026-12-16T14:05:56+00:00")}
 
 
 def _run(gpus, fabric, w, mode, seed, t_over_nic, phases, lb, paths, weights):
     hosts = gpus // 8
     switches = {"rng": {20480: 147, 81920: 291}[gpus], "fat_tree": {20480: 203, 81920: 402}[gpus]}[fabric]
     rtt, bdp, queue = TRANSPORT[fabric]
+    t = t_over_nic * NIC[w]
     return {"fabric": fabric, "workload": w, "mode": mode, "variant": "base", "seed": seed, "lb": lb, "paths": paths,
             "weights": weights, "connections_per_pair": 1, "connections": hosts * (14 if w == "all_to_all" else 1),
             "switches": switches, "hosts": hosts, "key": f"{fabric}-{w}-{mode}-{seed}", "phases": phases,
             "forwarding": {"illegal": 0, "multipath": 0, "untraced": 0, "fabric_hops": 3.5},
-            "completion": {"t_s": t_over_nic * NIC[w], "t_nic_s": NIC[w], "t_over_nic": t_over_nic,
-                           "fluid_over_nic": 1.05, "unfinished": 0},
+            "completion": {"t_s": t, "t_nic_s": NIC[w], "t_over_nic": t / NIC[w], "lp_over_nic": 1.0,
+                           "ecmp_over_nic": 1.0, "split_over_nic": 1.0, "fluid_over_nic": 1.05, "unfinished": 0},
             "slowest": {"sim": 0.85}, "imbalance": {"sim": 1.2}, "lp_gap": {"l1": 0.01},
             "sim": {"events": 1000 * seed, "wall_s": 500.0, "process_s": 501.0, "rtt_ps": rtt, "bdp_pkt": bdp,
-                    "queue_bytes": queue},
+                    "queue_bytes": queue, "simulated_s": 0.1},
             "from_checkpoint": False}
 
 
@@ -120,16 +130,25 @@ def _phases(fabric, w, seed, lp_s=10.0, status="Optimal"):
              "lp_columns": 300000}] * (1 + (w == "all_to_all"))
 
 
+def _record(unit: str, gpus: int, runs: list, statics: list) -> dict:
+    cfg = config(gpus, unit)
+    sha, started = PROVENANCE[unit, gpus]
+    run = f"{datetime.fromisoformat(started):%Y%m%dT%H%M%SZ}-{sha[:7]}"
+    return {"experiment": cfg["experiment"], "kind": cfg["kind"], "run": run, "seeds": cfg["seeds"],
+            "git": {"commit": sha, "dirty": False}, "started_utc": started, "elapsed_s": 1234.567, "config": cfg,
+            "result": {"records": runs, "statics": statics}}
+
+
 def u11_record(gpus=20480, clos=CLOS_EVEN, rng=RNG, status="Optimal") -> dict:
     """A valid p3u11 result.json with T/t_nic from `clos` and `rng`; its ring LPs carry `status`."""
-    cfg = config(gpus, "p3u11")
     runs, statics = [], []
     for fabric in ("rng", "fat_tree"):
         for w in ("ring", "all_to_all"):
             for seed in (1, 2, 3):
                 phases = _phases(fabric, w, seed, status=status if w == "ring" else "Optimal")
                 statics.append({"fabric": fabric, "workload": w, "seed": seed, "size_scale": 1.0,
-                                "static_key": f"{fabric}-{w}", "weights": {}, "phases": phases})
+                                "static_key": f"{fabric}-{w}", "weights": {}, "phases": phases,
+                                "from_checkpoint": False})
                 if fabric == "fat_tree":
                     runs.append(_run(gpus, fabric, w, "oblivious", seed, clos[w][seed - 1], phases, "oblivious",
                                      32768, "even"))
@@ -137,13 +156,11 @@ def u11_record(gpus=20480, clos=CLOS_EVEN, rng=RNG, status="Optimal") -> dict:
                 for mode in ("oblivious", "oracle"):
                     runs.append(_run(gpus, fabric, w, mode, seed, rng[mode][w][seed - 1], phases, "oblivious", 32768,
                                      "oracle" if mode == "oracle" else "even"))
-    return {"experiment": cfg["experiment"], "config": cfg, "git": {"commit": "1" * 40, "dirty": False},
-            "result": {"records": runs, "statics": statics}}
+    return _record("p3u11", gpus, runs, statics)
 
 
 def u17_record(control: dict, gpus=20480, reps=None) -> dict:
     """A valid p3u17 result.json against `control`: REPS at T/t_nic `reps` (default: the even spray's)."""
-    cfg = config(gpus)
     stored = {(r["fabric"], r["workload"], r["mode"], r["seed"]): r for r in control["result"]["records"]}
     controls = {20480: {("ring", 1), ("all_to_all", 1)}, 81920: {("ring", 1)}}[gpus]
     runs, statics = [], []
@@ -162,16 +179,71 @@ def u17_record(control: dict, gpus=20480, reps=None) -> dict:
             rerun = copy.deepcopy(even) | {"key": "rerun", "phases": mine["phases"]}
             rerun["sim"] |= {"wall_s": 900.0, "process_s": 905.0}
             runs.append(rerun)
-    return {"experiment": cfg["experiment"], "config": cfg, "git": {"commit": "2" * 40, "dirty": False},
-            "result": {"records": runs, "statics": statics}}
+    return _record("p3u17", gpus, runs, statics)
+
+
+def render_log(record: dict) -> str:
+    """run.log as rnglab.cli and htsim_weighted.run write it."""
+    cfg, runs = record["config"], record["result"]["records"]
+    lines = [f"experiment {record['experiment']} kind {cfg['kind']} seeds {cfg['seeds']}",
+             f"git commit {record['git']['commit']}" + (" (dirty code tree)" if record["git"]["dirty"] else "")]
+    for st in record["result"]["statics"]:
+        p = st["phases"][0]
+        lines.append(f"static {st['fabric']} {st['workload']} x1 seed {st['seed']}: LP r {p['lp_r']:.4f} "
+                     f"({p['lp_status']}), ECMP r {p['ecmp_r']:.4f}, split r {{'oracle': {round(p['lp_r'], 4)}}}, "
+                     f"{p['pairs']} pairs" + (" (checkpoint)" if st["from_checkpoint"] else ""))
+    lines.append(f"{len(runs)} htsim jobs in 1 workers (1 heavy at most), htsim 65ea315, checkpoint results/x")
+    for i, r in enumerate(runs, 1):
+        c = r["completion"]
+        lines.append(f"[{i}/{len(runs)} {10 * i} s] {r['variant']} {r['fabric']} {r['workload']} {r['mode']} seed "
+                     f"{r['seed']}{' (checkpoint)' if r['from_checkpoint'] else ''}: T/t_nic {c['t_over_nic']:.3f} "
+                     f"(lp {c['lp_over_nic']:.2f} ecmp {c['ecmp_over_nic']:.2f} split {c['split_over_nic']:.2f} fluid "
+                     f"{c['fluid_over_nic']:.2f}), LP link gap {r['lp_gap']['l1']:.3f}, slowest {r['slowest']['sim']:.3f}, "
+                     f"illegal {r['forwarding']['illegal']} multipath {r['forwarding']['multipath']}, {r['connections']} "
+                     f"conns, {r['sim']['events'] / 1e6:.1f} M events in {r['sim']['wall_s']:.0f} s")
+    lines.append(f"done in {record['elapsed_s']:.1f} s")
+    return "".join(f"2026-12-16 12:00:00,000 INFO {line}\n" for line in lines)
+
+
+def materialize(root: Path, record: dict) -> Path:
+    folder = root / record["experiment"] / record["run"]
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "config.yaml").write_text(yaml.safe_dump(record["config"], sort_keys=False))
+    (folder / "run.log").write_text(render_log(record))
+    (folder / "result.json").write_text(json.dumps(record))
+    return folder
+
+
+class World(NamedTuple):
+    record: dict
+    control: dict
+    root: Path
+    gpus: int
+
+    def judge(self, gate):
+        return gate.judge(self.record, self.gpus, self.control, results=self.root)
+
+
+@pytest.fixture
+def make(gate, tmp_path, monkeypatch):
+    """Build, write and pin a valid pair of synthetic records."""
+    def build(gpus=20480, reps=None, status="Optimal") -> World:
+        control = u11_record(gpus, status=status)
+        record = u17_record(control, gpus, reps)
+        for rec in (control, record):
+            materialize(tmp_path / "results", rec)
+        monkeypatch.setitem(gate.CONTROL_DIGESTS, gpus, gate.control_digest(control))
+        return World(record, control, tmp_path / "results", gpus)
+    return build
 
 
 @pytest.mark.parametrize("gpus", SCALES)
-def test_synthetic_records_are_valid(gate, gpus):
-    control = u11_record(gpus)
-    assert _load("p3u11_check", ROOT / "scripts/gate_units/p3u11.py").validity(control, gpus)["ok"]
-    v = gate.validity(u17_record(control, gpus), gpus, control)
+def test_synthetic_records_are_valid(gate, make, gpus):
+    w = make(gpus)
+    assert _load("p3u11_check", ROOT / "scripts/gate_units/p3u11.py").validity(w.control, gpus)["ok"]
+    v = gate.validity(w.record, gpus, w.control, results=w.root)
     assert v["ok"], v
+    assert not v["malformed"] and not v["integrity"]
     assert (v["runs"], v["statics"], v["controls"]) == ({20480: 8, 81920: 7}[gpus], 6, {20480: 2, 81920: 1}[gpus])
 
 
@@ -189,10 +261,9 @@ def test_rule2_classes(gate, ratios, word):
     assert gate.reps_effect(ratios) == word
 
 
-def test_rules_pair_each_seed_with_its_own_runs(gate):
-    control = u11_record()
+def test_rules_pair_each_seed_with_its_own_runs(gate, make):
     reps = {"ring": [1.10, 1.17, 1.24], "all_to_all": [1.30, 1.35, 1.40]}
-    j = gate.judge(u17_record(control, reps=reps), 20480, control)
+    j = make(reps=reps).judge(gate)
     assert j["validity"]["ok"]
     ring = j["effect"]["ring"]
     assert [round(r["a"], 6) for r in ring["seeds"]] == [round(x / y, 6) for x, y in zip(reps["ring"], CLOS_EVEN["ring"])]
@@ -208,22 +279,18 @@ def test_rules_pair_each_seed_with_its_own_runs(gate):
     assert j["changes"] == {"oblivious": "UNCHANGED", "oracle": "UNCHANGED"}
 
 
-def test_rule1_reports_a_changed_verdict(gate):
+def test_rule1_reports_a_changed_verdict(gate, make):
     """REPS 30% slower on the Clos than even spray turns even-spray RNG WITHIN on both workloads."""
-    control = u11_record()
-    reps = {w: [1.3 * x for x in CLOS_EVEN[w]] for w in CLOS_EVEN}
-    j = gate.judge(u17_record(control, reps=reps), 20480, control)
+    j = make(reps={w: [1.3 * x for x in CLOS_EVEN[w]] for w in CLOS_EVEN}).judge(gate)
     assert j["effect"]["ring"]["class"] == j["effect"]["all_to_all"]["class"] == "SLOWER"
     assert j["effect"]["ring"]["recovered"]["mean"] < 0
     assert j["modes"]["oblivious"] == "MEETS" and j["changes"]["oblivious"] == "CHANGED"
     assert j["modes"]["oracle"] == "MEETS" and j["changes"]["oracle"] == "UNCHANGED"
 
 
-def test_oracle_verdict_is_bounded_by_the_nic(gate):
+def test_oracle_verdict_is_bounded_by_the_nic(gate, make):
     """B_oracle <= T(RNG oracle)/t_nic whatever the Clos does, since no valid run beats t_nic."""
-    control = u11_record()
-    reps = {w: [1.0001] * 3 for w in CLOS_EVEN}
-    j = gate.judge(u17_record(control, reps=reps), 20480, control)
+    j = make(reps={w: [1.0001] * 3 for w in CLOS_EVEN}).judge(gate)
     for w in ("ring", "all_to_all"):
         assert j["cells"]["oracle", w]["max"] <= max(RNG["oracle"][w]) / 1.0001 + 1e-12
         assert j["effect"][w]["class"] == "FASTER"
@@ -231,9 +298,8 @@ def test_oracle_verdict_is_bounded_by_the_nic(gate):
     assert j["modes"]["oracle"] == "MEETS"
 
 
-def test_rule1_leaves_a_workload_undecided_without_an_optimal_lp(gate):
-    control = u11_record(status="Timeout")
-    j = gate.judge(u17_record(control), 20480, control)
+def test_rule1_leaves_a_workload_undecided_without_an_optimal_lp(gate, make):
+    j = make(status="Timeout").judge(gate)
     assert j["validity"]["ok"] and j["validity"]["nonoptimal"] == ["ring"]
     assert j["cells"]["oracle", "ring"]["cell"] == "UNDECIDED"
     assert j["modes"] == {"oblivious": "FAILS", "oracle": "UNDECIDED"}
@@ -274,6 +340,12 @@ def _reps_paths(rec, control):
             r["paths"] = 32768
 
 
+def _faster_than_nic(rec, control):
+    c = _one(rec)["completion"]
+    c["t_s"] = 0.9 * c["t_nic_s"]
+    c["t_over_nic"] = c["t_s"] / c["t_nic_s"]
+
+
 BROKEN = {
     "seed missing with its config": _drop_seed,
     "REPS entropies changed with the config": _reps_paths,
@@ -288,14 +360,15 @@ BROKEN = {
     "unfinished": lambda rec, c: _one(rec)["completion"].update(unfinished=1),
     "untraced": lambda rec, c: _one(rec)["forwarding"].update(untraced=4),
     "illegal hop": lambda rec, c: _one(rec)["forwarding"].update(illegal=1),
-    "faster than the NIC bound": lambda rec, c: _one(rec)["completion"].update(t_s=0.9 * NIC["all_to_all"]),
+    "faster than the NIC bound": _faster_than_nic,
     "dirty tree": lambda rec, c: rec["git"].update(dirty=True),
     "static LP missing": lambda rec, c: rec["result"]["statics"].pop(),
     "static LP duplicated": lambda rec, c: rec["result"]["statics"].append(copy.deepcopy(rec["result"]["statics"][0])),
     "static input keys mixed": lambda rec, c: rec["result"]["statics"][1].update(static_key="other-settings"),
-    "run not on its static LP": lambda rec, c: _one(rec).update(phases=[{"lp_status": "Optimal", "lp_r": 0.5}]),
+    "run not on its static LP": lambda rec, c: _one(rec).update(phases=[dict(_one(rec)["phases"][0], lp_r=0.5)]),
     "static LP differs from U11": lambda rec, c: _set_phases(rec, ("ring", 2), lp_r=0.999),
     "static LP over one hour": lambda rec, c: _set_phases(rec, ("ring", 2), lp_s=3601.0),
+    "static LP with a negative time": lambda rec, c: _set_phases(rec, ("ring", 2), lp_s=-1.0),
     "NIC bound differs": lambda rec, c: _one(rec)["completion"].update(t_nic_s=2.3e-3),
     "Clos transport differs": lambda rec, c: _one(rec)["sim"].update(queue_bytes=88064),
     "control rerun differs": lambda rec, c: _one(rec, "all_to_all", "oblivious", 1)["sim"].update(events=7),
@@ -307,16 +380,19 @@ BROKEN = {
 }
 
 
-@pytest.mark.parametrize("name", sorted(BROKEN))
-def test_rules_refuse_runs_off_the_registered_plan(gate, name):
-    control = u11_record()
-    rec = u17_record(control)
-    BROKEN[name](rec, control)
-    j = gate.judge(rec, 20480, control)
+def assert_invalid(j):
     assert not j["validity"]["ok"]
     assert j["modes"] == {"oblivious": "INVALID", "oracle": "INVALID"}
-    assert j["changes"] == {}
+    assert j["changes"] == {} and j["u11"] == {}
     assert {e["class"] for e in j["effect"].values()} == {"INVALID"}
+    assert all(c["cell"] == "INVALID" and not c["pairs"] for c in j["cells"].values())
+
+
+@pytest.mark.parametrize("name", sorted(BROKEN))
+def test_rules_refuse_runs_off_the_registered_plan(gate, make, name):
+    w = make()
+    BROKEN[name](w.record, w.control)
+    assert_invalid(w.judge(gate))
 
 
 def test_volatile_fields_only(gate):
