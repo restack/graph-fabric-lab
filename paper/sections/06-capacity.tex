@@ -8,6 +8,7 @@ Section~\ref{sec:cost} counted capacity under the LP split. This section asks ho
 \centering
 \includegraphics[width=\textwidth]{figures/fig3-collectives.pdf}
 \caption{Oversubscription $r$ for ring all-reduce on the 64-port, 4,096-GPU designs. One job occupies a fraction $f$ of the servers. Solid lines are LP values, dashed lines ECMP values, and shading spans the LP seed range. The all-rail tree's LP and ECMP curves coincide. Columns are job placements. Below $r=1$ the NICs set the completion time.}
+\Description{Ring load versus occupied server fraction for two attachment schemes and three placements. The Clos curves coincide across splits. On the RNG the even split can exceed the NIC threshold while the LP stays below it.}
 \label{fig:collectives}
 \end{figure*}
 
@@ -15,7 +16,7 @@ We loaded three designs where both fabrics carried the sampled permutations at f
 
 \paragraph{ECMP overloads some RNG links} We count one point per design, collective, job placement, job share $f$ and NIC attachment for a single job. A point is active if any of three seeds sends traffic between switches. Of 1,038 RNG points, 250 have no such traffic. Mean ECMP $r$ across seeds exceeds 1 at 134 of 788 active points (17.0\%, or 12.9\% of the full grid), 109 of 438 per-rack and 25 of 350 rail points. The all-rail tree serves both comparisons. Its ECMP and LP values agree and none of its 314 active points (519 total) exceeds 1 within tolerance. Across 2,364 individual active RNG runs the ECMP-to-LP ratio is 1.6--6.2 (median 2.8).
 
-\paragraph{At full occupancy the NICs set the time in all 19 crossings} Hypothesis H1 said that the RNG's weakness at low $f$ in RNG Figure~13 belongs to small jobs on an empty fabric, so that a dedicated AI fabric ($f \to 1$) favors the RNG. Its registered rule finds a crossing in 19 of 126 cases, all with per-rack attachment. In all 19, both fabrics have $r \le 1$ at $f=1$, so the NICs set the completion time and the fabrics tie. Fifteen of the 19 use shuffled placement, which we added after a pilot run, so they are not independent evidence. NIC placement changes how much traffic leaves a switch. With per-rack attachment a server's 8 NICs share one ToR's fabric links, while the tree spreads them over 8 leaves. With rail attachment and shuffled placement, the RNG is lighter at every $f$ in 17 of 18 cases.
+\paragraph{At full occupancy the NICs set the time in all 19 crossings} We hypothesized that the RNG's weakness at low $f$ in RNG Figure~13 belongs to small jobs on an empty fabric, so that a dedicated AI fabric ($f \to 1$) favors the RNG. Our criterion identifies a crossing in 19 of 126 cases, all with per-rack attachment. In all 19, both fabrics have $r \le 1$ at $f=1$, so the NICs set the completion time and the fabrics tie. Fifteen of the 19 use shuffled placement, which we added after a pilot run, so they are not independent evidence. NIC placement changes how much traffic leaves a switch. With per-rack attachment a server's 8 NICs share one ToR's fabric links, while the tree spreads them over 8 leaves. With rail attachment and shuffled placement, the RNG is lighter at every $f$ in 17 of 18 cases.
 
 \paragraph{The paper's patterns miss these effects} RNG Figure~13's clique, hub and matching patterns over active ToRs give the 1:1 tree $r = 1.000$ at every $f$ and the RNG 0.33--0.92 on the same fabrics. The patterns send every active NIC's traffic out of its leaf, while collectives keep much of it inside, so for ring all-reduce and the uniform all-to-all the patterns overstate the tree's $r$ by 0.50--1.00.
 
@@ -43,7 +44,7 @@ ECMP even split & 2.92 / 1.00 & 1.76 / 1.00 & 1.56 / 1.00 & 1.41 / 1.00 \\
 \end{tabular}
 \end{table}
 
-\paragraph{Single path hurts both fabrics alike} With one QP per GPU pair, both fabrics take 2--6 times the NIC bound, and the RNG takes 1.12--1.21 times as long as the tree. In a ring each NIC has one connection, and the hash lands 5--6 connections on one link. Hypothesis H3 predicted that single-path hashing alone breaks the RNG's parity with the tree and that more QPs, flowlets or spray restore it. Its registered rule rejects H3, narrowly. The sparse ring's ratio of 1.21 has a seed range of 1.07--1.38 that straddles the 1.25 threshold.
+\paragraph{Single path hurts both fabrics alike} With one QP per GPU pair, both fabrics take 2--6 times the NIC bound, and the RNG takes 1.12--1.21 times as long as the tree. In a ring each NIC has one connection, and the hash lands 5--6 connections on one link. We predicted that single-path hashing alone breaks the RNG's parity with the tree and that more QPs, flowlets or spray restore it. The measured ratios narrowly miss our criterion. The sparse ring's ratio of 1.21 has a seed range of 1.07--1.38 that straddles the 1.25 threshold.
 
 \paragraph{The sparse RNG loses throughput under multipath} Under packet spray the tree reaches 1.01--1.12 times the NIC bound. The sparse RNG's oblivious spray stays near its ECMP even split, 2.75 against 2.92 on the ring and 1.83 against 1.76 on the all-to-all. REPS reaches 2.12 on the sparse ring, which closes 41\% of the distance from the even split to the LP bound. We infer that trimming makes oblivious spray partly load-adaptive, because a packet cut at a full queue still reaches the receiver as a header and the sender resends its data on another entropy. On the long-lived permutation, the sparse RNG reaches 8.3 times the NIC bound under oblivious spray, 4.1 under REPS and 1.70 with 16 QPs, against the tree's 1.13--1.16 under spray. Ring times sit within 1--2\% on average of the max-min fluid time on each run's paths, so routing decides the ring result.
 
@@ -53,6 +54,7 @@ ECMP even split & 2.92 / 1.00 & 1.76 / 1.00 & 1.56 / 1.00 & 1.41 / 1.00 \\
 \centering
 \includegraphics[width=\textwidth]{figures/fig4-weighted.pdf}
 \caption{Completion time over the NIC bound on the 232-ToR RNG ($h=4$) and the all-rail tree (320 switches), 4,096 GPUs, log scale. Oracle weights come from the LP of the simulated matrix, agnostic weights from the LP of a uniform all-to-all, and hose weights from the topology alone. Bars are seed means with seed ranges. Diamonds mark each split's fluid time including the NIC bound and black dashes the max-min time on the run's paths. The permutation panel plots the inverse of the slowest pair's rate.}
+\Description{Bars compare ring, all-to-all and permutation times. Job-specific weights give the RNG its lowest times on both collectives. On a permutation, two of the alternative weights reach 51.4 times the NIC bound.}
 \label{fig:weighted}
 \end{figure*}
 
@@ -84,11 +86,11 @@ Tree, REPS & 1.16 & 1.10 & 1.15 \\
 \end{tabular}
 \end{table}
 
-\paragraph{Oracle weights reach the tree's level on collectives} The registered rule calls a workload ``weights needed'' when the oracle time is at most 1.15 and REPS at least 1.30. When the tree's better spray mode exceeds 1.10, as it did on all three workloads (1.157, 1.105 and 1.148), the rule reads RNG-to-tree ratios. On ring all-reduce and MoE all-to-all the oracle RNG takes 0.98 and 0.92 times as long as the tree, while REPS takes 1.38 and 1.47 times as long, so the verdict is ``weights needed'' (Table~\ref{tab:weighted}, Figure~\ref{fig:weighted}). The RNG's LP $r$ is 0.70 and 0.68, about 30\% headroom, while the tree's is 0.97--1.00. On raw times the verdict is the same, though the ring's oracle time of 1.14 has a seed range of 1.12--1.15 that touches the threshold.
+\paragraph{Oracle weights reach the tree's level on collectives} Our criterion classifies a workload as ``weights needed'' when the oracle time is at most 1.15 and REPS at least 1.30. When the tree's better spray mode exceeds 1.10, as it did on all three workloads (1.157, 1.105 and 1.148), the rule reads RNG-to-tree ratios. On ring all-reduce and MoE all-to-all the oracle RNG takes 0.98 and 0.92 times as long as the tree, while REPS takes 1.38 and 1.47 times as long, so the verdict is ``weights needed'' (Table~\ref{tab:weighted}, Figure~\ref{fig:weighted}). The RNG's LP $r$ is 0.70 and 0.68, about 30\% headroom, while the tree's is 0.97--1.00. On raw times the verdict is the same, though the ring's oracle time of 1.14 has a seed range of 1.12--1.15 that touches the threshold.
 
 \paragraph{Even spray loses on path length} Spray sends packets evenly to all 46 neighbors, including those far from the destination. On the two collectives, oblivious spray and REPS average 2.69--2.70 fabric hops and the oracle averages 1.77--1.84. Across all three workloads the ECMP-to-LP ratio is 2.1--2.8. REPS moves load off congested entropies, but its link loads still differ from the LP's by 22--52\% (L1).
 
-\paragraph{Switch-local weights do not close the gap} Under a second registered rule, neither switch-local weighting reaches 1.15 times the tree's time on both collectives or beats the REPS-to-tree ratio by 0.10 on both, so the verdict is no. Shortest weights behave like the agnostic ones, with the same hop counts and times, because the uniform all-to-all LP puts every small pair on its shortest paths. On the two collectives, hose weights cut fabric hops to 2.37--2.38 and the difference from the LP's link loads to 30--35\%, yet the ring takes 1.82, slower than REPS's 1.60. For seed 1, rail-aligned collectives put 1.27 links' worth of demand on a ring's switch pair on average and up to 5.0, and 20\% of those pairs are adjacent. Shortest weights pile an adjacent pair onto its one direct link. Hose weights keep the source contribution at or below 0.83 link units in the ring, but uniform pointing adds 0.87 on top of 0.75 on the busiest link. We infer that these weights shorten paths at the cost of concentrating traffic on shared links.
+\paragraph{Switch-local weights do not close the gap} Under our second criterion, neither switch-local weighting reaches 1.15 times the tree's time on both collectives or beats the REPS-to-tree ratio by 0.10 on both, so the verdict is no. Shortest weights behave like the agnostic ones, with the same hop counts and times, because the uniform all-to-all LP puts every small pair on its shortest paths. On the two collectives, hose weights cut fabric hops to 2.37--2.38 and the difference from the LP's link loads to 30--35\%, yet the ring takes 1.82, slower than REPS's 1.60. For seed 1, rail-aligned collectives put 1.27 links' worth of demand on a ring's switch pair on average and up to 5.0, and 20\% of those pairs are adjacent. Shortest weights pile an adjacent pair onto its one direct link. Hose weights keep the source contribution at or below 0.83 link units in the ring, but uniform pointing adds 0.87 on top of 0.75 on the busiest link. We infer that these weights shorten paths at the cost of concentrating traffic on shared links.
 
 \paragraph{The oracle permutation still has a slow pair} On the long-lived permutation the oracle takes 1.40, against the tree's 1.15--1.16. Its max-min time on its own paths is 1.03, so we infer that transport accounts for most of the remaining delay. Pairs average 0.898 of line rate while the slowest gets 0.712.
 
@@ -102,18 +104,21 @@ Do the designs that save 27.6\% of switches also deliver comparable packet times
 \centering
 \includegraphics[width=\columnwidth]{figures/fig5-rail-packets.pdf}
 \caption{One rail of each resized design. Rows give the full cluster GPU count and collective. Points show the mean of three paired time ratios and bars span the seeds. The solid line marks parity with the wired Clos using even spray. The dashed line marks the 1.15 limit. Lower is faster.}
+\Description{All four mean RNG-to-Clos ratios with even spray exceed the 1.15 criterion, ranging from 1.21 to 1.50. With exact traffic weights on the RNG, they range from 0.70 to 0.96. The Clos always uses even spray.}
 \label{fig:railpackets}
 \end{figure}
 
 We kept the full job's traffic on that rail. Each ring edge carries $2(G-1)/G$ times 100~MB divided by eight. Each GPU splits 16~MB evenly over eight MoE group members on the same rail. Seven shares cross the network in each direction, for 14~MB each in dispatch and combine. For each seed we used the same server order or groups on both fabrics and divided the RNG completion time by the Clos time. We required the mean of these ratios to be at most 1.15 on \emph{each} collective. Both fabrics used oblivious spray with 32,768 entropies. We also tested oracle weights on the RNG. All 36 packet runs finished without missing traces or forbidden hops. The solver reported optimal solutions for all 24 reference LPs.
 
-Only the oracle met the time criterion at both sizes (Figure~\ref{fig:railpackets}). The largest gap was on the larger MoE job. The oracle RNG averaged 2.31~ms and the Clos 3.30~ms against the same 2.28~ms NIC bound. The Clos has $r_{\mathrm{ECMP}}=1$ here, yet its packets took 1.45 times that bound. The comparison therefore depends on the Clos transport. It does not establish a higher line rate for the RNG. We did not test adaptive spraying on the Clos in this comparison.
+With even spray on both fabrics, the mean paired RNG-to-Clos ratios were 1.464 and 1.293 at 20,480 GPUs (ring and all-to-all), and 1.500 and 1.211 at 81,920. Changing only the RNG to oracle weights gave 0.961 and 0.764, then 0.959 and 0.699. These are means of three within-seed ratios per case.
+
+The four mean times in units of $\tnic$ span 1.71--1.77 for the RNG and 1.18--1.45 for the Clos under even spray, and 1.01--1.13 for the oracle RNG. Only the oracle met the time criterion at both sizes (Figure~\ref{fig:railpackets}). The largest gap was on the larger MoE job. The oracle RNG averaged 2.31~ms and the Clos 3.30~ms against the same 2.28~ms NIC bound. The Clos has $r_{\mathrm{ECMP}}=1$ here, yet its packets took 1.45 times that bound. The comparison therefore depends on the Clos transport. It does not establish a higher line rate for the RNG. We did not test adaptive spraying on the Clos in this comparison.
 
 \subsection{Circular waits under priority flow control}\label{sec:pfc}
 
 We replayed the 1,024-GPU sparse permutations of \S\ref{sec:transport} with single-path RoCE and PFC. During 1--2~ms, 215, 48 and 4 of 1,024 RNG pairs ran below 0.001 of line rate on seeds 1--3. No Clos pair did. All six replays matched the original event counts, mean rates and slow-pair counts.
 
-\paragraph{Which paths permit a cycle?} A directed link represents the input buffer at its receiving switch. We add $a\to b$ if a path can use link $b$ immediately after $a$. For distinct ToRs $u,v,w$ connected as $u$--$v$--$w$, a packet from $u$ to $w$ may spray to $v$, which must then point directly to its neighbor $w$. Applying this construction around a simple physical cycle gives a dependency cycle across source--destination pairs without any packet looping or reversing direction.
+\paragraph{Which paths permit a cycle?} We adapt the channel dependency graph of Dally and Seitz~\cite{dally1987} to Spraypoint. Following Hu et al.~\cite{hu2016}, we distinguish the possibility of cyclic buffer dependence from an observed circular wait under PFC. A directed link represents the input buffer at its receiving switch. We add $a\to b$ if a path can use link $b$ immediately after $a$. For distinct ToRs $u,v,w$ connected as $u$--$v$--$w$, a packet from $u$ to $w$ may spray to $v$, which must then point directly to its neighbor $w$. Applying this construction around a simple physical cycle gives a dependency cycle across source--destination pairs without any packet looping or reversing direction.
 
 On each seed, all 3,072 directed RNG links formed one strongly connected component over all ToR pairs. Even restricting paths to the permutation and its replies left 3,067, 3,069 and 3,071 links on cycles. None of the 4,096 directed Clos links lay on a cycle in either test.
 
@@ -130,3 +135,33 @@ On each seed, all 3,072 directed RNG links formed one strongly connected compone
 On seed~1, 266 outputs stayed paused, 250 survived pruning and seven formed a cycle (Figure~\ref{fig:pfc}). For example, 116,480 bytes from switch~10 waited at switch~11 for the output to switch~43. Seeds~2 and~3 had 68 and 8 paused outputs but no surviving cycle. The Clos had no continuously paused outputs.
 
 We then replayed the same RNG inputs for 3~ms and examined the last millisecond. This post-hoc check found the same cycle and byte counts on seed~1 and a six-link cycle on seed~2. Seed~3 had 32 slow pairs and no detected cycle.
+
+\subsection{Reserving bandwidth for GPU racks}\label{sec:slice}
+
+Can part of a fixed RNG offer a stronger guarantee than the sampled permutations of \S\ref{sec:cost}? We use five instances of the sparse 128-ToR fabric, with eight NIC ports and 24 full-duplex fabric ports per rack. We designate the first $m$ racks as GPU racks before inspecting the wiring. The remaining racks exchange background traffic. The two groups communicate only within their respective groups.
+
+\paragraph{A certificate for every admissible GPU demand} We reserve eight stars. Each star has one center and one path (an arm) from each GPU rack to that center. A center's own arm has length zero. Arms may meet at switches but share no physical links, even across stars. Route one eighth of every demand via each center, reversing the destination's arm on the way out. For a nonnegative demand matrix $D$ with row and column sums at most eight, the load on the arm of rack $i$ toward a center is at most $\sum_j D_{ij}/8 \le 1$. The reverse load is at most $\sum_j D_{ji}/8 \le 1$. These inequalities cover every reserved link direction. The proof assumes fluid splitting, nonblocking switches and explicit path forwarding. Packet-level realization remains open.
+
+\paragraph{Who gives up the ports?} With eight distinct centers outside the GPU group, each GPU rack reserves eight uplinks, the minimum for sending eight units. Each center gives up $m$ links, leaving only $24-m$ to carry its own background demand of eight. Thus $r\ge 8/(24-m)$ on the remaining graph. With centers inside the group, a GPU rack serving as center $c$ times needs $8+c(m-2)$ ports. At $m=20$ even one turn requires 26 ports. This excludes the inside construction on this fabric.
+
+\begin{table}[t]
+\caption{GPU reservations on five graphs. Each entry gives outside / inside centers. GPU counts graphs with a certificate. Background counts graphs passing all three permutations. Cost is the mean paired ratio of peak link load after reservation to that before reservation. A dash marks the infeasible inside construction.}
+\label{tab:slice}
+\centering
+\footnotesize
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+GPU racks & GPU (of 5) & Background (of 5) & Cost \\
+\midrule
+4  & 5 / 5 & 5 / 5 & 1.034 / 1.038 \\
+8  & 5 / 5 & 5 / 5 & 1.078 / 1.082 \\
+12 & 5 / 5 & 5 / 5 & 1.138 / 1.132 \\
+16 & 5 / 5 & 0 / 1 & 1.311 / 1.192 \\
+20 & 5 / --- & 0 / --- & 2.729 / --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Cost to other racks} We took the first valid set of arms found by a shortest-path search, without consulting background traffic. We compared the same three full-rate background permutations on each graph before and after removing the reserved links. GPU racks were silent in the baseline. We rebuilt Spraypoint ($p=4,h=2$) and optimized each permutation separately. All 210 LPs solved to optimality. The LP bounds and replayed peak load had to agree within $10^{-4}$ and stay at or below $1+10^{-4}$ to pass.
+
+At 12 GPU racks both constructions passed all 15 background samples (Table~\ref{tab:slice}). We did not test 13--15. At 16, the outside centers reserved fewer links on average (220 versus 252.2), yet passed none of the 15 samples. Inside centers passed five. The outside lower bound equals one at 16, so whether unrestricted routing could avoid overload remains open. At 20 it reaches two under any routing. Only the GPU group has an all-demand guarantee on the certified graphs.

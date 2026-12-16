@@ -1,7 +1,7 @@
 \section{The design map}\label{sec:map}
 
 \begin{table*}[t]
-\caption{The design map. Each row is one condition, the fabric that our evidence favors under it, and the numbers behind it. RNG switch savings assume the LP split on sampled permutations. Routing rows use the NIC bound at 4,096 GPUs. The size comparison uses one rail of the wired Clos as the packet reference. Failure slowdowns use the reference named in each row.}
+\caption{The design map. Each row is one condition, the fabric that our evidence favors under it, and the numbers behind it. RNG switch savings assume the LP split on sampled permutations. Routing rows use the NIC bound at 4,096 GPUs. The size comparison reports mean times on one rail in units of the NIC bound. Failure slowdowns use the reference named in each row.}
 \label{tab:map}
 \footnotesize
 \renewcommand{\arraystretch}{1.12}
@@ -14,12 +14,14 @@ Rail alignment & Collectives stay within rails and each plane fits in two tiers 
  & Traffic crosses rails without PXN & All-rail tree, or all-rail RNG with matrix-aware weights & A per-rail Clos has paths for 7.8--13.3\% of demand in the tested permutations that span rails. The RNG saves 20.6--27.5\% of switches against the three-tier tree (\S\ref{sec:cost}). Mixed traffic is untested (\S\ref{sec:discussion}). \\
 \midrule
 Size versus radix & Up to $4P^2$ GPUs, where each rail fits two tiers & Per-rail Clos & An RNG that is 1:1 on a permutation of non-adjacent switches needs at least $3G/P$ switches, the fully populated two-tier Clos count (Proposition~\ref{prop:bound}). No tested RNG costs less (\S\ref{sec:cost}). \\
- & Above $4P^2$ GPUs, tested to 262,144 per-rail and 131,072 all-rail & RNG, if its routing reaches the LP split & Random samples give savings of 15.0--29.5\% per rail and 3.1--19.8\% all-rail against the ideal Clos. The two resized RNGs save 27.6\% against the wired Clos. On one rail the mean time ratios are 0.70--0.96 with oracle weights and 1.21--1.50 with even spray (Figures~\ref{fig:crossover} and~\ref{fig:railpackets}). \\
+ & Above $4P^2$ GPUs, tested to 262,144 per-rail and 131,072 all-rail & RNG, if its routing reaches the LP split & Random samples give savings of 15.0--29.5\% per rail and 3.1--19.8\% all-rail against the ideal Clos. The two resized RNGs save 27.6\% against the wired Clos. Even spray takes 1.71--1.77 on the RNG and 1.18--1.45 on the Clos. The oracle RNG takes 1.01--1.13 (Figures~\ref{fig:crossover} and~\ref{fig:railpackets}). \\
  & Larger switch radix & Per-rail Clos up to a larger size & Doubling $P$ quadruples the boundary (\S\ref{sec:cost}, derived). \\
 \midrule
 Routing intelligence & ECMP or oblivious spray & Clos & The tree takes 1.17 on both collectives, the RNG 1.95 and 1.75. Mean ECMP $r$ exceeds 1 at 134 of 788 active RNG points and none of 314 active tree points (\S\ref{sec:capacity}). \\
  & Load-aware spray or switch-local weights & Clos & REPS takes 1.60 and 1.62 on the RNG, hose weights 1.82 and 1.57, and shortest-path weights 4.84 and 2.68 (\S\ref{sec:weighted}). \\
  & A controller that knows the job's traffic matrix & Either, with headroom on the RNG & Oracle weights take 1.14 and 1.01 on the RNG against the tree's 1.16 and 1.10 under REPS, with LP $r$ of 0.70 and 0.68. They need per-destination weight groups and a new LP for each job or failure (\S\ref{sec:discussion}). \\
+\midrule
+Reservation & A fixed group of GPU racks on the 128-rack sparse RNG & Eight link-disjoint stars with explicit forwarding & At 12 GPU racks both center placements certify all admissible GPU demand and pass all 15 background samples. At 16, only one graph passes all three samples with inside centers and none with outside centers (\S\ref{sec:slice}). \\
 \midrule
 Lossless transport & Single-path RoCE with one PFC class & Up-down Clos & In the 1,024-GPU test, seven RNG channels blocked one another throughout 1--2~ms on seed~1. The Clos routing admitted no dependency cycle (\S\ref{sec:pfc}). \\
 \midrule
@@ -30,4 +32,4 @@ Failure behaviour & Random link failures & Oracle RNG in the static model. Rewei
 \end{tabular}
 \end{table*}
 
-Table~\ref{tab:map} turns \S\ref{sec:cost}--\S\ref{sec:failures} into guidance along five axes. A training cluster whose collectives stay within rails, and whose rails fit in two tiers, fits a per-rail Clos. No RNG we tested used fewer switches there, and the intact Clos needed only the even split for rail-aligned traffic. An RNG becomes a candidate when rails need three tiers or when the fabric must carry traffic across rails, if its routing can achieve the required split. Of the methods we tested, only the controller with the job's exact matrix matched the all-rail tree on both packet-level collectives. The failure comparison also depends on the reference routing. At 10\% random link loss, reoptimizing the per-rail Clos reduced its worst static slowdown from 5.33 to 1.60.
+Table~\ref{tab:map} summarizes six design choices. For rail-aligned collectives, a two-tier Clos per rail combines a low switch count with full rate under even splitting. A third tier or cross-rail traffic can justify considering an RNG if its routing can deliver the required split. Even on a Clos, routing matters after failures. At 10\% random link loss, reoptimization reduced the worst static slowdown from 5.33 to 1.60.

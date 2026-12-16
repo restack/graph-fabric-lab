@@ -1,6 +1,6 @@
 \section{What a 1:1 fabric costs}\label{sec:cost}
 
-A fabric is 1:1 when it carries every switch permutation at full rate. An earlier version of this study compared the RNG only with the all-rail tree. An external review of that draft pointed out that our packet-level collectives stay within rails, so a per-rail Clos carries them too, with fewer switches, and we added it (Appendix~\ref{app:rules}). Table~\ref{tab:cost} compares three fabrics with the same GPUs. The all-rail tree and the all-rail RNG connect every pair of endpoints. The per-rail Clos carries traffic that stays within rails.
+A 1:1 fabric carries every switch permutation at full rate within its connectivity domain. Our packet-level collectives stay within rails, so the cost comparison includes a separate Clos on each rail. The all-rail tree and the all-rail RNG additionally connect endpoints across rails. Table~\ref{tab:cost} compares all three at equal GPU count.
 
 For each port count $P \in \{64, 128\}$, GPU count and NIC attachment, we searched for the fewest ToRs $n$ that make a sampled 1:1 RNG (\S\ref{sec:method}). Servers spread evenly over the ToRs, and every ToR gets $d = \min(P - c_{\max}, n-1)$ fabric links, where $c_{\max}$ is the largest NIC count on a ToR. Each candidate was solved for $h \in \{2,4\}$, with $p$ set to the smallest value RNG Model~7.3 accepts and to $d$. The search used bisection and checked the next smaller candidate (418 LPs). Bisection assumes that larger candidates pass once a smaller one passes. The model filter and the limited choices of $p$ and $h$ also restrict the search.
 
@@ -27,6 +27,8 @@ $P$ & GPUs & Tree (tiers) & Per-rail Clos & RNG & Clos / RNG \\
 
 \subsection{A lower bound}
 
+A flow consumes link capacity at every hop. Singla et al.\ use this accounting to bound average throughput under uniform traffic~\cite{singla2014}. Jyothi et al.\ seek hard traffic matrices by matching distant endpoints~\cite{jyothi2016}. Namyar et al.'s throughput upper bound (TUB) maximizes the sum of shortest-path distances over switch permutations~\cite{namyar2021}. We first translate the hop budget into a switch count for a specified permutation. We then account for how much demand the shortest paths can carry.
+
 Consider $n$ switches joined by a simple graph. Switch $i$ has $c_i$ NICs and $d_i$ fabric links, with $c_i + d_i \le P$, and every link and NIC carries one unit per direction. There are $G = \sum_i c_i$ GPUs. A switch permutation $\sigma$ pairs distinct switches with equal NIC counts, and switch $i$ sends $c_i$ units to $\sigma(i)$.
 
 \begin{proposition}\label{prop:bound}
@@ -47,7 +49,7 @@ Of the 30 designs our search found, 24 for AI traffic and 6 for RNG Figure~14, 2
 
 The bound $3G/P$ equals the switch count of a per-rail two-tier Clos. So while each rail uses two fully populated tiers, an RNG that is 1:1 on such a permutation needs at least as many switches as a per-rail Clos, which carries only rail-aligned traffic. Against the $5G/P$ switches of a fully populated three-tier tree, an RNG that is 1:1 on a permutation with no adjacent pair saves at most 40\%. Allowing direct links lowers the bound to $3G/(P+1)$ and raises this cap to $1 - 3P/(5(P+1))$, below 41\% for $P \ge 64$.
 
-Counting short paths sharpens the bound. Let $a_i \in \{0, 1\}$ say whether $i$ and $\sigma(i)$ are adjacent, and let $\mathit{cn}_i$ count their common neighbors.
+Two pairs at distance two can have very different capacities at that distance. For a demand of 18, for example, three common neighbors can carry at most three units in two hops. If the endpoints are nonadjacent, at least 15 units must travel farther. We use this scarcity of short paths in the matching objective. Let $a_i \in \{0, 1\}$ say whether $i$ and $\sigma(i)$ are adjacent, and let $\mathit{cn}_i$ count their common neighbors.
 
 \begin{proposition}\label{prop:counting}
 Write $x^+=\max(x,0)$. For any such $\sigma$, any routing that carries $\sigma$ with $r \le 1$ satisfies $\sum_i f_i(c_i) \le \sum_i d_i$, where $f_i(x) = \min(x, a_i) + 2\min\big((x - a_i)^+, \mathit{cn}_i\big) + 3\,(x - a_i - \mathit{cn}_i)^+$.
@@ -56,7 +58,7 @@ Write $x^+=\max(x,0)$. For any such $\sigma$, any routing that carries $\sigma$ 
 At most $a_i$ of pair $i$'s units cross one arc, the direct one. Units that cross two arcs enter $\sigma(i)$ from a common neighbor, at most one unit per neighbor. Every other unit crosses at least three arcs, so the units use at least $\sum_i f_i(c_i)$ of the $\sum_i d_i$ arc capacity.
 \end{proof}
 
-Scaling the demand until the inequality is tight gives a lower bound on $r$ that holds for any routing. Our \emph{counting adversary} solves an assignment problem that maximizes $\sum_i f_i(c_i)$ at full offered load. We then compute the bound on $r$ for that permutation.
+Unlike a matching weighted by shortest distance alone, this objective charges individual units for the additional hops forced by limited direct and two-hop capacity. Scaling the demand until the inequality is tight gives a lower bound on $r$ that holds for any routing. Our \emph{counting adversary} solves an assignment problem that maximizes $\sum_i f_i(c_i)$ at full offered load. We then compute the bound on $r$ for that permutation.
 
 \subsection{Sampled 1:1 is not worst-case 1:1}
 
@@ -68,12 +70,13 @@ Pairwise path capacity alone does not predict the permutation result. Every with
 \centering
 \includegraphics[width=\textwidth]{figures/fig2-crossover.pdf}
 \caption{Switch count times $P$ per GPU against GPU count, on logarithmic axes. Steps are the ideal full-port counts of the per-rail Clos and the all-rail tree, and the dotted gray line is the RNG bound $3G/(P+1)$ that allows direct links. Colored lines are the RNG sizes that RNG Model~7.3 gives, dotted where its assumption $d \ll n$ fails. Dots show designs that passed the random LP sample, including the 128-port all-rail rerun at 128K GPUs. The two first per-rail winners fail the later adversarial test. A per-rail RNG builds one RNG per rail and carries the same traffic as the per-rail Clos, and an all-rail RNG connects endpoints on different rails. The vertical line marks $4P^2$ GPUs, above which each rail needs three tiers. These RNG sizes hold under the LP split only.}
+\Description{Step curves show when a Clos adds a tier. The per-rail RNG samples first fall below the per-rail Clos steps at 20,480 GPUs for 64 ports and 81,920 GPUs for 128 ports.}
 \label{fig:crossover}
 \end{figure*}
 
 \subsection{Where the RNG becomes cheaper}
 
-Under the size model of \S\ref{sec:background}, with eight rails and leaf-spine planes of $P$-port switches whose leaves send half their ports up, a per-rail Clos needs a third tier once a rail holds more than $P^2/2$ NICs, above $4P^2$ GPUs. The boundary is 16,384 with 64 ports and 65,536 with 128. Its ideal cost jumps from $3G/P$ to $5G/P$, while the RNG count depends on port allocation and path length (Figure~\ref{fig:crossover}). Before the crossover LPs we registered the rule that an RNG wins at a size when a design that passes the sampled 1:1 test uses fewer switches than the per-rail Clos. We compared two RNGs. A \emph{per-rail RNG} builds one RNG per rail and carries the same rail-aligned traffic as the per-rail Clos. An \emph{all-rail RNG} joins all endpoints in one graph. One LP checks both, because a rail-attached RNG for $E$ GPUs poses the same problem as one rail of a per-rail RNG for $8E$ GPUs.
+Under the size model of \S\ref{sec:background}, with eight rails and leaf-spine planes of $P$-port switches whose leaves send half their ports up, a per-rail Clos needs a third tier once a rail holds more than $P^2/2$ NICs, above $4P^2$ GPUs. The boundary is 16,384 with 64 ports and 65,536 with 128. Its ideal cost jumps from $3G/P$ to $5G/P$, while the RNG count depends on port allocation and path length (Figure~\ref{fig:crossover}). Before the crossover LPs we specified the rule that an RNG wins at a size when a design that passes the sampled 1:1 test uses fewer switches than the per-rail Clos. We compared two RNGs. A \emph{per-rail RNG} builds one RNG per rail and carries the same rail-aligned traffic as the per-rail Clos. An \emph{all-rail RNG} joins all endpoints in one graph. One LP checks both, because a rail-attached RNG for $E$ GPUs poses the same problem as one rail of a per-rail RNG for $8E$ GPUs.
 
 \paragraph{The first wins on the size grid} At or below the boundary, no tested RNG beat the per-rail Clos. The discrete port-capacity test excludes cheaper candidates at the two-tier points classified as proved losses in the size sweep. For the 128-port all-rail RNG at 65,536 GPUs, only the model predicts a loss. We infer that a graph with mixed degrees could save at most a fraction $1/(P+1)$ more. At the first three-tier points, the per-rail RNG passed the random sample with fewer switches than the ideal Clos. At 20,480 GPUs on 64 ports the counts were 1,136 versus 1,600 (29.0\% saved). At 81,920 GPUs on 128 ports they were 2,256 versus 3,200 (29.5\%). At 262,144 GPUs, the largest size checked, the per-rail RNG saves 15.0\% on 64 ports and 22.5\% on 128 ports.
 
@@ -89,10 +92,21 @@ Every leaf splits evenly over the $a$ aggregation switches. A spine with $m$ lin
 
 We increased each $n$ by 3\%, rounded up, and regenerated the permutations on the new graphs. At 147 and 291 ToRs the maximum feasible loads were 0.9845 and 0.9809. Replaying the per-hop splits gave maxima below 0.985 in both cases. All 60 LPs solved to the specified tolerance. The enlarged designs use 1,176 and 2,328 switches, saving 26.5\% and 27.25\% against the ideal counts, or 27.6\% each against our wired layouts. These are sample results. Neither design has a worst-case guarantee.
 
-\paragraph{Adversarial test at 131,072 GPUs} We kept the three graphs and routing tables of the 4,176-switch all-rail design. Three tie breaks per graph gave nine counting-adversary permutations. Our registered rule required an optimal solver status and both the scaled flow and its hop-by-hop replay to give $r \le 1.0001$. Seven passed. HiGHS returned \texttt{Unknown} on two, so the registered verdict is inconclusive.
+\paragraph{Adversarial test at 131,072 GPUs} We kept the three graphs and routing tables of the 4,176-switch all-rail design. Three tie breaks per graph gave nine counting-adversary permutations. Our test required an optimal solver status and both the scaled flow and its hop-by-hop replay to give $r \le 1.0001$. Seven passed. HiGHS returned \texttt{Unknown} on two, so the test remains inconclusive.
 
 We can test a particular split without proving it optimal. We normalized the returned flows at each hop and replayed the full demand. The two unresolved cases reached peak link loads of 0.98284 and 0.98279. The largest replayed load across all nine was 0.98331. A separate search used LP dual link prices to select five further permutations. Three solves returned optimal and two returned \texttt{Unknown}. The largest replayed load was 0.98580. These splits carried the tested demands in the fluid model. This evidence covers only the sampled permutations.
 
-\paragraph{Why the saving shrinks with size} If the LP fills every link, $r = GL/(nd)$, where $L$ is the demand-weighted mean path length. We use $L_{\rm eff}=rnd/G$ as an estimate under that assumption. With $c$ NICs per ToR and $cL = d = P - c$, the RNG needs $G(1+L)/P$ switches, a saving of $(4-L)/5$ against $5G/P$. The designs just above the per-rail boundary have $L_{\rm eff}$ = 2.44--2.45, and the two designs checked at 32,768 endpoints have 2.76 (128 ports) and 3.17 (64 ports). The formula predicts 31\%, 25\% and 17\% against the measured 29.0--29.5\%, 22.5\% and 15.0\%. We infer that $L$ grows with the logarithm of the graph size, so an RNG per rail, with graphs eight times smaller, keeps more of its saving. If the tree oversubscribes only the tier above aggregation, the same argument at an endpoint oversubscription ratio $\tau$ gives an RNG-to-tree switch ratio of $(\tau+L)/(3\tau+2)$, which for $L=3$ is 0.545 at $\tau=3$, the paper's 45\% saving, and 0.8 at $\tau=1$.
+\paragraph{Fabric links at the crossover} For the enlarged designs, eight rails with $n$ switches of fabric degree $d$ per rail use $8nd/2$ inter-switch links. The wired Clos uses $G$ links from leaves to aggregation and $G$ more from aggregation to spines. At 20,480 GPUs the counts are 27,048 and 40,960 (34.0\% fewer on the RNG). At 81,920 they are 107,088 and 163,840 (34.6\% fewer). Counting the $G$ NIC links on both sides reduces the savings to 22.6\% and 23.1\%. These counts do not price cable lengths or optics.
+
+\paragraph{How path length affects cost} Consider one fabric with $G$ endpoints, $n$ switches and uniform fabric degree $d$. Let $L$ be the demand-weighted mean hop count at full offered load. Peak directed load $r$ is at least the mean $GL/(nd)$, with equality for uniform load. If every switch uses $c$ ports for NICs and $d=P-c=cL$ for transit, then $n=G(1+L)/P$. Against the ideal three-tier count $5G/P$, this gives a saving of $(4-L)/5$.
+
+We can interpret the measured costs using $L_{\rm eff}=rnd/G$, an upper bound on $L$. For the original per-rail winners this gives 2.44--2.45 near the boundary and 2.76 and 3.17 at 32,768 endpoints per rail (128 and 64 ports). Substitution gives 31\%, 25\% and 17\%, close to the measured 29.0--29.5\%, 22.5\% and 15.0\%. This agreement is partly algebraic. With all ports in use, $nd=nP-G$, so
+\[
+ \frac{4-L_{\rm eff}}{5}
+ = 1-\frac{nP}{5G} + \frac{(1-r)nd}{5G}.
+\]
+The first two terms already give the measured saving. The calculation explains how the link budget changes with scale and provides no independent prediction of switch count.
+
+If the tree oversubscribes only the tier above aggregation, the same idealized accounting at endpoint oversubscription $\tau$ gives an RNG-to-tree switch ratio of $(\tau+L)/(3\tau+2)$. With $L=3$ it is 0.545 at $\tau=3$, close to RNG's reported 45\% saving, and 0.8 at $\tau=1$.
 
 \paragraph{The saving needs the LP split} The original winning RNG designs have ECMP $r$ of 2.2--12.1. On the six permutations that the 131,072-GPU all-rail RNG passed under LP splitting, ECMP gives $r=14.79$--$15.54$. The balanced Clos layouts carry leaf permutations at $r=1$ under ECMP. Whether an RNG above the boundary is worth building depends on how close its routing comes to the LP split, which \S\ref{sec:capacity} measures.
