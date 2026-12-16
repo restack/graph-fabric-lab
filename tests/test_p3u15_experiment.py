@@ -1,6 +1,7 @@
 """P3-U15 experiment kind: matched settings, leakage guards, checkpoints and the packet path."""
 
 import copy
+import importlib.util
 import json
 import logging
 import time
@@ -182,3 +183,15 @@ def test_a_transfer_run_follows_the_routing_and_carries_its_split(built):
                                          "seed": 1}, pt.transfer_static(static, build, ev), d, log, time.perf_counter())
     assert again["from_checkpoint"] and pt.diff(again, rec) == []
     assert np.isfinite(rec["completion"]["t_over_nic"])
+
+
+def test_diagnosis_splits_the_hottest_target_link_by_pair(built, tmp_path):
+    spec = importlib.util.spec_from_file_location("p3u15_diagnose", REPO / "scripts" / "p3u15_diagnose.py")
+    diagnose = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(diagnose)
+    d, out = built
+    static, build, ev = out["ring"]
+    out_cell = diagnose.cell(SMALL | {"checkpoint": d}, build)
+    assert out_cell["peak_target"] == pytest.approx(ev["fluid"]["transfer"], rel=1e-9)
+    assert 0 < out_cell["top5_share_of_peak"] <= 1 + 1e-9 and out_cell["pairs_on_peak"] >= 1
+    assert set(out_cell["mean_utilization"]) == {"transfer", "even"}
