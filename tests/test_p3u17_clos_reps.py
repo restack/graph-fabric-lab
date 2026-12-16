@@ -4,7 +4,7 @@ import copy
 import importlib.util
 import json
 import re
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import NamedTuple
 
@@ -102,8 +102,9 @@ RNG = {"oblivious": {"ring": [1.70, 1.75, 1.80], "all_to_all": [1.70, 1.72, 1.74
 TRANSPORT = {"fat_tree": (13996800, 43, 176128), "rng": (11664000, 36, 147456)}
 PROVENANCE = {("p3u11", 20480): ("ce21b6b16e6e97f3e4517c78c1d638ce01d8de87", "2026-12-15T07:19:17+00:00"),
               ("p3u11", 81920): ("62a2b3a9e93663464501c0551419cb93637f1c4d", "2026-12-15T09:56:31+00:00"),
-              ("p3u17", 20480): ("de950063d29d98046b53827fecfd2cafbf9d3df6", "2026-12-16T12:49:10+00:00"),
-              ("p3u17", 81920): ("1d176073a0045407803e25dc0b6b99a9625353df", "2026-12-16T14:05:56+00:00")}
+              # Synthetic reruns use their own names, distinct from the archived measurements.
+              ("p3u17", 20480): ("de950063d29d98046b53827fecfd2cafbf9d3df6", "2026-12-16T12:49:11+00:00"),
+              ("p3u17", 81920): ("1d176073a0045407803e25dc0b6b99a9625353df", "2026-12-16T14:05:57+00:00")}
 
 
 def _run(gpus, fabric, w, mode, seed, t_over_nic, phases, lb, paths, weights):
@@ -232,7 +233,7 @@ def make(gate, tmp_path, monkeypatch):
         record = u17_record(control, gpus, reps)
         for rec in (control, record):
             materialize(tmp_path / "results", rec)
-        monkeypatch.setitem(gate.CONTROL_DIGESTS, gpus, gate.control_digest(control))
+        monkeypatch.setitem(gate.CONTROL_DIGESTS, gpus, gate.record_digest(control))
         return World(record, control, tmp_path / "results", gpus)
     return build
 
@@ -596,12 +597,13 @@ def _u11_log_edit(old, new):
 
 
 def _rename_run(w):
-    w.record["run"] = w.record["run"].replace("T124910Z", "T124911Z")
+    moved = datetime.fromisoformat(w.record["started_utc"]) + timedelta(seconds=1)
+    w.record["run"] = f"{moved:%Y%m%dT%H%M%SZ}-{w.record['git']['commit'][:7]}"
     materialize(w.root, w.record)  # its own folder exists, but the name no longer follows the start time
 
 
 def _restart(w):
-    w.record["started_utc"] = "2026-12-16T12:49:11+00:00"
+    w.record["started_utc"] = (datetime.fromisoformat(w.record["started_utc"]) + timedelta(seconds=1)).isoformat()
 
 
 def _unknown_commit(w):
@@ -658,6 +660,9 @@ INTEGRITY = {
     "dirty flag not a boolean": lambda w: w.record["git"].update(dirty=0),
     "run name not the start time": _rename_run,
     "start time moved": _restart,
+    "mismatched seeds": lambda w: w.record.update(seeds=[1, 2]),
+    "mismatched kind": lambda w: w.record.update(kind="another_experiment"),
+    "unrepresentable time": lambda w: w.record.update(elapsed_s=10 ** 400),
     "elapsed time not the logged one": lambda w: w.record.update(elapsed_s=w.record["elapsed_s"] + 1),
     "config.yaml differs": _config_file,
     "run.log missing": _no_log,
@@ -690,8 +695,7 @@ def test_check_reports_a_broken_scale_without_raising(gate):
     gate.check(lambda *row: rows.append(row), {gate.EXPERIMENTS[g]: r for g, r in records.items()}.get, notes)
     broken = [(name, ok) for _, name, ok, _, _ in rows if name.startswith("20480")]
     fine = [(name, ok) for _, name, ok, _, _ in rows if name.startswith("81920")]
-    assert broken[0] == ("20480 GPUs: both records well formed and holding together (times, provenance, logs, U11 "
-                         "digest)", False)
+    assert broken[0] == ("20480 GPUs: record integrity (times, provenance, logs, archived digests)", False)
     assert all(not ok for name, ok in broken if " rule " in name) and len(broken) == len(fine) == 9
     assert all(ok for _, ok in fine)
     assert notes and all(" 81920 " in n for n in notes)
@@ -702,7 +706,20 @@ def test_check_reports_a_broken_scale_without_raising(gate):
 
 @pytest.mark.parametrize("gpus", SCALES)
 def test_control_digests_pin_the_stored_u11_records(gate, gpus):
-    assert gate.control_digest(json.loads(gate.CONTROLS[gpus].read_text())) == gate.CONTROL_DIGESTS[gpus]
+    assert gate.record_digest(json.loads(gate.CONTROLS[gpus].read_text())) == gate.CONTROL_DIGESTS[gpus]
+
+
+@pytest.mark.parametrize("gpus", SCALES)
+def test_archived_time_change_below_log_precision_is_invalid(gate, gpus):
+    rec, control = _stored_pair(gate, gpus)
+    assert gate.record_digest(rec) == gate.ARCHIVED_DIGESTS[rec["run"]]
+    c = rec["result"]["records"][0]["completion"]
+    c["t_s"] += 1e-12
+    c["t_over_nic"] = c["t_s"] / c["t_nic_s"]
+    assert not gate.log_check(rec, "U17") and not gate.timing(rec, "U17")
+    j = gate.judge(rec, gpus, control)
+    assert_invalid(j)
+    assert any("U17 archived run" in error for error in j["validity"]["integrity"])
 
 
 def _stored_pair(gate, gpus):
@@ -789,3 +806,29 @@ def test_stored_run_files_refuse_tampering(gate, gpus, name, tmp_path):
     j = gate.judge(rec, gpus, control, results=tmp_path)
     assert_invalid(j)
     assert j["validity"]["integrity"]
+
+
+@pytest.mark.parametrize("problem", ["wrong directory", "truncated JSON", "missing U17", "truncated U11"])
+def test_check_isolates_bad_newest_result(gate, tmp_path, monkeypatch, problem):
+    for gpus in SCALES:
+        _, control = _copy_runs(gate, gpus, tmp_path)
+        monkeypatch.setitem(gate.CONTROLS, gpus, gate.run_dir(control, tmp_path) / "result.json")
+    monkeypatch.setattr(gate, "RESULTS", tmp_path)
+    if problem == "truncated U11":
+        gate.CONTROLS[20480].write_text("{")
+    elif problem == "missing U17":
+        (gate.run_dir(stored(20480), tmp_path) / "result.json").unlink()
+    else:
+        newer = tmp_path / gate.EXPERIMENTS[20480] / "20990101T000000Z-0000000" / "result.json"
+        newer.parent.mkdir()
+        newer.write_text("{" if problem == "truncated JSON" else json.dumps(stored(20480)))
+
+    def latest(name):
+        return json.loads(max((tmp_path / name).glob("*/result.json")).read_text())
+
+    rows, notes = [], []
+    gate.check(lambda *row: rows.append(row), latest, notes)
+    rules = [(name, ok) for _, name, ok, _, _ in rows if name.startswith("20480 GPUs rule")]
+    assert len(rules) == 4 and all("INVALID" in name and not ok for name, ok in rules)
+    assert [ok for _, name, ok, _, _ in rows if name.startswith("81920")] == [True] * 9
+    assert notes and all(" 81920 " in note for note in notes)

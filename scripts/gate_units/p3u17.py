@@ -21,7 +21,7 @@ Both the U17 record and the U11 record it pairs with must also hold together on 
               holds the same config.yaml and the run.log
   log         run.log names the experiment, its seeds and that commit (not dirty), has one line per stage-1
               LP and per run that matches the record at the logged precision, and the record's elapsed time
-  digest      the U11 record is byte for byte the pinned one (CONTROL_DIGESTS, canonical JSON)
+  digest      the U11 control and the two archived U17 runs match their pinned canonical JSON
 A scale whose records fail any check, or whose input is missing, zero, NaN or of the wrong type, gets
 INVALID on both rules and no ratio is computed.
 
@@ -53,10 +53,15 @@ EXPERIMENTS = {20480: "p3u17-clos-reps-20480", 81920: "p3u17-clos-reps-81920"}
 # The stored U11 runs U17 pairs with, by directory: a later U11 rerun does not move the pairing.
 CONTROLS = {20480: REPO / "results/p3u11-packets-20480/20261215T071917Z-ce21b6b/result.json",
             81920: REPO / "results/p3u11-packets-81920/20261215T095631Z-62a2b3a/result.json"}
-# sha256 of each control's canonical JSON (control_digest): any change to the U11 record, on disk or in
+# sha256 of each control's canonical JSON (record_digest): any change to the U11 record, on disk or in
 # memory, invalidates the scale.
 CONTROL_DIGESTS = {20480: "e983ed419f40eae0771f55f6811f7c149340492df5c9ce7f1ffc191b057bbde0",
                    81920: "fce48fa64c8eecc9f31f43dae9208364a40906bfaca353e301e4d9c5de705f3e"}
+# A new U17 measurement has its own run name and may yield different times.
+ARCHIVED_DIGESTS = {
+    "20261216T124910Z-de95006": "932c69752566a6dab2816d99d68441f2ccc649832723db8bea6004a1c69d6e1d",
+    "20261216T140556Z-1d17607": "12d612f8370751a519cd461ac6cf36e570e57419848b58f7cb4fd417b98be7d9",
+}
 THRESHOLD = 1.15
 BAND = 0.05
 WORKLOADS = ("ring", "all_to_all")
@@ -164,9 +169,9 @@ def _static_view(st: dict) -> dict:
 # --- the records on their own: structure, timing, provenance, log, digest --------------------------------
 
 
-def control_digest(control: dict) -> str:
+def record_digest(record: dict) -> str:
     """sha256 of a record's canonical JSON (sorted keys, no whitespace)."""
-    text = json.dumps(control, sort_keys=True, separators=(",", ":"), allow_nan=True)
+    text = json.dumps(record, sort_keys=True, separators=(",", ":"), allow_nan=True)
     return hashlib.sha256(text.encode()).hexdigest()
 
 
@@ -302,6 +307,9 @@ def provenance(record: dict, label: str, results: Path = RESULTS) -> list[str]:
         return out + [f"{label}: commit {sha!r} is not a commit of this repository"]
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", experiment):
         return out + [f"{label}: experiment name {experiment!r}"]
+    for key in ("kind", "seeds"):
+        if not _same(record.get(key), record["config"][key]):
+            out.append(f"{label}: {key} differs from config")
     committed = _committed_config(sha, experiment)
     if committed is None or not _same(committed, record["config"]):
         out.append(f"{label}: config differs from experiments/{experiment}.yaml at {sha[:7]}")
@@ -384,10 +392,16 @@ def log_check(record: dict, label: str, results: Path = RESULTS) -> list[str]:
 def integrity(record: dict, gpus: int, control: dict, results: Path = RESULTS) -> list[str]:
     """Problems with either record on its own; empty when both hold together."""
     out = []
-    if control_digest(control) != CONTROL_DIGESTS[gpus]:
+    if record_digest(control) != CONTROL_DIGESTS[gpus]:
         out.append(f"U11 record is not the pinned {CONTROLS[gpus].relative_to(REPO)} (digest differs)")
+    expected = ARCHIVED_DIGESTS.get(record["run"])
+    if expected is not None and record_digest(record) != expected:
+        out.append(f"U17 archived run {record['run']} digest differs")
     for rec, label in ((record, "U17"), (control, "U11")):
-        out += timing(rec, label) + provenance(rec, label, results) + log_check(rec, label, results)
+        problems = provenance(rec, label, results)
+        out += timing(rec, label) + problems
+        if not problems:
+            out += log_check(rec, label, results)
     return out
 
 
@@ -413,10 +427,10 @@ def validity(record: dict, gpus: int, control: dict, results: Path = RESULTS) ->
     """The plan's checks of one scale: both records well formed and holding together, settings, planned runs,
     integrity, the stage-1 LPs against U11's, the pairing with the U11 records and the control reruns."""
     out = _empty(gpus)
-    out["malformed"] = structure(record, "U17") + structure(control, "U11")
-    if out["malformed"]:
-        return out
     try:
+        out["malformed"] = structure(record, "U17") + structure(control, "U11")
+        if out["malformed"]:
+            return out
         out |= _checks(record, gpus, control)
         out["integrity"] = integrity(record, gpus, control, results)
     except MALFORMED as e:
@@ -574,26 +588,34 @@ def spread(values) -> str:
     return f"{np.mean(values):.3f} [{min(values):.3f}, {max(values):.3f}]" if len(values) else "none"
 
 
-def check(gate, newest_result, notes) -> None:
-    for gpus, name in EXPERIMENTS.items():
-        try:
-            control = json.loads(CONTROLS[gpus].read_text())
-        except (OSError, ValueError) as e:
-            gate(UNIT, f"{gpus} GPUs: U11 control run", False, f"{CONTROLS[gpus].relative_to(REPO)}: {e}",
-                 "the stored p3u11 result.json")
-            continue
+def _judge_latest(gpus, newest_result):
+    name = EXPERIMENTS[gpus]
+    try:
+        control = json.loads(CONTROLS[gpus].read_text())
+    except (OSError, ValueError) as error:
+        return None, _invalid(_empty(gpus) | {"malformed": [f"U11 result.json: {error}"]})
+    # A copied result must not borrow the log and config of an older directory.
+    selected = max((RESULTS / name).glob("*/result.json"), default=None)
+    if selected is None:
+        return None, _invalid(_empty(gpus) | {"malformed": [f"no result.json for {name}"]})
+    try:
         record = newest_result(name)
-        if record is None:
-            gate(UNIT, f"{gpus} GPUs: Clos REPS run", False, "no result.json",
-                 f"run experiments/{name}.yaml" + (" once the coordinator authorizes it" if gpus == 81920 else ""))
-            continue
-        j = judge(record, gpus, control)
+    except (OSError, ValueError) as error:
+        return None, _invalid(_empty(gpus) | {"malformed": [f"U17 result.json: {error}"]})
+    if not isinstance(record, dict) or record.get("run") != selected.parent.name:
+        return None, _invalid(_empty(gpus) | {"integrity": ["U17 run does not match the selected directory"]})
+    return record, judge(record, gpus, control, results=RESULTS)
+
+
+def check(gate, newest_result, notes) -> None:
+    for gpus in EXPERIMENTS:
+        record, j = _judge_latest(gpus, newest_result)
         v = j["validity"]
-        gate(UNIT, f"{gpus} GPUs: both records well formed and holding together (times, provenance, logs, U11 digest)",
+        gate(UNIT, f"{gpus} GPUs: record integrity (times, provenance, logs, archived digests)",
              not v["malformed"] and v["integrity_ok"],
              f"malformed {v['malformed'][:3] or 'none'}; problems {v['integrity'][:3] or 'none'}",
              "every field present and finite; 0 < t_nic < T, T/t_nic = T / t_nic, LP times in [0, 3600] s; a clean run "
-             "of a real commit with its committed config and run name; run.log matches; U11 record is the pinned one")
+             "of a real commit with its committed config and run name; run.log matches; archived digests match")
         gate(UNIT, f"{gpus} GPUs: every planned run present, finished, traced and on the routing", v["run_ok"],
              f"settings differing from the plan: {v['config_diff'] or 'none'}; {v['runs']} of {v['expected']} runs "
              f"({v['duplicates']} duplicate, missing {v['missing'] or 'none'}, unplanned {v['unexpected'] or 'none'}, "
