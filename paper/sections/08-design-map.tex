@@ -21,7 +21,7 @@ Routing intelligence & ECMP or oblivious spray & Clos & The tree takes 1.17 on b
  & Load-aware spray or switch-local weights & Clos & REPS takes 1.60 and 1.62 on the RNG, hose weights 1.82 and 1.57, and shortest-path weights 4.84 and 2.68 (\S\ref{sec:weighted}). \\
  & A controller that knows the job's traffic matrix & Either, with headroom on the RNG & Oracle weights take 1.14 and 1.01 on the RNG against the tree's 1.16 and 1.10 under REPS, with LP $r$ of 0.70 and 0.68. They need per-destination weight groups and a new LP for each job or failure (\S\ref{sec:discussion}). \\
 \midrule
-Reservation & A fixed group of GPU racks on the 128-rack sparse RNG & Eight link-disjoint stars with explicit forwarding & At 12 GPU racks both center placements certify all admissible GPU demand and pass all 15 background samples. At 16, only one graph passes all three samples with inside centers and none with outside centers (\S\ref{sec:slice}). \\
+Reservation & A fixed group of GPU racks on the 128-rack sparse RNG & Eight link-disjoint stars with explicit forwarding & At 16 GPU racks both placements certify all admissible GPU demand. Background traffic passes 5/15 samples with inside centers and 0/15 with outside centers under Spraypoint. Unrestricted flows carry all 15 in either case, with no slack at outside centers (\S\ref{sec:slice}). \\
 \midrule
 Lossless transport & Single-path RoCE with one PFC class & Up-down Clos & In the 1,024-GPU test, seven RNG channels blocked one another throughout 1--2~ms on seed~1. The Clos routing admitted no dependency cycle (\S\ref{sec:pfc}). \\
 \midrule

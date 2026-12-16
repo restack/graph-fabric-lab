@@ -119,6 +119,8 @@ Paths are relative to the repository root. U0 through U19 refer to the numbered 
 |---|---|
 | All admissible GPU demands, including the introduction and conclusion | U14 §§1–2 and 6. Eight edge-disjoint stars carry D/8 each. Every directed arm carries part of one row or column. The static guarantee assumes per-path forwarding, with row and column sums at most eight and no traffic between the two groups. |
 | Table 6, all cells, port bounds and the 16-rack comparison | U14 §§3–5 and `results/p3u14-gpu-slice/20261216T004522Z-5cf7f75/result.json`. Group result.cases by racks and policy. Count certified graphs, then graphs where all three rows pass. Average r_split ratios against the same full row by seed, rack count and draw. The mean reserved link counts at 16 are 220 and 252.2. The outside bound 8/(24−m) permits equality at 16 and excludes it at 20. Inside requires at least 26 ports at 20. |
+| §6.6, unrestricted background routing at 16 GPU racks | U18 §§2–4, 8 and `results/p3u18-unrestricted-flow/20261216T150045Z-f903331/result.json`. Match (seed, draw, policy) to U14. Parse cases[].r_lo and r_up as rationals. All 45 pass at 1.0001, all gaps are below 1e−6. The outside upper bound peaks at 1.000000000196602 rounded up. The 25 paired changes comprise 15 outside and 10 inside. |
+| Exact outside optimum, post hoc | U18 §§9–11 and `results/p3u18-relay-exact/20261216T154754Z-f178da5/result.json`. All 15 path certificates have exact_one. Each relay cut forces one, the construction attains it and cases[].rho_up bounds the load off the relays. No all-permutation background claim. |
 | Coverage and limits | U14 §§4–7, `tests/test_p3u14_result.py` and `scripts/gate_units/p3u14.py`. Five 128-ToR graphs, 45 certificates, five inside port exclusions, 25 baseline cases and 210 LPs verified by re-solving. Sizes 13–15 and other placements were not tested. |
 
 ## 7. Failures
@@ -146,7 +148,7 @@ Each fit is an inference conditional on the stated traffic and routing. Sources 
 | ECMP or oblivious spray | U2:17; U5:95–117 (all-rail tree packet reference). |
 | Load-aware or local weights | U9:68–92,113–124 (REPS, hose, shortest). |
 | Known traffic matrix | U5:30–48,95–117,137–149,153–160; U10:159–163. |
-| Reservation | U14 §§2–6 and Table 6. Only GPU-to-GPU demand has an all-matrix guarantee on these graphs. |
+| Reservation | U14 §§2–6 and Table 6 for Spraypoint, U18 §§8–9 for unrestricted background flows. Only GPU-to-GPU demand has an all-matrix guarantee on these graphs. |
 | Lossless transport | U13 §§4–5 and Figure 6. The design preference is conditional on the up-down routing and single lossless class in the sparse 1,024-GPU experiment. |
 | Random link failures | U10:26–30,80–105,159–166. The optimized Clos column bounds what reweighting could recover. |
 | NIC-bearing switch failure | U10:83–105,136–147 and Table 7 result key. Static times tie only for the two trees and oracle. |

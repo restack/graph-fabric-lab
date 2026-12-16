@@ -159,7 +159,7 @@ Can part of a fixed RNG offer a stronger guarantee than the sampled permutations
 \paragraph{Who gives up the ports?} With eight distinct centers outside the GPU group, each GPU rack reserves eight uplinks, the minimum for sending eight units. Each center gives up $m$ links, leaving only $24-m$ to carry its own background demand of eight. Thus $r\ge 8/(24-m)$ on the remaining graph. With centers inside the group, a GPU rack serving as center $c$ times needs $8+c(m-2)$ ports. At $m=20$ even one turn requires 26 ports. This excludes the inside construction on this fabric.
 
 \begin{table}[t]
-\caption{GPU reservations on five graphs. Each entry gives outside / inside centers. GPU counts graphs with a certificate. Background counts graphs passing all three permutations. Cost is the mean paired ratio of peak link load after reservation to that before reservation. A dash marks the infeasible inside construction.}
+\caption{GPU reservations on five graphs. Each entry gives outside / inside centers. GPU counts graphs with a certificate. Background counts graphs passing all three permutations under Spraypoint. Cost is the mean paired ratio of peak link load after reservation to that before reservation. A dash marks the infeasible inside construction.}
 \label{tab:slice}
 \centering
 \footnotesize
@@ -178,4 +178,10 @@ GPU racks & GPU (of 5) & Background (of 5) & Cost \\
 
 \paragraph{Cost to other racks} We took the first valid set of arms found by a shortest-path search, without consulting background traffic. We compared the same three full-rate background permutations on each graph before and after removing the reserved links. GPU racks were silent in the baseline. We rebuilt Spraypoint ($p=4,h=2$) and optimized each permutation separately. All 210 LPs solved to optimality. The LP bounds and replayed peak load had to agree within $10^{-4}$ and stay at or below $1+10^{-4}$ to pass.
 
-At 12 GPU racks both constructions passed all 15 background samples (Table~\ref{tab:slice}). We did not test 13--15. At 16, the outside centers reserved fewer links on average (220 versus 252.2), yet passed none of the 15 samples. Inside centers passed five. The outside lower bound equals one at 16, so whether unrestricted routing could avoid overload remains open. At 20 it reaches two under any routing. Only the GPU group has an all-demand guarantee on the certified graphs.
+At 12 GPU racks both constructions passed all 15 background samples (Table~\ref{tab:slice}). We did not test 13--15. At 16, the outside centers reserved fewer links on average (220 versus 252.2), yet passed none of the 15 samples. Inside centers passed five. At 20 the outside lower bound reaches two under any routing. At 16 the bound is exactly one, leaving open whether the allowed paths caused the overload.
+
+\paragraph{Separating the path restriction from capacity} At $m=16$ we held the five graphs, reserved links and 15 background permutations fixed. We minimized peak directed load $r^*$ over splittable multicommodity flows on all remaining links. Each of the 112 background racks sent eight units to its assigned peer. Any rack, including a GPU rack, could forward traffic. We verified upper bounds by summing path flows in rational arithmetic and lower bounds from cuts and dual link lengths. Each gap was below $10^{-6}$.
+
+All 45 cases met the $1+10^{-4}$ limit. Without reservations $r^*$ ranged from 0.756 to 0.771, and with inside centers from 0.903 to 0.926 (rounded). With outside centers the cut gave $r^*\geq 1$ and the paths gave $r^*<1+2\times10^{-10}$. Thus the 25 overloads in the two reserved layouts arose from the Spraypoint path restriction on these samples.
+
+A separate post-hoc construction established $r^*=1$ exactly in all 15 outside cases. Each center sent and received one unit on each of its eight remaining links. We routed the residual demands on the graph without the centers and verified peak load below 0.918 there. This meets the cut bound but leaves no spare capacity at the centers. Only the GPU group has an all-demand guarantee. The background routes depend on the permutation.
