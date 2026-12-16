@@ -4,7 +4,7 @@
 - 토폴로지와 라우팅: P3-U5와 같은 RNG, [random regular](../topologies/rng-random-regular.md) d=46과 [Spraypoint](../routing/spraypoint.md) p=46, h=4
 - 트래픽: MoE all-to-all seed 1 하나. 두 워크로드 중 연결이 많아(57,344개) 무거운 쪽이다
 - 솔버: 그 행렬의 LP 하나(HiGHS PDLP)와 `htsim_graph` 실행 하나. 조건은 16비트 대조 `q16`뿐이다
-- 게이트: `scripts/gate_units/p3u16.py`의 P 행. 등록한 파일럿 설정, 깨끗한 실행, cgroup `memory.peak` ≤ 14 GiB
+- 게이트: `scripts/gate_units/p3u16.py`의 P 행. 등록한 파일럿 설정, 깨끗한 실행, 전체 실행과 같은 기록 감사(A1–A6), cgroup `memory.peak` ≤ 14 GiB
 - 보고와 노트: [P3-U16 노트](../../phase3/notes/u16.md) 10절
 
 T는 P3-U5에 이미 있는 대조값이라 양자화 결과를 미리 보여 주지 않는다. 체크포인트를 따로 두므로 전체 실행은 이 실행을 다시 쓰지 않는다.
