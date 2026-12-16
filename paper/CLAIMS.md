@@ -180,20 +180,23 @@ Singla et al. bound throughput from capacity and mean distance. Jyothi et al. co
 
 ## Appendix A. Audit trail
 
+The public IDs below resolve on the main branch. Sixteen of the original 22 IDs changed in the history cleanup. The correspondence is in `docs/commit-map.tsv`. Original result directory names and historical audit logs retain their development IDs.
+
+
 | Table 8 row | Rule, verdict and recorded changes |
 |---|---|
 | Reproduction | P1:5,39–49. The six entries include settings as well as tolerances. |
 | Phase 2 | P2:24–37,88–100 lists the four commits, normalization tie, sample reduction, added cut, omitted failure size, expansion tolerances and wiring choice. |
 | Cost search | U1:12–16,22–34,65–75,77–82; `.audit/p3u1.tsv`, preregister and budget rows. |
-| Collective LP | U2:13–20,53–62,123–128; `.audit/p3u2.tsv`, b9b05b3. |
-| Simulator validation | U3:87–111; validation config/gates commit 4b7f28a. Seven of nine checks pass; both failures and both measurement fixes are identified in the note. The 8 ms held-out checks in §3 count separately. |
-| Transport | U4:14–24,162–171; `.audit/p3u4.tsv`, ea6feed. |
-| Weighted splitting | U5:17–24,139–149,162–165; `.audit/p3u5.tsv`, 9b522b2. |
-| Smallest p | U6:15–35,95–116; `.audit/p3u6.tsv`, 02ba956. |
-| Review checks | U7:4–27,87–94,108–136; `.audit/p3u7.tsv`, 1964cdd. |
-| Tier crossover | U8:46–56,103–109,132–159; `.audit/p3u8.tsv` preregister/correction/rebuild rows (1807c85, 81058d9, 281f297). Post-hoc review and result rows correspond to Table 9. Follow-up rows and U8 §11 document the two separate retries. |
-| Switch-local and sensitivity | U9:13–25,115–124,151–169; `.audit/p3u9.tsv`, 83dcf7f. |
-| Failures | U10:10,64–76,107–125,127–134; `.audit/p3u10.tsv`, 70b27af and the correction to the post-run hash interpretation. |
+| Collective LP | U2:13–20,53–62,123–128; `.audit/p3u2.tsv`, ed96c41. |
+| Simulator validation | U3:87–111; validation config/gates commit 15d1960. Seven of nine checks pass; both failures and both measurement fixes are identified in the note. The 8 ms held-out checks in §3 count separately. |
+| Transport | U4:14–24,162–171; `.audit/p3u4.tsv`, 4030e23. |
+| Weighted splitting | U5:17–24,139–149,162–165; `.audit/p3u5.tsv`, 6eb47ad. |
+| Smallest p | U6:15–35,95–116; `.audit/p3u6.tsv`, 49fb740. |
+| Review checks | U7:4–27,87–94,108–136; `.audit/p3u7.tsv`, 4d726d1. |
+| Tier crossover | U8:46–56,103–109,132–159; `.audit/p3u8.tsv` preregister/correction/rebuild rows (6fa0c23, a3c01d4, 998a691). Post-hoc review and result rows correspond to Table 9. Follow-up rows and U8 §11 document the two separate retries. |
+| Switch-local and sensitivity | U9:13–25,115–124,151–169; `.audit/p3u9.tsv`, 570826b. |
+| Failures | U10:10,64–76,107–125,127–134; `.audit/p3u10.tsv`, 22acafb and the correction to the post-run hash interpretation. |
 | One rail | U11 plan and decisions.tsv at ce21b6b. U11 §7 documents the interrupted run, the change from three to one packet worker at 62a2b3a and the 12 LPs and six packet runs marked from_checkpoint. The original log is in `results/p3u11-packets-81920/20261215T072341Z-ce21b6b/`. |
 | All-rail adversary | U12 §§1–8 in 49cab77. The pilot used seed 99. The five supplementary solves are distinct from the registered three graph seeds × three draws. U12 §9.8 records the rounding corrections and the additional integrity checks. |
 | PFC | U13 §§1–2 in 65f9ec3 fixed the static H4 criterion after the original U4 flow rates were known. U13 §3 in e073bfe specified the additional window after the first six replays. The later runs are an exploratory check using the same RNG seeds. |

@@ -1,12 +1,12 @@
 \section*{Artifact and data availability}
 
-The repository \url{https://github.com/restack/graph-fabric-lab} contains rnglab, its tests, the uet-htsim overlay and build script, and experiment configurations with explicit seeds. Each completed run directory contains the configuration, log and results. For PFC we save paused link IDs and bytes held per input--output pair so readers can repeat the cycle test without raw packet traces. The file \texttt{paper/CLAIMS.md} maps claims to their sources. Appendix~\ref{app:rules} identifies the commits that set the rules. The file \texttt{docs/commit-map.tsv} maps earlier development commits to their IDs after we removed third-party articles and talk material from the history. The repository retains the RNG paper under CC~BY~4.0.
+The repository \url{https://github.com/restack/graph-fabric-lab} provides rnglab, tests, the uet-htsim overlay and build script. Each run includes a configuration with seeds, log and results. PFC records preserve paused links and bytes per turn. Appendix~\ref{app:rules} cites public commits. See \path{paper/CLAIMS.md} for evidence and \path{docs/commit-map.tsv} for IDs changed when third-party material was removed. The RNG paper remains under CC~BY~4.0.
 
-The wiring audit, longer simulator checks and 262,144-GPU retry recorded uncommitted changes. We solved all seven 131,072-GPU random-sample LPs afresh on clean commit \texttt{b7ae8d7}. The search checkpoints each verified optimum. The published records let readers replay screening and selection without those checkpoints.
+The wiring audit, longer simulator checks and 262,144-GPU retry recorded uncommitted changes. All seven random-sample LPs at 131,072 GPUs were solved again on clean commit \texttt{b7ae8d7}. The results suffice to replay screening and selection without checkpoints.
 
 The 81,920-GPU packet run exhausted memory while processing three traces concurrently. We resumed with one worker, reusing the 12 static LPs and six completed packet runs. The simulation code and all inputs affecting the measurements were unchanged.
 
-The switch-local and sensitivity experiments share a checkpoint directory. We corrected the cache key to include the requested weighting schemes and parameters. Earlier sensitivity records can include unused schemes from the first run. All 34 requested local split loads agreed with a fresh computation without checkpoints. Packet timings come from the archived runs.
+The switch-local and sensitivity runs shared a cache. We added schemes and parameters to its key. Early records may include unused schemes. All 34 requested local loads matched fresh computations. Packet times are from the archived runs.
 
 \begin{acks}
 The author used Anthropic's Claude through Claude Code for software implementation, experiment automation and manuscript preparation, and OpenAI Codex for code and manuscript revisions and follow-up experiments. The author designed the study, reviewed the methodology, experimental results and scientific claims, and takes full responsibility for the accuracy and integrity of this work.
