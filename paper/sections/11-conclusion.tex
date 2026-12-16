@@ -2,7 +2,7 @@
 
 No tested RNG used fewer switches than a two-tier Clos per rail, which carries rail-aligned traffic at full rate with even splitting. The boundary of $4P^2$ GPUs for eight rails grows quadratically with the equal-rate port count $P$. At 256 ports it would reach 262,144 GPUs. We tested the crossover at 64 and 128 ports.
 
-Above the boundary, per-rail RNGs saved 15--30\% of switches against an ideal Clos on sampled permutations with LP splitting. Adversarial permutations overloaded the first two winners. The enlarged designs passed the expanded sample with 27.6\% fewer switches and 34--35\% fewer fabric links than the wired Clos.
+Above the boundary, per-rail RNGs saved 15--30\% of switches against an ideal Clos on sampled permutations with LP splitting. Adversarial permutations overloaded the first two winners. The enlarged designs passed the expanded sample with 27.6\% fewer switches and 34--35\% fewer fabric links than the wired Clos. On separate 128-rack graphs we guaranteed full bandwidth within 12 GPU racks using explicit paths. The other racks passed every sampled permutation at that size.
 
 The hardware savings come with a routing requirement. On one rail of each enlarged design, even packet spraying took 21--50\% longer on the RNG than on the Clos. With weights computed for the exact job matrix, both collectives finished within 14\% of the NIC bound on the RNG. We excluded the time to compute and install the weights. Whether a controller can track changing demand remains open.
 

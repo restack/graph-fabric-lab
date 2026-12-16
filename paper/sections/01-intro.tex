@@ -6,11 +6,12 @@ When does a random-graph fabric suit AI training? A switch count answers that qu
 
 Our packet workloads stay within rails. An all-rail RNG additionally connects endpoints across rails.
 
-We make five contributions.
+We make six contributions.
 \begin{enumerate}
 \item A reimplementation of RNG's graph generator, Spraypoint, oversubscription LP and closed-form model from public material, checked against the paper's figures (\S\ref{sec:repro}).
 \item Switch counts for all-rail and per-rail designs (\S\ref{sec:cost}). An RNG that carries a permutation of nonadjacent switches at full rate needs at least $3G/P$ switches for $G$ graphics processing units (GPUs) and $P$ ports per switch. A fully populated two-tier Clos per rail meets this bound. Adversarial permutations overload five sampled RNG designs. Two adversarial tests of a 131,072-GPU all-rail design remain inconclusive.
 \item A comparison of traffic splits (\S\ref{sec:capacity}). Even splitting overloads the RNG at 134 of 788 points with inter-switch traffic and the tree at none of its 314 points. Neither recycled entropy packet spraying (REPS) nor local weights close the packet-level gap. We show how job-specific weights realize the LP split in a fluid model and test them on ring all-reduce and mixture-of-experts (MoE) all-to-all. We also trace a seven-channel circular wait under priority flow control (PFC).
+\item A way to reserve full bandwidth for a subset of GPU racks on an existing RNG (\S\ref{sec:slice}). We certify every admissible demand within the subset and measure the cost to other racks on matched traffic samples.
 \item A failure analysis (\S\ref{sec:failures}). With job-specific weights, the RNG ties the per-rail Clos after a switch failure and slows less under 10\% random link loss (1.11 against 1.60 with an LP split), using 21\% more switches.
 \item A design map that turns these results into guidance, each entry tied to its evidence (\S\ref{sec:map}).
 \end{enumerate}

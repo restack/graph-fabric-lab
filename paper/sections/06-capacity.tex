@@ -132,3 +132,33 @@ On each seed, all 3,072 directed RNG links formed one strongly connected compone
 On seed~1, 266 outputs stayed paused, 250 survived pruning and seven formed a cycle (Figure~\ref{fig:pfc}). For example, 116,480 bytes from switch~10 waited at switch~11 for the output to switch~43. Seeds~2 and~3 had 68 and 8 paused outputs but no surviving cycle. The Clos had no continuously paused outputs.
 
 We then replayed the same RNG inputs for 3~ms and examined the last millisecond. This post-hoc check found the same cycle and byte counts on seed~1 and a six-link cycle on seed~2. Seed~3 had 32 slow pairs and no detected cycle.
+
+\subsection{Reserving bandwidth for GPU racks}\label{sec:slice}
+
+Can part of a fixed RNG offer a stronger guarantee than the sampled permutations of \S\ref{sec:cost}? We use five instances of the sparse 128-ToR fabric, with eight NIC ports and 24 full-duplex fabric ports per rack. We designate the first $m$ racks as GPU racks before inspecting the wiring. The remaining racks exchange background traffic. The two groups communicate only within their respective groups.
+
+\paragraph{A certificate for every admissible GPU demand} We reserve eight stars. Each star has one center and one path (an arm) from each GPU rack to that center. A center's own arm has length zero. Arms may meet at switches but share no physical links, even across stars. Route one eighth of every demand via each center, reversing the destination's arm on the way out. For a nonnegative demand matrix $D$ with row and column sums at most eight, the load on the arm of rack $i$ toward a center is at most $\sum_j D_{ij}/8 \le 1$. The reverse load is at most $\sum_j D_{ji}/8 \le 1$. These inequalities cover every reserved link direction. The proof assumes fluid splitting, nonblocking switches and explicit path forwarding. Packet-level realization remains open.
+
+\paragraph{Who gives up the ports?} With eight distinct centers outside the GPU group, each GPU rack reserves eight uplinks, the minimum for sending eight units. Each center gives up $m$ links, leaving only $24-m$ to carry its own background demand of eight. Thus $r\ge 8/(24-m)$ on the remaining graph. With centers inside the group, a GPU rack serving as center $c$ times needs $8+c(m-2)$ ports. At $m=20$ even one turn requires 26 ports. This excludes the inside construction on this fabric.
+
+\begin{table}[t]
+\caption{GPU reservations on five graphs. Each entry gives outside / inside centers. GPU counts graphs with a certificate. Background counts graphs passing all three permutations. Cost is the mean paired ratio of peak link load after reservation to that before reservation. A dash marks the infeasible inside construction.}
+\label{tab:slice}
+\centering
+\footnotesize
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+GPU racks & GPU (of 5) & Background (of 5) & Cost \\
+\midrule
+4  & 5 / 5 & 5 / 5 & 1.034 / 1.038 \\
+8  & 5 / 5 & 5 / 5 & 1.078 / 1.082 \\
+12 & 5 / 5 & 5 / 5 & 1.138 / 1.132 \\
+16 & 5 / 5 & 0 / 1 & 1.311 / 1.192 \\
+20 & 5 / --- & 0 / --- & 2.729 / --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Cost to other racks} We took the first valid set of arms found by a shortest-path search, without consulting background traffic. We compared the same three full-rate background permutations on each graph before and after removing the reserved links. GPU racks were silent in the baseline. We rebuilt Spraypoint ($p=4,h=2$) and optimized each permutation separately. All 210 LPs solved to optimality. The LP bounds and replayed peak load had to agree within $10^{-4}$ and stay at or below $1+10^{-4}$ to pass.
+
+At 12 GPU racks both constructions passed all 15 background samples (Table~\ref{tab:slice}). We did not test 13--15. At 16, the outside centers reserved fewer links on average (220 versus 252.2), yet passed none of the 15 samples. Inside centers passed five. The outside lower bound equals one at 16, so whether unrestricted routing could avoid overload remains open. At 20 it reaches two under any routing. Only the GPU group has an all-demand guarantee on the certified graphs.

@@ -12,4 +12,4 @@
 
 \paragraph{What we did not count} Cost here is switches, links and used ports. Cable lengths, optics, wiring effort and expansion units are not included. We did not test the transport behind RNG \S8's production benchmark, which splits each flow over tens of flowlets and picks among them partly by latency, and which matched a production fat tree's throughput on 127 concurrent flows~\cite{rng2026}.
 
-\paragraph{Mixed traffic} Storage, checkpoint or inference traffic may cross rails. A per-rail Clos carries it only through PXN or a separate network, while an RNG or an all-rail tree carries it directly. How a mixed load shifts the map is future work.
+\paragraph{Mixed traffic} Storage, checkpoint or inference traffic may cross rails. A per-rail Clos carries it only through PXN or a separate network, while an RNG or an all-rail tree carries it directly. The reservations in \S\ref{sec:slice} isolate two disjoint traffic sets. They leave open the cost of traffic between the groups.

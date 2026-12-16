@@ -1,6 +1,6 @@
 # Claims ledger
 
-Paths are relative to the repository root. U0 through U13 refer to the numbered files in `phase3/notes/` (for example, U7:63–68 means lines 63–68 of `phase3/notes/u7.md`). P1, P2 and P3 refer to the respective phase README files. `s2r` is `phase0/section2-revised.md`, `rw` is `phase0/related-work.md`, and `sp` is `docs/routing/spraypoint.md`. Result paths below are fields of the stored `result.json`. Table rows cite the source for every cell, including denominators and reference fabrics.
+Paths are relative to the repository root. U0 through U14 refer to the numbered files in `phase3/notes/` (for example, U7:63–68 means lines 63–68 of `phase3/notes/u7.md`). P1, P2 and P3 refer to the respective phase README files. `s2r` is `phase0/section2-revised.md`, `rw` is `phase0/related-work.md`, and `sp` is `docs/routing/spraypoint.md`. Result paths below are fields of the stored `result.json`. Table rows cite the source for every cell, including denominators and reference fabrics.
 
 ## Abstract, introduction and conclusion
 
@@ -9,7 +9,7 @@ Paths are relative to the repository root. U0 through U13 refer to the numbered 
 | Amazon deployment, direct ToR graph, passive shuffle, distributed routing, 9–45% reported saving and training as future work | RNG abstract, §§1, 2, 5, 9.4; s2r:35–38,59,84–86,128–129,245. Priority at hyperscale is the author's qualified literature assessment, rw:72–80. |
 | More than a decade of expander research | Jellyfish (2012), Xpander (2016), Kassing (2017), Namyar (2021); bibliography and §10 below. |
 | Even split serves intact connected Clos planes. An all-rail RNG connects different rails. Routing must approach an optimized split to obtain the measured performance | U0:36–55; U2:13–18; U7:29–48; U5:131–151; U9:68–105,115–124. A conclusion about the tested routes and matrices. Finite hashes can collide (U4:157–159). |
-| Per-rail crossover intervals, 15–30% savings against the ideal Clos, five overloaded designs and two enlarged designs | §5 rows below, U7:63–68,98–106; U8:15–19,132–159. The original cost sweep uses the ideal per-rail Clos. Table 9 and U8 §10 give the two post-hoc comparisons against wired layouts. |
+| Per-rail crossover intervals, 15–30% savings against the ideal Clos, five overloaded designs and two enlarged designs | §5 rows below, U7:63–68,98–106; U8:15–19,132–159. The original cost sweep uses the ideal per-rail Clos. Table 10 and U8 §10 give the two post-hoc comparisons against wired layouts. |
 | 4,096 GPUs, oblivious 1.95/1.75, oracle 1.14/1.01, controller requirements | U5:74–85,95–117,153–160; the packet reference is the all-rail tree. |
 | 4,096 GPUs, ring and MoE times of 1.57–4.84 times the NIC bound with even spray, REPS or local weights, 1.14/1.01 with job-specific weights | U5:74–85 (oblivious 1.95/1.75, REPS 1.60/1.62, oracle 1.14/1.01) and U9 Part A (shortest 4.84/2.68, hose 1.82/1.57). |
 | Among the schemes tested at 4,096 GPUs, only the oracle matches the all-rail tree on both packet-level collectives | §6 Table 5. The separate, larger comparisons in Figure 5 use one plane of each fabric and include only even and oracle spray on the RNG. |
@@ -17,7 +17,7 @@ Paths are relative to the repository root. U0 through U13 refer to the numbered 
 | Introduction, inconclusive test at 131,072 GPUs | U12 §§4, 9.1–9.3 and §5 below. This tests the single graph spanning all rails, independently of the two per-rail packet experiments. |
 | Abstract, introduction and conclusion, a seven-channel wait over 1 ms at 1,024 GPUs | U13 §§1, 4–5 and §6.5 below. The sparse RNG permutation had LP r of 0.914–0.921 on seeds 1–3 (rounded, U4 records for roce-pfc, phases[0].lp_r). The cycle is from the first seed. The conclusion concerns one simulated clock interval. |
 | 134/788 active RNG points (1,038 total), tree 0/314 active; exact fluid realization; worst modeled 1.11 versus 5.33 at 10% failed links, 232 RNG switches versus 192 in the per-rail Clos | U2:17; U5:30–35; U10:26–30,78–105. These failure results assume routing has converged. |
-| Scope, release contents and decision history | §3 and Appendix A below; `experiments/*.yaml`, `results/`, `.audit/`, `decisions.tsv`. The original four axes and mixed-traffic question come from `phase3/PLAN.md` §8. U13 adds lossless transport. |
+| Scope, release contents and decision history | §3 and Appendix A below; `experiments/*.yaml`, `results/`, `.audit/`, `decisions.tsv`. The original four axes and mixed-traffic question come from `phase3/PLAN.md` §8. U13 adds lossless transport and U14 adds bandwidth reservations. |
 
 ## 2. Background
 
@@ -50,7 +50,7 @@ Paths are relative to the repository root. U0 through U13 refer to the numbered 
 
 | Paper and table claims | Evidence |
 |---|---|
-| Figure-by-figure reproduction results | P1:5,39–49,53–76. Table 2 gives the qualitative summary and Table 10 gives the measurements. Appendix A distinguishes tolerances informed by pilot data. |
+| Figure-by-figure reproduction results | P1:5,39–49,53–76. Table 2 gives the qualitative summary and Table 11 gives the measurements. Appendix A distinguishes tolerances informed by pilot data. |
 | Figure 7, p=2 CDF and p=16 three-hop share; 62 distinct neighbors inferred; two wiring choices, 0.9253/0.9256 | P1:31,49,57–58, sp:15–25. `scripts/gates.py` tests all seed extrema against 0.920 ± 0.015. The later 0.925 pixel reading is diagnostic. |
 | Figure 11 default, model and LP errors by panel, mean bias, h tolerance miss; interpretation of n panel | P1:35,60–64. Secondary model selection is an inference from the smaller error. |
 | Figure 12 cuts, quartiles, 17 versus 35 first hops and tie sensitivity; routing entries at 10K | P1:32,65–69. |
@@ -79,7 +79,7 @@ Paths are relative to the repository root. U0 through U13 refer to the numbered 
 | Five further permutations from the dual-price search | U12 §9.3, same result.search entries with LP records, excluding repeated proposals. Three Optimal and two Unknown. Maximum r_split 0.98580. Replay uses full demand and hop-by-hop proportions in `adversarial_audit.realized_load`. These runs are outside the registered nine. |
 | Inconclusive all-rail check at 262,144 GPUs | U8 §11 and `results/p3u8-resume-262144/20261215T025842Z-0cc585b/result.json` → result.lps[0].status, r_feasible null. The per-rail result at this GPU count is a separate, smaller LP. |
 | Search sample exception, discrete pruning, 1/(P+1) theoretical margin | U8:48–56,113–128,169–176. |
-| Table 9 and §5.3, two five-pod layouts, full versus balanced ECMP, 60 LPs and per-hop replay | U8 §10, `results/p3u8-crossover-audit/20261214T023447Z-ae40bcb/result.json` → result.cases[].clos and designs[].records, stats, saving. Post-hoc check with the original p=3, h=4 and one 3% increase rounded up. Ideal denominators 1,600/3,200, wired 1,624/3,216. Passing counts 1,176/2,328, savings 26.5%/27.25% ideal and 27.59%/27.61% wired. |
+| Table 10 and §5.3, two five-pod layouts, full versus balanced ECMP, 60 LPs and per-hop replay | U8 §10, `results/p3u8-crossover-audit/20261214T023447Z-ae40bcb/result.json` → result.cases[].clos and designs[].records, stats, saving. Post-hoc check with the original p=3, h=4 and one 3% increase rounded up. Ideal denominators 1,600/3,200, wired 1,624/3,216. Passing counts 1,176/2,328, savings 26.5%/27.25% ideal and 27.59%/27.61% wired. |
 | Fabric links, resized 64- and 128-port designs | U8 §10 and U11 §4. With 8 planes, 147 or 291 ToRs per plane and degree 46 or 92, count 8nd/2 links. The balanced three-tier Clos has G links per tier transition, confirmed by half the sum of directed arc capacities from aifabric.per_rail_clos. The totals are 27,048 / 40,960 and 107,088 / 163,840. Adding G NIC links to each side changes 34.0% and 34.6% savings to 22.6% and 23.1%. No optical cost estimate. |
 | Effective hop bound 2.44–2.45, 2.76, 3.17 and illustrative savings of 31/25/17%. Oversubscription τ, 0.545/0.8 examples and ECMP 2.2–12.1 | U8:161–175, U1:79–82. For demand G and nd arcs, peak load r bounds the mean GL/(nd). Hence L ≤ rnd/G. If nd = nP − G, the difference between (4 − L_eff)/5 and 1 − nP/(5G) is exactly (1 − r)nd/(5G). The expression reuses n and does not independently predict it. |
 
@@ -109,6 +109,14 @@ Paths are relative to the repository root. U0 through U13 refer to the numbered 
 | Post-hoc 2–3 ms replay | U13 §§3, 5. `results/p3u13-pfc-later/20261215T174036Z-e073bfe/result.json` → result.records. The RNG graph and demand hashes match the original by seed. Seed 1 repeats the seven-link cycle and byte counts, seed 2 has six cyclic channels, and seed 3 has 32 slow pairs with no detected cycle. |
 | Figure 6, switch IDs and all 13 labels | Both U13 records above → persistent.cycle. Each row contains the incoming and outgoing link IDs, three consecutive switch IDs and the bytes from the first link queued for the second throughout the window. Match against observation.held. For seed 1 in the registered replay and seed 2 in the post-hoc replay, `paper/scripts/figures.py` → pfc_cycles divides by 1,024 and rounds to whole KiB. The first turn on seed 1 held 116,480 B at switch 11. The minima were 108,800 B and 89,152 B. |
 
+### 6.6. GPU rack reservations
+
+| Claim | Evidence |
+|---|---|
+| All admissible GPU demands, including the introduction and conclusion | U14 §§1–2 and 6. Eight edge-disjoint stars carry D/8 each. Every directed arm carries part of one row or column. The static guarantee assumes per-path forwarding, with row and column sums at most eight and no traffic between the two groups. |
+| Table 6, all cells, port bounds and the 16-rack comparison | U14 §§3–5 and `results/p3u14-gpu-slice/20261216T004522Z-5cf7f75/result.json`. Group result.cases by racks and policy. Count certified graphs, then graphs where all three rows pass. Average r_split ratios against the same full row by seed, rack count and draw. The mean reserved link counts at 16 are 220 and 252.2. The outside bound 8/(24−m) permits equality at 16 and excludes it at 20. Inside requires at least 26 ports at 20. |
+| Coverage and limits | U14 §§4–7, `tests/test_p3u14_result.py` and `scripts/gate_units/p3u14.py`. Five 128-ToR graphs, 45 certificates, five inside port exclusions, 25 baseline cases and 210 LPs verified by re-solving. Sizes 13–15 and other placements were not tested. |
+
 ## 7. Failures
 
 | Claim | Evidence |
@@ -116,7 +124,7 @@ Paths are relative to the repository root. U0 through U13 refer to the numbered 
 | 960-ToR 3:1 comparison, correlated failure units, 0.2 and 20.6–382.6 percentage points relative to intact r, 96 live ToRs, 19.3% versus 4.9%, unmatched ECMP results | P2:11–17,24–37,55–76. A stalled multi-room job is an inference. |
 | 4,096 GPUs, eight planes, roles, link counts, routing rebuild, role samples, nested link trials, workload differences and pxn1/pxn7 | U10:22–62. Rates are static after convergence; fluid checks use a separate max-min model. |
 | Rule, baseline denominators, 1% decision margin, fluid exception and no triggered packet run | U10:64–76,107–125. |
-| Table 6, every cell, including intact, single-link and backup treatments | U10:80–105,136–147; `results/p3u10-failures/20261209T063817Z-70b27af/result.json` → result.slowdowns. Maximum self or over_clos by fabric, model, loss fraction, method and treatment across seed, instance and workload. In particular max over_clos for RNG/tor/ecmp/pxn7 is 2.882022. |
+| Table 7, every cell, including intact, single-link and backup treatments | U10:80–105,136–147; `results/p3u10-failures/20261209T063817Z-70b27af/result.json` → result.slowdowns. Maximum self or over_clos by fabric, model, loss fraction, method and treatment across seed, instance and workload. In particular max over_clos for RNG/tor/ecmp/pxn7 is 2.882022. |
 | Slowdowns and absolute time for spray, oracle and Clos LP, headroom, 8/7 and 4/3, bundle loss, fixed-seed rebuilds, leaf and ToR NIC counts, 1.65 mean versus 2.07 worst | U10:80–105,127–147,159–166. `scripts/gate_units/p3u10.py` → `_seed_control` regenerates the seed-1 permutation for trial index 1. Changed next-hop rows 6.207%/28.218%, r 2.733696 → 2.988142/3.350455, intact seed-2 control 3.130435. No causal decomposition. |
 | Resource disparity 21% more switches and 30% more inter-switch links; 64 spines, static solve delays, stale weights, sensitivity 1.206/1.857 | U10:26–30,120–125,159–166. Frequency scaling is a conditional inference. |
 
@@ -124,19 +132,20 @@ Paths are relative to the repository root. U0 through U13 refer to the numbered 
 
 Each fit is an inference conditional on the stated traffic and routing. Sources cover the condition, fit and numerical evidence in each row.
 
-| Row in Table 7 | Evidence |
+| Row in Table 8 | Evidence |
 |---|---|
 | Rail-aligned collectives | U7:31–48 (within-rail LP/ECMP; three switch ratios); U8:15–19 (tier scope). |
 | Cross-rail traffic without PXN | U7:31–48 (path availability and three-way counts); U8:27–42,175–176 (connectivity); `phase3/PLAN.md` §8 (mixed traffic deferred). |
 | At/below tier boundary | U7:77–94 (conditional proof), U8:132–159 (sampled, proved and model-only losses). |
-| Above tier boundary | U8:15–19,83–101,132–159,174 (ideal counts), U8 §10 and Table 9 (resized sample against balanced wiring), U11 §4 and Figure 5 (paired packet times), U8 §11.1 and U12 §9 (extent of all-rail testing). |
+| Above tier boundary | U8:15–19,83–101,132–159,174 (ideal counts), U8 §10 and Table 10 (resized sample against balanced wiring), U11 §4 and Figure 5 (paired packet times), U8 §11.1 and U12 §9 (extent of all-rail testing). |
 | Larger radix | U8:40–44,178–186; doubling P multiplies 4P² by four. At P = 256 the eight-rail boundary is 262,144 GPUs by substitution only. |
 | ECMP or oblivious spray | U2:17; U5:95–117 (all-rail tree packet reference). |
 | Load-aware or local weights | U9:68–92,113–124 (REPS, hose, shortest). |
 | Known traffic matrix | U5:30–48,95–117,137–149,153–160; U10:159–163. |
+| Reservation | U14 §§2–6 and Table 6. Only GPU-to-GPU demand has an all-matrix guarantee on these graphs. |
 | Lossless transport | U13 §§4–5 and Figure 6. The design preference is conditional on the up-down routing and single lossless class in the sparse 1,024-GPU experiment. |
 | Random link failures | U10:26–30,80–105,159–166. The optimized Clos column bounds what reweighting could recover. |
-| NIC-bearing switch failure | U10:83–105,136–147 and Table 6 result key. Static times tie only for the two trees and oracle. |
+| NIC-bearing switch failure | U10:83–105,136–147 and Table 7 result key. Static times tie only for the two trees and oracle. |
 | Panel versus pod | P2:33–35,55–76. One panel isolates live demand. Removing a pod also removes servers. |
 
 ## 9. Discussion
@@ -183,7 +192,7 @@ Singla et al. bound throughput from capacity and mean distance. Jyothi et al. co
 The public IDs below resolve on the main branch. Sixteen of the original 22 IDs changed in the history cleanup. The correspondence is in `docs/commit-map.tsv`. Original result directory names and historical audit logs retain their development IDs.
 
 
-| Table 8 row | Rule, verdict and recorded changes |
+| Table 9 row | Rule, verdict and recorded changes |
 |---|---|
 | Reproduction | P1:5,39–49. The six entries include settings as well as tolerances. |
 | Phase 2 | P2:24–37,88–100 lists the four commits, normalization tie, sample reduction, added cut, omitted failure size, expansion tolerances and wiring choice. |
@@ -194,12 +203,13 @@ The public IDs below resolve on the main branch. Sixteen of the original 22 IDs 
 | Weighted splitting | U5:17–24,139–149,162–165; `.audit/p3u5.tsv`, 6eb47ad. |
 | Smallest p | U6:15–35,95–116; `.audit/p3u6.tsv`, 49fb740. |
 | Review checks | U7:4–27,87–94,108–136; `.audit/p3u7.tsv`, 4d726d1. |
-| Tier crossover | U8:46–56,103–109,132–159; `.audit/p3u8.tsv` preregister/correction/rebuild rows (6fa0c23, a3c01d4, 998a691). Post-hoc review and result rows correspond to Table 9. Follow-up rows and U8 §11 document the two separate retries. |
+| Tier crossover | U8:46–56,103–109,132–159; `.audit/p3u8.tsv` preregister/correction/rebuild rows (6fa0c23, a3c01d4, 998a691). Post-hoc review and result rows correspond to Table 10. Follow-up rows and U8 §11 document the two separate retries. |
 | Switch-local and sensitivity | U9:13–25,115–124,151–169; `.audit/p3u9.tsv`, 570826b. |
 | Failures | U10:10,64–76,107–125,127–134; `.audit/p3u10.tsv`, 22acafb and the correction to the post-run hash interpretation. |
 | One rail | U11 plan and decisions.tsv at ce21b6b. U11 §7 documents the interrupted run, the change from three to one packet worker at 62a2b3a and the 12 LPs and six packet runs marked from_checkpoint. The original log is in `results/p3u11-packets-81920/20261215T072341Z-ce21b6b/`. |
 | All-rail adversary | U12 §§1–8 in 49cab77. The pilot used seed 99. The five supplementary solves are distinct from the registered three graph seeds × three draws. U12 §9.8 records the rounding corrections and the additional integrity checks. |
 | PFC | U13 §§1–2 in 65f9ec3 fixed the static H4 criterion after the original U4 flow rates were known. U13 §3 in e073bfe specified the additional window after the first six replays. The later runs are an exploratory check using the same RNG seeds. |
+| GPU reservation | U14 §§1–3 at 5cf7f75. The post-run review tested every ordered pair on the stored stars and distinguished the outside cut from measured overload at 16 racks. |
 
 ## Front matter and artifact availability
 

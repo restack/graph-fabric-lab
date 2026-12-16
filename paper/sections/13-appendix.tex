@@ -28,6 +28,7 @@ Failures, \S\ref{sec:failures} & 22acafb & Even spray degrades more gracefully b
 One rail, \S\ref{sec:planes} & ce21b6b & Only the oracle meets the 1.15 ratio limit on both collectives at both sizes & At 81,920 GPUs we reduced concurrency from three workers to one after memory exhaustion (62a2b3a). \\
 All-rail adversary, \S\ref{sec:cost} & 49cab77 & 7 pass and 2 remain unresolved at 131,072 GPUs & Five extra permutations guided by dual prices are outside the nine-case verdict. We retained both \texttt{Unknown} calls. \\
 PFC, \S\ref{sec:pfc} & All RNGs cyclic, Clos acyclic, 65f9ec3 & Only the RNG permits cycles on all three seeds. & We knew the slow-pair counts before testing for cycles. After the 1--2~ms replay we added a 2--3~ms RNG check (\texttt{e073bfe}). \\
+GPU reservation, \S\ref{sec:slice} & Disjoint arms and three paired samples, 5cf7f75 & Both methods pass all samples at 12 racks. At 16, one of five graphs passes with inside centers & After the run we checked every stored rack-pair path. The outside bound permits equality at 16 racks. \\
 \bottomrule
 \end{tabular}
 \end{table}
