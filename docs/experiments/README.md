@@ -31,6 +31,7 @@
 | `p3u16-weight-precision` | Phase 3 P3-U16 | 없음 | - | ToR 232 | 3시간 44분 | [p3u16-weight-precision.md](p3u16-weight-precision.md) |
 | `p3u18-relay-exact` | Phase 3 P3-U18 | RQ5 후속 P3-U18의 사후 분석으로, GPU 랙 16개 outside에서 배경 r*가 중계점 절단 하한 1과 정확히 같은지 확인한다 | random regular | ToR 128 | 10분 34초 | [p3u18-relay-exact.md](p3u18-relay-exact.md) |
 | `p3u18-unrestricted-flow` | Phase 3 P3-U18 | RQ5 후속으로, P3-U14에서 GPU 랙 16개일 때 배경 1:1이 깨진 원인이 Spraypoint 경로 제약인지 남은 그래프의 용량인지 가른다 | random regular | ToR 128 | 38분 53초 | [p3u18-unrestricted-flow.md](p3u18-unrestricted-flow.md) |
+| `p3u19-reps-calibration` | Phase 3 P3-U19 | RNG 논문의 그림이 아니다 | fat-tree | - | 22분 19초 | [p3u19-reps-calibration.md](p3u19-reps-calibration.md) |
 | `p3u2-collectives` | Phase 3 P3-U2 | RQ3·RQ4 정적 분석과 H1 | random regular, rail-optimized fat-tree | - | 3시간 36분 | [p3u2-collectives.md](p3u2-collectives.md) |
 | `p3u3-htsim-validation` | Phase 3 P3-U3 | 없음 | random regular, fat-tree | ToR 32 | 1분 3초 | [p3u3-htsim-validation.md](p3u3-htsim-validation.md) |
 | `p3u4-figure` | Phase 3 P3-U4 | 없음 | - | - | 0.5초 | [p3u4-figure.md](p3u4-figure.md) |
