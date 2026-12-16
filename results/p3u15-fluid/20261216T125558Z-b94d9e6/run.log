@@ -1,0 +1,25 @@
+2026-12-16 21:55:58,333 INFO experiment p3u15-fluid kind placement_transfer seeds [1, 2, 3]
+2026-12-16 21:55:58,333 INFO git commit b94d9e64370d8a7182f15e2f9bb558a5071b5d04
+2026-12-16 21:58:36,577 INFO agnostic LP seed 1: r 0.6912 (Optimal), 157 s
+2026-12-16 22:00:55,811 INFO agnostic LP seed 2: r 0.6912 (Optimal), 139 s
+2026-12-16 22:03:05,708 INFO agnostic LP seed 3: r 0.6912 (Optimal), 130 s
+2026-12-16 22:03:53,377 INFO target ring seed 1: LP r 0.7009 (Optimal, 314952 columns), ECMP r 1.4964, oracle split r 0.7010, agnostic 5.3241
+2026-12-16 22:04:30,128 INFO source ring graph 1 placement 2: LP r 0.7009 (Optimal), 35 s, 2976 spray rows, 600 of 42906 states (theta 1e-05), weights 25d1254fa726
+2026-12-16 22:04:30,370 INFO fluid ring seed 1: r LP 0.7009 oracle 0.7010 transfer 2.9179 (theta 0: 2.9179, written 2.9179) even 1.4964 agnostic 5.3241 self 0.7010; pairs covered 0.426, demand 0.424, pointing 0.030, full 0.424, peak link covered 0.721; Jaccard 0.278, L1 1.278
+2026-12-16 22:05:09,372 INFO target ring seed 2: LP r 0.7025 (Optimal, 309647 columns), ECMP r 1.6938, oracle split r 0.7026, agnostic 4.8494
+2026-12-16 22:05:47,338 INFO source ring graph 2 placement 3: LP r 0.7141 (Optimal), 36 s, 3112 spray rows, 511 of 42910 states (theta 1e-05), weights 5a4dac95c494
+2026-12-16 22:05:47,576 INFO fluid ring seed 2: r LP 0.7025 oracle 0.7026 transfer 3.5356 (theta 0: 3.5356, written 3.5356) even 1.6938 agnostic 4.8494 self 0.7026; pairs covered 0.500, demand 0.488, pointing 0.029, full 0.488, peak link covered 0.808; Jaccard 0.323, L1 1.201
+2026-12-16 22:06:36,046 INFO target ring seed 3: LP r 0.7172 (Optimal, 316123 columns), ECMP r 1.5380, oracle split r 0.7173, agnostic 4.3567
+2026-12-16 22:07:25,666 INFO source ring graph 3 placement 1: LP r 0.7025 (Optimal), 48 s, 3096 spray rows, 362 of 42912 states (theta 1e-05), weights cdd4cedfa386
+2026-12-16 22:07:25,903 INFO fluid ring seed 3: r LP 0.7172 oracle 0.7173 transfer 2.8195 (theta 0: 2.8195, written 2.8195) even 1.5380 agnostic 4.3567 self 0.7173; pairs covered 0.458, demand 0.464, pointing 0.022, full 0.464, peak link covered 0.747; Jaccard 0.298, L1 1.216
+2026-12-16 22:07:36,328 INFO target all_to_all seed 1: LP r 0.6785 (Optimal, 478977 columns), ECMP r 1.4635, oracle split r 0.6787, agnostic 2.4752
+2026-12-16 22:07:47,714 INFO source all_to_all graph 1 placement 2: LP r 0.6779 (Optimal), 9 s, 6448 spray rows, 1302 of 42906 states (theta 1e-05), weights 7707ca94cfd8
+2026-12-16 22:07:48,079 INFO fluid all_to_all seed 1: r LP 0.6785 oracle 0.6787 transfer 3.1139 (theta 0: 3.1138, written 3.1138) even 1.4635 agnostic 2.4752 self 0.6787; pairs covered 0.993, demand 0.995, pointing 0.265, full 0.995, peak link covered 1.000; Jaccard 0.988, L1 0.490
+2026-12-16 22:07:58,485 INFO target all_to_all seed 2: LP r 0.6775 (Optimal, 478313 columns), ECMP r 1.5683, oracle split r 0.6778, agnostic 2.4050
+2026-12-16 22:08:09,460 INFO source all_to_all graph 2 placement 3: LP r 0.6773 (Optimal), 9 s, 6432 spray rows, 1214 of 42910 states (theta 1e-05), weights 665c5187d8a0
+2026-12-16 22:08:09,821 INFO fluid all_to_all seed 2: r LP 0.6775 oracle 0.6778 transfer 1.9786 (theta 0: 1.9786, written 1.9786) even 1.5683 agnostic 2.4050 self 0.6778; pairs covered 0.990, demand 0.987, pointing 0.116, full 0.987, peak link covered 0.998; Jaccard 0.983, L1 0.525
+2026-12-16 22:08:20,720 INFO target all_to_all seed 3: LP r 0.6804 (Optimal, 477703 columns), ECMP r 1.4387, oracle split r 0.6808, agnostic 2.1642
+2026-12-16 22:08:34,609 INFO source all_to_all graph 3 placement 1: LP r 0.6787 (Optimal), 12 s, 6464 spray rows, 1712 of 42912 states (theta 1e-05), weights 52000f71038b
+2026-12-16 22:08:34,993 INFO fluid all_to_all seed 3: r LP 0.6804 oracle 0.6808 transfer 1.9365 (theta 0: 1.9365, written 1.9365) even 1.4387 agnostic 2.1642 self 0.6808; pairs covered 0.995, demand 0.995, pointing 0.237, full 0.995, peak link covered 0.982; Jaccard 0.985, L1 0.500
+2026-12-16 22:08:34,993 INFO fluid prediction (registered rule on max(1, r)): NO
+2026-12-16 22:08:34,994 INFO done in 755.9 s
