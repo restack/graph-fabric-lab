@@ -1,0 +1,16 @@
+# P3-U18 / RQ5 follow-up. P3-U14's 16-GPU-rack cases with unrestricted splittable flow. See phase3/notes/u18.md.
+experiment: p3u18-unrestricted-flow
+kind: unrestricted_flow
+seeds: [1, 2, 3, 4, 5]
+source:
+  record: results/p3u14-gpu-slice/20261216T004522Z-5cf7f75/result.json
+  sha256: 42c6e347c2d29631d36482d88054fc214d19112bf010e31719171cd4f3b6b255
+fabric: {n: 128, d: 24, nics: 8}
+gpu_racks: 16
+policies: [full, outside, inside]
+permutations: [1, 2, 3]
+epsilon: 1.0e-4
+optimality_gap: 1.0e-6
+lp: {solver: ipm, crossover: true, tolerance: 1.0e-9, threads: 1, time_limit: 3600}
+certificate: {denominator: 10000, digits: 10}
+checkpoints: results/p3u18-unrestricted-flow/checkpoints
