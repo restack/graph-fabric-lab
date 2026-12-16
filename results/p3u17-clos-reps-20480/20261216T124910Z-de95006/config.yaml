@@ -1,0 +1,20 @@
+# P3-U17: REPS on the wired Clos of p3u11-packets-20480, paired with that run's stored records (Clos and
+# RNG even spray, RNG oracle spray, seeds 1-3). Every U11 input is kept. REPS is P3-U5's mode (256
+# entropies). The oblivious mode reruns Clos seed 1 to check that this htsim build reproduces the U11
+# records. Rule and controls are fixed in phase3/notes/u17.md; scripts/gate_units/p3u17.py applies them.
+# Run third_party/uet-htsim/build.sh, then uv run --frozen rnglab run experiments/p3u17-clos-reps-20480.yaml
+experiment: p3u17-clos-reps-20480
+kind: htsim_weighted
+seeds: [1, 2, 3]
+workers: 1
+lp_workers: 1
+checkpoint: results/p3u17-clos-reps-20480-checkpoint
+sim: {end_us: 100000}
+lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1, time_limit: 3600}
+design: {gpus: 20480, ports: 64, placement: per_rail, tors: 147, p: 3, h: 4}
+workloads:
+  ring: {kind: ring, size: 100.0e+6}
+  all_to_all: {kind: all_to_all, servers_per_group: 8, size: 16.0e+6}
+modes:
+  reps: {lb: reps, paths: 256, fabrics: [fat_tree]}
+  oblivious: {lb: oblivious, paths: 32768, fabrics: [fat_tree], seeds: [1]}
