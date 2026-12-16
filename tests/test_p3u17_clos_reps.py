@@ -329,7 +329,8 @@ def test_volatile_fields_only(gate):
 
 # --- the stored runs ------------------------------------------------------------------------------------
 
-RUNS = {20480: ROOT / "results/p3u17-clos-reps-20480/20261216T124910Z-de95006/result.json"}
+RUNS = {20480: ROOT / "results/p3u17-clos-reps-20480/20261216T124910Z-de95006/result.json",
+        81920: ROOT / "results/p3u17-clos-reps-81920/20261216T140556Z-1d17607/result.json"}
 LOG_LINE = re.compile(r"\] base (\S+) (\S+) (\S+) seed (\d)( \(checkpoint\))?: T/t_nic ([0-9.]+) \(lp ([0-9.]+) "
                       r"ecmp ([0-9.]+) split ([0-9.]+) fluid ([0-9.]+)\), LP link gap ([0-9.]+), slowest ([0-9.]+), "
                       r"illegal (\d+) multipath (\d+), (\d+) conns")
@@ -384,7 +385,13 @@ VERDICTS = {20480: {"effect": {"ring": "SIMILAR", "all_to_all": "FASTER"},
                     "changes": {"oblivious": "UNCHANGED", "oracle": "UNCHANGED"},
                     "a": {"ring": 0.9929, "all_to_all": 0.9448},
                     "b": {("oblivious", "ring"): 1.4753, ("oblivious", "all_to_all"): 1.3690,
-                          ("oracle", "ring"): 0.9683, ("oracle", "all_to_all"): 0.8088}}}
+                          ("oracle", "ring"): 0.9683, ("oracle", "all_to_all"): 0.8088}},
+            81920: {"effect": {"ring": "SIMILAR", "all_to_all": "SIMILAR"},
+                    "modes": {"oblivious": "FAILS", "oracle": "MEETS"},
+                    "changes": {"oblivious": "UNCHANGED", "oracle": "UNCHANGED"},
+                    "a": {"ring": 1.0159, "all_to_all": 0.9571},
+                    "b": {("oblivious", "ring"): 1.4765, ("oblivious", "all_to_all"): 1.2712,
+                          ("oracle", "ring"): 0.9437, ("oracle", "all_to_all"): 0.7338}}}
 
 
 @pytest.mark.parametrize("gpus", SCALES)
