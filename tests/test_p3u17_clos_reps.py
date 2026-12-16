@@ -1,0 +1,326 @@
+"""P3-U17: REPS on the wired Clos of P3-U11, paired with U11's stored records."""
+
+import copy
+import importlib.util
+import json
+from pathlib import Path
+
+import numpy as np
+import pytest
+import yaml
+
+from rnglab.experiments import htsim_weighted as hw
+
+ROOT = Path(__file__).resolve().parents[1]
+SCALES = (20480, 81920)
+U5_RUN = ROOT / "results/p3u5-weighted/20261208T130616Z-dcb2f25/result.json"
+
+
+def _load(name: str, path: Path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+@pytest.fixture(scope="module")
+def gate():
+    return _load("p3u17_gate", ROOT / "scripts" / "gate_units" / "p3u17.py")
+
+
+def config(gpus: int, unit: str = "p3u17") -> dict:
+    name = f"p3u17-clos-reps-{gpus}" if unit == "p3u17" else f"p3u11-packets-{gpus}"
+    return yaml.safe_load((ROOT / "experiments" / f"{name}.yaml").read_text())
+
+
+def planned_jobs(cfg: dict) -> set:
+    """htsim_weighted.run's job list for a config."""
+    modes = cfg["modes"]
+    return {(f, w, m, s) for f in hw.FABRICS for w in cfg["workloads"] for m in modes for s in cfg["seeds"]
+            if f in modes[m].get("fabrics", hw.FABRICS) and w in modes[m].get("workloads", [w])
+            and s in modes[m].get("seeds", [s])}
+
+
+# --- the registered settings -------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("gpus", SCALES)
+def test_config_keeps_every_u11_input(gpus):
+    mine, theirs = config(gpus), config(gpus, "p3u11")
+    run_keys = {"experiment", "workers", "lp_workers", "checkpoint", "modes"}
+    assert {k: v for k, v in mine.items() if k not in run_keys} == {k: v for k, v in theirs.items() if k not in run_keys}
+    assert (mine["workers"], mine["lp_workers"], mine["lp"]["threads"]) == (1, 1, 1)
+    assert mine["checkpoint"] == f"results/p3u17-clos-reps-{gpus}-checkpoint"
+    # The control is U11's Clos mode; REPS is P3-U5's (also U4's and U9's).
+    restrict = ("fabrics", "seeds", "workloads")
+    assert {k: v for k, v in mine["modes"]["oblivious"].items() if k not in restrict} == theirs["modes"]["oblivious"]
+    u5 = json.loads(U5_RUN.read_text())["config"]["modes"]["reps"]
+    assert u5 == {"lb": "reps", "paths": 256}
+    assert mine["modes"]["reps"] == u5 | {"fabrics": ["fat_tree"]}
+
+
+@pytest.mark.parametrize("gpus", SCALES)
+def test_gate_plan_is_the_config_and_its_jobs(gate, gpus):
+    cfg = config(gpus)
+    record = {"experiment": cfg["experiment"], "config": cfg}
+    assert gate.config_diff(record, gpus) == []
+    assert planned_jobs(cfg) == gate.expected_jobs(gpus)
+    assert len(gate.expected_jobs(gpus)) == {20480: 8, 81920: 7}[gpus]
+
+
+def test_hop_candidates_per_entropy_budget():
+    """The plan's comparability note: U5's tree and the 20480 Clos pick among at most 32 links per hop,
+    the 81920 Clos among at most 64, so 256 entropies give 8 and 4 per candidate on average."""
+    widest = {}
+    for name, design in [("u5", json.loads(U5_RUN.read_text())["config"]["design"])] + [
+            (g, config(g)["design"]) for g in SCALES]:
+        topo, _, routing = hw._fabric(json.dumps(design, sort_keys=True), "fat_tree", 1)
+        exported = (routing.next_hop >= 0).sum(axis=2)
+        # Parallel links are separate htsim candidates: count physical links per next hop.
+        links = np.zeros_like(exported)
+        rows, nodes = np.nonzero(exported)
+        for r, u in zip(rows.tolist(), nodes.tolist()):
+            hops = routing.next_hop[r, u][routing.next_hop[r, u] >= 0]
+            arcs = topo.indptr[u] + np.searchsorted(topo.neighbors(u), hops)
+            links[r, u] = int(topo.arc_capacity[arcs].sum())
+        widest[name] = int(links.max())
+    assert widest == {"u5": 32, 20480: 32, 81920: 64}
+
+
+# --- the rules on synthetic records --------------------------------------------------------------------
+
+NIC = {"ring": 2.0e-3, "all_to_all": 2.25e-3}
+CLOS_EVEN = {"ring": [1.17, 1.18, 1.19], "all_to_all": [1.30, 1.35, 1.40]}  # T / t_nic
+RNG = {"oblivious": {"ring": [1.70, 1.75, 1.80], "all_to_all": [1.70, 1.72, 1.74]},
+       "oracle": {"ring": [1.12, 1.13, 1.14], "all_to_all": [1.01, 1.01, 1.01]}}
+TRANSPORT = {"fat_tree": (13996800, 43, 176128), "rng": (11664000, 36, 147456)}
+
+
+def _run(gpus, fabric, w, mode, seed, t_over_nic, phases, lb, paths, weights):
+    hosts = gpus // 8
+    switches = {"rng": {20480: 147, 81920: 291}[gpus], "fat_tree": {20480: 203, 81920: 402}[gpus]}[fabric]
+    rtt, bdp, queue = TRANSPORT[fabric]
+    return {"fabric": fabric, "workload": w, "mode": mode, "variant": "base", "seed": seed, "lb": lb, "paths": paths,
+            "weights": weights, "connections_per_pair": 1, "connections": hosts * (14 if w == "all_to_all" else 1),
+            "switches": switches, "hosts": hosts, "key": f"{fabric}-{w}-{mode}-{seed}", "phases": phases,
+            "forwarding": {"illegal": 0, "multipath": 0, "untraced": 0, "fabric_hops": 3.5},
+            "completion": {"t_s": t_over_nic * NIC[w], "t_nic_s": NIC[w], "t_over_nic": t_over_nic,
+                           "fluid_over_nic": 1.05, "unfinished": 0},
+            "slowest": {"sim": 0.85}, "imbalance": {"sim": 1.2}, "lp_gap": {"l1": 0.01},
+            "sim": {"events": 1000 * seed, "wall_s": 500.0, "process_s": 501.0, "rtt_ps": rtt, "bdp_pkt": bdp,
+                    "queue_bytes": queue},
+            "from_checkpoint": False}
+
+
+def _phases(fabric, w, seed, lp_s=10.0, status="Optimal"):
+    lp_r = 1.0 if fabric == "fat_tree" else 0.6 + seed / 100
+    return [{"lp_r": lp_r, "lp_status": status, "ecmp_r": 1.0 if fabric == "fat_tree" else 1.5,
+             "split_r": {"oracle": lp_r}, "peak_nic_bytes": 1.0e6, "pairs": 2000 + seed, "lp_s": lp_s,
+             "lp_columns": 300000}] * (1 + (w == "all_to_all"))
+
+
+def u11_record(gpus=20480, clos=CLOS_EVEN, rng=RNG, status="Optimal") -> dict:
+    """A valid p3u11 result.json with T/t_nic from `clos` and `rng`; its ring LPs carry `status`."""
+    cfg = config(gpus, "p3u11")
+    runs, statics = [], []
+    for fabric in ("rng", "fat_tree"):
+        for w in ("ring", "all_to_all"):
+            for seed in (1, 2, 3):
+                phases = _phases(fabric, w, seed, status=status if w == "ring" else "Optimal")
+                statics.append({"fabric": fabric, "workload": w, "seed": seed, "size_scale": 1.0,
+                                "static_key": f"{fabric}-{w}", "weights": {}, "phases": phases})
+                if fabric == "fat_tree":
+                    runs.append(_run(gpus, fabric, w, "oblivious", seed, clos[w][seed - 1], phases, "oblivious",
+                                     32768, "even"))
+                    continue
+                for mode in ("oblivious", "oracle"):
+                    runs.append(_run(gpus, fabric, w, mode, seed, rng[mode][w][seed - 1], phases, "oblivious", 32768,
+                                     "oracle" if mode == "oracle" else "even"))
+    return {"experiment": cfg["experiment"], "config": cfg, "git": {"commit": "1" * 40, "dirty": False},
+            "result": {"records": runs, "statics": statics}}
+
+
+def u17_record(control: dict, gpus=20480, reps=None) -> dict:
+    """A valid p3u17 result.json against `control`: REPS at T/t_nic `reps` (default: the even spray's)."""
+    cfg = config(gpus)
+    stored = {(r["fabric"], r["workload"], r["mode"], r["seed"]): r for r in control["result"]["records"]}
+    controls = {20480: {("ring", 1), ("all_to_all", 1)}, 81920: {("ring", 1)}}[gpus]
+    runs, statics = [], []
+    for st in control["result"]["statics"]:
+        if st["fabric"] != "fat_tree":
+            continue
+        mine = copy.deepcopy(st)
+        for p in mine["phases"]:
+            p["lp_s"] = p["lp_s"] + 7.0  # timing differs between solves
+        statics.append(mine)
+        w, s = st["workload"], st["seed"]
+        even = stored["fat_tree", w, "oblivious", s]
+        t = (reps or {}).get(w, [even["completion"]["t_over_nic"]] * 3)[s - 1]
+        runs.append(_run(gpus, "fat_tree", w, "reps", s, t, mine["phases"], "reps", 256, "even"))
+        if (w, s) in controls:
+            rerun = copy.deepcopy(even) | {"key": "rerun", "phases": mine["phases"]}
+            rerun["sim"] |= {"wall_s": 900.0, "process_s": 905.0}
+            runs.append(rerun)
+    return {"experiment": cfg["experiment"], "config": cfg, "git": {"commit": "2" * 40, "dirty": False},
+            "result": {"records": runs, "statics": statics}}
+
+
+@pytest.mark.parametrize("gpus", SCALES)
+def test_synthetic_records_are_valid(gate, gpus):
+    control = u11_record(gpus)
+    assert _load("p3u11_check", ROOT / "scripts/gate_units/p3u11.py").validity(control, gpus)["ok"]
+    v = gate.validity(u17_record(control, gpus), gpus, control)
+    assert v["ok"], v
+    assert (v["runs"], v["statics"], v["controls"]) == ({20480: 8, 81920: 7}[gpus], 6, {20480: 2, 81920: 1}[gpus])
+
+
+@pytest.mark.parametrize("ratios, word", [
+    ([0.90, 0.95, 0.97], "FASTER"),  # mean 0.94, every seed faster
+    ([0.90, 0.90, 1.01], "MIXED"),  # mean 0.937, one seed slower
+    ([0.949, 0.949, 0.949], "FASTER"),
+    ([0.951, 0.951, 0.951], "SIMILAR"),
+    ([0.97, 1.00, 1.03], "SIMILAR"),
+    ([1.051, 1.051, 1.051], "SLOWER"),
+    ([1.049, 1.049, 1.049], "SIMILAR"),
+    ([1.20, 1.10, 0.99], "MIXED"),  # mean 1.097, one seed faster
+])
+def test_rule2_classes(gate, ratios, word):
+    assert gate.reps_effect(ratios) == word
+
+
+def test_rules_pair_each_seed_with_its_own_runs(gate):
+    control = u11_record()
+    reps = {"ring": [1.10, 1.17, 1.24], "all_to_all": [1.30, 1.35, 1.40]}
+    j = gate.judge(u17_record(control, reps=reps), 20480, control)
+    assert j["validity"]["ok"]
+    ring = j["effect"]["ring"]
+    assert [round(r["a"], 6) for r in ring["seeds"]] == [round(x / y, 6) for x, y in zip(reps["ring"], CLOS_EVEN["ring"])]
+    assert ring["class"] == "SIMILAR" and j["effect"]["all_to_all"]["class"] == "SIMILAR"
+    # (even - reps) / (even - t_nic) on the NIC-normalized times
+    assert ring["seeds"][0]["recovered"] == pytest.approx((1.17 - 1.10) / 0.17)
+    cell = j["cells"]["oracle", "ring"]
+    assert [round(x, 6) for _, x in cell["pairs"]] == [round(x / y, 6) for x, y in zip(RNG["oracle"]["ring"], reps["ring"])]
+    assert cell["cell"] == "WITHIN" and cell["u11"] == "WITHIN" and cell["mean"] == pytest.approx(0.96778, abs=1e-5)
+    assert cell["rng_faster"] is True
+    assert j["u11"] == {"oblivious": "FAILS", "oracle": "MEETS"}
+    assert j["modes"] == {"oblivious": "FAILS", "oracle": "MEETS"}
+    assert j["changes"] == {"oblivious": "UNCHANGED", "oracle": "UNCHANGED"}
+
+
+def test_rule1_reports_a_changed_verdict(gate):
+    """REPS 30% slower on the Clos than even spray turns even-spray RNG WITHIN on both workloads."""
+    control = u11_record()
+    reps = {w: [1.3 * x for x in CLOS_EVEN[w]] for w in CLOS_EVEN}
+    j = gate.judge(u17_record(control, reps=reps), 20480, control)
+    assert j["effect"]["ring"]["class"] == j["effect"]["all_to_all"]["class"] == "SLOWER"
+    assert j["effect"]["ring"]["recovered"]["mean"] < 0
+    assert j["modes"]["oblivious"] == "MEETS" and j["changes"]["oblivious"] == "CHANGED"
+    assert j["modes"]["oracle"] == "MEETS" and j["changes"]["oracle"] == "UNCHANGED"
+
+
+def test_oracle_verdict_is_bounded_by_the_nic(gate):
+    """B_oracle <= T(RNG oracle)/t_nic whatever the Clos does, since no valid run beats t_nic."""
+    control = u11_record()
+    reps = {w: [1.0001] * 3 for w in CLOS_EVEN}
+    j = gate.judge(u17_record(control, reps=reps), 20480, control)
+    for w in ("ring", "all_to_all"):
+        assert j["cells"]["oracle", w]["max"] <= max(RNG["oracle"][w]) / 1.0001 + 1e-12
+        assert j["effect"][w]["class"] == "FASTER"
+        assert j["cells"]["oracle", w]["rng_faster"] is False  # 1.01-1.14 over a Clos at the NIC bound
+    assert j["modes"]["oracle"] == "MEETS"
+
+
+def test_rule1_leaves_a_workload_undecided_without_an_optimal_lp(gate):
+    control = u11_record(status="Timeout")
+    j = gate.judge(u17_record(control), 20480, control)
+    assert j["validity"]["ok"] and j["validity"]["nonoptimal"] == ["ring"]
+    assert j["cells"]["oracle", "ring"]["cell"] == "UNDECIDED"
+    assert j["modes"] == {"oblivious": "FAILS", "oracle": "UNDECIDED"}
+
+
+# --- runs off the plan are refused ----------------------------------------------------------------------
+
+
+def _runs(rec):
+    return rec["result"]["records"]
+
+
+def _one(rec, w="all_to_all", mode="reps", seed=2):
+    run, = [r for r in _runs(rec) if (r["workload"], r["mode"], r["seed"]) == (w, mode, seed)]
+    return run
+
+
+def _set_phases(rec, key, **change):
+    """Change the stage-1 record of (workload, seed) and every run on it alike."""
+    w, s = key
+    st, = [st for st in rec["result"]["statics"] if (st["workload"], st["seed"]) == (w, s)]
+    st["phases"] = [dict(p, **change) for p in st["phases"]]
+    for r in _runs(rec):
+        if (r["workload"], r["seed"]) == (w, s):
+            r["phases"] = st["phases"]
+
+
+def _drop_seed(rec, control):
+    rec["config"]["seeds"] = [1, 2]
+    rec["result"]["records"] = [r for r in _runs(rec) if r["seed"] != 3]
+    rec["result"]["statics"] = [s for s in rec["result"]["statics"] if s["seed"] != 3]
+
+
+def _reps_paths(rec, control):
+    rec["config"]["modes"]["reps"]["paths"] = 32768
+    for r in _runs(rec):
+        if r["mode"] == "reps":
+            r["paths"] = 32768
+
+
+BROKEN = {
+    "seed missing with its config": _drop_seed,
+    "REPS entropies changed with the config": _reps_paths,
+    "workload size changed": lambda rec, c: rec["config"]["workloads"]["ring"].update(size=50.0e6),
+    "transport extra flag": lambda rec, c: rec["config"]["sim"].update(extra=["-q_bdp", "2"]),
+    "record of another experiment": lambda rec, c: rec.update(experiment="p3u17-clos-reps-81920"),
+    "run missing": lambda rec, c: _runs(rec).remove(_one(rec)),
+    "control rerun missing": lambda rec, c: _runs(rec).remove(_one(rec, "ring", "oblivious", 1)),
+    "run duplicated": lambda rec, c: _runs(rec).append(copy.deepcopy(_one(rec))),
+    "RNG run added": lambda rec, c: _runs(rec).append(dict(_one(rec), fabric="rng", switches=147)),
+    "run on another plane": lambda rec, c: _one(rec).update(hosts=2561),
+    "unfinished": lambda rec, c: _one(rec)["completion"].update(unfinished=1),
+    "untraced": lambda rec, c: _one(rec)["forwarding"].update(untraced=4),
+    "illegal hop": lambda rec, c: _one(rec)["forwarding"].update(illegal=1),
+    "faster than the NIC bound": lambda rec, c: _one(rec)["completion"].update(t_s=0.9 * NIC["all_to_all"]),
+    "dirty tree": lambda rec, c: rec["git"].update(dirty=True),
+    "static LP missing": lambda rec, c: rec["result"]["statics"].pop(),
+    "static LP duplicated": lambda rec, c: rec["result"]["statics"].append(copy.deepcopy(rec["result"]["statics"][0])),
+    "static input keys mixed": lambda rec, c: rec["result"]["statics"][1].update(static_key="other-settings"),
+    "run not on its static LP": lambda rec, c: _one(rec).update(phases=[{"lp_status": "Optimal", "lp_r": 0.5}]),
+    "static LP differs from U11": lambda rec, c: _set_phases(rec, ("ring", 2), lp_r=0.999),
+    "static LP over one hour": lambda rec, c: _set_phases(rec, ("ring", 2), lp_s=3601.0),
+    "NIC bound differs": lambda rec, c: _one(rec)["completion"].update(t_nic_s=2.3e-3),
+    "Clos transport differs": lambda rec, c: _one(rec)["sim"].update(queue_bytes=88064),
+    "control rerun differs": lambda rec, c: _one(rec, "all_to_all", "oblivious", 1)["sim"].update(events=7),
+    "control rerun has another result": lambda rec, c: _one(rec, "ring", "oblivious", 1)["completion"].update(t_s=1.0),
+    "U11 control fails its own checks": lambda rec, c: c["git"].update(dirty=True),
+    "U11 control lacks a pair": lambda rec, c: c["result"]["records"].remove(
+        next(r for r in c["result"]["records"] if (r["fabric"], r["mode"], r["workload"], r["seed"])
+             == ("rng", "oracle", "ring", 2))),
+}
+
+
+@pytest.mark.parametrize("name", sorted(BROKEN))
+def test_rules_refuse_runs_off_the_registered_plan(gate, name):
+    control = u11_record()
+    rec = u17_record(control)
+    BROKEN[name](rec, control)
+    j = gate.judge(rec, 20480, control)
+    assert not j["validity"]["ok"]
+    assert j["modes"] == {"oblivious": "INVALID", "oracle": "INVALID"}
+    assert j["changes"] == {}
+    assert {e["class"] for e in j["effect"].values()} == {"INVALID"}
+
+
+def test_volatile_fields_only(gate):
+    a = {"key": 1, "sim": {"wall_s": 1, "events": 5}, "phases": [{"lp_s": 1, "lp_r": 1.0}], "from_checkpoint": True}
+    b = {"key": 2, "sim": {"wall_s": 9, "events": 5}, "phases": [{"lp_s": 7, "lp_r": 1.0}], "from_checkpoint": False}
+    assert gate.differing(a, b) == []
+    assert gate.differing(a, b | {"phases": [{"lp_s": 7, "lp_r": 1.0000001}]}) == ["phases.0.lp_r"]
+    assert gate.differing(a, b | {"sim": {"wall_s": 9}}) == ["sim.events"]
