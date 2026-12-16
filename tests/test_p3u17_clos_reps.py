@@ -3,6 +3,7 @@
 import copy
 import importlib.util
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -324,3 +325,79 @@ def test_volatile_fields_only(gate):
     assert gate.differing(a, b) == []
     assert gate.differing(a, b | {"phases": [{"lp_s": 7, "lp_r": 1.0000001}]}) == ["phases.0.lp_r"]
     assert gate.differing(a, b | {"sim": {"wall_s": 9}}) == ["sim.events"]
+
+
+# --- the stored runs ------------------------------------------------------------------------------------
+
+RUNS = {20480: ROOT / "results/p3u17-clos-reps-20480/20261216T124910Z-de95006/result.json"}
+LOG_LINE = re.compile(r"\] base (\S+) (\S+) (\S+) seed (\d)( \(checkpoint\))?: T/t_nic ([0-9.]+) \(lp ([0-9.]+) "
+                      r"ecmp ([0-9.]+) split ([0-9.]+) fluid ([0-9.]+)\), LP link gap ([0-9.]+), slowest ([0-9.]+), "
+                      r"illegal (\d+) multipath (\d+), (\d+) conns")
+
+
+def stored(gpus):
+    if gpus not in RUNS or not RUNS[gpus].exists():
+        pytest.skip(f"no stored P3-U17 run at {gpus} GPUs")
+    return json.loads(RUNS[gpus].read_text())
+
+
+def logged(record: dict) -> list[str]:
+    c = record["completion"]
+    return [f"{c['t_over_nic']:.3f}", f"{c['lp_over_nic']:.2f}", f"{c['ecmp_over_nic']:.2f}",
+            f"{c['split_over_nic']:.2f}", f"{c['fluid_over_nic']:.2f}", f"{record['lp_gap']['l1']:.3f}",
+            f"{record['slowest']['sim']:.3f}", str(record["forwarding"]["illegal"]),
+            str(record["forwarding"]["multipath"]), str(record["connections"])]
+
+
+@pytest.mark.parametrize("gpus", SCALES)
+def test_stored_records_match_their_run_log(gpus):
+    rec = stored(gpus)
+    lines = {(m[1], m[2], m[3], int(m[4])): m for m in LOG_LINE.finditer(RUNS[gpus].with_name("run.log").read_text())}
+    runs = rec["result"]["records"]
+    assert len(lines) == len(runs) == {20480: 8, 81920: 7}[gpus]
+    for r in runs:
+        m = lines[r["fabric"], r["workload"], r["mode"], r["seed"]]
+        assert [m[i] for i in range(6, 16)] == logged(r) and bool(m[5]) == r["from_checkpoint"]
+
+
+@pytest.mark.parametrize("gpus", SCALES)
+def test_stored_clos_matrices_and_ecmp_reproduce(gpus):
+    from rnglab import attachment, oversub
+
+    rec = stored(gpus)
+    cfg, design = rec["config"], json.dumps(rec["config"]["design"], sort_keys=True)
+    statics = rec["result"]["statics"]
+    assert {(st["fabric"], st["workload"], st["seed"]) for st in statics} == {
+        ("fat_tree", w, s) for w in ("ring", "all_to_all") for s in (1, 2, 3)}
+    for st in statics:
+        topo, att, routing = hw._fabric(design, st["fabric"], st["seed"])
+        phases, _ = hw._workload(att, topo.n, hw._spec(cfg, st["workload"], 1.0), 1, st["seed"])
+        demand = attachment.switch_traffic(att, phases[0])
+        p = st["phases"][0]
+        assert (demand.src.size, demand.meta["peak_nic_bytes"]) == (p["pairs"], p["peak_nic_bytes"])
+        assert oversub.ecmp(topo, routing, demand).r == p["ecmp_r"]
+
+
+# Pinned outcomes of the stored runs: the verdict words and the paired means (seeds 1-3).
+VERDICTS = {20480: {"effect": {"ring": "SIMILAR", "all_to_all": "FASTER"},
+                    "modes": {"oblivious": "FAILS", "oracle": "MEETS"},
+                    "changes": {"oblivious": "UNCHANGED", "oracle": "UNCHANGED"},
+                    "a": {"ring": 0.9929, "all_to_all": 0.9448},
+                    "b": {("oblivious", "ring"): 1.4753, ("oblivious", "all_to_all"): 1.3690,
+                          ("oracle", "ring"): 0.9683, ("oracle", "all_to_all"): 0.8088}}}
+
+
+@pytest.mark.parametrize("gpus", SCALES)
+def test_stored_run_passes_the_plan_checks_and_keeps_its_verdict(gate, gpus):
+    rec = stored(gpus)
+    j = gate.judge(rec, gpus, json.loads(gate.CONTROLS[gpus].read_text()))
+    v = j["validity"]
+    assert v["ok"] and v["reproduced"] and v["controls"] == v["expected_controls"]
+    assert v["optimal"] == v["lps"] == 6 and v["lp_max_s"] < 3600
+    want = VERDICTS[gpus]
+    assert {w: e["class"] for w, e in j["effect"].items()} == want["effect"]
+    assert (j["modes"], j["changes"], j["u11"]) == (want["modes"], want["changes"], want["modes"])
+    for w, a in want["a"].items():
+        assert j["effect"][w]["a"]["mean"] == pytest.approx(a, abs=5e-5)
+    for (m, w), b in want["b"].items():
+        assert j["cells"][m, w]["mean"] == pytest.approx(b, abs=5e-5)
