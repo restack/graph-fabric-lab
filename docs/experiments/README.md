@@ -27,6 +27,8 @@
 | `p3u14-gpu-slice` | Phase 3 P3-U14 | RQ5는 고정 RNG에서 GPU 랙에 1:1을 보장할 때 필요한 전용 업링크 수와 나머지 랙의 r 변화를 잰다 | random regular | ToR 128 | 1분 21초 | [p3u14-gpu-slice.md](p3u14-gpu-slice.md) |
 | `p3u15-fluid` | Phase 3 P3-U15 | 논문 §9가 열어 둔 질문(가까운 행렬에서 온 가중치) | - | ToR 232 | 12분 36초 | [p3u15-fluid.md](p3u15-fluid.md) |
 | `p3u15-placement-transfer` | Phase 3 P3-U15 | 논문 §6.3의 oracle 가중치와 §9의 열린 질문 | - | ToR 232 | 1시간 16분 | [p3u15-placement-transfer.md](p3u15-placement-transfer.md) |
+| `p3u18-relay-exact` | Phase 3 P3-U18 | RQ5 후속 P3-U18의 사후 분석으로, GPU 랙 16개 outside에서 배경 r*가 중계점 절단 하한 1과 정확히 같은지 확인한다 | random regular | ToR 128 | 10분 34초 | [p3u18-relay-exact.md](p3u18-relay-exact.md) |
+| `p3u18-unrestricted-flow` | Phase 3 P3-U18 | RQ5 후속으로, P3-U14에서 GPU 랙 16개일 때 배경 1:1이 깨진 원인이 Spraypoint 경로 제약인지 남은 그래프의 용량인지 가른다 | random regular | ToR 128 | 38분 53초 | [p3u18-unrestricted-flow.md](p3u18-unrestricted-flow.md) |
 | `p3u2-collectives` | Phase 3 P3-U2 | RQ3·RQ4 정적 분석과 H1 | random regular, rail-optimized fat-tree | - | 3시간 36분 | [p3u2-collectives.md](p3u2-collectives.md) |
 | `p3u3-htsim-validation` | Phase 3 P3-U3 | 없음 | random regular, fat-tree | ToR 32 | 1분 3초 | [p3u3-htsim-validation.md](p3u3-htsim-validation.md) |
 | `p3u4-figure` | Phase 3 P3-U4 | 없음 | - | - | 0.5초 | [p3u4-figure.md](p3u4-figure.md) |

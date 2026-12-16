@@ -1,0 +1,18 @@
+2026-12-17 00:47:54,572 INFO experiment p3u18-relay-exact kind relay_exact seeds [1, 2, 3, 4, 5]
+2026-12-17 00:47:54,572 INFO git commit f178da5ba51bcbcc78176023499d6aa6c102be33
+2026-12-17 00:48:30,312 INFO seed 1 draw 1: Optimal, rho 0.900526844..0.900526896, composed r_up 1, exact True, 34.7 s, 560 MB
+2026-12-17 00:49:20,750 INFO seed 1 draw 2: Optimal, rho 0.908668826..0.908669006, composed r_up 1, exact True, 49.9 s, 585 MB
+2026-12-17 00:50:01,786 INFO seed 1 draw 3: Optimal, rho 0.905081801..0.905081919, composed r_up 1, exact True, 40.5 s, 621 MB
+2026-12-17 00:50:44,588 INFO seed 2 draw 1: Optimal, rho 0.908078954..0.908079170, composed r_up 1, exact True, 42.2 s, 580 MB
+2026-12-17 00:51:16,133 INFO seed 2 draw 2: Optimal, rho 0.909825808..0.909825860, composed r_up 1, exact True, 31.0 s, 598 MB
+2026-12-17 00:52:24,630 INFO seed 2 draw 3: Optimal, rho 0.912621237..0.912621495, composed r_up 1, exact True, 67.9 s, 595 MB
+2026-12-17 00:52:57,583 INFO seed 3 draw 1: Optimal, rho 0.899188941..0.899188998, composed r_up 1, exact True, 32.3 s, 591 MB
+2026-12-17 00:53:30,772 INFO seed 3 draw 2: Optimal, rho 0.895032013..0.895032156, composed r_up 1, exact True, 32.7 s, 592 MB
+2026-12-17 00:54:19,986 INFO seed 3 draw 3: Optimal, rho 0.899213330..0.899214164, composed r_up 1, exact True, 48.7 s, 595 MB
+2026-12-17 00:54:51,429 INFO seed 4 draw 1: Optimal, rho 0.916714074..0.916714212, composed r_up 1, exact True, 30.8 s, 624 MB
+2026-12-17 00:55:34,359 INFO seed 4 draw 2: Optimal, rho 0.905131513..0.905131681, composed r_up 1, exact True, 42.4 s, 623 MB
+2026-12-17 00:56:22,753 INFO seed 4 draw 3: Optimal, rho 0.910627284..0.910627516, composed r_up 1, exact True, 47.9 s, 593 MB
+2026-12-17 00:56:58,056 INFO seed 5 draw 1: Optimal, rho 0.901420375..0.901420440, composed r_up 1, exact True, 34.7 s, 597 MB
+2026-12-17 00:57:53,428 INFO seed 5 draw 2: Optimal, rho 0.904279047..0.904279147, composed r_up 1, exact True, 54.8 s, 578 MB
+2026-12-17 00:58:28,748 INFO seed 5 draw 3: Optimal, rho 0.905298855..0.905298962, composed r_up 1, exact True, 34.8 s, 642 MB
+2026-12-17 00:58:28,753 INFO done in 633.8 s
