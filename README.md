@@ -37,15 +37,15 @@ Run `uv run pytest` for the software tests and `uv run python scripts/gates.py` 
 
 *From Path Diversity to Usable Capacity: Evaluating Random-Graph Fabrics for AI Training*, by Yeongpil Yoon. Build the paper with `cd paper && tectonic -X compile main.tex`. [PDF](paper/main.pdf) · [Slides](https://restack.github.io/graph-fabric-lab/slides/) · [LaTeX source](paper/) · [Claim-to-result index](paper/CLAIMS.md) · [CITATION.cff](CITATION.cff)
 
-**arXiv link pending** (this study).
+To cite the paper and its accompanying experiments, use [version 1.1.0](https://github.com/restack/graph-fabric-lab/releases/tag/v1.1.0).
 
 ```bibtex
 @misc{yoon2026graphfabric,
   author        = {Yeongpil Yoon},
   title         = {From Path Diversity to Usable Capacity: Evaluating Random-Graph Fabrics for {AI} Training},
   year          = {2026},
-  archivePrefix = {arXiv},
-  eprint        = {ARXIV_ID_PENDING}
+  note          = {Version 1.1.0},
+  url           = {https://github.com/restack/graph-fabric-lab/releases/tag/v1.1.0}
 }
 ```
 
