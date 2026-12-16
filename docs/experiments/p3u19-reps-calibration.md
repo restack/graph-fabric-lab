@@ -8,6 +8,8 @@
 
 L0은 기록 커밋 바이너리로 upstream 실험 10개를 기록된 명령줄 그대로 돌려 공개 기록과 맞춘다. L1은 같은 명령줄을 고정 커밋 바이너리로 돌려 버전 차이를 잰다. L1b와 L2는 `htsim_graph`가 표현할 수 있는 네 실험(oblivious, bitmap, 기본 SACK REPS, 기본 SACK mixed)을 seed 1–20으로 돌린다. L1b는 upstream `htsim_uec`로, L2는 `htsim_graph`로 돌려 꼬리 FCT 분포를 비교한다. 패킷마다 SACK을 보내는 실험과 큐 500 실험은 `htsim_graph`가 SACK 문턱과 큐 크기에 맞춘 최소 RTO를 표현하지 못해 L0·L1에서만 돈다.
 
+**결과(실행 20261216T172615Z-fee828e).** 기록 커밋과 고정 커밋의 `htsim_uec` 모두 공개 기록 10행을 꼬리·최소 FCT와 송신 요약까지 정확히 재현했다. `htsim_graph`의 seed 평균 꼬리 FCT는 같은 커밋 upstream 대비 REPS −0.67%, oblivious +0.98%, bitmap +0.23%, mixed −0.11%다. 네 실험 모두 95% 구간이 ±3% 안이라 등록 판정은 **CALIBRATED**다. 연결별 중앙값 차이는 0.1% 안이다. S2는 `htsim_graph`의 RTT가 1 ps 작아 등록대로 FAIL이다. seed 간 꼬리 퍼짐은 한두 연결의 지연 때문에 달라 보이지만 유의하지 않다. 표와 분류, 한계는 [P3-U19 2–5절](../../phase3/notes/u19.md)에 있다 [측정].
+
 게이트는 입력 파일 sha256(I1), 바이너리 출처(I2), 패브릭 동형(S1), 유도 상수(S2), 실행 유효성(V), 기록 재현(L0, L1), 결정성(D), 보정 지표(C1–C4)를 다시 계산한다. C1은 seed 평균 꼬리 FCT의 상대 차이가 3% 이하면 PASS, 6% 이하면 NEAR다. 체크포인트가 있는 기계에서 저장한 연결별 FCT로 통계와 해시를 다시 계산하려면 `uv run python scripts/gate_units/p3u19.py`를 실행한다. 바이너리는 먼저 `scripts/p3u19_build_upstream.sh`로 빌드한다.
 
 <!-- generated:start -->
