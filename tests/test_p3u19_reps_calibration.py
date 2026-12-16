@@ -308,3 +308,23 @@ def test_both_simulators_derive_the_registered_statics(tmp_path, fabric):
     assert "finished at" not in out
     gaps = rc.nscc_pairs(rc._first(rc.NSCC_STATIC, console), rc._first(rc.NSCC_STATIC, out))
     assert max(abs(a - b) / abs(b) for a, b in gaps.values() if b) < 1e-4
+
+
+# ---------------------------------------------------------------- process accounting
+
+
+@pytest.mark.skipif(not rc.TIME.exists(), reason="needs GNU time at /usr/bin/time")
+def test_spawn_reports_the_simulators_own_peak_not_the_parents(tmp_path):
+    """wait4 keeps the forked Python image's ru_maxrss across execve; GNU time does not (pilot in u19 2.6)."""
+    wall, inherited, code, out, own = rc.spawn(["/bin/echo", "hi"], tmp_path, 10)
+    assert code == 0 and out == "hi\n" and wall < 10
+    assert own is not None and own < 20_000 < inherited
+
+
+def test_spawn_timeout_kills_the_whole_session(tmp_path):
+    marker = tmp_path / "alive"
+    script = f"sleep 0.5; touch {marker}"
+    with pytest.raises(TimeoutError):
+        rc.spawn(["/bin/sh", "-c", script], tmp_path, 0.1)
+    subprocess.run(["sleep", "0.8"])
+    assert not marker.exists()

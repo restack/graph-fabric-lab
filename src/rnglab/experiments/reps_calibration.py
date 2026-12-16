@@ -30,6 +30,7 @@ import json
 import math
 import os
 import re
+import signal
 import subprocess
 import tempfile
 import time
@@ -44,6 +45,7 @@ from rnglab.experiments.fabric_lp import _fabric
 
 ROOT = Path(__file__).resolve().parents[3]
 RUN_FORMAT = 1
+TIME = Path("/usr/bin/time")  # GNU time, for each simulator's own peak RSS
 FINISHED = re.compile(r"^Flow Uec_(\d+)_(\d+) flowId (\d+) .* finished at (\S+) total messages (\d+)")
 SUMMARY = re.compile(r"^New: (\d+) Rtx: (\d+) RTS: (\d+) Bounced: (\d+) ACKs: (\d+) NACKs: (\d+) Pulls: (\d+)"
                      r" sleek_pkts: (\d+)")
@@ -88,9 +90,10 @@ def run(config: dict, log) -> dict:
         runs.append(record)
         s = record["stats"]
         log.info("[%d/%d %.0f s] %s %s seed %s: tail %.3f us, min %.3f, median %.3f, finished %d/%d, wall %.1f s, "
-                 "max RSS %.0f MB%s", i, len(plan), time.perf_counter() - t0, job["layer"], job["experiment"],
+                 "simulator max RSS %s MB%s", i, len(plan), time.perf_counter() - t0, job["layer"], job["experiment"],
                  job["seed"] if job["seed"] is not None else "default", s["tail_us"], s["min_us"], s["median_us"],
-                 s["finished"], s["connections"], record["wall_s"], record["maxrss_kb"] / 1024,
+                 s["finished"], s["connections"], record["wall_s"],
+                 "-" if record.get("sim_maxrss_kb") is None else f"{record['sim_maxrss_kb'] / 1024:.0f}",
                  " (checkpoint)" if record["from_checkpoint"] else "")
         if i % 20 == 0:
             log.info("MemAvailable %s kB", _mem_available())
@@ -147,7 +150,7 @@ def one(config: dict, job: dict, binaries: dict, matrix: Path, graph: Path, chec
             out = tmp / "out.txt"
             cmd = [binary["path"], "-graph", str(graph), "-tm", str(matrix), "-o", str(out),
                    "-stdout", str(tmp / "console.txt")] + args
-            wall, rss, code, _ = spawn(cmd, tmp, config["timeout_s"])
+            wall, rss, code, _, own = spawn(cmd, tmp, config["timeout_s"])
             if code != 0:
                 raise RuntimeError(f"htsim_graph exited {code} for {job}")
             res = hx.parse(out)
@@ -159,7 +162,7 @@ def one(config: dict, job: dict, binaries: dict, matrix: Path, graph: Path, chec
             counters = None
         else:
             cmd = [binary["path"], "-tm", str(matrix)] + args
-            wall, rss, code, console = spawn(cmd, tmp, config["timeout_s"])
+            wall, rss, code, console, own = spawn(cmd, tmp, config["timeout_s"])
             if code != 0:
                 raise RuntimeError(f"htsim_uec exited {code} for {job}")
             parsed = parse_uec(console)
@@ -169,7 +172,7 @@ def one(config: dict, job: dict, binaries: dict, matrix: Path, graph: Path, chec
 
     connections = int(config["connections"])
     record = {**job, "binary": binary["name"], "binary_sha256": binary["sha256"], "args": args, "inputs": inputs,
-              "key": key, "wall_s": wall, "maxrss_kb": rss, "stats": fct_stats(fct, connections),
+              "key": key, "wall_s": wall, "maxrss_kb": rss, "sim_maxrss_kb": own, "stats": fct_stats(fct, connections),
               "fct_sha256": fct_digest(fct, src), "summary": counters, **extra,
               "nscc_static": _first(NSCC_STATIC, console), "ecn": [list(map(int, m)) for m in ECN_LINE.findall(console)]}
     _write(path, record | {"fct_us": fct.tolist(), "src": src.tolist()})
@@ -183,23 +186,33 @@ def graph_args(config: dict, exp: dict, seed: int) -> list[str]:
             "-seed", str(seed)] + list(map(str, g["extra"]))
 
 
-def spawn(cmd: list, cwd: Path, timeout_s: float) -> tuple[float, int, int, str]:
-    """Run one simulator process; return wall seconds, its own max RSS in kB, exit code and stdout."""
+def spawn(cmd: list, cwd: Path, timeout_s: float) -> tuple[float, int, int, str, int | None]:
+    """Run one simulator process. Returns wall seconds, wait4's max RSS in kB, the exit code, stdout,
+    and the simulator's own max RSS in kB from GNU time (None without /usr/bin/time).
+
+    wait4's figure is only an upper bound: Linux keeps ru_maxrss across execve, so a child forked
+    from this Python process starts at the parent's resident size (phase3/notes/u19.md 2.6). The run
+    gets its own session so a timeout kills the simulator, not just the time wrapper."""
+    rss_file = cwd / "rss.txt"
+    wrapped = [str(TIME), "-f", "%M", "-o", str(rss_file)] if TIME.exists() else []
     t0 = time.perf_counter()
     with open(cwd / "stdout.txt", "w") as stdout:
-        proc = subprocess.Popen(list(map(str, cmd)), cwd=cwd, stdout=stdout, stderr=subprocess.STDOUT)
+        proc = subprocess.Popen(wrapped + list(map(str, cmd)), cwd=cwd, stdout=stdout, stderr=subprocess.STDOUT,
+                                start_new_session=True)
         deadline = t0 + timeout_s
         while True:
             pid, status, usage = os.wait4(proc.pid, os.WNOHANG)
             if pid:
                 break
             if time.perf_counter() > deadline:
-                proc.kill()
-                pid, status, usage = os.wait4(proc.pid, 0)
+                os.killpg(proc.pid, signal.SIGKILL)
+                os.wait4(proc.pid, 0)
+                proc.returncode = -signal.SIGKILL
                 raise TimeoutError(f"{cmd[0]} exceeded {timeout_s} s")
             time.sleep(0.05)
     proc.returncode = os.waitstatus_to_exitcode(status)
-    return time.perf_counter() - t0, int(usage.ru_maxrss), proc.returncode, (cwd / "stdout.txt").read_text()
+    own = int(rss_file.read_text().split()[-1]) if wrapped and rss_file.exists() else None
+    return time.perf_counter() - t0, int(usage.ru_maxrss), proc.returncode, (cwd / "stdout.txt").read_text(), own
 
 
 # ---------------------------------------------------------------- parsing
