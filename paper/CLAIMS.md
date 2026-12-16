@@ -46,6 +46,13 @@ Paths are relative to the repository root. U0 through U19 refer to the numbered 
 | Table 1, every design and parameter | U2:24–33 and `results/p3u2-collectives/20261208T052419Z-eb6b6ec/config.yaml` (three designs, h=2); U4:26–36 (dense/sparse); U5:74–85, U6:23–35 (weighted); U10:24–30 (failures). |
 | RoCE replay with one lossless class and one path per connection | U13 §§1–2, U4 §5. The upstream uet-htsim commit 65ea315 uses a single class in `sim/eth_pause_packet.h`. See `third_party/uet-htsim/overlay/graph_topology.cpp` for virtual input accounting and `main_graph.cpp` for the window boundaries. |
 
+### 3.1. Upstream fat-tree comparison
+
+| Claim | Evidence |
+|---|---|
+| Ten recorded rows at two upstream commits | U19 §§1.2–1.5, 2.1–2.2. `experiments/p3u19-reps-calibration.yaml` pins the validation spec, matrix and [recorded output](https://github.com/ultraethernet/uet-htsim/blob/26582774401d2679e13a1141b3aad652dff34b63/htsim/sim/datacenter/validate_outputs/validate_load_balancing_snd.out). `results/p3u19-reps-calibration/20261216T172615Z-fee828e/result.json` contains the 181 runs. Compare layers L0 and L1 to printed precision and check sender counters. |
+| Four overlay comparisons, dispersion, uncertainty and independent RTT discrepancy | U19 §§1.6–1.7, 2.3–2.4, 3–5. Group L1b and L2 by mode for seeds 1–20, excluding the repeat. Use the maximum FCT per run. Divide the Welch interval for the difference by the observed upstream mean. The interval treats that denominator as fixed. Exact RTT equality failed by 1 ps in S2. C1–C4 passed separately. Flow vectors reside in local checkpoints. No hardware or production benchmark was calibrated. |
+
 ## 4. Reproduction and Appendix B
 
 | Paper and table claims | Evidence |
