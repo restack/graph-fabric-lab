@@ -135,6 +135,13 @@ def test_each_tampering_of_the_pilot_is_refused(name):
     assert any(words in x for x in found[key]), (name, found)
     rows = rows_for(STORED["full"], record)
     assert not rows["P pilot fits the memory scope and passes the audit"][0]
+    assert all(not rows[r][0] and "not applied" in rows[r][1] for r in VERDICT_ROWS)
+
+
+def test_missing_pilot_withholds_the_verdict_even_with_valid_full_data():
+    rows = rows_for(STORED["full"], None)
+    assert not rows["P pilot run"][0]
+    assert all(not rows[r][0] and "not applied" in rows[r][1] for r in VERDICT_ROWS)
 
 
 def test_t_over_nic_tampering_no_longer_turns_the_verdict():

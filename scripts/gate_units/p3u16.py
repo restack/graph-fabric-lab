@@ -78,6 +78,7 @@ AUDITS = {"provenance": "A1 clean committed run, its identity and config",
 def check(gate, newest_result, notes) -> None:
     u5 = json.loads(U5_STORED.read_text())["result"]
     pilot = newest_result("p3u16-pilot")
+    pilot_ok = False
     if pilot is None:
         gate(UNIT, "P pilot run", False, "no result.json", "run experiments/p3u16-pilot.yaml")
     else:
@@ -85,9 +86,9 @@ def check(gate, newest_result, notes) -> None:
         peak = pilot["result"]["resources"]["cgroup_memory_peak_bytes"]
         runs = pilot["result"]["records"]
         issues = [i for r in runs for i in run_issues(r, _static_of(pilot, r))]
-        ok = not bad and not issues and isinstance(peak, int) and 0 < peak <= MEMORY_MAX and len(runs) == 1
+        pilot_ok = not bad and not issues and type(peak) is int and 0 < peak <= MEMORY_MAX and len(runs) == 1
         t = runs[0]["completion"]["t_over_nic"] if runs else float("nan")
-        gate(UNIT, "P pilot fits the memory scope and passes the audit", ok,
+        gate(UNIT, "P pilot fits the memory scope and passes the audit", pilot_ok,
              (f"peak {peak / 2**30:.2f} GiB, run {runs[0]['sim']['wall_s'] if runs else 0:.0f} s, T/t_nic {t:.4f} "
               f"(P3-U5 {_u5_t(u5, 'all_to_all', 1):.4f}); " if isinstance(peak, int) else "no peak; ")
              + f"{len(bad) + len(issues)} problems" + (f", e.g. {(bad + issues)[0]}" if bad or issues else ""),
@@ -137,11 +138,13 @@ def check(gate, newest_result, notes) -> None:
                                                               if not (st["lp_status"] == "Optimal" and _positive(st["lp_s"])
                                                                       and st["lp_s"] <= limit)]
     blocking += [f"files off their rule: {files}"] * bool(files) + ["q16 table != scale16 table"] * (not same)
+    if not pilot_ok:
+        blocking.append("pilot missing" if pilot is None else "pilot failed the P gate")
     if blocking:
         for name in [f"scale-{b} verdict applied (pre-registered)" for b in BITS] + \
                     [f"U5 W clause at {b} bits (pre-registered)" for b in (16,) + BITS]:
             gate(UNIT, name, False, f"not applied: {len(blocking)} integrity problems, e.g. {blocking[0]}",
-                 "a record that passes G0, G1, G2 and A1-A6")
+                 "a valid pilot (P) and a full record that passes G0, G1, G2 and A1-A6")
         notes.append(f"P3-U16 verdict withheld: {len(blocking)} integrity problems")
         return
     t = valid_times(record)
