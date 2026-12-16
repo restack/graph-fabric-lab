@@ -47,6 +47,7 @@ seed가 없다. 같은 인자는 같은 트리를 만든다.
 | 축소 B | 64, 3:1 | 12 × 24 | 288 + 192 + 48 | 2 | 2 × 24 | 5–6 | P2-U0 후보 |
 | 축소 C | 64, 3:1 | 16 × 24 | 384 + 256 + 64 | 2 | 4 × 16 | 4 (고름) | P2-U0 후보, P2-U1 clique·hubs 설계로 정함 (`decisions.tsv` 2026-12-07T19:46) |
 | P2-U2 smoke | 16, 3:1 | 16 × 6 | 96 + 64 + 16 | 2 | 4 × 4 | 1 | 코드 확인용, 결과 아님 (`experiments/p2u2-smoke.yaml`) |
+| P3-U19 | 16, 1:1 | 16 × 8 | 128 + 128 + 64 = 320 | 1 | 8 × 8 | 1 (고름) | 호스트 1,024개, [원본 uet-htsim 대조](../experiments/p3u19-reps-calibration.md) |
 
 표의 그룹과 spine–pod 링크는 `fattree.topology`의 `meta`에서 읽었다 [측정]. U6b는 병렬 링크가 `Topology`에 들어가기 전이라 트리를 짓지 않고 `pod_cut_bound`로 r를 계산했다. P2-U0가 `arc_capacity`를 넣은 뒤 같은 트리를 그래프로 지었다.
 
