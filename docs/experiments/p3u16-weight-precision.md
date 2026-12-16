@@ -1,0 +1,77 @@
+# p3u16-weight-precision
+
+- 논문 대상: 없음. 논문 초안 §9가 남긴 질문, 곧 2^16으로 반올림한 LP 가중치를 WCMP 그룹이 담을 수 있는 6·7비트로 줄여도 oracle 가중 spray가 NIC 한계에 머무는지를 잰다 [추론]
+- 토폴로지와 라우팅: P3-U5와 같은 RNG. 64포트, GPU 4,096개, rail 배치, ToR 232개, [random regular](../topologies/rng-random-regular.md) d=46과 [Spraypoint](../routing/spraypoint.md) p=46, h=4. seed는 그래프, Spraypoint 해시, 트래픽, 스위치 salt를 함께 바꾼다
+- 트래픽: P3-U5의 ring all-reduce(100 MB)와 MoE all-to-all(GPU당 16 MB, dispatch와 combine), seed 1–3
+- 솔버: (workload, seed)마다 시뮬레이션하는 행렬의 LP 하나(HiGHS PDLP, 허용오차 1e-5, 스레드 1, 1시간 한도). 패킷은 가중 선택을 더한 `htsim_graph`, UEC NSCC, 100 Gbps, MTU 4096, `-lb oblivious -paths 32768`. LP와 htsim은 한 번에 하나씩 돌린다
+- 게이트: `scripts/gate_units/p3u16.py`. 등록 설정과 실행 순서, LP 최적, P3-U5와의 출처 대조(C0 LP, C1 16비트 대조), 가중치 파일과 규칙의 일치, 실행 무효 규칙(금지 hop, 가중치 0 링크 선택, 추적 누락, 미완료, 파일 sha256), 그리고 사전 등록한 판정
+- 보고와 노트: [P3-U16 노트](../../phase3/notes/u16.md)
+
+같은 LP 해를 조건마다 다른 정수 표로 쓴다. `q16`은 P3-U5가 쓴 파일(비율 × 2^16 반올림) 그대로이고 짝비의 기준이다. `scale7`, `scale6`은 같은 규칙을 2^7, 2^6에서 적용하고, `scale17`은 정밀도를 높이며 `hash mod 합`의 대응만 바꾸는 재해시 대조다. `slots7`, `slots6`은 그룹마다 정확히 2^b개 슬롯을 큰 나머지 순으로 채우는 별도 해석이다. 정적 단계는 조건마다 파일을 다시 파싱한 정수로 유체 재생 r̂와 지원 손실을 내고, 패킷 단계는 T/t_nic, 경로 위 max-min, LP 및 양자화 분할 대비 실현 링크 부하를 잰다. slots의 패킷 실행은 등록한 조건(r̂ 차 > 0.02 또는 r̂ > 1)이 성립할 때만 돈다.
+
+<!-- generated:start -->
+
+## 설정
+
+`experiments/p3u16-weight-precision.yaml`을 그대로 옮긴 표다. 설정 파일의 주석은 옮기지 않는다.
+
+| 키 | 값 |
+| --- | --- |
+| `experiment` | `p3u16-weight-precision` |
+| `kind` | `weight_precision` |
+| `seeds` | `[1, 2, 3]` |
+| `checkpoint` | `results/p3u16-checkpoint` |
+| `tmpdir` | `results/p3u16-tmp` |
+| `sim.end_us` | `100000` |
+| `lp.solver` | `pdlp` |
+| `lp.tolerance` | `1e-05` |
+| `lp.threads` | `1` |
+| `lp.time_limit` | `3600` |
+| `design.gpus` | `4096` |
+| `design.ports` | `64` |
+| `design.placement` | `rail` |
+| `design.tors` | `232` |
+| `design.p` | `46` |
+| `design.h` | `4` |
+| `workloads.ring.kind` | `ring` |
+| `workloads.ring.size` | `100000000.0` |
+| `workloads.all_to_all.kind` | `all_to_all` |
+| `workloads.all_to_all.servers_per_group` | `8` |
+| `workloads.all_to_all.size` | `16000000.0` |
+| `transport.lb` | `oblivious` |
+| `transport.paths` | `32768` |
+| `conditions.q16.interpretation` | `exporter` |
+| `conditions.q16.bits` | `16` |
+| `conditions.q16.packets` | `true` |
+| `conditions.scale16.interpretation` | `scale` |
+| `conditions.scale16.bits` | `16` |
+| `conditions.scale16.packets` | `false` |
+| `conditions.scale17.interpretation` | `scale` |
+| `conditions.scale17.bits` | `17` |
+| `conditions.scale17.packets` | `true` |
+| `conditions.scale7.interpretation` | `scale` |
+| `conditions.scale7.bits` | `7` |
+| `conditions.scale7.packets` | `true` |
+| `conditions.scale6.interpretation` | `scale` |
+| `conditions.scale6.bits` | `6` |
+| `conditions.scale6.packets` | `true` |
+| `conditions.slots7.interpretation` | `slots` |
+| `conditions.slots7.bits` | `7` |
+| `conditions.slots7.packets` | `conditional` |
+| `conditions.slots6.interpretation` | `slots` |
+| `conditions.slots6.bits` | `6` |
+| `conditions.slots6.packets` | `conditional` |
+
+## 다시 돌리기
+
+```bash
+uv run rnglab run experiments/p3u16-weight-precision.yaml
+```
+
+이 실험의 `result.json`을 읽는 게이트: 없음.
+
+## 최근 실행
+
+`results/`에 git이 무시하지 않는 실행 기록이 없다.
+
+<!-- generated:end -->
