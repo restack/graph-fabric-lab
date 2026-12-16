@@ -80,7 +80,7 @@ Paths are relative to the repository root. U0 through U13 refer to the numbered 
 | Inconclusive all-rail check at 262,144 GPUs | U8 §11 and `results/p3u8-resume-262144/20261215T025842Z-0cc585b/result.json` → result.lps[0].status, r_feasible null. The per-rail result at this GPU count is a separate, smaller LP. |
 | Search sample exception, discrete pruning, 1/(P+1) theoretical margin | U8:48–56,113–128,169–176. |
 | Table 9 and §5.3, two five-pod layouts, full versus balanced ECMP, 60 LPs and per-hop replay | U8 §10, `results/p3u8-crossover-audit/20261214T023447Z-ae40bcb/result.json` → result.cases[].clos and designs[].records, stats, saving. Post-hoc check with the original p=3, h=4 and one 3% increase rounded up. Ideal denominators 1,600/3,200, wired 1,624/3,216. Passing counts 1,176/2,328, savings 26.5%/27.25% ideal and 27.59%/27.61% wired. |
-| Effective hop estimate 2.44–2.45, 2.76, 3.17; savings approximation 31/25/17%; scale inference, oversubscription τ and 0.545/0.8 examples; ECMP 2.2–12.1 | U8:161–175; U1:79–82. L_eff is inferred from capacity use, not a packet hop count. |
+| Effective hop bound 2.44–2.45, 2.76, 3.17 and illustrative savings of 31/25/17%. Oversubscription τ, 0.545/0.8 examples and ECMP 2.2–12.1 | U8:161–175, U1:79–82. For demand G and nd arcs, peak load r bounds the mean GL/(nd). Hence L ≤ rnd/G. If nd = nP − G, the difference between (4 − L_eff)/5 and 1 − nP/(5G) is exactly (1 − r)nd/(5G). The expression reuses n and does not independently predict it. |
 
 ## 6. Usable capacity
 
