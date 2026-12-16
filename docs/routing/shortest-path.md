@@ -64,7 +64,7 @@ P3-U10은 두 트리 모두 장애 뒤 최단 경로를 다시 만들고 살아 
 
 최단 경로에 균등하게 분할해도 각 spine에서 목적지 pod로 이어지는 물리 링크 수가 서로 다르면 병목이 생긴다. [P3-U8 §10](../../phase3/notes/u8.md)은 각 leaf가 다음 pod의 대응 leaf로 전량을 보내는 순열로 이를 확인했다. GPU 20,480·81,920개에서 ECMP r는 기존 배선에서 1.0833·1.0400이었고 [균형 배선](../topologies/rail-fat-tree.md)에서는 모두 1이었다 [측정].
 
-정적 r = 1은 선로 용량 기준이다. [P3-U11](../../phase3/notes/u11.md)에서 GPU 81,920개 설계의 MoE all-to-all은 균형 배선 Clos에서도 평균 3.30 ms가 걸렸다. NIC 한계 시간은 2.28 ms였다. 패킷의 균등 spray와 유체 모델의 정확한 균등 분할 사이에는 차이가 있다 [측정, [논문 §6](../../paper/sections/06-capacity.tex)].
+정적 r = 1은 선로 용량 기준이다. [P3-U11](../../phase3/notes/u11.md)에서 GPU 81,920개 설계의 MoE all-to-all은 균형 배선 Clos에서도 평균 3.30 ms가 걸렸다. NIC 한계 시간은 2.28 ms였다. [P3-U17](../../phase3/notes/u17.md)에서 같은 최단 경로 후보에 REPS를 적용하면 3.16 ms였다. 패킷 경로를 선택하는 방식을 바꿔도 [완료 시간](htsim.md)은 유체 모델의 하한보다 길었다 [측정, [논문 §6](../../paper/sections/06-capacity.tex)].
 
 ## RNG 그래프에서: Figure 12 비교군
 
@@ -90,7 +90,7 @@ P3-U10은 두 트리 모두 장애 뒤 최단 경로를 다시 만들고 살아 
 | random regular n = 1000, d = 64 | P2-U0 Figure 12 비교군 |
 | fat tree 16포트, pod 16 × 6 | P2-U2 smoke |
 | all-rail tree | P3-U0·U2 설계와 collective, P3-U4·U5 패킷 비교, P3-U10 장애, [P3-U13 PFC 대조군](../../phase3/notes/u13.md) |
-| per-rail Clos | P3-U7 도달성·순열, U8 균형 배선 검증, U10 장애 뒤 ECMP와 LP, U11 패킷 기준선 |
+| per-rail Clos | P3-U7 도달성·순열, U8 균형 배선 검증, U10 장애 뒤 ECMP와 LP, U11 균등 분할·U17 REPS 패킷 기준선 |
 
 ## 관련 기록
 
