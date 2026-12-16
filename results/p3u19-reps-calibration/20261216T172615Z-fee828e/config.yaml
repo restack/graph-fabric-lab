@@ -1,0 +1,110 @@
+# P3-U19: htsim_graph against uet-htsim's own recorded load-balancing validation.
+# Plan, gates and exclusions: phase3/notes/u19.md section 1 (registered before any run).
+# Build first: scripts/p3u19_build_upstream.sh (pinned htsim_graph, pinned and recorded htsim_uec).
+experiment: p3u19-reps-calibration
+kind: reps_calibration
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+checkpoint: results/p3u19-checkpoint
+timeout_s: 600
+connections: 1024
+upstream:
+  repo: https://github.com/ultraethernet/uet-htsim
+  recorded_commit: 26582774401d2679e13a1141b3aad652dff34b63
+  files:
+    spec:
+      path: htsim/sim/datacenter/validate_load_balancing_snd.txt
+      sha256: 9be0e1b81925198afa8bede87ddc92a932daa3e217fb3951a40c30b928ceae26
+    record:
+      path: htsim/sim/datacenter/validate_outputs/validate_load_balancing_snd.out
+      sha256: a2898217ce52c80251e05c2b838e6dd4feb6e89cd894dbcf6fa686a028878f08
+    matrix:
+      path: htsim/sim/datacenter/connection_matrices/perm_1024n_1024c_0u_2000000b.cm
+      sha256: 59fed7ae6bcc12a863a81d16a36a514e975b7a1b6c9fd729542d69d550480c3e
+    runner:
+      path: htsim/sim/datacenter/validate.py
+      sha256: 42575f37e92e88bab18d80e8eaf0235e5ebc4bcbb841d665f3ba90cd33f17267
+binaries:
+  recorded:
+    kind: htsim_uec
+    commit: recorded
+    path: third_party/uet-htsim/build/p3u19/build-26582774401d2679e13a1141b3aad652dff34b63/datacenter/htsim_uec
+    checkout: third_party/uet-htsim/build/p3u19/src-26582774401d2679e13a1141b3aad652dff34b63
+  pinned:
+    kind: htsim_uec
+    commit: pinned
+    path: third_party/uet-htsim/build/htsim/datacenter/htsim_uec
+    checkout: third_party/uet-htsim/src
+  graph:
+    kind: htsim_graph
+    commit: pinned
+    path: third_party/uet-htsim/build/htsim_graph
+    checkout: third_party/uet-htsim/src
+# upstream's default fat tree for 1024 nodes: k = 16, three tiers, 1:1, 8 hosts per ToR
+fabric:
+  fat_tree: {ports: 16, oversub: 1, pods: 16}
+  hosts_per_switch: 8
+# htsim_graph's spelling of the recorded command line (phase3/notes/u19.md 1.4)
+graph:
+  paths: 128
+  end_us: 1000
+  extra: [-linkspeed_gbps, 100, -mtu, 4150]
+# values both simulators must derive for this fabric (gate S2)
+static: {rtt_ps: 14022720, bdp_pkt: 43, queue_bytes: 178450, mtu: 4150, linkspeed_bps: 100000000000,
+         ecn_low: 37350, ecn_high: 145250}
+# upstream's ten experiments in its order; graph_lb is null where htsim_graph cannot express the run
+experiments:
+  - key: oblivious
+    name: Large permutation, oblivious (1024 nodes)
+    params: [-sender_cc_only, -end, 1000, -load_balancing_algo, oblivious, -paths, 128]
+    graph_lb: oblivious
+    recorded: {tail_us: 212.794, min_us: 167.831, new: 501760, rtx: 628, acks: 187305, nacks: 628}
+  - key: oblivious-q500
+    name: Large permutation, oblivious, large queues (1024 nodes)
+    params: [-sender_cc_only, -end, 1000, -q, 500, -load_balancing_algo, oblivious, -paths, 128]
+    graph_lb: null
+    recorded: {tail_us: 221.895, min_us: 167.573, new: 501760, rtx: 0, acks: 187792, nacks: 0}
+  - key: bitmap
+    name: Large permutation, bitmap (1024 nodes)
+    params: [-sender_cc_only, -end, 1000, -load_balancing_algo, bitmap, -paths, 128]
+    graph_lb: bitmap
+    recorded: {tail_us: 200.507, min_us: 167.749, new: 501760, rtx: 1, acks: 171855, nacks: 1}
+  - key: bitmap-q500
+    name: Large permutation, bitmap, large queues (1024 nodes)
+    params: [-sender_cc_only, -end, 1000, -q, 500, -load_balancing_algo, bitmap, -paths, 128]
+    graph_lb: null
+    recorded: {tail_us: 202.349, min_us: 167.749, new: 501760, rtx: 0, acks: 171850, nacks: 0}
+  - key: reps-sack1
+    name: Large permutation, REPS, 1SACK/packet (1024 nodes)
+    params: [-sender_cc_only, -end, 1000, -load_balancing_algo, reps, -sack_threshold, 4000, -paths, 128]
+    graph_lb: null
+    recorded: {tail_us: 198.246, min_us: 169.306, new: 501760, rtx: 0, acks: 501760, nacks: 0}
+  - key: reps-sack1-q500
+    name: Large permutation, REPS 1 packet per SACK, large queues (1024 nodes)
+    params: [-sender_cc_only, -end, 1000, -q, 500, -load_balancing_algo, reps, -sack_threshold, 4000, -paths, 128]
+    graph_lb: null
+    recorded: {tail_us: 198.246, min_us: 169.306, new: 501760, rtx: 0, acks: 501760, nacks: 0}
+  - key: reps
+    name: Large permutation, REPS, 4SACK/packet (1024 nodes)
+    params: [-sender_cc_only, -end, 1000, -load_balancing_algo, reps, -paths, 128]
+    graph_lb: reps
+    recorded: {tail_us: 208.239, min_us: 167.884, new: 501760, rtx: 44, acks: 183437, nacks: 44}
+  - key: mixed-sack1
+    name: Large permutation, mixed (bitmap+REPS), 1SACK/packet (1024 nodes)
+    params: [-sender_cc_only, -end, 1000, -load_balancing_algo, mixed, -sack_threshold, 4000, -paths, 128]
+    graph_lb: null
+    recorded: {tail_us: 193.184, min_us: 169.237, new: 501760, rtx: 0, acks: 501760, nacks: 0}
+  - key: mixed-sack1-q500
+    name: Large permutation, mixed 1 packet per SACK, large queues (1024 nodes)
+    params: [-sender_cc_only, -end, 1000, -q, 500, -load_balancing_algo, mixed, -sack_threshold, 4000, -paths, 128]
+    graph_lb: null
+    recorded: {tail_us: 193.184, min_us: 169.237, new: 501760, rtx: 0, acks: 501760, nacks: 0}
+  - key: mixed
+    name: Large permutation, mixed, 4SACK/packet (1024 nodes)
+    params: [-sender_cc_only, -end, 1000, -load_balancing_algo, mixed, -paths, 128]
+    graph_lb: mixed
+    recorded: {tail_us: 200.507, min_us: 167.619, new: 501760, rtx: 0, acks: 170700, nacks: 0}
+# L1b and L2 run these; the first is the base of the relative-effect gate C4
+calibrated: [oblivious, bitmap, reps, mixed]
+determinism: {experiment: reps, seed: 1}
+# registered thresholds (phase3/notes/u19.md 1.7)
+gates: {c1_pass: 0.03, c1_near: 0.06, c2: 0.03, c3: 0.02, c4: 0.03}

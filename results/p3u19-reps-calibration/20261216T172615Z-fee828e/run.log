@@ -1,0 +1,205 @@
+2026-12-17 02:26:15,198 INFO experiment p3u19-reps-calibration kind reps_calibration seeds [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+2026-12-17 02:26:15,198 INFO git commit fee828e7755559b01db53e695e90e1da17338a41
+2026-12-17 02:26:16,426 INFO MemAvailable 77227512 kB at start
+2026-12-17 02:26:16,449 INFO I1 sources: ok
+2026-12-17 02:26:16,502 INFO I2 recorded: /data/Orca/graph-fabric-lab/u19-reps-calibration/third_party/uet-htsim/build/p3u19/build-26582774401d2679e13a1141b3aad652dff34b63/datacenter/htsim_uec 8eff7314b847f1d8, commit 26582774401d2679e13a1141b3aad652dff34b63, clean True
+2026-12-17 02:26:16,502 INFO I2 pinned: /data/Orca/graph-fabric-lab/u19-reps-calibration/third_party/uet-htsim/build/htsim/datacenter/htsim_uec adc99202bf2c23c3, commit 65ea315b25725df9791a5b93b61cbd6938cba0a8, clean True
+2026-12-17 02:26:16,502 INFO I2 graph: /data/Orca/graph-fabric-lab/u19-reps-calibration/third_party/uet-htsim/build/htsim_graph f83639d564d6dfa0, commit 65ea315b25725df9791a5b93b61cbd6938cba0a8, clean True
+2026-12-17 02:26:16,566 INFO S1 fabric: ok
+2026-12-17 02:26:25,161 INFO [1/181 9 s] L0 oblivious seed default: tail 212.794 us, min 167.831, median 200.071, finished 1024/1024, wall 8.5 s, max RSS 166 MB
+2026-12-17 02:26:33,699 INFO [2/181 17 s] L0 oblivious-q500 seed default: tail 221.895 us, min 167.573, median 200.886, finished 1024/1024, wall 8.5 s, max RSS 166 MB
+2026-12-17 02:26:41,933 INFO [3/181 25 s] L0 bitmap seed default: tail 200.507 us, min 167.749, median 194.170, finished 1024/1024, wall 8.2 s, max RSS 166 MB
+2026-12-17 02:26:50,069 INFO [4/181 33 s] L0 bitmap-q500 seed default: tail 202.349 us, min 167.749, median 194.161, finished 1024/1024, wall 8.1 s, max RSS 166 MB
+2026-12-17 02:27:01,615 INFO [5/181 45 s] L0 reps-sack1 seed default: tail 198.246 us, min 169.306, median 190.091, finished 1024/1024, wall 11.5 s, max RSS 166 MB
+2026-12-17 02:27:13,112 INFO [6/181 56 s] L0 reps-sack1-q500 seed default: tail 198.246 us, min 169.306, median 190.091, finished 1024/1024, wall 11.5 s, max RSS 166 MB
+2026-12-17 02:27:21,559 INFO [7/181 65 s] L0 reps seed default: tail 208.239 us, min 167.884, median 197.946, finished 1024/1024, wall 8.4 s, max RSS 166 MB
+2026-12-17 02:27:33,155 INFO [8/181 77 s] L0 mixed-sack1 seed default: tail 193.184 us, min 169.237, median 188.558, finished 1024/1024, wall 11.6 s, max RSS 166 MB
+2026-12-17 02:27:44,664 INFO [9/181 88 s] L0 mixed-sack1-q500 seed default: tail 193.184 us, min 169.237, median 188.558, finished 1024/1024, wall 11.5 s, max RSS 166 MB
+2026-12-17 02:27:52,906 INFO [10/181 96 s] L0 mixed seed default: tail 200.507 us, min 167.619, median 194.454, finished 1024/1024, wall 8.2 s, max RSS 166 MB
+2026-12-17 02:28:01,290 INFO [11/181 105 s] L1 oblivious seed default: tail 212.794 us, min 167.831, median 200.071, finished 1024/1024, wall 8.4 s, max RSS 166 MB
+2026-12-17 02:28:09,680 INFO [12/181 113 s] L1 oblivious-q500 seed default: tail 221.895 us, min 167.573, median 200.886, finished 1024/1024, wall 8.4 s, max RSS 166 MB
+2026-12-17 02:28:17,914 INFO [13/181 121 s] L1 bitmap seed default: tail 200.507 us, min 167.749, median 194.170, finished 1024/1024, wall 8.2 s, max RSS 166 MB
+2026-12-17 02:28:26,365 INFO [14/181 130 s] L1 bitmap-q500 seed default: tail 202.349 us, min 167.749, median 194.161, finished 1024/1024, wall 8.4 s, max RSS 166 MB
+2026-12-17 02:28:38,159 INFO [15/181 142 s] L1 reps-sack1 seed default: tail 198.246 us, min 169.306, median 190.091, finished 1024/1024, wall 11.8 s, max RSS 166 MB
+2026-12-17 02:28:49,863 INFO [16/181 153 s] L1 reps-sack1-q500 seed default: tail 198.246 us, min 169.306, median 190.091, finished 1024/1024, wall 11.7 s, max RSS 166 MB
+2026-12-17 02:28:58,455 INFO [17/181 162 s] L1 reps seed default: tail 208.239 us, min 167.884, median 197.946, finished 1024/1024, wall 8.6 s, max RSS 166 MB
+2026-12-17 02:29:10,248 INFO [18/181 174 s] L1 mixed-sack1 seed default: tail 193.184 us, min 169.237, median 188.558, finished 1024/1024, wall 11.8 s, max RSS 166 MB
+2026-12-17 02:29:21,897 INFO [19/181 185 s] L1 mixed-sack1-q500 seed default: tail 193.184 us, min 169.237, median 188.558, finished 1024/1024, wall 11.6 s, max RSS 166 MB
+2026-12-17 02:29:30,288 INFO [20/181 194 s] L1 mixed seed default: tail 200.507 us, min 167.619, median 194.454, finished 1024/1024, wall 8.4 s, max RSS 166 MB
+2026-12-17 02:29:30,288 INFO MemAvailable 76568584 kB
+2026-12-17 02:29:38,823 INFO [21/181 202 s] L1b oblivious seed 1: tail 214.324 us, min 167.754, median 200.152, finished 1024/1024, wall 8.5 s, max RSS 166 MB
+2026-12-17 02:29:44,957 INFO [22/181 208 s] L2 oblivious seed 1: tail 214.763 us, min 167.744, median 200.086, finished 1024/1024, wall 6.1 s, max RSS 166 MB
+2026-12-17 02:29:53,148 INFO [23/181 217 s] L1b bitmap seed 1: tail 201.541 us, min 167.725, median 193.969, finished 1024/1024, wall 8.2 s, max RSS 166 MB
+2026-12-17 02:29:59,032 INFO [24/181 222 s] L2 bitmap seed 1: tail 202.815 us, min 167.677, median 194.206, finished 1024/1024, wall 5.9 s, max RSS 166 MB
+2026-12-17 02:30:07,423 INFO [25/181 231 s] L1b reps seed 1: tail 208.919 us, min 167.858, median 198.666, finished 1024/1024, wall 8.4 s, max RSS 166 MB
+2026-12-17 02:30:13,407 INFO [26/181 237 s] L2 reps seed 1: tail 211.371 us, min 167.810, median 198.304, finished 1024/1024, wall 6.0 s, max RSS 166 MB
+2026-12-17 02:30:21,641 INFO [27/181 245 s] L1b mixed seed 1: tail 202.700 us, min 167.730, median 194.283, finished 1024/1024, wall 8.2 s, max RSS 166 MB
+2026-12-17 02:30:27,574 INFO [28/181 251 s] L2 mixed seed 1: tail 201.565 us, min 167.734, median 194.175, finished 1024/1024, wall 5.9 s, max RSS 166 MB
+2026-12-17 02:30:35,969 INFO [29/181 259 s] L1b oblivious seed 2: tail 213.881 us, min 167.726, median 199.953, finished 1024/1024, wall 8.4 s, max RSS 166 MB
+2026-12-17 02:30:42,004 INFO [30/181 265 s] L2 oblivious seed 2: tail 212.449 us, min 167.701, median 200.078, finished 1024/1024, wall 6.0 s, max RSS 166 MB
+2026-12-17 02:30:50,242 INFO [31/181 274 s] L1b bitmap seed 2: tail 202.229 us, min 167.739, median 193.927, finished 1024/1024, wall 8.2 s, max RSS 166 MB
+2026-12-17 02:30:56,070 INFO [32/181 279 s] L2 bitmap seed 2: tail 201.743 us, min 167.659, median 193.768, finished 1024/1024, wall 5.8 s, max RSS 166 MB
+2026-12-17 02:31:04,462 INFO [33/181 288 s] L1b reps seed 2: tail 208.375 us, min 167.680, median 198.671, finished 1024/1024, wall 8.4 s, max RSS 166 MB
+2026-12-17 02:31:10,446 INFO [34/181 294 s] L2 reps seed 2: tail 210.773 us, min 167.813, median 198.609, finished 1024/1024, wall 6.0 s, max RSS 166 MB
+2026-12-17 02:31:18,633 INFO [35/181 302 s] L1b mixed seed 2: tail 200.095 us, min 167.604, median 194.027, finished 1024/1024, wall 8.2 s, max RSS 166 MB
+2026-12-17 02:31:24,412 INFO [36/181 308 s] L2 mixed seed 2: tail 201.217 us, min 167.667, median 193.819, finished 1024/1024, wall 5.8 s, max RSS 166 MB
+2026-12-17 02:31:32,750 INFO [37/181 316 s] L1b oblivious seed 3: tail 216.219 us, min 167.855, median 200.563, finished 1024/1024, wall 8.3 s, max RSS 166 MB
+2026-12-17 02:31:38,829 INFO [38/181 322 s] L2 oblivious seed 3: tail 214.561 us, min 167.626, median 200.083, finished 1024/1024, wall 6.1 s, max RSS 166 MB
+2026-12-17 02:31:46,976 INFO [39/181 330 s] L1b bitmap seed 3: tail 202.279 us, min 167.675, median 194.010, finished 1024/1024, wall 8.1 s, max RSS 166 MB
+2026-12-17 02:31:52,854 INFO [40/181 336 s] L2 bitmap seed 3: tail 204.130 us, min 167.766, median 194.084, finished 1024/1024, wall 5.9 s, max RSS 166 MB
+2026-12-17 02:31:52,855 INFO MemAvailable 76397228 kB
+2026-12-17 02:32:01,290 INFO [41/181 345 s] L1b reps seed 3: tail 211.187 us, min 167.641, median 198.305, finished 1024/1024, wall 8.4 s, max RSS 166 MB
+2026-12-17 02:32:07,223 INFO [42/181 351 s] L2 reps seed 3: tail 210.339 us, min 167.870, median 198.596, finished 1024/1024, wall 5.9 s, max RSS 166 MB
+2026-12-17 02:32:15,457 INFO [43/181 359 s] L1b mixed seed 3: tail 202.078 us, min 167.751, median 194.239, finished 1024/1024, wall 8.2 s, max RSS 166 MB
+2026-12-17 02:32:21,240 INFO [44/181 365 s] L2 mixed seed 3: tail 202.508 us, min 167.658, median 194.142, finished 1024/1024, wall 5.8 s, max RSS 166 MB
+2026-12-17 02:32:29,729 INFO [45/181 373 s] L1b oblivious seed 4: tail 222.785 us, min 167.720, median 199.992, finished 1024/1024, wall 8.5 s, max RSS 166 MB
+2026-12-17 02:32:35,765 INFO [46/181 379 s] L2 oblivious seed 4: tail 214.127 us, min 167.786, median 200.440, finished 1024/1024, wall 6.0 s, max RSS 166 MB
+2026-12-17 02:32:44,103 INFO [47/181 387 s] L1b bitmap seed 4: tail 202.886 us, min 167.739, median 194.126, finished 1024/1024, wall 8.3 s, max RSS 166 MB
+2026-12-17 02:32:49,938 INFO [48/181 393 s] L2 bitmap seed 4: tail 205.181 us, min 167.611, median 194.016, finished 1024/1024, wall 5.8 s, max RSS 166 MB
+2026-12-17 02:32:58,478 INFO [49/181 402 s] L1b reps seed 4: tail 212.426 us, min 167.790, median 198.730, finished 1024/1024, wall 8.5 s, max RSS 166 MB
+2026-12-17 02:33:04,410 INFO [50/181 408 s] L2 reps seed 4: tail 210.826 us, min 167.699, median 198.294, finished 1024/1024, wall 5.9 s, max RSS 166 MB
+2026-12-17 02:33:12,609 INFO [51/181 416 s] L1b mixed seed 4: tail 203.871 us, min 167.721, median 194.132, finished 1024/1024, wall 8.2 s, max RSS 166 MB
+2026-12-17 02:33:18,390 INFO [52/181 422 s] L2 mixed seed 4: tail 201.445 us, min 167.630, median 194.051, finished 1024/1024, wall 5.8 s, max RSS 166 MB
+2026-12-17 02:33:26,781 INFO [53/181 430 s] L1b oblivious seed 5: tail 213.350 us, min 167.679, median 200.387, finished 1024/1024, wall 8.4 s, max RSS 166 MB
+2026-12-17 02:33:32,814 INFO [54/181 436 s] L2 oblivious seed 5: tail 233.449 us, min 167.756, median 200.673, finished 1024/1024, wall 6.0 s, max RSS 166 MB
+2026-12-17 02:33:41,006 INFO [55/181 444 s] L1b bitmap seed 5: tail 202.384 us, min 167.694, median 194.055, finished 1024/1024, wall 8.2 s, max RSS 166 MB
+2026-12-17 02:33:46,844 INFO [56/181 450 s] L2 bitmap seed 5: tail 201.044 us, min 167.924, median 193.888, finished 1024/1024, wall 5.8 s, max RSS 166 MB
+2026-12-17 02:33:55,233 INFO [57/181 459 s] L1b reps seed 5: tail 207.954 us, min 167.884, median 198.803, finished 1024/1024, wall 8.4 s, max RSS 166 MB
+2026-12-17 02:34:01,111 INFO [58/181 464 s] L2 reps seed 5: tail 207.614 us, min 167.623, median 198.695, finished 1024/1024, wall 5.9 s, max RSS 166 MB
+2026-12-17 02:34:09,304 INFO [59/181 473 s] L1b mixed seed 5: tail 201.948 us, min 167.684, median 194.481, finished 1024/1024, wall 8.2 s, max RSS 166 MB
+2026-12-17 02:34:15,190 INFO [60/181 479 s] L2 mixed seed 5: tail 199.905 us, min 167.740, median 194.081, finished 1024/1024, wall 5.9 s, max RSS 166 MB
+2026-12-17 02:34:15,190 INFO MemAvailable 76040452 kB
+2026-12-17 02:34:23,526 INFO [61/181 487 s] L1b oblivious seed 6: tail 213.230 us, min 167.699, median 200.151, finished 1024/1024, wall 8.3 s, max RSS 166 MB
+2026-12-17 02:34:29,715 INFO [62/181 493 s] L2 oblivious seed 6: tail 222.244 us, min 167.773, median 200.306, finished 1024/1024, wall 6.2 s, max RSS 166 MB
+2026-12-17 02:34:37,962 INFO [63/181 501 s] L1b bitmap seed 6: tail 201.900 us, min 167.754, median 193.969, finished 1024/1024, wall 8.2 s, max RSS 166 MB
+2026-12-17 02:34:43,940 INFO [64/181 507 s] L2 bitmap seed 6: tail 204.063 us, min 167.695, median 194.010, finished 1024/1024, wall 6.0 s, max RSS 166 MB
+2026-12-17 02:34:52,279 INFO [65/181 516 s] L1b reps seed 6: tail 222.651 us, min 167.920, median 198.515, finished 1024/1024, wall 8.3 s, max RSS 166 MB
+2026-12-17 02:34:58,157 INFO [66/181 522 s] L2 reps seed 6: tail 210.595 us, min 167.756, median 198.841, finished 1024/1024, wall 5.9 s, max RSS 166 MB
+2026-12-17 02:35:06,351 INFO [67/181 530 s] L1b mixed seed 6: tail 202.307 us, min 167.761, median 194.279, finished 1024/1024, wall 8.2 s, max RSS 166 MB
+2026-12-17 02:35:12,133 INFO [68/181 536 s] L2 mixed seed 6: tail 203.007 us, min 167.688, median 194.178, finished 1024/1024, wall 5.8 s, max RSS 166 MB
+2026-12-17 02:35:20,473 INFO [69/181 544 s] L1b oblivious seed 7: tail 214.607 us, min 167.870, median 200.262, finished 1024/1024, wall 8.3 s, max RSS 166 MB
+2026-12-17 02:35:26,607 INFO [70/181 550 s] L2 oblivious seed 7: tail 216.463 us, min 167.667, median 200.857, finished 1024/1024, wall 6.1 s, max RSS 166 MB
+2026-12-17 02:35:34,791 INFO [71/181 558 s] L1b bitmap seed 7: tail 202.556 us, min 167.727, median 194.095, finished 1024/1024, wall 8.2 s, max RSS 166 MB
+2026-12-17 02:35:40,675 INFO [72/181 564 s] L2 bitmap seed 7: tail 202.940 us, min 167.756, median 194.139, finished 1024/1024, wall 5.9 s, max RSS 166 MB
+2026-12-17 02:35:49,066 INFO [73/181 572 s] L1b reps seed 7: tail 211.560 us, min 167.756, median 198.146, finished 1024/1024, wall 8.4 s, max RSS 166 MB
+2026-12-17 02:35:55,049 INFO [74/181 578 s] L2 reps seed 7: tail 207.109 us, min 167.619, median 198.469, finished 1024/1024, wall 6.0 s, max RSS 166 MB
+2026-12-17 02:36:03,198 INFO [75/181 587 s] L1b mixed seed 7: tail 200.278 us, min 167.665, median 194.129, finished 1024/1024, wall 8.1 s, max RSS 166 MB
+2026-12-17 02:36:09,078 INFO [76/181 592 s] L2 mixed seed 7: tail 201.677 us, min 167.684, median 194.108, finished 1024/1024, wall 5.9 s, max RSS 166 MB
+2026-12-17 02:36:17,665 INFO [77/181 601 s] L1b oblivious seed 8: tail 225.890 us, min 167.708, median 200.115, finished 1024/1024, wall 8.6 s, max RSS 166 MB
+2026-12-17 02:36:23,744 INFO [78/181 607 s] L2 oblivious seed 8: tail 215.725 us, min 168.042, median 199.937, finished 1024/1024, wall 6.1 s, max RSS 166 MB
+2026-12-17 02:36:32,134 INFO [79/181 616 s] L1b bitmap seed 8: tail 200.947 us, min 167.696, median 193.874, finished 1024/1024, wall 8.4 s, max RSS 166 MB
+2026-12-17 02:36:37,972 INFO [80/181 621 s] L2 bitmap seed 8: tail 201.876 us, min 167.682, median 194.036, finished 1024/1024, wall 5.8 s, max RSS 166 MB
+2026-12-17 02:36:37,972 INFO MemAvailable 75601028 kB
+2026-12-17 02:36:46,316 INFO [81/181 630 s] L1b reps seed 8: tail 211.843 us, min 167.822, median 198.814, finished 1024/1024, wall 8.3 s, max RSS 166 MB
+2026-12-17 02:36:52,148 INFO [82/181 636 s] L2 reps seed 8: tail 210.296 us, min 167.835, median 198.728, finished 1024/1024, wall 5.8 s, max RSS 166 MB
+2026-12-17 02:37:00,335 INFO [83/181 644 s] L1b mixed seed 8: tail 202.499 us, min 167.694, median 193.940, finished 1024/1024, wall 8.2 s, max RSS 166 MB
+2026-12-17 02:37:06,214 INFO [84/181 650 s] L2 mixed seed 8: tail 201.686 us, min 167.740, median 194.147, finished 1024/1024, wall 5.9 s, max RSS 166 MB
+2026-12-17 02:37:14,750 INFO [85/181 658 s] L1b oblivious seed 9: tail 212.901 us, min 167.624, median 200.564, finished 1024/1024, wall 8.5 s, max RSS 166 MB
+2026-12-17 02:37:20,987 INFO [86/181 664 s] L2 oblivious seed 9: tail 234.291 us, min 167.715, median 200.172, finished 1024/1024, wall 6.2 s, max RSS 166 MB
+2026-12-17 02:37:29,422 INFO [87/181 673 s] L1b bitmap seed 9: tail 201.483 us, min 167.862, median 194.322, finished 1024/1024, wall 8.4 s, max RSS 166 MB
+2026-12-17 02:37:35,449 INFO [88/181 679 s] L2 bitmap seed 9: tail 201.333 us, min 167.653, median 193.933, finished 1024/1024, wall 6.0 s, max RSS 166 MB
+2026-12-17 02:37:44,042 INFO [89/181 687 s] L1b reps seed 9: tail 212.262 us, min 167.599, median 199.237, finished 1024/1024, wall 8.6 s, max RSS 166 MB
+2026-12-17 02:37:49,924 INFO [90/181 693 s] L2 reps seed 9: tail 211.772 us, min 167.771, median 198.172, finished 1024/1024, wall 5.9 s, max RSS 166 MB
+2026-12-17 02:37:58,117 INFO [91/181 701 s] L1b mixed seed 9: tail 204.180 us, min 167.730, median 194.262, finished 1024/1024, wall 8.2 s, max RSS 166 MB
+2026-12-17 02:38:03,844 INFO [92/181 707 s] L2 mixed seed 9: tail 201.600 us, min 167.696, median 194.065, finished 1024/1024, wall 5.7 s, max RSS 166 MB
+2026-12-17 02:38:12,133 INFO [93/181 716 s] L1b oblivious seed 10: tail 217.978 us, min 167.747, median 201.008, finished 1024/1024, wall 8.3 s, max RSS 166 MB
+2026-12-17 02:38:18,172 INFO [94/181 722 s] L2 oblivious seed 10: tail 215.932 us, min 167.756, median 199.860, finished 1024/1024, wall 6.0 s, max RSS 166 MB
+2026-12-17 02:38:26,362 INFO [95/181 730 s] L1b bitmap seed 10: tail 207.768 us, min 167.715, median 194.462, finished 1024/1024, wall 8.2 s, max RSS 166 MB
+2026-12-17 02:38:32,140 INFO [96/181 736 s] L2 bitmap seed 10: tail 201.780 us, min 167.653, median 193.803, finished 1024/1024, wall 5.8 s, max RSS 166 MB
+2026-12-17 02:38:40,726 INFO [97/181 744 s] L1b reps seed 10: tail 210.107 us, min 167.728, median 198.811, finished 1024/1024, wall 8.6 s, max RSS 166 MB
+2026-12-17 02:38:46,662 INFO [98/181 750 s] L2 reps seed 10: tail 208.023 us, min 167.699, median 198.284, finished 1024/1024, wall 5.9 s, max RSS 166 MB
+2026-12-17 02:38:54,848 INFO [99/181 758 s] L1b mixed seed 10: tail 203.396 us, min 167.849, median 194.358, finished 1024/1024, wall 8.2 s, max RSS 166 MB
+2026-12-17 02:39:00,687 INFO [100/181 764 s] L2 mixed seed 10: tail 201.537 us, min 167.720, median 193.977, finished 1024/1024, wall 5.8 s, max RSS 166 MB
+2026-12-17 02:39:00,687 INFO MemAvailable 75417124 kB
+2026-12-17 02:39:09,027 INFO [101/181 772 s] L1b oblivious seed 11: tail 214.175 us, min 167.703, median 201.423, finished 1024/1024, wall 8.3 s, max RSS 166 MB
+2026-12-17 02:39:15,109 INFO [102/181 778 s] L2 oblivious seed 11: tail 219.649 us, min 167.868, median 200.017, finished 1024/1024, wall 6.1 s, max RSS 166 MB
+2026-12-17 02:39:23,194 INFO [103/181 787 s] L1b bitmap seed 11: tail 201.900 us, min 167.751, median 194.084, finished 1024/1024, wall 8.1 s, max RSS 166 MB
+2026-12-17 02:39:29,078 INFO [104/181 792 s] L2 bitmap seed 11: tail 203.695 us, min 167.740, median 193.918, finished 1024/1024, wall 5.9 s, max RSS 166 MB
+2026-12-17 02:39:37,415 INFO [105/181 801 s] L1b reps seed 11: tail 209.353 us, min 167.674, median 198.018, finished 1024/1024, wall 8.3 s, max RSS 166 MB
+2026-12-17 02:39:43,346 INFO [106/181 807 s] L2 reps seed 11: tail 208.080 us, min 167.675, median 199.130, finished 1024/1024, wall 5.9 s, max RSS 166 MB
+2026-12-17 02:39:51,441 INFO [107/181 815 s] L1b mixed seed 11: tail 201.243 us, min 167.686, median 194.207, finished 1024/1024, wall 8.1 s, max RSS 166 MB
+2026-12-17 02:39:57,319 INFO [108/181 821 s] L2 mixed seed 11: tail 202.790 us, min 167.771, median 194.160, finished 1024/1024, wall 5.9 s, max RSS 166 MB
+2026-12-17 02:40:05,654 INFO [109/181 829 s] L1b oblivious seed 12: tail 215.130 us, min 167.770, median 200.480, finished 1024/1024, wall 8.3 s, max RSS 166 MB
+2026-12-17 02:40:11,637 INFO [110/181 835 s] L2 oblivious seed 12: tail 239.090 us, min 167.727, median 199.856, finished 1024/1024, wall 6.0 s, max RSS 166 MB
+2026-12-17 02:40:19,883 INFO [111/181 843 s] L1b bitmap seed 12: tail 202.956 us, min 167.600, median 194.262, finished 1024/1024, wall 8.2 s, max RSS 166 MB
+2026-12-17 02:40:25,766 INFO [112/181 849 s] L2 bitmap seed 12: tail 200.912 us, min 167.592, median 193.904, finished 1024/1024, wall 5.9 s, max RSS 166 MB
+2026-12-17 02:40:34,452 INFO [113/181 858 s] L1b reps seed 12: tail 208.266 us, min 167.659, median 198.138, finished 1024/1024, wall 8.7 s, max RSS 166 MB
+2026-12-17 02:40:40,379 INFO [114/181 864 s] L2 reps seed 12: tail 208.600 us, min 167.865, median 198.996, finished 1024/1024, wall 5.9 s, max RSS 166 MB
+2026-12-17 02:40:48,469 INFO [115/181 872 s] L1b mixed seed 12: tail 201.843 us, min 167.735, median 194.418, finished 1024/1024, wall 8.1 s, max RSS 166 MB
+2026-12-17 02:40:54,252 INFO [116/181 878 s] L2 mixed seed 12: tail 203.660 us, min 167.616, median 194.005, finished 1024/1024, wall 5.8 s, max RSS 166 MB
+2026-12-17 02:41:02,592 INFO [117/181 886 s] L1b oblivious seed 13: tail 212.794 us, min 167.831, median 200.071, finished 1024/1024, wall 8.3 s, max RSS 166 MB
+2026-12-17 02:41:08,725 INFO [118/181 892 s] L2 oblivious seed 13: tail 214.507 us, min 167.675, median 199.476, finished 1024/1024, wall 6.1 s, max RSS 166 MB
+2026-12-17 02:41:16,964 INFO [119/181 900 s] L1b bitmap seed 13: tail 200.507 us, min 167.749, median 194.170, finished 1024/1024, wall 8.2 s, max RSS 166 MB
+2026-12-17 02:41:22,792 INFO [120/181 906 s] L2 bitmap seed 13: tail 201.393 us, min 167.664, median 193.919, finished 1024/1024, wall 5.8 s, max RSS 166 MB
+2026-12-17 02:41:22,792 INFO MemAvailable 75106004 kB
+2026-12-17 02:41:31,176 INFO [121/181 915 s] L1b reps seed 13: tail 208.239 us, min 167.884, median 197.946, finished 1024/1024, wall 8.4 s, max RSS 166 MB
+2026-12-17 02:41:37,057 INFO [122/181 920 s] L2 reps seed 13: tail 209.385 us, min 167.845, median 198.495, finished 1024/1024, wall 5.9 s, max RSS 166 MB
+2026-12-17 02:41:45,448 INFO [123/181 929 s] L1b mixed seed 13: tail 200.507 us, min 167.619, median 194.454, finished 1024/1024, wall 8.4 s, max RSS 166 MB
+2026-12-17 02:41:51,184 INFO [124/181 935 s] L2 mixed seed 13: tail 202.474 us, min 167.628, median 193.989, finished 1024/1024, wall 5.7 s, max RSS 166 MB
+2026-12-17 02:41:59,518 INFO [125/181 943 s] L1b oblivious seed 14: tail 214.290 us, min 167.614, median 199.604, finished 1024/1024, wall 8.3 s, max RSS 166 MB
+2026-12-17 02:42:05,598 INFO [126/181 949 s] L2 oblivious seed 14: tail 213.901 us, min 167.751, median 199.954, finished 1024/1024, wall 6.1 s, max RSS 166 MB
+2026-12-17 02:42:13,942 INFO [127/181 957 s] L1b bitmap seed 14: tail 200.562 us, min 167.665, median 193.879, finished 1024/1024, wall 8.3 s, max RSS 166 MB
+2026-12-17 02:42:19,871 INFO [128/181 963 s] L2 bitmap seed 14: tail 202.742 us, min 167.785, median 193.985, finished 1024/1024, wall 5.9 s, max RSS 166 MB
+2026-12-17 02:42:28,264 INFO [129/181 972 s] L1b reps seed 14: tail 208.804 us, min 167.745, median 198.539, finished 1024/1024, wall 8.4 s, max RSS 166 MB
+2026-12-17 02:42:34,147 INFO [130/181 978 s] L2 reps seed 14: tail 212.648 us, min 167.631, median 198.417, finished 1024/1024, wall 5.9 s, max RSS 166 MB
+2026-12-17 02:42:42,281 INFO [131/181 986 s] L1b mixed seed 14: tail 200.123 us, min 167.781, median 194.061, finished 1024/1024, wall 8.1 s, max RSS 166 MB
+2026-12-17 02:42:48,210 INFO [132/181 992 s] L2 mixed seed 14: tail 203.268 us, min 167.703, median 194.422, finished 1024/1024, wall 5.9 s, max RSS 166 MB
+2026-12-17 02:42:56,548 INFO [133/181 1000 s] L1b oblivious seed 15: tail 221.933 us, min 167.633, median 200.370, finished 1024/1024, wall 8.3 s, max RSS 166 MB
+2026-12-17 02:43:02,690 INFO [134/181 1006 s] L2 oblivious seed 15: tail 225.800 us, min 167.735, median 200.318, finished 1024/1024, wall 6.1 s, max RSS 166 MB
+2026-12-17 02:43:10,886 INFO [135/181 1014 s] L1b bitmap seed 15: tail 201.529 us, min 167.631, median 194.191, finished 1024/1024, wall 8.2 s, max RSS 166 MB
+2026-12-17 02:43:16,818 INFO [136/181 1020 s] L2 bitmap seed 15: tail 203.102 us, min 167.781, median 194.147, finished 1024/1024, wall 5.9 s, max RSS 166 MB
+2026-12-17 02:43:25,355 INFO [137/181 1029 s] L1b reps seed 15: tail 209.363 us, min 167.655, median 198.694, finished 1024/1024, wall 8.5 s, max RSS 166 MB
+2026-12-17 02:43:31,288 INFO [138/181 1035 s] L2 reps seed 15: tail 207.800 us, min 167.841, median 198.474, finished 1024/1024, wall 5.9 s, max RSS 166 MB
+2026-12-17 02:43:39,378 INFO [139/181 1043 s] L1b mixed seed 15: tail 201.751 us, min 167.655, median 194.346, finished 1024/1024, wall 8.1 s, max RSS 166 MB
+2026-12-17 02:43:45,307 INFO [140/181 1049 s] L2 mixed seed 15: tail 200.088 us, min 167.707, median 194.184, finished 1024/1024, wall 5.9 s, max RSS 166 MB
+2026-12-17 02:43:45,308 INFO MemAvailable 74800712 kB
+2026-12-17 02:43:53,646 INFO [141/181 1057 s] L1b oblivious seed 16: tail 212.801 us, min 167.849, median 200.596, finished 1024/1024, wall 8.3 s, max RSS 166 MB
+2026-12-17 02:43:59,682 INFO [142/181 1063 s] L2 oblivious seed 16: tail 210.288 us, min 167.728, median 199.283, finished 1024/1024, wall 6.0 s, max RSS 166 MB
+2026-12-17 02:44:07,881 INFO [143/181 1071 s] L1b bitmap seed 16: tail 202.912 us, min 167.674, median 194.140, finished 1024/1024, wall 8.2 s, max RSS 166 MB
+2026-12-17 02:44:13,865 INFO [144/181 1077 s] L2 bitmap seed 16: tail 202.002 us, min 167.638, median 193.907, finished 1024/1024, wall 6.0 s, max RSS 166 MB
+2026-12-17 02:44:22,160 INFO [145/181 1086 s] L1b reps seed 16: tail 208.229 us, min 167.920, median 198.409, finished 1024/1024, wall 8.3 s, max RSS 166 MB
+2026-12-17 02:44:28,151 INFO [146/181 1092 s] L2 reps seed 16: tail 212.364 us, min 167.776, median 198.512, finished 1024/1024, wall 6.0 s, max RSS 166 MB
+2026-12-17 02:44:36,344 INFO [147/181 1100 s] L1b mixed seed 16: tail 202.992 us, min 167.694, median 194.102, finished 1024/1024, wall 8.2 s, max RSS 166 MB
+2026-12-17 02:44:42,278 INFO [148/181 1106 s] L2 mixed seed 16: tail 201.140 us, min 167.669, median 193.721, finished 1024/1024, wall 5.9 s, max RSS 166 MB
+2026-12-17 02:44:50,817 INFO [149/181 1114 s] L1b oblivious seed 17: tail 217.778 us, min 167.759, median 199.337, finished 1024/1024, wall 8.5 s, max RSS 166 MB
+2026-12-17 02:44:56,801 INFO [150/181 1120 s] L2 oblivious seed 17: tail 216.547 us, min 167.730, median 200.242, finished 1024/1024, wall 6.0 s, max RSS 166 MB
+2026-12-17 02:45:04,950 INFO [151/181 1128 s] L1b bitmap seed 17: tail 200.750 us, min 167.927, median 193.781, finished 1024/1024, wall 8.1 s, max RSS 166 MB
+2026-12-17 02:45:10,892 INFO [152/181 1134 s] L2 bitmap seed 17: tail 203.067 us, min 167.721, median 193.720, finished 1024/1024, wall 5.9 s, max RSS 166 MB
+2026-12-17 02:45:19,378 INFO [153/181 1143 s] L1b reps seed 17: tail 209.547 us, min 167.804, median 197.935, finished 1024/1024, wall 8.5 s, max RSS 166 MB
+2026-12-17 02:45:25,462 INFO [154/181 1149 s] L2 reps seed 17: tail 209.496 us, min 167.968, median 198.750, finished 1024/1024, wall 6.1 s, max RSS 166 MB
+2026-12-17 02:45:33,646 INFO [155/181 1157 s] L1b mixed seed 17: tail 202.277 us, min 167.679, median 194.245, finished 1024/1024, wall 8.2 s, max RSS 166 MB
+2026-12-17 02:45:39,380 INFO [156/181 1163 s] L2 mixed seed 17: tail 202.439 us, min 167.790, median 193.912, finished 1024/1024, wall 5.7 s, max RSS 166 MB
+2026-12-17 02:45:47,727 INFO [157/181 1171 s] L1b oblivious seed 18: tail 216.068 us, min 167.805, median 200.258, finished 1024/1024, wall 8.3 s, max RSS 166 MB
+2026-12-17 02:45:53,759 INFO [158/181 1177 s] L2 oblivious seed 18: tail 213.294 us, min 167.735, median 199.834, finished 1024/1024, wall 6.0 s, max RSS 166 MB
+2026-12-17 02:46:01,944 INFO [159/181 1185 s] L1b bitmap seed 18: tail 202.400 us, min 167.780, median 194.069, finished 1024/1024, wall 8.2 s, max RSS 166 MB
+2026-12-17 02:46:07,771 INFO [160/181 1191 s] L2 bitmap seed 18: tail 203.152 us, min 167.734, median 193.758, finished 1024/1024, wall 5.8 s, max RSS 166 MB
+2026-12-17 02:46:07,771 INFO MemAvailable 74796192 kB
+2026-12-17 02:46:16,106 INFO [161/181 1199 s] L1b reps seed 18: tail 227.016 us, min 167.694, median 198.453, finished 1024/1024, wall 8.3 s, max RSS 166 MB
+2026-12-17 02:46:21,891 INFO [162/181 1205 s] L2 reps seed 18: tail 210.753 us, min 167.742, median 198.090, finished 1024/1024, wall 5.8 s, max RSS 166 MB
+2026-12-17 02:46:30,079 INFO [163/181 1213 s] L1b mixed seed 18: tail 203.633 us, min 167.694, median 194.079, finished 1024/1024, wall 8.2 s, max RSS 166 MB
+2026-12-17 02:46:35,964 INFO [164/181 1219 s] L2 mixed seed 18: tail 201.294 us, min 167.683, median 194.096, finished 1024/1024, wall 5.9 s, max RSS 166 MB
+2026-12-17 02:46:44,254 INFO [165/181 1228 s] L1b oblivious seed 19: tail 217.888 us, min 167.756, median 199.677, finished 1024/1024, wall 8.3 s, max RSS 166 MB
+2026-12-17 02:46:50,185 INFO [166/181 1234 s] L2 oblivious seed 19: tail 215.592 us, min 167.735, median 200.112, finished 1024/1024, wall 5.9 s, max RSS 166 MB
+2026-12-17 02:46:58,275 INFO [167/181 1242 s] L1b bitmap seed 19: tail 201.946 us, min 167.670, median 194.040, finished 1024/1024, wall 8.1 s, max RSS 166 MB
+2026-12-17 02:47:04,057 INFO [168/181 1247 s] L2 bitmap seed 19: tail 201.689 us, min 167.715, median 193.903, finished 1024/1024, wall 5.8 s, max RSS 166 MB
+2026-12-17 02:47:12,346 INFO [169/181 1256 s] L1b reps seed 19: tail 211.016 us, min 167.653, median 198.424, finished 1024/1024, wall 8.3 s, max RSS 166 MB
+2026-12-17 02:47:18,229 INFO [170/181 1262 s] L2 reps seed 19: tail 207.587 us, min 167.715, median 198.503, finished 1024/1024, wall 5.9 s, max RSS 166 MB
+2026-12-17 02:47:26,412 INFO [171/181 1270 s] L1b mixed seed 19: tail 202.192 us, min 167.694, median 194.128, finished 1024/1024, wall 8.2 s, max RSS 166 MB
+2026-12-17 02:47:32,246 INFO [172/181 1276 s] L2 mixed seed 19: tail 202.078 us, min 167.781, median 194.106, finished 1024/1024, wall 5.8 s, max RSS 166 MB
+2026-12-17 02:47:40,593 INFO [173/181 1284 s] L1b oblivious seed 20: tail 225.652 us, min 167.819, median 199.904, finished 1024/1024, wall 8.3 s, max RSS 166 MB
+2026-12-17 02:47:46,628 INFO [174/181 1290 s] L2 oblivious seed 20: tail 213.554 us, min 167.716, median 200.143, finished 1024/1024, wall 6.0 s, max RSS 166 MB
+2026-12-17 02:47:54,665 INFO [175/181 1298 s] L1b bitmap seed 20: tail 201.412 us, min 167.740, median 193.904, finished 1024/1024, wall 8.0 s, max RSS 166 MB
+2026-12-17 02:48:00,696 INFO [176/181 1304 s] L2 bitmap seed 20: tail 203.428 us, min 167.710, median 194.187, finished 1024/1024, wall 6.0 s, max RSS 166 MB
+2026-12-17 02:48:09,092 INFO [177/181 1312 s] L1b reps seed 20: tail 206.541 us, min 167.784, median 198.097, finished 1024/1024, wall 8.4 s, max RSS 166 MB
+2026-12-17 02:48:14,926 INFO [178/181 1318 s] L2 reps seed 20: tail 209.943 us, min 167.814, median 198.561, finished 1024/1024, wall 5.8 s, max RSS 166 MB
+2026-12-17 02:48:23,061 INFO [179/181 1326 s] L1b mixed seed 20: tail 202.085 us, min 167.707, median 194.286, finished 1024/1024, wall 8.1 s, max RSS 166 MB
+2026-12-17 02:48:28,946 INFO [180/181 1332 s] L2 mixed seed 20: tail 202.350 us, min 167.691, median 194.182, finished 1024/1024, wall 5.9 s, max RSS 166 MB
+2026-12-17 02:48:28,946 INFO MemAvailable 74294456 kB
+2026-12-17 02:48:34,978 INFO [181/181 1338 s] D reps seed 1: tail 211.371 us, min 167.810, median 198.304, finished 1024/1024, wall 6.0 s, max RSS 166 MB
+2026-12-17 02:48:34,979 INFO S2 static: ['htsim_graph rtt_ps [14022719] != 14022720', '2 different static NSCC lines across htsim_graph and pinned htsim_uec']
+2026-12-17 02:48:34,980 INFO C oblivious: d +0.98% [-0.94, +2.90] PASS, spread +0.013 True, median -0.08% True, rho - -
+2026-12-17 02:48:34,980 INFO C bitmap: d +0.23% [-0.20, +0.66] PASS, spread +0.003 True, median -0.05% True, rho -0.007 True
+2026-12-17 02:48:34,980 INFO C reps: d -0.67% [-1.82, +0.48] PASS, spread -0.009 True, median +0.04% True, rho -0.016 True
+2026-12-17 02:48:34,980 INFO C mixed: d -0.11% [-0.45, +0.24] PASS, spread -0.001 True, median -0.08% True, rho -0.010 True
+2026-12-17 02:48:34,980 INFO verdict CALIBRATED
+2026-12-17 02:48:34,980 INFO done in 1338.6 s
