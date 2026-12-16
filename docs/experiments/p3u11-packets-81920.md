@@ -6,6 +6,8 @@
 - [P3-U5](p3u5-weighted.md)의 NSCC, 메시지 크기와 시드를 사용한다. 양쪽에 균등 분할을 적용하고 RNG는 해당 트래픽의 LP 가중치도 비교한다. 판정 기준은 [실험 계획](../../phase3/notes/u11.md)에 기록했다.
 - Clos all-to-all 작업 하나가 1.9 GB htsim 추적을 해석할 때 약 40 GiB를 쓴다. 처음 worker 3개로 돌린 실행은 메모리 부족으로 멈췄다. 그래서 worker를 1개로 두고 체크포인트에서 이어 돌렸다([실험 노트](../../phase3/notes/u11.md) 7절).
 
+[같은 규모의 P3-U17](p3u17-clos-reps-81920.md)은 여기서 측정한 RNG의 완료 시간을 Clos REPS와 비교했다. [네 조건의 완료 시간](../routing/htsim.md)은 모두 같은 NIC 하한을 기준으로 한다.
+
 <!-- generated:start -->
 
 ## 설정

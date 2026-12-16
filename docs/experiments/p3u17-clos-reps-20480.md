@@ -1,12 +1,14 @@
 # p3u17-clos-reps-20480
 
-- 논문 대상: RQ4. GPU 20,480개에서 균형 배선 Clos에 REPS를 썼을 때 P3-U11의 레일당 패킷 비교가 바뀌는지 본다.
+- 논문 대상: RQ4 · GPU 20,480개 설계에서 레일당 Clos 203대에 REPS 적용. [원고 그림 5](../../paper/figures/fig5-rail-packets.pdf)는 NIC 하한 대비 시간, [부록 C 표 13](../../paper/sections/13-appendix.tex)은 같은 시드의 완료 시간 비율을 보고한다.
 - 토폴로지와 라우팅: 한 레일의 NIC 2,560개에 붙은 [Clos](../topologies/rail-fat-tree.md) 203대([ECMP](../routing/shortest-path.md)) 위에서 REPS(엔트로피 256개)만 새로 돌린다. 짝을 이루는 RNG는 147대(d=46, [Spraypoint](../routing/spraypoint.md) p=3, h=4)이고 [`p3u11-packets-20480`](p3u11-packets-20480.md)의 저장된 실행을 그대로 쓴다.
 - 트래픽: U11과 같은 100 MB ring all-reduce와 16 MB MoE all-to-all, 시드 1–3. 대조 재현으로 Clos 균등 spray(엔트로피 32,768)의 시드 1을 ring과 all-to-all 모두 다시 돌린다(2개).
 - 솔버: htsim(UEC NSCC, 100 Gb/s), Clos 정적 LP는 PDLP(thread 1). worker, LP worker 모두 1개.
 - 보고와 노트: [P3-U17 노트](../../phase3/notes/u17.md)에 사전 계획, 판정 규칙, 결과가 있다.
 
 실행 8개를 모두 Clos에서 돌린다. 게이트 `scripts/gate_units/p3u17.py`는 설정이 등록한 값인지, Clos 정적 LP가 U11과 같은지, 각 실행이 U11 기록과 t_nic·연결 수·transport 값으로 짝지어지는지, 대조 재현이 U11 기록과 같은지 확인한다. 그다음 T(Clos REPS)/T(Clos 균등)을 5% 폭으로 분류하고, U11의 1.15 규칙을 Clos REPS 기준으로 다시 적용해 U11 판정과 비교한다.
+
+Clos REPS 대비 RNG의 시드별 완료 시간 비율은 ring·MoE 순으로 oracle 평균 0.968·0.809, 균등 분할 평균 1.475·1.369이다. oracle만 두 작업 모두 1.15 기준을 충족했다. 균등 분할 Clos 대비 Clos REPS의 평균 비율은 0.993·0.945이다 [측정].
 
 <!-- generated:start -->
 
