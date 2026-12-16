@@ -16,6 +16,8 @@ U8의 1:1 판정은 무작위 스위치 순열 6개에 대한 것이다. 이 실
 uv run --frozen rnglab run experiments/p3u12-adversarial-131072.yaml --resume-from "results/p3u12-adversarial-131072/$PREVIOUS_RUN"
 ```
 
+**검산 범위.** 위 독립 검산 스크립트는 r > 1을 증명하는 하한에 딸린 길이 벡터만 다시 계산한다. v1.1.0의 해당 벡터는 0개다. 저장된 행렬·경로 해시, 정수 비율과 9개 게이트의 판정은 `uv run --frozen pytest -q tests/test_p3u12_adversarial.py`로 확인한다. [게이트 코드](../../scripts/gate_units/p3u12.py)에서 `Unknown`의 처리 규칙을 볼 수 있다.
+
 <!-- generated:start -->
 
 ## 설정

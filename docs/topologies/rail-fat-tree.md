@@ -61,7 +61,7 @@ seed가 없다. 같은 인자는 같은 트리를 만든다.
 
 ## rail별 Clos (per-rail Clos)
 
-rail마다 독립된 leaf–spine이다. 서버의 NIC r만 모아 rail plane r를 짓고, plane 사이에는 링크가 없다. P3-U7이 rail 안 수요의 비교군으로 만들었고 P3-U10이 장애 실험에 썼다.
+rail마다 독립된 leaf–spine이다. 서버의 NIC r만 모아 rail plane r를 짓고, plane 사이에는 링크가 없다. P3-U7은 rail 안의 수요를, P3-U10은 장애를, P3-U11은 한 rail의 패킷 완료 시간을 비교했다.
 
 | 항목 | 값 |
 |---|---|
@@ -91,7 +91,16 @@ rail마다 독립된 leaf–spine이다. 서버의 NIC r만 모아 rail plane r�
 | 128 | per-rail RNG | (65,536, 81,920] | 2,256 / 3,200 |
 | 128 | all-rail RNG | (32,768, 81,920] | 2,568 / 3,200 |
 
-[두 rail별 교차점의 사후 검증](../experiments/p3u8-crossover-audit.md)에서는 pod 5개에 같은 수의 링크를 연결해 rail당 spine 43·82개, 전체 스위치 1,624·3,216개를 썼다. 위 표의 1,136·2,256개 설계는 적대적 순열에서 실패한다. 추가 표본을 통과한 1,176·2,328개 설계의 절감률은 이 배선 기준으로 각각 27.6%다.
+### 이상적인 수와 실제로 배선한 수
+
+[교차점 검증](../experiments/p3u8-crossover-audit.md)에서 두 설계 모두 rail마다 pod이 5개다. spine 하나가 각 pod에서 같은 수의 링크를 받으려면 pod당 최대 ⌊P/5⌋개를 연결할 수 있다. pod당 aggregation이 a개이고 각각 P/2개를 위로 연결하므로 rail마다 spine이 ⌈a(P/2)/⌊P/5⌋⌉개 필요하다. [배선 코드](../../src/rnglab/fattree.py)는 pod마다 같은 순서로 연결한다. 이 조건에서 구성한 수이며 가능한 모든 배선의 최솟값은 아니다 [추론, [논문 §5](../../paper/sections/05-cost.tex)].
+
+| 전체 GPU | 포트 P | 한 rail의 leaf + aggregation + spine | Clos 전체 8개 rail | RNG 한 rail, 최초 → 확대 | 확대 RNG 전체 | 절감률 |
+|---:|---:|---|---:|---:|---:|---:|
+| 20,480 | 64 | 80 + 80 + 43 = 203 | 1,624 | 142 → 147 | 1,176 | 27.6% |
+| 81,920 | 128 | 160 + 160 + 82 = 402 | 3,216 | 282 → 291 | 2,328 | 27.6% |
+
+위 교차점 표의 1,136·2,256대 RNG는 추가 적대적 순열에서 과부하가 생겼다. 확대 설계는 검사한 표본을 통과했다. 절감률은 1 − 1,176/1,624와 1 − 2,328/3,216을 반올림한 값이다. [P3-U11](../../phase3/notes/u11.md)은 확대 설계와 균형 배선한 Clos에서 각각 **한 rail**을 시뮬레이션했다. [완료 시간 비교](../routing/splits.md)의 분모는 그 Clos의 균등 분할 시간이다 [측정].
 
 128포트 all-rail RNG의 GPU 65,536개 점은 모델에서만 패배했다. 그래서 그 행의 구간은 더 넓다. 비용 비교에서 per-rail 두 설계는 rail 안 수요를, all-rail RNG는 rail 사이 수요까지 실을 수 있다 [측정, `phase3/notes/u8.md` 2·6절].
 
@@ -112,7 +121,7 @@ rail마다 독립된 leaf–spine이다. 서버의 NIC r만 모아 rail plane r�
 - **ring all-reduce는 rail에 맞춰 서버를 건넌다고 본다.** `collectives.ring_allreduce`는 NIC마다 채널 하나를 두고 서버 사이 홉을 NIC c에서 다음 서버의 NIC c로 보낸다. NCCL이 rail-optimized 패브릭에서 PXN으로 이렇게 한다고 본 가정이다 [추론]. 그래서 같은 rail 그룹 안의 ring은 leaf를 넘지 않는다.
 - **rail이 다른 GPU 사이 트래픽은 spine을 지난다.** 실제 시스템은 NVLink로 rail을 먼저 맞춘 뒤 보낼 수 있다. `switch_traffic`은 같은 서버 안 NVLink만 빼고, 서버를 건너는 rail 전환은 패브릭에 남긴다 [추론].
 - **all-rail tree의 2계층은 leaf가 spine 포트 수를 넘으면 쓸 수 없다.** 64포트에서 GPU 2,048개, 128포트에서 8,192개까지다.
-- **pod 크기 민감도**: 1:1 트리는 pod 크기를 바꿔도 스위치 수와 non-blocking 성질이 같다. 3:1 fat tree에서 본 pod 크기 민감도([fat tree](fat-tree.md))는 oversubscription 위치에서 오므로 여기서는 생기지 않는다 [추론].
+- **pod 크기 민감도**: 1:1 트리도 pod 수가 포트 수의 약수가 아니면 균형 배선에 필요한 spine 수가 달라진다. 5개 pod의 두 사례에서 포트를 모두 채운 원래 배선의 ECMP 부하는 1.0833·1.0400이었다. 균형 배선으로 고친 뒤 같은 순열에서 1이 됐다 [측정, [P3-U8 §10](../../phase3/notes/u8.md)].
 
 ## 관련 기록
 

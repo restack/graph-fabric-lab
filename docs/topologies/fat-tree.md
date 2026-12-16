@@ -16,17 +16,18 @@ Figure 13과 Phase 2 장애 실험에서 RNG와 맞대는 3계층 fat tree다. T
 - 이 저장소는 스위치 수가 45%와 맞는 배치 FT-A를 쓴다. ToR은 P/2를 서버로, P/2를 위로 보낸다. aggregation은 P를 r:1로 나눠 아래 Pr/(r+1), 위 P/(r+1)이다. spine은 P를 모두 아래로 쓴다. 128포트 3:1이면 960 + 640 + 160 = 1,760 스위치이고 RNG 960개 대비 45.45% 감소다 [추론, `phase0/paper-unknowns.md` 4.2절].
 - 일반식은 서버 s, 포트 P, 비율 r에서 (s/P)(3 + 2/r) 스위치다. ToR 2s/P, aggregation s(r+1)/(rP), spine s/(rP)다. 이 식이 Figure 14의 막대 30개를 맞힌다 [측정, `phase1/notes/u5.md`].
 - **pod**: ToR a개짜리 pod은 aggregation a(r+1)/(2r)개를 두고 모든 ToR을 모든 aggregation에 같은 수의 병렬 링크로 잇는다. 쌍마다 링크 수는 (P/2) / (pod의 aggregation 수)다. 꽉 찬 pod(a = Pr/(r+1))은 aggregation P/2개에 단일 링크다. 128포트 3:1에서 꽉 찬 pod은 ToR 96개이고, 24-ToR pod은 aggregation 16개에 링크 4개다.
-- **spine 그룹**: aggregation 번호 j는 그룹 j // g에 속하고, 그룹마다 spine σ개가 있다. 그룹 안의 aggregation g·pods개가 pod 순서로 uplink P/(r+1)개를 그룹의 spine에 차례로 나눠 준다. (스위치, spine) 쌍마다 링크는 하나다. g는 σ ≥ P/(r+1)이 되는 가장 작은 약수다. 모든 spine이 모든 pod에 닿지 않는 배치는 거부한다.
-- **번호와 endpoint**: 노드 번호는 ToR(pod 순서), aggregation(pod 순서), spine(그룹 순서) 차례다. ToR만 endpoint이고 `capacity`는 P/2다. 그래서 r = 1이면 non-blocking이다.
+- **기본 배선의 spine 그룹**: aggregation 번호 j는 그룹 j // g에 속하고, 그룹마다 spine σ개가 있다. 그룹 안의 aggregation g·pods개가 pod 순서로 uplink P/(r+1)개를 그룹의 spine에 차례로 나눠 준다. (스위치, spine) 쌍마다 링크는 하나다. g는 σ ≥ P/(r+1)이 되는 가장 작은 약수다. 모든 spine이 모든 pod에 닿지 않는 배치는 거부한다.
+- **번호와 endpoint**: 노드 번호는 ToR(pod 순서), aggregation(pod 순서), spine(그룹 순서) 차례다. ToR만 endpoint이고 `capacity`는 P/2다. 1:1 트리에서 균등 분할로 모든 순열을 수용하려면 spine이 pod마다 받는 링크 수도 확인해야 한다 [측정, [배선 검증](../experiments/p3u8-crossover-audit.md)].
 
 ## 코드가 만드는 법
 
 | 항목 | 값 |
 |---|---|
-| 함수 | `fattree.topology(ports, oversub, pods, *, tors_per_pod=None)` |
+| 함수 | `fattree.topology(ports, oversub, pods, *, tors_per_pod=None, balance_pods=False)` |
 | 기본값 | `tors_per_pod=None`이면 꽉 찬 pod, P·r/(r+1) |
+| `balance_pods` | 기본값은 원 논문 재현용이다. AI용 [레일별 Clos](rail-fat-tree.md)는 `True`로 둔다. P가 pod 수로 나누어떨어지지 않으면 pod마다 같은 순서로 spine에 연결하고 일부 포트를 비운다 |
 | 실험 설정 | `fat_tree: {ports, oversub, pods, tors_per_pod}` |
-| 오류 | P가 1:1과 r:1로 나뉘지 않을 때, pod이 aggregation을 같은 병렬 링크로 채우지 못할 때, pod 수가 spine을 채우지 못할 때, spine이 어떤 pod에 닿지 않을 때 |
+| 오류 | P가 1:1과 r:1로 나뉘지 않을 때, pod이 aggregation을 같은 병렬 링크로 채우지 못할 때, 기본 배선에서 pod 수가 spine을 채우지 못할 때, spine이 어떤 pod에 닿지 않을 때 |
 | `meta` | `ports`, `oversub`, `pods`, `servers`, `tor`, `aggregation`, `spine`, `tors_per_pod`, `aggregation_per_pod`, `tor_agg_links`, `spine_groups`, `spines_per_group`, `spine_pod_links`(spine 하나가 pod 하나와 갖는 링크 수의 [최소, 최대]) |
 | 닫힌 형태 r | `fattree.pod_cut_bound(traffic, tors_per_pod, oversub)`: ToR 행 합, 열 합, pod에서 나가는 수요, 들어오는 수요 네 컷의 최대 부하 |
 | 스위치 수만 | `costs.fat_tree(servers, ports, oversub)`, Figure 14 |
