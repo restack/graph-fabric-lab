@@ -1,0 +1,11 @@
+# P3-U14 / RQ5. Fixed P3-U4 sparse per-rack wiring. See phase3/notes/u14.md.
+experiment: p3u14-gpu-slice
+kind: gpu_slice
+seeds: [1, 2, 3, 4, 5]
+fabric: {n: 128, d: 24, nics: 8, p: 4, h: 2}
+gpu_racks: [4, 8, 12, 16, 20]
+policies: [full, outside, inside]
+transit_ports: 8
+attempts: 8
+permutations: [1, 2, 3]
+lp: {solver: ipm, tolerance: 1.0e-7, threads: 1, time_limit: 3600}

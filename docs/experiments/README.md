@@ -24,6 +24,7 @@
 | `p3u12-adversarial-131072` | Phase 3 P3-U12 | RQ3 | random regular | ToR 4176 | 33분 40초 | [p3u12-adversarial-131072.md](p3u12-adversarial-131072.md) |
 | `p3u13-pfc-dependencies` | Phase 3 P3-U13 | H4 · Spraypoint의 버퍼 의존 순환과 PFC 정지 | random regular, rail-optimized fat-tree | - | 2분 13초 | [p3u13-pfc-dependencies.md](p3u13-pfc-dependencies.md) |
 | `p3u13-pfc-later` | Phase 3 P3-U13 | H4 · 첫 관측 이후 RNG의 2–3 ms 순환 검사 (사후 분석) | random regular | - | 1분 5초 | [p3u13-pfc-later.md](p3u13-pfc-later.md) |
+| `p3u14-gpu-slice` | Phase 3 P3-U14 | RQ5는 고정 RNG에서 GPU 랙에 1:1을 보장할 때 필요한 전용 업링크 수와 나머지 랙의 r 변화를 잰다 | random regular | ToR 128 | - | [p3u14-gpu-slice.md](p3u14-gpu-slice.md) |
 | `p3u2-collectives` | Phase 3 P3-U2 | RQ3·RQ4 정적 분석과 H1 | random regular, rail-optimized fat-tree | - | 3시간 36분 | [p3u2-collectives.md](p3u2-collectives.md) |
 | `p3u3-htsim-validation` | Phase 3 P3-U3 | 없음 | random regular, fat-tree | ToR 32 | 1분 3초 | [p3u3-htsim-validation.md](p3u3-htsim-validation.md) |
 | `p3u4-figure` | Phase 3 P3-U4 | 없음 | - | - | 0.5초 | [p3u4-figure.md](p3u4-figure.md) |

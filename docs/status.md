@@ -9,6 +9,7 @@
 | 3. Follow-up · P3-U11 | done 2026-12-16 · registered rule applied at both resized crossovers (one isolated rail, seeds 1-3): RNG with oracle LP weights MEETS the 1.15 paired-time bar on ring and MoE all-to-all (20,480: 0.961 and 0.764; 81,920: 0.959 and 0.699). RNG with even spray FAILS (1.464 and 1.293; 1.500 and 1.211). 18/18 runs, 12/12 LPs Optimal, 0 unfinished, untraced or illegal at each scale. 81,920 resumed on one worker after an OOM; U8 LP verdicts unchanged | `phase3/notes/u11.md` |
 | 3. Follow-up · P3-U12 | done 2026-12-15 · 131,072 GPUs, 128 ports, all-rail RNG. The registered verdict remains unresolved with 7 passes and 2 Unknown solver statuses. The largest replayed load was 0.98331 across the 9 registered permutations and 0.98580 across 5 additional search permutations. No worst-case guarantee. | `phase3/notes/u12.md` |
 | 3. Follow-up · P3-U13 | done 2026-12-16 · H4 supported for the U4 sparse sample. Static cycles on all three RNGs and none on the Clos. Continuously paused queues held enough bytes to sustain a seven-channel cycle in RNG seed 1 during 1–2 ms. A separate 2–3 ms check repeated that cycle and found a six-channel cycle in seed 2. The low rates on seed 3 remain unexplained. | [phase3/notes/u13.md](../phase3/notes/u13.md) |
+| 3. Follow-up · P3-U14 | RQ5 started 2026-12-16. Test dedicated GPU paths and matched background traffic on fixed 128-rack RNGs. | [phase3/notes/u14.md](../phase3/notes/u14.md) |
 
 ## Publishing
 
