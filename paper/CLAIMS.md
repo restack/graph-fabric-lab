@@ -151,6 +151,9 @@ Each fit is an inference conditional on the stated traffic and routing. Sources 
 
 ## 10 Related work
 
+Singla et al. bound throughput from capacity and mean distance. Jyothi et al. construct difficult traffic by longest matching. Namyar et al., Theorem 2.2, maximize shortest switch distances by matching. Our matching in §5.1 charges for units that cannot use direct and two-hop links, within equal NIC-count classes. Dally and Seitz define the channel dependency graph. Hu et al. distinguish cyclic buffer dependence from deadlock. We test for sustained blocked bytes over finite windows in §6.5. The Dragonfly, Slim Fly, FatPaths, Tagger and Jupiter comparisons concern related methods. We did not measure those systems.
+
+
 | # | Claim | Source |
 |---|---|---|
 | 10.1 | Jellyfish: more servers than fat tree with same equipment; 55% of links on ≤ 2 paths under 8-way ECMP; k-shortest + MPTCP | rw:142; rw:37 |
@@ -206,12 +209,21 @@ The title and author details follow the rewrite brief and the author's release d
 
 ## Bibliography
 
-Checked on 2026-12-09. "Crossref" is `api.crossref.org/works/<doi>`, which returns the publisher's record. "arXiv" is the arXiv API record (`export.arxiv.org/api/query?id_list=<id>`). "USENIX" is the paper's page on usenix.org, its `citation_*` meta tags and author line. DBLP's search API returned HTTP 202 with no body, so no entry relies on DBLP.
+Original bibliography checked on 2026-12-09. "Crossref" is `api.crossref.org/works/<doi>`, which returns the publisher's record. "arXiv" is the arXiv API record (`export.arxiv.org/api/query?id_list=<id>`). "USENIX" is the paper's page on usenix.org, its `citation_*` meta tags and author line. DBLP's search API returned HTTP 202 with no body, so the original entries do not rely on DBLP. The following additions were checked on 2026-12-16 using the linked papers, proceedings, Crossref and DBLP records.
 
 Publisher and address were added on 2026-12-10 so that ACM-Reference-Format prints complete proceedings entries. The values are each venue's publisher of record: ACM venues (DOI 10.1145) Association for Computing Machinery, New York, NY, USA; USENIX NSDI USENIX Association, Berkeley, CA, USA; HOTI (DOI 10.1109) IEEE, Piscataway, NJ, USA; NeurIPS Curran Associates, Inc., Red Hook, NY, USA.
 
 | Key | Verified fields | Source |
 |---|---|---|
+| singla2014 | NSDI 2014, 29–41, authors and throughput bound | [USENIX](https://www.usenix.org/conference/nsdi14/technical-sessions/presentation/singla) |
+| jyothi2016 | SC 2016, 761–772, longest matching | [Paper](https://pbg.web.engr.illinois.edu/papers/jyothi16throughput.pdf), Crossref 10.1109/SC.2016.64 |
+| dally1987 | IEEE Transactions on Computers C-36(5), 547–553, channel dependency graph | [Paper](https://comp.anu.edu.au/courses/comp4300/assets/lectures/refs/dallyDeadlockAvoid87.pdf), Crossref 10.1109/TC.1987.1676939 |
+| hu2016 | HotNets 2016, 92–98, PFC buffer cycles | [Microsoft Research](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/10/hotnets16-final67.pdf), DOI on first page |
+| tagger2017 | CoNEXT 2017, 451–463, tagging expected lossless routes | [Microsoft Research](https://www.microsoft.com/en-us/research/publication/tagger-practical-pfc-deadlock-prevention-in-data-center-networks/), DBLP proceedings |
+| dragonfly2008 | ISCA 2008, 77–88, local UGAL | [Paper](https://pages.cs.wisc.edu/~markhill/restricted/isca08_dragonfly.pdf), Crossref 10.1109/ISCA.2008.19 |
+| slimfly2014 | SC 2014, 348–359, routing in diameter-two networks | [ETH Zürich](https://spcl.inf.ethz.ch/Research/Scalable_Networking/SlimFly/), Crossref 10.1109/SC.2014.34 |
+| fatpaths2020 | SC 2020, 1–18, minimal and nonminimal paths | [ETH Zürich](https://spcl.inf.ethz.ch/Research/Scalable_Networking/FatPaths/), Crossref 10.1109/SC41405.2020.00031 |
+| jupiter2022 | SIGCOMM 2022, 66–85, direct connections and traffic engineering | [Google Research](https://research.google/pubs/jupiter-evolving-transforming-googles-datacenter-network-via-optical-circuit-switches-and-software-defined-networking/), DBLP proceedings |
 | rng2026 | 11 authors, title, v3 of 21 May 2026, cs.NI | arXiv 2604.15261 |
 | rngtalk2026 | title, speaker, NANOG channel, posted 30 Oct 2026 | YouTube page and oEmbed for `AVKZmklWsAQ`; "NANOG 98, Miami, Oct 2026" from the title slide (`phase0/talk-and-press.md`:21), since nanog.org returns 403 |
 | rngblog2026 | authors, title, 28 May 2026 | amazon.science post, JSON-LD `author` and `datePublished`. Listed in `refs.bib` but cited nowhere, so it does not print |

@@ -27,6 +27,8 @@ $P$ & GPUs & Tree (tiers) & Per-rail Clos & RNG & Clos / RNG \\
 
 \subsection{A lower bound}
 
+A flow consumes link capacity at every hop. Singla et al.\ use this accounting to bound average throughput under uniform traffic~\cite{singla2014}. Jyothi et al.\ seek hard traffic matrices by matching distant endpoints~\cite{jyothi2016}. Namyar et al.'s throughput upper bound (TUB) maximizes the sum of shortest-path distances over switch permutations~\cite{namyar2021}. We first translate the hop budget into a switch count for a specified permutation. We then account for how much demand the shortest paths can carry.
+
 Consider $n$ switches joined by a simple graph. Switch $i$ has $c_i$ NICs and $d_i$ fabric links, with $c_i + d_i \le P$, and every link and NIC carries one unit per direction. There are $G = \sum_i c_i$ GPUs. A switch permutation $\sigma$ pairs distinct switches with equal NIC counts, and switch $i$ sends $c_i$ units to $\sigma(i)$.
 
 \begin{proposition}\label{prop:bound}
@@ -47,7 +49,7 @@ Of the 30 designs our search found, 24 for AI traffic and 6 for RNG Figure~14, 2
 
 The bound $3G/P$ equals the switch count of a per-rail two-tier Clos. So while each rail uses two fully populated tiers, an RNG that is 1:1 on such a permutation needs at least as many switches as a per-rail Clos, which carries only rail-aligned traffic. Against the $5G/P$ switches of a fully populated three-tier tree, an RNG that is 1:1 on a permutation with no adjacent pair saves at most 40\%. Allowing direct links lowers the bound to $3G/(P+1)$ and raises this cap to $1 - 3P/(5(P+1))$, below 41\% for $P \ge 64$.
 
-Counting short paths sharpens the bound. Let $a_i \in \{0, 1\}$ say whether $i$ and $\sigma(i)$ are adjacent, and let $\mathit{cn}_i$ count their common neighbors.
+Two pairs at distance two can have very different capacities at that distance. For a demand of 18, for example, three common neighbors can carry at most three units in two hops. If the endpoints are nonadjacent, at least 15 units must travel farther. We use this scarcity of short paths in the matching objective. Let $a_i \in \{0, 1\}$ say whether $i$ and $\sigma(i)$ are adjacent, and let $\mathit{cn}_i$ count their common neighbors.
 
 \begin{proposition}\label{prop:counting}
 Write $x^+=\max(x,0)$. For any such $\sigma$, any routing that carries $\sigma$ with $r \le 1$ satisfies $\sum_i f_i(c_i) \le \sum_i d_i$, where $f_i(x) = \min(x, a_i) + 2\min\big((x - a_i)^+, \mathit{cn}_i\big) + 3\,(x - a_i - \mathit{cn}_i)^+$.
@@ -56,7 +58,7 @@ Write $x^+=\max(x,0)$. For any such $\sigma$, any routing that carries $\sigma$ 
 At most $a_i$ of pair $i$'s units cross one arc, the direct one. Units that cross two arcs enter $\sigma(i)$ from a common neighbor, at most one unit per neighbor. Every other unit crosses at least three arcs, so the units use at least $\sum_i f_i(c_i)$ of the $\sum_i d_i$ arc capacity.
 \end{proof}
 
-Scaling the demand until the inequality is tight gives a lower bound on $r$ that holds for any routing. Our \emph{counting adversary} solves an assignment problem that maximizes $\sum_i f_i(c_i)$ at full offered load. We then compute the bound on $r$ for that permutation.
+Unlike a matching weighted by shortest distance alone, this objective charges individual units for the additional hops forced by limited direct and two-hop capacity. Scaling the demand until the inequality is tight gives a lower bound on $r$ that holds for any routing. Our \emph{counting adversary} solves an assignment problem that maximizes $\sum_i f_i(c_i)$ at full offered load. We then compute the bound on $r$ for that permutation.
 
 \subsection{Sampled 1:1 is not worst-case 1:1}
 
