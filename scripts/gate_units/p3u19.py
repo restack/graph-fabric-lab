@@ -270,7 +270,7 @@ def replay(record: dict, config: dict, checkpoint: Path) -> tuple[int, int, list
 
 
 def rows(record: dict, config: dict, *, upstream_src: Path | None = UPSTREAM_SRC, checkpoint: Path | None = None,
-         repo: Path = ROOT) -> list[tuple[str, bool, str, str]]:
+         repo: Path = ROOT, run_dir: Path | None = None) -> list[tuple[str, bool, str, str]]:
     """Integrity rows, then S2, then the outcome rows or one WITHHELD row."""
     result = record["result"]
     runs = result["runs"]
@@ -280,6 +280,9 @@ def rows(record: dict, config: dict, *, upstream_src: Path | None = UPSTREAM_SRC
         integrity.append((name, not problems, measured if not problems else "; ".join(problems[:4])
                           + (f" (+{len(problems) - 4} more)" if len(problems) > 4 else ""), target))
 
+    if run_dir is not None and record.get("run") != run_dir.name:
+        integrity.append(("run directory", False, f"record names {record.get('run')}, directory {run_dir.name}",
+                          "run ID matches the directory containing result.json"))
     want = rc.jobs(config)
     got = [{k: r.get(k) for k in ("layer", "experiment", "seed", "repeat")} for r in runs]
     check("run plan", [] if got == want else ["jobs differ from the registered plan"], f"{len(got)} runs",
@@ -314,7 +317,7 @@ def rows(record: dict, config: dict, *, upstream_src: Path | None = UPSTREAM_SRC
     verdicts = rc.verdicts(runs, config)
     stored = result.get("verdicts")
     check("verdict rule applied", [] if json.loads(json.dumps(verdicts, default=rc._json)) == stored
-          else ["stored verdicts differ from the recomputation"], verdicts["overall"], "stored verdicts = recomputed")
+          else ["stored verdicts differ from the recomputation"], "stored verdicts match", "stored verdicts = recomputed")
     if checkpoint is not None and checkpoint.is_dir() and any(checkpoint.glob("p3u19-*.json")):
         checked, missing, differ = replay(record, config, checkpoint)
         check("checkpoint replay", [f"{missing} missing", f"{len(differ)} differ"] if missing or differ else [],
@@ -381,13 +384,9 @@ def check(gate, newest_result, notes):
          f"{NAME}, config sha256 {CONFIG_SHA256[:12]}")
     if not valid:
         return
-    directory = newest_run_dir()
-    if directory is not None and record.get("run") != directory.name:
-        gate(UNIT, "run directory", False, f"record names {record.get('run')}, newest directory {directory.name}",
-             "the record of the newest run directory")
     checkpoint = checkpoint_dir(config)
     try:
-        table = rows(record, config, upstream_src=UPSTREAM_SRC, checkpoint=checkpoint)
+        table = rows(record, config, upstream_src=UPSTREAM_SRC, checkpoint=checkpoint, run_dir=newest_run_dir())
     except (KeyError, TypeError, ValueError, IndexError, AttributeError) as error:
         gate(UNIT, "record", False, f"{type(error).__name__}: {error}", "readable record")
         return
@@ -406,5 +405,5 @@ if __name__ == "__main__":
     record = json.loads(path.read_text())
     config = yaml.safe_load((ROOT / "experiments" / f"{NAME}.yaml").read_text())
     print(path)
-    for name, ok, measured, target in rows(record, config, checkpoint=ROOT / config["checkpoint"]):
+    for name, ok, measured, target in rows(record, config, checkpoint=ROOT / config["checkpoint"], run_dir=path.parent):
         print(f"{'PASS' if ok else 'FAIL'}  {name}: {measured}  [{target}]")

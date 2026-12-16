@@ -280,11 +280,24 @@ def test_flipped_s2_summary_still_reads_s2_from_the_raw_runs(gate, real):
     record["result"]["static"]["ok"] = True
     rows = table(gate, record)
     assert rows["S2 summary = raw runs"][0] is False and rows[gate.OUTCOME][0] is False
+    assert all(message != "CALIBRATED" for _, message in rows.values())
     passed = sum(ok for ok, _ in rows.values())
     assert passed < len(rows) - 2
 
 
 # ---------------------------------------------------------------- environments
+
+
+def test_wrong_run_directory_withholds_the_verdict(gate, real, monkeypatch, tmp_path):
+    monkeypatch.setattr(gate, "newest_run_dir", lambda: tmp_path / "incorrect-run-id")
+    rows = []
+    gate.check(lambda *a: rows.append(a), lambda name: real, [])
+    named = {r[1]: (r[2], r[3]) for r in rows}
+    assert not named["run directory"][0] and not named[gate.OUTCOME][0]
+    ok, measured = named["calibration verdict"]
+    assert not ok and measured.startswith("WITHHELD") and "run directory" in measured
+    assert all(message != "CALIBRATED" for _, message in named.values())
+    assert not any(name.startswith(("C1", "C2", "C3", "C4", "L0 ", "L1 ", "D ")) for name in named)
 
 
 def test_check_runs_without_checkout_or_checkpoints(gate, real, monkeypatch, tmp_path):
