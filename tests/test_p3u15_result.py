@@ -1,4 +1,4 @@
-"""Pin the clean P3-U15 runs to the numbers in phase3/notes/u15.md sections 11-14."""
+"""Pin the clean P3-U15 runs to the numbers in phase3/notes/u15.md sections 12-15."""
 
 import importlib.util
 import json
@@ -60,3 +60,55 @@ def test_the_source_matrix_of_graph_s_is_p3u5s_target_of_graph_s_plus_1(fluid):
         for s, nxt in ((1, 2), (2, 3), (3, 1)):
             assert by[w, s]["source_sha256"] == by[w, nxt]["target_sha256"]
             assert by[w, s]["source_sha256"] != by[w, s]["target_sha256"]
+
+
+PACKET_RUN = "20261216T131003Z-946ae7c"
+ARCHIVE = ROOT / gate.ARCHIVE
+# (workload, seed): T/t_nic of transfer, oracle, even (oblivious), agnostic; rho; kappa
+PACKETS = {
+    ("ring", 1): (2.924, 1.120, 1.991, 5.319, 2.611, -1.071),
+    ("ring", 2): (3.526, 1.147, 1.948, 4.839, 3.073, -1.971),
+    ("ring", 3): (2.798, 1.138, 1.912, 4.375, 2.458, -1.144),
+    ("all_to_all", 1): (3.546, 1.012, 1.757, 2.746, 3.503, -2.405),
+    ("all_to_all", 2): (2.450, 1.012, 1.775, 2.615, 2.420, -0.886),
+    ("all_to_all", 3): (2.188, 1.012, 1.716, 2.499, 2.161, -0.671),
+}
+
+
+@pytest.fixture(scope="module")
+def packets():
+    return json.loads((ROOT / "results" / gate.PACKETS / PACKET_RUN / "result.json").read_text())
+
+
+def test_the_packet_run_passes_its_audit_and_reads_no(packets, fluid):
+    archive = json.loads(ARCHIVE.read_text())["result"]["records"]
+    out = gate.audit_packets(packets, fluid, archive, gate.PLANS[gate.PACKETS])
+    words = out["verdict"]["words"]
+    assert out["verdict"]["overall"] == "NO"
+    assert all(words[w]["word"] == "NO" and words[w]["harmful"] and not words[w]["noise"] for w in words)
+    assert round(words["ring"]["rho"], 3) == 2.714 and round(words["ring"]["kappa"], 3) == -1.395
+    assert round(words["all_to_all"]["rho"], 3) == 2.695 and round(words["all_to_all"]["kappa"], 3) == -1.320
+
+
+def test_both_replays_equal_the_archive_and_select_it(packets):
+    r = packets["result"]
+    assert r["controls"] == "archive" and [x["differences"] for x in r["replays"]] == [[], []]
+    assert [x["events"] for x in r["replays"]] == [[376469760, 376469760], [403413136, 403413136]]
+    assert not [x for x in r["records"] if x["mode"] != "transfer"]
+
+
+@pytest.mark.parametrize("cell", sorted(PACKETS))
+def test_packet_cells(packets, cell):
+    c = next(x for x in packets["result"]["cells"] if (x["workload"], x["seed"]) == cell)
+    t = c["t"]
+    got = [t["transfer"], t["oracle"], t["oblivious"], t["agnostic"], c["rho"], c["kappa"]]
+    assert [round(v, 3) for v in got] == list(PACKETS[cell])
+    assert t["transfer"] > t["oblivious"]  # slower than even spray on every seed
+
+
+def test_transfer_runs_follow_their_fluid_split(packets):
+    for r in packets["result"]["records"]:
+        c = r["completion"]
+        assert r["forwarding"]["illegal"] == 0 and r["forwarding"]["untraced"] == 0 and c["unfinished"] == 0
+        ratio = c["t_over_nic"] / c["fluid_over_nic"]
+        assert (0.99 < ratio < 1.01) if r["workload"] == "ring" else (1.1 < ratio < 1.25)
