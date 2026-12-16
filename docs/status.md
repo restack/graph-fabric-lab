@@ -19,9 +19,9 @@ The repo stays private until every phase is done (operator, 2026-12-07). On 2026
 
 [v1.1.0](https://github.com/restack/graph-fabric-lab/releases/tag/v1.1.0) (2026-12-16) pairs the 17-page paper with the corrected Clos comparison, the 131,072-GPU LP results and the U11–U13 experiments on packet times, adversarial permutations and priority flow control.
 
-## Resume note (updated 2026-12-16)
+## Resume note (updated 2026-12-17)
 
 - Phase 3 units U7–U14 are merged. The revised 18-page `paper/main.pdf` covers U14 in §6.6 and Table 6, alongside the NIC-normalized packet comparisons in §6.4. The v1.1.0 release retains the 17-page version through U13. README.md and docs/ describe v1.1.0, with a Korean guide at `docs/README.md`. LICENSE, NOTICE and CITATION.cff are in place.
 - Next: submit to arXiv (cs.NI, endorser needed). The draft email to the RNG authors is `paper/outreach/rng-authors-email.md` and has not been sent. After submission, put the arXiv link and id in README.md and CITATION.cff.
-- H4 results are in U13 and RQ5 results in U14. The U14 review verified all 45 certificates. Follow-up work includes checking unrestricted multicommodity flows at 16 GPU racks, testing 13–15 GPU racks and measuring mixed traffic between GPU and other racks.
+- [U15](../phase3/notes/u15.md) tests reuse of weights across random placements. [U18](../phase3/notes/u18.md) explains the 25 failed U14 background comparisons at 16 GPU racks. The exact outside result comes from a separate post-hoc construction. Open RQ5 questions include bounded path sets, 13–15 GPU racks and mixed traffic between GPU and other racks.
 - Gotchas: build htsim with `third_party/uet-htsim/build.sh`; commit only after pytest and `scripts/docs_experiments.py --check`; rebuild and commit `paper/main.pdf` with every paper change; list unmerged files with `git diff --name-only --diff-filter=U`.
