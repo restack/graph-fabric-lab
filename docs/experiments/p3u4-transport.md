@@ -12,6 +12,8 @@
 
 게이트 5개가 모두 PASS이고, 사전 등록한 규칙의 H3 판정은 REJECTED다. 단일 경로 QP 하나에서 RNG 완료 시간은 트리의 1.12–1.21배라 문턱 1.25배에 못 미친다. 두 패브릭 모두 NIC 한계의 2.1–6.1배로 무너지기 때문이다. RNG만의 손실은 multipath에서 드러난다. 트리는 spray로 NIC 한계의 1.01–1.12배에 닿고 RNG는 ECMP 균등 분할 근처에 남는다(sparse ring oblivious 2.75, 균등 분할 2.92). REPS와 flowlet만 그 아래로 내려간다 [측정]. 표와 해석은 [P3-U4 노트 4절](../../phase3/notes/u4.md#4-결과)에 있다.
 
+**후속 관측.** [P3-U13 본실험](p3u13-pfc-dependencies.md)은 이 실행의 sparse 순열과 단일 경로 RoCE/PFC 설정을 재현했다. 시드별 저속 쌍은 215·48·4개였고, 1–2 ms 내내 서로를 막은 순환 채널 수는 7·0·0개였다. [2–3 ms 추가 관측](p3u13-pfc-later.md)은 별도로 보고한다 [측정].
+
 <!-- generated:start -->
 
 ## 설정

@@ -3,7 +3,7 @@
 `htsim_graph`는 저장소가 만든 라우팅 표 위에서 패킷을 보낸다. GraphSwitch는 패킷이 들어온 포트와 목적지를 보고 후보 링크를 정한다. 같은 후보에서 한 연결이 경로 하나를 유지할지, 패킷마다 경로를 바꿀지는 송신자가 넣는 엔트로피(path ID)에 달렸다.
 
 - 코드: [`htsim_export.py`](../../src/rnglab/htsim_export.py), [`htsim_collectives.py`](../../src/rnglab/htsim_collectives.py), [`graph_switch.cpp`](../../third_party/uet-htsim/overlay/graph_switch.cpp), [`main_graph.cpp` 옵션](../../third_party/uet-htsim/overlay/main_graph.cpp), [`uec_mp_flowlet.cpp`](../../third_party/uet-htsim/overlay/uec_mp_flowlet.cpp)
-- 쓰는 토폴로지와 라우팅: [RNG](../topologies/rng-random-regular.md)의 [Spraypoint](spraypoint.md), [fat tree](../topologies/fat-tree.md)와 [all-rail tree](../topologies/rail-fat-tree.md)의 [최단 경로](shortest-path.md)
+- 쓰는 토폴로지와 라우팅: [RNG](../topologies/rng-random-regular.md)의 [Spraypoint](spraypoint.md), [fat tree](../topologies/fat-tree.md)와 [all-rail tree 및 per-rail Clos](../topologies/rail-fat-tree.md)의 [최단 경로](shortest-path.md)
 - 비교 상대: 같은 행렬의 [균등 분할과 LP 분할](splits.md), 실행에서 기록한 경로에 max-min으로 대역폭을 나눈 유체 완료 시간
 - 코드 동작을 설명하는 문장의 근거는 위에 링크한 소스 파일이다. 논문, 측정, 추론에는 태그를 단다.
 
@@ -46,8 +46,26 @@ P3-U3의 작은 RNG에서 실제 경로의 최대 부하 / ECMP 균등 분할 r�
 ## 전송과 큐가 측정에 미치는 영향
 
 - **UEC NSCC**는 기본 전송이다. P3-U4는 100 Gb/s 링크와 1 BDP trimming 큐를 썼다. 혼잡한 큐가 데이터를 잘라 헤더만 넘기면 trace에는 그 경로가 남고, 재전송 데이터는 다른 엔트로피로 갈 수 있다. 그래서 spray의 패킷 수로 계산한 병목과 실제 링크를 지난 바이트의 병목이 달라진다 [측정, 추론, `phase3/notes/u4.md` 3·4.4절].
-- **RoCE와 DCQCN**은 연결마다 경로가 하나다. 기본은 PFC가 있는 lossless input 큐이고 `-lossy`는 drop-tail로 바꾼다. P3-U4의 sparse 순열에서 RoCE/PFC는 seed별로 1,024쌍 중 215·48·4쌍이 선로 속도의 0.001 미만이었다. 같은 실험의 up-down 트리에서는 그런 쌍이 없었다. Spraypoint의 버퍼 의존 순환이 원인일 수 있으나 이 실험은 순환을 추적하지 않았다 [측정, 추론, `phase3/notes/u4.md` 5절].
+- **RoCE와 DCQCN**은 연결마다 경로가 하나다. 기본은 PFC가 있는 lossless input 큐이고 `-lossy`는 drop-tail로 바꾼다. P3-U4의 sparse 순열에서 RoCE/PFC는 seed별로 1,024쌍 중 215·48·4쌍이 선로 속도의 0.001 미만이었다. 같은 실험의 up-down 트리에서는 그런 쌍이 없었다. P3-U13에서 같은 입력으로 큐를 추적했다 [측정, [P3-U4 §5](../../phase3/notes/u4.md)].
 - **DCQCN 메모리**는 고정한 upstream 실행 파일에서도 증가했다. 자체 128노드 fat tree에서 57초에 4 GB를 쓰고 128개 중 13개 연결만 끝냈다. 이 때문에 패킷 비교의 단일 경로 기준선도 UEC NSCC로 잡았다 [측정, `phase3/notes/u3.md` 6절].
+
+## 한 레일의 대규모 패킷 실험
+
+[P3-U11](../../phase3/notes/u11.md)은 전체 20,480·81,920 GPU 설계에서 각각 NIC 2,560·10,240개가 연결된 한 레일을 실행했다. 각 규모에서 작업 2개 × (Clos 균등, RNG 균등, RNG oracle) × 시드 3개로 18회씩 측정했다. 36회 모두 미완료 연결, 추적 누락, 라우팅 위반은 0건이었다. [완료 시간 표](splits.md)는 같은 입력의 Clos와 비교한 값이다 [측정].
+
+[81,920 GPU 설정](../experiments/p3u11-packets-81920.md)의 Clos all-to-all 추적을 해석하는 데 작업 하나당 약 40 GiB가 필요했다. 3개를 동시에 처리하다가 메모리가 부족해져 기존 LP 12개와 패킷 실행 6개를 재사용하고 worker 1개로 완료했다. 이 설정의 재현에는 체크포인트와 메모리 여유를 확인한다 [측정].
+
+## PFC에서 실제로 서로를 기다린 채널
+
+[P3-U13](../../phase3/notes/u13.md)은 U4의 그래프와 순열을 재현했다. 관측 구간 내내 PAUSE가 유지되고 전송을 마치지 못한 출력들을 모았다. 그 출력들로 가는 대기 바이트가 재개 임계값 88,064바이트에 못 미치는 입력 링크를 반복해서 제거했다. 표는 남은 채널 중 순환에 직접 속한 수다 [측정].
+
+| 구간 | 패브릭 | 시드 1 | 시드 2 | 시드 3 | 평균 [최소, 최대] |
+|---|---|---:|---:|---:|---:|
+| [1–2 ms 등록 구간](../experiments/p3u13-pfc-dependencies.md) | RNG | 7 | 0 | 0 | 2.33 [0, 7] |
+| 1–2 ms 등록 구간 | Clos | 0 | 0 | 0 | 0 [0, 0] |
+| [2–3 ms 사후 관측](../experiments/p3u13-pfc-later.md) | RNG | 7 | 6 | 0 | 4.33 [0, 7] |
+
+추가 관측은 같은 입력을 처음부터 다시 실행한 결과다. 첫 시드에서 같은 순환이 다시 보였고, 세 번째 시드의 저속 쌍은 두 구간 모두 순환으로 설명되지 않았다. 이 관측만으로 영구 교착을 판정할 수 없다 [측정, 추론].
 
 ## 관련 기록
 

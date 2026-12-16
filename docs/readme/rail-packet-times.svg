@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="574" viewBox="0 0 1200 574" role="img" aria-labelledby="title desc">
+  <title id="title">RNG completion time relative to an even-spray Clos</title>
+  <desc id="desc">One simulated rail, means of three paired runs. In the 20,480-GPU design, job-specific weights and even spray took 0.961 and 1.464 times as long as Clos on ring all-reduce, and 0.764 and 1.293 on MoE all-to-all. At 81,920 GPUs the ratios were 0.959 and 1.500 for the ring, and 0.699 and 1.211 for all-to-all.</desc>
+  <style>
+    svg {
+      --bg: #101218; --ink: #f3f4f8; --muted: #b5bbca; --line: #4e566c;
+      --weighted: #b2e879; --even: #a3b5ff;
+    }
+    @media (prefers-color-scheme: light) {
+      svg {
+        --bg: #f6f7fa; --ink: #101218; --muted: #505970; --line: #adb5c8;
+        --weighted: #25750c; --even: #3e4fc1;
+      }
+    }
+    text { fill: var(--ink); font: 34px "DM Sans", "Segoe UI", Arial, sans-serif; }
+    .headline { font-size: 46px; font-weight: 700; }
+    .muted { fill: var(--muted); }
+    .size { font-weight: 700; font-size: 36px; }
+    .weighted { fill: var(--weighted); }
+    .even { fill: var(--even); }
+    .values text { font: 600 38px "IBM Plex Mono", "Courier New", monospace; }
+    .pair { stroke: var(--line); stroke-width: 5; }
+  </style>
+  <rect width="1200" height="574" rx="12" fill="var(--bg)"/>
+  <g id="heading">
+    <text class="headline" x="48" y="73">RNG time relative to Clos</text>
+    <text class="muted" x="1152" y="70" text-anchor="end">Lower is faster</text>
+    <circle class="weighted" cx="61" cy="132" r="12"/>
+    <text class="weighted" x="89" y="144">Job-specific weights</text>
+    <text class="muted" x="660" y="144" text-anchor="middle">Clos 1×</text>
+    <rect class="even" x="938" y="120" width="24" height="24" rx="3"/>
+    <text class="even" x="1152" y="144" text-anchor="end">Even spray</text>
+    <path d="M48 171H1152 M48 355H1152" stroke="var(--line)" stroke-width="2"/>
+    <path d="M660 163V534" stroke="var(--muted)" stroke-width="3" stroke-dasharray="8 9"/>
+  </g>
+  <!-- Figure 5. x = 660 + 720 * (mean paired time ratio - 1). -->
+  <g id="gpus-20480">
+    <text class="size" x="48" y="218">20,480 GPUs</text>
+    <text x="48" y="273">Ring all-reduce</text>
+    <text x="48" y="329">MoE all-to-all</text>
+    <g class="values" transform="translate(0 261)">
+      <path class="pair" d="M631.92 0H994.08"/>
+      <circle class="weighted" cx="631.92" r="12"/>
+      <text class="weighted" x="608" y="13" text-anchor="end">0.961</text>
+      <rect class="even" x="982.08" y="-12" width="24" height="24" rx="3"/>
+      <text class="even" x="1018" y="13">1.464</text>
+    </g>
+    <g class="values" transform="translate(0 317)">
+      <path class="pair" d="M490.08 0H870.96"/>
+      <circle class="weighted" cx="490.08" r="12"/>
+      <text class="weighted" x="466" y="13" text-anchor="end">0.764</text>
+      <rect class="even" x="858.96" y="-12" width="24" height="24" rx="3"/>
+      <text class="even" x="895" y="13">1.293</text>
+    </g>
+  </g>
+  <g id="gpus-81920">
+    <text class="size" x="48" y="405">81,920 GPUs</text>
+    <text x="48" y="460">Ring all-reduce</text>
+    <text x="48" y="516">MoE all-to-all</text>
+    <g class="values" transform="translate(0 448)">
+      <path class="pair" d="M630.48 0H1020"/>
+      <circle class="weighted" cx="630.48" r="12"/>
+      <text class="weighted" x="606" y="13" text-anchor="end">0.959</text>
+      <rect class="even" x="1008" y="-12" width="24" height="24" rx="3"/>
+      <text class="even" x="1044" y="13">1.500</text>
+    </g>
+    <g class="values" transform="translate(0 504)">
+      <path class="pair" d="M443.28 0H811.92"/>
+      <circle class="weighted" cx="443.28" r="12"/>
+      <text class="weighted" x="419" y="13" text-anchor="end">0.699</text>
+      <rect class="even" x="799.92" y="-12" width="24" height="24" rx="3"/>
+      <text class="even" x="836" y="13">1.211</text>
+    </g>
+  </g>
+</svg>

@@ -19,7 +19,7 @@ The repo stays private until every phase is done (operator, 2026-12-07). On 2026
 
 ## Resume note (updated 2026-12-16)
 
-- Phase 3 units U7–U14 are merged. The tracked `paper/main.pdf` includes the follow-up results through d4eea5a (U13). U14 is not in the paper yet. README, LICENSE, NOTICE and CITATION.cff are in place.
+- Phase 3 units U7–U14 are merged. The tracked `paper/main.pdf` includes the follow-up results through d4eea5a (U13). U14 is not in the paper yet. README.md and docs/ describe v1.1.0, with a Korean guide at `docs/README.md`. LICENSE, NOTICE and CITATION.cff are in place.
 - Next: submit to arXiv (cs.NI, endorser needed). The draft email to the RNG authors is `paper/outreach/rng-authors-email.md` and has not been sent. After submission, put the arXiv link and id in README.md and CITATION.cff.
 - H4 results are in U13 and RQ5 results in U14. The U14 review verified all 45 certificates. Follow-up work includes checking unrestricted multicommodity flows at 16 GPU racks, testing 13–15 GPU racks and measuring mixed traffic between GPU and other racks.
 - Gotchas: build htsim with `third_party/uet-htsim/build.sh`; commit only after pytest and `scripts/docs_experiments.py --check`; rebuild and commit `paper/main.pdf` with every paper change; list unmerged files with `git diff --name-only --diff-filter=U`.
