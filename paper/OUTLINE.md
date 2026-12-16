@@ -27,7 +27,7 @@ The resized per-rail RNGs use 27.6% fewer switches than the wired Clos layouts. 
 |---|---|---|
 | 1 Introduction | RNG's deployment and claims, the AI-fabric question, contributions | phase0/README.md, brief section 1 |
 | 2 Background | RNG, ShuffleBox, Spraypoint, oversubscription and its LP; rail-optimized fat tree; UEC spray and REPS | phase0/section2-revised.md, docs/routing/spraypoint.md, docs/topologies/rail-fat-tree.md |
-| 3 Method | rnglab: Topology, Routing, Attachment; LP formulation; ECMP fluid; htsim GraphSwitch and its validation; designs; traffic; pre-registered decision rules | phase1/PLAN.md, phase2/PLAN.md, phase3/PLAN.md, phase3/notes/u0.md, u3.md |
+| 3 Method | rnglab: Topology, Routing, Attachment; LP formulation; ECMP fluid; htsim GraphSwitch and its validation; designs; traffic; decision rules and post-hoc changes | phase1/PLAN.md, phase2/PLAN.md, phase3/PLAN.md, phase3/notes/u0.md, u3.md |
 | 4 Reproducing RNG | Table: paper vs ours for Figs 7, 11, 12, 13, 14; hidden parameters (mean degree 62, Fig 14 is model arithmetic, pod size and normalization decide the failure slide) | phase1/README.md, phase2/README.md |
 | 5 Switch cost | Sampled 1:1, capacity bounds, crossover, wired Clos layouts and adversarial tests | phase3/notes/u1.md, u7.md, u8.md, u12.md |
 | 6 Usable capacity | Collectives, transport modes, weighted splitting, packet tests on one rail and RoCE/PFC queue measurements | phase3/notes/u2.md, u4.md, u5.md, u6.md, u9.md, u11.md, u13.md |

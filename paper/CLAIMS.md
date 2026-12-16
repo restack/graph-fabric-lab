@@ -50,7 +50,7 @@ Paths are relative to the repository root. U0 through U13 refer to the numbered 
 
 | Paper and table claims | Evidence |
 |---|---|
-| 107/113 mixed Phase 1 checks (U0–U8 including U6b), plus retrospective figure judgments | P1:5,39–49,53–76. Table 2 is a qualitative summary. Table 10 gives the individual metrics. `scripts/gates.py` counts software (U0), structural (e.g. U7) and numerical checks together, including post-hoc tolerances. |
+| Figure-by-figure reproduction results | P1:5,39–49,53–76. Table 2 gives the qualitative summary and Table 10 gives the measurements. Appendix A distinguishes tolerances informed by pilot data. |
 | Figure 7, p=2 CDF and p=16 three-hop share; 62 distinct neighbors inferred; two wiring choices, 0.9253/0.9256 | P1:31,49,57–58, sp:15–25. `scripts/gates.py` tests all seed extrema against 0.920 ± 0.015. The later 0.925 pixel reading is diagnostic. |
 | Figure 11 default, model and LP errors by panel, mean bias, h tolerance miss; interpretation of n panel | P1:35,60–64. Secondary model selection is an inference from the smaller error. |
 | Figure 12 cuts, quartiles, 17 versus 35 first hops and tie sensitivity; routing entries at 10K | P1:32,65–69. |
@@ -58,7 +58,7 @@ Paths are relative to the repository root. U0 through U13 refer to the numbered 
 | Figure 13, active fraction, crossings at 192 and 960, 24-ToR pod selected after diagnostics | s2r:160–166; P1:34,47,71–74. |
 | Figure 14, 30 model bars within 0.13 percentage points, four of six outside range; Figure 14 LP checks at 2,048/4,096/8,192 servers, degree parity, p/h, savings and inferred cause | P1:76,81; U1:65–74. The −1% to +12% LP/model range excludes the 8,192-server p=d case. |
 | Talk normalized r at 30%, alternate normalization and 164 states | s2r:234; P2:24–31. |
-| ECMP/LP at default and for matchings, last-hop load; inference about the original simulations; separate production flowlet benchmark with 127 flows | P1:80; s2r:148–150; `phase0/paper-unknowns.md`:350–351 (RNG §8). |
+| ECMP/LP at default and for matchings, last-hop load; interpretation of RNG §9.1, supported by the 3.274 versus 3.25 match and RNG Lemma G.2; separate production flowlet benchmark with 127 flows | P1:80; s2r:148–150; `phase0/paper-unknowns.md`:350–351 (RNG §8). |
 
 ## 5. Switch cost and tier crossover
 
