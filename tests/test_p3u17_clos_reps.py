@@ -484,3 +484,308 @@ def test_stored_run_passes_the_plan_checks_and_keeps_its_verdict(gate, gpus):
         assert j["effect"][w]["a"]["mean"] == pytest.approx(a, abs=5e-5)
     for (m, w), b in want["b"].items():
         assert j["cells"][m, w]["mean"] == pytest.approx(b, abs=5e-5)
+
+
+# --- records that do not hold together are refused, without an exception ----------------------------------
+
+
+def _set(rec, path, value):
+    *keys, last = path.split(".")
+    for k in keys:
+        rec = rec[k]
+    rec[last] = value
+
+
+def _del(rec, path):
+    *keys, last = path.split(".")
+    for k in keys:
+        rec = rec[k]
+    del rec[last]
+
+
+def _scale(path, factor):
+    def change(rec):
+        *keys, last = path.split(".")
+        for k in keys:
+            rec = rec[k]
+        rec[last] *= factor
+    return change
+
+
+def _first_run(change):
+    return lambda rec: change(rec["result"]["records"][0])
+
+
+def _clos_run(control, w="ring", s=2):
+    return next(r for r in control["result"]["records"] if (r["fabric"], r["workload"], r["mode"], r["seed"])
+                == ("fat_tree", w, "oblivious", s))
+
+
+def _rng_oracle(control, w="ring", s=1):
+    return next(r for r in control["result"]["records"] if (r["fabric"], r["workload"], r["mode"], r["seed"])
+                == ("rng", w, "oracle", s))
+
+
+BAD_VALUES = {"zero": 0.0, "negative": -1.0, "NaN": float("nan"), "inf": float("inf"), "None": None,
+              "text": "0.002", "bool": True}
+# (where, mutation): on the U17 record or on the U11 record it pairs with.
+MALFORMED = {
+    **{f"U17 T {k}": ("U17", _first_run(lambda r, v=v: _set(r, "completion.t_s", v))) for k, v in BAD_VALUES.items()},
+    **{f"U17 t_nic {k}": ("U17", _first_run(lambda r, v=v: _set(r, "completion.t_nic_s", v))) for k, v in BAD_VALUES.items()},
+    **{f"U11 Clos T {k}": ("U11", lambda c, v=v: _set(_clos_run(c), "completion.t_s", v)) for k, v in BAD_VALUES.items()},
+    **{f"U11 RNG oracle T {k}": ("U11", lambda c, v=v: _set(_rng_oracle(c), "completion.t_s", v))
+       for k, v in BAD_VALUES.items()},
+    "U17 T missing": ("U17", _first_run(lambda r: _del(r, "completion.t_s"))),
+    "U17 completion missing": ("U17", _first_run(lambda r: _del(r, "completion"))),
+    "U17 phases empty": ("U17", _first_run(lambda r: _set(r, "phases", []))),
+    "U17 LP time NaN everywhere": ("U17", lambda rec: [p.update(lp_s=float("nan")) for st in rec["result"]["statics"]
+                                                       for p in st["phases"]]),
+    "U17 LP time missing": ("U17", lambda rec: [p.pop("lp_s", None) for st in rec["result"]["statics"]
+                                                for p in st["phases"]]),
+    "U17 seed as text": ("U17", _first_run(lambda r: _set(r, "seed", "1"))),
+    "U17 events as NaN": ("U17", _first_run(lambda r: _set(r, "sim.events", float("nan")))),
+    "U17 records not a list": ("U17", lambda rec: _set(rec, "result.records", {"a": 1})),
+    "U17 a run that is not a record": ("U17", lambda rec: rec["result"]["records"].append(None)),
+    "U17 result missing": ("U17", lambda rec: _del(rec, "result")),
+    "U17 git missing": ("U17", lambda rec: _del(rec, "git")),
+    "U17 elapsed NaN": ("U17", lambda rec: _set(rec, "elapsed_s", float("nan"))),
+    "U17 start time not a date": ("U17", lambda rec: _set(rec, "started_utc", "yesterday")),
+    "U11 t_nic missing": ("U11", lambda c: _del(_clos_run(c), "completion.t_nic_s")),
+    "U11 statics missing": ("U11", lambda c: _del(c, "result.statics")),
+    "U11 T/t_nic inf": ("U11", lambda c: _set(_clos_run(c), "completion.t_over_nic", float("inf"))),
+}
+
+
+def _apply(where, change, record, control):
+    change(record if where == "U17" else control)
+
+
+@pytest.mark.parametrize("name", sorted(MALFORMED))
+def test_malformed_input_is_invalid_without_an_exception(gate, make, name):
+    w = make()
+    _apply(*MALFORMED[name], w.record, w.control)
+    assert_invalid(w.judge(gate))
+
+
+@pytest.mark.parametrize("record, control", [(None, "ok"), ("ok", None), ([], "ok"), ("ok", "text")])
+def test_records_that_are_not_records_are_invalid(gate, make, record, control):
+    w = make()
+    j = gate.judge(w.record if record == "ok" else record, 20480, w.control if control == "ok" else control,
+                   results=w.root)
+    assert_invalid(j)
+    assert j["validity"]["malformed"]
+
+
+def _log_edit(old, new):
+    """Replace text in the U17 run.log on disk."""
+    def change(w):
+        path = w.root / w.record["experiment"] / w.record["run"] / "run.log"
+        text = path.read_text()
+        assert old in text
+        path.write_text(text.replace(old, new, 1))
+    return change
+
+
+def _u11_log_edit(old, new):
+    def change(w):
+        path = w.root / w.control["experiment"] / w.control["run"] / "run.log"
+        text = path.read_text()
+        assert old in text
+        path.write_text(text.replace(old, new, 1))
+    return change
+
+
+def _rename_run(w):
+    w.record["run"] = w.record["run"].replace("T124910Z", "T124911Z")
+    materialize(w.root, w.record)  # its own folder exists, but the name no longer follows the start time
+
+
+def _restart(w):
+    w.record["started_utc"] = "2026-12-16T12:49:11+00:00"
+
+
+def _unknown_commit(w):
+    w.record["git"]["commit"] = "f" * 40
+
+
+def _commit_without_the_config(w):
+    """A real commit (the base of this branch) that has no experiments/p3u17-clos-reps-20480.yaml."""
+    sha = "d0b9e9f59359f3a6338ad061401c17c60e1f9ff5"
+    w.record["git"]["commit"] = sha
+    w.record["run"] = w.record["run"][:-7] + sha[:7]
+    materialize(w.root, w.record)
+
+
+def _config_file(w):
+    path = w.root / w.record["experiment"] / w.record["run"] / "config.yaml"
+    path.write_text(path.read_text().replace("paths: 256", "paths: 512"))
+
+
+def _no_log(w):
+    (w.root / w.record["experiment"] / w.record["run"] / "run.log").unlink()
+
+
+def _double_with_ratio(w):
+    c = _one(w.record, "ring", "reps", 1)["completion"]
+    c["t_s"] *= 2
+    c["t_over_nic"] *= 2
+
+
+def _u11_double_with_ratio(w):
+    c = _rng_oracle(w.control)["completion"]
+    c["t_s"] *= 2
+    c["t_over_nic"] *= 2
+
+
+def _beyond_window(w):
+    c = _one(w.record, "ring", "reps", 1)["completion"]
+    c["t_s"] = 0.2
+    c["t_over_nic"] = c["t_s"] / c["t_nic_s"]
+
+
+INTEGRITY = {
+    "U17 T doubled": lambda w: _scale("completion.t_s", 2)(_one(w.record, "ring", "reps", 1)),
+    "U17 T/t_nic doubled": lambda w: _scale("completion.t_over_nic", 2)(_one(w.record, "ring", "reps", 1)),
+    "U17 T and T/t_nic doubled together": _double_with_ratio,
+    "U17 T beyond the simulated window": _beyond_window,
+    "U11 RNG oracle T doubled": lambda w: _scale("completion.t_s", 2)(_rng_oracle(w.control)),
+    "U11 RNG oracle T and T/t_nic doubled together": _u11_double_with_ratio,
+    "U11 Clos T/t_nic changed": lambda w: _scale("completion.t_over_nic", 1.01)(_clos_run(w.control)),
+    "commit of zeros": lambda w: w.record["git"].update(commit="0" * 40),
+    "commit not in this repository": _unknown_commit,
+    "commit without the experiment's config": _commit_without_the_config,
+    "dirty flag set": lambda w: w.record["git"].update(dirty=True),
+    "dirty flag not a boolean": lambda w: w.record["git"].update(dirty=0),
+    "run name not the start time": _rename_run,
+    "start time moved": _restart,
+    "elapsed time not the logged one": lambda w: w.record.update(elapsed_s=w.record["elapsed_s"] + 1),
+    "config.yaml differs": _config_file,
+    "run.log missing": _no_log,
+    "run.log from a dirty tree": lambda w: _log_edit("git commit de950063d29d98046b53827fecfd2cafbf9d3df6",
+                                                     "git commit de950063d29d98046b53827fecfd2cafbf9d3df6 "
+                                                     "(dirty code tree)")(w),
+    "run.log with another T/t_nic": lambda w: _log_edit("seed 1: T/t_nic 1.170", "seed 1: T/t_nic 1.171")(w),
+    "run.log without a stage-1 line": lambda w: _log_edit("static fat_tree ring x1 seed 3", "static fat_tree ring x1 "
+                                                          "seed 9")(w),
+    "run.log of the U11 run edited": lambda w: _u11_log_edit("seed 1: T/t_nic 1.120", "seed 1: T/t_nic 1.121")(w),
+    "LP time over one hour in a run only": lambda w: _one(w.record, "ring", "reps", 1).update(
+        phases=[dict(p, lp_s=4000.0) for p in _one(w.record, "ring", "reps", 1)["phases"]]),
+}
+
+
+@pytest.mark.parametrize("name", sorted(INTEGRITY))
+def test_records_that_do_not_hold_together_are_invalid(gate, make, name):
+    w = make()
+    INTEGRITY[name](w)
+    j = w.judge(gate)
+    assert_invalid(j)
+    assert j["validity"]["integrity"] or j["validity"]["malformed"] or not j["validity"]["static_ok"]
+
+
+def test_check_reports_a_broken_scale_without_raising(gate):
+    """check() on the stored runs, the 20480 one with a zero time: FAIL rows there, no exception, 81920 PASS."""
+    records = {gpus: stored(gpus) for gpus in SCALES}
+    records[20480]["result"]["records"][0]["completion"]["t_s"] = 0.0
+    rows, notes = [], []
+    gate.check(lambda *row: rows.append(row), {gate.EXPERIMENTS[g]: r for g, r in records.items()}.get, notes)
+    broken = [(name, ok) for _, name, ok, _, _ in rows if name.startswith("20480")]
+    fine = [(name, ok) for _, name, ok, _, _ in rows if name.startswith("81920")]
+    assert broken[0] == ("20480 GPUs: both records well formed and holding together (times, provenance, logs, U11 "
+                         "digest)", False)
+    assert all(not ok for name, ok in broken if " rule " in name) and len(broken) == len(fine) == 9
+    assert all(ok for _, ok in fine)
+    assert notes and all(" 81920 " in n for n in notes)
+
+
+# --- the stored runs under tampering ----------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("gpus", SCALES)
+def test_control_digests_pin_the_stored_u11_records(gate, gpus):
+    assert gate.control_digest(json.loads(gate.CONTROLS[gpus].read_text())) == gate.CONTROL_DIGESTS[gpus]
+
+
+def _stored_pair(gate, gpus):
+    return stored(gpus), json.loads(gate.CONTROLS[gpus].read_text())
+
+
+def _both_doubled(rec, control):
+    c = rec["result"]["records"][0]["completion"]
+    c["t_s"] *= 2
+    c["t_over_nic"] *= 2
+
+
+STORED_TAMPER = {
+    "U11 RNG oracle ring seed 1 T doubled": lambda rec, c: _scale("completion.t_s", 2)(_rng_oracle(c)),
+    "U11 RNG oracle ring seed 1 T and T/t_nic doubled": lambda rec, c: [
+        _scale(p, 2)(_rng_oracle(c)) for p in ("completion.t_s", "completion.t_over_nic")],
+    "U11 Clos ring seed 2 T zero": lambda rec, c: _set(_clos_run(c), "completion.t_s", 0.0),
+    "U17 first run T doubled": lambda rec, c: _scale("completion.t_s", 2)(rec["result"]["records"][0]),
+    "U17 first run T/t_nic doubled": lambda rec, c: _scale("completion.t_over_nic", 2)(rec["result"]["records"][0]),
+    "U17 first run T and T/t_nic doubled": _both_doubled,
+    "U17 commit of zeros": lambda rec, c: rec["git"].update(commit="0" * 40),
+    "U17 first run T zero": lambda rec, c: _set(rec["result"]["records"][0], "completion.t_s", 0.0),
+    "U17 first run T NaN": lambda rec, c: _set(rec["result"]["records"][0], "completion.t_s", float("nan")),
+    "U17 first run T missing": lambda rec, c: _del(rec["result"]["records"][0], "completion.t_s"),
+}
+
+
+@pytest.mark.parametrize("gpus", SCALES)
+@pytest.mark.parametrize("name", sorted(STORED_TAMPER))
+def test_stored_runs_refuse_tampering(gate, gpus, name):
+    rec, control = _stored_pair(gate, gpus)
+    STORED_TAMPER[name](rec, control)
+    assert_invalid(gate.judge(rec, gpus, control))
+
+
+def _copy_runs(gate, gpus, root: Path) -> tuple[dict, dict]:
+    """The stored U17 and U11 run directories copied under `root`, and their records."""
+    rec, control = _stored_pair(gate, gpus)
+    for r in (rec, control):
+        source = gate.run_dir(r)
+        target = root / r["experiment"] / r["run"]
+        target.mkdir(parents=True)
+        for name in ("config.yaml", "run.log", "result.json"):
+            (target / name).write_bytes((source / name).read_bytes())
+    return rec, control
+
+
+def _edit(path: Path, old: str, new: str):
+    text = path.read_text()
+    assert old in text
+    path.write_text(text.replace(old, new, 1))
+
+
+def _stored_log_line(gate, rec, root):
+    """Change the T/t_nic of the first run on its run.log line."""
+    r = rec["result"]["records"][0]
+    _edit(root / rec["experiment"] / rec["run"] / "run.log",
+          f"seed {r['seed']}: T/t_nic {r['completion']['t_over_nic']:.3f}",
+          f"seed {r['seed']}: T/t_nic {r['completion']['t_over_nic'] + 0.001:.3f}")
+
+
+FILE_TAMPER = {
+    "U17 run.log line": lambda gate, rec, c, root: _stored_log_line(gate, rec, root),
+    "U11 run.log line": lambda gate, rec, c, root: _stored_log_line(gate, c, root),
+    "U17 run.log missing": lambda gate, rec, c, root: (root / rec["experiment"] / rec["run"] / "run.log").unlink(),
+    "U17 config.yaml": lambda gate, rec, c, root: _edit(root / rec["experiment"] / rec["run"] / "config.yaml",
+                                                        "paths: 256", "paths: 512"),
+    "U11 config.yaml missing": lambda gate, rec, c, root: (root / c["experiment"] / c["run"] / "config.yaml").unlink(),
+}
+
+
+@pytest.mark.parametrize("gpus", SCALES)
+def test_stored_run_copies_pass_untouched(gate, gpus, tmp_path):
+    rec, control = _copy_runs(gate, gpus, tmp_path)
+    j = gate.judge(rec, gpus, control, results=tmp_path)
+    assert j["validity"]["ok"] and j["modes"] == VERDICTS[gpus]["modes"]
+
+
+@pytest.mark.parametrize("gpus", SCALES)
+@pytest.mark.parametrize("name", sorted(FILE_TAMPER))
+def test_stored_run_files_refuse_tampering(gate, gpus, name, tmp_path):
+    rec, control = _copy_runs(gate, gpus, tmp_path)
+    FILE_TAMPER[name](gate, rec, control, tmp_path)
+    j = gate.judge(rec, gpus, control, results=tmp_path)
+    assert_invalid(j)
+    assert j["validity"]["integrity"]
