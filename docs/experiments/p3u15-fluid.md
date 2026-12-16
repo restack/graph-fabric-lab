@@ -1,6 +1,6 @@
 # p3u15-fluid
 
-- 논문 대상: 논문 §9가 열어 둔 질문(가까운 행렬에서 온 가중치). 다른 잡 배치로 푼 LP 가중치가 같은 그래프의 평가 잡에서 유체로 얼마나 버티는가(P3-U15 유체 단계)
+- 논문 대상: 다른 배치의 RNG 가중치를 재사용할 때의 유체 부하. [원고 §6.3](../../paper/sections/06-capacity.tex)의 배치 변경 실험에서 패킷 실행 전에 수요 쌍의 겹침과 링크 부하를 계산한다.
 - 토폴로지와 라우팅: P3-U5와 같은 RNG(64포트, GPU 4,096개, rail 배치, ToR 232개, [random regular](../topologies/rng-random-regular.md) d=46), [Spraypoint](../routing/spraypoint.md) p=46, h=4. 그래프, 라우팅, htsim seed는 실행 seed s다. 서로 다른 그래프 사이의 이전은 하지 않는다
 - 트래픽: 평가 잡은 [`p3u5-weighted`](p3u5-weighted.md)의 seed s 잡 그대로(ring all-reduce 100 MB, MoE all-to-all GPU당 16 MB). 원천 잡은 같은 workload를 배치 seed `source_seeds`(1→2, 2→3, 3→1)로 뽑은 것이다
 - 솔버: HiGHS PDLP(허용오차 1e-5, 스레드 1, 3,600초 한계). 가중치는 `src/rnglab/transfer_weights.py`가 원천 LP에서 만들고 `htsim_export.write_weights`(16비트)로 쓴다. 패킷 시뮬레이션은 하지 않는다

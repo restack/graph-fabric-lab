@@ -1,6 +1,6 @@
 # p3u16-weight-precision
 
-- 논문 대상: 없음. 논문 초안 §9의 후속 연구로, 현재 배치의 LP 가중치를 정수로 반올림할 때 배율을 2¹⁶에서 2⁷ 또는 2⁶으로 낮추면 완료 시간이 얼마나 달라지는지 잰다 [측정]
+- 논문 대상: 현재 배치의 RNG 가중치를 정수로 반올림할 때의 완료 시간. [원고 §6.3](../../paper/sections/06-capacity.tex)과 [부록 C 표 12](../../paper/sections/13-appendix.tex)는 배율을 2¹⁶에서 2⁷ 또는 2⁶으로 낮춘 결과를 [배치 변경 실험](p3u15-placement-transfer.md)과 함께 보고한다.
 - 토폴로지와 라우팅: P3-U5와 같은 RNG. 64포트, GPU 4,096개, rail 배치, ToR 232개, [random regular](../topologies/rng-random-regular.md) d=46과 [Spraypoint](../routing/spraypoint.md) p=46, h=4. seed는 그래프, Spraypoint 해시, 트래픽, 스위치 salt를 함께 바꾼다
 - 트래픽: P3-U5의 ring all-reduce(100 MB)와 MoE all-to-all(GPU당 16 MB, dispatch와 combine), seed 1–3
 - 솔버: (workload, seed)마다 시뮬레이션하는 행렬의 LP 하나(HiGHS PDLP, 허용오차 1e-5, 스레드 1, 1시간 한도). 패킷은 가중 선택을 더한 `htsim_graph`, UEC NSCC, 100 Gbps, MTU 4096, `-lb oblivious -paths 32768`. LP와 htsim은 한 번에 하나씩 돌린다

@@ -1,6 +1,6 @@
 # p3u19-reps-calibration
 
-- 논문 대상: RNG 논문의 그림이 아니다. P3-U4·U5·U9의 REPS·spray 결과를 낸 `htsim_graph`를 uet-htsim이 직접 공개한 load-balancing 검증 기록(`validate_load_balancing_snd.out`, 커밋 26582774)과 맞춰 보는 외부 보정이다 [코드].
+- 논문 대상: 호스트 1,024개에서 원본 uet-htsim과 패킷 시뮬레이터의 완료 시간 대조. [원고 §3.4](../../paper/main.pdf)에서 P3-U4·U5·U9의 REPS·spray 결과를 낸 `htsim_graph`를 uet-htsim이 직접 공개한 load-balancing 검증 기록(`validate_load_balancing_snd.out`, 커밋 26582774)과 비교한다 [코드].
 - 토폴로지와 라우팅: upstream 기본 1,024노드 [fat-tree](../topologies/fat-tree.md)(k = 16, 3계층, 1:1, ToR당 호스트 8)를 `rnglab.fattree`로 만들고 [ECMP 최단 경로](../routing/shortest-path.md)로 내보낸다. Core 번호만 다르고 upstream 배선과 같다(게이트 S1).
 - 트래픽: upstream 파일 `perm_1024n_1024c_0u_2000000b.cm`을 그대로 쓴다. 호스트 1,024개가 각각 다른 한 호스트로 2,000,000 B를 0 µs에 보낸다.
 - 솔버: LP는 없다. 시뮬레이터 세 개(기록 커밋 `htsim_uec`, 고정 커밋 `htsim_uec`, 고정 커밋 `htsim_graph`)를 한 번에 하나씩 돌린다.
@@ -8,7 +8,7 @@
 
 L0은 기록 커밋 바이너리로 upstream 실험 10개를 기록된 명령줄 그대로 돌려 공개 기록과 맞춘다. L1은 같은 명령줄을 고정 커밋 바이너리로 돌려 버전 차이를 잰다. L1b와 L2는 `htsim_graph`가 표현할 수 있는 네 실험(oblivious, bitmap, 기본 SACK REPS, 기본 SACK mixed)을 seed 1–20으로 돌린다. L1b는 upstream `htsim_uec`로, L2는 `htsim_graph`로 돌려 꼬리 FCT 분포를 비교한다. 패킷마다 SACK을 보내는 실험과 큐 500 실험은 `htsim_graph`가 SACK 문턱과 큐 크기에 맞춘 최소 RTO를 표현하지 못해 L0·L1에서만 돈다.
 
-**결과(실행 20261216T172615Z-fee828e).** 기록 커밋과 고정 커밋의 `htsim_uec` 모두 공개 기록 10행을 꼬리·최소 FCT와 송신 요약까지 정확히 재현했다. `htsim_graph`의 seed 평균 꼬리 FCT는 같은 커밋 upstream 대비 REPS −0.67%, oblivious +0.98%, bitmap +0.23%, mixed −0.11%다. 네 실험 모두 95% 구간이 ±3% 안이라 등록 판정은 **CALIBRATED**다. 연결별 중앙값 차이는 0.1% 안이다. S2는 `htsim_graph`의 RTT가 1 ps 작아 등록대로 FAIL이다. seed 간 꼬리 퍼짐은 한두 연결의 지연 때문에 달라 보이지만 유의하지 않다. 표와 분류, 한계는 [P3-U19 2–5절](../../phase3/notes/u19.md)에 있다 [측정].
+**결과(실행 20261216T172615Z-fee828e).** 기록 커밋과 고정 커밋의 `htsim_uec` 모두 공개 기록 10행을 꼬리·최소 FCT와 송신 요약까지 정확히 재현했다. `htsim_graph`의 seed 평균 꼬리 FCT는 같은 커밋 upstream 대비 REPS −0.67%, oblivious +0.98%, bitmap +0.23%, mixed −0.11%다. 네 실험 모두 95% 구간이 ±3% 안에 들었다. C1–C4를 모두 통과해 등록 판정은 **CALIBRATED**다. 연결별 중앙값 차이는 0.1% 안이다. S2는 `htsim_graph`의 RTT가 1 ps 작아 등록대로 FAIL이다. seed 간 꼬리 퍼짐은 한두 연결의 지연 때문에 달라 보이지만 유의하지 않다. 표와 분류, 한계는 [P3-U19 2–5절](../../phase3/notes/u19.md)에 있다 [측정].
 
 게이트는 입력 해시(I1), 바이너리 출처(I2), 배선과 경로(S1), 유도 상수(S2), 실행 유효성(V), 기록 재현(L0, L1), 결정성(D), 보정 지표(C1–C4)를 확인한다. C1은 두 구현의 시드 평균 꼬리 FCT 차이가 절댓값으로 3% 이하면 PASS, 3% 초과 6% 이하면 NEAR다.
 

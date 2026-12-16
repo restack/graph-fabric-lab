@@ -1,6 +1,6 @@
 # p3u16-pilot
 
-- 논문 대상: 없음. [p3u16-weight-precision](p3u16-weight-precision.md) 전체 실행 전에 메모리와 실행 시간을 재는 파일럿이다
+- 논문 대상: RNG 가중치 정밀도 실험의 메모리·실행 시간 예비 측정. [본실험](p3u16-weight-precision.md) 전에 대조 조건 하나만 실행한다.
 - 토폴로지와 라우팅: P3-U5와 같은 RNG, [random regular](../topologies/rng-random-regular.md) d=46과 [Spraypoint](../routing/spraypoint.md) p=46, h=4
 - 트래픽: MoE all-to-all seed 1 하나. 두 워크로드 중 연결이 많아(57,344개) 무거운 쪽이다
 - 솔버: 그 행렬의 LP 하나(HiGHS PDLP)와 `htsim_graph` 실행 하나. 조건은 16비트 대조 `q16`뿐이다

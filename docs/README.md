@@ -1,14 +1,33 @@
 # AI 패브릭 연구 가이드
 
-[graph-fabric-lab](../README.md) · [논문 PDF](https://github.com/restack/graph-fabric-lab/releases/download/v1.1.0/graph-fabric-lab-v1.1.0.pdf) · [LaTeX 소스](https://github.com/restack/graph-fabric-lab/releases/download/v1.1.0/graph-fabric-lab-v1.1.0-tex.tar.gz) · [v1.1.0 릴리스](https://github.com/restack/graph-fabric-lab/releases/tag/v1.1.0) · [논문 주장별 근거](../paper/CLAIMS.md) · [실험 설정과 실행 기록](experiments/README.md) · [발표 자료](https://restack.github.io/graph-fabric-lab/slides/)
+[graph-fabric-lab](../README.md) · [현재 원고 PDF](../paper/main.pdf) · [LaTeX 소스](../paper/) · [v1.1.0 릴리스](https://github.com/restack/graph-fabric-lab/releases/tag/v1.1.0) · [논문 주장별 근거](../paper/CLAIMS.md) · [실험 설정과 실행 기록](experiments/README.md) · [발표 자료](https://restack.github.io/graph-fabric-lab/slides/)
 
-**스위치를 줄여도 학습 통신이 빨리 끝날까?** GPU 20,480개와 81,920개를 연결하는 두 설계에서 레일별 RNG는 균형 배선한 Clos보다 스위치를 각각 **27.6%** 적게 썼다. 한 레일에서 ring all-reduce와 MoE all-to-all을 시뮬레이션했을 때, RNG의 완료 시간은 작업별 가중치를 적용하면 Clos의 **0.70–0.96배**, 균등 분할하면 **1.21–1.50배**였다 [측정].
+**스위치를 줄여도 학습 통신이 빨리 끝날까?** GPU 20,480개와 81,920개 설계에서 레일별 RNG는 [균형 배선한 Clos](topologies/rail-fat-tree.md)보다 스위치를 각각 **27.6%**, 스위치 간 링크를 각각 **34.0%와 34.6%** 적게 썼다. 두 패브릭 모두 균등 분할하면 RNG가 두 작업에서 더 오래 걸렸다. RNG가 각 작업의 트래픽 행렬에 맞춰 경로 가중치를 정하면 두 규모에서 모두 가장 먼저 끝났다 [측정].
 
-<img src="readme/rail-packet-times.svg" width="100%" alt="균등 분할 Clos 대비 RNG 완료 시간. GPU 20,480개에서 작업별 가중치와 균등 분할은 ring 0.961배와 1.464배, MoE 0.764배와 1.293배다. 81,920개에서는 ring 0.959배와 1.500배, MoE 0.699배와 1.211배다.">
+현재 원고는 **20쪽**이며 그림 5와 부록 C의 표 12·13에 후속 비교를 담았다. [v1.1.0 PDF](https://github.com/restack/graph-fabric-lab/releases/download/v1.1.0/graph-fabric-lab-v1.1.0.pdf)는 P3-U13까지 담은 17쪽 판이다.
 
-각 점은 같은 시드에서 측정한 RNG 완료 시간을 Clos 완료 시간으로 나눈 뒤 세 시드에 걸쳐 평균을 낸 값이다. 1보다 작으면 RNG가 먼저 끝났다. 8개 레일 중 하나만 측정했고, Clos에는 균등 분할을 썼다. RNG의 작업별 가중치는 트래픽 행렬을 미리 알고 계산했다. 가중치 계산·설치 시간은 제외했다.
+## 패킷 완료 시간은 어떻게 비교했나?
 
-[스위치 수 검증](../phase3/notes/u8.md) · [시드별 완료 시간](../phase3/notes/u11.md) · [분할 방식 비교](routing/splits.md)
+8개 레일 중 한 레일에서 ring all-reduce와 MoE all-to-all을 실행했다. 가장 바쁜 NIC가 데이터를 전송하는 데 필요한 최소 시간을 1로 놓고 완료 시간을 비교했다. 표는 규모와 작업별로 세 시드 평균을 구한 뒤 네 평균의 최솟값과 최댓값을 표시한다 [측정].
+
+| 패브릭과 전송 방식 | NIC 하한 대비 완료 시간 |
+|---|---:|
+| RNG · 작업별 LP 가중치(oracle) | 1.01–1.13배 |
+| Clos · 적응형 분할(REPS) | 1.17–1.39배 |
+| Clos · 균등 분할 | 1.18–1.45배 |
+| RNG · 균등 분할 | 1.71–1.77배 |
+
+[기존 측정](../phase3/notes/u11.md)에 [Clos REPS](../phase3/notes/u17.md)를 추가해도 판정은 같았다. 같은 시드에서 RNG와 Clos의 완료 시간을 나눠 평균했을 때, 두 작업 모두 1.15배 이내로 끝난 RNG는 oracle뿐이었다. oracle은 트래픽을 미리 알며 가중치 계산·설치 시간은 측정에서 제외했다. 대규모 RNG에서는 REPS를 시험하지 않아 차이 전체를 토폴로지 효과로 해석할 수 없다.
+
+[규모별 NIC 하한 대비 시간](routing/htsim.md) · [시드별 짝비 계산](routing/splits.md) · [균등 분할 Clos 기준 그림](readme/rail-packet-times.svg) · [스위치 수 검증](../phase3/notes/u8.md)
+
+## v1.1.0 이후의 연구 질문
+
+- **[작업 배치가 바뀌어도 가중치를 재사용할 수 있나?](../phase3/notes/u15.md)** GPU 4,096개에서 다른 배치의 가중치를 쓰면 균등 분할 대비 ring은 1.58배, MoE는 1.56배 걸렸다.
+- **[현재 배치의 가중치는 얼마나 거칠게 반올림해도 되나?](../phase3/notes/u16.md)** 정수 배율을 2¹⁶에서 2⁷ 또는 2⁶으로 낮췄을 때 시드별 시간 비율의 평균은 최대 1.0125였다.
+- **[GPU 랙의 1:1 대역폭을 보장할 수 있나?](../phase3/notes/u14.md)** 고정 그래프 5개에서 각 랙 쌍의 수요를 지정 경로 8개로 균등하게 나누는 유체 모델로 증명했다. 시험한 규모 중 외부 중계점은 GPU 랙 20개까지, 내부 중계점은 16개까지 가능했다.
+- **[나머지 랙은 왜 과부하가 생겼나?](../phase3/notes/u18.md)** GPU 랙 16개에서 Spraypoint로 과부하가 생긴 25건 모두 경로 제약을 풀면 통과했다. 외부 중계점의 링크에는 여유가 없었다.
+- **[시뮬레이터는 원본과 얼마나 일치하나?](../phase3/notes/u19.md)** 호스트 1,024개 fat tree에서 비교 가능한 네 조건의 마지막 흐름 완료 시간은 평균 차이가 1% 미만이었다. 왕복 시간 상수에는 1 ps 차이가 남았다.
 
 ## v1.1.0에서 확인한 범위
 
@@ -27,18 +46,18 @@ GPU 1,024개로 실행한 첫 시드에서 채널 7개가 1 ms 내내 서로를 
 
 ## 직접 확인하기
 
-저장소 루트에서 [uv](https://docs.astral.sh/uv/)로 실행한다. 첫 명령은 AWS 논문의 Figure 14에 해당하는 스위치 수를 계산한다. 두 번째 명령은 131,072 GPU의 적대적 순열 실험에 대한 회귀 테스트를 실행한다. 저장된 기록에서 9개 검사가 모두 통과하고 설계 판정은 미결로 유지되는지도 확인한다.
+저장소 루트에서 [uv](https://docs.astral.sh/uv/)로 실행한다. 첫 명령은 AWS 논문의 Figure 14에 해당하는 스위치 수를 계산한다. 두 번째 명령은 Git 이력이 있는 저장소에서 두 규모의 Clos REPS 판정을 저장 기록으로 검증한다. 패킷 시뮬레이션을 다시 돌릴 필요가 없다.
 
 ```sh
 uv run --frozen rnglab run \
   experiments/u5-figure14.yaml
 uv run --frozen pytest -q \
-  tests/test_p3u12_adversarial.py
+  tests/test_p3u17_clos_reps.py
 ```
 
 - **계산 결과**는 [Figure 14](../phase1/figures/u5-figure14.svg)와 출력된 실행 디렉터리의 `config.yaml`, `run.log`, `result.json`에서 본다. 패킷 실험은 [uet-htsim 빌드](../third_party/uet-htsim/README.md)가 필요하다.
 - **LP 재개**는 `tier_crossover`와 `adversarial_audit`에서 지원한다. 이전 실행의 `lp/`가 로컬에 남아 있으면 `--resume-from`에 그 상위 실행 디렉터리를 지정한다. [131,072 GPU 재개 예시](experiments/p3u8-resume-131072.md)와 [적대적 순열 재개 예시](experiments/p3u12-adversarial-131072.md)를 참고한다.
-- **버전별 검증**에는 `uv run --frozen pytest -q`와 `uv run --frozen python scripts/gates.py`를 쓴다. [v1.1.0](https://github.com/restack/graph-fabric-lab/tree/v1.1.0)은 소프트웨어 테스트 723건을 모두 통과했다. 연구·소프트웨어 게이트는 290건 중 266건을 통과했다. 게이트는 [미통과 24건](research-gates-analysis.md) 때문에 종료 코드 1을 반환한다 [측정].
+- **버전별 검증**에는 `uv run --frozen pytest -q`와 `uv run --frozen python scripts/gates.py`를 쓴다. 후속 연구 통합 시 로컬 체크포인트를 갖춘 환경에서 테스트 1,362건이 통과했다. 연구·소프트웨어 게이트는 373건 중 348건이 통과했다. [미통과 25건](research-gates-analysis.md) 때문에 종료 코드는 1이다. 로컬 실행 자료에 따라 검사 수가 달라질 수 있다 [측정].
 - **기록 추적**에는 [판정 변경 이력](../decisions.tsv), [공개 전후 커밋 대응표](commit-map.tsv), [진행 현황](status.md)을 쓴다. 실험 목록과 진행 현황에는 릴리스 이후 작업도 포함된다.
 
 ## 주제별로 읽기

@@ -1,6 +1,6 @@
 # p3u15-placement-transfer
 
-- 논문 대상: 논문 §6.3의 oracle 가중치와 §9의 열린 질문. 다른 잡 배치로 푼 LP 가중치로 평가 잡을 돌렸을 때 oracle이 균등 spray보다 줄인 완료 시간 중 얼마가 남는가(P3-U15 패킷 단계)
+- 논문 대상: 다른 배치의 RNG 가중치를 재사용할 때의 패킷 완료 시간. [원고 부록 C 표 12](../../paper/sections/13-appendix.tex)에서 같은 배치의 oracle과 균등 분할을 각각 기준으로 비교한다.
 - 토폴로지와 라우팅: P3-U5와 같은 RNG(64포트, GPU 4,096개, rail 배치, ToR 232개, [random regular](../topologies/rng-random-regular.md) d=46), [Spraypoint](../routing/spraypoint.md) p=46, h=4. 그래프, 라우팅, htsim seed는 실행 seed s다. 서로 다른 그래프 사이의 이전은 하지 않는다
 - 트래픽: 평가 잡은 [`p3u5-weighted`](p3u5-weighted.md)의 seed s 잡 그대로(ring all-reduce 100 MB, MoE all-to-all GPU당 16 MB). 원천 잡은 같은 workload를 배치 seed `source_seeds`(1→2, 2→3, 3→1)로 뽑은 것이다
 - 솔버: 가중 선택을 더한 `htsim_graph`, UEC NSCC, 패킷 spray(엔트로피 32,768개), 한 번에 하나. LP와 가중치는 [`p3u15-fluid`](p3u15-fluid.md)와 같은 체크포인트를 읽는다
@@ -8,6 +8,8 @@
 - 보고와 노트: [P3-U15 노트](../../phase3/notes/u15.md)
 
 대조군은 같은 평가 잡의 P3-U5 실행(oracle, oblivious = 균등, agnostic)이다. 이 단위의 코드로 저장된 oracle 실행 두 개(ring과 all-to-all, seed 1)를 다시 돌려 모든 필드가 같고 정적 값 6칸이 같으면 저장된 대조군을 쓰고, 아니면 같은 코드로 대조군 18개를 새로 돌려 그것만 쓴다. 판정은 seed마다 같은 평가 잡의 짝 값 ρ = T_이전 / T_oracle과 κ = (T_균등 − T_이전) / (T_균등 − T_oracle)의 평균으로 읽는다.
+
+[유체 단계](p3u15-fluid.md)에서 MoE 수요의 99%가 원래 배치에도 있던 쌍에 속했다. 하지만 가중치를 옮긴 실행은 여섯 번 모두 균등 분할보다 느렸고 시드별 시간 비율의 평균은 ring 1.58, MoE 1.56이었다. [P3-U16](p3u16-weight-precision.md)은 배치를 유지하고 가중치의 정밀도를 바꿨다 [측정].
 
 <!-- generated:start -->
 
