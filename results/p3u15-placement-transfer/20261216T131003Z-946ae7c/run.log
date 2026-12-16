@@ -1,0 +1,37 @@
+2026-12-16 22:10:03,795 INFO experiment p3u15-placement-transfer kind placement_transfer seeds [1, 2, 3]
+2026-12-16 22:10:03,795 INFO git commit 946ae7ccda0121eaa622b4938c5a88a16435b654
+2026-12-16 22:10:04,603 INFO agnostic LP seed 1: r 0.6912 (Optimal), 157 s (checkpoint)
+2026-12-16 22:10:04,603 INFO agnostic LP seed 2: r 0.6912 (Optimal), 139 s (checkpoint)
+2026-12-16 22:10:04,603 INFO agnostic LP seed 3: r 0.6912 (Optimal), 130 s (checkpoint)
+2026-12-16 22:10:04,606 INFO target ring seed 1: LP r 0.7009 (Optimal, 314952 columns), ECMP r 1.4964, oracle split r 0.7010, agnostic 5.3241 (checkpoint)
+2026-12-16 22:10:04,606 INFO source ring graph 1 placement 2: LP r 0.7009 (Optimal), 35 s, 2976 spray rows, 600 of 42906 states (theta 1e-05), weights 25d1254fa726 (checkpoint)
+2026-12-16 22:10:04,606 INFO fluid ring seed 1: r LP 0.7009 oracle 0.7010 transfer 2.9179 (theta 0: 2.9179, written 2.9179) even 1.4964 agnostic 5.3241 self 0.7010; pairs covered 0.426, demand 0.424, pointing 0.030, full 0.424, peak link covered 0.721; Jaccard 0.278, L1 1.278
+2026-12-16 22:10:04,609 INFO target ring seed 2: LP r 0.7025 (Optimal, 309647 columns), ECMP r 1.6938, oracle split r 0.7026, agnostic 4.8494 (checkpoint)
+2026-12-16 22:10:04,609 INFO source ring graph 2 placement 3: LP r 0.7141 (Optimal), 36 s, 3112 spray rows, 511 of 42910 states (theta 1e-05), weights 5a4dac95c494 (checkpoint)
+2026-12-16 22:10:04,609 INFO fluid ring seed 2: r LP 0.7025 oracle 0.7026 transfer 3.5356 (theta 0: 3.5356, written 3.5356) even 1.6938 agnostic 4.8494 self 0.7026; pairs covered 0.500, demand 0.488, pointing 0.029, full 0.488, peak link covered 0.808; Jaccard 0.323, L1 1.201
+2026-12-16 22:10:04,612 INFO target ring seed 3: LP r 0.7172 (Optimal, 316123 columns), ECMP r 1.5380, oracle split r 0.7173, agnostic 4.3567 (checkpoint)
+2026-12-16 22:10:04,612 INFO source ring graph 3 placement 1: LP r 0.7025 (Optimal), 48 s, 3096 spray rows, 362 of 42912 states (theta 1e-05), weights cdd4cedfa386 (checkpoint)
+2026-12-16 22:10:04,612 INFO fluid ring seed 3: r LP 0.7172 oracle 0.7173 transfer 2.8195 (theta 0: 2.8195, written 2.8195) even 1.5380 agnostic 4.3567 self 0.7173; pairs covered 0.458, demand 0.464, pointing 0.022, full 0.464, peak link covered 0.747; Jaccard 0.298, L1 1.216
+2026-12-16 22:10:04,615 INFO target all_to_all seed 1: LP r 0.6785 (Optimal, 478977 columns), ECMP r 1.4635, oracle split r 0.6787, agnostic 2.4752 (checkpoint)
+2026-12-16 22:10:04,615 INFO source all_to_all graph 1 placement 2: LP r 0.6779 (Optimal), 9 s, 6448 spray rows, 1302 of 42906 states (theta 1e-05), weights 7707ca94cfd8 (checkpoint)
+2026-12-16 22:10:04,615 INFO fluid all_to_all seed 1: r LP 0.6785 oracle 0.6787 transfer 3.1139 (theta 0: 3.1138, written 3.1138) even 1.4635 agnostic 2.4752 self 0.6787; pairs covered 0.993, demand 0.995, pointing 0.265, full 0.995, peak link covered 1.000; Jaccard 0.988, L1 0.490
+2026-12-16 22:10:04,618 INFO target all_to_all seed 2: LP r 0.6775 (Optimal, 478313 columns), ECMP r 1.5683, oracle split r 0.6778, agnostic 2.4050 (checkpoint)
+2026-12-16 22:10:04,618 INFO source all_to_all graph 2 placement 3: LP r 0.6773 (Optimal), 9 s, 6432 spray rows, 1214 of 42910 states (theta 1e-05), weights 665c5187d8a0 (checkpoint)
+2026-12-16 22:10:04,618 INFO fluid all_to_all seed 2: r LP 0.6775 oracle 0.6778 transfer 1.9786 (theta 0: 1.9786, written 1.9786) even 1.5683 agnostic 2.4050 self 0.6778; pairs covered 0.990, demand 0.987, pointing 0.116, full 0.987, peak link covered 0.998; Jaccard 0.983, L1 0.525
+2026-12-16 22:10:04,621 INFO target all_to_all seed 3: LP r 0.6804 (Optimal, 477703 columns), ECMP r 1.4387, oracle split r 0.6808, agnostic 2.1642 (checkpoint)
+2026-12-16 22:10:04,621 INFO source all_to_all graph 3 placement 1: LP r 0.6787 (Optimal), 12 s, 6464 spray rows, 1712 of 42912 states (theta 1e-05), weights 52000f71038b (checkpoint)
+2026-12-16 22:10:04,621 INFO fluid all_to_all seed 3: r LP 0.6804 oracle 0.6808 transfer 1.9365 (theta 0: 1.9365, written 1.9365) even 1.4387 agnostic 2.1642 self 0.6808; pairs covered 0.995, demand 0.995, pointing 0.237, full 0.995, peak link covered 0.982; Jaccard 0.985, L1 0.500
+2026-12-16 22:10:04,622 INFO fluid prediction (registered rule on max(1, r)): NO
+2026-12-16 22:18:00,346 INFO [476 s] ring oracle seed 1: T/t_nic 1.1198 (split 1.000, paths max-min 1.000), LP link gap 0.010, hops 1.83, illegal 0 untraced 0 unfinished 0, 376.5 M events in 475 s, peak child RSS 436 MB
+2026-12-16 22:18:00,346 INFO replay ring oracle seed 1: 0 differing fields, events [376469760, 376469760]
+2026-12-16 22:26:22,340 INFO [978 s] all_to_all oracle seed 1: T/t_nic 1.0124 (split 1.000, paths max-min 1.000), LP link gap 0.010, hops 1.77, illegal 0 untraced 0 unfinished 0, 403.4 M events in 499 s, peak child RSS 1260 MB
+2026-12-16 22:26:22,340 INFO replay all_to_all oracle seed 1: 0 differing fields, events [403413136, 403413136]
+2026-12-16 22:26:22,340 INFO controls: archive (replays [0, 0], static cells 6 of 6 equal)
+2026-12-16 22:35:47,571 INFO [1543 s] ring transfer seed 1: T/t_nic 2.9236 (split 2.918, paths max-min 2.928), LP link gap 0.378, hops 2.31, illegal 0 untraced 0 unfinished 0, 482.5 M events in 561 s, peak child RSS 1267 MB
+2026-12-16 22:44:58,692 INFO [2094 s] ring transfer seed 2: T/t_nic 3.5259 (split 3.536, paths max-min 3.520), LP link gap 0.392, hops 2.25, illegal 0 untraced 0 unfinished 0, 479.1 M events in 547 s, peak child RSS 1267 MB
+2026-12-16 22:54:16,286 INFO [2652 s] ring transfer seed 3: T/t_nic 2.7977 (split 2.819, paths max-min 2.809), LP link gap 0.384, hops 2.33, illegal 0 untraced 0 unfinished 0, 489.5 M events in 553 s, peak child RSS 1269 MB
+2026-12-16 23:04:05,434 INFO [3241 s] all_to_all transfer seed 1: T/t_nic 3.5462 (split 3.114, paths max-min 3.111), LP link gap 0.217, hops 1.76, illegal 0 untraced 0 unfinished 0, 457.4 M events in 490 s, peak child RSS 1388 MB
+2026-12-16 23:15:58,203 INFO [3954 s] all_to_all transfer seed 2: T/t_nic 2.4505 (split 1.979, paths max-min 2.006), LP link gap 0.231, hops 1.76, illegal 0 untraced 0 unfinished 0, 461.9 M events in 602 s, peak child RSS 1446 MB
+2026-12-16 23:26:36,978 INFO [4592 s] all_to_all transfer seed 3: T/t_nic 2.1877 (split 1.937, paths max-min 1.939), LP link gap 0.223, hops 1.77, illegal 0 untraced 0 unfinished 0, 461.5 M events in 519 s, peak child RSS 1446 MB
+2026-12-16 23:26:36,978 INFO verdict: NO
+2026-12-16 23:26:36,979 INFO done in 4592.4 s

@@ -70,6 +70,15 @@ uv run rnglab run experiments/p3u15-placement-transfer.yaml
 
 ## 최근 실행
 
-`results/`에 git이 무시하지 않는 실행 기록이 없다.
+| 항목 | 값 |
+| --- | --- |
+| 실행 | `20261216T131003Z-946ae7c` |
+| commit | `946ae7c` |
+| 시작 (UTC) | 2026-12-16T13:10:03+00:00 |
+| 걸린 시간 | 1시간 16분 (4592.378 s) |
+| seed | `[1, 2, 3]` |
+| 환경 | python 3.13.9, numpy 2.5.5, scipy 1.18.1, networkx 3.7. 기계 정보는 기록하지 않는다 |
+| 실행 config | 현재 yaml과 같다 |
+| 결과 | [`results/p3u15-placement-transfer/20261216T131003Z-946ae7c/result.json`](../../results/p3u15-placement-transfer/20261216T131003Z-946ae7c/result.json), [`run.log`](../../results/p3u15-placement-transfer/20261216T131003Z-946ae7c/run.log) |
 
 <!-- generated:end -->
