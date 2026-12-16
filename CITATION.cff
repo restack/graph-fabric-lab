@@ -6,8 +6,8 @@ abstract: >-
   a reproduction of its published evaluation, and a test of RNG as an AI
   training fabric with linear programs and packet simulation.
 type: software
-version: 1.0.1
-date-released: "2026-12-10"
+version: 1.1.0
+date-released: "2026-12-16"
 authors:
   - given-names: Yeongpil
     family-names: Yoon
@@ -30,4 +30,5 @@ preferred-citation:
       family-names: Yoon
       affiliation: Independent Researcher
   year: 2026
-  url: "https://github.com/restack/graph-fabric-lab"
+  version: 1.1.0
+  url: "https://github.com/restack/graph-fabric-lab/releases/tag/v1.1.0"

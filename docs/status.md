@@ -14,9 +14,11 @@
 
 The repo stays private until every phase is done (operator, 2026-12-07). On 2026-12-09 the press text, talk captions and slide frames were untracked. They stay local, and `sources/README.md` links their originals. The RNG paper stays tracked under its CC BY 4.0 license. Earlier commits still hold those copies and `paper/paper-review.md`, which holds personal details. Removing them from history rewrites 317 of 319 commits, and tracked files cite 123 commits, including 96 result directory names. The operator chose a filtered history in a new repository. On 2026-12-09 git-filter-repo removed those paths: 319 commits remain, and 68cd8d9, which only added the review, was pruned. The old repository became the private `restack/graph-fabric-lab-archive`. A new private `restack/graph-fabric-lab` holds the filtered history. `docs/commit-map.tsv` maps the development ids cited in files to published commits. Tagged v1.0.0 (09e26e5) and made public on 2026-12-09. The archive stays private. v1.0.1 (2026-12-10) brings docs/topologies and docs/routing up to date with Phase 3.
 
+[v1.1.0](https://github.com/restack/graph-fabric-lab/releases/tag/v1.1.0) (2026-12-16) pairs the 17-page paper with the corrected Clos comparison, the 131,072-GPU LP results and the U11–U13 experiments on packet times, adversarial permutations and priority flow control.
+
 ## Resume note (updated 2026-12-16)
 
-- Phase 3 units U7-U10 are merged. The paper is final on main: `paper/main.pdf` is tracked, and reader feedback was applied in 2184273. README, LICENSE, NOTICE and CITATION.cff are in place.
+- Phase 3 units U7–U13 are merged. The tracked `paper/main.pdf` includes the follow-up results through d4eea5a. README, LICENSE, NOTICE and CITATION.cff are in place.
 - Next: submit to arXiv (cs.NI, endorser needed). The draft email to the RNG authors is `paper/outreach/rng-authors-email.md` and has not been sent. After submission, put the arXiv link and id in README.md and CITATION.cff.
 - H4 results are in U13. The next question listed in the Phase 3 plan is RQ5, the cost of reserving a 1:1 GPU slice. Mixed traffic is still open.
 - Gotchas: build htsim with `third_party/uet-htsim/build.sh`; commit only after pytest and `scripts/docs_experiments.py --check`; rebuild and commit `paper/main.pdf` with every paper change; list unmerged files with `git diff --name-only --diff-filter=U`.
