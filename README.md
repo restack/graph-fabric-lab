@@ -1,33 +1,44 @@
 # graph-fabric-lab
 
-Can a flat network of rack switches carry AI training traffic as efficiently as a Clos fabric? This lab rebuilds AWS’s RNG from public material, reproduces its published evaluation, and tests it on synthetic training collectives. RNG wires top-of-rack switches into a quasi-random graph. Its Spraypoint routing gives packets several ways to reach the same rack. [Original AWS paper](https://arxiv.org/abs/2604.15261) · [Reproduction results and remaining gaps](phase1/README.md)
+[**Paper · PDF**](https://github.com/restack/graph-fabric-lab/releases/download/v1.1.0/graph-fabric-lab-v1.1.0.pdf) · [v1.1.0 release](https://github.com/restack/graph-fabric-lab/releases/tag/v1.1.0) · [Slides](https://restack.github.io/graph-fabric-lab/slides/) · [Experiments](docs/experiments/README.md) · [Evidence by claim](paper/CLAIMS.md) · [한국어 가이드](docs/README.md)
 
-On ring all-reduce and mixture-of-experts all-to-all, a fat tree (a Clos fabric) uses its capacity with an even split across paths. Among the splitting and transport schemes tested, only weights computed from the job’s own traffic matrix let the RNG match the fat tree on both collectives. The packet simulation compares a 232-switch RNG with a 320-switch three-tier fat tree spanning all rails. The dashed line marks the fastest time the network interfaces could sustain. [Packet simulation results](phase3/figures/p3u5-completion.svg)
+Can a random graph carry AI training traffic with fewer switches than a Clos network? We rebuilt [AWS’s RNG](https://arxiv.org/abs/2604.15261), a flat network of rack switches, from public sources and tested it on simulated training jobs.
 
-<img src="docs/readme/ring-all-reduce.svg" width="100%" alt="Ring all-reduce on 4,096 GPUs. With an even split, a three-tier fat tree spanning all rails takes 1.17 times the network interface time bound and RNG takes 1.95 times. Job-specific weights bring RNG down to 1.14 times the bound.">
+At **20,480 and 81,920 GPUs**, the two RNG designs used **27.6% fewer switches** than the balanced Clos layouts. On one simulated rail, the RNG took **0.70–0.96×** as long as Clos when it weighted paths for each job and **1.21–1.50×** as long when it spread traffic evenly.
 
-## When each fabric fits
+<img src="docs/readme/rail-packet-times.svg" width="100%" alt="Mean RNG time divided by Clos time. At 20,480 GPUs, job-specific weights versus even spray gave 0.961 versus 1.464 for ring all-reduce and 0.764 versus 1.293 for MoE all-to-all. At 81,920 GPUs the ratios were 0.959 versus 1.500 and 0.699 versus 1.211.">
 
-With **eight rails** (independent network planes) and **P ports per switch**, the choice depends on whether each rail fits in two switch tiers.
+Each point averages three paired time ratios on one of eight independent network planes. Clos used even spray throughout these runs. The weighted RNG needed the job’s traffic matrix in advance. Timings exclude computing and installing the weights.
 
-| For traffic that stays within each rail | What the experiments found |
-| --- | --- |
-| Up to **4P² GPUs** | A separate Clos per rail has the lowest switch count among the designs tested and carries the collectives with an even split. |
-| Above **4P² GPUs** | A separate RNG per rail uses **15–30% fewer switches** than the ideal three-tier per-rail Clos on sampled random permutations under linear-program (LP) splitting. Both first wins failed extra adversarial tests. [Enlarged designs](docs/experiments/p3u8-crossover-audit.md) passed those samples with **27.6% fewer switches** than each balanced Clos we wired in the model. |
+[Packet measurements](phase3/notes/u11.md) · [4,096-GPU comparison](docs/readme/ring-all-reduce.svg) · [Transport results](phase3/figures/p3u5-completion.svg)
 
-Failures preserve that distinction. Job-specific reweighting helps the RNG tolerate random link loss, and reweighting the Clos narrows the gap. The design map also covers traffic that crosses rails. [Full design map](paper/sections/08-design-map.tex) · [Switch-count crossover](phase3/notes/u8.md) · [Failure results](phase3/notes/u10.md)
+## What changed in v1.1.0
 
-## Reproduce an experiment
+- **Switch counts.** Up to **4P² GPUs**, a separate Clos per rail used the fewest switches among the designs tested for rail-local traffic, where *P* is the port count per switch. Above that boundary, adversarial traffic overloaded both initial RNG designs. The [enlarged designs](docs/experiments/p3u8-crossover-audit.md) passed those samples and retained the 27.6% savings shown above.
+- **Capacity at 131,072 GPUs.** One RNG spanning all rails used 4,176 switches against an ideal Clos count of 5,120. All seven [random-sample linear programs](docs/experiments/p3u8-resume-131072.md) reached optimality. Seven of nine [adversarial permutations](phase3/notes/u12.md) passed. Two solver results were inconclusive, so worst-case capacity remains open. The [262,144-GPU test](docs/experiments/p3u8-resume-262144.md) hit its one-hour limit.
+- **Priority flow control.** At 1,024 GPUs, seven RNG channels blocked one another for a full millisecond on one seed. A later exploratory window found a six-channel cycle on another seed. The [queue traces](phase3/notes/u13.md) show how the stalls persisted during those windows. They cannot establish permanent deadlock.
 
-From the repository root, use uv to run the Python package `rnglab`. This example reconstructs the switch-count comparison in the AWS paper from its design equations.
+[Design map](paper/sections/08-design-map.tex) · [Switch-count crossover](phase3/notes/u8.md) · [Link failures](phase3/notes/u10.md) · [Changes since v1.0.1](https://github.com/restack/graph-fabric-lab/compare/v1.0.1...v1.1.0)
+
+## Reproduce a result
+
+With [uv](https://docs.astral.sh/uv/) installed, run this from the repository root to reconstruct the switch counts in Figure 14 of the AWS paper.
 
 ```sh
 uv run rnglab run experiments/u5-figure14.yaml
 ```
 
-The command prints a run directory containing the configuration, log, and `result.json`. Substitute another YAML file to run its experiment. Capacity experiments solve LPs with HiGHS. For packet simulations, first run `third_party/uet-htsim/build.sh` to build uet-htsim with the GraphSwitch overlay. [Experiment settings and run records](docs/experiments/README.md)
+Open the [generated figure](phase1/figures/u5-figure14.svg) or inspect the printed run directory for `config.yaml`, `run.log` and `result.json`. Choose another YAML file from the [experiment index](docs/experiments/README.md) to run a different study.
 
-Run `uv run pytest` for the software tests and `uv run python scripts/gates.py` to check recorded results against the study’s decision rules. Each hypothesis has a rule registered before its full run. The logs record subsequent changes. Commit ids in run records, logs and the paper come from the development history, which was rewritten to remove third-party copies before release. The commit map gives the published commit for each. [Decisions](decisions.tsv) · [Audit logs](.audit/) · [Commit map](docs/commit-map.tsv)
+Capacity tests use HiGHS. In v1.1.0, `tier_crossover` and `adversarial_audit` can reuse saved LP checkpoints with `--resume-from <run-directory>`. For packet simulations, run [the uet-htsim build script](third_party/uet-htsim/build.sh) first.
+
+| Command | Purpose |
+| --- | --- |
+| `uv run pytest` | Run the software tests. |
+| `uv run python scripts/gates.py` | Check recorded results against the study’s decision rules. |
+| `cd paper && tectonic -X compile main.tex` | Build the paper from the tracked sources. |
+
+At **v1.1.0**, all 723 software tests passed and 266 of 290 research and software checks passed. The gate command exits with status 1 for the 24 unmet checks. [Gate analysis](docs/research-gates-analysis.md) · [Reproduction gaps](phase1/README.md) · [Decisions](decisions.tsv) · [Audit logs](.audit/) · [Development-to-release commit map](docs/commit-map.tsv)
 
 **Technical guides** · [Topology diagrams](docs/topologies/README.md) · [Spraypoint routing](docs/routing/spraypoint.md) · [Shortest-path routing](docs/routing/shortest-path.md)
 
@@ -35,9 +46,11 @@ Run `uv run pytest` for the software tests and `uv run python scripts/gates.py` 
 
 ## Paper and citation
 
-*From Path Diversity to Usable Capacity: Evaluating Random-Graph Fabrics for AI Training*, by Yeongpil Yoon. Build the paper with `cd paper && tectonic -X compile main.tex`. [PDF](paper/main.pdf) · [Slides](https://restack.github.io/graph-fabric-lab/slides/) · [LaTeX source](paper/) · [Claim-to-result index](paper/CLAIMS.md) · [CITATION.cff](CITATION.cff)
+*From Path Diversity to Usable Capacity: Evaluating Random-Graph Fabrics for AI Training*
 
-To cite the paper and its accompanying experiments, use [version 1.1.0](https://github.com/restack/graph-fabric-lab/releases/tag/v1.1.0).
+Yeongpil Yoon · v1.1.0 · 17 pages · 6 figures · 10 tables
+
+[PDF](paper/main.pdf) · [LaTeX archive](https://github.com/restack/graph-fabric-lab/releases/download/v1.1.0/graph-fabric-lab-v1.1.0-tex.tar.gz) · [Source tree](paper/) · [SHA-256 checksums](https://github.com/restack/graph-fabric-lab/releases/download/v1.1.0/SHA256SUMS) · [CITATION.cff](CITATION.cff)
 
 ```bibtex
 @misc{yoon2026graphfabric,
