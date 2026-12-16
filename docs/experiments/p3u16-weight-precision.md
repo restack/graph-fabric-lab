@@ -4,7 +4,7 @@
 - 토폴로지와 라우팅: P3-U5와 같은 RNG. 64포트, GPU 4,096개, rail 배치, ToR 232개, [random regular](../topologies/rng-random-regular.md) d=46과 [Spraypoint](../routing/spraypoint.md) p=46, h=4. seed는 그래프, Spraypoint 해시, 트래픽, 스위치 salt를 함께 바꾼다
 - 트래픽: P3-U5의 ring all-reduce(100 MB)와 MoE all-to-all(GPU당 16 MB, dispatch와 combine), seed 1–3
 - 솔버: (workload, seed)마다 시뮬레이션하는 행렬의 LP 하나(HiGHS PDLP, 허용오차 1e-5, 스레드 1, 1시간 한도). 패킷은 가중 선택을 더한 `htsim_graph`, UEC NSCC, 100 Gbps, MTU 4096, `-lb oblivious -paths 32768`. LP와 htsim은 한 번에 하나씩 돌린다
-- 게이트: `scripts/gate_units/p3u16.py`. 등록 설정과 실행 순서, LP 최적, P3-U5와의 출처 대조(C0 LP, C1 16비트 대조), 가중치 파일과 규칙의 일치, 실행 무효 규칙(금지 hop, 가중치 0 링크 선택, 추적 누락, 미완료, 파일 sha256), 그리고 사전 등록한 판정
+- 게이트: `scripts/gate_units/p3u16.py`. 등록 설정과 실행 순서, LP 최적, P3-U5와의 출처 대조(C0 LP, C1 16비트 대조), 가중치 파일과 규칙의 일치, 실행 무효 규칙(금지 hop, 가중치 0 링크 선택, 추적 누락, 미완료, 파일 sha256), 기록 감사(A1 깨끗한 커밋과 실행 식별, A2 LP 시간 한도와 재구성한 LP 입력, A3 재구성한 그래프·행렬 해시와 NIC 한계, A4 시간 성분의 일관성, A5 run.log, A6 체크포인트 사본), 그리고 사전 등록한 판정. 감사에 문제가 있으면 판정을 내지 않는다
 - 보고와 노트: [P3-U16 노트](../../phase3/notes/u16.md)
 
 같은 LP 해를 조건마다 다른 정수 표로 쓴다. `q16`은 P3-U5가 쓴 파일(비율 × 2^16 반올림) 그대로이고 짝비의 기준이다. `scale7`, `scale6`은 같은 규칙을 2^7, 2^6에서 적용하고, `scale17`은 정밀도를 높이며 `hash mod 합`의 대응만 바꾸는 재해시 대조다. `slots7`, `slots6`은 그룹마다 정확히 2^b개 슬롯을 큰 나머지 순으로 채우는 별도 해석이다. 정적 단계는 조건마다 파일을 다시 파싱한 정수로 유체 재생 r̂와 지원 손실을 내고, 패킷 단계는 T/t_nic, 경로 위 max-min, LP 및 양자화 분할 대비 실현 링크 부하를 잰다. slots의 패킷 실행은 등록한 조건(r̂ 차 > 0.02 또는 r̂ > 1)이 성립할 때만 돈다.
