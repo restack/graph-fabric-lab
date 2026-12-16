@@ -1,0 +1,50 @@
+# p3u18-relay-exact
+
+- 논문 대상: RQ5 후속 P3-U18의 사후 분석으로, GPU 랙 16개 outside에서 배경 r*가 중계점 절단 하한 1과 정확히 같은지 확인한다 [추론].
+- 토폴로지와 라우팅: [random regular RNG](../topologies/rng-random-regular.md). U14의 outside 예약 뒤 남은 물리 링크를 쓴다. 경로 제약은 없다.
+- 트래픽: [p3u18-unrestricted-flow](p3u18-unrestricted-flow.md)와 같은 outside 순열 15개(그래프 5 × 순열 3)다. 쌍마다 수요는 8이다.
+- 솔버: 중계점 링크를 뺀 나머지 그래프의 arc-flow LP(min ρ)를 HiGHS IPM과 crossover로 한 건씩 푼다. 한 건당 1시간 한도다.
+- 보고와 노트: [P3-U18](../../phase3/notes/u18.md) 사후 분석.
+
+등록 실행은 outside 15건을 1 ≤ r* ≤ 1 + 2 × 10⁻¹⁰로만 묶었다. 이 실험은 각 중계점의 송수신을 중계점 링크마다 정확히 1씩 싣고, 나머지 트래픽을 중계점 없이 푼다. 나머지의 ρ_up이 1보다 작으면 합친 흐름의 최대 부하가 정확히 1이다. 절단 하한과 합쳐 r* = 1이 된다. 게이트는 합친 경로에서 중계점 링크 부하가 모두 정확히 1인지, 나머지 최대 부하가 ρ_up인지 별도 코드로 다시 계산한다. 등록 판정은 바꾸지 않는다 [추론].
+
+<!-- generated:start -->
+
+## 설정
+
+`experiments/p3u18-relay-exact.yaml`을 그대로 옮긴 표다. 설정 파일의 주석은 옮기지 않는다.
+
+| 키 | 값 |
+| --- | --- |
+| `experiment` | `p3u18-relay-exact` |
+| `kind` | `relay_exact` |
+| `seeds` | `[1, 2, 3, 4, 5]` |
+| `source.record` | `results/p3u14-gpu-slice/20261216T004522Z-5cf7f75/result.json` |
+| `source.sha256` | `42c6e347c2d29631d36482d88054fc214d19112bf010e31719171cd4f3b6b255` |
+| `fabric.n` | `128` |
+| `fabric.d` | `24` |
+| `fabric.nics` | `8` |
+| `gpu_racks` | `16` |
+| `policies` | `[outside]` |
+| `permutations` | `[1, 2, 3]` |
+| `lp.solver` | `ipm` |
+| `lp.crossover` | `true` |
+| `lp.tolerance` | `1e-09` |
+| `lp.threads` | `1` |
+| `lp.time_limit` | `3600` |
+| `certificate.denominator` | `10000` |
+| `certificate.digits` | `10` |
+
+## 다시 돌리기
+
+```bash
+uv run rnglab run experiments/p3u18-relay-exact.yaml
+```
+
+이 실험의 `result.json`을 읽는 게이트: [`scripts/gate_units/p3u18.py`](../../scripts/gate_units/p3u18.py).
+
+## 최근 실행
+
+`results/`에 git이 무시하지 않는 실행 기록이 없다.
+
+<!-- generated:end -->

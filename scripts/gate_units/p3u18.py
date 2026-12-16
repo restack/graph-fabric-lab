@@ -103,7 +103,12 @@ def rebuild(u14, plan):
 
 
 def peak_load(n, arcs, commodities, paths) -> Fraction:
-    """Largest directed load of the stored paths, each commodity scaled to its demand; checks
+    """Largest directed load of the stored paths, each commodity scaled to its demand."""
+    return max(link_loads(n, arcs, commodities, paths).values())
+
+
+def link_loads(n, arcs, commodities, paths) -> dict:
+    """Directed load per arc of the stored paths, each commodity scaled to its demand; checks
     conservation at every rack and that every hop is a residual arc."""
     if len(paths) != len(commodities):
         raise ValueError("path lists and commodities differ in number")
@@ -127,7 +132,7 @@ def peak_load(n, arcs, commodities, paths) -> Fraction:
                 net[hop[1]] -= w * scale
         if any(net[v] != (d if v == s else -d if v == t else 0) for v in range(n)):
             raise ValueError("flow not conserved")
-    return max(load.values())
+    return load
 
 
 def length_bound(n, arcs, commodities, text) -> Fraction:
@@ -261,7 +266,65 @@ def audit(record, plan, *, resolve=False):
     return counts
 
 
+EXACT = "p3u18-relay-exact"
+EXACT_PLAN = {
+    "experiment": EXACT, "kind": "relay_exact", "seeds": [1, 2, 3, 4, 5], "source": PLAN["source"],
+    "fabric": PLAN["fabric"], "gpu_racks": 16, "policies": ["outside"], "permutations": [1, 2, 3],
+    "lp": PLAN["lp"], "certificate": PLAN["certificate"],
+}
+
+
+def audit_exact(record, plan):
+    """Post-hoc composed flows: load exactly 1 on every relay link, rho_up on the rest, exact peak."""
+    if (record["config"] != plan or record["kind"] != plan["kind"] or record["git"]["dirty"] is not False
+            or not re.fullmatch("[a-f0-9]{40}", record["git"]["commit"])):
+        raise ValueError("config or provenance")
+    u14 = source(plan)
+    cases = record["result"]["cases"]
+    if Counter((c["seed"], c["draw"]) for c in cases) != Counter(product(plan["seeds"], plan["permutations"])):
+        raise ValueError("missing or duplicate case")
+    centers = {c["seed"]: sorted(c["plan"]["centers"]) for c in u14["result"]["cases"]
+               if c["racks"] == plan["gpu_racks"] and c["policy"] == "outside"}
+    built = rebuild(u14, plan)
+    n, exact = u14["config"]["fabric"]["n"], 0
+    for case in cases:
+        arcs, commodities, facts = built[(case["seed"], "outside", case["draw"])]
+        relays = set(centers[case["seed"]])
+        if case["inputs"] != json.loads(json.dumps(facts)) or case["relays"] != sorted(relays):
+            raise ValueError("inputs or relays differ from P3-U14")
+        load = link_loads(n, arcs, commodities, case["certificate"]["paths"])
+        up, cut = max(load.values()), node_cut(n, arcs, commodities)
+        relay_links = [a for a in arcs if relays & set(a)]
+        rest = [x for a, x in load.items() if not relays & set(a)]
+        if (str(up) != case["r_up"] or str(cut) != case["r_lo_cut"] or str(max(rest)) != case["rho_up"]
+                or any(load.get(a) != 1 for a in relay_links)):
+            raise ValueError("composed loads differ from the record")
+        if case["exact_one"] != (up == 1 and cut == 1) or not 0 <= case["stats"]["solve_s"] < 3600:
+            raise ValueError("exact flag or budget")
+        exact += case["exact_one"]
+    if record["result"]["exact_one"] != exact:
+        raise ValueError("exact count")
+    return exact
+
+
 def check(gate, newest_result, notes):
+    check_registered(gate, newest_result, notes)
+    record = newest_result(EXACT)
+    configured = yaml.safe_load((ROOT / "experiments" / f"{EXACT}.yaml").read_text())
+    valid = bool(record and configured == EXACT_PLAN and record.get("config") == EXACT_PLAN)
+    gate(UNIT, "post-hoc exact relay design", valid, "present" if valid else "missing or changed", EXACT)
+    if not valid:
+        return
+    try:
+        exact = audit_exact(record, EXACT_PLAN)
+    except (KeyError, TypeError, ValueError, IndexError, ZeroDivisionError) as error:
+        gate(UNIT, "post-hoc exact relay flows", False, str(error), "relay links at 1, exact composed peak")
+        return
+    gate(UNIT, "post-hoc exact relay flows", True, f"exact r* = 1 in {exact}/{len(record['result']['cases'])}",
+         "relay links at exactly 1, rest at rho_up, exact composed peak")
+
+
+def check_registered(gate, newest_result, notes):
     record = newest_result(NAME)
     configured = yaml.safe_load((ROOT / "experiments" / f"{NAME}.yaml").read_text())
     valid = bool(record and configured == PLAN and record.get("config") == PLAN)
