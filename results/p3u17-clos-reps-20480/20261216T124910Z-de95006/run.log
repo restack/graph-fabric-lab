@@ -1,0 +1,18 @@
+2026-12-16 21:49:10,730 INFO experiment p3u17-clos-reps-20480 kind htsim_weighted seeds [1, 2, 3]
+2026-12-16 21:49:10,730 INFO git commit de950063d29d98046b53827fecfd2cafbf9d3df6
+2026-12-16 21:49:44,143 INFO static fat_tree all_to_all x1 seed 1: LP r 1.0000 (Optimal), ECMP r 1.0000, split r {'oracle': 1.0}, 5962 pairs
+2026-12-16 21:49:44,143 INFO static fat_tree all_to_all x1 seed 2: LP r 1.0000 (Optimal), ECMP r 1.0000, split r {'oracle': 1.0}, 5966 pairs
+2026-12-16 21:49:44,143 INFO static fat_tree all_to_all x1 seed 3: LP r 1.0000 (Optimal), ECMP r 1.0000, split r {'oracle': 1.0}, 5996 pairs
+2026-12-16 21:49:44,143 INFO static fat_tree ring x1 seed 1: LP r 1.0000 (Optimal), ECMP r 1.0000, split r {'oracle': 1.0}, 2079 pairs
+2026-12-16 21:49:44,143 INFO static fat_tree ring x1 seed 2: LP r 1.0000 (Optimal), ECMP r 1.0000, split r {'oracle': 1.0}, 2133 pairs
+2026-12-16 21:49:44,143 INFO static fat_tree ring x1 seed 3: LP r 1.0000 (Optimal), ECMP r 1.0000, split r {'oracle': 1.0}, 2115 pairs
+2026-12-16 21:49:44,143 INFO 8 htsim jobs in 1 workers (1 heavy at most), htsim 65ea315b25725df9791a5b93b61cbd6938cba0a8, checkpoint results/p3u17-clos-reps-20480-checkpoint
+2026-12-16 21:58:56,559 INFO [1/8 585 s] base fat_tree all_to_all reps seed 1: T/t_nic 1.267 (lp 1.00 ecmp 1.00 split 1.00 fluid 1.09), LP link gap 0.016, slowest 0.095, illegal 0 multipath 0, 35840 conns, 460.7 M events in 511 s
+2026-12-16 22:09:23,577 INFO [2/8 1212 s] base fat_tree all_to_all reps seed 2: T/t_nic 1.265 (lp 1.00 ecmp 1.00 split 1.00 fluid 1.09), LP link gap 0.016, slowest 0.095, illegal 0 multipath 0, 35840 conns, 460.2 M events in 592 s
+2026-12-16 22:19:52,022 INFO [3/8 1841 s] base fat_tree all_to_all reps seed 3: T/t_nic 1.223 (lp 1.00 ecmp 1.00 split 1.00 fluid 1.09), LP link gap 0.016, slowest 0.100, illegal 0 multipath 0, 35840 conns, 461.6 M events in 592 s
+2026-12-16 22:29:37,948 INFO [4/8 2426 s] base fat_tree all_to_all oblivious seed 1: T/t_nic 1.409 (lp 1.00 ecmp 1.00 split 1.00 fluid 1.07), LP link gap 0.010, slowest 0.079, illegal 0 multipath 0, 35840 conns, 462.1 M events in 535 s
+2026-12-16 22:35:59,590 INFO [5/8 2808 s] base fat_tree ring reps seed 1: T/t_nic 1.174 (lp 1.00 ecmp 1.00 split 1.00 fluid 1.09), LP link gap 0.047, slowest 0.852, illegal 0 multipath 0, 2560 conns, 364.6 M events in 380 s
+2026-12-16 22:42:18,025 INFO [6/8 3187 s] base fat_tree ring reps seed 2: T/t_nic 1.158 (lp 1.00 ecmp 1.00 split 1.00 fluid 1.09), LP link gap 0.047, slowest 0.864, illegal 0 multipath 0, 2560 conns, 362.1 M events in 377 s
+2026-12-16 22:48:37,213 INFO [7/8 3566 s] base fat_tree ring reps seed 3: T/t_nic 1.170 (lp 1.00 ecmp 1.00 split 1.00 fluid 1.09), LP link gap 0.047, slowest 0.855, illegal 0 multipath 0, 2560 conns, 363.2 M events in 377 s
+2026-12-16 22:55:07,095 INFO [8/8 3956 s] base fat_tree ring oblivious seed 1: T/t_nic 1.165 (lp 1.00 ecmp 1.00 split 1.00 fluid 1.04), LP link gap 0.011, slowest 0.859, illegal 0 multipath 0, 2560 conns, 362.9 M events in 385 s
+2026-12-16 22:55:07,202 INFO done in 3955.7 s
