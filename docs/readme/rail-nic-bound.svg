@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1200" height="536" viewBox="0 0 1200 536" role="img" aria-labelledby="title desc">
+  <title id="title">Collective completion time relative to the NIC time bound</title>
+  <desc id="desc">Each line spans four three-seed means for ring all-reduce and MoE all-to-all
+    on one rail of the 20,480 and 81,920 GPU designs. RNG with oracle weights took 1.01–1.13
+    times the NIC bound, Clos with REPS 1.17–1.39, Clos with even spray 1.18–1.45 and RNG
+    with even spray 1.71–1.77. Lower is faster.</desc>
+  <style>
+    svg {
+      --bg: #f6f7fa; --ink: #15171f; --muted: #505970;
+      --rng: #0e659c; --clos: #12684b;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --bg: #101218; --ink: #f3f4f8; --muted: #b5bbca;
+        --rng: #8ccfff; --clos: #b2e879;
+      }
+    }
+    text {
+      font: 38px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font-variant-numeric: tabular-nums;
+      fill: var(--ink);
+    }
+    .heading { font-size: 48px; font-weight: 700; }
+    .label { font-size: 32px; fill: var(--muted); }
+    .rng { color: var(--rng); }
+    .clos { color: var(--clos); }
+    .value { font-weight: 600; fill: currentColor; text-anchor: end; }
+    .span { stroke: currentColor; stroke-width: 8; }
+  </style>
+  <defs>
+    <!-- Schematics of a flat regular graph and a three-tier Clos. -->
+    <g id="flat" fill="currentColor">
+      <path d="M-15 -26H15L30 0 15 26H-15L-30 0Z M-15 -26L30 0 M15 -26L-15 26 M-30 0L15 26"
+            stroke="currentColor" stroke-width="3" fill="none"/>
+      <circle cx="-15" cy="-26" r="6"/><circle cx="15" cy="-26" r="6"/>
+      <circle cx="-30" r="6"/><circle cx="30" r="6"/>
+      <circle cx="-15" cy="26" r="6"/><circle cx="15" cy="26" r="6"/>
+    </g>
+    <g id="tiered" fill="currentColor">
+      <path d="M-30 0L-16 -24 10 0 M-10 0L16 -24 30 0 M-30 0V24L-10 0V24Z M10 0V24L30 0V24Z"
+            stroke="currentColor" stroke-width="3" fill="none"/>
+      <path d="M-21 -29h10v10h-10z M11 -29h10v10H11z
+               M-35 -5h10V5h-10z M-15 -5h10V5h-10z M5 -5h10V5H5z M25 -5h10V5H25z
+               M-35 19h10v10h-10z M-15 19h10v10h-10z M5 19h10v10H5z M25 19h10v10H25z"/>
+    </g>
+  </defs>
+  <rect width="1200" height="536" rx="16" fill="var(--bg)"/>
+  <text class="heading" x="48" y="78">Completion time / NIC bound</text>
+  <text class="label" x="1152" y="76" text-anchor="end">Lower is faster</text>
+  <g id="scale">
+    <text class="label" x="48" y="150">Fabric and routing</text>
+    <text class="label" x="1152" y="150" text-anchor="end">Range</text>
+    <g text-anchor="middle">
+      <text class="label" x="392" y="150">1.0×</text>
+      <text class="label" x="520" y="150">1.2×</text>
+      <text class="label" x="648" y="150">1.4×</text>
+      <text class="label" x="776" y="150">1.6×</text>
+      <text class="label" x="904" y="150">1.8×</text>
+    </g>
+    <path stroke="var(--muted)" stroke-width="2" opacity=".24"
+          d="M48 104H1152 M48 172H1152 M520 172V496 M648 172V496 M776 172V496 M904 172V496
+             M392 216H904 M392 300H904 M392 384H904 M392 468H904"/>
+    <path stroke="var(--muted)" stroke-width="3" d="M392 172V496"/>
+  </g>
+  <!-- P3-U11 and P3-U17. For each workload and scale, average T / T_NIC over
+       seeds 1–3. Map the min and max of those four means to x = 392 + 640 (mean − 1). -->
+  <g id="rng-oracle" class="rng" transform="translate(0 216)">
+    <use xlink:href="#flat" x="82"/>
+    <text x="140" y="13">RNG oracle</text>
+    <path class="span" d="M399.67 0H476.83"/>
+    <circle cx="399.67" r="11" fill="currentColor"/><circle cx="476.83" r="11" fill="currentColor"/>
+    <text class="value" x="1152" y="13">1.01–1.13×</text>
+  </g>
+  <g id="clos-reps" class="clos" transform="translate(0 300)">
+    <use xlink:href="#tiered" x="82"/>
+    <text x="140" y="13">Clos REPS</text>
+    <path class="span" d="M498.93 0H639.09"/>
+    <path fill="currentColor" d="M488.93 -10h20v20h-20z M629.09 -10h20v20h-20z"/>
+    <text class="value" x="1152" y="13">1.17–1.39×</text>
+  </g>
+  <g id="clos-even" class="clos" transform="translate(0 384)">
+    <use xlink:href="#tiered" x="82"/>
+    <text x="140" y="13">Clos even</text>
+    <path class="span" d="M504.30 0H678.53"/>
+    <path fill="currentColor" d="M494.30 -10h20v20h-20z M668.53 -10h20v20h-20z"/>
+    <text class="value" x="1152" y="13">1.18–1.45×</text>
+  </g>
+  <g id="rng-even" class="rng" transform="translate(0 468)">
+    <use xlink:href="#flat" x="82"/>
+    <text x="140" y="13">RNG even</text>
+    <path class="span" d="M848.23 0H885.99"/>
+    <circle cx="848.23" r="11" fill="currentColor"/><circle cx="885.99" r="11" fill="currentColor"/>
+    <text class="value" x="1152" y="13">1.71–1.77×</text>
+  </g>
+</svg>
