@@ -1,10 +1,10 @@
 # AI 패브릭 연구 가이드
 
-[graph-fabric-lab](../README.md) · [현재 원고 PDF](../paper/main.pdf) · [LaTeX 소스](../paper/) · [v1.1.0 릴리스](https://github.com/restack/graph-fabric-lab/releases/tag/v1.1.0) · [논문 주장별 근거](../paper/CLAIMS.md) · [실험 설정과 실행 기록](experiments/README.md) · [발표 자료](https://restack.github.io/graph-fabric-lab/slides/)
+[graph-fabric-lab](../README.md) · [논문 PDF](../paper/main.pdf) · [LaTeX 소스](../paper/) · [v1.2.0 릴리스](https://github.com/restack/graph-fabric-lab/releases/tag/v1.2.0) · [논문 주장별 근거](../paper/CLAIMS.md) · [실험 설정과 실행 기록](experiments/README.md) · [발표 자료](https://restack.github.io/graph-fabric-lab/slides/)
 
 **스위치를 줄여도 학습 통신이 빨리 끝날까?** GPU 20,480개와 81,920개 설계에서 레일별 RNG는 [균형 배선한 Clos](topologies/rail-fat-tree.md)보다 스위치를 각각 **27.6%**, 스위치 간 링크를 각각 **34.0%와 34.6%** 적게 썼다. 두 패브릭 모두 균등 분할하면 RNG가 두 작업에서 더 오래 걸렸다. RNG가 각 작업의 트래픽 행렬에 맞춰 경로 가중치를 정하면 두 규모에서 모두 가장 먼저 끝났다 [측정].
 
-현재 원고는 **20쪽**이며 그림 5와 부록 C의 표 12·13에 후속 비교를 담았다. [v1.1.0 PDF](https://github.com/restack/graph-fabric-lab/releases/download/v1.1.0/graph-fabric-lab-v1.1.0.pdf)는 P3-U13까지 담은 17쪽 판이다.
+[v1.2.0 논문](https://github.com/restack/graph-fabric-lab/releases/download/v1.2.0/graph-fabric-lab-v1.2.0.pdf)은 **20쪽**이며 P3-U14부터 U19까지의 연구를 담았다. 그림 5는 네 가지 전송 방식을 같은 기준으로 비교하고 부록 C의 표 12·13은 시드별 시간 비율의 평균과 범위를 보여 준다. [v1.1.0 PDF](https://github.com/restack/graph-fabric-lab/releases/download/v1.1.0/graph-fabric-lab-v1.1.0.pdf)는 P3-U13까지 담은 17쪽 판이다.
 
 ## 패킷 완료 시간은 어떻게 비교했나?
 
@@ -21,7 +21,7 @@
 
 [규모별 NIC 하한 대비 시간](routing/htsim.md) · [시드별 짝비 계산](routing/splits.md) · [균등 분할 Clos 기준 그림](readme/rail-packet-times.svg) · [스위치 수 검증](../phase3/notes/u8.md)
 
-## v1.1.0 이후의 연구 질문
+## v1.2.0에서 검증한 후속 질문
 
 - **[작업 배치가 바뀌어도 가중치를 재사용할 수 있나?](../phase3/notes/u15.md)** GPU 4,096개에서 다른 배치의 가중치를 쓰면 균등 분할 대비 ring은 1.58배, MoE는 1.56배 걸렸다.
 - **[현재 배치의 가중치는 얼마나 거칠게 반올림해도 되나?](../phase3/notes/u16.md)** 정수 배율을 2¹⁶에서 2⁷ 또는 2⁶으로 낮췄을 때 시드별 시간 비율의 평균은 최대 1.0125였다.
@@ -58,7 +58,8 @@ uv run --frozen pytest -q \
 - **계산 결과**는 [Figure 14](../phase1/figures/u5-figure14.svg)와 출력된 실행 디렉터리의 `config.yaml`, `run.log`, `result.json`에서 본다. 패킷 실험은 [uet-htsim 빌드](../third_party/uet-htsim/README.md)가 필요하다.
 - **LP 재개**는 `tier_crossover`와 `adversarial_audit`에서 지원한다. 이전 실행의 `lp/`가 로컬에 남아 있으면 `--resume-from`에 그 상위 실행 디렉터리를 지정한다. [131,072 GPU 재개 예시](experiments/p3u8-resume-131072.md)와 [적대적 순열 재개 예시](experiments/p3u12-adversarial-131072.md)를 참고한다.
 - **버전별 검증**에는 `uv run --frozen pytest -q`와 `uv run --frozen python scripts/gates.py`를 쓴다. 후속 연구 통합 시 로컬 체크포인트를 갖춘 환경에서 테스트 1,362건이 통과했다. 연구·소프트웨어 게이트는 373건 중 348건이 통과했다. [미통과 25건](research-gates-analysis.md) 때문에 종료 코드는 1이다. 로컬 실행 자료에 따라 검사 수가 달라질 수 있다 [측정].
-- **기록 추적**에는 [판정 변경 이력](../decisions.tsv), [공개 전후 커밋 대응표](commit-map.tsv), [진행 현황](status.md)을 쓴다. 실험 목록과 진행 현황에는 릴리스 이후 작업도 포함된다.
+- **릴리스 자료**는 [LaTeX 압축 파일](https://github.com/restack/graph-fabric-lab/releases/download/v1.2.0/graph-fabric-lab-v1.2.0-tex.tar.gz), [SHA-256 체크섬](https://github.com/restack/graph-fabric-lab/releases/download/v1.2.0/SHA256SUMS), [인용 정보](../CITATION.cff)에서 확인한다. [v1.1.0 대비 변경 내역](https://github.com/restack/graph-fabric-lab/compare/v1.1.0...v1.2.0)에는 코드와 실행 기록도 포함된다.
+- **기록 추적**에는 [판정 변경 이력](../decisions.tsv), [공개 전후 커밋 대응표](commit-map.tsv), [진행 현황](status.md)을 쓴다.
 
 ## 주제별로 읽기
 
