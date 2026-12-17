@@ -1,6 +1,6 @@
 # graph-fabric-lab
 
-[**Current paper · PDF**](paper/main.pdf) · [v1.1.0 release](https://github.com/restack/graph-fabric-lab/releases/tag/v1.1.0) · [Slides](https://restack.github.io/graph-fabric-lab/slides/) · [Experiments](docs/experiments/README.md) · [Evidence by claim](paper/CLAIMS.md) · [한국어 가이드](docs/README.md)
+[**Paper · PDF**](paper/main.pdf) · [v1.2.0 release](https://github.com/restack/graph-fabric-lab/releases/tag/v1.2.0) · [Slides](https://restack.github.io/graph-fabric-lab/slides/) · [Experiments](docs/experiments/README.md) · [Evidence by claim](paper/CLAIMS.md) · [한국어 가이드](docs/README.md)
 
 Can a random graph carry AI training traffic with fewer switches than a Clos network? We rebuilt [AWS’s RNG](https://arxiv.org/abs/2604.15261), a flat network of rack switches, from public sources and tested it on simulated training jobs.
 
@@ -21,13 +21,15 @@ The RNG oracle finished ahead of Clos with recycled entropy packet spraying (REP
 
 [Figure 5](paper/figures/fig5-rail-packets.pdf) · [Packet measurements](phase3/notes/u11.md) · [Clos REPS comparison](phase3/notes/u17.md) · [Paired ratios against even-spray Clos](docs/readme/rail-packet-times.svg)
 
-## Findings since v1.1.0
+## What changed in v1.2.0
+
+The [six follow-up studies](phase3/README.md) add the Clos REPS comparison above and test three further questions. [Full comparison with v1.1.0](https://github.com/restack/graph-fabric-lab/compare/v1.1.0...v1.2.0)
 
 - **Can a job reuse path weights after moving?** At 4,096 GPUs, [reusing weights from another placement](phase3/notes/u15.md) took 1.58× as long as even spray on ring all-reduce and 1.56× on MoE all-to-all. [Rounding the current placement’s weights](phase3/notes/u16.md) at scales of 64 or 128 increased mean paired time by at most 1.25% versus a scale of 65,536.
 - **Can GPU racks reserve full bandwidth?** On five 128-rack graphs, [splitting each demand evenly across eight reserved routes](phase3/notes/u14.md) guaranteed 1:1 bandwidth for traffic within a 16-rack GPU group in the fluid model. Spraypoint overloaded links in 25 background cases. [Allowing all paths](phase3/notes/u18.md) resolved all 25, with no spare capacity on the external relays.
 - **How closely does the simulator match upstream?** In [four comparable fat-tree settings](phase3/notes/u19.md), mean completion time of the last flow differed by less than 1% from upstream uet-htsim. A separate round-trip time check missed by 1 ps. This check covers the simulated fat tree only.
 
-## Results in v1.1.0
+## Earlier results from v1.1.0
 
 - **Switch counts.** Up to **4P² GPUs**, a separate Clos per rail used the fewest switches among the designs tested for rail-local traffic, where *P* is the port count per switch. Above that boundary, adversarial traffic overloaded both initial RNG designs. The [enlarged designs](docs/experiments/p3u8-crossover-audit.md) passed those samples and retained the 27.6% savings shown above.
 - **Capacity at 131,072 GPUs.** One RNG spanning all rails used 4,176 switches against an ideal Clos count of 5,120. All seven [random-sample linear programs](docs/experiments/p3u8-resume-131072.md) reached optimality. Seven of nine [adversarial permutations](phase3/notes/u12.md) passed. Two solver results were inconclusive, so worst-case capacity remains open. The [262,144-GPU test](docs/experiments/p3u8-resume-262144.md) hit its one-hour limit.
@@ -69,19 +71,19 @@ The [follow-up verification](docs/research-gates-analysis.md) passed all 1,362 s
 
 *From Path Diversity to Usable Capacity: Evaluating Random-Graph Fabrics for AI Training*
 
-Yeongpil Yoon · [Current manuscript](paper/main.pdf) · 20 pages · 6 figures · 13 tables · [LaTeX sources](paper/)
+Yeongpil Yoon · [v1.2.0](https://github.com/restack/graph-fabric-lab/releases/tag/v1.2.0) · 20 pages · 6 figures · 13 tables · [LaTeX sources](paper/)
 
-The citation below refers to the **v1.1.0 release** (17 pages, through P3-U13). For the follow-up results, also identify the Git revision you used.
+The citation below covers the paper, code and results through P3-U19. The [v1.1.0 release](https://github.com/restack/graph-fabric-lab/releases/tag/v1.1.0) preserves the 17-page edition through P3-U13.
 
-[Released PDF](https://github.com/restack/graph-fabric-lab/releases/download/v1.1.0/graph-fabric-lab-v1.1.0.pdf) · [LaTeX archive](https://github.com/restack/graph-fabric-lab/releases/download/v1.1.0/graph-fabric-lab-v1.1.0-tex.tar.gz) · [SHA-256 checksums](https://github.com/restack/graph-fabric-lab/releases/download/v1.1.0/SHA256SUMS) · [CITATION.cff](CITATION.cff)
+[Released PDF](https://github.com/restack/graph-fabric-lab/releases/download/v1.2.0/graph-fabric-lab-v1.2.0.pdf) · [LaTeX archive](https://github.com/restack/graph-fabric-lab/releases/download/v1.2.0/graph-fabric-lab-v1.2.0-tex.tar.gz) · [SHA-256 checksums](https://github.com/restack/graph-fabric-lab/releases/download/v1.2.0/SHA256SUMS) · [CITATION.cff](CITATION.cff)
 
 ```bibtex
 @misc{yoon2026graphfabric,
   author        = {Yeongpil Yoon},
   title         = {From Path Diversity to Usable Capacity: Evaluating Random-Graph Fabrics for {AI} Training},
   year          = {2026},
-  note          = {Version 1.1.0},
-  url           = {https://github.com/restack/graph-fabric-lab/releases/tag/v1.1.0}
+  note          = {Version 1.2.0},
+  url           = {https://github.com/restack/graph-fabric-lab/releases/tag/v1.2.0}
 }
 ```
 
