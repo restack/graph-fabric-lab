@@ -1,0 +1,29 @@
+# P3-U21. Build scripts/p3u21_build.sh after third_party/uet-htsim/build.sh.
+# The pilot is an integration check only. All sizes are per full job before the per-rail conversion.
+experiment: p3u21-packets-81920
+kind: breakout_packets
+seeds: [1, 2, 3]
+pilot: false
+size_scale: 1.0
+source: {experiment: p3u20-breakout, run: 20261219T040925Z-98bdd5f, sha256: 61be66b0bec15c8782519fdc2355a97c68e5ac976a6d7605c2eee192f5a61701}
+design: {gpus: 81920, ports: 128, placement: per_rail, tors: 291, p: 3, h: 4}
+units: {nic_gbps: 400, lane_gbps: 100, lanes_per_port: 4}
+lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1, time_limit: 3480}
+sim: {transport: uec, mtu: 4096, hop_latency_us: 1, switch_latency_us: 0, end_us: 100000}
+workloads:
+  ring: {kind: ring, size: 100.0e+6}
+  all_to_all: {kind: all_to_all, servers_per_group: 8, size: 16.0e+6}
+  reassigned: {kind: reassigned, size: 16.0e+6}
+modes:
+  oblivious: {lb: oblivious, paths: 32768}
+  oracle: {lb: oblivious, paths: 32768, weight_scale: 65536}
+  reps: {lb: reps, paths: 256}
+  single: {lb: single, paths: 1}
+collectives:
+  breakout: [oblivious, oracle, reps]
+  rng: [oblivious, oracle, reps]
+  fat_tree: [oblivious, reps]
+stress:
+  breakout: [oblivious, oracle, reps, single]
+  fat_tree: [oblivious]
+paired_limit: 1.15

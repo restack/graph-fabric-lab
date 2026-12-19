@@ -1,0 +1,154 @@
+2026-12-19 18:18:38,587 INFO experiment p3u21-packets-81920 kind breakout_packets seeds [1, 2, 3]
+2026-12-19 18:18:38,587 INFO git commit bf45c02cc4f83b55296c02857f647dc9e4f4431a
+2026-12-19 18:18:38,884 INFO engine 588944dba5f9774372bceaa1b8bd7e589ce4cb66daa73265e26b42351f58af68
+2026-12-19 18:18:40,002 INFO LP rng-all_to_all-1 Optimal 244.80s r=0.64062033 even=1.62655280 rss_kib=3601476 cached=True sha256=14dc56474737c7f4f029ffc82c39308882be838c656131c80607c93d8b13aff7
+2026-12-19 18:18:40,684 INFO LP breakout-all_to_all-1 Optimal 309.01s r=0.54757303 even=2.31379555 rss_kib=7685512 cached=True sha256=2cad81b055de97af69be9cf3f4a3737f70329cd2a874a6b4a9291e2e118241d7
+2026-12-19 18:18:41,136 INFO LP fat_tree-all_to_all-1 Optimal 89.16s r=1.00000009 even=1.00000000 rss_kib=2014296 cached=True sha256=9a34adba54bd8661f9429b5bc0f39521060e9a14496aaacdaadbd2c66b534dcb
+2026-12-19 18:18:42,316 INFO LP rng-ring-1 Optimal 18.60s r=0.68632527 even=1.56521739 rss_kib=1006400 cached=True sha256=30c2183cbe0facbd8cc9e5825d4487dbedcd2f102992b94946281ceebf819aed
+2026-12-19 18:18:42,545 INFO LP breakout-ring-1 Optimal 56.72s r=0.68703003 even=2.27862172 rss_kib=1790036 cached=True sha256=2eb648b2deff42687de05cdb6e5efc205bc9cd4ec39bce0ed4817421cdef71a3
+2026-12-19 18:18:43,428 INFO LP fat_tree-ring-1 Optimal 52.45s r=1.00000167 even=1.00000000 rss_kib=1623592 cached=True sha256=bf006b5693a647060831af8791612952aad0c9a3405a0479e56a4b75b593ebe7
+2026-12-19 18:18:44,415 INFO LP breakout-reassigned-1 Optimal 52.53s r=0.96762655 even=4.29453400 rss_kib=1059340 cached=True sha256=e19317da977bec0953b45991c5a1ea6390f3583806321dff2ff14b5445777b08
+2026-12-19 18:18:44,565 INFO LP fat_tree-reassigned-1 Optimal 8.18s r=1.00000001 even=1.00000000 rss_kib=789868 cached=True sha256=e66efd5004e4e8eca76d6281d0f6331eb97cf11df00327a4cb8c2b9ebe544bfb
+2026-12-19 18:18:45,793 INFO LP rng-all_to_all-2 Optimal 138.21s r=0.64185204 even=1.57336957 rss_kib=3604036 cached=True sha256=ccde8b581097530c2e17c8c835b22a9b4be87a0dc2016ba9162d85d948e49a18
+2026-12-19 18:18:46,379 INFO LP breakout-all_to_all-2 Optimal 295.85s r=0.54929676 even=2.20861611 rss_kib=7595252 cached=True sha256=2725daf55628111026a6044c4fc382abb1ccf7472a55cd7e65039b02f9b5db4e
+2026-12-19 18:18:46,903 INFO LP fat_tree-all_to_all-2 Optimal 149.34s r=1.00000215 even=1.00000000 rss_kib=2014504 cached=True sha256=3440a63bdf57fe13cb270964eaf3dd2c290b0870ae012953c7a8f90f435e9282
+2026-12-19 18:18:48,044 INFO LP rng-ring-2 Optimal 29.08s r=0.68379684 even=1.64130435 rss_kib=1003476 cached=True sha256=79da5e6971c6103a431a5a4cf63fa3fe09ec9b5af46327ea1a8ede69b9283637
+2026-12-19 18:18:48,225 INFO LP breakout-ring-2 Optimal 69.10s r=0.68598390 even=2.27993541 rss_kib=1770556 cached=True sha256=3ac897cea3f915dfb8c4c18d77a1804ca5dde0edfb7154c3db5c242acd6d0a58
+2026-12-19 18:18:49,097 INFO LP fat_tree-ring-2 Optimal 60.09s r=0.99999945 even=1.00000000 rss_kib=1638760 cached=True sha256=04935c9dd82ef0abf53837ed1b53fca2b27db20d14f16ee37c3489428a496e50
+2026-12-19 18:18:50,082 INFO LP breakout-reassigned-2 Optimal 66.58s r=0.96702763 even=3.99961180 rss_kib=1065888 cached=True sha256=9c3ed10c3079aa600581fdaee4f155c4c84b9c64136c89db8320278e013e5112
+2026-12-19 18:18:50,249 INFO LP fat_tree-reassigned-2 Optimal 8.84s r=0.99999995 even=1.00000000 rss_kib=775952 cached=True sha256=6e11a8e74f7d1310c5694d9eb202d8f9b0ca4ff642a0ec90e0e203000b3eb915
+2026-12-19 18:18:51,474 INFO LP rng-all_to_all-3 Optimal 174.44s r=0.64191789 even=1.55357143 rss_kib=3634064 cached=True sha256=7a2baa8a6de72abc740fc265dc8310e0e5cb80e940659b997ca8acffe45cdd2c
+2026-12-19 18:18:52,068 INFO LP breakout-all_to_all-3 Optimal 478.36s r=0.54788173 even=2.45125888 rss_kib=7724888 cached=True sha256=f787f59d2be2899899a58fcf8e850e35899fda1999e95a1d7bb57032b0bf631f
+2026-12-19 18:18:52,635 INFO LP fat_tree-all_to_all-3 Optimal 166.89s r=1.00000508 even=1.00000000 rss_kib=2003432 cached=True sha256=3dd8c99ee31a1b71561acea753111b1ea31fd7fa7a947d8e0a4b61f0205aec85
+2026-12-19 18:18:53,793 INFO LP rng-ring-3 Optimal 21.34s r=0.68344713 even=1.58152174 rss_kib=1005792 cached=True sha256=dc6d8f64b8c2633ffdbee46b14cc931edfc17882fbf01d8910b180dee96f4ba6
+2026-12-19 18:18:53,970 INFO LP breakout-ring-3 Optimal 56.77s r=0.68609122 even=2.42917224 rss_kib=1782272 cached=True sha256=38e619bdc34c9be01d8a0d748bd7743c1f09fd9bbc6ec4e3f5cfacb62c54dd94
+2026-12-19 18:18:54,842 INFO LP fat_tree-ring-3 Optimal 50.20s r=0.99999974 even=1.00000000 rss_kib=1623488 cached=True sha256=b526a41972820082832ddc7d2b66886aac3fd252291a03b6626013d3440f11fe
+2026-12-19 18:18:55,828 INFO LP breakout-reassigned-3 Optimal 82.52s r=0.96829929 even=4.37348539 rss_kib=1074528 cached=True sha256=c2633e82e2ea8dfe7ef69e7b22fa448793f0276c20172f0030cc9adeeb40bbad
+2026-12-19 18:18:56,020 INFO LP fat_tree-reassigned-3 Optimal 10.70s r=0.99999996 even=1.00000000 rss_kib=801372 cached=True sha256=23ab5b91ce4072fba786f2ed2c83fe6fc7b953588ce364c997fd92cd5351ff80
+2026-12-19 18:18:56,262 INFO start breakout-all_to_all-1-oblivious
+2026-12-19 18:18:56,263 INFO start rng-all_to_all-1-oblivious
+2026-12-19 19:11:44,754 INFO packet rng-all_to_all-1-oblivious T=0.0008314108799999999 events=1622658262 rows=52449994 rss_kib=10100312/367356 cached=False sha256=c53c77b3d060245fc7b2e9b7fcf5212533a4ba1b3ca5a0cabb5e9cd1a36b6cf8
+2026-12-19 19:11:44,754 INFO start rng-all_to_all-1-oracle
+2026-12-19 19:15:17,166 INFO packet breakout-all_to_all-1-oblivious T=0.00097032 events=1560237638 rows=89200458 rss_kib=12047484/376548 cached=False sha256=2d859fd5bba88cfbae11c0084bde1a41e6b5e34672d98ec2b0124b8c12a4473f
+2026-12-19 19:15:17,166 INFO start breakout-all_to_all-1-oracle
+2026-12-19 19:39:42,561 INFO packet rng-all_to_all-1-oracle T=0.00058882144 events=983519098 rows=5958492 rss_kib=3541852/329368 cached=False sha256=4e8dfd1d4b01ea4fb397c199e59aa0a9a919d79eb7aa3fe1ec3ec8a84dbc5d15
+2026-12-19 19:39:42,561 INFO start rng-all_to_all-1-reps
+2026-12-19 19:45:58,061 INFO packet breakout-all_to_all-1-oracle T=0.00059156992 events=917780923 rows=17150266 rss_kib=4858924/378496 cached=False sha256=45902839b5bb052635d7277bd789b56952c8104cafb118b8ffb0c22866c1a08f
+2026-12-19 19:45:58,062 INFO start breakout-all_to_all-2-oblivious
+2026-12-19 20:29:02,172 INFO packet rng-all_to_all-1-reps T=0.00082519648 events=1602768430 rows=38053256 rss_kib=8845040/335504 cached=False sha256=ae192aac8ad367119ff57d870ccc85717eef8b2451c3afb60e0362e5a0e81027
+2026-12-19 20:29:02,172 INFO start rng-all_to_all-2-oblivious
+2026-12-19 20:39:41,377 INFO packet breakout-all_to_all-2-oblivious T=0.0008924256 events=1567370236 rows=89637932 rss_kib=12072536/369688 cached=False sha256=a4b3631d56d076fae8c6fc99ff1cee272a476aa5148081085058a969d91f3a92
+2026-12-19 20:39:41,377 INFO start breakout-all_to_all-2-oracle
+2026-12-19 21:06:13,031 INFO packet breakout-all_to_all-2-oracle T=0.00059231232 events=918769963 rows=17420300 rss_kib=4866780/375676 cached=False sha256=32291f6a5255aadb63dfcb87b53eb2817d7c92ad09587589f0d74d7a5f82c8b3
+2026-12-19 21:06:13,031 INFO start breakout-all_to_all-3-oblivious
+2026-12-19 21:17:38,677 INFO packet rng-all_to_all-2-oblivious T=0.00083947808 events=1624669681 rows=52492274 rss_kib=10100972/351944 cached=False sha256=b1a7dcc2176d549393e7eed2cba16134884652ae5c54139dfa6c961300d8384f
+2026-12-19 21:17:38,677 INFO start rng-all_to_all-2-oracle
+2026-12-19 21:42:06,417 INFO packet rng-all_to_all-2-oracle T=0.00058878336 events=984394738 rows=5986714 rss_kib=3632332/343808 cached=False sha256=2baae78c1d4959e8599c7cccf52f35725452e2f8e941efa5a61e30d5a619fe20
+2026-12-19 21:42:06,417 INFO start rng-all_to_all-2-reps
+2026-12-19 21:58:28,410 INFO packet breakout-all_to_all-3-oblivious T=0.00088548928 events=1564148959 rows=89445104 rss_kib=12064680/379084 cached=False sha256=49daf4da7a09eda3b0b34f3fc39bdbb090d27d3be5b20ef8ab58f480d595069a
+2026-12-19 21:58:28,411 INFO start breakout-all_to_all-3-oracle
+2026-12-19 22:26:19,756 INFO packet breakout-all_to_all-3-oracle T=0.00059190016 events=917851450 rows=17041794 rss_kib=4846468/370048 cached=False sha256=4ae1844384d94b83be64fb092757a5ebb1ee726d6cbc717faaea19b2f28401e4
+2026-12-19 22:26:19,756 INFO start rng-all_to_all-3-oblivious
+2026-12-19 22:26:19,757 INFO start breakout-ring-1-oblivious
+2026-12-19 22:30:07,588 INFO packet rng-all_to_all-2-reps T=0.0007836863999999999 events=1604588872 rows=38073984 rss_kib=8847440/334800 cached=False sha256=7ddc345b2b12e9a3b27da726d22fd597c005d439d0a2f72f4cb6c6b23103d899
+2026-12-19 22:30:07,588 INFO start rng-all_to_all-3-oracle
+2026-12-19 22:56:15,783 INFO packet rng-all_to_all-3-oracle T=0.00058874976 events=984429595 rows=5999340 rss_kib=3631096/329936 cached=False sha256=398e6fb57e9ac8569cfaae6ba826468726f448df4edd8185b01e284490926d5b
+2026-12-19 22:56:15,783 INFO start rng-all_to_all-3-reps
+2026-12-19 23:06:19,843 INFO packet breakout-ring-1-oblivious T=0.0009817488 events=1170380166 rows=11064648 rss_kib=5089736/341012 cached=False sha256=c312e7ba2e9fe36352ad32d4921383775d946b7e471da0f708771aa7b566e03d
+2026-12-19 23:06:19,843 INFO start breakout-ring-1-oracle
+2026-12-19 23:17:27,607 INFO packet rng-all_to_all-3-oblivious T=0.00083679904 events=1623225914 rows=52475718 rss_kib=10101256/351508 cached=False sha256=37410171a752a772450a94e150739424ad390a77888208e8325b1dc4c8efcabe
+2026-12-19 23:17:27,607 INFO start fat_tree-all_to_all-1-oblivious
+2026-12-19 23:34:48,816 INFO packet breakout-ring-1-oracle T=0.0005653806 events=924434688 rows=4267610 rss_kib=4130692/324084 cached=False sha256=25f5626210f66a4795ee214cfa746b0c7096a050af149fc2aa1934782a71cfae
+2026-12-19 23:34:48,816 INFO start breakout-ring-1-reps
+2026-12-19 23:44:40,774 INFO packet rng-all_to_all-3-reps T=0.0008839059199999999 events=1604200984 rows=38075298 rss_kib=8844552/369328 cached=False sha256=17cbfd4d119d32e0e1f59df8ef58d637d4fd752d548d087000a0aa9d3a09015e
+2026-12-19 23:44:40,775 INFO start fat_tree-all_to_all-1-reps
+2026-12-20 00:07:42,692 INFO packet fat_tree-all_to_all-1-oblivious T=0.0006221888 events=1558301872 rows=119214142 rss_kib=13479084/375808 cached=False sha256=e4e12ed0e21b005094f476164427fa9d18830d99f73659a041a6e17744c8ac28
+2026-12-20 00:07:42,692 INFO start fat_tree-all_to_all-2-oblivious
+2026-12-20 00:11:15,269 INFO packet breakout-ring-1-reps T=0.00093046846 events=1149780828 rows=4115396 rss_kib=4700568/322140 cached=False sha256=fcaac5eb47b61674bd3c7b9e69dba29c72cfb61e77990bad0f262f96e1406294
+2026-12-20 00:11:15,269 INFO start breakout-ring-2-oblivious
+2026-12-20 00:31:20,325 INFO packet fat_tree-all_to_all-1-reps T=0.00061839232 events=1555669636 rows=62260298 rss_kib=9803688/389284 cached=False sha256=6f132c1d742d368d5642d02fad1182ba3f69939e21a44ac2ed58875c188e344c
+2026-12-20 00:31:20,325 INFO start fat_tree-all_to_all-2-reps
+2026-12-20 00:48:55,184 INFO packet breakout-ring-2-oblivious T=0.00099088704 events=1171165536 rows=11146762 rss_kib=5089256/342544 cached=False sha256=a6e2bf9907c0044b6501e6614ad32c57ef55603858c3025bb1909d85fd50bc01
+2026-12-20 00:48:55,184 INFO start breakout-ring-2-oracle
+2026-12-20 00:57:05,381 INFO packet fat_tree-all_to_all-2-oblivious T=0.00062278528 events=1562801608 rows=119887758 rss_kib=13533472/358412 cached=False sha256=3ecd449d6eb161f8c7a45d83e5f0aec414c18bb6f1dc40c14ca35a937c018d0a
+2026-12-20 00:57:05,381 INFO start fat_tree-all_to_all-3-oblivious
+2026-12-20 01:16:39,493 INFO packet breakout-ring-2-oracle T=0.0005590195 events=923941011 rows=4215785 rss_kib=4123400/326456 cached=False sha256=03a578d23a6b6fccc797b7f5ac87b9228fd22f95957724ea90bb56d22344321b
+2026-12-20 01:16:39,493 INFO start breakout-ring-2-reps
+2026-12-20 01:17:40,903 INFO packet fat_tree-all_to_all-2-reps T=0.00061929728 events=1560393472 rows=62594492 rss_kib=9842764/390344 cached=False sha256=e80dd7f3efc6bf0ee9744c14323f45290bfc8061bad27f659abe04c6eb2aea67
+2026-12-20 01:17:40,903 INFO start fat_tree-all_to_all-3-reps
+2026-12-20 01:46:41,262 INFO packet fat_tree-all_to_all-3-oblivious T=0.000623008 events=1561314718 rows=119228707 rss_kib=13516712/360372 cached=False sha256=b3fbf3ee5a1e1a0880fbed190bd4b469bad33b89f2984c9dcd6d949e8366a4fb
+2026-12-20 01:46:41,263 INFO start breakout-all_to_all-1-reps
+2026-12-20 01:52:53,355 INFO packet breakout-ring-2-reps T=0.0009213161599999999 events=1150015575 rows=4125101 rss_kib=4696184/321892 cached=False sha256=d6045a428b31e4d8bb004eb0272a8fda712ed1ed12286cedf5ac2dea20112647
+2026-12-20 01:52:53,355 INFO start breakout-ring-3-oblivious
+2026-12-20 02:04:29,712 INFO packet fat_tree-all_to_all-3-reps T=0.0006179648 events=1558303780 rows=62319773 rss_kib=9828496/374588 cached=False sha256=3601ad8b7b8e3d0c0e8a75e47bff253388942b308709c4640ff375f8374fd641
+2026-12-20 02:04:29,712 INFO start breakout-all_to_all-2-reps
+2026-12-20 02:30:58,073 INFO packet breakout-ring-3-oblivious T=0.0009811084799999999 events=1170414402 rows=11106292 rss_kib=5088924/334400 cached=False sha256=4ab0959d80d363b43b57760a9ac1d1afd75d7384870c9da7694ab701de54d4e4
+2026-12-20 02:30:58,073 INFO start breakout-ring-3-oracle
+2026-12-20 02:34:51,032 INFO packet breakout-all_to_all-1-reps T=0.00080855104 events=1503236581 rows=50913873 rss_kib=10592400/390336 cached=False sha256=81bdd7800c2d5d65dd018561b83986870a4e8f0f313b9e4f7841205560a4ef7b
+2026-12-20 02:34:51,032 INFO start breakout-all_to_all-3-reps
+2026-12-20 02:52:45,928 INFO packet breakout-all_to_all-2-reps T=0.0008227891199999999 events=1509119902 rows=51086038 rss_kib=10571340/390780 cached=False sha256=07f0ddd5663d9aafbba912e3b20965548020ecd349ede6b82ec05599e0b04c95
+2026-12-20 02:52:45,928 INFO start breakout-ring-3-reps
+2026-12-20 02:52:45,928 INFO start breakout-reassigned-1-oblivious
+2026-12-20 02:59:19,205 INFO packet breakout-ring-3-oracle T=0.0005603619 events=924032592 rows=4234954 rss_kib=4126676/326000 cached=False sha256=105b1ae47629adfb01bc502e47ab6bc39fd936517fc3129687ca5f95b2a3c3c3
+2026-12-20 02:59:19,206 INFO start breakout-reassigned-1-oracle
+2026-12-20 03:18:54,228 INFO packet breakout-reassigned-1-oblivious T=0.00078012992 events=818581851 rows=11058047 rss_kib=3721468/341468 cached=False sha256=f586832eb7268c17ca502184e5c05d1217115540f474799e7e83888f7cee6afc
+2026-12-20 03:18:54,229 INFO start breakout-reassigned-1-reps
+2026-12-20 03:21:18,082 INFO packet breakout-reassigned-1-oracle T=0.00041901344 events=683369346 rows=6434361 rss_kib=3614428/334984 cached=False sha256=a7589bf714e141cf2f7aa2a3dd6a8e547be30212799ba5b46c4ce23db4a53b38
+2026-12-20 03:21:18,082 INFO start breakout-reassigned-1-single
+2026-12-20 03:23:44,375 INFO packet breakout-all_to_all-3-reps T=0.0007967871999999999 events=1506044656 rows=51026390 rss_kib=10582668/388952 cached=False sha256=7305025c369b84e019a810d4223817b9af6e9ba8736b41e2ed19da530654e938
+2026-12-20 03:23:44,375 INFO start breakout-reassigned-2-oblivious
+2026-12-20 03:23:44,376 INFO start breakout-reassigned-2-oracle
+2026-12-20 03:23:44,376 INFO start rng-ring-1-oblivious
+2026-12-20 03:30:31,650 INFO packet breakout-ring-3-reps T=0.0009673008399999999 events=1149560391 rows=4120282 rss_kib=4696096/322064 cached=False sha256=24a9e97ab2e0f527d80f5a316e2a2890b665c5d6e2aeb87957dc5b637a85914d
+2026-12-20 03:30:31,650 INFO start breakout-reassigned-2-reps
+2026-12-20 03:45:28,004 INFO packet breakout-reassigned-1-single T=0.00653670528 events=1074457619 rows=44166 rss_kib=1005596/199472 cached=False sha256=ca98ecedf682f5cffd1b79043cee052c1c8340ffae93c7f7d8082dffe60ae936
+2026-12-20 03:45:28,004 INFO start breakout-reassigned-2-single
+2026-12-20 03:45:55,749 INFO packet breakout-reassigned-1-reps T=0.00069381888 events=792260430 rows=4181707 rss_kib=3348104/323576 cached=False sha256=35df9c3eb9d5dd1693188d168a19067119eb287abe262af2ff60b81a1205f6e9
+2026-12-20 03:45:55,749 INFO start breakout-reassigned-3-oblivious
+2026-12-20 03:48:31,027 INFO packet breakout-reassigned-2-oracle T=0.00042139712 events=684361611 rows=6445900 rss_kib=3618792/335184 cached=False sha256=65b55c12012de982ef80a217c5696245e35665e26328bed9c6be6c29ab4bd789
+2026-12-20 03:48:31,027 INFO start breakout-reassigned-3-oracle
+2026-12-20 03:53:11,978 INFO packet breakout-reassigned-2-oblivious T=0.0007699024 events=820318707 rows=11128622 rss_kib=3723364/341220 cached=False sha256=0af539cf74831cf754d23922bf65ad671e22d398c9221fbb9521f41fdfc16ca2
+2026-12-20 03:53:11,978 INFO start breakout-reassigned-3-reps
+2026-12-20 03:58:28,334 INFO packet breakout-reassigned-2-reps T=0.00070231968 events=793588959 rows=4193797 rss_kib=3348876/323592 cached=False sha256=b99dfd1eca710536ada7d38ab69028b79cb62cc928cfda2f0d42212cc7d64b60
+2026-12-20 03:58:28,334 INFO start breakout-reassigned-3-single
+2026-12-20 04:05:02,983 INFO packet rng-ring-1-oblivious T=0.00106078816 events=1222566009 rows=4422904 rss_kib=4434460/301812 cached=False sha256=5f3f9fca85ae22e47b50a12707fa635909961f6927256920d0853dec3655264b
+2026-12-20 04:05:02,983 INFO start rng-ring-1-oracle
+2026-12-20 04:10:20,857 INFO packet breakout-reassigned-2-single T=0.00653880064 events=1075905329 rows=44228 rss_kib=1004608/198952 cached=False sha256=48f561752a5e0fa88cc3ad6aadd0880dc9e5f7b97d8a9814831bc38259d93bd9
+2026-12-20 04:10:20,858 INFO start rng-ring-1-reps
+2026-12-20 04:13:32,860 INFO packet breakout-reassigned-3-oracle T=0.00041628096 events=684915432 rows=6398419 rss_kib=3617908/336096 cached=False sha256=ee67cf5a806cbe434806783b3e478deaea496b4849bccf287a2583fadf8e24c9
+2026-12-20 04:13:32,860 INFO start rng-ring-2-oblivious
+2026-12-20 04:15:23,222 INFO packet breakout-reassigned-3-oblivious T=0.00077932 events=820427316 rows=11129236 rss_kib=3722192/335640 cached=False sha256=04b06219403d3f37b027983468632eb0d6dd4d78969b56bf7040fc81b7cb4796
+2026-12-20 04:15:23,222 INFO start rng-ring-2-oracle
+2026-12-20 04:21:00,754 INFO packet breakout-reassigned-3-reps T=0.00069564128 events=793381038 rows=4194779 rss_kib=3349940/322668 cached=False sha256=adb45cbb2242470c506d0ede6a98d8f4a9f23759e458ecf09f21facd86aa56bd
+2026-12-20 04:21:00,754 INFO start rng-ring-2-reps
+2026-12-20 04:22:49,412 INFO packet breakout-reassigned-3-single T=0.00658044672 events=1075600275 rows=44216 rss_kib=1004816/198968 cached=False sha256=07b4707d4ab0afbe391a8b30ec416c0d4b1b62ab4e29f3962c09b554bf5d6b09
+2026-12-20 04:22:49,412 INFO start rng-ring-3-oblivious
+2026-12-20 04:32:38,619 INFO packet rng-ring-1-oracle T=0.00053528222 events=941283396 rows=491811 rss_kib=1889052/238772 cached=False sha256=9e8efff8ef597403aac141b8af3326df234b441109faf9b3e16f4256f0ac0db9
+2026-12-20 04:32:38,619 INFO start rng-ring-3-oracle
+2026-12-20 04:42:22,205 INFO packet rng-ring-2-oracle T=0.00053245918 events=940136637 rows=489104 rss_kib=1892816/237152 cached=False sha256=a299def335b5d5c2f0079b2319c2532dcef00826f8d81e53bb49cfab435c969e
+2026-12-20 04:42:22,205 INFO start rng-ring-3-reps
+2026-12-20 04:48:52,175 INFO packet rng-ring-1-reps T=0.0009070867 events=1220596467 rows=2961488 rss_kib=4448492/299092 cached=False sha256=38f819070e5a140f18c3f208df0e0366c82c554b89c465b0977333153b2eefe8
+2026-12-20 04:48:52,175 INFO start fat_tree-ring-1-oblivious
+2026-12-20 04:52:55,897 INFO packet rng-ring-2-oblivious T=0.0010034851199999999 events=1221505716 rows=4419570 rss_kib=4430868/301772 cached=False sha256=b08d8ddb5b1b99bcb1594dfaebe3bc177251a02e609e070a39e4f21b000ff1b6
+2026-12-20 04:52:55,897 INFO start fat_tree-ring-1-reps
+2026-12-20 04:58:52,729 INFO packet rng-ring-3-oracle T=0.00053830136 events=940134753 rows=487593 rss_kib=1898340/238032 cached=False sha256=04008fdcaf9d58b5fca8bbbeea7a8b59dc5dc26bed7ed92e6c28c352ccc18033
+2026-12-20 04:58:52,729 INFO start fat_tree-ring-2-oblivious
+2026-12-20 04:59:13,342 INFO packet rng-ring-2-reps T=0.00093650718 events=1219289997 rows=2960826 rss_kib=4446504/299740 cached=False sha256=8af5c73314eabb763dd4da6b5a5e41cbd0d4f4c3aa161b532aa651cd4fb6f6a8
+2026-12-20 04:59:13,342 INFO start fat_tree-ring-2-reps
+2026-12-20 05:01:55,070 INFO packet rng-ring-3-oblivious T=0.00099280416 events=1221517494 rows=4419339 rss_kib=4435712/301444 cached=False sha256=f127781c157c8cb0058180c392312154e14255375a0851d80bc25e7bbf469661
+2026-12-20 05:01:55,070 INFO start fat_tree-ring-3-oblivious
+2026-12-20 05:20:03,073 INFO packet rng-ring-3-reps T=0.0009778083 events=1219553052 rows=2960026 rss_kib=4446184/298560 cached=False sha256=18f8ccff164174d59229d003363a4dcf08460496e17ce0f6c7c117fb4499326a
+2026-12-20 05:20:03,073 INFO start fat_tree-ring-3-reps
+2026-12-20 05:35:25,481 INFO packet fat_tree-ring-1-oblivious T=0.00056849758 events=1408849950 rows=33341045 rss_kib=6646612/338184 cached=False sha256=8308c0183cbc4338d9a3bd2c89c00fe61890672dc53ded61cf1be86e7f093e19
+2026-12-20 05:35:25,481 INFO start fat_tree-reassigned-1-oblivious
+2026-12-20 05:39:11,500 INFO packet fat_tree-ring-1-reps T=0.00058309982 events=1454111832 rows=5255604 rss_kib=4906648/329904 cached=False sha256=1a3fc3143c8f5ca6c939722de68931aae5c7d6799add61d9a981bbd5d05f9f53
+2026-12-20 05:39:11,501 INFO start fat_tree-reassigned-2-oblivious
+2026-12-20 05:45:04,951 INFO packet fat_tree-ring-2-oblivious T=0.0005655177399999999 events=1403169540 rows=33189845 rss_kib=6636532/337404 cached=False sha256=462bdd16ac903866f93110c9e033e8ae07d178d219526bcf0990faec6ab5a0ef
+2026-12-20 05:45:04,951 INFO start fat_tree-reassigned-3-oblivious
+2026-12-20 05:45:14,891 INFO packet fat_tree-ring-2-reps T=0.00058140958 events=1450208382 rows=5235464 rss_kib=4897512/330984 cached=False sha256=274cb1f3865227426482e027555035d2b2ab93ee08d822a239184564dbc00c01
+2026-12-20 05:48:16,551 INFO packet fat_tree-ring-3-oblivious T=0.0005654438 events=1404165078 rows=33220451 rss_kib=6637008/338456 cached=False sha256=fbbf5fc444514a66eae4e9970de75affb6d70729f4afb794d63e931e03c45f41
+2026-12-20 06:01:38,326 INFO packet fat_tree-reassigned-1-oblivious T=0.00036325504 events=845569644 rows=23593506 rss_kib=4617548/355596 cached=False sha256=752a4e0187af308d16f188497df3220de57c7c2ae5f676c515de2bd9ef47a55e
+2026-12-20 06:04:44,189 INFO packet fat_tree-ring-3-reps T=0.0005834927799999999 events=1451268480 rows=5239795 rss_kib=4898828/328960 cached=False sha256=9ed0899a68299efb65365eea53af3702319c57eb592b22b73981fc8ae03ee5dd
+2026-12-20 06:05:02,896 INFO packet fat_tree-reassigned-2-oblivious T=0.00035800704 events=832886808 rows=22550242 rss_kib=4538944/349192 cached=False sha256=08cf802aabd22ad88b050b5e824455bd4a0455b41b6dbe17da78bae568fece4f
+2026-12-20 06:10:08,582 INFO packet fat_tree-reassigned-3-oblivious T=0.00035734656 events=856282140 rows=24711625 rss_kib=5049728/358020 cached=False sha256=909566599a641ca922df546b950c674f385e9ebacfbc5355d516cb1a34c244b8
+2026-12-20 06:10:08,810 INFO done in 42689.9 s
