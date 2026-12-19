@@ -1,0 +1,5 @@
+2026-12-19 12:53:04,194 INFO experiment p3u20-reassigned-tight kind reassigned_load seeds [7, 18]
+2026-12-19 12:53:04,194 INFO git commit bc57a51b4af127e8564e6204c1b89b3bc55ce5f4
+2026-12-19 12:53:09,988 INFO 81920 seed=7 84f8a68c1f89 Optimal pass feasible=0.9996420602290028 split=0.999642077407485 5.172s
+2026-12-19 12:53:11,893 INFO 81920 seed=18 00c5d7c0a08a Optimal pass feasible=1.0000976763727187 split=1.000097699156439 7.076s
+2026-12-19 12:53:12,016 INFO done in 7.6 s
