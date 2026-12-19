@@ -164,8 +164,10 @@ def shared_record(gate):
 def stress_input(gate, shared_record):
     config = shared_record["config"]
     first = next(b for b in shared_record["result"]["blocks"] if "stress" in b)
-    meta, graph, *_ = next(b for b in gate.sl.batches(config) if b[-1])
-    assert meta["seed"] == first["seed"]
+    d = next(data for label, data in gate.sl.sources(config) if label == "D")
+    settings = d["config"]
+    case = next(c for c in settings["cases"] if c["gpus"] == first["gpus"])
+    graph = gate.pc.plant(gate.pc.candidate(case, first["n"]), first["seed"], settings["plant"])
     return graph, first["stress"], config
 
 
