@@ -4,6 +4,7 @@ This is a deliberately separate, slower cross-check. Run from the repository roo
 with OPENBLAS_NUM_THREADS=1 uv run python scripts/p3u20_compare.py.
 """
 
+import argparse
 import csv
 import hashlib
 import json
@@ -12,9 +13,12 @@ from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
+import yaml
 
 from rnglab.experiments import adversarial_audit as aa
+from rnglab.experiments import physical_breakout as breakout
 from rnglab.experiments import physical_crossover as pc
+from rnglab.experiments import physical_screen as ps
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -87,6 +91,47 @@ def compare(screen, sizing):
     return counts
 
 
+def compare_units(screen, cfg):
+    """Repeat B at the two U8 sizes with the same physical port rates as H.
+
+    R1 and U are in 400G units for B and 100G for H. Compare their signs
+    within each row. Never compare the absolute differences across units.
+    """
+    stored = screen["result"]
+    table = csv.DictReader(stored["points"], fieldnames=stored["columns"], delimiter="\t")
+    rows = {(int(r["gpus"]), int(r["n"]), int(r["seed"])): r for r in table}
+    plan = screen["config"]
+    if plan["wiring"] != cfg["plant"] or plan["seeds"] != cfg["historical_seeds"]:
+        raise ValueError("wiring or seed mismatch")
+    for case in cfg["cases"]:
+        ports, cand = breakout.candidates(case, cfg["units"])
+        c = 4 * ps.loads(case["gpus"] // 8, case["n"])
+        if not np.array_equal(cand.capacity(), c) or cand.d != 4 * (case["ports"] - max(c) // 4):
+            raise ValueError("lane budget")
+        for seed in plan["seeds"]:
+            base = rows[case["gpus"], ports.n, seed]
+            if check_point(case, ports.n, seed, cfg, base) != base["status"]:
+                raise ValueError("B exclusion changed")
+            g = pc.plant(cand, seed, cfg["plant"])
+            mat = ps.capacity_matrix(g)
+            b = ps.counting(mat, c, seed, plan["counting_stream"], plan["overload"])
+            tr = pc.matrix(g, *pc.structure(g), seed, "counting", 0)
+            if digest(aa.sigma_of(tr)) != b["sigma_sha"]:
+                raise ValueError("H counting permutation differs from B")
+            yield dict(gpus=case["gpus"], seed=seed, n=ports.n, ports=int(base["d"]),
+                       original=int(base["R1"])-int(base["U"]), lanes=cand.d,
+                       scaled=b["R1"]-b["U"], lane_bound=b["r_star"], traffic=aa.traffic_sha(tr, c))
+
+
 if __name__ == "__main__":
-    counts = compare(latest("screen"), latest("physical-crossover"))
-    print(f"{counts.total()} points agree:", dict(counts))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--ports", action="store_true",
+                        help="compare the B and H port units at the two U8 sizes only")
+    if parser.parse_args().ports:
+        settings = yaml.safe_load((ROOT / "experiments/p3u20-breakout.yaml").read_text())
+        print("GPUs seed n B_ports B_excess_400G H_lanes H_excess_100G H_bound H_demand")
+        for row in compare_units(latest("screen"), settings):
+            print(*row.values())
+    else:
+        counts = compare(latest("screen"), latest("physical-crossover"))
+        print(f"{counts.total()} points agree:", dict(counts))
