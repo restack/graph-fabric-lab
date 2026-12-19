@@ -95,6 +95,7 @@ RNG의 라우팅이다. 출발 ToR은 목적지와 무관하게 이웃 아무 �
 | 216·224, 45 | rail 배치 RNG, GPU 4,096개 | 1–45 | 4 | P3-U7에서 어느 p도 순열 LP를 통과하지 못함 [측정, `phase3/notes/u7.md` 6절] |
 | 224, 45 | 같은 그래프 | 4, 8, 16, 45 | 8 | 포인팅 후보를 늘린 탐침도 최악 r ≥ 1.0448 [측정, `phase3/notes/u7.md` 6절] |
 | 147, 46 / 291, 92 | 20,480·81,920 GPU 설계의 한 레일 | 3 | 4 | [P3-U8 배선·순열 검증](../experiments/p3u8-crossover-audit.md) 후 [P3-U11 패킷 비교](../../phase3/notes/u11.md) [측정] |
+| 147, 184 / 291, 368 | [ShuffleBox 물리 배선](../topologies/rng-shufflebox.md), d는 ToR당 명목 100G 레인 수 | 3 | 4 | [P3-U20 H 순열 LP](../../phase3/notes/u20h.md)와 같은 배선의 [P3-U21 패킷 비교](../../phase3/notes/u21.md). 병렬 레인을 보존하고 비활성 레인을 제외 [측정] |
 | 4,176, 96 | 131,072 GPU 전체 레일 RNG | 96 | 4 | [P3-U8 무작위 순열](../experiments/p3u8-resume-131072.md)과 같은 라우팅 표로 [P3-U12 적대적 순열](../experiments/p3u12-adversarial-131072.md) 검사 [측정] |
 
 232 ToR에서 p = 4와 46은 모두 무작위 순열을 통과한다. 공통 이웃이 적은 쌍을 골라 만든 순열에서는 두 p 모두 최악 r가 1.0741이다 [측정, `phase3/notes/u7.md` 3절].
