@@ -37,7 +37,7 @@
 | `p3u2-collectives` | Phase 3 P3-U2 | RQ3·RQ4 정적 분석과 H1 | random regular, rail-optimized fat-tree | - | 3시간 36분 | [p3u2-collectives.md](p3u2-collectives.md) |
 | `p3u20-baseline` | Phase 3 P3-U20 | RQ3 후속으로, U8 확장 설계의 1:1 판정이 실제 ShuffleBox 배선에서도 유지되는지 사전 검산을 재현한다 | random regular, ShuffleBox | ToR 147–291 | 8분 29초 | [p3u20-baseline.md](p3u20-baseline.md) |
 | `p3u20-expanded-sample` | Phase 3 P3-U20 | P3-U20에서 299대 설계가 새 배선 검증에 실패한 뒤 표본을 늘려 크기를 다시 선택한다 | ShuffleBox, rail-optimized fat-tree | - | 12분 26초 | [p3u20-expanded-sample.md](p3u20-expanded-sample.md) |
-| `p3u20-fixed-confirmation` | Phase 3 P3-U20 | 기존 300대에서 링크 공유를 이용한 반례가 나왔다 | ShuffleBox, rail-optimized fat-tree | ToR 160–301 | - | [p3u20-fixed-confirmation.md](p3u20-fixed-confirmation.md) |
+| `p3u20-fixed-confirmation` | Phase 3 P3-U20 | 기존 300대에서 링크 공유를 이용한 반례가 나왔다 | ShuffleBox, rail-optimized fat-tree | ToR 160–301 | 3시간 31분 | [p3u20-fixed-confirmation.md](p3u20-fixed-confirmation.md) |
 | `p3u20-physical-crossover` | Phase 3 P3-U20 | GPU 20,480개와 81,920개에서 ShuffleBox 배선을 반영한 rail별 RNG의 스위치·링크 수를 계산한다 | ShuffleBox, rail-optimized fat-tree | - | 7분 5초 | [p3u20-physical-crossover.md](p3u20-physical-crossover.md) |
 | `p3u20-reassigned-load` | Phase 3 P3-U20 | 공유 링크 하한을 높인 순열을 D의 고정 설계에 적용해 같은 경로 집합에서의 부하를 측정한다 | ShuffleBox | ToR 160–300 | 43초 | [p3u20-reassigned-load.md](p3u20-reassigned-load.md) |
 | `p3u20-reassigned-tight` | Phase 3 P3-U20 | F에서 상한이 1 이하이거나 하한이 1.0001 초과라는 증거가 없는 두 순열을 정밀하게 다시 계산한다 | ShuffleBox | ToR 300 | 7.6초 | [p3u20-reassigned-tight.md](p3u20-reassigned-tight.md) |

@@ -60,6 +60,15 @@ uv run rnglab run experiments/p3u20-fixed-confirmation.yaml
 
 ## 최근 실행
 
-`results/`에 git이 무시하지 않는 실행 기록이 없다.
+| 항목 | 값 |
+| --- | --- |
+| 실행 | `20261219T040059Z-42e4f12` |
+| commit | `42e4f12` |
+| 시작 (UTC) | 2026-12-19T04:00:59+00:00 |
+| 걸린 시간 | 3시간 31분 (12713.357 s) |
+| seed | `[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]` |
+| 환경 | python 3.13.9, numpy 2.5.5, scipy 1.18.1, networkx 3.7. 기계 정보는 기록하지 않는다 |
+| 실행 config | 현재 yaml과 같다 |
+| 결과 | [`results/p3u20-fixed-confirmation/20261219T040059Z-42e4f12/result.json`](../../results/p3u20-fixed-confirmation/20261219T040059Z-42e4f12/result.json), [`run.log`](../../results/p3u20-fixed-confirmation/20261219T040059Z-42e4f12/run.log) |
 
 <!-- generated:end -->
