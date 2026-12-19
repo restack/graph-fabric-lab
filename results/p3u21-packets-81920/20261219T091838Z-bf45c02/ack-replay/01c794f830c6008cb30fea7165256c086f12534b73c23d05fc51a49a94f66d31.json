@@ -1,0 +1,50 @@
+{
+  "schema": "rnglab.u21.rts/1",
+  "key": "01c794f830c6008cb30fea7165256c086f12534b73c23d05fc51a49a94f66d31",
+  "args": [
+    "-graph",
+    "graph.txt",
+    "-tm",
+    "matrix.cm",
+    "-o",
+    "trace.txt",
+    "-trace",
+    "-transport",
+    "uec",
+    "-lb",
+    "oblivious",
+    "-paths",
+    "32768",
+    "-linkspeed_gbps",
+    "400",
+    "-mtu",
+    "4096",
+    "-hop_latency_us",
+    "1",
+    "-switch_latency_us",
+    "0",
+    "-seed",
+    "3",
+    "-end_us",
+    "100000",
+    "-window_us",
+    "0",
+    "100000",
+    "-stdout",
+    "senders.log"
+  ],
+  "sender_bytes": 72747084,
+  "sender_sha256": "deea9a1c74f5c37bd65c2cb99e2b26150f210e26af2eb4f9955a541252a35b72",
+  "matched_bytes": 844967399,
+  "matched_sha256": "dabd3899b60b8c94e22bc47db8241c88aeeaeab3c48ee994e8e419b76d7a482f",
+  "connections": 143360,
+  "counters_sha256": "d27373989747b90282daf6a0f6e5e65a1cfc1ef66712f6ea495be2fb7de5e88c",
+  "exceptions": [
+    {
+      "receiver": "57550 3077 7957 2000000 0 334530560 0 2039808 2039808",
+      "sender": "Flow Uec_3077_7957_57550 flowId 57551 uecSrc 57550 finished at 334.531 total messages 1 total packets 498 RTS 1 total bytes 2003904 in_flight now 0 fair_inc 57286 prop_inc 133931 fast_inc 0 eta_inc 52475 multi_dec -22922 quick_dec -655195 nack_dec -45056"
+    }
+  ],
+  "replay_commit": "bec9a7400c7ad561a8525bddbac3b23fd6e971fd",
+  "script_sha256": "89e509fd1255c127c71ddfd91ac5c0595fcb305a4f59c075b781971a95c03105"
+}
