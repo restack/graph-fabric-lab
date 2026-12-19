@@ -51,7 +51,7 @@ E의 결과를 보고 추가한 검사다. 배선과 스위치 수를 고정하�
 uv run rnglab run experiments/p3u20-reassigned-load.yaml
 ```
 
-이 실험의 `result.json`을 읽는 게이트: 없음.
+이 실험의 `result.json`을 읽는 게이트: [`scripts/gate_units/p3u20.py`](../../scripts/gate_units/p3u20.py).
 
 ## 최근 실행
 

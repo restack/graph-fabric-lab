@@ -1,4 +1,4 @@
-"""P3-U20 C, D and E. Verify the ordered search and replay its primal and dual evidence.
+"""P3-U20 C through F. Verify the ordered search and replay its primal and dual evidence.
 
 Run from the repo root with uv run python scripts/gate_units/p3u20.py.
 No LP solver runs here. A holdout failure is a result, not a record defect.
@@ -22,16 +22,19 @@ import yaml
 from rnglab.experiments import adversarial_audit as aa
 from rnglab.experiments import physical_crossover as pc
 from rnglab.experiments import physical_witness as pw
+from rnglab.experiments import reassigned_load as follow
 from rnglab.experiments import shared_links as sl
 
 ROOT = Path(__file__).resolve().parents[2]
 NAME = "p3u20-physical-crossover"
 EXTENSION = "p3u20-expanded-sample"
 SHARED = "p3u20-shared-links"
+REASSIGNED = "p3u20-reassigned-load"
 # Pin each protocol independently. Later analyses do not change earlier results.
 CONFIG_HASH = {NAME: "8e98c9d15744e1944b4b3a9bcdb0c5b054650fdec926f03de621e3ceb6d2d13a",
                EXTENSION: "2ff4684295d12ee930ffb0de8c99c7dfef4d74cbcc87b442ef63c5be61fa8e17",
-               SHARED: "8d74adb039e0caf48ec7257f5ecc068ac8956c21db56cfe6531201b80d782bca"}
+               SHARED: "8d74adb039e0caf48ec7257f5ecc068ac8956c21db56cfe6531201b80d782bca",
+               REASSIGNED: "57fc04c765f0f60c6167f52e55421c8310ea22bffe8e61eee43e2c2946161790"}
 LIMIT = Fraction(10001, 10000)
 
 
@@ -88,7 +91,7 @@ def check_bound(cand, cfg, saved):
             seed=seed, traffic_sha=aa.traffic_sha(tr, g.capacity)), "counting exclusion")
 
 
-def check_lp(row, g, rt, tr, plant):
+def check_lp(row, g, rt, tr, plant, *, allow_unproven=False):
     require(row["verify_ok"] is True and row["status"] == "Optimal", "routing or LP status")
     require(row["fabric_sha256"] == plant["sha256"] and
             row["traffic_sha"] == aa.traffic_sha(tr, g.capacity), "LP input")
@@ -107,13 +110,17 @@ def check_lp(row, g, rt, tr, plant):
         require((r.numerator, r.denominator) == (upper["num"], upper["den"]) and 0 < r <= LIMIT,
                 "exact feasible flow")
     else:
-        require("upper" not in row and row["verdict"] == "proven_overload", "uncertified rejection")
-        lower = row["lower"]
-        bound = pw.check_prices(g, rt, tr, lower["prices"])
-        require(type(lower["num"]) is int and type(lower["den"]) is int
-                and lower == dict(prices=lower["prices"], **bound)
-                and LIMIT < Fraction(bound["num"], bound["den"])
-                and bound["r_lb"] <= row["r_split"] + 1e-9, "dual overload proof")
+        require("upper" not in row, "flow claimed on rejected input")
+        proven = False
+        if "lower" in row:
+            lower = row["lower"]
+            bound = pw.check_prices(g, rt, tr, lower["prices"])
+            require(type(lower["num"]) is int and type(lower["den"]) is int
+                    and lower == dict(prices=lower["prices"], **bound)
+                    and bound["r_lb"] <= row["r_split"] + 1e-9, "dual overload proof")
+            proven = LIMIT < Fraction(bound["num"], bound["den"])
+        require(row["verdict"] == ("proven_overload" if proven else "fail_unproven")
+                and (proven or allow_unproven), "uncertified rejection")
     require(abs(pc.oversub.ecmp(g, rt, tr).r - row["ecmp_r"]) < 1e-9, "ECMP load")
 
 
@@ -280,7 +287,48 @@ def verify_shared(record):
     return summary["original"], notes
 
 
+def reassigned_sample(case, cfg, batch, winners):
+    """Check E's best permutation and the separate F proof on this exact pair."""
+    cand = pc.candidate(case, case["n"])
+    require(batch["case"] == case and cand.d == case["d"], "wrong finalist")
+    rows, lines = batch["records"], []
+    require([r["seed"] for r in rows] == cfg["seeds"], "missing or repeated F plant")
+    for row in rows:
+        seed = row["seed"]
+        gpus = case["gpus"]
+        require(row["kind"] == "reassigned" and row["index"] == 0, "wrong follow-up demand kind")
+        graph, route, _, _, plant = pc.fabric(cand, seed, cfg)
+        require(row["plant"] == plant, "F plant wiring")
+        winner = winners[gpus, seed]
+        sigma = np.asarray(winner["sigma"])
+        inspect_stress(graph, winner, {"rounds": 12, "weights": [1, 2]})
+        bound = Fraction(winner["num"], winner["den"])
+        require(row["unrestricted_lower"] == str(bound), "E2 price changed")
+        demand = pc.full_permutation(graph, sigma)
+        check_lp(row, graph, route, demand, plant, allow_unproven=True)
+        require(float(bound) <= row["r_split"] + 1e-9, "E2 conflicts with F replay")
+        if "upper" in row:
+            require(bound <= Fraction(row["upper"]["num"], row["upper"]["den"]), "E2 conflicts with F flow")
+        lines.append(f"{gpus} seed={seed} {row['traffic_sha']} {row['status']} {row['verdict']} "
+                     f"feasible={row['r_feasible']} split={row['r_split']} {row['elapsed_s']:.3f}s")
+    require(batch["summary"] == follow.summary(rows), "F summary")
+    return lines
+
+
+def verify_reassigned(record):
+    cfg, logged = provenance(record, REASSIGNED)
+    winners = follow.inventory(cfg)
+    lines, findings = [], []
+    for case, batch in zip(cfg["cases"], record["result"]["cases"], strict=True):
+        lines.extend(reassigned_sample(case, cfg, batch, winners))
+        findings.append(f"{case['gpus']} GPUs: E2 winners on Spraypoint {batch['summary']['counts']}")
+    require(lines == logged, "F runs disagree with log")
+    return len(lines), findings
+
+
 def validate(record, name=NAME):
+    if name == REASSIGNED:
+        return verify_reassigned(record)
     if name == SHARED:
         return verify_shared(record)
     cfg, logged = provenance(record, name)
@@ -294,7 +342,7 @@ def validate(record, name=NAME):
 
 def check(gate, newest_result, notes):
     original = None
-    for unit, name in (("P3-U20C", NAME), ("P3-U20D", EXTENSION), ("P3-U20E", SHARED)):
+    for unit, name in (("P3-U20C", NAME), ("P3-U20D", EXTENSION), ("P3-U20E", SHARED), ("P3-U20F", REASSIGNED)):
         try:
             record = newest_result(name)
             count, findings = validate(record, name)
@@ -310,6 +358,9 @@ def check(gate, newest_result, notes):
         if name == SHARED:
             gate(unit, "original and reassigned permutations, all path prices", True,
                  f"{count} LP inputs", "pinned source records and valid unrestricted bounds")
+        elif name == REASSIGNED:
+            gate(unit, "reassigned demands and Spraypoint evidence", True,
+                 f"{count} LPs", "each E2 winner tested once at its original size")
         else:
             gate(unit, "ordered sizes, disjoint seeds and exact certificates", True,
                  f"{count} LPs", "clean run, all earlier sizes accounted for, integer flow or price proof")

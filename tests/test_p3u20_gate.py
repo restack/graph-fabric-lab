@@ -193,3 +193,53 @@ def test_stress_evidence_is_checked(gate, stress_input, field):
         proof["r"] = float("nan")
     with pytest.raises(ValueError):
         gate.inspect_stress(graph, proof, config["stress"])
+
+def test_f_allows_an_unproved_excess_without_counting_it_as_a_failure(gate, record):
+    cfg = record["config"]
+    case = record["result"]["cases"][1]
+    entry = next(x for x in case["attempts"] if x["verdict"] == "proven_fail")
+    cand = gate.pc.candidate(case["case"], entry["n"])
+    row = copy.deepcopy(entry["records"][0])
+    g, rt, a, via, info = gate.pc.fabric(cand, row["seed"], cfg)
+    tr = gate.pc.matrix(g, a, via, row["seed"], row["kind"], row["index"])
+    row.pop("lower")
+    with pytest.raises(ValueError, match="uncertified"):
+        gate.check_lp(row, g, rt, tr, info, allow_unproven=True)
+    row["verdict"] = "fail_unproven"
+    gate.check_lp(row, g, rt, tr, info, allow_unproven=True)
+    with pytest.raises(ValueError, match="uncertified"):
+        gate.check_lp(row, g, rt, tr, info)
+
+
+@pytest.fixture(scope="module")
+def reassignment(gate):
+    paths = sorted((ROOT / "results" / gate.REASSIGNED).glob("*/result.json"))
+    if not paths:
+        pytest.skip("no P3-U20 F record")
+    run = json.loads(paths[-1].read_text())
+    cfg = run["config"]
+    return cfg, run["result"]["cases"][0], gate.follow.inventory(cfg)
+
+
+@pytest.mark.parametrize("field", ["seed", "kind", "plant", "source", "price", "demand", "flow"])
+def test_bad_reassignment_record(gate, reassignment, field):
+    cfg, batch, winners = reassignment
+    altered = copy.deepcopy(batch)
+    row = altered["records"][0]
+    if field == "seed":
+        row["seed"] = 2
+    if field == "kind":
+        row["kind"] = "counting"
+    if field == "plant":
+        row["plant"]["trunks"] += 1
+    if field == "source":
+        winners = copy.deepcopy(winners)
+        winners[20480, 1]["sigma"][0] = 0
+    if field == "price":
+        row["unrestricted_lower"] = "0"
+    if field == "demand":
+        row["traffic_sha"] = "not-a-demand"
+    if field == "flow":
+        row["upper"]["num"] += 1
+    with pytest.raises(ValueError):
+        gate.reassigned_sample(cfg["cases"][0], cfg, altered, winners)
