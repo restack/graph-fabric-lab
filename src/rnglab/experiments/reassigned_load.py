@@ -12,19 +12,40 @@ from rnglab.experiments import shared_links as sl
 from rnglab.experiments import spread
 
 
-def inventory(config):
-    """Fix the exact E2 winners. There is no search over sizes or demands in F."""
-    source = config["source"]
+def _read(source):
     path = sl.ROOT / "results" / source["experiment"] / source["run"] / "result.json"
     raw = path.read_bytes()
     if hashlib.sha256(raw).hexdigest() != source["sha256"]:
-        raise ValueError("E2 source digest")
+        raise ValueError("source digest")
     record = json.loads(raw)
     if (record["run"] != source["run"] or record["experiment"] != source["experiment"]
-            or record["seeds"] != config["seeds"] or record["git"]["dirty"] is not False):
-        raise ValueError("E2 record")
+            or record["git"]["dirty"] is not False):
+        raise ValueError("wrong input record")
+    return record
+
+
+def focus(record):
+    """All original demands without a proof at one or above 1.0001."""
+    return [(batch["case"]["gpus"], row["seed"])
+            for batch in record["result"]["cases"] for row in batch["records"]
+            if not (("upper" in row and row["upper"]["num"] <= row["upper"]["den"])
+                    or ("lower" in row and row["lower"]["num"]*10000 > row["lower"]["den"]*10001))]
+
+
+def inventory(config):
+    """Fix the exact E2 winners. There is no search over sizes or demands in F."""
+    record = _read(config["source"])
     expected = [(c["gpus"], c["n"], c["d"], s) for c in config["cases"] for s in config["seeds"]]
     trials = [b for b in record["result"]["blocks"] if "stress" in b]
+    if "refine" in config:
+        initial = _read(config["refine"])
+        chosen = focus(initial)
+        if (initial["config"]["source"] != config["source"]
+                or chosen != [(g, s) for g, n, d, s in expected]):
+            raise ValueError("refinement must cover precisely the original boundary cases")
+        trials = [b for b in trials if (b["gpus"], b["seed"]) in chosen]
+    elif record["seeds"] != config["seeds"]:
+        raise ValueError("wrong seed inventory")
     if [(b["gpus"], b["n"], b["d"], b["seed"]) for b in trials] != expected:
         raise ValueError("incomplete or reordered set of E2 finalists")
     return {(b["gpus"], b["seed"]): b["stress"] for b in trials}

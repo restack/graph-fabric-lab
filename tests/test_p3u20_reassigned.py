@@ -80,3 +80,19 @@ def test_trial_list_is_pinned_to_the_source_run(settings):
     assert source["run"] == data["run"] and settings["seeds"] == data["seeds"]
     blocks = [b for b in data["result"]["blocks"] if b.get("stress")]
     assert {(b["n"], b["seed"]) for b in blocks} == {(n, i) for n in (160, 300) for i in range(1, 19)}
+
+def test_f_and_boundary_subset_remain_distinct(settings):
+    tight = yaml.safe_load((ROOT / "experiments/p3u20-reassigned-tight.yaml").read_text())
+    initial = follow._read(tight["refine"])
+    assert initial["config"] == settings
+    assert follow.focus(initial) == [(81920, 7), (81920, 18)]
+    assert [b["summary"]["counts"] for b in initial["result"]["cases"]] == [
+        {"pass": 18}, {"pass": 12, "proven_overload": 5, "fail_unproven": 1}]
+    trials = follow.inventory(settings)
+    assert follow.inventory(tight) == {key: trials[key] for key in follow.focus(initial)}
+    assert settings["pass_tolerance"] == tight["pass_tolerance"] == .0001
+    assert all(settings[k] == tight[k] for k in ("plant", "spraypoint", "source"))
+    assert tight["lp"] == dict(settings["lp"], tolerance=1e-8)
+    tight["seeds"] = [7, 17]
+    with pytest.raises(ValueError, match="boundary cases"):
+        follow.inventory(tight)

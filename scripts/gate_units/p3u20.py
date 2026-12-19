@@ -30,11 +30,13 @@ NAME = "p3u20-physical-crossover"
 EXTENSION = "p3u20-expanded-sample"
 SHARED = "p3u20-shared-links"
 REASSIGNED = "p3u20-reassigned-load"
+TIGHT = "p3u20-reassigned-tight"
 # Pin each protocol independently. Later analyses do not change earlier results.
 CONFIG_HASH = {NAME: "8e98c9d15744e1944b4b3a9bcdb0c5b054650fdec926f03de621e3ceb6d2d13a",
                EXTENSION: "2ff4684295d12ee930ffb0de8c99c7dfef4d74cbcc87b442ef63c5be61fa8e17",
                SHARED: "8d74adb039e0caf48ec7257f5ecc068ac8956c21db56cfe6531201b80d782bca",
-               REASSIGNED: "57fc04c765f0f60c6167f52e55421c8310ea22bffe8e61eee43e2c2946161790"}
+               REASSIGNED: "57fc04c765f0f60c6167f52e55421c8310ea22bffe8e61eee43e2c2946161790",
+               TIGHT: "c785b1b64ae34df67dd2c59cce081e5e4bbff7f85a7a97a02a713ab9116f3e41"}
 LIMIT = Fraction(10001, 10000)
 
 
@@ -315,8 +317,8 @@ def reassigned_sample(case, cfg, batch, winners):
     return lines
 
 
-def verify_reassigned(record):
-    cfg, logged = provenance(record, REASSIGNED)
+def verify_reassigned(record, name=REASSIGNED):
+    cfg, logged = provenance(record, name)
     winners = follow.inventory(cfg)
     lines, findings = [], []
     for case, batch in zip(cfg["cases"], record["result"]["cases"], strict=True):
@@ -327,8 +329,8 @@ def verify_reassigned(record):
 
 
 def validate(record, name=NAME):
-    if name == REASSIGNED:
-        return verify_reassigned(record)
+    if name in (REASSIGNED, TIGHT):
+        return verify_reassigned(record, name)
     if name == SHARED:
         return verify_shared(record)
     cfg, logged = provenance(record, name)
@@ -342,7 +344,8 @@ def validate(record, name=NAME):
 
 def check(gate, newest_result, notes):
     original = None
-    for unit, name in (("P3-U20C", NAME), ("P3-U20D", EXTENSION), ("P3-U20E", SHARED), ("P3-U20F", REASSIGNED)):
+    for unit, name in (("P3-U20C", NAME), ("P3-U20D", EXTENSION), ("P3-U20E", SHARED),
+                       ("P3-U20F", REASSIGNED), ("P3-U20F2", TIGHT)):
         try:
             record = newest_result(name)
             count, findings = validate(record, name)
@@ -358,9 +361,9 @@ def check(gate, newest_result, notes):
         if name == SHARED:
             gate(unit, "original and reassigned permutations, all path prices", True,
                  f"{count} LP inputs", "pinned source records and valid unrestricted bounds")
-        elif name == REASSIGNED:
+        elif name in (REASSIGNED, TIGHT):
             gate(unit, "reassigned demands and Spraypoint evidence", True,
-                 f"{count} LPs", "each E2 winner tested once at its original size")
+                 f"{count} LPs", "fixed E2 winners tested once per configuration")
         else:
             gate(unit, "ordered sizes, disjoint seeds and exact certificates", True,
                  f"{count} LPs", "clean run, all earlier sizes accounted for, integer flow or price proof")
