@@ -131,10 +131,24 @@ def fabric(cand, seed, config):
                    tuple(sorted(config["spraypoint"].items())))
 
 
-def solve(cand, config, seed, kind, index):
+def full_permutation(topo, sigma):
+    nodes = np.arange(topo.n)
+    targets = np.asarray(sigma)
+    if targets.dtype.kind not in "iu" or targets.shape != nodes.shape:
+        raise ValueError("expected integral destination ids")
+    aa.check_permutation(nodes, targets, topo.capacity)
+    return pa._traffic(nodes, targets, np.ones(topo.n), "reassigned")
+
+
+def solve(cand, config, seed, kind, index, *, sigma=None):
     start = time.monotonic()
     topo, route, a, via, plant_info = fabric(cand, seed, config)
-    tr = matrix(topo, a, via, seed, kind, index)
+    if sigma is None:
+        tr = matrix(topo, a, via, seed, kind, index)
+    else:
+        if kind != "reassigned":
+            raise ValueError("an explicit permutation is reserved for the follow-up")
+        tr = full_permutation(topo, sigma)
     result, x, c, columns, duals, info = aa.solve(topo, route, tr, **config["lp"])
     if result.status == aa.TIMEOUT or time.monotonic() - start >= HOUR:
         raise TimeoutError(f"LP time budget exhausted: {cand.n}, {seed}, {kind}, {index}")
