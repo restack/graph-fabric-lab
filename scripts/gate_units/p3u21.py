@@ -13,6 +13,7 @@ import json
 import math
 import re
 import subprocess
+import sys
 import tempfile
 import zlib
 from collections import Counter
@@ -29,6 +30,10 @@ from rnglab.experiments import breakout_inputs as bi
 from rnglab.experiments import breakout_packets as bp
 from rnglab.experiments import breakout_static as bs
 from rnglab.experiments import physical_archive as archive
+
+# Direct invocation starts Python in scripts/gate_units. The sender replay lives one level up.
+sys.path.insert(0, str(bi.ROOT / "scripts"))
+import p3u21_rts as rts  # noqa: E402
 
 RESULTS = bi.ROOT / "results"
 PILOT = "p3u21-pilot"
@@ -125,8 +130,6 @@ def check_trace(row, inputs):
     for k in ("unfinished", "untraced", "illegal", "illegal_connections", "untraced_unfinished"):
         require(archive.matches(trace[k], 0), k)
     require(archive.matches(trace["multipath"], 0 if row["mode"] == "single" else None), "unexpected multipath")
-    require(row["delivered_bytes"] == inputs["wire_bytes"] and archive.matches(row["rx_mismatch"], 0),
-            "incomplete delivery")
     require(2 * n <= trace["trace_rows"] <= header["events"], "trace row count")
     for k in ("data_packets", "downlink_packets", "lost_packets", "trimmed_packets", "header_lane_crossings"):
         require(type(trace[k]) is int and trace[k] >= 0, k)
@@ -149,7 +152,7 @@ def check_trace(row, inputs):
         require(0 < spread["min"] <= spread["mean"] <= spread["max"] <= lanes, "first-hop usage")
 
 
-def check_packet(cfg, static, mode, row, engine, commit):
+def check_packet(cfg, static, mode, row, engine, commit, evidence=None):
     check_key(row, bp.identity(cfg, static, mode, engine))
     require(type(row["from_checkpoint"]) is bool and (row["from_checkpoint"] or row["commit"] == commit),
             "packet producer")
@@ -163,6 +166,7 @@ def check_packet(cfg, static, mode, row, engine, commit):
     require(positive(header["events"]) and positive(header["wall_s"])
             and header["wall_s"] <= row["process_s"] * 1.001, "simulator counters")
     finish = finishes(row, inputs)
+    rts.validate(row, inputs, finish, evidence)
     values = bp.times(finish, inputs)
     require(archive.matches(row["completion"], values), "completion or padded reference")
     # rx_end counts cumulative ACKs times MTU. Only header + actual payload
@@ -198,10 +202,16 @@ def compare_checkpoint(path, row):
     require(archive.matches(cached | {"from_checkpoint": row["from_checkpoint"]}, row), "checkpoint differs")
 
 
-def replay(cfg, static, temp, local, resolve):
+def replay(cfg, static, temp, local, resolve, jobs=()):
     case, inputs = static["case"], static["inputs"]
     scene = bi.export(cfg, case, temp)
     require(archive.matches(scene.inputs, inputs), "graph, demand, speed or schedule mismatch")
+    for row, evidence in jobs:
+        if evidence is not None:
+            for item in evidence["exceptions"]:
+                i, src, dst, size = map(int, item["receiver"].split()[:4])
+                s = scene.schedule
+                require((src, dst, size) == (s.src[i], s.dst[i], s.size[i]), "wrong replay endpoints")
     ecmp = oversub.ecmp(scene.topo, scene.route, scene.demand)
     require(ecmp.r == static["ecmp_r"], "even-split replay")
     if local:
@@ -258,6 +268,7 @@ def validate(record, name, *, local=False, resolve=False):
         require(engine["binary_sha256"] == bi.sha(bp.BINARY), "local binary digest")
     packet_iter = iter(packets)
     pairs = {}
+    replays = {}
     for (case, modes), st in zip(bi.cases(cfg), statics, strict=True):
         check_static(cfg, case, modes, st, commit)
         pairing = (case["workload"], case["seed"])
@@ -266,12 +277,18 @@ def validate(record, name, *, local=False, resolve=False):
         require(pairs.setdefault(pairing, pair) == pair, "different endpoints, workload or NIC times")
         for mode in modes:
             row = next(packet_iter)
-            check_packet(cfg, st, mode, row, engine, commit)
+            proof = rts.evidence_path(folder, row)
+            evidence = json.loads(proof.read_bytes()) if proof.is_file() else None
+            check_packet(cfg, st, mode, row, engine, commit, evidence)
+            if evidence is not None:
+                replays[row["key"]] = evidence
             if local:
                 compare_checkpoint(RESULTS / (name + "-checkpoint") / (row["key"] + ".sim"), row)
-    with tempfile.TemporaryDirectory() as folder:
+    require({p.stem for p in (folder / "ack-replay").glob("*.json")} == set(replays), "extra replay evidence")
+    with tempfile.TemporaryDirectory() as temp:
         for static in statics:
-            replay(cfg, static, Path(folder), local, resolve)
+            jobs = [(row, replays.get(row["key"])) for row in packets if row["static_key"] == static["key"]]
+            replay(cfg, static, Path(temp), local, resolve, jobs)
             if resolve:
                 print("LP reproduced", bi.label(static["case"]), flush=True)
     return decisions(cfg, packets)
@@ -298,6 +315,10 @@ def check(gate, newest_result, notes):
         count = len(record["result"]["records"])
         gate("P3-U21", f"{name} inputs", True, f"{size} LPs", "registered, paired, Optimal, ECMP replay")
         gate("P3-U21", f"{name} packet evidence", True, f"{count} runs", "complete, traced, legal, 400G NIC")
+        affected = [r for r in record["result"]["records"] if r["rx_mismatch"]]
+        if affected:
+            extra = sum(r["rx_mismatch"] for r in affected)
+            notes.append(f"{name} RTS replay confirmed {extra} connection(s) in {len(affected)} job(s)")
         notes.extend(describe(name, verdicts))
 
 

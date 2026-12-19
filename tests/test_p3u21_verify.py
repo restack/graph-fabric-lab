@@ -33,6 +33,10 @@ def test_pilot_from_raw_times(tool, pilot):
     assert min(x["over_nic"] for x in verified) > 1
     assert all(x["payload_gbps"] < 400 for x in verified)
     assert all(x["serial_ps"] <= x["nic_ps"] for x in verified)
+    for x in verified:
+        assert x["over_nic"] * x["efficiency"] == pytest.approx(1.)
+        assert x["over_serial"] * x["serial_efficiency"] == pytest.approx(1.)
+        assert x["rts_packets"] == 0
     moe = next(x for x in verified if x["workload"] == "all_to_all")
     assert moe["serial_ps"] == 14 * 20 * (62500 + 16 * 64)
     assert moe["nic_ps"] == 14 * 20 * 16 * 4096
@@ -43,7 +47,7 @@ def test_rejects_impossible_combine_even_when_last_finish_is_unchanged(tool, pil
     row = next(x for x in broken["result"]["records"] if x["case"]["workload"] == "all_to_all")
     previous = aa.unpack(row["finish_ps"], "<i8")
     finish = previous.copy()
-    finish[len(finish) // 2] = 1
+    finish[len(finish) // 2] = 20 * (62500 + 16 * 64)
     assert finish.max() == previous.max()
     row["finish_ps"] = aa.pack(finish, "<i8")
     with pytest.raises(ValueError, match="combine precedes"):
@@ -61,10 +65,10 @@ def test_recheck_inputs_against_recipe(tool, pilot, field):
 
 @pytest.mark.parametrize("size", [20480, 81920])
 def test_archived_full_grid(tool, size):
-    try:
-        record = tool.latest(f"p3u21-packets-{size}")
-    except ValueError:
+    name = f"p3u21-packets-{size}"
+    if not any((tool.ROOT / "results" / name).glob("*/result.json")):
         pytest.skip("no local full packet record")
+    record = tool.latest(name)
     rows = tool.verify(record, size)
     assert len(rows) == 63
     assert all(np.isfinite(row["over_nic"]) for row in rows)

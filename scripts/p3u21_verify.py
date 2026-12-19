@@ -81,6 +81,34 @@ def matrix(gpus, work, seed, sigma, pilot):
     return h.hexdigest(), amount, count, incoming
 
 
+def control_packets(record, job, finish, expected):
+    """Recount RTS controls directly from the retained upstream finish messages."""
+    count, excess = job["rx_mismatch"], job["delivered_bytes"] - expected
+    if count == 0 and excess == 0:
+        return 0
+    require(0 < count <= len(finish) and excess > 0, "unexplained delivery mismatch")
+    path = ROOT / "results" / record["experiment"] / record["run"] / "ack-replay" / (job["key"] + ".json")
+    proof = json.loads(path.read_bytes())
+    require(proof["matched_sha256"] == job["output_sha256"] and proof["matched_bytes"] == job["output_bytes"]
+            and proof["key"] == job["key"] and proof["connections"] == len(finish), "wrong trace replay")
+    extra = {}
+    for pair in proof["exceptions"]:
+        parts = pair["sender"].split()
+        idx, src, dst, size, _, t, start, end, ack = map(int, pair["receiver"].split())
+        require(0 <= idx < len(finish) and idx not in extra and int(finish[idx]) == t, "wrong finish")
+        require(parts[1] == f"Uec_{src}_{dst}_{idx}" and int(parts[3]) == idx + 1, "different RTS flow")
+        controls = int(parts[parts.index("RTS") + 1])
+        sent = int(parts[parts.index("packets") + 1])
+        data = (size + 4031) // 4032
+        require(controls > 0 and sent - controls == data and data * 4096 * len(finish) == expected,
+                "inconsistent control count")
+        require(start == 0 and ack == end == sent * 4096, "bad cumulative ACK")
+        extra[idx] = controls
+    require(len(extra) == count == len(proof["exceptions"]) and 4096 * sum(extra.values()) == excess,
+            "unmatched RTS")
+    return sum(extra.values())
+
+
 def verify(record, gpus, pilot=False):
     n = gpus // 8
     prior, physical = sources(gpus)
@@ -126,8 +154,7 @@ def verify(record, gpus, pilot=False):
         serial_ps = 20 * serialized * per_nic
         require(x["connections"] == count and x["matrix_sha256"] == digest, f"wrong transfers {key}")
         require(x["hosts"] == n and x["switches"] == JOB[gpus][2 if fabric == "fat_tree" else 1], "fabric size")
-        require(x["payload_bytes"] == count * size and x["wire_bytes"] == job["delivered_bytes"] == count * padded,
-                f"wrong byte count {key}")
+        require(x["payload_bytes"] == count * size and x["wire_bytes"] == count * padded, f"wrong byte count {key}")
         require(round(1e12 * x["t_nic_s"]) == nic_ps, f"NIC time {key}")
         if fabric == "breakout":
             require(x["plant_sha256"] == block["plant"]["sha256"], "wrong H plant")
@@ -143,7 +170,9 @@ def verify(record, gpus, pilot=False):
         checked.add(st["key"])
         raw = base64.b64decode(job["finish_ps"], validate=True)
         finish = np.frombuffer(zlib.decompress(raw), dtype="<i8")
-        require(len(finish) == count and finish.min() > 0 and finish.max() <= 10**11, f"finishes {key}")
+        require(len(finish) == count and finish.min() >= 20 * serialized and finish.max() <= 10**11,
+                f"finishes {key}")
+        rts = control_packets(record, job, finish, count * padded)
         if incoming is not None:
             first, second = np.split(finish, 2)
             opened = np.zeros(n, dtype=np.int64)
@@ -166,7 +195,8 @@ def verify(record, gpus, pilot=False):
         allowance = nic_ps * lane / 8000  # bytes per lane during the padded reference interval
         rows.append(dict(gpus=gpus, seed=seed, workload=w, fabric=fabric, mode=mode,
                          t_ps=end, nic_ps=nic_ps, serial_ps=serial_ps, over_nic=end / nic_ps,
-                         over_serial=end / serial_ps, efficiency=serial_ps / end,
+                         over_serial=end / serial_ps, efficiency=nic_ps / end, serial_efficiency=serial_ps / end,
+                         rts_packets=rts,
                          payload_gbps=8000 * per_nic * size / end, first_lanes=trace["first_hop"]["source_egress_lanes"]["mean"],
                          revisits=trace["first_hop"]["revisit_connections"], hops=trace["fabric_hops_packets"],
                          trimmed=trace["trimmed_packets"], packets=trace["data_packets"], trace_rows=trace["trace_rows"],
@@ -209,7 +239,8 @@ def main():
                 writer.writeheader()
             writer.writerows(rows)
         else:
-            print(f"{name} verified {len(rows)} jobs including all per-expert barriers")
+            print(f"{name} verified {len(rows)} jobs including all per-expert barriers, "
+                  f"{sum(r['rts_packets'] for r in rows)} RTS confirmed by sender replay")
             if not args.pilot:
                 for mode, result, groups in verdicts(rows):
                     print(mode, result, *(f"{fmean(g):.5f} [{min(g):.5f}, {max(g):.5f}]" for g in groups))
