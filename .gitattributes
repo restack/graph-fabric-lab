@@ -1,0 +1,2 @@
+# A blank context line in a unified diff consists of a single mandatory space.
+third_party/uet-htsim/breakout/htsim_breakout.patch whitespace=-blank-at-eol
