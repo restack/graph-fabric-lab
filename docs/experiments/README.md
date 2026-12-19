@@ -35,7 +35,7 @@
 | `p3u18-unrestricted-flow` | Phase 3 P3-U18 | RQ5 후속으로, P3-U14에서 GPU 랙 16개일 때 배경 1:1이 깨진 원인이 Spraypoint 경로 제약인지 남은 그래프의 용량인지 가른다 | random regular | ToR 128 | 38분 53초 | [p3u18-unrestricted-flow.md](p3u18-unrestricted-flow.md) |
 | `p3u19-reps-calibration` | Phase 3 P3-U19 | 호스트 1,024개에서 원본 uet-htsim과 패킷 시뮬레이터의 완료 시간 대조 | fat-tree | - | 22분 19초 | [p3u19-reps-calibration.md](p3u19-reps-calibration.md) |
 | `p3u2-collectives` | Phase 3 P3-U2 | RQ3·RQ4 정적 분석과 H1 | random regular, rail-optimized fat-tree | - | 3시간 36분 | [p3u2-collectives.md](p3u2-collectives.md) |
-| `p3u20-expanded-sample` | Phase 3 P3-U20 | P3-U20에서 299대 설계가 새 배선 검증에 실패한 뒤 표본을 늘려 크기를 다시 선택한다 | ShuffleBox, rail-optimized fat-tree | - | - | [p3u20-expanded-sample.md](p3u20-expanded-sample.md) |
+| `p3u20-expanded-sample` | Phase 3 P3-U20 | P3-U20에서 299대 설계가 새 배선 검증에 실패한 뒤 표본을 늘려 크기를 다시 선택한다 | ShuffleBox, rail-optimized fat-tree | - | 12분 26초 | [p3u20-expanded-sample.md](p3u20-expanded-sample.md) |
 | `p3u20-physical-crossover` | Phase 3 P3-U20 | GPU 20,480개와 81,920개에서 ShuffleBox 배선을 반영한 rail별 RNG의 스위치·링크 수를 계산한다 | ShuffleBox, rail-optimized fat-tree | - | 7분 5초 | [p3u20-physical-crossover.md](p3u20-physical-crossover.md) |
 | `p3u3-htsim-validation` | Phase 3 P3-U3 | 없음 | random regular, fat-tree | ToR 32 | 1분 3초 | [p3u3-htsim-validation.md](p3u3-htsim-validation.md) |
 | `p3u4-figure` | Phase 3 P3-U4 | 없음 | - | - | 0.5초 | [p3u4-figure.md](p3u4-figure.md) |

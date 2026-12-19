@@ -1,0 +1,15 @@
+# P3-U20 D. Planned after the original 299-ToR holdout failed. See U20 section 5.
+experiment: p3u20-expanded-sample
+kind: physical_crossover
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+search_seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+holdout_seeds: [13, 14, 15, 16, 17, 18]
+cases:
+  - {gpus: 20480, ports: 64, u8_tors: 147, first_n: 160}
+  - {gpus: 81920, ports: 128, u8_tors: 291, first_n: 300}
+plant: {rooms: 10, alpha: 1.0, spare: 0.0, wiring: xor, max_connectors: 7, keep_parallel: true}
+spraypoint: {p: 3, h: 4}
+draws: {counting: [0, 1, 2], search: [0, 1]}
+pass_tolerance: 0.0001
+workers: 6
+lp: {solver: pdlp, threads: 1, tolerance: 1.0e-5, time_limit: 3480}  # 120 s left for setup and checks

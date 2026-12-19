@@ -8,6 +8,8 @@
 
 20,480 GPU에서는 160대, 81,920 GPU에서는 300대부터 한 대씩 늘린다. 각 규모에서 탐색용 60개를 통과하는 첫 설계를 고정하고 새 순열 30개를 검사한다. 더 작은 크기를 제외한 근거는 [기존 실험](p3u20-physical-crossover.md)에서 확인한다. 기존 실험의 판정은 유지한다.
 
+시드 1–12에서 rail당 160대와 300대를 선택했고, 시드 13–18의 새 순열은 규모별로 30건씩 모두 통과했다. 배선한 Clos 대비 스위치는 각각 21.18%, 25.37% 적다. 이 절감률은 정해진 표본에서 측정했다. 모든 순열에 대한 보장은 없다.
+
 <!-- generated:start -->
 
 ## 설정
@@ -56,6 +58,15 @@ uv run rnglab run experiments/p3u20-expanded-sample.yaml
 
 ## 최근 실행
 
-`results/`에 git이 무시하지 않는 실행 기록이 없다.
+| 항목 | 값 |
+| --- | --- |
+| 실행 | `20261219T032818Z-413d5fe` |
+| commit | `413d5fe` |
+| 시작 (UTC) | 2026-12-19T03:28:18+00:00 |
+| 걸린 시간 | 12분 26초 (745.656 s) |
+| seed | `[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]` |
+| 환경 | python 3.13.9, numpy 2.5.5, scipy 1.18.1, networkx 3.7. 기계 정보는 기록하지 않는다 |
+| 실행 config | 현재 yaml과 같다 |
+| 결과 | [`results/p3u20-expanded-sample/20261219T032818Z-413d5fe/result.json`](../../results/p3u20-expanded-sample/20261219T032818Z-413d5fe/result.json), [`run.log`](../../results/p3u20-expanded-sample/20261219T032818Z-413d5fe/run.log) |
 
 <!-- generated:end -->
