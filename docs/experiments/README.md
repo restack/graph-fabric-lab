@@ -36,7 +36,7 @@
 | `p3u19-reps-calibration` | Phase 3 P3-U19 | 호스트 1,024개에서 원본 uet-htsim과 패킷 시뮬레이터의 완료 시간 대조 | fat-tree | - | 22분 19초 | [p3u19-reps-calibration.md](p3u19-reps-calibration.md) |
 | `p3u2-collectives` | Phase 3 P3-U2 | RQ3·RQ4 정적 분석과 H1 | random regular, rail-optimized fat-tree | - | 3시간 36분 | [p3u2-collectives.md](p3u2-collectives.md) |
 | `p3u20-baseline` | Phase 3 P3-U20 | RQ3 후속으로, U8 확장 설계의 1:1 판정이 실제 ShuffleBox 배선에서도 유지되는지 사전 검산을 재현한다 | random regular, ShuffleBox | ToR 147–291 | 8분 29초 | [p3u20-baseline.md](p3u20-baseline.md) |
-| `p3u20-breakout` | Phase 3 P3-U20 | U8의 두 스위치 수를 고정하고 400G 포트를 4×100G로 나눴을 때의 링크 부하와 비용을 검사한다 | random regular, ShuffleBox, rail-optimized fat-tree | ToR 147–291 | - | [p3u20-breakout.md](p3u20-breakout.md) |
+| `p3u20-breakout` | Phase 3 P3-U20 | U8의 두 스위치 수를 고정하고 400G 포트를 4×100G로 나눴을 때의 링크 부하와 비용을 검사한다 | random regular, ShuffleBox, rail-optimized fat-tree | ToR 147–291 | 53분 24초 | [p3u20-breakout.md](p3u20-breakout.md) |
 | `p3u20-expanded-sample` | Phase 3 P3-U20 | P3-U20에서 299대 설계가 새 배선 검증에 실패한 뒤 표본을 늘려 크기를 다시 선택한다 | ShuffleBox, rail-optimized fat-tree | - | 12분 26초 | [p3u20-expanded-sample.md](p3u20-expanded-sample.md) |
 | `p3u20-fixed-confirmation` | Phase 3 P3-U20 | 기존 300대에서 링크 공유를 이용한 반례가 나왔다 | ShuffleBox, rail-optimized fat-tree | ToR 160–301 | - | [p3u20-fixed-confirmation.md](p3u20-fixed-confirmation.md) |
 | `p3u20-physical-crossover` | Phase 3 P3-U20 | GPU 20,480개와 81,920개에서 ShuffleBox 배선을 반영한 rail별 RNG의 스위치·링크 수를 계산한다 | ShuffleBox, rail-optimized fat-tree | - | 7분 5초 | [p3u20-physical-crossover.md](p3u20-physical-crossover.md) |
