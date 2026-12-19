@@ -1,0 +1,15 @@
+# P3-U20 C. The 8 planes repeat one unshared single-NIC problem.
+experiment: p3u20-physical-crossover
+kind: physical_crossover
+seeds: [1, 2, 3, 4, 5, 6]
+search_seeds: [1, 2, 3]
+holdout_seeds: [4, 5, 6]
+cases:
+  - {gpus: 20480, ports: 64, u8_tors: 147}
+  - {gpus: 81920, ports: 128, u8_tors: 291}
+plant: {rooms: 10, alpha: 1.0, spare: 0.0, wiring: xor, max_connectors: 7, keep_parallel: true}
+spraypoint: {p: 3, h: 4}
+draws: {counting: [0, 1, 2], search: [0, 1]}
+pass_tolerance: 0.0001
+workers: 6
+lp: {solver: pdlp, threads: 1, tolerance: 1.0e-5, time_limit: 3480}  # 120 s left for setup and checks
