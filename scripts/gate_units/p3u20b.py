@@ -21,7 +21,6 @@ replays every point of the newest record (about one minute).
 
 import hashlib
 import json
-import math
 import re
 import subprocess
 import sys
@@ -35,6 +34,7 @@ from scipy.optimize import linear_sum_assignment
 
 from rnglab import shufflebox
 from rnglab.experiments import capacity_bound as cb
+from rnglab.experiments import physical_archive
 
 UNIT = "P3-U20B"
 NAME = "p3u20-screen"
@@ -259,13 +259,11 @@ def archive(record: dict, rows: list[dict]) -> None:
     if (source.returncode or source.stdout != raw or (folder / "config.yaml").read_bytes() != raw
             or yaml.safe_load(raw) != PLAN):
         raise Invalid("screen settings differ at source or in run copy")
-    log = (folder / "run.log").read_text()
-    elapsed = record["elapsed_s"]
-    if (type(elapsed) not in (float, int) or not math.isfinite(elapsed) or elapsed <= 0
-            or f"git commit {sha}\n" not in log or f"done in {elapsed:.1f} s" not in log):
-        raise Invalid("inconsistent run log")
-    events = [line.split(" INFO ")[1] for line in log.splitlines()
-              if re.search(r" INFO \d+ GPUs n \d+ d ", line)]
+    try:
+        messages = physical_archive.verify_log(folder, record, PLAN)
+    except ValueError as error:
+        raise Invalid(str(error)) from error
+    events = [m for m in messages if re.match(r"\d+ GPUs n \d+ d ", m)]
     expected = []
     for p in rows:
         line = f"{p['gpus']} GPUs n {p['n']} d {p['d']} seed {p['seed']}: {p['status']}"
@@ -419,14 +417,19 @@ def replay_rows(rows: list[dict], targets, plan: dict) -> int:
 
 
 def check(gate, newest_result, notes):
-    record = newest_result(NAME)
-    configured = yaml.safe_load((ROOT / "experiments" / f"{NAME}.yaml").read_text())
+    try:
+        record = newest_result(NAME)
+        configured = yaml.safe_load((ROOT / "experiments" / f"{NAME}.yaml").read_text())
+    except (OSError, ValueError, yaml.YAMLError) as error:
+        gate(UNIT, "registered physical screen", False, str(error), NAME)
+        return
     valid = bool(record and configured == PLAN)
     gate(UNIT, "registered physical screen", valid, "present" if valid else "missing or changed", NAME)
     if not valid:
         return
     try:
         checked = audit(record, PLAN)
+        physical_archive.check_path(ROOT / "results", NAME, record)
         archive(record, checked["rows"])
         replayed = replay_rows(checked["rows"], spot_points(checked["summaries"], PLAN), PLAN)
     except (Invalid, KeyError, TypeError, ValueError, IndexError, AttributeError, OSError, OverflowError) as error:
@@ -445,6 +448,7 @@ def check(gate, newest_result, notes):
 def main(argv) -> int:
     path = max((ROOT / "results" / NAME).glob("*/result.json"))
     record = json.loads(path.read_text())
+    physical_archive.check_path(ROOT / "results", NAME, record)
     checked = audit(record, PLAN)
     archive(record, checked["rows"])
     targets = spot_points(checked["summaries"], PLAN)

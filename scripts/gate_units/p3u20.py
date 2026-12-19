@@ -21,6 +21,7 @@ import yaml
 
 from rnglab.experiments import adversarial_audit as aa
 from rnglab.experiments import fixed_confirmation as fixed
+from rnglab.experiments import physical_archive as archive
 from rnglab.experiments import physical_breakout as breakout
 from rnglab.experiments import physical_crossover as pc
 from rnglab.experiments import physical_witness as pw
@@ -73,10 +74,9 @@ def provenance(record, name=NAME):
     require(record["run"] == run and positive(record["elapsed_s"]), "run identity or timing")
     folder = ROOT / "results" / name / run
     require((folder / "config.yaml").read_bytes() == raw, "copied settings")
-    log = (folder / "run.log").read_text()
-    require(f"git commit {sha}\n" in log and f"done in {record['elapsed_s']:.1f} s" in log, "run log")
+    messages = archive.verify_log(folder, record, cfg)
     marker = " original=" if name == SHARED else " feasible="
-    return cfg, [x.split(" INFO ", 1)[1] for x in log.splitlines() if marker in x]
+    return cfg, [m for m in messages if marker in m]
 
 
 def check_bound(cand, cfg, saved):
@@ -494,6 +494,7 @@ def check(gate, newest_result, notes):
                        ("P3-U20H", BREAKOUT)):
         try:
             record = newest_result(name)
+            archive.check_path(ROOT / "results", name, record)
             count, findings = validate(record, name)
             if name == NAME:
                 original = record
@@ -529,6 +530,7 @@ if __name__ == "__main__":
     for name in CONFIG_HASH:
         result = sorted((ROOT / "results" / name).glob("*/result.json"))[-1]
         record = json.loads(result.read_text())
+        archive.check_path(ROOT / "results", name, record)
         total, messages = validate(record, name)
         if name == NAME:
             original = record

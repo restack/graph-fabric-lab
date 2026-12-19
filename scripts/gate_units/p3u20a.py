@@ -47,6 +47,8 @@ from pathlib import Path
 import numpy as np
 import yaml
 
+from rnglab.experiments.physical_archive import matches
+
 UNIT = "P3-U20A"
 NAME = "p3u20-baseline"
 ROOT = Path(__file__).resolve().parents[2]
@@ -130,6 +132,7 @@ def start_time(record: dict) -> datetime:
     except (TypeError, ValueError) as error:
         raise AuditError("config", f"start stamp {record.get('started_utc')!r}: {error}") from error
     need(started.utcoffset() == timedelta(0), "config", "start stamp is not UTC")
+    need(started.isoformat(timespec="seconds") == record["started_utc"], "config", "wrong start stamp precision")
     return started
 
 
@@ -321,10 +324,11 @@ def audit(record: dict, plan: dict) -> dict:
     facts: dict[str, str] = {}
     step = "config"
     need(record.get("experiment") == plan["experiment"] and record.get("kind") == plan["kind"]
-         and record.get("config") == plan, step, "config differs from the registered plan")
+         and matches(record.get("config"), plan), step, "config differs from the registered plan")
     need(record["git"]["dirty"] is False and isinstance(record["git"]["commit"], str)
          and re.fullmatch("[0-9a-f]{40}", record["git"]["commit"]) is not None, step, "not a clean commit")
-    need(record.get("seeds") == plan["seeds"], step, f"seed inventory {record.get('seeds')} is not {plan['seeds']}")
+    need(matches(record.get("seeds"), plan["seeds"]), step,
+         f"seed inventory {record.get('seeds')} is not {plan['seeds']}")
     started = start_time(record)
     need(record.get("run") == f"{started:%Y%m%dT%H%M%SZ}-{record['git']['commit'][:7]}", step,
          f"run name {record.get('run')!r} is not the start stamp and the commit")
@@ -630,7 +634,7 @@ def evidence(record: dict, plan: dict, run_dir: Path, *, head: str = "HEAD", rep
         stored = json.loads(read(run_dir / "result.json", step))
     except ValueError as error:
         raise AuditError(step, f"result.json: {error}") from error
-    need(stored == record, step, "the record is not the run directory's result.json")
+    need(matches(stored, record), step, "the record is not the run directory's result.json")
     facts = {step: f"{commit[:7]} is an ancestor of {head}; committed yaml = config.yaml copy = plan; "
                    f"result.json is the record"}
     facts["log"] = check_log(record, plan, read(run_dir / "run.log", "log").decode("utf-8", "replace"))
@@ -750,7 +754,12 @@ def check(gate, newest_result, notes) -> None:
     plan_ok = configured == PLAN
     gate(UNIT, "registered plan", plan_ok, "yaml = PLAN" if plan_ok else "yaml changed or unreadable",
          "experiments/p3u20-baseline.yaml = PLAN")
-    record = newest_result(NAME)
+    try:
+        record = newest_result(NAME)
+    except (OSError, ValueError) as error:
+        gate(UNIT, "record readable", False, str(error), "well-formed result.json")
+        withhold(gate, "the record is unreadable")
+        return
     if record is None:
         gate(UNIT, "baseline run recorded", False, "no run", f"results/{NAME}/<run>/result.json")
         return
