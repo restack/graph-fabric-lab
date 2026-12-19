@@ -38,7 +38,7 @@
 | `p3u20-baseline` | Phase 3 P3-U20 | RQ3 후속으로, U8 확장 설계의 1:1 판정이 실제 ShuffleBox 배선에서도 유지되는지 사전 검산을 재현한다 | random regular, ShuffleBox | ToR 147–291 | 8분 29초 | [p3u20-baseline.md](p3u20-baseline.md) |
 | `p3u20-expanded-sample` | Phase 3 P3-U20 | P3-U20에서 299대 설계가 새 배선 검증에 실패한 뒤 표본을 늘려 크기를 다시 선택한다 | ShuffleBox, rail-optimized fat-tree | - | 12분 26초 | [p3u20-expanded-sample.md](p3u20-expanded-sample.md) |
 | `p3u20-physical-crossover` | Phase 3 P3-U20 | GPU 20,480개와 81,920개에서 ShuffleBox 배선을 반영한 rail별 RNG의 스위치·링크 수를 계산한다 | ShuffleBox, rail-optimized fat-tree | - | 7분 5초 | [p3u20-physical-crossover.md](p3u20-physical-crossover.md) |
-| `p3u20-reassigned-load` | Phase 3 P3-U20 | 공유 링크 하한을 높인 순열을 D의 고정 설계에 적용해 같은 경로 집합에서의 부하를 측정한다 | ShuffleBox | ToR 160–300 | - | [p3u20-reassigned-load.md](p3u20-reassigned-load.md) |
+| `p3u20-reassigned-load` | Phase 3 P3-U20 | 공유 링크 하한을 높인 순열을 D의 고정 설계에 적용해 같은 경로 집합에서의 부하를 측정한다 | ShuffleBox | ToR 160–300 | 43초 | [p3u20-reassigned-load.md](p3u20-reassigned-load.md) |
 | `p3u20-screen` | Phase 3 P3-U20 | RQ3 후속 P3-U20 B | ShuffleBox | ToR 80–401 | 47초 | [p3u20-screen.md](p3u20-screen.md) |
 | `p3u20-shared-links` | Phase 3 P3-U20 | 두 홉 경로가 같은 방향 링크를 공유할 때 생기는 제약을 이용해 라우팅과 무관한 부하 하한을 구한다 | ShuffleBox | - | 54초 | [p3u20-shared-links.md](p3u20-shared-links.md) |
 | `p3u3-htsim-validation` | Phase 3 P3-U3 | 없음 | random regular, fat-tree | ToR 32 | 1분 3초 | [p3u3-htsim-validation.md](p3u3-htsim-validation.md) |
