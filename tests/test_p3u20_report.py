@@ -54,3 +54,55 @@ def test_refinement_must_apply_to_the_same_problem(pair, bad):
         tight[-1]["upper"]["num"] = 1
     with pytest.raises(ValueError):
         list(report.revisits(f, tight))
+
+
+def test_existing_traffic_is_counted_once_within_the_breakout_sample():
+    rows = [{"kind": kind} for kind in ["counting"] * 3 + ["search"] * 2 + ["reassigned"]]
+    controls = [{"kind": kind} for kind in ["u8_counting"] * 3 + ["a_plant", "a_template"]]
+    block = {"records": rows}
+    batch = {"blocks": [block], "stage": "historical", "controls": controls}
+    groups = report.groups(batch)
+    assert list(map(len, groups.values())) == [5, 2, 4]
+    assert sorted(id(x) for g in groups.values() for x in g) == sorted(id(x) for x in rows + controls)
+    batch["stage"] = "holdout"
+    with pytest.raises(ValueError):
+        report.groups(batch)
+    del batch["controls"]
+    assert report.groups(batch) == {"six draws": rows}
+
+
+def test_flow_above_one_needs_a_lower_bound_for_strict_rejection():
+    one = {"num": 1, "den": 1}
+    outside = {"num": 10001, "den": 10000}
+    rows = [{"upper": one}, {"upper": outside}, {"upper": outside, "lower": one},
+            {"upper": outside, "lower": outside}, {}, {"lower": outside}]
+    assert report.fixed_evidence(rows) == (1, 2, 3)
+    with pytest.raises(ValueError):
+        report.fixed_evidence([{"lower": outside, "upper": one}])
+
+
+@pytest.mark.parametrize("change", ["another_seed", "another_demand", "missing_load", "duplicate", "omitted"])
+def test_matched_comparison_refuses_unpaired_or_missing_inputs(change):
+    baseline = [r for r in report.load("baseline")["lps"] if r["gpus"] == 20480 and r["group"] == "replay"]
+    rows, controls = [], []
+    for r in baseline:
+        entry = {k: r[k] for k in ("seed", "kind", "index", "r_split")}
+        if r["kind"] == "search":
+            rows.append(entry)
+        else:
+            controls.append(dict(entry, kind="u8_counting", original_sha=r["traffic_sha"]))
+    batch = {"case": {"gpus": 20480}, "stage": "historical", "blocks": [{"records": rows}],
+             "controls": controls}
+    assert report.matched_loads(baseline, batch).shape == (15, 3)
+    if change == "another_seed":
+        rows[0]["seed"] += 10
+    if change == "another_demand":
+        controls[0]["original_sha"] = "changed"
+    if change == "missing_load":
+        rows[0]["r_split"] = None
+    if change == "duplicate":
+        baseline.append(baseline[0])
+    if change == "omitted":
+        rows.pop()
+    with pytest.raises(ValueError):
+        report.matched_loads(baseline, batch)

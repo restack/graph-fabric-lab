@@ -99,7 +99,11 @@ def plot(original, expanded, path):
              color=gray, size=9.5)
     fig.text(.045, .039, "Orange triangles show the earlier 299-ToR design. Its validation seeds were 4–6. "
              "At 160 ToRs, the six repeated points coincide.", color=gray, size=9.5)
-    with mpl.rc_context({"svg.hashsalt": "p3-u20", "svg.fonttype": "none"}):
+    save_plot(fig, path, "p3-u20")
+
+
+def save_plot(fig, path, salt):
+    with mpl.rc_context({"svg.hashsalt": salt, "svg.fonttype": "none"}):
         fig.savefig(path, metadata={"Date": None})
     path = Path(path)
     if path.suffix == ".svg":
@@ -177,6 +181,147 @@ def report_attacks():
         print("F" if case is not tight else "F2", case["case"]["n"], case["summary"])
     for seed, lo, hi in revisits(large["records"], tight["records"]):
         print(f"300 seed {seed:2d}  bounds {lo} .. {hi if hi is not None else 'unavailable'}")
+
+
+def groups(batch):
+    """Disjoint reporting groups. H's two historical random draws also appear in U8."""
+    rows = [r for b in batch["blocks"] for r in b["records"]]
+    if "controls" not in batch:
+        return {"six draws": rows}
+    if batch["stage"] != "historical":
+        raise ValueError("control in holdout")
+    controls = batch["controls"]
+    original = ([r for r in controls if r["kind"] == "u8_counting"]
+                + [r for r in rows if r["kind"] == "search"])
+    witnesses = [r for r in controls if r["kind"] in ("a_plant", "a_template")]
+    adaptive = [r for r in rows if r["kind"] in ("counting", "reassigned")]
+    if len(original) + len(witnesses) + len(adaptive) != len(rows) + len(controls):
+        raise ValueError("missing reporting group")
+    return {"U8": original, "A witnesses": witnesses, "new attacks": adaptive}
+
+
+def fixed_evidence(rows):
+    """Report strict capacity separately from the experiment's 1.0001 verdicts."""
+    good, high, unsure = [], [], []
+    for r in rows:
+        hi = bound(r["upper"]) if "upper" in r else None
+        lo = bound(r["lower"]) if "lower" in r else None
+        if lo is not None and hi is not None and lo > hi:
+            raise ValueError("inconsistent interval")
+        if hi is not None and hi <= 1:
+            good.append(hi)
+        elif lo is not None and lo > 1:
+            high.append(lo)
+        else:
+            unsure.append(r)
+    return len(good), len(high), len(unsure)
+
+
+def report_fixed(batch):
+    n = batch["case"]["n"]
+    plants = [b["plant"] for b in batch["blocks"]]
+    print(f"\n{n} ToRs, {batch['stage']}, {len(plants)} plants")
+    print("cost", batch["cost"])
+    for field in ("active_links", "distinct_pairs", "self_loops", "too_long", "boxes", "trunks"):
+        print(field, "per rail", summary([p[field] for p in plants], 2))
+    print("neighbors per ToR", summary([2 * p["distinct_pairs"] / n for p in plants], 3))
+    print("active pairs, eight rails", summary([8 * p["active_links"] for p in plants], 2))
+    attacks = [b["stress"] for b in batch["blocks"]]
+    print("distinct stress candidates", sum(a["distinct"] for a in attacks),
+          "unrestricted lower", summary([float(bound(a)) for a in attacks]))
+    all_rows = []
+    for label, rows in groups(batch).items():
+        all_rows.extend(rows)
+        print(label, dict(Counter(r["verdict"] for r in rows)),
+              "strict (within, above, unknown)", fixed_evidence(rows))
+        for metric in ("r_split", "ecmp_r"):
+            values = [r[metric] for r in rows if r[metric] is not None]
+            print(" ", metric, len(values), summary(values) if values else "unavailable")
+    unique = len({(r["fabric_sha256"], r["traffic_sha"]) for r in all_rows})
+    print("LPs", len(all_rows), "distinct problems", unique, "strict", fixed_evidence(all_rows))
+    print("statuses", dict(Counter(r["status"] for r in all_rows)),
+          "max seconds", max(r["elapsed_s"] for r in all_rows))
+    upper = [bound(r["upper"]) for r in all_rows if "upper" in r]
+    print("max integer upper", max(upper, default=None))
+    for r in all_rows:
+        if "upper" not in r or bound(r["upper"]) > 1:
+            print("boundary or rejected", r["seed"], r["kind"], r["index"], r["verdict"],
+                  bound(r["lower"]) if "lower" in r else None, bound(r["upper"]) if "upper" in r else None)
+
+
+def matched_loads(baseline, batch):
+    """U8 and A used 400G units. H reuses those permutations with 100G units.
+
+    Only U8 counting controls carry original_sha. The H gate separately
+    reconstructs the two random draws in 400G units on every historical seed.
+    """
+    gpus = batch["case"]["gpus"]
+    original = [r for r in baseline if r["gpus"] == gpus and r["group"] == "replay"]
+    by_key = {(r["seed"], r["kind"], r["index"]): r for r in original}
+    if len(by_key) != len(original):
+        raise ValueError("duplicate baseline input")
+    triples = []
+    for row in groups(batch)["U8"]:
+        kind = row["kind"].removeprefix("u8_")
+        r = by_key.pop((row["seed"], kind, row["index"]), None)
+        if r is None or (kind == "counting" and row["original_sha"] != r["traffic_sha"]):
+            raise ValueError("unmatched H input")
+        triples.append((r["u8"]["r_split"], r["r_split"], row["r_split"]))
+    if by_key or len(triples) != 15:
+        raise ValueError("incomplete comparison")
+    loads = np.asarray(triples, dtype=float)
+    if not np.isfinite(loads).all():
+        raise ValueError("incomplete LP loads")
+    return loads
+
+
+def plot_breakout(baseline, batches, path):
+    """Connect only the same U8 traffic input at the same switch count."""
+    navy, teal, gray, rust = "#17324D", "#087D72", "#536C82", "#A94B19"
+    fig = Figure(figsize=(11.4, 5.25), facecolor="white")
+    fig.subplots_adjust(left=.078, right=.97, top=.734, bottom=.247, wspace=.23)
+    fig.text(.045, .904, "The same 30 permutations on three network models", size=17,
+             weight="bold", color=navy)
+    fig.text(.045, .836, "Each line follows one demand. The vertical axis shows peak directional load "
+             "divided by capacity. The dashed line marks 1:1.", size=10.1, color=gray)
+    historical = [b for b in batches if b["stage"] == "historical"]
+    if [b["case"]["n"] for b in historical] != [147, 291]:
+        raise ValueError("expected both U8 designs in order")
+    for i, batch in enumerate(historical):
+        case = batch["case"]
+        n, d = case["n"], case["fabric_ports"]
+        loads = matched_loads(baseline, batch)
+        print(n, "matched U8, A, H", [summary(x) for x in loads.T],
+              "H below U8", (loads[:, 2] < loads[:, 0]).sum(),
+              "H below A", (loads[:, 2] < loads[:, 1]).sum())
+        for pattern in ("u8_counting", "search"):
+            include = [r["kind"] == pattern for r in groups(batch)["U8"]]
+            print(" ", pattern, [summary(x) for x in loads[include].T])
+        ax = fig.add_subplot(1, 2, i + 1)
+        ax.set_ylim(.902, 1.064)
+        if not (ax.get_ylim()[0] < loads.min() and loads.max() < ax.get_ylim()[1]):
+            raise ValueError("archived point outside plot range")
+        ax.set_xlim(-.36, 2.36)
+        ax.axhline(1., color="#B63D32", ls="--", lw=1.1)
+        ax.set_yticks(np.arange(.92, 1.061, .02))
+        ax.set_xticks([0, 1, 2], ["U8 logical", f"A: {d // 4 * 4} × 400G", f"H: {4 * d} × 100G"])
+        ax.tick_params(length=0, labelsize=9, labelcolor=gray, pad=5)
+        ax.set_axisbelow(True)
+        ax.grid(axis="y", color="#DAE2E9", lw=.65)
+        ax.spines[:].set_visible(False)
+        ax.text(0, 1.066, f"{case['gpus']:,} GPUs", transform=ax.transAxes, color=navy,
+                weight="bold", fontsize=11)
+        ax.text(1, 1.066, f"{n} ToRs per rail", transform=ax.transAxes,
+                color=navy, ha="right", fontsize=10)
+        ax.plot([0, 1, 2], loads.T, lw=.85, color="#849CB1", alpha=.6)
+        for j, (values, color) in enumerate(zip(loads.T, (navy, rust, teal), strict=True)):
+            ax.scatter(np.full(len(values), j), values, color=color, s=24,
+                       zorder=3, edgecolors="white", linewidth=.5)
+            ax.text(j, -.225, f"Mean {values.mean():.4f}", transform=ax.get_xaxis_transform(),
+                    ha="center", color=color, weight="bold", size=9.4)
+    fig.text(.045, .039, "A groups four 400G ports per connector. H splits each 400G port into four "
+             "100G lanes. At 147 ToRs, A uses 44 of 46 available ports.", color=gray, size=9.45)
+    save_plot(fig, path, "p3-u20-matched")
 
 
 if __name__ == "__main__":
