@@ -4,6 +4,8 @@
 
 2026-12-17 후속 연구에서는 [다른 배치의 가중치 재사용](notes/u15.md), [가중치 정밀도](notes/u16.md), [Clos의 REPS 비교](notes/u17.md), [GPU 랙 16개에서 경로 제약의 영향](notes/u18.md), [공개 실험을 이용한 시뮬레이터 검증](notes/u19.md)을 다뤘다.
 
+2026-12-19에는 [P3-U20](notes/u20.md)에서 포트 분할과 ShuffleBox 배선을 적용해 원래 스위치 수에서의 유체 용량을 검사했다.
+
 ## 설정과 토폴로지
 
 | 실험 | 내용 | 토폴로지 |
@@ -13,6 +15,7 @@
 | [p3u2-collectives](../docs/experiments/p3u2-collectives.md) | ring all-reduce, MoE all-to-all, parameter server의 LP·ECMP r, 잡 비율 f | 같음 |
 | [p3u3-htsim-validation](../docs/experiments/p3u3-htsim-validation.md) | uet-htsim GraphSwitch가 라우팅과 정적 계산을 따르는지 | 작은 RNG(n=32, d=8)와 fat-tree |
 | [p3u4-transport](../docs/experiments/p3u4-transport.md) | 단일 경로(QP 1/4/16), flowlet, packet spray(oblivious, REPS)의 collective 완료 시간 | GPU 1,024개. sparse: RNG 128 ToR d=24 대 3계층 fat-tree 160, dense: RNG 64 ToR d=48 대 2계층 fat-tree 48 |
+| [p3u20-baseline](../docs/experiments/p3u20-baseline.md), [p3u20-breakout](../docs/experiments/p3u20-breakout.md) | GPU 20,480·81,920개에서 같은 수요를 두 가지 포트 구성으로 비교 | [ShuffleBox](../docs/topologies/rng-shufflebox.md), [레일별 Clos](../docs/topologies/rail-fat-tree.md) |
 
 GPU NIC이 스위치에 붙는 방식은 두 가지다. per_rack은 서버의 NIC 8개가 모두 같은 ToR에 붙고, rail은 NIC i가 rail i의 스위치에 붙는다. 같은 서버 안 트래픽(NVLink)은 패브릭 수요에서 뺀다. 1:1은 모든 스위치 순열 수요에서 LP r ≤ 1이다.
 
@@ -20,7 +23,7 @@ GPU NIC이 스위치에 붙는 방식은 두 가지다. per_rack은 서버의 NI
 
 ## RQ3 답: 1:1 비용 (H2)
 
-H2는 성립한다. LP로 1:1임을 확인한 가장 작은 RNG가 rail-optimized fat-tree보다 아끼는 스위치는 최대 27.5%다. 논문의 3:1 절감 45%보다 작다 [측정, P3-U1]. 판정 규칙은 실행 전에 기록했다. 다만 아래의 용량 하한(최대 약 41%)이 45%보다 낮으므로 H2는 처음부터 실패할 수 없는 형태였다. 의미 있는 숫자는 판정이 아니라 측정한 절감 폭(20.0–27.5%)과 2계층 규모에서의 손해다.
+H2의 표본 판정을 통과했다. 당시 검사한 순열을 LP로 수용한 가장 작은 RNG는 rail-optimized fat-tree보다 스위치를 최대 27.5% 아꼈다. 논문의 3:1 절감 45%보다 작다 [측정, P3-U1]. 판정 규칙은 실행 전에 기록했다. 다만 아래의 용량 하한(최대 약 41%)이 45%보다 낮으므로 H2는 처음부터 실패할 수 없는 형태였다. 의미 있는 숫자는 판정이 아니라 측정한 절감 폭(20.0–27.5%)과 2계층 규모에서의 손해다.
 
 | 포트, GPU | fat-tree 스위치 | RNG per_rack | RNG rail |
 |---|---|---|---|
@@ -35,9 +38,20 @@ H2는 성립한다. LP로 1:1임을 확인한 가장 작은 RNG가 rail-optimize
 - 단순 그래프 RNG가 1:1이 되려면 스위치 수가 n ≥ 3E/(P+1)이어야 한다. E는 GPU 수, P는 포트 수다. 그래서 절감은 3계층 fat-tree 대비 약 41%, 2계층 대비 약 1%를 넘을 수 없다 [추론, 계산].
 - 이 1:1은 LP 최적 분할에서만 성립한다. 같은 설계의 ECMP r은 3.2–9.7이다 [측정].
 - 논문 Figure 14의 1:1 설계점을 LP로 확인했다. 32포트 2,048 서버는 1:1이 맞다(20% 절감). 4,096 서버는 어떤 라우팅으로도 1:1이 아니어서 절감이 11.9–16.4%로 줄어든다. 8,192 서버는 h=4, p=8에서만 1:1이다. 논문의 p 선택(p=d)은 여기서 가장 나빠 r이 1.75까지 간다 [측정]. 128포트 131K 서버 이상은 LP 예산을 넘어 확인하지 못했다.
-- 1:1 판정은 그래프 seed 3개 × 순열 2개로 했다. 최악의 경우를 보장하지 않는다. 쌍별 max-flow 검사가 더 강하다.
+- 위 U1 설계의 표본 판정에는 그래프 시드 3개와 시드별 순열 2개를 썼다. 쌍별 최대 유량이 충분해도 여러 쌍이 동시에 같은 링크를 써야 하면 과부하가 날 수 있다. 모든 순열에 대한 보장은 별도 문제다 [추론, [P3-U20 H §6](notes/u20h.md)].
 
 ![1:1 RNG 대 rail fat-tree 스위치 수](figures/p3u1-switches.svg)
+
+### 스위치 수를 유지하고 ShuffleBox를 배선할 수 있는가
+
+[U8](notes/u8.md)은 GPU 20,480개와 81,920개에 대해 **논리 정규 그래프**를 검사했다. [U20](notes/u20.md)은 같은 NIC 배치를 사용하고 병렬 광섬유 쌍과 비활성 경로를 포함해 물리 배선을 생성했다. 비교에는 한 레일에 203대 또는 402대를 배치한 [Clos](../docs/topologies/rail-fat-tree.md)를 썼다. [측정]
+
+| GPU | 레일당 RNG / Clos | 400G 포트당 100G 레인 수 | 용량 1 이내의 정수 흐름 | 이 중 새 배선 시드 25–30 | 스위치 절감률 |
+|---:|---:|---:|---:|---:|---:|
+| 20,480 | 147 / 203 | 4 | 69/69 | 36/36 | 27.59% |
+| 81,920 | 291 / 402 | 4 | 66/66 | 36/36 | 27.61% |
+
+[원 논문의 포트 분할 예시를 적용한 H](notes/u20h.md)에서는 모든 표본이 수요별 가중 분할로 통과했다. 균등 분할은 135건 모두에서 과부하였다. 이 표의 스위치 절감률은 사용한 광모듈 수의 절감률과 다를 수 있다. U11·U17에서 측정한 패킷 완료 시간은 U8의 논리 그래프에 해당한다. [측정, 추론]
 
 ## H1: 잡 크기와 우열
 
