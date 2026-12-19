@@ -16,6 +16,7 @@
 | [p3u3-htsim-validation](../docs/experiments/p3u3-htsim-validation.md) | uet-htsim GraphSwitch가 라우팅과 정적 계산을 따르는지 | 작은 RNG(n=32, d=8)와 fat-tree |
 | [p3u4-transport](../docs/experiments/p3u4-transport.md) | 단일 경로(QP 1/4/16), flowlet, packet spray(oblivious, REPS)의 collective 완료 시간 | GPU 1,024개. sparse: RNG 128 ToR d=24 대 3계층 fat-tree 160, dense: RNG 64 ToR d=48 대 2계층 fat-tree 48 |
 | [p3u20-baseline](../docs/experiments/p3u20-baseline.md), [p3u20-breakout](../docs/experiments/p3u20-breakout.md) | GPU 20,480·81,920개에서 같은 수요를 두 가지 포트 구성으로 비교 | [ShuffleBox](../docs/topologies/rng-shufflebox.md), [레일별 Clos](../docs/topologies/rail-fat-tree.md) |
+| [p3u20-fixed-confirmation](../docs/experiments/p3u20-fixed-confirmation.md) | 등속 링크를 네 개씩 묶은 설계에서 160대와 301대를 고정하고 시드 19–24로 검증 | [ShuffleBox](../docs/topologies/rng-shufflebox.md), [Spraypoint](../docs/routing/spraypoint.md) |
 
 GPU NIC이 스위치에 붙는 방식은 두 가지다. per_rack은 서버의 NIC 8개가 모두 같은 ToR에 붙고, rail은 NIC i가 rail i의 스위치에 붙는다. 같은 서버 안 트래픽(NVLink)은 패브릭 수요에서 뺀다. 1:1은 모든 스위치 순열 수요에서 LP r ≤ 1이다.
 
@@ -52,6 +53,8 @@ H2의 표본 판정을 통과했다. 당시 검사한 순열을 LP로 수용한 
 | 81,920 | 291 / 402 | 4 | 66/66 | 36/36 | 27.61% |
 
 [원 논문의 포트 분할 예시를 적용한 H](notes/u20h.md)에서는 모든 표본이 수요별 가중 분할로 통과했다. 균등 분할은 135건 모두에서 과부하였다. 이 표의 스위치 절감률은 사용한 광모듈 수의 절감률과 다를 수 있다. U11·U17에서 측정한 패킷 완료 시간은 U8의 논리 그래프에 해당한다. [측정, 추론]
+
+등속 400G 링크 네 개를 한 묶음으로 강제한 [A–G](notes/u20.md)에서는 원래 스위치 수에서 반례가 나왔다. 레일당 160대로 늘린 작은 설계는 24개 배선의 144건을 모두 통과했다. 301대의 큰 설계는 새 시드에서 36건을 모두 통과했지만, 기존 시드에서는 108건 중 3건이 과부하였다. 이 중 시드 3의 재배정 순열은 어떤 경로로도 보낼 수 없다. [측정]
 
 ## H1: 잡 크기와 우열
 
@@ -223,6 +226,7 @@ outside의 [본실험](../docs/experiments/p3u18-unrestricted-flow.md)에서는 
 | P3-U15 | 유체 결과를 본 뒤 병목 링크의 부하를 통신 쌍별로 나눠 분석했다. 패킷 판정에는 사용하지 않았다 | [u15.md](notes/u15.md) 16절 |
 | P3-U18 | 허용 오차 내 통과를 판정한 뒤 outside의 정확한 등호를 별도 흐름으로 증명했다 | [u18.md](notes/u18.md) 8.3절 |
 | P3-U19 | 실행별 메모리 최댓값에 부모 프로세스의 메모리가 포함돼 이후 실행부터 별도 필드에 시뮬레이터의 최댓값을 기록한다. 원래 측정값과 S2 판정은 보존했다 | [u19.md](notes/u19.md) 2.4–2.7절 |
+| P3-U20 | C의 299대 반례를 본 뒤 D에서 300대를 검사했다. E–F2에서 재배정으로 추가 반례를 확인해 G는 301대로 고정하고 시드 19–24를 따로 검증했다. H는 원 논문의 4×100G 포트 단위를 적용하고 별도 시드 25–30을 썼다. | [u20.md](notes/u20.md) §5–11, [u20h.md](notes/u20h.md) |
 
 ## 한계
 
@@ -232,6 +236,7 @@ outside의 [본실험](../docs/experiments/p3u18-unrestricted-flow.md)에서는 
 
 ## 다음 단계 후보
 
+- **배선과 전송**에서는 NIC 포트와 패브릭 레인 184·368개를 함께 쓸 수 있는 장비 구성을 먼저 확인해야 한다. [H](notes/u20h.md)의 100G 레인에서 단일 흐름을 여러 경로로 분할하는 전송 방식과 패킷 완료 시간도 미확인이다.
 - **논문(arXiv 개인 제출)**: 중심 주장은 "비용 절감이 나는 sparse RNG가 AI collective에서 LP 용량에 닿으려면 잡 트래픽에 맞춘 가중 분할이 필요하다. 균등 spray, REPS, 행렬 무관 가중치로는 부족하다"이다. 한계도 함께 적는다. 순열에서는 oracle도 1.40이고, ring은 기준에 걸치며, 시험한 행렬 무관 가중치는 하나이고, 혼잡 제어는 UEC 기본 하나다. 관련 연구(Jellyfish, Kassing 등의 HYB, MoX)와의 차이는 ToR 수준 RNG, AI collective, 실제 transport 방식 위의 측정이다.
 - **RQ5 후속**으로는 GPU 랙 13–15개에서의 배경 부하, 예약 링크를 줄이는 탐색, GPU 랙과 다른 랙 사이의 트래픽이 남아 있다. [P3-U18](notes/u18.md)에서 확인한 여유를 제한된 경로 수로도 확보할 수 있는지는 미확인이다.
 - **공개 전 정리**: 2026-12-09에 끝냈다. 언론 기사·발표 사본과 `paper/paper-review.md`를 git 이력에서 지웠다. RNG 논문(CC BY 4.0)은 남겼다. 목록은 `sources/README.md`, 옛 커밋 id 대응은 `docs/commit-map.tsv`에 있다.
