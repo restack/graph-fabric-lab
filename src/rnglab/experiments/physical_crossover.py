@@ -146,8 +146,8 @@ def solve(cand, config, seed, kind, index, *, sigma=None):
     if sigma is None:
         tr = matrix(topo, a, via, seed, kind, index)
     else:
-        if kind != "reassigned":
-            raise ValueError("an explicit permutation is reserved for the follow-up")
+        if kind not in ("reassigned", "u8_counting", "a_plant", "a_template"):
+            raise ValueError("an explicit permutation is reserved for a follow-up or control")
         tr = full_permutation(topo, sigma)
     result, x, c, columns, duals, info = aa.solve(topo, route, tr, **config["lp"])
     if result.status == aa.TIMEOUT or time.monotonic() - start >= HOUR:
