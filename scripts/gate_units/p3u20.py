@@ -1,4 +1,4 @@
-"""P3-U20 C through G. Verify the ordered search and replay its primal and dual evidence.
+"""P3-U20 C through H. Verify the ordered search and replay its primal and dual evidence.
 
 Run from the repo root with uv run python scripts/gate_units/p3u20.py.
 No LP solver runs here. A holdout failure is a result, not a record defect.
@@ -21,6 +21,7 @@ import yaml
 
 from rnglab.experiments import adversarial_audit as aa
 from rnglab.experiments import fixed_confirmation as fixed
+from rnglab.experiments import physical_breakout as breakout
 from rnglab.experiments import physical_crossover as pc
 from rnglab.experiments import physical_witness as pw
 from rnglab.experiments import reassigned_load as follow
@@ -33,13 +34,15 @@ SHARED = "p3u20-shared-links"
 REASSIGNED = "p3u20-reassigned-load"
 TIGHT = "p3u20-reassigned-tight"
 FIXED = "p3u20-fixed-confirmation"
+BREAKOUT = "p3u20-breakout"
 # Pin each protocol independently. Later analyses do not change earlier results.
 CONFIG_HASH = {NAME: "8e98c9d15744e1944b4b3a9bcdb0c5b054650fdec926f03de621e3ceb6d2d13a",
                EXTENSION: "2ff4684295d12ee930ffb0de8c99c7dfef4d74cbcc87b442ef63c5be61fa8e17",
                SHARED: "8d74adb039e0caf48ec7257f5ecc068ac8956c21db56cfe6531201b80d782bca",
                REASSIGNED: "57fc04c765f0f60c6167f52e55421c8310ea22bffe8e61eee43e2c2946161790",
                TIGHT: "c785b1b64ae34df67dd2c59cce081e5e4bbff7f85a7a97a02a713ab9116f3e41",
-               FIXED: "70d769117915fb430b7df17157c30339c320a529976a02eb0f1c619cc56e9664"}
+               FIXED: "70d769117915fb430b7df17157c30339c320a529976a02eb0f1c619cc56e9664",
+               BREAKOUT: "66c7014e9e76bbbf86e27f4c1403941787fd3f59842850621dfb26c595548bc3"}
 LIMIT = Fraction(10001, 10000)
 
 
@@ -360,6 +363,97 @@ def fixed_plant(cand, cfg, stage, seed, block):
     return lines
 
 
+def audit_fixed_draws(cfg, stage, batch, cand):
+    reports = [fixed_plant(cand, cfg, stage, seed, block)
+               for seed, block in zip(cfg[stage + "_seeds"], batch["blocks"], strict=True)]
+    # Within each wave the log has one row per seed, then the next draw.
+    lines = []
+    for start in range(0, len(reports), cfg["workers"]):
+        for wave in zip(*reports[start:start + cfg["workers"]], strict=True):
+            lines.extend(wave)
+    summary = fixed.summarize(batch["blocks"])
+    require(summary == batch["summary"], "six-draw counts or loads")
+    return lines, summary
+
+
+def check_lane_units(case, cfg, ports, lanes, batch):
+    """Validate speed equivalence against physical connectors on each router."""
+    units = cfg["units"]
+    n, d = case["n"], case["fabric_ports"]
+    demand = np.full(n, case["gpus"] // (8*n))
+    demand[:(case["gpus"] // 8) % n] += 1
+    require(np.array_equal(demand, ports.capacity())
+            and np.array_equal(demand*units["nic_gbps"], lanes.capacity()*units["lane_gbps"])
+            and d * units["port_gbps"] == lanes.d * units["lane_gbps"]
+            and np.all(demand+d <= case["ports"]), "H per-ToR bandwidth")
+    cost = batch["cost"]
+    require(cost == breakout.cost(case, ports, lanes)
+            and cost["allocated_400g_pairs"] == 4*n*d
+            and cost["allocated_100g_pairs"] == 16*n*d, "H link counts")
+    for block in batch["blocks"]:
+        info = block["plant"]
+        g, *_ = pc.fabric(lanes, info["seed"], cfg)
+        wiring = g.meta["plant"]
+        owners = wiring.rport_router
+        require(wiring.lanes == 4 and np.all(np.bincount(owners[owners >= 0], minlength=n) == d)
+                and len(g.meta["paths"].kind) == n*d*2
+                and info["active_links"] + info["self_loops"] + info["too_long"] == n*d*2,
+                "H physical port and lane inventory")
+
+
+def control_lines(cfg, batch, ports, lanes, history):
+    """Two original U8 random draws are already in each six-draw block."""
+    seeds = cfg["historical_seeds"]
+    kinds = [("u8_counting", i) for i in range(3)] + [("a_plant", 0)]
+    if ports.d % 4:
+        kinds.append(("a_template", 0))
+    expected = [(s, kind, i) for kind, i in kinds for s in seeds]
+    rows = batch["controls"]
+    lines = []
+    for s, block in zip(seeds, batch["blocks"], strict=True):
+        graph, _, a, via, _ = pc.fabric(lanes, s, cfg)
+        for i in range(2):
+            tr = pc.matrix(graph, a, via, s, "search", i)
+            require(history[s]["search", i][1] == aa.traffic_sha(tr, ports.capacity()), "H random control")
+    for (seed, kind, i), row in zip(expected, rows, strict=True):
+        require((row["seed"], row["kind"], row["index"]) == (seed, kind, i), "H control identity")
+        graph, route, _, _, info = pc.fabric(lanes, seed, cfg)
+        sigma, original = history[seed][kind, i]
+        tr = pc.full_permutation(graph, sigma)
+        require(row["original_sha"] == aa.traffic_sha(tr, ports.capacity()) == original,
+                "H original 400G traffic")
+        check_lp(row, graph, route, tr, info, allow_unproven=True)
+        lines.append(f"control n={lanes.n} seed={seed} {kind}[{i}] {original} -> {row['traffic_sha']} "
+                     f"{row['status']} {row['verdict']} feasible={row['r_feasible']} "
+                     f"split={row['r_split']} {row['elapsed_s']:.3f}s")
+    require(batch["control_summary"] == fixed.summarize([{"records": rows}]), "H control summary")
+    return lines
+
+
+def verify_breakout(record):
+    cfg, logged = provenance(record, BREAKOUT)
+    source = follow._read(cfg["source"])
+    lines, findings = [], []
+    order = [(case, stage) for case in cfg["cases"] for stage in ("historical", "holdout")]
+    for (case, stage), batch in zip(order, record["result"]["batches"], strict=True):
+        ports, lanes = breakout.candidates(case, cfg["units"])
+        require(batch["stage"] == stage and batch["case"] == case
+                and batch["baseline"] == pc.baseline(case), "H stage or Clos reference")
+        sample_lines, summary = audit_fixed_draws(cfg, stage, batch, lanes)
+        lines.extend(sample_lines)
+        check_lane_units(case, cfg, ports, lanes, batch)
+        findings.append(f"{case['gpus']} GPUs {stage} {summary['counts']}, "
+                        f"{summary['strict_flows']} flows within capacity using 100G lanes")
+        if stage == "historical":
+            old = breakout.history(cfg, source, case)
+            lines.extend(control_lines(cfg, batch, ports, lanes, old))
+            findings.append(f"{case['gpus']} GPUs additional controls {batch['control_summary']['counts']}")
+        else:
+            require("controls" not in batch and "control_summary" not in batch, "H leaked controls")
+    require(logged == lines, "H does not match log")
+    return len(lines), findings
+
+
 def verify_fixed(record):
     cfg, logged = provenance(record, FIXED)
     lines, findings = [], []
@@ -367,14 +461,8 @@ def verify_fixed(record):
         base = pc.baseline(case)
         require(batch["stage"] == stage and batch["case"] == case and batch["baseline"] == base
                 and batch["cost"] == pc.cost(case, base, cand), "G stage or physical cost")
-        reports = [fixed_plant(cand, cfg, stage, seed, block)
-                   for seed, block in zip(cfg[stage + "_seeds"], batch["blocks"], strict=True)]
-        # Within each wave the log has one row per seed, then the next draw.
-        for start in range(0, len(reports), cfg["workers"]):
-            for wave in zip(*reports[start:start + cfg["workers"]], strict=True):
-                lines.extend(wave)
-        summary = fixed.summarize(batch["blocks"])
-        require(summary == batch["summary"], "G counts or loads")
+        sample_lines, summary = audit_fixed_draws(cfg, stage, batch, cand)
+        lines.extend(sample_lines)
         findings.append(f"{case['gpus']} GPUs n={cand.n} {stage} {summary['counts']}, "
                         f"{summary['strict_flows']} flows within unit capacity")
     require(logged == lines, "G does not match log")
@@ -382,6 +470,8 @@ def verify_fixed(record):
 
 
 def validate(record, name=NAME):
+    if name == BREAKOUT:
+        return verify_breakout(record)
     if name == FIXED:
         return verify_fixed(record)
     if name in (REASSIGNED, TIGHT):
@@ -400,7 +490,8 @@ def validate(record, name=NAME):
 def check(gate, newest_result, notes):
     original = None
     for unit, name in (("P3-U20C", NAME), ("P3-U20D", EXTENSION), ("P3-U20E", SHARED),
-                       ("P3-U20F", REASSIGNED), ("P3-U20F2", TIGHT), ("P3-U20G", FIXED)):
+                       ("P3-U20F", REASSIGNED), ("P3-U20F2", TIGHT), ("P3-U20G", FIXED),
+                       ("P3-U20H", BREAKOUT)):
         try:
             record = newest_result(name)
             count, findings = validate(record, name)
@@ -416,6 +507,9 @@ def check(gate, newest_result, notes):
         if name == SHARED:
             gate(unit, "original and reassigned permutations, all path prices", True,
                  f"{count} LP inputs", "pinned source records and valid unrestricted bounds")
+        elif name == BREAKOUT:
+            gate(unit, "four-lane breakout and same-demand controls", True,
+                 f"{count} LPs", "fixed physical budgets, all controls and attack trials verified")
         elif name == FIXED:
             gate(unit, "fixed designs, six draws and all reassignment trials", True,
                  f"{count} LPs", "reconstructed plants, historical and new seeds separate")

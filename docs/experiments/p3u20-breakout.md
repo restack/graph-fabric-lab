@@ -63,7 +63,7 @@ NIC 1개당 100G 네 단위를 보내고 패브릭 포트 1개당 네 레인을 
 uv run rnglab run experiments/p3u20-breakout.yaml
 ```
 
-이 실험의 `result.json`을 읽는 게이트: 없음.
+이 실험의 `result.json`을 읽는 게이트: [`scripts/gate_units/p3u20.py`](../../scripts/gate_units/p3u20.py).
 
 ## 최근 실행
 

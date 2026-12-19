@@ -109,3 +109,71 @@ def test_small_four_lane_run(plan, monkeypatch):
     assert all(b["summary"]["strict_flows"] == 6 for b in data["batches"])
     assert [r["kind"] for r in old["controls"]] == ["u8_counting"]*3 + ["a_plant", "a_template"]
     assert all(r["traffic_sha"] != r["original_sha"] for r in old["controls"])
+
+@pytest.fixture(scope="module")
+def synthetic():
+    from importlib.util import module_from_spec, spec_from_file_location
+
+    class Capture:
+        def __init__(self):
+            self.lines = []
+
+        def info(self, template, *args):
+            self.lines.append(template % args)
+
+    spec = spec_from_file_location("check_h", ROOT / "scripts/gate_units/p3u20.py")
+    gate = module_from_spec(spec)
+    spec.loader.exec_module(gate)
+    cfg = yaml.safe_load((ROOT / "experiments/p3u20-breakout.yaml").read_text())
+    old = tiny(cfg)
+    capture = Capture()
+    with pytest.MonkeyPatch.context() as change:
+        change.setattr(h.follow, "_read", lambda _: old)
+        result = h.run(cfg, capture)
+    return gate, cfg, old, result, capture.lines
+
+
+def test_both_samples_and_all_reference_pairs_are_checked(synthetic, monkeypatch):
+    gate, cfg, old, result, lines = synthetic
+    monkeypatch.setattr(gate.follow, "_read", lambda _: old)
+    monkeypatch.setattr(gate, "provenance", lambda *_: (cfg, lines))
+    total, messages = gate.validate({"result": result}, gate.BREAKOUT)
+    assert total == 17 and len(messages) == 3
+
+
+@pytest.mark.parametrize("field", ["physical", "lanes", "speed", "plant", "original", "dual_role",
+                                   "input", "control", "stage", "leak", "summary", "log", "flow"])
+def test_breakout_rejects_changed_units_and_mixed_samples(synthetic, monkeypatch, field):
+    gate, *sample = synthetic
+    cfg, old, result, lines = copy.deepcopy(sample)
+    original, fresh = result["batches"]
+    if field == "physical":
+        fresh["cost"]["allocated_fabric_ports"] *= 4
+    elif field == "lanes":
+        original["cost"]["allocated_100g_pairs"] //= 4
+    elif field == "speed":
+        cfg["units"]["nic_gbps"] //= 4
+    elif field == "plant":
+        fresh["blocks"][0]["plant"]["active_links"] += 1
+    elif field == "original":
+        original["controls"][0]["original_sha"] = "bad"
+    elif field == "dual_role":
+        original["controls"][0]["kind"] = "search"
+    elif field == "input":
+        original["controls"][0]["traffic_sha"] = original["controls"][0]["original_sha"]
+    elif field == "control":
+        original["controls"].pop()
+    elif field == "stage":
+        fresh["stage"] = "historical"
+    elif field == "leak":
+        fresh["controls"] = original["controls"]
+    elif field == "summary":
+        original["control_summary"]["strict_flows"] -= 1
+    elif field == "flow":
+        original["controls"][0]["upper"]["den"] += 1
+    else:
+        lines.pop()
+    monkeypatch.setattr(gate.follow, "_read", lambda _: old)
+    monkeypatch.setattr(gate, "provenance", lambda *_: (cfg, lines))
+    with pytest.raises(ValueError):
+        gate.validate({"result": result}, gate.BREAKOUT)
