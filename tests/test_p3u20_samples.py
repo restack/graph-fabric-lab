@@ -1,11 +1,15 @@
 """Pin the original validation failure separately from the expanded sample."""
 
+import csv
+import hashlib
 import json
 from collections import Counter
 from fractions import Fraction
 from pathlib import Path
 
 import pytest
+
+from rnglab.experiments import adversarial_audit as aa
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -93,3 +97,36 @@ def test_partial_log_is_reproduced_without_inflating_the_count(studies):
     old = observations(interrupted)
     assert len(old) == 168
     assert old == observations(completed)[:len(old)]
+
+def test_a_and_b_reproduce_the_same_six_physical_witnesses(studies):
+    a = read("baseline")["result"]
+    b = read("screen")["result"]
+    c, _ = studies
+    table = csv.DictReader(b["points"], fieldnames=b["columns"], delimiter="\t")
+    screen = {(int(r["gpus"]), int(r["n"]), int(r["seed"])): r for r in table}
+    plants = {(f["gpus"], f["seed"]): f["plant"] for f in a["fabrics"]}
+    cases = {x["case"]["gpus"]: x for x in c["result"]["cases"]}
+    tested = set()
+    for w in a["witnesses"]:
+        if w["role"] == "template":
+            continue  # This 48-lane superset is deliberately outside the scan.
+        gpus, n, seed = w["gpus"], w["n"], w["seed"]
+        key = (gpus, n, seed)
+        r, p = screen[key], plants[gpus, seed]
+        assert r["status"] == "overloaded"
+        assert int(r["d"]) == w["d"] == p["d"]
+        assert int(r["U"]) == w["units"] == p["arc_units"]
+        assert int(r["links"]) == p["links"]
+        assert int(r["distinct_pairs"]) == p["distinct_pairs"]
+        assert int(r["R1"]) == w["required_at_r1"]
+        assert Fraction(r["r_star"]) == Fraction(w["num"], w["den"])
+        sigma = aa.unpack(w["sigma"], "<u2").astype("<i8")
+        assert hashlib.sha256(sigma.tobytes()).hexdigest()[:16] == r["sigma_sha"]
+        entry = next(t for t in cases[gpus]["attempts"] if t["n"] == n)
+        assert entry["verdict"] == "capacity"
+        bound = entry["bound"]
+        if bound["seed"] == seed:
+            assert bound["traffic_sha"] == w["traffic_sha"]
+            assert Fraction(bound["needed"], bound["scale"]) == Fraction(r["g_lambda"])
+        tested.add(key)
+    assert tested == {(g, n, s) for g, n in [(20480, 147), (81920, 291)] for s in range(1, 4)}
