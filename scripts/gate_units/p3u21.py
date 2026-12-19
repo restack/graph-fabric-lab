@@ -137,7 +137,13 @@ def check_trace(row, inputs):
             and trace["downlink_packets"] - trace["trimmed_packets"] >= inputs["wire_bytes"] // header["mtu"],
             "packet accounting")
     require(0 < trace["fabric_hops_packets"] <= inputs["max_switch_hops"], "hop count")
+    # Every completed connection has exactly one uplink row and one downlink row.
     lanes = 2 * inputs["fabric_links"]
+    width = trace["fabric_lanes"]
+    require(type(trace["trace_rows"]) is int and width["mean"] == (trace["trace_rows"] - 2 * n) / n
+            and 0 <= width["min"] <= width["mean"] <= width["max"] <= lanes, "trace row accounting")
+    require(trace["fabric_hops"] == (width["mean"] if row["mode"] == "single" else trace["fabric_hops_packets"]),
+            "inconsistent hop mean")
     for field, unit in (("lanes_window", "bytes"), ("lanes_trace", "packets")):
         stats = trace[field]
         require(stats["lanes"] == lanes and 0 < stats["used"] <= lanes
@@ -147,6 +153,9 @@ def check_trace(row, inputs):
     require(trace["max_link_bytes"] == trace["lanes_window"]["max_bytes"], "peak bytes")
     first = trace["first_hop"]
     require(0 < first["connections"] <= n, "nonlocal connections")
+    require(type(first["revisit_connections"]) is int and 0 <= first["revisit_connections"] <= first["connections"],
+            "source revisits")
+    require(first["source_neighbors"]["mean"] <= first["source_egress_lanes"]["mean"], "neighbor count")
     for field in ("source_egress_lanes", "source_neighbors"):
         spread = first[field]
         require(0 < spread["min"] <= spread["mean"] <= spread["max"] <= lanes, "first-hop usage")
@@ -174,6 +183,7 @@ def check_packet(cfg, static, mode, row, engine, commit, evidence=None):
     packets = inputs["wire_bytes"] // header["mtu"]
     serialized = inputs["payload_bytes"] + packets * 64
     require(int(finish.max()) * inputs["hosts"] >= 20 * serialized, "400G NIC serialization")
+    require(int(finish.min()) * inputs["connections"] >= 20 * serialized, "transfer exceeds 400G")
     if mode == "single":
         require(int(finish.min()) * inputs["hosts"] >= 80 * serialized, "one 100G path carried more than its rate")
     check_trace(row, inputs)
@@ -202,11 +212,40 @@ def compare_checkpoint(path, row):
     require(archive.matches(cached | {"from_checkpoint": row["from_checkpoint"]}, row), "checkpoint differs")
 
 
+def check_schedule(scene, row):
+    """Check individual finish times against the reconstructed triggers, including non-tail flows."""
+    s, trace = scene.schedule, row["trace"]
+    nonlocal_flows = np.count_nonzero(scene.hosts.switch[s.src] != scene.hosts.switch[s.dst])
+    require(nonlocal_flows == trace["first_hop"]["connections"], "wrong locality")
+    for kind in ("lanes_window", "lanes_trace"):
+        top = trace[kind]["busiest"]
+        link = top["link"]
+        require((top["tail"], top["head"]) == (scene.links.tail[link], scene.links.head[link]), "wrong lane")
+    if not s.barriers:
+        return
+    finish = finishes(row, scene.inputs)
+    triggers, waiting = s.signals >= 0, s.after >= 0
+    opened = np.zeros(s.barriers, dtype=np.int64)
+    np.maximum.at(opened, s.signals[triggers], finish[triggers])
+    # U21 uses one expert per barrier and seven equally sized replies per expert.
+    waits = s.after[waiting]
+    payload = s.size[waiting]
+    serialization = (payload + 64 * ((payload + 4031) // 4032)) * 20
+    elapsed = finish[waiting] - opened[waits]
+    require((elapsed >= serialization).all(), "combine before barrier or transfer faster than 400G")
+    last = np.zeros_like(opened)
+    np.maximum.at(last, waits, elapsed)
+    demand = np.zeros_like(opened)
+    np.add.at(demand, waits, serialization)
+    require((last >= demand).all(), "combine group exceeds 400G")
+
+
 def replay(cfg, static, temp, local, resolve, jobs=()):
     case, inputs = static["case"], static["inputs"]
     scene = bi.export(cfg, case, temp)
     require(archive.matches(scene.inputs, inputs), "graph, demand, speed or schedule mismatch")
     for row, evidence in jobs:
+        check_schedule(scene, row)
         if evidence is not None:
             for item in evidence["exceptions"]:
                 i, src, dst, size = map(int, item["receiver"].split()[:4])

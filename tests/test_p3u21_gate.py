@@ -6,6 +6,7 @@ import json
 
 import pytest
 
+from rnglab.experiments import adversarial_audit as aa
 from rnglab.experiments import breakout_inputs as bi
 
 
@@ -56,6 +57,7 @@ def test_decision_is_mean_of_pairs_both_collectives(gate):
     ("mode", "reps"), ("output_sha256", ""), ("finish_ps", "eA=="),
     ("trace.illegal", 1), ("trace.untraced", 1), ("trace.unfinished", 1),
     ("trace.downlink_packets", 0), ("trace.multipath", 1), ("trace.malformed.flow_size", 1),
+    ("trace.fabric_lanes.mean", 2.), ("trace.fabric_hops", 0.1), ("trace.first_hop.revisit_connections", -1),
     ("header.linkspeed_bps", 400_000_000_000), ("header.nic_bps", 100_000_000_000),
     ("header.nic_bdp_pkt", 35), ("header.rtt_ps", 0), ("header.queue_bytes", 0),
     ("completion.t_s", 0.0), ("completion.t_over_nic", float("nan")),
@@ -84,3 +86,36 @@ def test_reject_bad_lp(gate, pilot, field, value):
     case, modes = next(bi.cases(pilot["config"]))
     with pytest.raises(ValueError):
         gate.check_static(pilot["config"], case, modes, row, pilot["git"]["commit"])
+
+
+@pytest.fixture(scope="module")
+def moe(pilot, tmp_path_factory):
+    record = next(x for x in pilot["result"]["records"] if x["case"]["workload"] == "all_to_all")
+    scene = bi.export(pilot["config"], record["case"], tmp_path_factory.mktemp("moe"))
+    return scene, record
+
+
+@pytest.mark.parametrize("bad", ["early", "bandwidth", "locality", "link"])
+def test_rebuild_packet_schedule(gate, moe, bad):
+    scene, valid = moe
+    row = copy.deepcopy(valid)
+    gate.check_schedule(scene, row)
+    s = scene.schedule
+    if bad == "locality":
+        row["trace"]["first_hop"]["connections"] -= 1
+    elif bad == "link":
+        row["trace"]["lanes_trace"]["busiest"]["tail"] = -1
+    else:
+        finish = aa.unpack(row["finish_ps"], "<i8").copy()
+        original = finish.max()
+        # Use a non-tail group. Its dispatch times put a lower bound on all seven replies.
+        b = int(s.after[finish.argmax()] + 1) % s.barriers
+        start = finish[s.signals == b].max()
+        if bad == "early":
+            finish[s.after == b] = start
+        else:
+            finish[s.after == b] = start + 20 * (62500 + 16 * 64)
+        assert original == finish.max()
+        row["finish_ps"] = aa.pack(finish, "<i8")
+    with pytest.raises(ValueError):
+        gate.check_schedule(scene, row)
