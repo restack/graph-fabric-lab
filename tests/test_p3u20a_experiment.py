@@ -215,8 +215,9 @@ def test_time_limit_stops_the_remaining_lps(monkeypatch):
     out = pb.run(config, LOG)
     assert len(calls) == 1 and len(out["early_stop"]) == 1 and "time budget" in out["early_stop"][0]
     assert out["summary"]["lps"]["classes"] == {"not_run": 6, "unresolved": 1}
-    record = {"experiment": gate.NAME, "kind": "physical_baseline", "git": {"commit": "a" * 40, "dirty": False},
-              "config": config, "result": json.loads(json.dumps(out))}
+    record = {"experiment": gate.NAME, "kind": "physical_baseline", "run": "20261219T000000Z-aaaaaaa", "seeds": [1],
+              "git": {"commit": "a" * 40, "dirty": False}, "started_utc": "2026-12-19T00:00:00+00:00",
+              "elapsed_s": 3600.0, "config": config, "result": json.loads(json.dumps(out))}
     facts = gate.audit(record, config)
     assert "1 at a time limit" in facts["budget"]
     record["result"]["early_stop"] = []
