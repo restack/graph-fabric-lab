@@ -164,8 +164,9 @@ def solve(cand, config, seed, kind, index, *, sigma=None):
     # Save an independently checkable proof in the direction that matters.
     tol = config["pass_tolerance"]
     if aa.classify(row, None, tol) == "pass":
-        # F2 seeks an exact flow at one, retaining the original pass tolerance.
-        goal = Fraction(1) if "refine" in config else 1 + Fraction(str(tol))
+        # F2 and G seek exact flows at one, retaining the original pass tolerance.
+        strict = "refine" in config or config.get("strict_witness", False)
+        goal = Fraction(1) if strict else 1 + Fraction(str(tol))
         row["upper"] = witness.primal(topo, route, tr, c, x, columns, goal)
     elif duals.size and (lengths := aa.lengths_from_duals(np.abs(duals), 1, 32)) is not None:
         prices = aa.pack(lengths, "<u4")
