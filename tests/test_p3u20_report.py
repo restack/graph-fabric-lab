@@ -154,3 +154,17 @@ def test_matched_traffic_uses_only_the_thirty_original_u8_draws(breakout):
         assert comparison.shape == (15, 3)
         assert (comparison[:, 2] < comparison[:, 1]).all()
         assert (comparison[:, 2] < comparison[:, 0]).sum() == better
+
+
+def test_unrestricted_bound_is_compared_to_the_same_attack(breakout):
+    batch = deepcopy(breakout[0])
+    for _, unrestricted, restricted, upper in report.path_bounds(batch):
+        assert unrestricted <= upper <= 1 and restricted is None
+    stress = batch["blocks"][0]["stress"]
+    stress["num"] = 2 * stress["den"]
+    with pytest.raises(ValueError, match="contradicts"):
+        list(report.path_bounds(batch))
+    row = batch["blocks"][0]["records"][-1]
+    row["fabric_sha256"] = "other graph"
+    with pytest.raises(ValueError, match="moved between plants"):
+        list(report.path_bounds(batch))

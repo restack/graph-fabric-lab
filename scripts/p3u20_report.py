@@ -218,6 +218,20 @@ def fixed_evidence(rows):
     return len(good), len(high), len(unsure)
 
 
+def path_bounds(batch):
+    """Compare the two price bounds only for the selected reassignment in each plant."""
+    for block in batch["blocks"]:
+        row, = [r for r in block["records"] if r["kind"] == "reassigned"]
+        if row["seed"] != block["plant"]["seed"] or row["fabric_sha256"] != block["plant"]["sha256"]:
+            raise ValueError("reassigned input moved between plants")
+        any_path = bound(block["stress"])
+        restricted = bound(row["lower"]) if "lower" in row else None
+        upper = bound(row["upper"]) if "upper" in row else None
+        if upper is not None and upper < max(any_path, restricted or 0):
+            raise ValueError("selected attack contradicts its flow")
+        yield row["seed"], any_path, restricted, upper
+
+
 def report_fixed(batch):
     n = batch["case"]["n"]
     plants = [b["plant"] for b in batch["blocks"]]
@@ -230,6 +244,14 @@ def report_fixed(batch):
     attacks = [b["stress"] for b in batch["blocks"]]
     print("distinct stress candidates", sum(a["distinct"] for a in attacks),
           "unrestricted lower", summary([float(bound(a)) for a in attacks]))
+    for seed, any_path, restricted, upper in path_bounds(batch):
+        if upper is None or upper > 1:
+            print("selected attack", seed, "unrestricted lower", any_path,
+                  "Spraypoint lower", restricted, "upper", upper)
+    if "d" in batch["case"]:
+        standard = [r for b in batch["blocks"] for r in b["records"] if r["kind"] != "reassigned"]
+        print("five original draws per plant", dict(Counter(r["verdict"] for r in standard)),
+              "strict", fixed_evidence(standard))
     all_rows = []
     for label, rows in groups(batch).items():
         all_rows.extend(rows)
