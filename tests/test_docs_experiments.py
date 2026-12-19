@@ -3,6 +3,7 @@ import shutil
 from pathlib import Path
 
 import pytest
+import yaml
 
 REPO = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("docs_experiments", REPO / "scripts" / "docs_experiments.py")
@@ -12,6 +13,13 @@ spec.loader.exec_module(docs)
 
 def test_experiment_pages_match_configs_and_runs():
     assert docs.main(["--check"]) == 0, "run: uv run python scripts/docs_experiments.py"
+
+
+@pytest.mark.parametrize("experiment", ["p3u21-pilot", "p3u21-packets-20480", "p3u21-packets-81920"])
+def test_breakout_index_includes_physical_wiring_and_both_controls(experiment):
+    config = yaml.safe_load((REPO / "experiments" / f"{experiment}.yaml").read_text())
+    assert docs.topologies(config) == ["random_regular", "shufflebox", "rail_fat_tree"]
+    assert docs.routings(config) == [docs.SPRAYPOINT_PAGE, docs.SHORTEST_PAGE]
 
 
 def _stale(page: Path) -> None:
