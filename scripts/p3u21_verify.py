@@ -78,24 +78,24 @@ def matrix(gpus, work, seed, sigma, pilot):
             h.update(f"{b}->{a} id {i} trigger {b + 1} size {amount}\n".encode())
         for i in range(1, n + 1):
             h.update(f"trigger id {i} barrier count 7\n".encode())
-    # On H, the first n % racks ToRs get one extra NIC. Local traffic
-    # never enters a 100G lane and cannot establish a striping result.
-    remote = None
-    if not triggers:
-        racks = JOB[gpus][1]
-        low, extra = divmod(n, racks)
-        tor = np.repeat(np.arange(racks), low + (np.arange(racks) < extra))
-        a, b = np.asarray(pairs).T
-        remote = tor[a] != tor[b]
-    return h.hexdigest(), amount, count, incoming, remote
+    # Equal endpoint IDs need not be equally local on the two leaf layouts.
+    # Combine reverses the same pairs, retaining their locality.
+    racks = JOB[gpus][1]
+    low, extra = divmod(n, racks)
+    tor = np.repeat(np.arange(racks), low + (np.arange(racks) < extra))
+    leaf = np.arange(n) // {20480: 32, 81920: 64}[gpus]
+    a, b = np.asarray(pairs).T
+    repeat = 2 if triggers else 1
+    rng = np.tile(tor[a] != tor[b], repeat)
+    clos = np.tile(leaf[a] != leaf[b], repeat)
+    return h.hexdigest(), amount, count, incoming, dict(breakout=rng, rng=rng, fat_tree=clos)
 
 
-def lane_rates(finish, size, remote, trace):
+def lane_rates(finish, size, remote):
     """Sender-completion payload rates for the single-transfer-per-NIC H jobs."""
     out = dict(remote_flows=None, above_100g=None, remote_min=None, remote_median=None, remote_max=None)
     if remote is not None:
         ends = finish[remote]
-        require(ends.size == trace["first_hop"]["connections"], "wrong inter-ToR count")
         rates = 8000 * size / ends
         out.update(remote_flows=int(ends.size), above_100g=int(np.count_nonzero(8000 * size > 100 * ends)),
                    remote_min=float(rates.min()), remote_median=float(np.median(rates)), remote_max=float(rates.max()))
@@ -181,7 +181,8 @@ def verify(record, gpus, pilot=False, *, rts_events=None):
         block = physical[seed]
         if (seed, w) not in matrices:
             matrices[seed, w] = matrix(gpus, w, seed, block["stress"]["sigma"], pilot)
-        digest, size, count, incoming, remote = matrices[seed, w]
+        digest, size, count, incoming, masks = matrices[seed, w]
+        remote = masks[fabric]
         per_nic = count // n
         # The overlay reports cumulative ACKs in MTU units. A final short
         # packet serializes only the remaining payload and its header.
@@ -228,6 +229,7 @@ def verify(record, gpus, pilot=False, *, rts_events=None):
         end = int(finish.max())
         trace = job["trace"]
         require(not any(trace[k] for k in ("illegal", "unfinished", "untraced")), "trace errors")
+        require(trace["first_hop"]["connections"] == int(remote.sum()), "wrong locality")
         require(end >= serial_ps and round(1e12 * job["completion"]["t_s"]) == end, f"makespan {key}")
         lane = 100 if fabric == "breakout" else 400
         require(job["header"]["linkspeed_bps"] == lane * 10**9 and job["header"]["nic_bps"] == 400 * 10**9,
@@ -244,7 +246,8 @@ def verify(record, gpus, pilot=False, *, rts_events=None):
                          trimmed=trace["trimmed_packets"], packets=trace["data_packets"], trace_rows=trace["trace_rows"],
                          peak_attempt=packet_peak / allowance, peak_wire=byte_peak / allowance,
                          lp=st["lp_r"], even=st["ecmp_r"], split=st["split_r"], rounded=st["quantized_r"],
-                         **lane_rates(finish, size, remote if fabric == "breakout" else None, trace)))
+                         local=int(count - remote.sum()), connections=count,
+                         **lane_rates(finish, size, remote if fabric == "breakout" and incoming is None else None)))
     require(checked == set(statics) and not grid, "unaccounted input")
     return rows
 

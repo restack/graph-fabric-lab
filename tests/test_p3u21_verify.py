@@ -48,10 +48,22 @@ def test_pilot_from_raw_times(tool, pilot):
     assert single["remote_max"] < 100
 
 
+def test_same_ids_different_locality(tool, pilot):
+    bad = copy.deepcopy(pilot)
+    jobs = bad["result"]["records"]
+    ring = [x for x in jobs if x["case"]["workload"] == "ring"]
+    rng = next(x for x in ring if x["case"]["fabric"] == "breakout")
+    tree = next(x for x in ring if x["case"]["fabric"] == "fat_tree")
+    assert rng["trace"]["first_hop"]["connections"] == 2560 - 14
+    assert tree["trace"]["first_hop"]["connections"] == 2560 - 29
+    tree["trace"]["first_hop"]["connections"] = rng["trace"]["first_hop"]["connections"]
+    with pytest.raises(ValueError, match="locality"):
+        tool.verify(bad, 20480, pilot=True)
+
+
 def test_only_remote_connections_strictly_above_one_lane(tool):
     # One local transfer, one at the line rate, one faster and one slower.
-    rates = tool.lane_rates(np.array([200, 800, 400, 1600]), 10, np.array([False, True, True, True]),
-                            {"first_hop": {"connections": 3}})
+    rates = tool.lane_rates(np.array([200, 800, 400, 1600]), 10, np.array([False, True, True, True]))
     assert rates == dict(remote_flows=3, above_100g=1, remote_min=50., remote_median=100., remote_max=200.)
 
 
