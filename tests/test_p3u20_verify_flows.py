@@ -64,3 +64,20 @@ def test_missing_evidence():
     row["verdict"] = "proven_overload"
     with pytest.raises(ValueError, match="missing price bound"):
         verify.replay(*inputs, row)
+
+
+def test_directed_distances_over_parallel_cables():
+    (m, _, sigma, demand), _ = example()
+    # Direct cost six, the two-hop detour costs three plus three.
+    def proof(entries):
+        return dict(prices=base64.b64encode(zlib.compress(bytes(entries))).decode(), num=2, den=5)
+
+    p = proof([6, 3, 3, 6, 6, 3])
+    counts = verify.unrestricted(m, sigma, demand, p)
+    assert counts == dict(prices=1, pairs=3, longer=0, overloads=0)
+    with pytest.raises(ValueError, match="below six"):
+        verify.unrestricted(m, sigma, demand, proof([6, 2, 3, 6, 6, 3]))
+    with pytest.raises(ValueError, match="price bound"):
+        verify.unrestricted(m, sigma, demand, dict(p, den=4))
+    with pytest.raises(ValueError, match="price vector"):
+        verify.unrestricted(m, sigma, demand, proof([6]))

@@ -14,10 +14,12 @@ from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
+from scipy.sparse.csgraph import dijkstra
 
 from rnglab.experiments import physical_breakout as breakout
 from rnglab.experiments import physical_crossover as pc
 from rnglab.experiments import reassigned_load as follow
+from rnglab.experiments import shared_links as sl
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -115,6 +117,38 @@ def replay(m, hops, sigma, demand, row):
             require(Fraction(num, den) <= peak, "inconsistent bounds")
 
 
+def unrestricted(m, sigma, demand, proof):
+    """Check E's six-unit bound by taking actual shortest paths on priced cables."""
+    n = m.shape[0]
+    require(np.array_equal(np.sort(sigma), np.arange(n)) and np.array_equal(demand[sigma], demand),
+            "unexpected price input")
+    prices = np.frombuffer(zlib.decompress(base64.b64decode(proof["prices"], validate=True)), dtype="u1")
+    require(len(prices) == np.count_nonzero(m) and prices.min() > 0, "unexpected price vector")
+    cost = np.zeros_like(m)
+    cost[m > 0] = prices
+    # At these sizes all integer path costs are well below 2**53.
+    shortest = dijkstra(cost, directed=True)[np.arange(n), sigma]
+    require(np.isfinite(shortest).all() and np.all(shortest >= 6), "unrestricted distance below six")
+    r = Fraction(6 * int(demand.sum()), int((cost * m).sum()))
+    require((r.numerator, r.denominator) == (proof["num"], proof["den"]), "unrestricted price bound")
+    return Counter(prices=1, pairs=n, longer=int((shortest > 6).sum()), overloads=int(r > Fraction(10001, 10000)))
+
+
+def verify_shared(record):
+    counts = Counter()
+    for batch, block in zip(sl.batches(record["config"]), record["result"]["blocks"], strict=True):
+        meta, graph, _, _, pairs, attack = batch
+        m = cables(graph, 7)
+        lo, rem = divmod(meta["gpus"] // 8, graph.n)
+        demand = lo + (np.arange(graph.n) < rem).astype(np.int64)
+        for (_, sigma), proof in zip(pairs, block["original"], strict=True):
+            counts.update(unrestricted(m, sigma, demand, proof))
+        if attack:
+            stress = block["stress"]
+            counts.update(unrestricted(m, np.asarray(stress["sigma"]), demand, stress))
+    return counts
+
+
 def instances(record):
     """Yield the original, repeated and refined problems separately."""
     cfg, data = record["config"], record["result"]
@@ -124,13 +158,13 @@ def instances(record):
             for sample in [*result["attempts"], result["holdout"]]:
                 if sample and "records" in sample:
                     for row in sorted(sample["records"], key=lambda r: r["seed"]):
-                        yield case, pc.candidate(case, sample["n"]), row, None
+                        yield case, pc.candidate(case, sample["n"]), row, None, None
     elif record["kind"] == "reassigned_load":
         winners = follow.inventory(cfg)
         for sample in data["cases"]:
             case = sample["case"]
             for row in sample["records"]:
-                yield case, pc.candidate(case, case["n"]), row, winners[case["gpus"], row["seed"]]["sigma"]
+                yield case, pc.candidate(case, case["n"]), row, winners[case["gpus"], row["seed"]]["sigma"], None
     else:
         for sample in data["batches"]:
             case = sample["case"]
@@ -140,19 +174,19 @@ def instances(record):
                 cand = pc.candidate(case, case["n"])
             for block in sample["blocks"]:
                 for row in block["records"]:
-                    sigma = block["stress"]["sigma"] if row["kind"] == "reassigned" else None
-                    yield case, cand, row, sigma
+                    stress = block["stress"] if row["kind"] == "reassigned" else None
+                    yield case, cand, row, stress["sigma"] if stress is not None else None, stress
             if "controls" in sample:
                 old = breakout.history(cfg, follow._read(cfg["source"]), case)
                 for row in sample["controls"]:
-                    yield case, cand, row, old[row["seed"]][row["kind"], row["index"]][0]
+                    yield case, cand, row, old[row["seed"]][row["kind"], row["index"]][0], None
 
 
 def verify(record):
     cfg = record["config"]
     factor = 4 if record["kind"] == "physical_breakout" else 1
     counts = Counter()
-    for case, cand, row, explicit in instances(record):
+    for case, cand, row, explicit, stress in instances(record):
         seed = row["seed"]
         graph, route, adj, via, _ = pc.fabric(cand, seed, cfg)
         n = graph.n
@@ -167,6 +201,8 @@ def verify(record):
         payload = np.r_[np.arange(n), sigma].astype("<i8").tobytes() + demand.astype("<f8").tobytes()
         require(hashlib.sha1(payload).hexdigest()[:12] == row["traffic_sha"], "demand or lane units")
         m = cables(graph, cfg["plant"]["max_connectors"])
+        if stress is not None:
+            counts.update(unrestricted(m, sigma, demand, stress))
         replay(m, route.next_hop, sigma, demand, row)
         counts["LPs"] += 1
         for key in ("upper", "lower"):
@@ -178,7 +214,8 @@ if __name__ == "__main__":
     from p3u20_report import RUNS
 
     for name, run in RUNS.items():
-        if name in ("baseline", "screen", "shared-links"):
+        if name in ("baseline", "screen"):
             continue
         path = ROOT / "results" / f"p3u20-{name}" / run / "result.json"
-        print(name, dict(verify(json.loads(path.read_bytes()))), flush=True)
+        check = verify_shared if name == "shared-links" else verify
+        print(name, dict(check(json.loads(path.read_bytes()))), flush=True)
