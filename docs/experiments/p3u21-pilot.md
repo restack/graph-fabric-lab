@@ -6,6 +6,8 @@
 
 시드 1에서 바이트를 1/32로 줄인다. 이 결과는 본실험의 성능 판정에 포함하지 않는다. 빌드 순서는 `third_party/uet-htsim/build.sh`, `scripts/p3u21_build.sh`다.
 
+예비 실행에서 LP 8개가 모두 Optimal이었고 패킷 실행 21개에서 모든 연결이 끝났다. 누락, 포워딩 위반과 수신 바이트 불일치는 없었다. 준비한 가중치 파일을 다시 읽어 병렬 레인 수를 반영한 링크 부하를 검산했다. [측정]
+
 <!-- generated:start -->
 
 ## 설정
@@ -69,10 +71,19 @@
 uv run rnglab run experiments/p3u21-pilot.yaml
 ```
 
-이 실험의 `result.json`을 읽는 게이트: 없음.
+이 실험의 `result.json`을 읽는 게이트: [`scripts/gate_units/p3u21.py`](../../scripts/gate_units/p3u21.py).
 
 ## 최근 실행
 
-`results/`에 git이 무시하지 않는 실행 기록이 없다.
+| 항목 | 값 |
+| --- | --- |
+| 실행 | `20261219T085700Z-d533734` |
+| commit | `d533734` |
+| 시작 (UTC) | 2026-12-19T08:57:00+00:00 |
+| 걸린 시간 | 1분 46초 (106.121 s) |
+| seed | `[1]` |
+| 환경 | python 3.13.9, numpy 2.5.5, scipy 1.18.1, networkx 3.7. 기계 정보는 기록하지 않는다 |
+| 실행 config | 현재 yaml과 같다 |
+| 결과 | [`results/p3u21-pilot/20261219T085700Z-d533734/result.json`](../../results/p3u21-pilot/20261219T085700Z-d533734/result.json), [`run.log`](../../results/p3u21-pilot/20261219T085700Z-d533734/run.log) |
 
 <!-- generated:end -->
