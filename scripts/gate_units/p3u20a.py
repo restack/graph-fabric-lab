@@ -723,10 +723,21 @@ def configured_plan():
         return None
 
 
-def verify(record: dict, *, plan: dict = PLAN, results: Path = ROOT / "results", head: str = "HEAD") -> dict:
-    """The full gate: the record's content (audit), then its run directory, git history and log (evidence)."""
+def newest_run_dir(results: Path) -> Path | None:
+    """The run directory scripts/gates.py's newest_result reads: the last results/<NAME>/*/result.json by name."""
+    runs = sorted((results / NAME).glob("*/result.json"))
+    return runs[-1].parent if runs else None
+
+
+def verify(record: dict, *, plan: dict = PLAN, results: Path = ROOT / "results", head: str = "HEAD",
+           read_from: Path | None = None) -> dict:
+    """The full gate: the record's content (audit), then its run directory, git history and log (evidence).
+    read_from is the directory the record was read from; it must be the record's own run directory."""
     facts = audit(record, plan)
-    facts.update(evidence(record, plan, run_dir_of(record, results), head=head))
+    run_dir = run_dir_of(record, results)
+    need(read_from is None or read_from.resolve() == run_dir.resolve(), "provenance",
+         f"the record was read from {getattr(read_from, 'name', None)}, not its run directory {run_dir.name}")
+    facts.update(evidence(record, plan, run_dir, head=head))
     return facts
 
 
@@ -744,7 +755,7 @@ def check(gate, newest_result, notes) -> None:
         gate(UNIT, "baseline run recorded", False, "no run", f"results/{NAME}/<run>/result.json")
         return
     try:
-        facts = verify(record)
+        facts = verify(record, plan=PLAN, read_from=newest_run_dir(ROOT / "results"))
     except AuditError as error:
         if error.step not in STEPS:
             gate(UNIT, "record readable", False, str(error), "a known audit step")
@@ -811,17 +822,17 @@ def main(argv: list[str] | None = None, results: Path = ROOT / "results") -> int
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--resolve", action="store_true", help="also re-solve every LP after the checks pass")
     args = parser.parse_args(argv)
-    runs = sorted((results / NAME).glob("*/result.json"))
-    if not runs:
+    newest = newest_run_dir(results)
+    if newest is None:
         print(f"FAIL no run under {results / NAME}")
         return 1
-    print(runs[-1])
+    print(newest / "result.json")
     if configured_plan() != PLAN:
         print("FAIL experiments/p3u20-baseline.yaml is not the registered plan")
         return 1
     try:
-        record = json.loads(runs[-1].read_text())
-        facts = verify(record, results=results)
+        record = json.loads((newest / "result.json").read_text())
+        facts = verify(record, plan=PLAN, results=results, read_from=newest)
     except (AuditError, *ERRORS) as error:
         print(f"FAIL {type(error).__name__}: {error}")
         return 1
