@@ -1,4 +1,4 @@
-"""P3-U20 C through F. Verify the ordered search and replay its primal and dual evidence.
+"""P3-U20 C through G. Verify the ordered search and replay its primal and dual evidence.
 
 Run from the repo root with uv run python scripts/gate_units/p3u20.py.
 No LP solver runs here. A holdout failure is a result, not a record defect.
@@ -20,6 +20,7 @@ import numpy as np
 import yaml
 
 from rnglab.experiments import adversarial_audit as aa
+from rnglab.experiments import fixed_confirmation as fixed
 from rnglab.experiments import physical_crossover as pc
 from rnglab.experiments import physical_witness as pw
 from rnglab.experiments import reassigned_load as follow
@@ -31,12 +32,14 @@ EXTENSION = "p3u20-expanded-sample"
 SHARED = "p3u20-shared-links"
 REASSIGNED = "p3u20-reassigned-load"
 TIGHT = "p3u20-reassigned-tight"
+FIXED = "p3u20-fixed-confirmation"
 # Pin each protocol independently. Later analyses do not change earlier results.
 CONFIG_HASH = {NAME: "8e98c9d15744e1944b4b3a9bcdb0c5b054650fdec926f03de621e3ceb6d2d13a",
                EXTENSION: "2ff4684295d12ee930ffb0de8c99c7dfef4d74cbcc87b442ef63c5be61fa8e17",
                SHARED: "8d74adb039e0caf48ec7257f5ecc068ac8956c21db56cfe6531201b80d782bca",
                REASSIGNED: "57fc04c765f0f60c6167f52e55421c8310ea22bffe8e61eee43e2c2946161790",
-               TIGHT: "c785b1b64ae34df67dd2c59cce081e5e4bbff7f85a7a97a02a713ab9116f3e41"}
+               TIGHT: "c785b1b64ae34df67dd2c59cce081e5e4bbff7f85a7a97a02a713ab9116f3e41",
+               FIXED: "70d769117915fb430b7df17157c30339c320a529976a02eb0f1c619cc56e9664"}
 LIMIT = Fraction(10001, 10000)
 
 
@@ -328,7 +331,59 @@ def verify_reassigned(record, name=REASSIGNED):
     return len(lines), findings
 
 
+def fixed_plant(cand, cfg, stage, seed, block):
+    """Rebuild all 75 proposals as well as the six demand and evidence pairs."""
+    graph, route, a, via, plant = pc.fabric(cand, seed, cfg)
+    require(block["plant"] == plant, "G wiring or seed")
+    proof = block["stress"]
+    inspect_stress(graph, proof, cfg["stress"])
+    starts = [aa.sigma_of(pc.matrix(graph, a, via, seed, "counting", i)) for i in range(3)]
+    require(sl.stress(graph, a, via, starts, seed, cfg["stress"]) == proof, "G reassignment replay")
+    bound = Fraction(proof["num"], proof["den"])
+    keys = [("counting", i) for i in range(3)] + [("search", 0), ("search", 1), ("reassigned", 0)]
+    lines = []
+    for row, (kind, i) in zip(block["records"], keys, strict=True):
+        require((row["seed"], row["kind"], row["index"]) == (seed, kind, i), "G draw order")
+        if kind == "reassigned":
+            tr = pc.full_permutation(graph, proof["sigma"])
+        else:
+            tr = pc.matrix(graph, a, via, seed, kind, i)
+        check_lp(row, graph, route, tr, plant, allow_unproven=True)
+        if kind == "reassigned":
+            require(float(bound) <= row["r_split"] + 1e-9, "G contradicts replay")
+            if "upper" in row:
+                u = row["upper"]
+                require(bound <= Fraction(u["num"], u["den"]), "G contradicts feasible flow")
+        lines.append(f"{stage} n={cand.n} seed={seed} {kind}[{i}] {row['traffic_sha']} "
+                     f"{row['status']} {row['verdict']} feasible={row['r_feasible']} "
+                     f"split={row['r_split']} {row['elapsed_s']:.3f}s")
+    return lines
+
+
+def verify_fixed(record):
+    cfg, logged = provenance(record, FIXED)
+    lines, findings = [], []
+    for (case, cand, stage), batch in zip(fixed.design(cfg), record["result"]["batches"], strict=True):
+        base = pc.baseline(case)
+        require(batch["stage"] == stage and batch["case"] == case and batch["baseline"] == base
+                and batch["cost"] == pc.cost(case, base, cand), "G stage or physical cost")
+        reports = [fixed_plant(cand, cfg, stage, seed, block)
+                   for seed, block in zip(cfg[stage + "_seeds"], batch["blocks"], strict=True)]
+        # Within each wave the log has one row per seed, then the next draw.
+        for start in range(0, len(reports), cfg["workers"]):
+            for wave in zip(*reports[start:start + cfg["workers"]], strict=True):
+                lines.extend(wave)
+        summary = fixed.summarize(batch["blocks"])
+        require(summary == batch["summary"], "G counts or loads")
+        findings.append(f"{case['gpus']} GPUs n={cand.n} {stage} {summary['counts']}, "
+                        f"{summary['strict_flows']} flows within unit capacity")
+    require(logged == lines, "G does not match log")
+    return len(lines), findings
+
+
 def validate(record, name=NAME):
+    if name == FIXED:
+        return verify_fixed(record)
     if name in (REASSIGNED, TIGHT):
         return verify_reassigned(record, name)
     if name == SHARED:
@@ -345,7 +400,7 @@ def validate(record, name=NAME):
 def check(gate, newest_result, notes):
     original = None
     for unit, name in (("P3-U20C", NAME), ("P3-U20D", EXTENSION), ("P3-U20E", SHARED),
-                       ("P3-U20F", REASSIGNED), ("P3-U20F2", TIGHT)):
+                       ("P3-U20F", REASSIGNED), ("P3-U20F2", TIGHT), ("P3-U20G", FIXED)):
         try:
             record = newest_result(name)
             count, findings = validate(record, name)
@@ -361,6 +416,9 @@ def check(gate, newest_result, notes):
         if name == SHARED:
             gate(unit, "original and reassigned permutations, all path prices", True,
                  f"{count} LP inputs", "pinned source records and valid unrestricted bounds")
+        elif name == FIXED:
+            gate(unit, "fixed designs, six draws and all reassignment trials", True,
+                 f"{count} LPs", "reconstructed plants, historical and new seeds separate")
         elif name in (REASSIGNED, TIGHT):
             gate(unit, "reassigned demands and Spraypoint evidence", True,
                  f"{count} LPs", "fixed E2 winners tested once per configuration")
