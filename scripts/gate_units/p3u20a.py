@@ -1,11 +1,17 @@
 """P3-U20 A gate: the physical baseline replication, audited from its record (phase3/notes/u20a.md section 4).
 
 Run first:  uv run --frozen rnglab run experiments/p3u20-baseline.yaml
-Optional:   uv run --frozen python scripts/gate_units/p3u20a.py --resolve   (also re-solves every LP)
+Check:      uv run --frozen python scripts/gate_units/p3u20a.py             (same checks as the gate entry)
+Optional:   uv run --frozen python scripts/gate_units/p3u20a.py --resolve   (then also re-solves every LP)
 
-No stored flag or class is trusted. The audit
-- pins the config, a clean commit, and the U8 source record by sha256; matches the registered designs to the
-  source's passing designs and rebuilds every source demand with the U8 generator, by hash;
+No stored flag or class is trusted. check() and the CLI both run verify(): audit() on the record's content,
+then evidence() on its run directory and git history. The replication row and the notes appear only when
+the registered yaml is the plan and every step passes. The audit
+- pins the config, a clean commit, the seed inventory, the run name (UTC start stamp and commit), a positive
+  finite elapsed time, and the U8 source record by sha256; matches the registered designs to the source's
+  passing designs and rebuilds every source demand with the U8 generator, by hash;
+- refuses a row that a dict would silently collapse: duplicate fabrics, source records, LP or witness rows,
+  and LP rows whose identity mixes replay and control fields;
 - rebuilds each plant and template, counts the parallel links of every active fiber path from the routers at
   its two end lanes, and requires that count to be the traced graph and the recorded plant summary;
 - re-derives each counting witness (the permutation from its tie-break stream, the derangement inside NIC
@@ -13,8 +19,13 @@ No stored flag or class is trusted. The audit
 - ties every LP row to its demand, graph and routing by hash, re-runs the routing verifier, recomputes every
   weak-duality bound from its stored lengths with separate shortest-path code, and refuses a bound above the
   row's realized split or feasible ratio (weak duality);
-- reclassifies every LP from the raw numbers and the recomputed checks, refuses `inconsistent`, checks the
-  time budget and the early-stop record, and rebuilds the summary.
+- reclassifies every LP from the raw numbers and the recomputed checks, refuses `inconsistent`, checks
+  positive finite times, the time budget and the early-stop record, and rebuilds the summary with exactly
+  the registered groups.
+The evidence requires the commit to exist and be an ancestor of HEAD with experiments/p3u20-baseline.yaml
+equal to the plan at that commit; the run directory named by the record, its config.yaml byte-equal to that
+committed yaml and its result.json equal to the record; and run.log to hold exactly the lines the run writes
+(header, source, witnesses, one line per LP at log precision, summary, completion at the elapsed time).
 The comparison with the pre-check values of the note's section 1 is the registered replication test.
 """
 
@@ -23,9 +34,12 @@ import base64
 import binascii
 import hashlib
 import json
+import math
 import re
+import subprocess
 import sys
 import zlib
+from datetime import datetime, timedelta
 from fractions import Fraction
 from functools import cache
 from pathlib import Path
@@ -89,8 +103,12 @@ def unpack(text: str, dtype) -> np.ndarray:
 
 
 def number(value) -> bool:
-    """A JSON number (not a bool or a string)."""
-    return isinstance(value, (int, float)) and not isinstance(value, bool)
+    """A finite JSON number (not a bool, a string, NaN or an infinity)."""
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+def positive(value) -> bool:
+    return number(value) and value > 0
 
 
 def demand_sha(src, dst, demand) -> str:
@@ -103,6 +121,16 @@ def nic_loads(des: dict) -> np.ndarray:
     c = np.full(des["n"], des["c_lo"], dtype=np.int64)
     c[: des["count_hi"]] = des["c_hi"]
     return c
+
+
+def start_time(record: dict) -> datetime:
+    """The record's UTC start, which names the run; refuses another offset or a malformed stamp."""
+    try:
+        started = datetime.fromisoformat(record["started_utc"])
+    except (TypeError, ValueError) as error:
+        raise AuditError("config", f"start stamp {record.get('started_utc')!r}: {error}") from error
+    need(started.utcoffset() == timedelta(0), "config", "start stamp is not UTC")
+    return started
 
 
 def frac(text: str) -> Fraction:
@@ -132,12 +160,15 @@ def source_designs(plan: dict, u8: dict) -> dict:
              "source", f"passing design is not {des}")
         need(int(nic_loads(des).sum()) * 8 == des["gpus"] and des["d"] + des["c_hi"] <= des["ports"], "source",
              "NIC loads or ports")
-        records = {(r["seed"], r["kind"], r["index"]): r for r in passing[0]["records"] if r["seed"] in plan["seeds"]}
-        need(sorted(records) == sorted((s, k, i) for s in plan["seeds"] for k, i in SOURCE_DRAWS), "source",
-             f"{des['gpus']}: source records are not seeds x search 0-1, counting 0-2")
+        mine = [r for r in passing[0]["records"] if r["seed"] in plan["seeds"]]
+        records = {(r["seed"], r["kind"], r["index"]): r for r in mine}
+        need(len(records) == len(mine) and sorted(records) == sorted((s, k, i) for s in plan["seeds"]
+                                                                     for k, i in SOURCE_DRAWS), "source",
+             f"{des['gpus']}: source records are not seeds x search 0-1, counting 0-2, once each")
         need(all(r["p"] == des["p"] and r["h"] == des["h"] and r["n"] == des["n"] and r["d"] == des["d"]
                  for r in records.values()), "source", "records on another design")
         out[des["gpus"]] = (des, records)
+    need(len(out) == len(plan["designs"]), "source", "two registered designs share a GPU count")
     return out
 
 
@@ -291,9 +322,14 @@ def audit(record: dict, plan: dict) -> dict:
     step = "config"
     need(record.get("experiment") == plan["experiment"] and record.get("kind") == plan["kind"]
          and record.get("config") == plan, step, "config differs from the registered plan")
-    need(record["git"]["dirty"] is False and re.fullmatch("[0-9a-f]{40}", record["git"]["commit"]) is not None, step,
-         "not a clean commit")
-    facts[step] = f"commit {record['git']['commit'][:7]}, clean"
+    need(record["git"]["dirty"] is False and isinstance(record["git"]["commit"], str)
+         and re.fullmatch("[0-9a-f]{40}", record["git"]["commit"]) is not None, step, "not a clean commit")
+    need(record.get("seeds") == plan["seeds"], step, f"seed inventory {record.get('seeds')} is not {plan['seeds']}")
+    started = start_time(record)
+    need(record.get("run") == f"{started:%Y%m%dT%H%M%SZ}-{record['git']['commit'][:7]}", step,
+         f"run name {record.get('run')!r} is not the start stamp and the commit")
+    need(positive(record.get("elapsed_s")), step, f"elapsed time {record.get('elapsed_s')!r} is not positive")
+    facts[step] = f"commit {record['git']['commit'][:7]}, clean, run {record['run']}, seeds {record['seeds']}"
     out = record["result"]
     tol = Fraction(str(plan["pass_tolerance"]))
     bits = plan["certificate"]["scale_bits"]
@@ -309,10 +345,16 @@ def audit(record: dict, plan: dict) -> dict:
 
     step = "demands"
     fabrics = {(f["gpus"], f["seed"]): f for f in out["fabrics"]}
-    need(sorted(fabrics) == sorted((g, s) for g in designs for s in plan["seeds"]), step, "fabric rows")
+    need(len(fabrics) == len(out["fabrics"]) and sorted(fabrics) == sorted((g, s) for g in designs
+                                                                           for s in plan["seeds"]), step,
+         "fabric rows are not one per design and seed")
     replays = [r for r in out["lps"] if r["group"] == "replay"]
     controls = [r for r in out["lps"] if r["group"] == "control"]
     need(len(replays) + len(controls) == len(out["lps"]), step, "an LP row outside replay and control")
+    need(all(r["witness"] is None and isinstance(r["u8"], dict) and r["graph"] == "plant" for r in replays)
+         and all(r["index"] is None and r["u8"] is None and r["kind"] == "counting" and r["graph"] == "logical"
+                 and r["plant_d"] is None and r["witness"] in ("plant", "template") for r in controls), step,
+         "an LP row's identity mixes replay and control fields")
     keys = sorted((r["gpus"], r["seed"], r["kind"], r["index"]) for r in replays)
     need(keys == sorted((g, s, k, i) for g in designs for s in plan["seeds"] for k, i in SOURCE_DRAWS), step,
          "replay rows are not the source demands, once each")
@@ -425,7 +467,8 @@ def audit(record: dict, plan: dict) -> dict:
             continue
         from rnglab.experiments.adversarial_audit import routing_sha
 
-        need(all(number(r[k]) for k in ("wall_s", "solve_s", "time_limit_s"))
+        need(all(positive(r[k]) for k in ("wall_s", "solve_s", "time_limit_s"))
+             and all(number(r[k]) and r[k] >= 0 for k in ("build_s", "matrix_s", "post_s"))
              and all(r[k] is None or number(r[k]) for k in ("r_feasible", "r_split"))
              and isinstance(r["status"], str), step, f"{tag}: malformed numbers")
         need(r["routing_sha"] == routing_sha(routing), step, f"{tag}: routing")
@@ -462,7 +505,8 @@ def audit(record: dict, plan: dict) -> dict:
     for r in out["lps"]:
         if not ran(r):
             continue
-        need(0 <= r["wall_s"] <= process_s, step, f"an LP process ran {r['wall_s']} s")
+        need(positive(r["wall_s"]) and r["wall_s"] <= min(process_s, record["elapsed_s"]), step,
+             f"an LP process ran {r['wall_s']} s (run {record['elapsed_s']} s)")
         if r["status"].startswith("Time limit"):
             timed_out.append(r)
         elif "solve_s" in r:
@@ -475,6 +519,10 @@ def audit(record: dict, plan: dict) -> dict:
 
     step = "summary"
     s = out["summary"]
+    groups = {f"{g}/{r}" for g, r in plants}
+    need(set(s) == {"replay", "witnesses", "controls", "lps", "inconsistent"}
+         and set(s["replay"]) == {str(g) for g in designs} and set(s["witnesses"]) == groups
+         and set(s["controls"]) == groups, step, "summary groups are not the registered ones")
     for gpus in sorted({r["gpus"] for r in replays}):
         rows = [r for r in replays if r["gpus"] == gpus]
         got = [classes[k] for k in classes if k.startswith(f"replay {gpus} ")]
@@ -529,37 +577,194 @@ def replication(out: dict) -> tuple[bool, str]:
     return ok, "; ".join(parts)
 
 
-STEPS = {"config": "registered config, clean commit", "source": "U8 record and designs pinned",
+STEPS = {"config": "registered config, clean commit, run name, seeds, timing",
+         "source": "U8 record and designs pinned",
          "demands": "30 replay demands rebuilt by hash", "plants": "plants rebuilt from fiber endpoints",
          "witnesses": "counting witnesses recomputed exactly", "bounds": "LP inputs, routings and bounds recomputed",
          "classes": "classes from raw numbers, none inconsistent", "budget": "1 h per LP, 3 at once, 1 thread",
-         "summary": "summary rebuilt"}
+         "summary": "summary rebuilt",
+         "provenance": "commit in history, committed yaml, config copy and result file",
+         "log": "run.log lines at log precision, complete"}
+RUN_NAME = re.compile(r"\d{8}T\d{6}Z-[0-9a-f]{7}")
+LOG_LINE = re.compile(r"(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2},\d{3}) ([A-Z]+) (.*)")
+
+
+# ----- evidence on disk and in git -----
+
+def git(repo: Path, *args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *args], cwd=repo, capture_output=True, check=False)
+
+
+def read(path: Path, step: str) -> bytes:
+    try:
+        return path.read_bytes()
+    except OSError as error:
+        raise AuditError(step, f"{path.name}: {error.strerror or error}") from error
+
+
+def run_dir_of(record: dict, results: Path) -> Path:
+    run = record.get("run")
+    need(isinstance(run, str) and RUN_NAME.fullmatch(run) is not None, "provenance", f"run name {run!r}")
+    return results / NAME / run
+
+
+def evidence(record: dict, plan: dict, run_dir: Path, *, head: str = "HEAD", repo: Path = ROOT) -> dict:
+    """The commit is a commit in this history whose yaml is the plan; the run directory is the record's, its
+    config.yaml is that committed yaml byte for byte, its result.json is the record, and run.log agrees."""
+    step = "provenance"
+    commit = record["git"]["commit"]
+    kind = git(repo, "cat-file", "-t", commit)
+    need(kind.returncode == 0 and kind.stdout.strip() == b"commit", step, f"{commit[:12]} is not a commit here")
+    need(git(repo, "merge-base", "--is-ancestor", commit, head).returncode == 0, step,
+         f"{commit[:7]} is not an ancestor of {head}")
+    shown = git(repo, "show", f"{commit}:experiments/{NAME}.yaml")
+    need(shown.returncode == 0, step, f"experiments/{NAME}.yaml is not in commit {commit[:7]}")
+    try:
+        committed = yaml.safe_load(shown.stdout)
+    except yaml.YAMLError as error:
+        raise AuditError(step, f"committed yaml: {error}") from error
+    need(committed == plan, step, f"the yaml committed at {commit[:7]} is not the plan")
+    need(run_dir.name == record["run"], step, f"run directory {run_dir.name} is not run {record['run']}")
+    need(read(run_dir / "config.yaml", step) == shown.stdout, step, "config.yaml differs from the committed yaml")
+    try:
+        stored = json.loads(read(run_dir / "result.json", step))
+    except ValueError as error:
+        raise AuditError(step, f"result.json: {error}") from error
+    need(stored == record, step, "the record is not the run directory's result.json")
+    facts = {step: f"{commit[:7]} is an ancestor of {head}; committed yaml = config.yaml copy = plan; "
+                   f"result.json is the record"}
+    facts["log"] = check_log(record, plan, read(run_dir / "run.log", "log").decode("utf-8", "replace"))
+    return facts
+
+
+def fmt(value, digits: int = 6) -> str:
+    """The experiment's log format for a ratio or a time."""
+    return "none" if value is None else f"{value:.{digits}f}"
+
+
+def lp_message(row: dict) -> str:
+    """The run.log line of a finished LP, without its leading [t s]."""
+    tag = (f"{row['group']} {row['gpus']} seed {row['seed']} "
+           + (f"{row['kind']} {row['index']}" if row["group"] == "replay" else f"{row['witness']} witness"))
+    cert = row.get("certificate")
+    return (f"{tag}: {row['status']} r_feasible {fmt(row.get('r_feasible'))} r_split {fmt(row.get('r_split'))} "
+            f"r_lb {fmt(cert['r_lb']) if cert else 'none'} ECMP {fmt(row.get('ecmp_r'))} "
+            f"(solve {fmt(row.get('solve_s'), 1)} s, wall {row['wall_s']:.0f} s)")
+
+
+def check_log(record: dict, plan: dict, text: str) -> str:
+    """Every line the run logs, rebuilt from the record: header, source, witnesses, one line per LP at the log's
+    precision (each identity once), the closing summary and the completion line with the run's elapsed time."""
+    step = "log"
+    lines: list[list[str]] = []
+    for line in text.splitlines():
+        m = LOG_LINE.fullmatch(line)
+        if m:
+            lines.append(list(m.groups()))
+        else:
+            need(bool(lines), step, "run.log does not start with a log line")
+            lines[-1][2] += "\n" + line  # a multi-line message
+    need(len(lines) > 0 and all(level == "INFO" for _, level, _ in lines), step, "an empty log or a line above INFO")
+    out, msgs = record["result"], [m for _, _, m in lines]
+    fabrics = {(f["gpus"], f["seed"]): f for f in out["fabrics"]}
+    head = [f"experiment {record['experiment']} kind {record['kind']} seeds {record['seeds']}",
+            f"git commit {record['git']['commit']}",
+            f"source {out['source']['run']} ({out['source']['sha256'][:12]}), {len(out['designs'])} designs, plants "
+            f"{[(p['gpus'], p['role'], p['d']) for p in plan['plants']]}"]
+    for w in out["witnesses"]:
+        f = fabrics[(w["gpus"], w["seed"])][w["role"]]
+        head.append(f"{w['gpus']} GPUs seed {w['seed']} {w['role']} d={w['d']}: {f['links']} links on "
+                    f"{f['distinct_pairs']} pairs (mean {f['mean_neighbors']:.2f} neighbours), counting witness needs "
+                    f"{w['required_at_r1']} of {w['units']} units (excess {w['excess']}), r >= {w['num']}/{w['den']} "
+                    f"= {w['r_lb']:.6f}, {w['class']}")
+    lps = out["lps"]
+    head.append(f"{len(lps)} LPs ({sum(r['group'] == 'replay' for r in lps)} replays, "
+                f"{sum(r['group'] == 'control' for r in lps)} controls), {plan['budget']['workers']} at once, "
+                f"{plan['budget']['process_s']} s per LP process")
+    for i, want in enumerate(head):
+        need(i < len(msgs) and msgs[i] == want, step, f"line {i + 1} is not {want!r}")
+    done = [r for r in lps if ran(r)]
+    expected = {lp_message(r): r for r in done}
+    need(len(expected) == len(done), step, "two LP rows would log the same line")
+    seen = set()
+    for m in msgs[len(head): len(head) + len(done)]:
+        parts = re.fullmatch(r"\[(\d+) s\] (.*)", m, re.S)
+        need(parts is not None and parts.group(2) in expected and parts.group(2) not in seen, step,
+             f"LP line {m[:90]!r} is not a recorded LP at log precision, or repeats one")
+        seen.add(parts.group(2))
+        row, t = expected[parts.group(2)], int(parts.group(1))
+        need(int(f"{row['wall_s']:.0f}") - 1 <= t <= record["elapsed_s"] + 1, step,
+             f"LP finished at {t} s with wall {row['wall_s']:.0f} s in a {record['elapsed_s']} s run")
+    need(len(seen) == len(done), step, f"{len(done) - len(seen)} recorded LPs have no log line")
+    s = out["summary"]
+    tail = [f"replay {({k: v['classes'] for k, v in s['replay'].items()})}; witnesses "
+            f"{({k: v['classes'] for k, v in s['witnesses'].items()})}; controls "
+            f"{({k: v['classes'] for k, v in s['controls'].items()})}; early stop: {out['early_stop'] or 'none'}"]
+    if s["inconsistent"]:
+        tail.append("INCONSISTENT: a pass and a proven overload on the same LP; the run is void")
+    rest = msgs[len(head) + len(done):]
+    need(rest[:-1] == tail and len(rest) == len(tail) + 1, step, "the closing summary lines differ or are missing")
+    closing = re.fullmatch(r"done in (\d+\.\d) s", rest[-1])
+    need(closing is not None and abs(float(closing.group(1)) - record["elapsed_s"]) <= 0.051, step,
+         f"the log does not end with the run's completion ({rest[-1][:60]!r})")
+    first, last = (datetime.strptime(stamp, "%Y-%m-%d %H:%M:%S,%f") for stamp in (lines[0][0], lines[-1][0]))
+    span = (last - first).total_seconds()
+    need(0 <= span and abs(span - record["elapsed_s"]) <= 60, step,
+         f"the log spans {span:.0f} s but the run took {record['elapsed_s']} s")
+    return f"{len(lines)} lines, {len(done)} LP lines at log precision, done in {closing.group(1)} s"
+
+
+# ----- entry points -----
+
+def configured_plan():
+    try:
+        return yaml.safe_load((ROOT / "experiments" / f"{NAME}.yaml").read_text())
+    except (OSError, yaml.YAMLError):
+        return None
+
+
+def verify(record: dict, *, plan: dict = PLAN, results: Path = ROOT / "results", head: str = "HEAD") -> dict:
+    """The full gate: the record's content (audit), then its run directory, git history and log (evidence)."""
+    facts = audit(record, plan)
+    facts.update(evidence(record, plan, run_dir_of(record, results), head=head))
+    return facts
+
+
+def withhold(gate, reason: str) -> None:
+    gate(UNIT, "replicates the pre-check", False, f"withheld: {reason}", "section 1 values, on valid evidence")
 
 
 def check(gate, newest_result, notes) -> None:
-    record = newest_result(NAME)
-    configured = yaml.safe_load((ROOT / "experiments" / f"{NAME}.yaml").read_text())
-    gate(UNIT, "registered plan", configured == PLAN, "yaml = PLAN" if configured == PLAN else "yaml changed",
+    configured = configured_plan()
+    plan_ok = configured == PLAN
+    gate(UNIT, "registered plan", plan_ok, "yaml = PLAN" if plan_ok else "yaml changed or unreadable",
          "experiments/p3u20-baseline.yaml = PLAN")
+    record = newest_result(NAME)
     if record is None:
         gate(UNIT, "baseline run recorded", False, "no run", f"results/{NAME}/<run>/result.json")
         return
     try:
-        facts = audit(record, PLAN)
+        facts = verify(record)
     except AuditError as error:
         if error.step not in STEPS:
             gate(UNIT, "record readable", False, str(error), "a known audit step")
-            return
-        for step, target in STEPS.items():
-            if step == error.step:
-                gate(UNIT, target, False, str(error), "section 4 of phase3/notes/u20a.md")
-                return
-            gate(UNIT, target, True, "passed before the failing step", "")
+        else:
+            for step, target in STEPS.items():
+                if step == error.step:
+                    gate(UNIT, target, False, str(error), "section 4 of phase3/notes/u20a.md")
+                    break
+                gate(UNIT, target, True, "passed before the failing step", "")
+        withhold(gate, "the evidence failed")
+        return
     except ERRORS as error:
         gate(UNIT, "record readable", False, f"{type(error).__name__}: {error}", "well-formed result.json")
+        withhold(gate, "the record is malformed")
         return
     for step, target in STEPS.items():
         gate(UNIT, target, True, facts[step], "section 4 of phase3/notes/u20a.md")
+    if not plan_ok:
+        withhold(gate, "the registered yaml changed")
+        return
     ok, measured = replication(record["result"])
     gate(UNIT, "replicates the pre-check", ok, measured, "section 1 values")
     s = record["result"]["summary"]
@@ -601,14 +806,33 @@ def resolve(record: dict) -> int:
     return bad
 
 
-if __name__ == "__main__":
+def main(argv: list[str] | None = None, results: Path = ROOT / "results") -> int:
+    """The default CLI runs the same checks as the gate entry; exit 1 on any failure, the replication included."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--resolve", action="store_true", help="also re-solve every LP")
-    args = parser.parse_args()
-    path = max((ROOT / "results" / NAME).glob("*/result.json"))
-    record = json.loads(path.read_text())
-    print(path)
-    for name, fact in audit(record, PLAN).items():
+    parser.add_argument("--resolve", action="store_true", help="also re-solve every LP after the checks pass")
+    args = parser.parse_args(argv)
+    runs = sorted((results / NAME).glob("*/result.json"))
+    if not runs:
+        print(f"FAIL no run under {results / NAME}")
+        return 1
+    print(runs[-1])
+    if configured_plan() != PLAN:
+        print("FAIL experiments/p3u20-baseline.yaml is not the registered plan")
+        return 1
+    try:
+        record = json.loads(runs[-1].read_text())
+        facts = verify(record, results=results)
+    except (AuditError, *ERRORS) as error:
+        print(f"FAIL {type(error).__name__}: {error}")
+        return 1
+    for name, fact in facts.items():
         print(f"{name}: {fact}")
-    print(replication(record["result"]))
-    sys.exit(resolve(record) if args.resolve else 0)
+    ok, measured = replication(record["result"])
+    print(f"replication {'PASS' if ok else 'FAIL'}: {measured}")
+    if not ok:
+        return 1
+    return resolve(record) if args.resolve else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
