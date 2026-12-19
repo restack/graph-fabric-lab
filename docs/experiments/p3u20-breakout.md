@@ -1,0 +1,72 @@
+# p3u20-breakout
+
+- 논문 대상: U8의 두 스위치 수를 고정하고 400G 포트를 4×100G로 나눴을 때의 링크 부하와 비용을 검사한다.
+- 토폴로지와 라우팅: [ShuffleBox](../topologies/rng-shufflebox.md), [Spraypoint](../routing/spraypoint.md) p = 3, h = 4. [논리 정규 그래프](../topologies/rng-random-regular.md)에서 기존 수요를 복원하고 [rail별 Clos](../topologies/rail-fat-tree.md)의 비용과 비교한다. Clos의 [최단 경로](../routing/shortest-path.md) LP는 다시 풀지 않는다.
+- 트래픽: 시드 1–3의 [A 입력](p3u20-baseline.md) 39개와 새 공격 24개, 시드 25–30의 [G 방식](p3u20-fixed-confirmation.md) 순열 72개다.
+- 솔버: 단일 스레드 HiGHS PDLP 오차 10⁻⁵. LP 한 건은 1시간 이내다.
+- 보고와 노트: [P3-U20 H](../../phase3/notes/u20h.md)
+
+NIC 1개당 100G 네 단위를 보내고 패브릭 포트 1개당 네 레인을 쓴다. 스위치 포트 수와 총 전송률은 U8과 같다. 레인 수와 400G 포트 쌍으로 환산한 수량은 따로 센다.
+
+<!-- generated:start -->
+
+## 설정
+
+`experiments/p3u20-breakout.yaml`을 그대로 옮긴 표다. 설정 파일의 주석은 옮기지 않는다.
+
+| 키 | 값 |
+| --- | --- |
+| `experiment` | `p3u20-breakout` |
+| `kind` | `physical_breakout` |
+| `seeds` | `[1, 2, 3, 25, 26, 27, 28, 29, 30]` |
+| `historical_seeds` | `[1, 2, 3]` |
+| `holdout_seeds` | `[25, 26, 27, 28, 29, 30]` |
+| `source.experiment` | `p3u20-baseline` |
+| `source.run` | `20261219T032106Z-3825a90` |
+| `source.sha256` | `c8b55e0d64926c0e89a326ab6b5edc82157f0343e403282f364cd27cbb8ddde7` |
+| `units.port_gbps` | `400` |
+| `units.nic_gbps` | `400` |
+| `units.lane_gbps` | `100` |
+| `units.lanes_per_port` | `4` |
+| `cases` | 아래 `cases` 표, 2행 |
+| `plant.rooms` | `10` |
+| `plant.alpha` | `1.0` |
+| `plant.spare` | `0.0` |
+| `plant.wiring` | `xor` |
+| `plant.max_connectors` | `7` |
+| `plant.keep_parallel` | `true` |
+| `spraypoint.p` | `3` |
+| `spraypoint.h` | `4` |
+| `draws.counting` | `[0, 1, 2]` |
+| `draws.search` | `[0, 1]` |
+| `stress.stream` | `91` |
+| `stress.weights` | `[1, 2]` |
+| `stress.rounds` | `12` |
+| `pass_tolerance` | `0.0001` |
+| `strict_witness` | `true` |
+| `workers` | `3` |
+| `lp.solver` | `pdlp` |
+| `lp.threads` | `1` |
+| `lp.tolerance` | `1e-05` |
+| `lp.time_limit` | `3480` |
+
+`cases`:
+
+| # | `gpus` | `ports` | `u8_tors` | `n` | `fabric_ports` |
+| --- | --- | --- | --- | --- | --- |
+| 0 | `20480` | `64` | `147` | `147` | `46` |
+| 1 | `81920` | `128` | `291` | `291` | `92` |
+
+## 다시 돌리기
+
+```bash
+uv run rnglab run experiments/p3u20-breakout.yaml
+```
+
+이 실험의 `result.json`을 읽는 게이트: 없음.
+
+## 최근 실행
+
+`results/`에 git이 무시하지 않는 실행 기록이 없다.
+
+<!-- generated:end -->
