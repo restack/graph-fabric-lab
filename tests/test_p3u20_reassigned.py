@@ -96,3 +96,23 @@ def test_f_and_boundary_subset_remain_distinct(settings):
     tight["seeds"] = [7, 17]
     with pytest.raises(ValueError, match="boundary cases"):
         follow.inventory(tight)
+
+def test_tight_pass_at_seed_18_is_only_a_pass_with_tolerance():
+    path = ROOT / "results/p3u20-reassigned-tight/20261219T035304Z-bc57a51/result.json"
+    tight = json.loads(path.read_text())
+    original = follow._read(tight["config"]["refine"])
+    initial = {r["seed"]: r for r in original["result"]["cases"][1]["records"]}
+    rows = tight["result"]["cases"][0]["records"]
+    assert [r["seed"] for r in rows] == [7, 18]
+    for row in rows:
+        prior = initial[row["seed"]]
+        for key in ("fabric_sha256", "traffic_sha", "kind", "index", "plant", "unrestricted_lower"):
+            assert row[key] == prior[key]
+        assert row["status"] == "Optimal" and row["verdict"] == "pass"
+    seven, eighteen = [Fraction(r["upper"]["num"], r["upper"]["den"]) for r in rows]
+    assert initial[7]["upper"]["num"] > initial[7]["upper"]["den"]
+    assert seven == Fraction(65517, 65536) < 1
+    assert initial[18]["verdict"] == "fail_unproven"
+    prices = initial[18]["lower"]
+    lower = Fraction(prices["num"], prices["den"])
+    assert 1 < lower <= eighteen == Fraction(8389429, 8388608) < Fraction(10001, 10000)
