@@ -49,7 +49,6 @@ def matrix(gpus, work, seed, sigma, pilot):
     scale = 32 if pilot else 1
     count, triggers = (14 * n, n) if work == "all_to_all" else (n, 0)
     h = hashlib.sha256(f"Nodes {n}\nConnections {count}\nTriggers {triggers}\n".encode())
-    incoming = None
     if work == "ring":
         amount = round((gpus - 1) * 25_000_000 / (gpus * scale))
         src = np.random.default_rng([seed, 1]).permutation(n).tolist()
@@ -69,7 +68,6 @@ def matrix(gpus, work, seed, sigma, pilot):
         amount = 2_000_000 // scale  # 16 MB / 8 including the local expert
         groups = np.random.default_rng([seed, 2]).permutation(n).reshape(-1, 8).tolist()
         pairs = [(a, b) for team in groups for a in team for b in team if a != b]
-        incoming = np.array([b for _, b in pairs])
     for i, (a, b) in enumerate(pairs, 1):
         signal = f" send_done_trigger {b + 1}" if triggers else ""
         h.update(f"{a}->{b} id {i} start 0 size {amount}{signal}\n".encode())
@@ -88,7 +86,8 @@ def matrix(gpus, work, seed, sigma, pilot):
     repeat = 2 if triggers else 1
     rng = np.tile(tor[a] != tor[b], repeat)
     clos = np.tile(leaf[a] != leaf[b], repeat)
-    return h.hexdigest(), amount, count, incoming, dict(breakout=rng, rng=rng, fat_tree=clos)
+    dispatch = (a, b) if triggers else None
+    return h.hexdigest(), amount, count, dispatch, dict(breakout=rng, rng=rng, fat_tree=clos)
 
 
 def lane_rates(finish, size, remote):
@@ -181,7 +180,8 @@ def verify(record, gpus, pilot=False, *, rts_events=None):
         block = physical[seed]
         if (seed, w) not in matrices:
             matrices[seed, w] = matrix(gpus, w, seed, block["stress"]["sigma"], pilot)
-        digest, size, count, incoming, masks = matrices[seed, w]
+        digest, size, count, dispatch, masks = matrices[seed, w]
+        incoming = dispatch[1] if dispatch is not None else None
         remote = masks[fabric]
         per_nic = count // n
         # The overlay reports cumulative ACKs in MTU units. A final short
@@ -221,9 +221,17 @@ def verify(record, gpus, pilot=False, *, rts_events=None):
             opened = np.zeros(n, dtype=np.int64)
             np.maximum.at(opened, incoming, first)
             require((second >= opened[incoming] + 20 * serialized).all(), "combine precedes its barrier")
-            last = np.zeros_like(opened)
-            np.maximum.at(last, incoming, second)
-            require((last >= opened + 140 * serialized).all(), "combine exceeds 400G")
+            # All MoE transfers have equal size. The kth completion on a
+            # single 400G interface needs at least k transfer times.
+            outgoing = dispatch[0]
+            for ids, times, label in (
+                (incoming, second - opened[incoming], "combine"),
+                (np.concatenate((outgoing, incoming)), finish, "sender"),
+                (np.concatenate((incoming, outgoing)), finish, "receiver"),
+            ):
+                ordered = np.sort(times[ids.argsort()].reshape(n, -1), axis=1)
+                ranks = np.arange(1, ordered.shape[1] + 1)
+                require((ordered >= ranks * 20 * serialized).all(), f"{label} exceeds 400G")
         if mode == "single":
             require(int(finish.min()) >= 4 * serial_ps, "single-lane bound")
         end = int(finish.max())

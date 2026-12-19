@@ -1,9 +1,10 @@
-"""The policy reads measured times, including the re-used oracle baseline."""
+"""Check measured times and the paired 400G Clos controls for P3-U21."""
 
 import copy
 import importlib.util
 import json
 
+import numpy as np
 import pytest
 
 from rnglab.experiments import adversarial_audit as aa
@@ -119,3 +120,26 @@ def test_rebuild_packet_schedule(gate, moe, bad):
         row["finish_ps"] = aa.pack(finish, "<i8")
     with pytest.raises(ValueError):
         gate.check_schedule(scene, row)
+
+
+@pytest.mark.parametrize("resource", ["sender", "receiver", "combine group"])
+def test_second_completion_misses_nic_budget_by_one_ps(gate, moe, resource):
+    scene, valid = moe
+    s = scene.schedule
+    finish = aa.unpack(valid["finish_ps"], "<i8").copy()
+    originally_last = finish.max()
+    if resource == "combine group":
+        shared = s.after == s.signals[0]
+        release = finish[s.signals == s.signals[0]].max()
+    else:
+        nic = s.src if resource == "sender" else s.dst
+        shared = (s.signals >= 0) & (nic == nic[0])
+        release = 0
+    transfers = np.flatnonzero(shared)
+    assert len(transfers) == 7
+    old_group_end = finish[transfers].max()
+    first_two = transfers[finish[transfers].argsort()[:2]]
+    finish[first_two] = release + 2 * 20 * (62500 + 16 * 64) - 1
+    assert finish.max() == originally_last and finish[transfers].max() == old_group_end
+    with pytest.raises(ValueError, match=resource + " exceeds 400G"):
+        gate.check_schedule(scene, valid | {"finish_ps": aa.pack(finish, "<i8")})

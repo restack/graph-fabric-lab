@@ -92,6 +92,28 @@ def test_rejects_impossible_combine_even_when_last_finish_is_unchanged(tool, pil
         tool.verify(broken, 20480, pilot=True)
 
 
+@pytest.mark.parametrize("direction", ["sender", "receiver", "combine"])
+def test_recount_each_moe_finish_at_400g(tool, pilot, direction):
+    broken = copy.deepcopy(pilot)
+    job = next(x for x in broken["result"]["records"] if x["case"]["workload"] == "all_to_all")
+    finish = aa.unpack(job["finish_ps"], "<i8").copy()
+    original = finish.max()
+    # The first group lists all directed pairs in source-major order.
+    # Dispatch 0 -> 1, 2 -> 1, ..., 7 -> 1 signals a single expert.
+    destinations = [b for a in range(8) for b in range(8) if a != b]
+    peers = np.flatnonzero(np.array(destinations) == 1)
+    selection = np.array([0, 1] if direction == "sender" else peers[:2])
+    start = 0
+    if direction == "combine":
+        start = finish[peers].max()
+        selection += finish.size // 2
+    finish[selection] = start + 2 * 20 * (62500 + 16 * 64) - 1
+    assert finish.max() == original
+    job["finish_ps"] = aa.pack(finish, "<i8")
+    with pytest.raises(ValueError, match=direction + " exceeds 400G"):
+        tool.verify(broken, 20480, pilot=True)
+
+
 @pytest.mark.parametrize("field", ["matrix_sha256", "wire_bytes", "t_nic_s", "plant_sha256"])
 def test_recheck_inputs_against_recipe(tool, pilot, field):
     broken = copy.deepcopy(pilot)

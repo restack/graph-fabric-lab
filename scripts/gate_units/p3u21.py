@@ -228,17 +228,20 @@ def check_schedule(scene, row):
     triggers, waiting = s.signals >= 0, s.after >= 0
     opened = np.zeros(s.barriers, dtype=np.int64)
     np.maximum.at(opened, s.signals[triggers], finish[triggers])
-    # U21 uses one expert per barrier and seven equally sized replies per expert.
+    # At each send-done time all earlier completions must already have
+    # serialized on both NICs. Check each direction separately (full duplex).
+    def deadlines(ids, times, costs, width, label):
+        require(np.array_equal(np.bincount(ids), np.full(s.barriers, width)), f"{label} group size")
+        order = np.lexsort((times, ids)).reshape(s.barriers, width)
+        require((times[order] >= costs[order].cumsum(axis=1)).all(), f"{label} exceeds 400G")
+
+    serialization = (s.size + 64 * ((s.size + 4031) // 4032)) * 20
+    # Each expert's seven replies share a later release time.
     waits = s.after[waiting]
-    payload = s.size[waiting]
-    serialization = (payload + 64 * ((payload + 4031) // 4032)) * 20
     elapsed = finish[waiting] - opened[waits]
-    require((elapsed >= serialization).all(), "combine before barrier or transfer faster than 400G")
-    last = np.zeros_like(opened)
-    np.maximum.at(last, waits, elapsed)
-    demand = np.zeros_like(opened)
-    np.add.at(demand, waits, serialization)
-    require((last >= demand).all(), "combine group exceeds 400G")
+    deadlines(waits, elapsed, serialization[waiting], 7, "combine group")
+    deadlines(s.src, finish, serialization, 14, "sender")
+    deadlines(s.dst, finish, serialization, 14, "receiver")
 
 
 def replay(cfg, static, temp, local, resolve, jobs=()):
