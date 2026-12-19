@@ -168,3 +168,42 @@ def test_unrestricted_bound_is_compared_to_the_same_attack(breakout):
     row["fabric_sha256"] = "other graph"
     with pytest.raises(ValueError, match="moved between plants"):
         list(report.path_bounds(batch))
+
+
+@pytest.fixture(scope="module")
+def fixed():
+    return report.load("fixed-confirmation")["batches"]
+
+
+def test_fixed_designs_keep_the_last_six_seeds_separate(fixed):
+    assert [(b["case"]["n"], b["stage"]) for b in fixed] == [
+        (160, "holdout"), (301, "historical"), (301, "holdout")]
+    for batch, distinct in zip(fixed, [426, 1349, 448], strict=True):
+        seeds = range(1, 19) if batch["stage"] == "historical" else range(19, 25)
+        assert [b["plant"]["seed"] for b in batch["blocks"]] == list(seeds)
+        assert all(len(b["stress"]["costs"]) == 75 for b in batch["blocks"])
+        assert sum(b["stress"]["distinct"] for b in batch["blocks"]) == distinct
+        rows = report.groups(batch)["six draws"]
+        assert len(rows) == len({(r["fabric_sha256"], r["traffic_sha"]) for r in rows}) == 6 * len(seeds)
+        assert all(r["status"] == "Optimal" and r["ecmp_r"] > 1 for r in rows)
+        assert all(r["verdict"] == "pass" for r in rows if r["kind"] != "reassigned")
+
+
+def test_fixed_confirmation_has_no_tolerance_only_pass(fixed):
+    for batch, expected, peak in zip(fixed, [(36, 0, 0), (105, 3, 0), (36, 0, 0)],
+                                     [Fraction(3853, 4096), 1, Fraction(4095, 4096)], strict=True):
+        rows = report.groups(batch)["six draws"]
+        assert report.fixed_evidence(rows) == expected
+        upper = [report.bound(r["upper"]) for r in rows if r["verdict"] == "pass"]
+        assert len(upper) == expected[0] and max(upper) == peak
+        assert upper.count(Fraction(1)) == (7 if batch["stage"] == "historical" else 0)
+
+
+def test_301_tor_overloads_have_different_proof_scopes(fixed):
+    prices = list(report.path_bounds(fixed[1]))
+    threshold = Fraction(10001, 10000)
+    assert [s for s, _, lo, _ in prices if lo is not None and lo > threshold] == [2, 3, 11]
+    assert [(s, p) for s, p, _, _ in prices if p > 1] == [(3, Fraction(30720, 30703))]
+    assert all(p <= u <= 1 for _, p, _, u in prices if u is not None)
+    for batch in (fixed[0], fixed[2]):
+        assert all(p <= u <= 1 for _, p, _, u in report.path_bounds(batch))

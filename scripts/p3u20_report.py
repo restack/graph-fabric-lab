@@ -118,6 +118,7 @@ RUNS = {
     "shared-links": "20261219T034336Z-09eb9b8",
     "reassigned-load": "20261219T034958Z-dafec72",
     "reassigned-tight": "20261219T035304Z-bc57a51",
+    "fixed-confirmation": "20261219T040059Z-42e4f12",
     "breakout": "20261219T040925Z-98bdd5f",
 }
 
@@ -252,6 +253,12 @@ def report_fixed(batch):
         standard = [r for b in batch["blocks"] for r in b["records"] if r["kind"] != "reassigned"]
         print("five original draws per plant", dict(Counter(r["verdict"] for r in standard)),
               "strict", fixed_evidence(standard))
+        for label, subset in (("original draws", standard),
+                              ("selected attacks", [r for b in batch["blocks"] for r in b["records"]
+                                                    if r["kind"] == "reassigned"])):
+            vals = [r["r_split"] for r in subset if r["r_split"] is not None]
+            print(label, "replayed split", len(vals), summary(vals) if vals else "unavailable",
+                  "even split", summary([r["ecmp_r"] for r in subset]))
     all_rows = []
     for label, rows in groups(batch).items():
         all_rows.extend(rows)
@@ -267,7 +274,8 @@ def report_fixed(batch):
     upper = [bound(r["upper"]) for r in all_rows if "upper" in r]
     if upper:
         top = max((r for r in all_rows if "upper" in r), key=lambda r: bound(r["upper"]))
-        print("max integer upper", max(upper), "seed", top["seed"], top["kind"], top["index"])
+        print("max integer upper", max(upper), "seed", top["seed"], top["kind"], top["index"],
+              "exactly one", upper.count(Fraction(1)))
     print("scales", dict(Counter(r["upper"]["scale"] for r in all_rows if "upper" in r)))
     for kind in sorted({r["kind"] for r in all_rows}):
         selected = [r for r in all_rows if r["kind"] == kind]
@@ -367,6 +375,8 @@ if __name__ == "__main__":
             report(item)
     plot(initial, larger, OUTPUT)
     report_attacks()
+    for batch in load("fixed-confirmation")["batches"]:
+        report_fixed(batch)
     breakout = load("breakout")["batches"]
     for batch in breakout:
         report_fixed(batch)
