@@ -1,0 +1,60 @@
+# p3u20-reassigned-load
+
+- 논문 대상: 공유 링크 하한을 높인 순열을 D의 고정 설계에 적용해 같은 경로 집합에서의 부하를 측정한다.
+- 토폴로지와 라우팅: [ShuffleBox](../topologies/rng-shufflebox.md), [Spraypoint](../routing/spraypoint.md) p = 3, h = 4
+- 트래픽: D의 두 설계와 시드 1–18의 각 배선에서 E의 하한이 가장 높은 순열 하나를 사용한다. 입력은 [E 기록](p3u20-shared-links.md)의 SHA-256으로 고정한다.
+- 솔버: HiGHS PDLP 한 스레드, 6개 병렬 실행, LP당 한 시간 이내다.
+- 보고와 노트: [P3-U20](../../phase3/notes/u20.md)
+
+E의 결과를 보고 추가한 검사다. 배선과 스위치 수를 고정하고 36개 순열의 부하를 계산한다. 통과에는 실행 가능한 흐름과 분할 재생 부하가 모두 1.0001 이하인 최적해가 필요하다. 불가 판정에는 해당 경로의 가격 하한이 1.0001을 초과한다는 증명서가 필요하다.
+
+<!-- generated:start -->
+
+## 설정
+
+`experiments/p3u20-reassigned-load.yaml`을 그대로 옮긴 표다. 설정 파일의 주석은 옮기지 않는다.
+
+| 키 | 값 |
+| --- | --- |
+| `experiment` | `p3u20-reassigned-load` |
+| `kind` | `reassigned_load` |
+| `seeds` | `[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]` |
+| `source.experiment` | `p3u20-shared-links` |
+| `source.run` | `20261219T034336Z-09eb9b8` |
+| `source.sha256` | `26585839d8139b51d9a8eb8265afd270e87594c0007f1ca5196e85e1139128af` |
+| `cases` | 아래 `cases` 표, 2행 |
+| `plant.rooms` | `10` |
+| `plant.alpha` | `1.0` |
+| `plant.spare` | `0.0` |
+| `plant.wiring` | `xor` |
+| `plant.max_connectors` | `7` |
+| `plant.keep_parallel` | `true` |
+| `spraypoint.p` | `3` |
+| `spraypoint.h` | `4` |
+| `pass_tolerance` | `0.0001` |
+| `workers` | `6` |
+| `lp.solver` | `pdlp` |
+| `lp.threads` | `1` |
+| `lp.tolerance` | `1e-05` |
+| `lp.time_limit` | `3480` |
+
+`cases`:
+
+| # | `gpus` | `ports` | `n` | `d` | `graph` |
+| --- | --- | --- | --- | --- | --- |
+| 0 | `20480` | `64` | `160` | `48` | `shufflebox` |
+| 1 | `81920` | `128` | `300` | `92` | `shufflebox` |
+
+## 다시 돌리기
+
+```bash
+uv run rnglab run experiments/p3u20-reassigned-load.yaml
+```
+
+이 실험의 `result.json`을 읽는 게이트: 없음.
+
+## 최근 실행
+
+`results/`에 git이 무시하지 않는 실행 기록이 없다.
+
+<!-- generated:end -->

@@ -1,0 +1,16 @@
+# P3-U20 F. After E, solve its one strongest permutation per fixed plant.
+experiment: p3u20-reassigned-load
+kind: reassigned_load
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+source:
+  experiment: p3u20-shared-links
+  run: 20261219T034336Z-09eb9b8
+  sha256: 26585839d8139b51d9a8eb8265afd270e87594c0007f1ca5196e85e1139128af
+cases:
+  - {gpus: 20480, ports: 64, n: 160, d: 48, graph: shufflebox}
+  - {gpus: 81920, ports: 128, n: 300, d: 92, graph: shufflebox}
+plant: {rooms: 10, alpha: 1.0, spare: 0.0, wiring: xor, max_connectors: 7, keep_parallel: true}
+spraypoint: {p: 3, h: 4}
+pass_tolerance: 0.0001
+workers: 6
+lp: {solver: pdlp, threads: 1, tolerance: 1.0e-5, time_limit: 3480}
