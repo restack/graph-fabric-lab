@@ -16,7 +16,7 @@ For the 81,920-GPU MoE job, the NIC bound was **2.28 ms**. RNG averaged **2.31 m
 
 We simulated **one of eight independent rails**. The oracle knew the exact traffic matrix in advance. Timings exclude computing and installing its weights. Only Clos ran REPS at these sizes, and REPS used fewer path identifiers than even spray. These results cannot isolate the effect of topology.
 
-**Wiring study after v1.2.0.** A [ShuffleBox model](phase3/notes/u20h.md) split each 400G fabric port into four 100G lanes. At the same switch counts, all 135 sampled permutations fit with demand-specific flow splits. Even splitting overloaded at least one link every time. Support for 184 or 368 fabric lanes per switch remains unverified. The packet times above come from the original logical graphs.
+**Wiring study after v1.2.0.** With [four 100G lanes per 400G fabric port](phase3/notes/u20h.md), demand-specific fluid splits carried all 135 sampled permutations at the original switch counts. Even splits overloaded every sample. [Bundling four 400G links](phase3/notes/u20.md) produced counterexamples at both sizes. Support for 184 or 368 fabric lanes per switch remains unverified. The packet times above use the original logical graphs.
 
 <details>
 <summary><strong>See all 16 averages, hardware counts and raw data</strong></summary>
@@ -76,7 +76,7 @@ uv run --frozen pytest
 uv run --frozen python scripts/gates.py
 ```
 
-The [follow-up verification](docs/research-gates-analysis.md) passed all 1,362 software tests and 348 of 373 gates with local checkpoints. **The gate command exits with status 1.** The 24 unmet checks from v1.1.0 remain, and a 1 ps timing discrepancy adds one. A fresh checkout can skip checks that require local artifacts.
+The [wiring study verification](docs/research-gates-analysis.md) passed all 1,904 software tests and 372 of 397 gates with local checkpoints. All 24 new gates passed. **The gate command exits with status 1.** The 25 unmet targets match v1.2.0, including the 1 ps simulator timing difference. A fresh checkout can skip checks that require local artifacts.
 
 To build the paper from the [LaTeX sources](paper/), run `cd paper && tectonic -X compile main.tex`.
 

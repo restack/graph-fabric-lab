@@ -28,6 +28,7 @@ The repo stays private until every phase is done (operator, 2026-12-07). On 2026
 ## Resume note (updated 2026-12-19)
 
 - [P3-U20](../phase3/notes/u20.md) follows v1.2.0. It changes the wiring assumptions, while the released manuscript and packet times still describe logical graphs. In the alternative model grouping four full-rate 400G links per connector, 160 ToRs fit 144/144 demands across 24 wirings. At 301 ToRs, 3 of 24 wirings had a counterexample. The 18 reused seed numbers yielded 105/108 passes and the six reserved seeds yielded 36/36. Seed 3 exceeded capacity under any routing. No larger size was tested in the fixed confirmation.
+- [Verification after U20](research-gates-analysis.md) on `9721682` passed all 1,904 tests and 372 of 397 gates with local checkpoints. All 24 U20 record checks passed. The 25 unmet targets and their measured values match `a07947c`, including the 1 ps difference in U19 S2.
 
 - [PR #9](https://github.com/restack/graph-fabric-lab/pull/9) merged P3-U15–U19 into `main` at `fa220ed`. The [20-page manuscript](../paper/main.pdf) covers the follow-ups in §3.4, §§6.3–6.4, §6.6 and Appendix C. Figure 5 compares four modes on a common NIC bound. Tables 12 and 13 give paired ratios and seed ranges. The [README](../README.md) and [Korean guide](README.md) link to both editions.
 - [Verification](research-gates-analysis.md) on the PR head with local checkpoints passed 1,362 tests and 348 of 373 gates. The 24 previously unmet gates remain. P3-U19 S2 adds one for the 1 ps RTT discrepancy.

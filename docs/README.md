@@ -32,6 +32,8 @@
 
 수요마다 LP로 분할을 정했다. 균등 분할은 135건 모두에서 링크 용량을 넘었다. 실제 장비가 스위치당 패브릭 레인 184개 또는 368개를 지원하는지는 미확인이다. 100G 레인 하나에 고정된 흐름은 400G NIC 속도의 25%까지만 쓸 수 있다. 표본 밖 순열과 패킷 전송 시간도 별도 검증이 필요하다. 위 패킷 실험은 논리 정규 그래프를 사용했다 [측정, 추론].
 
+[400G 포트 네 개씩을 묶은 별도 실험](../phase3/notes/u20.md)에서는 스위치를 늘렸다. 레일당 160대는 24개 배선의 144건을 모두 통과했다. 301대에서는 [고정 설계 검증](experiments/p3u20-fixed-confirmation.md)에 사용한 24개 배선 중 3개에서 과부하가 증명됐고, 그중 하나는 어떤 경로를 써도 용량을 넘는다 [측정].
+
 [같은 수요 30개 비교](../phase3/figures/p3u20-matched.svg) · [포트 단위 그림](../phase3/figures/p3u20-port-units.svg) · [실험 설정과 원자료](experiments/p3u20-breakout.md)
 
 ## v1.2.0에서 검증한 후속 질문
@@ -70,7 +72,7 @@ uv run --frozen pytest -q \
 
 - **계산 결과**는 [Figure 14](../phase1/figures/u5-figure14.svg)와 출력된 실행 디렉터리의 `config.yaml`, `run.log`, `result.json`에서 본다. 패킷 실험은 [uet-htsim 빌드](../third_party/uet-htsim/README.md)가 필요하다.
 - **LP 재개**는 `tier_crossover`와 `adversarial_audit`에서 지원한다. 이전 실행의 `lp/`가 로컬에 남아 있으면 `--resume-from`에 그 상위 실행 디렉터리를 지정한다. [131,072 GPU 재개 예시](experiments/p3u8-resume-131072.md)와 [적대적 순열 재개 예시](experiments/p3u12-adversarial-131072.md)를 참고한다.
-- **버전별 검증**에는 `uv run --frozen pytest -q`와 `uv run --frozen python scripts/gates.py`를 쓴다. 후속 연구 통합 시 로컬 체크포인트를 갖춘 환경에서 테스트 1,362건이 통과했다. 연구·소프트웨어 게이트는 373건 중 348건이 통과했다. [미통과 25건](research-gates-analysis.md) 때문에 종료 코드는 1이다. 로컬 실행 자료에 따라 검사 수가 달라질 수 있다 [측정].
+- **버전별 검증**에는 `uv run --frozen pytest -q`와 `uv run --frozen python scripts/gates.py`를 쓴다. 로컬 체크포인트가 있는 환경에서 v1.2.0은 테스트 1,362건과 게이트 348/373건을 통과했다. P3-U20 통합 후에는 테스트 1,904건과 게이트 372/397건을 통과했다. [미통과 25건](research-gates-analysis.md)의 측정값과 목표는 같고 종료 코드는 1이다. 로컬 자료에 따라 검사 수가 달라질 수 있다 [측정].
 - **릴리스 자료**는 [LaTeX 압축 파일](https://github.com/restack/graph-fabric-lab/releases/download/v1.2.0/graph-fabric-lab-v1.2.0-tex.tar.gz), [SHA-256 체크섬](https://github.com/restack/graph-fabric-lab/releases/download/v1.2.0/SHA256SUMS), [인용 정보](../CITATION.cff)에서 확인한다. [v1.1.0 대비 변경 내역](https://github.com/restack/graph-fabric-lab/compare/v1.1.0...v1.2.0)에는 코드와 실행 기록도 포함된다.
 - **기록 추적**에는 [판정 변경 이력](../decisions.tsv), [공개 전후 커밋 대응표](commit-map.tsv), [진행 현황](status.md)을 쓴다.
 
