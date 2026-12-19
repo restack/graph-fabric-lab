@@ -242,3 +242,17 @@ def test_ack_counter_and_short_final_packet(tmp_path, lanes, payload):
     assert result.rx_end[0] == packets * MTU
     assert result.link_bytes[2 * lanes] == payload + 64 * packets
     assert result.link_bytes[:2 * lanes:2].sum() == payload + 64 * packets
+
+
+def test_cumulative_ack_counts_rts_as_well_as_data(tmp_path):
+    """Timeout control packets take sequence numbers even under sender-based NSCC."""
+    plant = graph(2, [(0, 1)], [(0, 4)] * 4 + [(1, 4)], [(0, 1, [0]), (1, 0, [1])], 1)
+    traffic = matrix(5, [(i, 4, 2_000_000, 0) for i in range(4)])
+    out = run(tmp_path, BREAKOUT, plant, traffic, "-linkspeed_gbps", 100, "-end_us", 30000,
+              "-window_us", 0, 30000, "-trace", "-lb", "oblivious", "-paths", 32768, "-q", 500)
+    counts = re.findall(r"total packets (\d+) RTS (\d+) total bytes (\d+)", (tmp_path / "run.log").read_text())
+    assert counts == [("498", "1", str(497 * 4032))] * 4
+    result = parse(out)
+    assert (result.finish_ps > 0).all()
+    assert (result.rx_end == 498 * MTU).all()
+    assert (result.rx_end - MTU == math.ceil(2_000_000 / 4032) * MTU).all()
