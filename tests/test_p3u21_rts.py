@@ -45,6 +45,8 @@ def test_strict_gate_unless_extra_rts_is_replayed(check, pair):
         check.validate(row, inputs, finish)
     proof = check.collect(trace, log, row, inputs)
     assert len(proof["exceptions"]) == 1
+    assert proof["sender_bytes"] == log.stat().st_size
+    assert proof["sender_sha256"] == hashlib.sha256(log.read_bytes()).hexdigest()
     assert check.validate(row, inputs, finish, proof) == 1
     clean = dict(row, delivered_bytes=inputs["wire_bytes"], rx_mismatch=0)
     assert check.validate(clean, inputs, finish) == 0
@@ -78,6 +80,7 @@ def test_sender_check_is_per_flow(check, pair, old, new):
 @pytest.mark.parametrize("key,value", [
     ("key", "b" * 64), ("matched_sha256", "d" * 64), ("matched_bytes", 1), ("args", ["-trace"]),
     ("connections", 3), ("counters_sha256", "4" * 64), ("exceptions", []), ("schema", "unknown"),
+    ("sender_bytes", 0), ("sender_sha256", "x" * 64),
 ])
 def test_archive_evidence_is_bound_to_the_exact_run(check, pair, key, value):
     trace, log, row, inputs, finish = pair

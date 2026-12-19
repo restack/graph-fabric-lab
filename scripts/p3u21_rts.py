@@ -100,7 +100,10 @@ def collect(path, console, row, inputs):
             h.update(counters(i, data, rts))
             if rts:
                 exceptions.append(dict(receiver=receiver, sender=sender))
+    with console.open("rb") as log:
+        fingerprint = hashlib.file_digest(log, "sha256").hexdigest()
     return dict(schema="rnglab.u21.rts/1", key=row["key"], args=row["args"] + STDOUT,
+                sender_bytes=console.stat().st_size, sender_sha256=fingerprint,
                 matched_bytes=row["output_bytes"], matched_sha256=row["output_sha256"],
                 connections=n, counters_sha256=h.hexdigest(), exceptions=exceptions)
 
@@ -119,6 +122,8 @@ def validate(row, inputs, finish, evidence=None):
             and evidence["args"] == row["args"] + STDOUT and row["header"]["mtu"] == MTU
             and evidence["matched_bytes"] == row["output_bytes"]
             and evidence["matched_sha256"] == row["output_sha256"], "different replay")
+    require(re.fullmatch(r"[0-9a-f]{64}", evidence["sender_sha256"])
+            and type(evidence["sender_bytes"]) is int and evidence["sender_bytes"] > 0, "missing sender log identity")
     require(n == evidence["connections"] and len(evidence["exceptions"]) == count, "RTS connection count")
     per_flow, rem = divmod(expected, MTU * n)
     require(rem == 0 and per_flow > 0, "unequal transfers")
@@ -144,6 +149,9 @@ def replay(cfg, engine, st, row):
     from rnglab.experiments import breakout_packets as bp
     from rnglab.experiments import breakout_static as bs
 
+    revision = bi.git("rev-parse", "HEAD")
+    require(not bi.git("status", "--porcelain", "--", "scripts/p3u21_rts.py", "src", "third_party/uet-htsim"),
+            "replay requires committed code")
     require(engine["binary_sha256"] == bi.sha(bp.BINARY), "not the original binary")
     require(all(row[k] == v for k, v in bp.identity(cfg, st, row["mode"], engine).items()), "wrong job")
     cache = bs.cache_dir(cfg)
@@ -155,6 +163,7 @@ def replay(cfg, engine, st, row):
         print(f"Replaying {row['key']} {bi.label(row['case'])}-{row['mode']}", flush=True)
         subprocess.run([bp.BINARY, *row["args"], *STDOUT], cwd=cwd, check=True)
         result = collect(cwd / "trace.txt", cwd / STDOUT[1], row, st["inputs"])
+        result.update(replay_commit=revision, script_sha256=bi.sha(Path(__file__)))
         total = validate(row, st["inputs"], aa.unpack(row["finish_ps"], "<i8"), result)
         print(f"Matched full trace, {result['connections']} senders, {total} RTS", flush=True)
         return result
@@ -177,7 +186,9 @@ def main():
         result = replay(record["config"], data["engine"], st, row)
         dest = evidence_path(path.parent, row)
         if args.check or dest.exists():
-            require(json.loads(dest.read_bytes()) == result, "replay evidence differs")
+            previous = json.loads(dest.read_bytes())
+            # Re-checks run on later commits. Only the checkout revision may differ.
+            require(previous | {"replay_commit": result["replay_commit"]} == result, "replay evidence differs")
         else:
             dest.parent.mkdir(exist_ok=True)
             with dest.open("x") as f:

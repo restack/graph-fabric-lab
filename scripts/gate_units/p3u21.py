@@ -9,6 +9,7 @@ checks the local simulator and the untracked LP, weight and simulation checkpoin
 
 import argparse
 import base64
+import hashlib
 import json
 import math
 import re
@@ -320,6 +321,11 @@ def validate(record, name, *, local=False, resolve=False):
             evidence = json.loads(proof.read_bytes()) if proof.is_file() else None
             check_packet(cfg, st, mode, row, engine, commit, evidence)
             if evidence is not None:
+                revision = evidence["replay_commit"]
+                require(producer(name, revision, bi.git("rev-parse", "HEAD"), True) == engine["code"],
+                        "different replay sources")
+                script = subprocess.check_output(["git", "show", f"{revision}:scripts/p3u21_rts.py"], cwd=bi.ROOT)
+                require(hashlib.sha256(script).hexdigest() == evidence["script_sha256"], "replay script digest")
                 replays[row["key"]] = evidence
             if local:
                 compare_checkpoint(RESULTS / (name + "-checkpoint") / (row["key"] + ".sim"), row)
