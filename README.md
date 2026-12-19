@@ -16,7 +16,7 @@ For the 81,920-GPU MoE job, the NIC bound was **2.28 ms**. RNG averaged **2.31 m
 
 We simulated **one of eight independent rails**. The oracle knew the exact traffic matrix in advance. Timings exclude computing and installing its weights. Only Clos ran REPS at these sizes, and REPS used fewer path identifiers than even spray. These results cannot isolate the effect of topology.
 
-**Wiring study after v1.2.0.** [Splitting each 400G fabric port into four 100G lanes](phase3/notes/u20h.md) kept the same switch counts. All 135 tested permutations fit with demand-specific flow splits. Even splitting overloaded a link in every case. This [ShuffleBox study](phase3/notes/u20.md) measured capacity. The packet times above come from the original logical graphs.
+**Wiring study after v1.2.0.** A [ShuffleBox model](phase3/notes/u20h.md) split each 400G fabric port into four 100G lanes. At the same switch counts, all 135 sampled permutations fit with demand-specific flow splits. Even splitting overloaded at least one link every time. Support for 184 or 368 fabric lanes per switch remains unverified. The packet times above come from the original logical graphs.
 
 <details>
 <summary><strong>See all 16 averages, hardware counts and raw data</strong></summary>
