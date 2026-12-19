@@ -55,6 +55,19 @@ def test_only_remote_connections_strictly_above_one_lane(tool):
     assert rates == dict(remote_flows=3, above_100g=1, remote_min=50., remote_median=100., remote_max=200.)
 
 
+def test_rts_timing_distinguishes_barrier_and_job_completion(tool):
+    incoming = np.array([0, 1, 1, 0])
+    finish = np.array([200, 210, 250, 150, 400, 435, 480, 420])
+    assert tool.rts_timing(finish, incoming, 0) == dict(
+        phase="dispatch", finish_ps=200, to_job_end_ps=280, expert=0, barrier_ps=200,
+        vs_last_peer_ps=50, last_reply_ps=420)
+    assert tool.rts_timing(finish, incoming, 3)["vs_last_peer_ps"] == -50
+    assert tool.rts_timing(finish, incoming, 6) == dict(
+        phase="combine", finish_ps=480, to_job_end_ps=0, expert=1, barrier_ps=250,
+        vs_last_peer_ps=45, last_reply_ps=480)
+    assert tool.rts_timing(finish, None, 0)["barrier_ps"] is None
+
+
 def test_rejects_impossible_combine_even_when_last_finish_is_unchanged(tool, pilot):
     broken = copy.deepcopy(pilot)
     row = next(x for x in broken["result"]["records"] if x["case"]["workload"] == "all_to_all")

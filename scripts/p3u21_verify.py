@@ -106,7 +106,7 @@ def control_packets(record, job, finish, expected):
     """Recount RTS controls directly from the retained upstream finish messages."""
     count, excess = job["rx_mismatch"], job["delivered_bytes"] - expected
     if count == 0 and excess == 0:
-        return 0
+        return {}
     require(0 < count <= len(finish) and excess > 0, "unexplained delivery mismatch")
     path = ROOT / "results" / record["experiment"] / record["run"] / "ack-replay" / (job["key"] + ".json")
     proof = json.loads(path.read_bytes())
@@ -127,10 +127,27 @@ def control_packets(record, job, finish, expected):
         extra[idx] = controls
     require(len(extra) == count == len(proof["exceptions"]) and 4096 * sum(extra.values()) == excess,
             "unmatched RTS")
-    return sum(extra.values())
+    return extra
 
 
-def verify(record, gpus, pilot=False):
+def rts_timing(finish, incoming, idx):
+    """Signed lag to the latest peer. This is ordering, not a causal estimate of delay."""
+    t = int(finish[idx])
+    row = dict(phase="one", finish_ps=t, to_job_end_ps=int(finish.max()) - t,
+               expert=None, barrier_ps=None, vs_last_peer_ps=None, last_reply_ps=None)
+    if incoming is not None:
+        n = len(incoming)
+        expert = incoming[idx % n]
+        group = np.flatnonzero(incoming == expert)
+        phase = "dispatch" if idx < n else "combine"
+        same_phase = group if idx < n else group + n
+        row.update(phase=phase, expert=int(expert), barrier_ps=int(finish[group].max()),
+                   vs_last_peer_ps=t - int(finish[same_phase[same_phase != idx]].max()),
+                   last_reply_ps=int(finish[group + n].max()))
+    return row
+
+
+def verify(record, gpus, pilot=False, *, rts_events=None):
     n = gpus // 8
     prior, physical = sources(gpus)
     data = record["result"]
@@ -193,7 +210,11 @@ def verify(record, gpus, pilot=False):
         finish = np.frombuffer(zlib.decompress(raw), dtype="<i8")
         require(len(finish) == count and finish.min() >= 20 * serialized and finish.max() <= 10**11,
                 f"finishes {key}")
-        rts = control_packets(record, job, finish, count * padded)
+        controls = control_packets(record, job, finish, count * padded)
+        if rts_events is not None:
+            for idx, number in controls.items():
+                rts_events.append(dict(gpus=gpus, seed=seed, workload=w, fabric=fabric, mode=mode,
+                                       flow_id=idx + 1, rts=number, **rts_timing(finish, incoming, idx)))
         if incoming is not None:
             first, second = np.split(finish, 2)
             opened = np.zeros(n, dtype=np.int64)
@@ -217,7 +238,7 @@ def verify(record, gpus, pilot=False):
         rows.append(dict(gpus=gpus, seed=seed, workload=w, fabric=fabric, mode=mode,
                          t_ps=end, nic_ps=nic_ps, serial_ps=serial_ps, over_nic=end / nic_ps,
                          over_serial=end / serial_ps, efficiency=nic_ps / end, serial_efficiency=serial_ps / end,
-                         rts_packets=rts,
+                         rts_packets=sum(controls.values()),
                          payload_gbps=8000 * per_nic * size / end, first_lanes=trace["first_hop"]["source_egress_lanes"]["mean"],
                          revisits=trace["first_hop"]["revisit_connections"], hops=trace["fabric_hops_packets"],
                          trimmed=trace["trimmed_packets"], packets=trace["data_packets"], trace_rows=trace["trace_rows"],
@@ -249,13 +270,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--gpus", type=int, choices=tuple(JOB))
     parser.add_argument("--pilot", action="store_true")
-    parser.add_argument("--tsv", action="store_true")
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--tsv", action="store_true")
+    output.add_argument("--rts", action="store_true", help="TSV of affected flows and their timing within the job")
     args = parser.parse_args()
     writer = None
     for scale in ([20480] if args.pilot else [args.gpus] if args.gpus else JOB):
         name = "p3u21-pilot" if args.pilot else f"p3u21-packets-{scale}"
-        rows = verify(latest(name), scale, args.pilot)
-        if args.tsv:
+        events = []
+        rows = verify(latest(name), scale, args.pilot, rts_events=events)
+        if args.rts:
+            if not events:
+                continue
+            rows = events
+        if args.tsv or args.rts:
             if writer is None:
                 writer = csv.DictWriter(sys.stdout, fieldnames=rows[0].keys(), delimiter="\t", lineterminator="\n")
                 writer.writeheader()
