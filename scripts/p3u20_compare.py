@@ -123,12 +123,63 @@ def compare_units(screen, cfg):
                        scaled=b["R1"]-b["U"], lane_bound=b["r_star"], traffic=aa.traffic_sha(tr, c))
 
 
+def pair_shortfall(a, c, sigma):
+    """What cannot fit on one or two hops at unit capacity, even in isolation?
+
+    The pairwise paths are simultaneous only within one source/destination
+    pair. Zero shortfall says nothing about sharing across pairs.
+    """
+    n = len(c)
+    nodes = np.arange(n)
+    if (a.shape != (n, n) or np.any(a < 0) or not np.array_equal(a, a.T) or a.diagonal().any()
+            or not np.array_equal(np.sort(sigma), nodes) or (sigma == nodes).any()
+            or not np.array_equal(c, c[sigma])):
+        raise ValueError("unexpected graph or permutation")
+    enabled = (c[:, None] == c[None, :]) & ~np.eye(n, dtype=bool)
+    margin = a + ps.two_hop(a) - c[:, None]
+    via_three = int(np.maximum(-margin[nodes, sigma], 0).sum())
+    one = int(np.minimum(a[nodes, sigma], c).sum())
+    total = int(c.sum())
+    return dict(neighbors=Fraction(int(np.count_nonzero(a)), n), pairs=int(enabled.sum()),
+                short=int((margin[enabled] < 0).sum()), min_margin=int(margin[enabled].min()),
+                long_units=via_three, demand=total,
+                needed=2 * total - one + via_three, capacity=int(a.sum()))
+
+
+def paired_witnesses(cfg):
+    """Reuse A's exact plant-specific permutations on both port models. Historical seeds only."""
+    source = breakout.follow._read(cfg["source"])
+    for case in cfg["cases"]:
+        _, lanes = breakout.candidates(case, cfg["units"])
+        bundled = pc.candidate(case, lanes.n)
+        original = breakout.history(cfg, source, case)
+        for seed, inputs in original.items():
+            sigma, sha = inputs["a_plant", 0]
+            matched, = [w for w in source["result"]["witnesses"] if w["traffic_sha"] == sha]
+            for mode, cand in (("A", bundled), ("H", lanes)):
+                graph = pc.plant(cand, seed, cfg["plant"])
+                stats = pair_shortfall(ps.capacity_matrix(graph), cand.capacity().astype(np.int64), sigma)
+                if mode == "A" and stats["needed"] - stats["capacity"] != matched["excess"]:
+                    raise ValueError("changed A excess")
+                yield dict(model=mode, n=cand.n, seed=seed, input_400g=sha, **stats)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--ports", action="store_true",
-                        help="compare the B and H port units at the two U8 sizes only")
-    if parser.parse_args().ports:
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--ports", action="store_true",
+                      help="compare the B and H port units at the two U8 sizes only")
+    mode.add_argument("--pairs", action="store_true",
+                      help="compare short paths for the same historical A permutation in A and H")
+    args = parser.parse_args()
+    if args.ports or args.pairs:
         settings = yaml.safe_load((ROOT / "experiments/p3u20-breakout.yaml").read_text())
+    if args.pairs:
+        for i, row in enumerate(paired_witnesses(settings)):
+            if i == 0:
+                print(*row.keys())
+            print(*row.values())
+    elif args.ports:
         print("GPUs seed n B_ports B_excess_400G H_lanes H_excess_100G H_bound H_demand")
         for row in compare_units(latest("screen"), settings):
             print(*row.values())

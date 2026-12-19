@@ -4,6 +4,7 @@ from fractions import Fraction
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 
+import numpy as np
 import pytest
 import yaml
 
@@ -36,3 +37,42 @@ def test_counterfactual_uses_the_same_seed_set_and_wiring(comparison):
     for changed in (dict(cfg, historical_seeds=[1]), dict(cfg, plant=dict(cfg["plant"], rooms=3))):
         with pytest.raises(ValueError, match="mismatch"):
             list(mod.compare_units(screen, changed))
+
+
+def test_individual_pairs_do_not_guarantee_a_simultaneous_flow(comparison):
+    mod, _, _ = comparison
+    # Four routers on a cycle. Both length-two routes between an opposite
+    # pair have unit capacity. The four opposite pairs would use each arc twice.
+    ring = np.array([[0, 1, 0, 1], [1, 0, 1, 0], [0, 1, 0, 1], [1, 0, 1, 0]])
+    out = mod.pair_shortfall(ring, np.full(4, 2), np.array([2, 3, 0, 1]))
+    assert (out["long_units"], out["demand"]) == (0, 8)
+    assert out["needed"] == 2 * out["capacity"] == 16
+
+
+def test_shortfall_matches_explicit_count_with_parallel_edges(comparison):
+    mod, _, _ = comparison
+    rng = np.random.default_rng(752)
+    for n in range(3, 13):
+        lower = np.tril(rng.integers(0, 4, (n, n)), k=-1)
+        a = lower + lower.T
+        c, sigma = np.full(n, n), np.roll(np.arange(n), 1)
+        out = mod.pair_shortfall(a, c, sigma)
+        margin = {(i, j): a[i, j] + sum(min(a[i, k], a[k, j]) for k in range(n)) - c[i]
+                  for i in range(n) for j in range(n) if i != j}
+        assert out["min_margin"] == min(margin.values())
+        assert out["short"] == sum(x < 0 for x in margin.values())
+        assert out["long_units"] == sum(max(0, -margin[i, sigma[i]]) for i in range(n))
+
+
+def test_same_six_A_plant_witnesses_change_their_short_path_bound(comparison):
+    mod, _, cfg = comparison
+    rows = list(mod.paired_witnesses(cfg))
+    assert len(rows) == 12
+    original, scaled = rows[::2], rows[1::2]
+    assert [r["long_units"] for r in original] == [1837, 1839, 1852, 6336, 6410, 6377]
+    assert [r["min_margin"] for r in scaled] == [2, 0, 2, 19, 19, 21]
+    for a, h in zip(original, scaled, strict=True):
+        assert a["input_400g"] == h["input_400g"]
+        assert a["needed"] > a["capacity"] and h["needed"] < h["capacity"]
+        assert a["pairs"] == h["pairs"] and a["demand"] * 4 == h["demand"]
+        assert h["short"] == h["long_units"] == 0
