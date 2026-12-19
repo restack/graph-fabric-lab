@@ -101,15 +101,58 @@ def test_recheck_inputs_against_recipe(tool, pilot, field):
         tool.verify(broken, 20480, pilot=True)
 
 
-@pytest.mark.parametrize("size", [20480, 81920])
-def test_archived_full_grid(tool, size):
-    name = f"p3u21-packets-{size}"
-    if not any((tool.ROOT / "results" / name).glob("*/result.json")):
-        pytest.skip("no local full packet record")
-    record = tool.latest(name)
-    rows = tool.verify(record, size)
+ARCHIVES = {20480: "20261219T090041Z-7454bbc", 81920: "20261219T091838Z-bf45c02"}
+MEANS = {
+    20480: {"oblivious": [1.75610, 1.54513], "oracle": [0.99303, 0.95091], "reps": [1.63470, 1.31150]},
+    81920: {"oblivious": [1.73807, 1.47127], "oracle": [0.99135, 0.95064], "reps": [1.61271, 1.30849]},
+}
+
+
+@pytest.fixture(scope="module", params=ARCHIVES)
+def full(tool, request):
+    size = request.param
+    path = tool.ROOT / f"results/p3u21-packets-{size}" / ARCHIVES[size] / "result.json"
+    events = []
+    return size, tool.verify(json.loads(path.read_bytes()), size, rts_events=events), events
+
+
+def test_archived_full_grid(tool, full):
+    size, rows, _ = full
     assert len(rows) == 63
-    assert all(np.isfinite(row["over_nic"]) for row in rows)
-    for _, result, ratios in tool.verdicts(rows):
-        assert result in ("MEETS", "FAILS")
+    assert sum(r["connections"] for r in rows) == {20480: 960000, 81920: 3840000}[size]
+    assert all(np.isfinite(row["over_nic"]) and row["over_serial"] >= 1 for row in rows)
+    seen = {}
+    for mode, result, ratios in tool.verdicts(rows[::-1]):
         assert np.asarray(ratios).shape == (2, 3)
+        np.testing.assert_allclose(np.mean(ratios, axis=1), MEANS[size][mode], rtol=0, atol=5e-6)
+        seen[mode] = result
+    assert seen == {"oblivious": "FAILS", "oracle": "MEETS", "reps": "FAILS"}
+    # The stress traffic exceeds 1.15 on every seed, even with the oracle.
+    # It must not alter the two-collective decision.
+    stress = tool.ratios(rows, "reassigned", ("breakout", "oracle"), ("fat_tree", "oblivious"))
+    assert min(stress) > 1.15
+    assert np.mean(stress) == pytest.approx({20480: 1.1739, 81920: 1.1652}[size], abs=5e-5)
+
+
+def test_one_lane_bound_on_all_stress_transfers(full):
+    size, rows, _ = full
+    for workload, total in [("ring", {20480: 7630, 81920: 30619}[size]), ("reassigned", 3 * size // 8)]:
+        for mode in ["oblivious", "oracle", "reps"] + (["single"] if workload == "reassigned" else []):
+            group = [r for r in rows if r["fabric"] == "breakout" and r["workload"] == workload and r["mode"] == mode]
+            assert sum(r["remote_flows"] for r in group) == total
+            if mode == "single":
+                assert all(r["remote_max"] < 100 and r["above_100g"] == 0 for r in group)
+            else:
+                assert all(r["remote_min"] > 100 and r["above_100g"] == r["remote_flows"] for r in group)
+
+
+def test_affected_senders_set_neither_a_barrier_nor_the_makespan(full):
+    size, rows, events = full
+    assert sum(r["rts_packets"] for r in rows) == len(events)
+    observed = {(e["fabric"], e["seed"], e["phase"], e["flow_id"], e["vs_last_peer_ps"], e["to_job_end_ps"])
+                for e in events}
+    expected = set() if size == 20480 else {
+        ("breakout", 1, "combine", 136399, -23859840, 249976640),
+        ("rng", 3, "dispatch", 57551, -19960320, 502268480),
+    }
+    assert observed == expected
