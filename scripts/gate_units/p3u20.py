@@ -363,7 +363,7 @@ def verify_reassigned(record, name=REASSIGNED):
     return len(lines), findings
 
 
-def strict(cfg):
+def strict_witness(cfg):
     """G and H seek exact flows at one (strict_witness); their rows get the strict evidence check."""
     return cfg.get("strict_witness") is True
 
@@ -391,7 +391,7 @@ def fixed_plant(cand, cfg, stage, seed, block, evidence=None):
             tr = pc.full_permutation(graph, proof["sigma"])
         else:
             tr = pc.matrix(graph, a, via, seed, kind, i)
-        found = check_lp(row, graph, route, tr, plant, allow_unproven=True, strict=strict(cfg))
+        found = check_lp(row, graph, route, tr, plant, allow_unproven=True, strict=strict_witness(cfg))
         if evidence is not None:
             evidence[found] += 1
         if kind == "reassigned":
@@ -466,7 +466,7 @@ def control_lines(cfg, batch, ports, lanes, history, evidence=None):
         tr = pc.full_permutation(graph, sigma)
         require(row["original_sha"] == aa.traffic_sha(tr, ports.capacity()) == original,
                 "H original 400G traffic")
-        found = check_lp(row, graph, route, tr, info, allow_unproven=True, strict=strict(cfg))
+        found = check_lp(row, graph, route, tr, info, allow_unproven=True, strict=strict_witness(cfg))
         if evidence is not None:
             evidence[found] += 1
         lines.append(f"control n={lanes.n} seed={seed} {kind}[{i}] {original} -> {row['traffic_sha']} "
