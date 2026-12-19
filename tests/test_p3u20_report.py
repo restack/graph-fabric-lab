@@ -207,3 +207,23 @@ def test_301_tor_overloads_have_different_proof_scopes(fixed):
     assert all(p <= u <= 1 for _, p, _, u in prices if u is not None)
     for batch in (fixed[0], fixed[2]):
         assert all(p <= u <= 1 for _, p, _, u in report.path_bounds(batch))
+
+
+def test_each_fixed_size_has_24_distinct_plants_and_six_demands_per_plant(fixed):
+    """Count the 160-ToR replays in D only once, and keep the new seeds separate."""
+    d = report.load("expanded-sample")["cases"][0]
+    f = report.load("reassigned-load")["cases"][0]
+    assert d["selected"] == f["case"]["n"] == 160
+    small = (d["attempts"][-1]["records"] + d["holdout"]["records"] + f["records"]
+             + report.groups(fixed[0])["six draws"])
+    large = report.groups(fixed[1])["six draws"] + report.groups(fixed[2])["six draws"]
+    for rows, passed in ((small, 144), (large, 141)):
+        assert len(rows) == len({(r["fabric_sha256"], r["traffic_sha"]) for r in rows}) == 144
+        assert len({r["fabric_sha256"] for r in rows}) == 24
+        for seed in range(1, 25):
+            on_plant = [r for r in rows if r["seed"] == seed]
+            assert len({r["fabric_sha256"] for r in on_plant}) == 1
+            assert sorted(r["kind"] for r in on_plant) == ["counting"] * 3 + ["reassigned"] + ["search"] * 2
+        assert report.fixed_evidence(rows) == (passed, 144 - passed, 0)
+        assert report.fixed_evidence([r for r in rows if r["seed"] >= 19]) == (36, 0, 0)
+    assert max(report.bound(r["upper"]) for r in small) == Fraction(3873, 4096)
