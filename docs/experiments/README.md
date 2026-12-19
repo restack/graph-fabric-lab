@@ -44,6 +44,9 @@
 | `p3u20-reassigned-tight` | Phase 3 P3-U20 | F에서 상한이 1 이하이거나 하한이 1.0001 초과라는 증거가 없는 두 순열을 정밀하게 다시 계산한다 | ShuffleBox | ToR 300 | 7.6초 | [p3u20-reassigned-tight.md](p3u20-reassigned-tight.md) |
 | `p3u20-screen` | Phase 3 P3-U20 | RQ3 후속 P3-U20 B | ShuffleBox | ToR 80–401 | 47초 | [p3u20-screen.md](p3u20-screen.md) |
 | `p3u20-shared-links` | Phase 3 P3-U20 | 두 홉 경로가 같은 방향 링크를 공유할 때 생기는 제약을 이용해 라우팅과 무관한 부하 하한을 구한다 | ShuffleBox | - | 54초 | [p3u20-shared-links.md](p3u20-shared-links.md) |
+| `p3u21-packets-20480` | Phase 3 P3-U21 | GPU 20,480개에서 400G NIC와 4×100G 물리 배선의 패킷 완료 시간을 비교한다 | fat-tree | ToR 147 | - | [p3u21-packets-20480.md](p3u21-packets-20480.md) |
+| `p3u21-packets-81920` | Phase 3 P3-U21 | GPU 81,920개에서 400G NIC와 4×100G 물리 배선의 패킷 완료 시간을 비교한다 | fat-tree | ToR 291 | - | [p3u21-packets-81920.md](p3u21-packets-81920.md) |
+| `p3u21-pilot` | Phase 3 P3-U21 | P3-U21의 소규모 패킷 예비 실행으로 단위와 추적을 점검한다 | fat-tree | ToR 147 | - | [p3u21-pilot.md](p3u21-pilot.md) |
 | `p3u3-htsim-validation` | Phase 3 P3-U3 | 없음 | random regular, fat-tree | ToR 32 | 1분 3초 | [p3u3-htsim-validation.md](p3u3-htsim-validation.md) |
 | `p3u4-figure` | Phase 3 P3-U4 | 없음 | - | - | 0.5초 | [p3u4-figure.md](p3u4-figure.md) |
 | `p3u4-steady-state` | Phase 3 P3-U4 | 없음 | - | - | 16분 23초 | [p3u4-steady-state.md](p3u4-steady-state.md) |
