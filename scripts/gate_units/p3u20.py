@@ -12,6 +12,7 @@ import math
 import re
 import subprocess
 import zlib
+from collections import Counter
 from datetime import datetime
 from fractions import Fraction
 from pathlib import Path
@@ -99,37 +100,65 @@ def check_bound(cand, cfg, saved):
             seed=seed, traffic_sha=aa.traffic_sha(tr, g.capacity)), "counting exclusion")
 
 
-def check_lp(row, g, rt, tr, plant, *, allow_unproven=False):
-    require(row["verify_ok"] is True and row["status"] == "Optimal", "routing or LP status")
+def check_lower(row, g, rt, tr):
+    """Replay the row's price certificate on the same inputs; weak duality against the replayed split."""
+    lower = row["lower"]
+    bound = pw.check_prices(g, rt, tr, lower["prices"])
+    require(type(lower["num"]) is int and type(lower["den"]) is int
+            and lower == dict(prices=lower["prices"], **bound)
+            and (row["r_split"] is None or bound["r_lb"] <= row["r_split"] + 1e-9), "dual overload proof")
+    return Fraction(bound["num"], bound["den"])
+
+
+# HiGHS stops that leave a G or H LP undecided. Any other non-optimal status is not a valid G/H record:
+# a timeout stops the experiment, and errors, infeasibility or unboundedness cannot occur on a sound input.
+UNDECIDED = ("Unknown", "Iteration limit reached")
+
+
+def check_lp(row, g, rt, tr, plant, *, allow_unproven=False, strict=False):
+    """Verify one LP row and return its evidence class. strict (G and H, strict_witness) also accepts an
+    undecided solver stop and a dual bound on a pass whose exact flow exceeds one, and splits passes into
+    pass_within_one, pass_above_one (certified, within tolerance) and pass_undecided_at_one."""
+    undecided = strict and row["status"] in UNDECIDED
+    require(row["verify_ok"] is True and (row["status"] == "Optimal" or undecided), "routing or LP status")
     require(row["fabric_sha256"] == plant["sha256"] and
             row["traffic_sha"] == aa.traffic_sha(tr, g.capacity), "LP input")
-    require(all(positive(row[k]) for k in ("lp_s", "elapsed_s", "columns", "rss_mb",
-                                         "r_feasible", "r_split", "ecmp_r"))
+    loads = ("r_feasible", "r_split")
+    require(all(positive(row[k]) for k in ("lp_s", "elapsed_s", "columns", "rss_mb", "ecmp_r"))
+            and all(positive(row[k]) or (undecided and row[k] is None) for k in loads)
             and row["lp_s"] <= row["elapsed_s"] < 3600, "non-finite load or timing")
     require(type(row["columns"]) is int and type(row["seed"]) is int and type(row["index"]) is int,
             "non-integral row field")
-    peak = max(row["r_split"], row["r_feasible"])
-    if peak <= float(LIMIT):
-        require("lower" not in row and row["verdict"] == "pass", "pass classification")
+    if undecided:
+        # Without an optimal LP there is no pass and no flow. Only a price bound can decide it.
+        require("upper" not in row and allow_unproven, "pass or flow claimed without an optimal LP")
+        proven = "lower" in row and LIMIT < check_lower(row, g, rt, tr)
+        require(row["verdict"] == ("proven_overload" if proven else "unresolved"), "undecided LP classification")
+        evidence = row["verdict"]
+    elif max(row["r_split"], row["r_feasible"]) <= float(LIMIT):
+        require((strict or "lower" not in row) and row["verdict"] == "pass", "pass classification")
         upper = row["upper"]
         r = pw.check_flow(g, rt, tr, upper["flow"], upper["scale"])
         require(type(upper["num"]) is int and type(upper["den"]) is int
                 and len(aa.unpack(upper["flow"], "<u4")) + 1 == row["columns"], "invalid flow metadata")
         require((r.numerator, r.denominator) == (upper["num"], upper["den"]) and 0 < r <= LIMIT,
                 "exact feasible flow")
+        evidence = "pass"
+        if strict and r <= 1:
+            require("lower" not in row, "dual bound on a pass within one")
+            evidence = "pass_within_one"
+        elif strict:
+            lower = check_lower(row, g, rt, tr) if "lower" in row else None
+            require(lower is None or lower <= r, "dual bound above the exact flow")
+            evidence = "pass_above_one" if lower is not None and lower > 1 else "pass_undecided_at_one"
     else:
         require("upper" not in row, "flow claimed on rejected input")
-        proven = False
-        if "lower" in row:
-            lower = row["lower"]
-            bound = pw.check_prices(g, rt, tr, lower["prices"])
-            require(type(lower["num"]) is int and type(lower["den"]) is int
-                    and lower == dict(prices=lower["prices"], **bound)
-                    and bound["r_lb"] <= row["r_split"] + 1e-9, "dual overload proof")
-            proven = LIMIT < Fraction(bound["num"], bound["den"])
+        proven = "lower" in row and LIMIT < check_lower(row, g, rt, tr)
         require(row["verdict"] == ("proven_overload" if proven else "fail_unproven")
                 and (proven or allow_unproven), "uncertified rejection")
+        evidence = row["verdict"]
     require(abs(pc.oversub.ecmp(g, rt, tr).r - row["ecmp_r"]) < 1e-9, "ECMP load")
+    return evidence
 
 
 def sample(cand, cfg, entry, stage, lines):
@@ -334,7 +363,18 @@ def verify_reassigned(record, name=REASSIGNED):
     return len(lines), findings
 
 
-def fixed_plant(cand, cfg, stage, seed, block):
+def strict_witness(cfg):
+    """G and H seek exact flows at one (strict_witness); their rows get the strict evidence check."""
+    return cfg.get("strict_witness") is True
+
+
+def evidence_note(counts):
+    """The 1.0001 passes split by exact evidence. Counts and the 1.0001 summary stay as recorded."""
+    return (f"; exact evidence: {counts['pass_within_one']} within one, {counts['pass_above_one']} certified "
+            f"above one within tolerance, {counts['pass_undecided_at_one']} undecided at one")
+
+
+def fixed_plant(cand, cfg, stage, seed, block, evidence=None):
     """Rebuild all 75 proposals as well as the six demand and evidence pairs."""
     graph, route, a, via, plant = pc.fabric(cand, seed, cfg)
     require(block["plant"] == plant, "G wiring or seed")
@@ -351,9 +391,12 @@ def fixed_plant(cand, cfg, stage, seed, block):
             tr = pc.full_permutation(graph, proof["sigma"])
         else:
             tr = pc.matrix(graph, a, via, seed, kind, i)
-        check_lp(row, graph, route, tr, plant, allow_unproven=True)
+        found = check_lp(row, graph, route, tr, plant, allow_unproven=True, strict=strict_witness(cfg))
+        if evidence is not None:
+            evidence[found] += 1
         if kind == "reassigned":
-            require(float(bound) <= row["r_split"] + 1e-9, "G contradicts replay")
+            # An undecided LP may have no replayed split; then only its price bound speaks.
+            require(row["r_split"] is None or float(bound) <= row["r_split"] + 1e-9, "G contradicts replay")
             if "upper" in row:
                 u = row["upper"]
                 require(bound <= Fraction(u["num"], u["den"]), "G contradicts feasible flow")
@@ -364,7 +407,8 @@ def fixed_plant(cand, cfg, stage, seed, block):
 
 
 def audit_fixed_draws(cfg, stage, batch, cand):
-    reports = [fixed_plant(cand, cfg, stage, seed, block)
+    evidence = Counter()
+    reports = [fixed_plant(cand, cfg, stage, seed, block, evidence)
                for seed, block in zip(cfg[stage + "_seeds"], batch["blocks"], strict=True)]
     # Within each wave the log has one row per seed, then the next draw.
     lines = []
@@ -373,7 +417,7 @@ def audit_fixed_draws(cfg, stage, batch, cand):
             lines.extend(wave)
     summary = fixed.summarize(batch["blocks"])
     require(summary == batch["summary"], "six-draw counts or loads")
-    return lines, summary
+    return lines, summary, evidence
 
 
 def check_lane_units(case, cfg, ports, lanes, batch):
@@ -401,7 +445,7 @@ def check_lane_units(case, cfg, ports, lanes, batch):
                 "H physical port and lane inventory")
 
 
-def control_lines(cfg, batch, ports, lanes, history):
+def control_lines(cfg, batch, ports, lanes, history, evidence=None):
     """Two original U8 random draws are already in each six-draw block."""
     seeds = cfg["historical_seeds"]
     kinds = [("u8_counting", i) for i in range(3)] + [("a_plant", 0)]
@@ -422,7 +466,9 @@ def control_lines(cfg, batch, ports, lanes, history):
         tr = pc.full_permutation(graph, sigma)
         require(row["original_sha"] == aa.traffic_sha(tr, ports.capacity()) == original,
                 "H original 400G traffic")
-        check_lp(row, graph, route, tr, info, allow_unproven=True)
+        found = check_lp(row, graph, route, tr, info, allow_unproven=True, strict=strict_witness(cfg))
+        if evidence is not None:
+            evidence[found] += 1
         lines.append(f"control n={lanes.n} seed={seed} {kind}[{i}] {original} -> {row['traffic_sha']} "
                      f"{row['status']} {row['verdict']} feasible={row['r_feasible']} "
                      f"split={row['r_split']} {row['elapsed_s']:.3f}s")
@@ -439,15 +485,18 @@ def verify_breakout(record):
         ports, lanes = breakout.candidates(case, cfg["units"])
         require(batch["stage"] == stage and batch["case"] == case
                 and batch["baseline"] == pc.baseline(case), "H stage or Clos reference")
-        sample_lines, summary = audit_fixed_draws(cfg, stage, batch, lanes)
+        sample_lines, summary, evidence = audit_fixed_draws(cfg, stage, batch, lanes)
         lines.extend(sample_lines)
         check_lane_units(case, cfg, ports, lanes, batch)
         findings.append(f"{case['gpus']} GPUs {stage} {summary['counts']}, "
-                        f"{summary['strict_flows']} flows within capacity using 100G lanes")
+                        f"{summary['strict_flows']} flows within capacity using 100G lanes"
+                        + evidence_note(evidence))
         if stage == "historical":
             old = breakout.history(cfg, source, case)
-            lines.extend(control_lines(cfg, batch, ports, lanes, old))
-            findings.append(f"{case['gpus']} GPUs additional controls {batch['control_summary']['counts']}")
+            control_evidence = Counter()
+            lines.extend(control_lines(cfg, batch, ports, lanes, old, control_evidence))
+            findings.append(f"{case['gpus']} GPUs additional controls {batch['control_summary']['counts']}"
+                            + evidence_note(control_evidence))
         else:
             require("controls" not in batch and "control_summary" not in batch, "H leaked controls")
     require(logged == lines, "H does not match log")
@@ -461,10 +510,10 @@ def verify_fixed(record):
         base = pc.baseline(case)
         require(batch["stage"] == stage and batch["case"] == case and batch["baseline"] == base
                 and batch["cost"] == pc.cost(case, base, cand), "G stage or physical cost")
-        sample_lines, summary = audit_fixed_draws(cfg, stage, batch, cand)
+        sample_lines, summary, evidence = audit_fixed_draws(cfg, stage, batch, cand)
         lines.extend(sample_lines)
         findings.append(f"{case['gpus']} GPUs n={cand.n} {stage} {summary['counts']}, "
-                        f"{summary['strict_flows']} flows within unit capacity")
+                        f"{summary['strict_flows']} flows within unit capacity" + evidence_note(evidence))
     require(logged == lines, "G does not match log")
     return len(lines), findings
 
