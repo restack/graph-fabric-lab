@@ -114,3 +114,80 @@ def test_bad_json_gate_result_withheld(gate):
     events, notes = [], []
     gate.check(lambda *row: events.append(row), lambda _: None, notes)
     assert events[0][2] is False and not notes
+
+def test_extension_requires_the_original_failed_holdout(gate, record):
+    paths = sorted((ROOT / "results" / gate.EXTENSION).glob("*/result.json"))
+    if not paths:
+        pytest.skip("no D record")
+    extension = json.loads(paths[-1].read_text())
+    gate.check_extension(record, extension)
+    bad = copy.deepcopy(record)
+    bad["result"]["cases"][1]["holdout"]["verdict"] = "pass_sample"
+    with pytest.raises(ValueError, match="skipped"):
+        gate.check_extension(bad, extension)
+    bad = copy.deepcopy(record)
+    bad["result"]["cases"][0]["holdout"]["records"][0]["fabric_sha256"] = "wrong"
+    with pytest.raises(ValueError, match="repeated input"):
+        gate.check_extension(bad, extension)
+    extension["config"]["holdout_seeds"][0] = 4
+    with pytest.raises(ValueError, match="leaked"):
+        gate.check_extension(record, extension)
+
+
+@pytest.mark.parametrize("field", ["num", "den", "columns", "index", "seed"])
+def test_lp_integer_metadata(gate, record, field):
+    case = record["result"]["cases"][0]
+    entry = case["holdout"]
+    cand = gate.pc.candidate(case["case"], case["selected"])
+    row = copy.deepcopy(entry["records"][0])
+    g, rt, a, via, info = gate.pc.fabric(cand, row["seed"], record["config"])
+    tr = gate.pc.matrix(g, a, via, row["seed"], row["kind"], row["index"])
+    if field in ("num", "den"):
+        row["upper"][field] = float(row["upper"][field])
+    elif field == "columns":
+        row["columns"] += 1
+    else:
+        row[field] = float(row[field])
+    with pytest.raises(ValueError):
+        gate.check_lp(row, g, rt, tr, info)
+
+
+@pytest.fixture(scope="module")
+def shared_record(gate):
+    paths = sorted((ROOT / "results" / gate.SHARED).glob("*/result.json"))
+    if not paths:
+        pytest.skip("no P3-U20 E record")
+    return json.loads(paths[-1].read_text())
+
+
+@pytest.fixture(scope="module")
+def stress_input(gate, shared_record):
+    config = shared_record["config"]
+    first = next(b for b in shared_record["result"]["blocks"] if "stress" in b)
+    meta, graph, *_ = next(b for b in gate.sl.batches(config) if b[-1])
+    assert meta["seed"] == first["seed"]
+    return graph, first["stress"], config
+
+
+@pytest.mark.parametrize("field", ["sigma", "prices", "num", "den", "status", "step", "weight",
+                                    "costs", "distinct", "r"])
+def test_stress_evidence_is_checked(gate, stress_input, field):
+    graph, reference, config = stress_input
+    proof = copy.deepcopy(reference)
+    gate.inspect_stress(graph, proof, config["stress"])
+    if field == "sigma":
+        proof["sigma"][0] = 0
+    if field == "prices":
+        proof["prices"] = gate.aa.pack([2]*graph.nbr.size, "<u1")
+    if field in ("num", "den"):
+        proof[field] += 1
+    if field == "status":
+        proof[field] = "pass"
+    if field in ("step", "weight", "distinct"):
+        proof[field] = -1
+    if field == "costs":
+        proof["costs"][0] = 1
+    if field == "r":
+        proof["r"] = float("nan")
+    with pytest.raises(ValueError):
+        gate.inspect_stress(graph, proof, config["stress"])

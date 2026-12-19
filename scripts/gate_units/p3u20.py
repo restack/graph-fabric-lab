@@ -1,11 +1,13 @@
-"""P3-U20 C and D. Verify the ordered search and replay its primal and dual evidence.
+"""P3-U20 C, D and E. Verify the ordered search and replay its primal and dual evidence.
 
 Run from the repo root with uv run python scripts/gate_units/p3u20.py.
 No LP solver runs here. A holdout failure is a result, not a record defect.
 """
 
+import argparse
 import hashlib
 import json
+import logging
 import math
 import re
 import subprocess
@@ -20,13 +22,16 @@ import yaml
 from rnglab.experiments import adversarial_audit as aa
 from rnglab.experiments import physical_crossover as pc
 from rnglab.experiments import physical_witness as pw
+from rnglab.experiments import shared_links as sl
 
 ROOT = Path(__file__).resolve().parents[2]
 NAME = "p3u20-physical-crossover"
 EXTENSION = "p3u20-expanded-sample"
-# Both YAML files are pinned separately. D does not change C.
+SHARED = "p3u20-shared-links"
+# Pin each protocol independently. Later analyses do not change earlier results.
 CONFIG_HASH = {NAME: "8e98c9d15744e1944b4b3a9bcdb0c5b054650fdec926f03de621e3ceb6d2d13a",
-               EXTENSION: "2ff4684295d12ee930ffb0de8c99c7dfef4d74cbcc87b442ef63c5be61fa8e17"}
+               EXTENSION: "2ff4684295d12ee930ffb0de8c99c7dfef4d74cbcc87b442ef63c5be61fa8e17",
+               SHARED: "8d74adb039e0caf48ec7257f5ecc068ac8956c21db56cfe6531201b80d782bca"}
 LIMIT = Fraction(10001, 10000)
 
 
@@ -59,7 +64,8 @@ def provenance(record, name=NAME):
     require((folder / "config.yaml").read_bytes() == raw, "copied settings")
     log = (folder / "run.log").read_text()
     require(f"git commit {sha}\n" in log and f"done in {record['elapsed_s']:.1f} s" in log, "run log")
-    return cfg, [x.split(" INFO ", 1)[1] for x in log.splitlines() if " feasible=" in x]
+    marker = " original=" if name == SHARED else " feasible="
+    return cfg, [x.split(" INFO ", 1)[1] for x in log.splitlines() if marker in x]
 
 
 def check_bound(cand, cfg, saved):
@@ -89,18 +95,23 @@ def check_lp(row, g, rt, tr, plant):
     require(all(positive(row[k]) for k in ("lp_s", "elapsed_s", "columns", "rss_mb",
                                          "r_feasible", "r_split", "ecmp_r"))
             and row["lp_s"] <= row["elapsed_s"] < 3600, "non-finite load or timing")
+    require(type(row["columns"]) is int and type(row["seed"]) is int and type(row["index"]) is int,
+            "non-integral row field")
     peak = max(row["r_split"], row["r_feasible"])
     if peak <= float(LIMIT):
         require("lower" not in row and row["verdict"] == "pass", "pass classification")
         upper = row["upper"]
         r = pw.check_flow(g, rt, tr, upper["flow"], upper["scale"])
+        require(type(upper["num"]) is int and type(upper["den"]) is int
+                and len(aa.unpack(upper["flow"], "<u4")) + 1 == row["columns"], "invalid flow metadata")
         require((r.numerator, r.denominator) == (upper["num"], upper["den"]) and 0 < r <= LIMIT,
                 "exact feasible flow")
     else:
         require("upper" not in row and row["verdict"] == "proven_overload", "uncertified rejection")
         lower = row["lower"]
         bound = pw.check_prices(g, rt, tr, lower["prices"])
-        require(lower == dict(prices=lower["prices"], **bound)
+        require(type(lower["num"]) is int and type(lower["den"]) is int
+                and lower == dict(prices=lower["prices"], **bound)
                 and LIMIT < Fraction(bound["num"], bound["den"])
                 and bound["r_lb"] <= row["r_split"] + 1e-9, "dual overload proof")
     require(abs(pc.oversub.ecmp(g, rt, tr).r - row["ecmp_r"]) < 1e-9, "ECMP load")
@@ -174,7 +185,104 @@ def verify_case(case, cfg, stored, lines):
             f"{1-n/base['wired']:.2%} fewer switches than wired Clos, holdout {text}")
 
 
+def check_extension(original, extension):
+    """D's starting sizes are justified by C, including the failed holdout at 299."""
+    cfg, expanded = original["config"], extension["config"]
+    require(set(cfg["seeds"]) <= set(expanded["search_seeds"])
+            and set(cfg["seeds"]).isdisjoint(expanded["holdout_seeds"]), "leaked final seeds")
+    for old, new in zip(original["result"]["cases"], extension["result"]["cases"], strict=True):
+        require(old["selected"] is not None
+                and old["case"] == {k: v for k, v in new["case"].items() if k != "first_n"}, "D baseline")
+        first = old["selected"] + int(old["holdout"]["verdict"] == "proven_fail")
+        require(first == new["case"]["first_n"], "D skipped an untested size")
+        if first == old["selected"]:
+            # A repeat on the same plant must be the same input. An early
+            # failure in an enlarged sample can legitimately shorten the wave.
+            def inputs(batch):
+                return {(r["seed"], r["kind"], r["index"]): (r["fabric_sha256"], r["traffic_sha"])
+                        for r in batch["records"]}
+            known = {**inputs(old["attempts"][-1]), **inputs(old["holdout"])}
+            for key, data in inputs(new["attempts"][0]).items():
+                require(key not in known or known[key] == data, "D repeated input changed")
+
+
+def inspect_prices(graph, sigma, proof):
+    """Examine all possible two-edge routes. No LP, cut or path choice required."""
+    src = np.arange(graph.n)
+    require(sigma.dtype.kind in "iu" and sigma.shape == src.shape and
+            np.array_equal(np.sort(sigma), src) and np.all(sigma != src)
+            and np.array_equal(graph.capacity[sigma], graph.capacity), "invalid E permutation")
+    price = aa.unpack(proof["prices"], "<u1")
+    require(price.shape == graph.nbr.shape and np.all((price >= 2) & (price <= 6)), "invalid E prices")
+    # Each physical first arc (u,v) needs price >= 6 for direct demand.
+    # For a two-hop route its second arc can only be (v, sigma[u]).
+    targets = sigma[graph.arc_src]
+    require(np.all(price[targets == graph.nbr] >= 6), "direct price")
+    order = graph.arc_src * graph.n + graph.nbr
+    require(np.all(np.diff(order) > 0), "noncanonical or duplicate CSR arcs")
+    second = graph.nbr * graph.n + targets
+    pos = np.searchsorted(order, second)
+    pos = np.minimum(pos, len(order) - 1)
+    require(np.all((order[pos] != second) | (price + price[pos] >= 6)), "two-hop price")
+    cost = int(graph.arc_capacity @ price)
+    r = Fraction(6 * int(graph.capacity.sum()), cost)
+    require(type(proof["num"]) is int and type(proof["den"]) is int
+            and (proof["num"], proof["den"]) == (r.numerator, r.denominator)
+            and proof["r"] == float(r) and proof["status"] == ("overload" if r > LIMIT else "inconclusive"),
+            "E price bound")
+    return cost
+
+
+def inspect_stress(graph, proof, settings):
+    cost = inspect_prices(graph, np.asarray(proof["sigma"]), proof)
+    idx, weight, step = proof["start"], proof["weight"], proof["step"]
+    weights, rounds = settings["weights"], settings["rounds"]
+    require(all(type(v) is int for v in (idx, weight, step, proof["distinct"]))
+            and 0 <= idx < 3 and ((weight == step == 0) or (weight in weights and 1 <= step <= rounds)),
+            "stress search index")
+    width = 1 + len(weights)*rounds
+    position = idx*width + (weights.index(weight)*rounds + step if step else 0)
+    costs = proof["costs"]
+    require(len(costs) == 3*width and all(type(c) is int and c > 0 for c in costs)
+            and 1 <= proof["distinct"] <= len(costs)
+            and cost == min(costs) and position == costs.index(cost), "best price evidence")
+
+
+def verify_shared(record):
+    cfg, logged = provenance(record, SHARED)
+    blocks = record["result"]["blocks"]
+    lines = []
+    for batch, block in zip(sl.batches(cfg), blocks, strict=True):
+        meta, graph, a, via, pairs, attack = batch
+        require(all(block[k] == v for k, v in meta.items()) and ("stress" in block) == attack,
+                "missing or different E plant")
+        for (row, sigma), proof in zip(pairs, block["original"], strict=True):
+            require(all(row[k] == proof[k] for k in ("kind", "index", "traffic_sha", "verdict")),
+                    "E original demand")
+            inspect_prices(graph, sigma, proof)
+            if row["verdict"] == "pass":
+                upper = row["upper"]
+                require(proof["num"] * upper["den"] <= upper["num"] * proof["den"], "E bound exceeds flow")
+        if attack:
+            inspect_stress(graph, block["stress"], cfg["stress"])
+        original = block["original"]
+        rejected = sum(t["status"] == "overload" for t in original)
+        peak = block["stress"]["r"] if attack else None
+        lines.append(f"{meta['source']} {meta['gpus']} n={meta['n']} {meta['stage']} seed={meta['seed']} "
+                     f"original={len(pairs)} overload={rejected} stress={peak}")
+    require(lines == logged, "E plant log mismatch")
+    summary = sl.describe(blocks)
+    require(record["result"]["summary"] == summary, "E summary")
+    notes = [f"{summary['explained']} of {summary['rejected']} failed LPs also ruled out under any routing"]
+    for item in summary["stress"]:
+        hits = item["counts"].get("overload", 0)
+        notes.append(f"{item['gpus']} GPUs: {hits}/{item['plants']} plants with a counterexample in E2")
+    return summary["original"], notes
+
+
 def validate(record, name=NAME):
+    if name == SHARED:
+        return verify_shared(record)
     cfg, logged = provenance(record, name)
     data = record["result"]["cases"]
     require(len(data) == len(cfg["cases"]), "case inventory")
@@ -185,20 +293,43 @@ def validate(record, name=NAME):
 
 
 def check(gate, newest_result, notes):
-    for unit, name in (("P3-U20C", NAME), ("P3-U20D", EXTENSION)):
+    original = None
+    for unit, name in (("P3-U20C", NAME), ("P3-U20D", EXTENSION), ("P3-U20E", SHARED)):
         try:
-            count, findings = validate(newest_result(name), name)
-        except (OSError, ValueError, TypeError, IndexError, KeyError, OverflowError,
+            record = newest_result(name)
+            count, findings = validate(record, name)
+            if name == NAME:
+                original = record
+            elif name == EXTENSION:
+                require(original is not None, "C evidence required to interpret D")
+                check_extension(original, record)
+        except (OSError, ValueError, TypeError, IndexError, KeyError, OverflowError, AttributeError,
                 zlib.error, subprocess.SubprocessError) as exc:
             gate(unit, "physical crossover audit", False, f"withheld ({str(exc)[:130]})", "valid evidence")
             continue
-        gate(unit, "ordered sizes, disjoint seeds and exact certificates", True,
-             f"{count} LPs", "clean run, all earlier sizes accounted for, integer flow or price proof")
+        if name == SHARED:
+            gate(unit, "original and reassigned permutations, all path prices", True,
+                 f"{count} LP inputs", "pinned source records and valid unrestricted bounds")
+        else:
+            gate(unit, "ordered sizes, disjoint seeds and exact certificates", True,
+                 f"{count} LPs", "clean run, all earlier sizes accounted for, integer flow or price proof")
         notes.extend(f"{unit} {x}" for x in findings)
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--replay", action="store_true", help="also repeat every E2 reassignment and cut")
+    args = parser.parse_args()
     for name in CONFIG_HASH:
         result = sorted((ROOT / "results" / name).glob("*/result.json"))[-1]
-        total, messages = validate(json.loads(result.read_text()), name)
-        print(f"{name}: {total} LPs verified", *messages, sep="\n")
+        record = json.loads(result.read_text())
+        total, messages = validate(record, name)
+        if name == NAME:
+            original = record
+        elif name == EXTENSION:
+            check_extension(original, record)
+        print(f"{name}: {total} LP inputs verified", *messages, sep="\n", flush=True)
+        if name == SHARED and args.replay:
+            fresh = sl.run(record["config"], logging.getLogger(name))
+            require(record["result"] == fresh, "E replay differs")
+            print("All E1 and E2 prices, permutations and costs reproduced")
