@@ -1,4 +1,6 @@
-"""Check B's integer test on the two original sizes in both port models."""
+"""Check the port models and the overlap with the earlier integer screen."""
+
+import csv
 
 from fractions import Fraction
 from importlib.util import module_from_spec, spec_from_file_location
@@ -7,6 +9,9 @@ from pathlib import Path
 import numpy as np
 import pytest
 import yaml
+
+from rnglab.experiments import adversarial_audit as aa
+from rnglab.experiments import physical_crossover as pc
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -76,3 +81,28 @@ def test_same_six_A_plant_witnesses_change_their_short_path_bound(comparison):
         assert a["needed"] > a["capacity"] and h["needed"] < h["capacity"]
         assert a["pairs"] == h["pairs"] and a["demand"] * 4 == h["demand"]
         assert h["short"] == h["long_units"] == 0
+
+
+def test_301_tor_history_includes_the_three_plants_already_screened_in_B(comparison):
+    """Rebuild G's historical counting input zero and join it to B by graph and permutation."""
+    mod, screen, _ = comparison
+    fixed = mod.latest("fixed-confirmation")
+    history, = [b for b in fixed["result"]["batches"] if b["stage"] == "historical"]
+    case = history["case"]
+    assert (case["gpus"], case["n"], case["d"]) == (81920, 301, 92)
+    assert screen["config"]["wiring"] == fixed["config"]["plant"]
+    raw = screen["result"]
+    rows = [r for r in csv.DictReader(raw["points"], fieldnames=raw["columns"], delimiter="\t")
+            if (int(r["gpus"]), int(r["n"])) == (case["gpus"], case["n"])]
+    assert sorted(int(r["seed"]) for r in rows) == [1, 2, 3]
+    blocks = {block["plant"]["seed"]: block for block in history["blocks"]}
+    cand = pc.candidate(case, case["n"])
+    for row in rows:
+        seed = int(row["seed"])
+        graph, _, a, via, plant = pc.fabric(cand, seed, fixed["config"])
+        tr = pc.matrix(graph, a, via, seed, "counting", 0)
+        assert (mod.digest(a), mod.digest(aa.sigma_of(tr))) == (row["a_sha"], row["sigma_sha"])
+        assert plant == blocks[seed]["plant"]
+        first = blocks[seed]["records"][0]
+        assert (first["kind"], first["index"]) == ("counting", 0)
+        assert first["traffic_sha"] == aa.traffic_sha(tr, graph.capacity)
