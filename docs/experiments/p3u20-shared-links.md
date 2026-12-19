@@ -10,6 +10,8 @@
 
 이 실험은 기존 결과를 본 뒤 추가했다. 원래 판정과 추가 공격의 결과를 구분한다.
 
+원래 LP에서 거부된 21건 중 15건에 경로와 무관한 반례가 있었다. 재배정 탐색에서 300대의 시드 5는 하한 5120/5117로 허용치를 넘었다. 시드 3은 15360/15359로 1을 넘지만 허용치 안에 들었다. 160대에서는 이 방법으로 반례를 찾지 못했다.
+
 <!-- generated:start -->
 
 ## 설정
@@ -43,6 +45,15 @@ uv run rnglab run experiments/p3u20-shared-links.yaml
 
 ## 최근 실행
 
-`results/`에 git이 무시하지 않는 실행 기록이 없다.
+| 항목 | 값 |
+| --- | --- |
+| 실행 | `20261219T034336Z-09eb9b8` |
+| commit | `09eb9b8` |
+| 시작 (UTC) | 2026-12-19T03:43:36+00:00 |
+| 걸린 시간 | 54초 (53.77 s) |
+| seed | `[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]` |
+| 환경 | python 3.13.9, numpy 2.5.5, scipy 1.18.1, networkx 3.7. 기계 정보는 기록하지 않는다 |
+| 실행 config | 현재 yaml과 같다 |
+| 결과 | [`results/p3u20-shared-links/20261219T034336Z-09eb9b8/result.json`](../../results/p3u20-shared-links/20261219T034336Z-09eb9b8/result.json), [`run.log`](../../results/p3u20-shared-links/20261219T034336Z-09eb9b8/run.log) |
 
 <!-- generated:end -->
