@@ -1,0 +1,209 @@
+"""Independently reconstruct P3-U21 connection matrices and completion ratios.
+
+Uses NumPy for the public RNG streams. No rnglab driver, gate, solver or
+simulator is imported. Run the archive gate as well to check routing and
+provenance. Use --tsv to export every seed-level measurement.
+"""
+
+import argparse
+import base64
+import csv
+import hashlib
+import json
+import math
+import sys
+import zlib
+from functools import lru_cache
+from pathlib import Path
+from statistics import fmean
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+H = "p3u20-breakout/20261219T040925Z-98bdd5f"
+JOB = {20480: ("20261215T071917Z-ce21b6b", 147, 203), 81920: ("20261215T095631Z-62a2b3a", 291, 402)}
+NAMES = ("ring", "all_to_all", "reassigned")
+FABRICS = ("breakout", "rng", "fat_tree")
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def read(folder):
+    return json.loads((ROOT / "results" / folder / "result.json").read_bytes())["result"]
+
+
+@lru_cache(maxsize=2)
+def sources(gpus):
+    prior = read(f"p3u11-packets-{gpus}/{JOB[gpus][0]}")
+    fluid = {(s["fabric"], s["workload"], s["seed"]): s["phases"][0] for s in prior["statics"]}
+    history, = (b for b in read(H)["batches"] if b["stage"] == "historical" and b["case"]["gpus"] == gpus)
+    return fluid, {b["plant"]["seed"]: b for b in history["blocks"]}
+
+
+def matrix(gpus, work, seed, sigma, pilot):
+    """Reconstruct the exact bytes of the htsim file from the plan, not its summary."""
+    n = gpus // 8
+    scale = 32 if pilot else 1
+    count, triggers = (14 * n, n) if work == "all_to_all" else (n, 0)
+    h = hashlib.sha256(f"Nodes {n}\nConnections {count}\nTriggers {triggers}\n".encode())
+    incoming = None
+    if work == "ring":
+        amount = round((gpus - 1) * 25_000_000 / (gpus * scale))
+        src = np.random.default_rng([seed, 1]).permutation(n).tolist()
+        pairs = list(zip(src, src[1:] + src[:1], strict=True))
+    elif work == "reassigned":
+        amount = 16_000_000 // scale
+        racks = JOB[gpus][1]
+        low, extra = divmod(n, racks)
+        rows, start = [], 0
+        for rack in range(racks):
+            end = start + low + (rack < extra)
+            rows.append(range(start, end))
+            start = end
+        require(sorted(sigma) == list(range(racks)) and all(i != j for i, j in enumerate(sigma)), "invalid H")
+        pairs = [(a, b) for i, j in enumerate(sigma) for a, b in zip(rows[i], rows[j], strict=True)]
+    else:
+        amount = 2_000_000 // scale  # 16 MB / 8 including the local expert
+        groups = np.random.default_rng([seed, 2]).permutation(n).reshape(-1, 8).tolist()
+        pairs = [(a, b) for team in groups for a in team for b in team if a != b]
+        incoming = np.array([b for _, b in pairs])
+    for i, (a, b) in enumerate(pairs, 1):
+        signal = f" send_done_trigger {b + 1}" if triggers else ""
+        h.update(f"{a}->{b} id {i} start 0 size {amount}{signal}\n".encode())
+    if triggers:
+        for i, (a, b) in enumerate(pairs, len(pairs) + 1):
+            h.update(f"{b}->{a} id {i} trigger {b + 1} size {amount}\n".encode())
+        for i in range(1, n + 1):
+            h.update(f"trigger id {i} barrier count 7\n".encode())
+    wire = ((amount + 4031) // 4032) * 4096
+    return h.hexdigest(), amount, wire, count, incoming
+
+
+def verify(record, gpus, pilot=False):
+    n = gpus // 8
+    prior, physical = sources(gpus)
+    data = record["result"]
+    statics = {s["key"]: s for s in data["statics"]}
+    seeds = [1] if pilot else [1, 2, 3]
+    grid = set()
+    for seed in seeds:
+        for work in NAMES:
+            for fabric in FABRICS:
+                if work == "reassigned" and fabric == "rng":
+                    continue
+                grid.add((seed, work, fabric, "oblivious"))
+                if fabric != "fat_tree":
+                    grid.add((seed, work, fabric, "oracle"))
+                if work != "reassigned" or fabric == "breakout":
+                    grid.add((seed, work, fabric, "reps"))
+                if work == "reassigned" and fabric == "breakout":
+                    grid.add((seed, work, fabric, "single"))
+    require(len(data["statics"]) == len(statics) == 8 * len(seeds), "LP count")
+    require(len(data["records"]) == len(grid), "job count")
+    matrices = {}
+    checked = set()
+    rows = []
+    for job in data["records"]:
+        st = statics[job["static_key"]]
+        case, x = st["case"], st["inputs"]
+        w, seed, fabric, mode = case["workload"], case["seed"], case["fabric"], job["mode"]
+        key = seed, w, fabric, mode
+        require(key in grid and case == job["case"], f"unexpected job {key}")
+        grid.remove(key)
+        block = physical[seed]
+        if (seed, w) not in matrices:
+            matrices[seed, w] = matrix(gpus, w, seed, block["stress"]["sigma"], pilot)
+        digest, size, wire, count, incoming = matrices[seed, w]
+        per_nic = count // n
+        nic_ps = 20 * wire * per_nic  # 8 bits / 400 Gb/s = 20 ps per byte
+        require(x["connections"] == count and x["matrix_sha256"] == digest, f"wrong transfers {key}")
+        require(x["hosts"] == n and x["switches"] == JOB[gpus][2 if fabric == "fat_tree" else 1], "fabric size")
+        require(x["payload_bytes"] == count * size and x["wire_bytes"] == job["delivered_bytes"] == count * wire,
+                f"wrong byte count {key}")
+        require(round(1e12 * x["t_nic_s"]) == nic_ps, f"NIC time {key}")
+        if fabric == "breakout":
+            require(x["plant_sha256"] == block["plant"]["sha256"], "wrong H plant")
+            if w == "reassigned":
+                e2, = (a for a in block["records"] if a["kind"] == "reassigned")
+                require(e2["traffic_sha"] == x["h_traffic_sha"] and
+                        math.isclose(st["ecmp_r"], e2["ecmp_r"], rel_tol=1e-12), "different H permutation")
+        elif w != "reassigned" and not pilot:
+            control = prior[fabric, w, seed]
+            require(st["inputs"]["pairs"] == control["pairs"] and st["ecmp_r"] == control["ecmp_r"]
+                    and st["lp_r"] == control["lp_r"] and st["split_r"] == control["split_r"]["oracle"],
+                    f"U11 fluid control changed {key}")
+        checked.add(st["key"])
+        raw = base64.b64decode(job["finish_ps"], validate=True)
+        finish = np.frombuffer(zlib.decompress(raw), dtype="<i8")
+        require(len(finish) == count and finish.min() > 0 and finish.max() <= 10**11, f"finishes {key}")
+        if incoming is not None:
+            first, second = np.split(finish, 2)
+            opened = np.zeros(n, dtype=np.int64)
+            np.maximum.at(opened, incoming, first)
+            require((second >= opened[incoming] + 20 * wire).all(), "combine precedes its barrier")
+            last = np.zeros_like(opened)
+            np.maximum.at(last, incoming, second)
+            require((last >= opened + 140 * wire).all(), "combine exceeds 400G")
+        if mode == "single":
+            require(int(finish.min()) >= 4 * nic_ps, "single-lane bound")
+        end = int(finish.max())
+        trace = job["trace"]
+        require(not any(trace[k] for k in ("illegal", "unfinished", "untraced")), "trace errors")
+        require(end >= nic_ps and round(1e12 * job["completion"]["t_s"]) == end, f"makespan {key}")
+        lane = 100 if fabric == "breakout" else 400
+        require(job["header"]["linkspeed_bps"] == lane * 10**9 and job["header"]["nic_bps"] == 400 * 10**9,
+                "bit rates")
+        rows.append(dict(gpus=gpus, seed=seed, workload=w, fabric=fabric, mode=mode,
+                         t_ps=end, nic_ps=nic_ps, over_nic=end / nic_ps, efficiency=nic_ps / end,
+                         payload_gbps=8000 * per_nic * size / end, first_lanes=trace["first_hop"]["source_egress_lanes"]["mean"],
+                         revisits=trace["first_hop"]["revisit_connections"], hops=trace["fabric_hops_packets"],
+                         trimmed=trace["trimmed_packets"], packets=trace["data_packets"], trace_rows=trace["trace_rows"],
+                         lp=st["lp_r"], even=st["ecmp_r"], split=st["split_r"], rounded=st["quantized_r"]))
+    require(checked == set(statics) and not grid, "unaccounted input")
+    return rows
+
+
+def latest(name):
+    return json.loads(max((ROOT / "results" / name).glob("*/result.json")).read_bytes())
+
+
+def ratios(rows, work, left, right):
+    pair = {(r["fabric"], r["mode"], r["seed"]): r["t_ps"] for r in rows if r["workload"] == work}
+    return [pair[(*left, seed)] / pair[(*right, seed)] for seed in (1, 2, 3)]
+
+
+def verdicts(rows):
+    for mode in ("oblivious", "oracle", "reps"):
+        control = "reps" if mode == "reps" else "oblivious"
+        groups = [ratios(rows, w, ("breakout", mode), ("fat_tree", control)) for w in NAMES[:2]]
+        result = "MEETS" if max(map(fmean, groups)) <= 1.15 else "FAILS"
+        yield mode, result, groups
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--gpus", type=int, choices=tuple(JOB))
+    parser.add_argument("--pilot", action="store_true")
+    parser.add_argument("--tsv", action="store_true")
+    args = parser.parse_args()
+    writer = None
+    for scale in ([20480] if args.pilot else [args.gpus] if args.gpus else JOB):
+        name = "p3u21-pilot" if args.pilot else f"p3u21-packets-{scale}"
+        rows = verify(latest(name), scale, args.pilot)
+        if args.tsv:
+            if writer is None:
+                writer = csv.DictWriter(sys.stdout, fieldnames=rows[0].keys(), delimiter="\t", lineterminator="\n")
+                writer.writeheader()
+            writer.writerows(rows)
+        else:
+            print(f"{name} verified {len(rows)} jobs including all per-expert barriers")
+            if not args.pilot:
+                for mode, result, groups in verdicts(rows):
+                    print(mode, result, *(f"{fmean(g):.5f} [{min(g):.5f}, {max(g):.5f}]" for g in groups))
+
+
+if __name__ == "__main__":
+    main()
