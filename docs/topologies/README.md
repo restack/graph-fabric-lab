@@ -14,6 +14,7 @@ AI 패브릭은 GPU NIC의 배치(`Attachment`)도 돌려준다. 한 `Routing` �
 |---|---|---|
 | 20,480·81,920 GPU의 비용 절감과 완료 시간 | [레일별 Clos 배선](rail-fat-tree.md)과 [RNG 가중치](../routing/splits.md) | [비용 검증](../experiments/p3u8-crossover-audit.md) → [균등 분할 Clos](../../phase3/notes/u11.md) → [Clos REPS](../../phase3/notes/u17.md) |
 | 같은 스위치 수에서 포트 분할이 용량에 미치는 영향 | [ShuffleBox와 광섬유 쌍](rng-shufflebox.md) | [등속 링크 묶음](../../phase3/notes/u20.md) · [400G 포트의 4×100G 분할](../../phase3/notes/u20h.md) |
+| 100G 레인 여러 개에 한 연결의 패킷을 나누는 효과 | [혼합 속도의 패킷 경로](../routing/htsim.md)와 [가중치](../routing/splits.md) | [물리 RNG·논리 RNG·Clos 비교](../../phase3/notes/u21.md) |
 | 4,096 GPU에서 LP 가중치의 배치 의존성과 정밀도 | [232대 RNG](rng-random-regular.md)와 [경로 분할](../routing/splits.md) | [배치 변경](../../phase3/notes/u15.md) · [정수 반올림](../../phase3/notes/u16.md) |
 | GPU 랙에 경로를 예약한 뒤의 배경 용량 | [128대 RNG](rng-random-regular.md)와 [Spraypoint](../routing/spraypoint.md) | [GPU 랙 예약](../../phase3/notes/u14.md) → [경로 제약 제거](../../phase3/notes/u18.md) |
 | 호스트 1,024개에서 시뮬레이터 검증 | [fat tree](fat-tree.md)와 [패킷 경로 선택](../routing/htsim.md) | [원본 uet-htsim 대조](../../phase3/notes/u19.md) |
@@ -38,11 +39,11 @@ AI 패브릭은 GPU NIC의 배치(`Attachment`)도 돌려준다. 한 `Routing` �
 | [Spraypoint](../routing/spraypoint.md) | 출발지는 모든 이웃으로 스프레이하고, 그 뒤 목적지별 레벨 WP0..WPℓ, IR, OR을 따라 포인팅한다. p, h와 S1–S6 플래그 | `spraypoint.build` | random regular, configuration model, ShuffleBox. P3-U0–U16의 RNG 실험. U18은 잔여 링크의 모든 경로를 허용 |
 | [ECMP 최단 경로](../routing/shortest-path.md) | t에 한 홉 가까운 이웃 전부가 next hop. fat tree에서는 up-down, 장애 뒤에는 valley 경로가 섞일 수 있다 | `shortest.build` | fat tree, all-rail tree, per-rail Clos, random regular(Figure 12 비교군). P3-U2–U5 비교, U7·U10·U11·U17 Clos, U13 대조군, U19 fat tree |
 | [경로 분할](../routing/splits.md) | even split, LP split과 oracle·agnostic·shortest·hose 가중치 | `oversub`, `local_weights` | P3-U2 용량, U5·U6·U9 RNG 가중치, U10 Clos·RNG 장애, U11 패킷, U12 LP 검산, U14 배경 수요, U15 배치, U16 정밀도 |
-| [패킷 경로 선택](../routing/htsim.md) | 라우팅 표를 물리 포트 그룹으로 옮기고 송신 엔트로피로 링크를 고른다 | `htsim_export`, `GraphSwitch` | P3-U3 검증, U4–U6·U9 전송, U11·U17 레일별 패킷, U13 PFC, U15·U16 가중치, U19 원본 대조 |
+| [패킷 경로 선택](../routing/htsim.md) | 라우팅 표를 물리 포트 그룹으로 옮기고 송신 엔트로피로 링크를 고른다 | `htsim_export`, `GraphSwitch` | P3-U3 검증, U4–U6·U9 전송, U11·U17 레일별 패킷, U13 PFC, U15·U16 가중치, U19 원본 대조, U21 혼합 속도 |
 
 ## 실험 설정별 토폴로지와 라우팅
 
-[실험 설정 81개](../experiments/README.md)가 쓰는 그래프와 라우팅이다. [v1.1.0의 설정 71개](https://github.com/restack/graph-fabric-lab/tree/v1.1.0/experiments)에 P3-U14–U19 설정 10개를 더했다. 설계 수치는 각 페이지의 "실험에 쓰인 설계" 표에 있다. 자동 생성되는 실험 목록에서 U17의 ToR 수는 대조에 쓰인 RNG의 크기다. 실제로 REPS를 실행한 Clos의 스위치 수는 아래 표에 따로 적었다.
+[실험 설정 93개](../experiments/README.md)가 쓰는 그래프와 라우팅이다. [v1.1.0의 설정 71개](https://github.com/restack/graph-fabric-lab/tree/v1.1.0/experiments)에 v1.2.0의 P3-U14–U19 설정 10개와 이후 P3-U20의 9개, P3-U21의 3개를 더했다. 설계 수치는 각 페이지의 "실험에 쓰인 설계" 표에 있다. 자동 생성되는 실험 목록에서 U17과 U21의 ToR 수는 레일당 RNG의 크기다. 실제로 REPS를 실행한 Clos의 스위치 수는 아래 표에 따로 적었다.
 
 | 설정 | 토폴로지 | 라우팅 |
 |---|---|---|
@@ -97,6 +98,11 @@ AI 패브릭은 GPU NIC의 배치(`Attachment`)도 돌려준다. 한 `Routing` �
 | [`p3u17-clos-reps-20480`](../experiments/p3u17-clos-reps-20480.md), [`p3u17-clos-reps-81920`](../experiments/p3u17-clos-reps-81920.md) | U11의 레일별 Clos 203·402대 | 최단 경로에서 REPS를 실행하고 U11의 RNG·Clos 기록과 비교 |
 | [`p3u18-unrestricted-flow`](../experiments/p3u18-unrestricted-flow.md), [`p3u18-relay-exact`](../experiments/p3u18-relay-exact.md) | U14의 GPU 랙 16개 표본 | 모든 잔여 링크에서 다중 상품 흐름 LP를 풀고 외부 중계점의 최적 부하를 사후 검증 |
 | [`p3u19-reps-calibration`](../experiments/p3u19-reps-calibration.md) | 16포트 1:1 fat tree, 호스트 1,024개 | 최단 경로에서 원본 uet-htsim과 GraphSwitch의 패킷 전송 비교 |
+| [P3-U20 A](../experiments/p3u20-baseline.md), [B](../experiments/p3u20-screen.md) | 400G 링크 네 개를 묶은 ShuffleBox | U8 수요 재생과 병렬 링크 용량에 따른 스위치 수 후보 검사 |
+| [C](../experiments/p3u20-physical-crossover.md), [D](../experiments/p3u20-expanded-sample.md), [E](../experiments/p3u20-shared-links.md) | 같은 배선 규칙에서 ToR 수와 배선 시드를 바꾼 설계 | Spraypoint 분할과 경로에 무관한 공유 링크 하한 비교 |
+| [F](../experiments/p3u20-reassigned-load.md), [F2](../experiments/p3u20-reassigned-tight.md), [G](../experiments/p3u20-fixed-confirmation.md) | 등속 링크 묶음, 최종 검사 시 160·301대 | 재배정 순열, 정수 흐름, 고정 설계의 추가 배선 검사 |
+| [H](../experiments/p3u20-breakout.md) | 147·291대, 400G 포트 하나를 100G 레인 네 개로 분할 | 물리 배선 위의 Spraypoint 유체 부하와 흐름 검증 |
+| [P3-U21 예비 실행](../experiments/p3u21-pilot.md), [20,480](../experiments/p3u21-packets-20480.md), [81,920](../experiments/p3u21-packets-81920.md) | H와 논리 정규 RNG 각각 147·291대, 레일별 Clos 203·402대 | 400G NIC에서 RNG의 Spraypoint와 Clos의 최단 경로로 패킷 전송 |
 | `p3u4-figure`, `p3u5-figure`, `p3u6-figure`, `p3u8-figure`, `p3u9-figure`, `p3u9-sensitivity-figure`, `p3u10-figure` | 각 설정의 원본 실험 결과를 읽어 그린다 | 새 라우팅 계산 없음 |
 
 각 설정의 원본 YAML과 실행 기록은 [실험 설정 목록](../experiments/README.md), 설계별 측정값과 판정 근거는 [Phase 3 보고서](../../phase3/README.md)에서 볼 수 있다.

@@ -6,20 +6,20 @@
 
 [v1.2.0 논문](https://github.com/restack/graph-fabric-lab/releases/download/v1.2.0/graph-fabric-lab-v1.2.0.pdf)은 **20쪽**이며 P3-U14부터 U19까지의 연구를 담았다. 그림 5는 네 가지 전송 방식을 같은 기준으로 비교하고 부록 C의 표 12·13은 시드별 시간 비율의 평균과 범위를 보여 준다. [v1.1.0 PDF](https://github.com/restack/graph-fabric-lab/releases/download/v1.1.0/graph-fabric-lab-v1.1.0.pdf)는 P3-U13까지 담은 17쪽 판이다.
 
-## 패킷 완료 시간은 어떻게 비교했나?
+## v1.2.0은 패킷 완료 시간을 어떻게 비교했나?
 
-8개 레일 중 한 레일에서 ring all-reduce와 MoE all-to-all을 실행했다. 가장 바쁜 NIC가 데이터를 전송하는 데 필요한 최소 시간을 1로 놓고 완료 시간을 비교했다. 표는 규모와 작업별로 세 시드 평균을 구한 뒤 네 평균의 최솟값과 최댓값을 표시한다 [측정].
+100G NIC를 쓴 8개 레일 중 한 레일에서 ring all-reduce와 MoE all-to-all을 실행했다. 모든 패킷을 MTU 한 개로 환산하고 가장 바쁜 NIC의 전송 시간을 1로 놓았다. 마지막 패킷이 짧으면 [실제 직렬화 하한](../phase3/notes/u21.md)은 조금 더 작다. 표는 규모와 작업별로 세 시드 평균을 구한 뒤 네 평균의 최솟값과 최댓값을 표시한다 [측정].
 
-| 패브릭과 전송 방식 | NIC 하한 대비 완료 시간 |
+| 패브릭과 전송 방식 | NIC 기준 시간 대비 완료 시간 |
 |---|---:|
 | RNG · 작업별 LP 가중치(oracle) | 1.01–1.13배 |
 | Clos · 적응형 분할(REPS) | 1.17–1.39배 |
 | Clos · 균등 분할 | 1.18–1.45배 |
 | RNG · 균등 분할 | 1.71–1.77배 |
 
-[기존 측정](../phase3/notes/u11.md)에 [Clos REPS](../phase3/notes/u17.md)를 추가해도 판정은 같았다. 같은 시드에서 RNG와 Clos의 완료 시간을 나눠 평균했을 때, 두 작업 모두 1.15배 이내로 끝난 RNG는 oracle뿐이었다. oracle은 트래픽을 미리 알며 가중치 계산·설치 시간은 측정에서 제외했다. 대규모 RNG에서는 REPS를 시험하지 않아 차이 전체를 토폴로지 효과로 해석할 수 없다.
+[기존 측정](../phase3/notes/u11.md)에 [Clos REPS](../phase3/notes/u17.md)를 추가해도 판정은 같았다. 같은 시드에서 RNG와 Clos의 완료 시간을 나눠 평균했을 때, 두 작업 모두 1.15배 이내로 끝난 RNG는 oracle뿐이었다. oracle은 트래픽을 미리 알며 가중치 계산·설치 시간은 측정에서 제외했다. 이 비교에서는 Clos에만 REPS를 적용했으므로 차이 전체를 토폴로지 효과로 해석할 수 없다.
 
-[규모별 NIC 하한 대비 시간](routing/htsim.md) · [시드별 짝비 계산](routing/splits.md) · [균등 분할 Clos 기준 그림](readme/rail-packet-times.svg) · [스위치 수 검증](../phase3/notes/u8.md)
+[규모별 NIC 기준 대비 완료 시간](routing/htsim.md) · [시드별 짝비 계산](routing/splits.md) · [균등 분할 Clos 기준 그림](readme/rail-packet-times.svg) · [스위치 수 검증](../phase3/notes/u8.md)
 
 ## v1.2.0 이후 · 같은 스위치 수로 물리 배선도 가능한가?
 
@@ -30,11 +30,26 @@
 | 20,480 | 69건 | 36건 | 0.934 [0.919, 0.974] |
 | 81,920 | 66건 | 36건 | 0.940 [0.930, 0.967] |
 
-수요마다 LP로 분할을 정했다. 균등 분할은 135건 모두에서 링크 용량을 넘었다. 실제 장비가 스위치당 패브릭 레인 184개 또는 368개를 지원하는지는 미확인이다. 100G 레인 하나에 고정된 흐름은 400G NIC 속도의 25%까지만 쓸 수 있다. 표본 밖 순열과 패킷 전송 시간도 별도 검증이 필요하다. 위 패킷 실험은 논리 정규 그래프를 사용했다 [측정, 추론].
+수요마다 LP로 분할을 정했다. 균등 분할은 135건 모두에서 링크 용량을 넘었다. 실제 장비가 스위치당 패브릭 레인 184개 또는 368개를 지원하는지는 미확인이다. 100G 레인 하나에 고정된 흐름은 400G NIC 속도의 25%까지만 쓸 수 있다. 표본 밖의 순열에 대한 보장은 없다. 위 v1.2.0의 패킷 실험은 논리 정규 그래프를 사용했다 [측정, 추론].
 
 [400G 포트 네 개씩을 묶은 별도 실험](../phase3/notes/u20.md)에서는 스위치를 늘렸다. 레일당 160대는 24개 배선의 144건을 모두 통과했다. 301대에서는 [고정 설계 검증](experiments/p3u20-fixed-confirmation.md)에 사용한 24개 배선 중 3개에서 과부하가 증명됐고, 그중 하나는 어떤 경로를 써도 용량을 넘는다 [측정].
 
 [같은 수요 30개 비교](../phase3/figures/p3u20-matched.svg) · [포트 단위 그림](../phase3/figures/p3u20-port-units.svg) · [실험 설정과 원자료](experiments/p3u20-breakout.md)
+
+## 4×100G 배선에서 패킷을 분산하면 충분한가?
+
+[P3-U21](../phase3/notes/u21.md)은 물리 RNG, 논리 RNG, Clos의 NIC를 모두 400G로 맞추고 126건을 새로 시뮬레이션했다. 두 규모 모두 **수요별 LP 가중치(oracle)**만 Ring과 MoE의 평균 완료 시간 비율을 각각 1.15 이내로 유지했다. 시드 3개에서 물리 RNG와 Clos를 짝지어 나눈 뒤 평균했다. 균등 분산과 oracle은 균등 Clos, REPS는 REPS Clos를 기준으로 썼다 [측정].
+
+| GPU | 작업 | 균등 | oracle | REPS |
+|---:|---|---:|---:|---:|
+| 20,480 | Ring | 1.756 | 0.993 | 1.635 |
+| 20,480 | MoE | 1.545 | 0.951 | 1.312 |
+| 81,920 | Ring | 1.738 | 0.991 | 1.613 |
+| 81,920 | MoE | 1.471 | 0.951 | 1.308 |
+
+별도 재배정 순열 6개의 랙 간 연결 38,400개에서 한 경로에 고정하면 100 Gb/s를 넘은 연결이 없었다. 균등, REPS, 수요별 LP를 각각 적용했을 때는 38,400개가 모두 넘었다. 그래도 oracle의 작업 완료 시간은 균등 Clos보다 20,480 GPU에서 평균 17.4%, 81,920 GPU에서 평균 16.5% 길었다. 여러 레인을 쓸 수 있다는 사실만으로 임의의 작업에서 Clos와 비슷한 완료 시간을 보장할 수 없다 [측정, 추론].
+
+[시드별 수치와 절대 전송률](../phase3/notes/u21-data.md) · [20,480 기록](experiments/p3u21-packets-20480.md) · [81,920 기록](experiments/p3u21-packets-81920.md) · [링크별 큐와 검산](routing/htsim.md)
 
 ## v1.2.0에서 검증한 후속 질문
 
@@ -70,7 +85,8 @@ uv run --frozen pytest -q \
   tests/test_p3u17_clos_reps.py
 ```
 
-- **계산 결과**는 [Figure 14](../phase1/figures/u5-figure14.svg)와 출력된 실행 디렉터리의 `config.yaml`, `run.log`, `result.json`에서 본다. 패킷 실험은 [uet-htsim 빌드](../third_party/uet-htsim/README.md)가 필요하다.
+- **계산 결과**는 [Figure 14](../phase1/figures/u5-figure14.svg)와 출력된 실행 디렉터리의 `config.yaml`, `run.log`, `result.json`에서 본다. 패킷 실험은 [uet-htsim 빌드](../third_party/uet-htsim/README.md)가 필요하다. 물리 배선의 패킷 실험에는 [별도 빌드](../third_party/uet-htsim/breakout/README.md)도 필요하다.
+- **P3-U21 저장 결과**는 `uv run --frozen python scripts/p3u21_verify.py`로 재검산한다. `--tsv`는 시드별 수치를, `--rts`는 제어 패킷으로 누적 ACK가 하나 더 잡힌 두 연결의 시각을 출력한다.
 - **LP 재개**는 `tier_crossover`와 `adversarial_audit`에서 지원한다. 이전 실행의 `lp/`가 로컬에 남아 있으면 `--resume-from`에 그 상위 실행 디렉터리를 지정한다. [131,072 GPU 재개 예시](experiments/p3u8-resume-131072.md)와 [적대적 순열 재개 예시](experiments/p3u12-adversarial-131072.md)를 참고한다.
 - **버전별 검증**에는 `uv run --frozen pytest -q`와 `uv run --frozen python scripts/gates.py`를 쓴다. 로컬 체크포인트가 있는 환경에서 v1.2.0은 테스트 1,362건과 게이트 348/373건을 통과했다. P3-U20 통합 후에는 테스트 1,904건과 게이트 372/397건을 통과했다. [미통과 25건](research-gates-analysis.md)의 측정값과 목표는 같고 종료 코드는 1이다. 로컬 자료에 따라 검사 수가 달라질 수 있다 [측정].
 - **릴리스 자료**는 [LaTeX 압축 파일](https://github.com/restack/graph-fabric-lab/releases/download/v1.2.0/graph-fabric-lab-v1.2.0-tex.tar.gz), [SHA-256 체크섬](https://github.com/restack/graph-fabric-lab/releases/download/v1.2.0/SHA256SUMS), [인용 정보](../CITATION.cff)에서 확인한다. [v1.1.0 대비 변경 내역](https://github.com/restack/graph-fabric-lab/compare/v1.1.0...v1.2.0)에는 코드와 실행 기록도 포함된다.

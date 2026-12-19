@@ -7,21 +7,36 @@
 At **20,480 and 81,920 GPUs**, the logical RNG designs used **27.6% fewer switches** than the [wired Clos layouts](docs/topologies/rail-fat-tree.md). On both workloads, RNG finished last with even packet spraying and first when an oracle computed path weights for each job.
 
 <p align="center">
-  <img src="docs/readme/rail-nic-bound.svg" width="100%" alt="Mean completion times as multiples of the NIC time bound. RNG oracle took 1.01–1.13×, Clos REPS 1.17–1.39×, Clos even spray 1.18–1.45× and RNG even spray 1.71–1.77×. Lower is faster.">
+  <img src="docs/readme/rail-nic-bound.svg" width="100%" alt="Mean completion times as multiples of the 100G NIC reference time. RNG oracle took 1.01–1.13×, Clos REPS 1.17–1.39×, Clos even spray 1.18–1.45× and RNG even spray 1.71–1.77×. Lower is faster.">
 </p>
 
-**1×** is the minimum time the busiest network interface (NIC) needs to transfer its data. Each line spans four averages, one per workload and cluster size, with three runs per average.
+**1×** is the v1.2.0 reference time for the busiest network interface (NIC), counting each packet at the full MTU. A [short final packet](phase3/notes/u21.md) uses slightly less wire time. Each line spans four averages, one per workload and cluster size, with three runs per average.
 
-For the 81,920-GPU MoE job, the NIC bound was **2.28 ms**. RNG averaged **2.31 ms** with oracle weights and 4.00 ms with even spray. Clos averaged **3.16 ms** with recycled entropy packet spraying (REPS) and 3.30 ms with even spray.
+For the 81,920-GPU MoE job, the NIC reference time was **2.28 ms**. RNG averaged **2.31 ms** with oracle weights and 4.00 ms with even spray. Clos averaged **3.16 ms** with recycled entropy packet spraying (REPS) and 3.30 ms with even spray.
 
-We simulated **one of eight independent rails**. The oracle knew the exact traffic matrix in advance. Timings exclude computing and installing its weights. Only Clos ran REPS at these sizes, and REPS used fewer path identifiers than even spray. These results cannot isolate the effect of topology.
+We simulated **one of eight independent rails**. The oracle knew the exact traffic matrix in advance. Timings exclude computing and installing its weights. In the published 100G NIC comparison, only Clos ran REPS at these sizes, and REPS used fewer path identifiers than even spray. These results cannot isolate the effect of topology.
 
 **Wiring study after v1.2.0.** With [four 100G lanes per 400G fabric port](phase3/notes/u20h.md), demand-specific fluid splits carried all 135 sampled permutations at the original switch counts. Even splits overloaded every sample. [Bundling four 400G links](phase3/notes/u20.md) produced counterexamples at both sizes. Support for 184 or 368 fabric lanes per switch remains unverified. The packet times above use the original logical graphs.
 
-<details>
-<summary><strong>See all 16 averages, hardware counts and raw data</strong></summary>
+**Packet follow-up with 400G NICs.** We [simulated the 4×100G wiring](phase3/notes/u21.md) and reran both controls at 400G per NIC. Only demand-specific weights kept mean completion time within 15% of Clos on both ring and MoE at both sizes. Even spray and REPS missed that target. On a separate set of six stress permutations, the oracle averaged 17.4% longer than Clos with even spray at 20,480 GPUs and 16.5% longer at 81,920.
 
-We divided each run’s completion time by its own NIC bound before averaging. The RNG oracle finished ahead of Clos REPS in all 12 paired runs. [Figure 5](paper/figures/fig5-rail-packets.pdf) shows the spread across seeds.
+<details>
+<summary><strong>Compare the 126 new packet runs</strong></summary>
+
+![Paired completion time ratios for physical RNG relative to Clos at 20,480 and 81,920 GPUs](phase3/figures/p3u21-completion.svg)
+
+Each dot averages three same-seed ratios on one rail. The oracle and even spray use Clos with even spray as the reference. REPS uses Clos with REPS. Each spraying policy exceeded 100 Gb/s on all 38,400 inter-rack stress transfers. No fixed-path transfer exceeded one lane’s rate. The oracle needs the traffic matrix in advance.
+
+[Per-seed results](phase3/notes/u21-data.md) · [20,480-GPU run](docs/experiments/p3u21-packets-20480.md) · [81,920-GPU run](docs/experiments/p3u21-packets-81920.md)
+
+From a checkout containing P3-U21, run `uv run --frozen python scripts/p3u21_verify.py` to recompute the comparisons from stored flow times. The v1.2.0 tag predates these runs.
+
+</details>
+
+<details>
+<summary><strong>See the 16 published averages, hardware counts and raw data</strong></summary>
+
+We divided each run’s completion time by its own NIC reference time before averaging. The RNG oracle finished ahead of Clos REPS in all 12 paired runs. [Figure 5](paper/figures/fig5-rail-packets.pdf) shows the spread across seeds.
 
 | GPUs · job | RNG oracle | Clos REPS | Clos even | RNG even |
 | --- | ---: | ---: | ---: | ---: |
@@ -69,7 +84,7 @@ Open the [generated figure](phase1/figures/u5-figure14.svg) or inspect `config.y
 <details>
 <summary><strong>More experiments, research gates and the paper build</strong></summary>
 
-Choose a YAML file from the [experiment index](docs/experiments/README.md). For packet simulations, run [the uet-htsim build script](third_party/uet-htsim/build.sh) first. Capacity tests use HiGHS. The `tier_crossover` and `adversarial_audit` experiments accept `--resume-from <run-directory>` to reuse linear programming checkpoints.
+Choose a YAML file from the [experiment index](docs/experiments/README.md). For packet simulations, run [the uet-htsim build script](third_party/uet-htsim/build.sh) first. For P3-U21, also [build the mixed-rate simulator](third_party/uet-htsim/breakout/README.md) with `scripts/p3u21_build.sh`. Capacity tests use HiGHS. The `tier_crossover` and `adversarial_audit` experiments accept `--resume-from <run-directory>` to reuse linear programming checkpoints.
 
 ```sh
 uv run --frozen pytest
