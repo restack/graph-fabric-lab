@@ -226,3 +226,19 @@ def test_rejects_unequal_hosts_and_lossless_mixed_rates(tmp_path, graph_text, ar
                            "-o", str(tmp_path / "o"), "-linkspeed_gbps", str(LANE_GBPS), *args],
                           capture_output=True, text=True, timeout=60)
     assert done.returncode == 2 and why in done.stderr
+
+
+@pytest.mark.parametrize("lanes", [1, 4])
+@pytest.mark.parametrize("payload", [4032, 4033, 2_000_000])
+def test_ack_counter_and_short_final_packet(tmp_path, lanes, payload):
+    """The cumulative ACK counter rounds up to MTU. Actual link service does not."""
+    out = run(tmp_path, BREAKOUT, two_switches(lanes, lanes), matrix(2, [(0, 1, payload, 0)]),
+              "-linkspeed_gbps", 400 // lanes, "-end_us", 10000, "-window_us", 0, 10000,
+              "-lb", "oblivious", "-paths", 32768, "-trace")
+    result = parse(out)
+    packets = (payload + 4031) // 4032
+    assert result.finish_ps[0] > 0
+    assert (result.trace[:, 2] == result.trace[:, 3]).all()  # no trimming or retransmit here
+    assert result.rx_end[0] == packets * MTU
+    assert result.link_bytes[2 * lanes] == payload + 64 * packets
+    assert result.link_bytes[:2 * lanes:2].sum() == payload + 64 * packets

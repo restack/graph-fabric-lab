@@ -78,8 +78,7 @@ def matrix(gpus, work, seed, sigma, pilot):
             h.update(f"{b}->{a} id {i} trigger {b + 1} size {amount}\n".encode())
         for i in range(1, n + 1):
             h.update(f"trigger id {i} barrier count 7\n".encode())
-    wire = ((amount + 4031) // 4032) * 4096
-    return h.hexdigest(), amount, wire, count, incoming
+    return h.hexdigest(), amount, count, incoming
 
 
 def verify(record, gpus, pilot=False):
@@ -116,12 +115,18 @@ def verify(record, gpus, pilot=False):
         block = physical[seed]
         if (seed, w) not in matrices:
             matrices[seed, w] = matrix(gpus, w, seed, block["stress"]["sigma"], pilot)
-        digest, size, wire, count, incoming = matrices[seed, w]
+        digest, size, count, incoming = matrices[seed, w]
         per_nic = count // n
-        nic_ps = 20 * wire * per_nic  # 8 bits / 400 Gb/s = 20 ps per byte
+        # The overlay reports cumulative ACKs in MTU units. A final short
+        # packet serializes only the remaining payload and its header.
+        pkts = (size + 4031) // 4032
+        padded = pkts * 4096
+        serialized = size + pkts * 64
+        nic_ps = 20 * padded * per_nic  # 8 bits / 400 Gb/s = 20 ps per byte
+        serial_ps = 20 * serialized * per_nic
         require(x["connections"] == count and x["matrix_sha256"] == digest, f"wrong transfers {key}")
         require(x["hosts"] == n and x["switches"] == JOB[gpus][2 if fabric == "fat_tree" else 1], "fabric size")
-        require(x["payload_bytes"] == count * size and x["wire_bytes"] == job["delivered_bytes"] == count * wire,
+        require(x["payload_bytes"] == count * size and x["wire_bytes"] == job["delivered_bytes"] == count * padded,
                 f"wrong byte count {key}")
         require(round(1e12 * x["t_nic_s"]) == nic_ps, f"NIC time {key}")
         if fabric == "breakout":
@@ -143,24 +148,29 @@ def verify(record, gpus, pilot=False):
             first, second = np.split(finish, 2)
             opened = np.zeros(n, dtype=np.int64)
             np.maximum.at(opened, incoming, first)
-            require((second >= opened[incoming] + 20 * wire).all(), "combine precedes its barrier")
+            require((second >= opened[incoming] + 20 * serialized).all(), "combine precedes its barrier")
             last = np.zeros_like(opened)
             np.maximum.at(last, incoming, second)
-            require((last >= opened + 140 * wire).all(), "combine exceeds 400G")
+            require((last >= opened + 140 * serialized).all(), "combine exceeds 400G")
         if mode == "single":
-            require(int(finish.min()) >= 4 * nic_ps, "single-lane bound")
+            require(int(finish.min()) >= 4 * serial_ps, "single-lane bound")
         end = int(finish.max())
         trace = job["trace"]
         require(not any(trace[k] for k in ("illegal", "unfinished", "untraced")), "trace errors")
-        require(end >= nic_ps and round(1e12 * job["completion"]["t_s"]) == end, f"makespan {key}")
+        require(end >= serial_ps and round(1e12 * job["completion"]["t_s"]) == end, f"makespan {key}")
         lane = 100 if fabric == "breakout" else 400
         require(job["header"]["linkspeed_bps"] == lane * 10**9 and job["header"]["nic_bps"] == 400 * 10**9,
                 "bit rates")
+        packet_peak = trace["lanes_trace"]["max_packets"] * 4096
+        byte_peak = trace["lanes_window"]["max_bytes"]
+        allowance = nic_ps * lane / 8000  # bytes per lane during the padded reference interval
         rows.append(dict(gpus=gpus, seed=seed, workload=w, fabric=fabric, mode=mode,
-                         t_ps=end, nic_ps=nic_ps, over_nic=end / nic_ps, efficiency=nic_ps / end,
+                         t_ps=end, nic_ps=nic_ps, serial_ps=serial_ps, over_nic=end / nic_ps,
+                         over_serial=end / serial_ps, efficiency=serial_ps / end,
                          payload_gbps=8000 * per_nic * size / end, first_lanes=trace["first_hop"]["source_egress_lanes"]["mean"],
                          revisits=trace["first_hop"]["revisit_connections"], hops=trace["fabric_hops_packets"],
                          trimmed=trace["trimmed_packets"], packets=trace["data_packets"], trace_rows=trace["trace_rows"],
+                         peak_attempt=packet_peak / allowance, peak_wire=byte_peak / allowance,
                          lp=st["lp_r"], even=st["ecmp_r"], split=st["split_r"], rounded=st["quantized_r"]))
     require(checked == set(statics) and not grid, "unaccounted input")
     return rows

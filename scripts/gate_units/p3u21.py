@@ -164,9 +164,14 @@ def check_packet(cfg, static, mode, row, engine, commit):
             and header["wall_s"] <= row["process_s"] * 1.001, "simulator counters")
     finish = finishes(row, inputs)
     values = bp.times(finish, inputs)
-    require(archive.matches(row["completion"], values) and values["t_over_nic"] >= 1, "time or NIC bound")
+    require(archive.matches(row["completion"], values), "completion or padded reference")
+    # rx_end counts cumulative ACKs times MTU. Only header + actual payload
+    # consume the sender wire. A padded MTU is not a physical lower bound.
+    packets = inputs["wire_bytes"] // header["mtu"]
+    serialized = inputs["payload_bytes"] + packets * 64
+    require(int(finish.max()) * inputs["hosts"] >= 20 * serialized, "400G NIC serialization")
     if mode == "single":
-        require(int(finish.min()) * 1e-12 >= 4 * inputs["t_nic_s"], "one 100G path carried more than its rate")
+        require(int(finish.min()) * inputs["hosts"] >= 80 * serialized, "one 100G path carried more than its rate")
     check_trace(row, inputs)
 
 

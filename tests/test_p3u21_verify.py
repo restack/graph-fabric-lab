@@ -32,6 +32,10 @@ def test_pilot_from_raw_times(tool, pilot):
     assert len(verified) == 21
     assert min(x["over_nic"] for x in verified) > 1
     assert all(x["payload_gbps"] < 400 for x in verified)
+    assert all(x["serial_ps"] <= x["nic_ps"] for x in verified)
+    moe = next(x for x in verified if x["workload"] == "all_to_all")
+    assert moe["serial_ps"] == 14 * 20 * (62500 + 16 * 64)
+    assert moe["nic_ps"] == 14 * 20 * 16 * 4096
 
 
 def test_rejects_impossible_combine_even_when_last_finish_is_unchanged(tool, pilot):
