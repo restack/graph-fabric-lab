@@ -1,8 +1,8 @@
 """P3-U20 C. What size of a four-fiber-pair ShuffleBox fabric survives U8's test?
 
 Scan every integer in order. At each size, fix the maximum fully bundled
-degree and the three plants. Never infer a verdict from a neighbouring size.
-The other three seeds enter only after size selection has finished.
+degree and the search plants. Never infer a verdict from a neighbouring size.
+The holdout seeds enter only after size selection has finished.
 """
 
 import hashlib
@@ -217,7 +217,12 @@ def search(pool, case, config, log):
     attempts = []
     result = dict(case=case, baseline=base, attempts=attempts, selected=None, holdout=None, cost=None)
     log.info("%d GPUs, per-plane reference %s", case["gpus"], base)
-    for n in range(base["start"], base["wired"]):
+    # The extension starts above sizes already ruled out on a subset
+    # of its search seeds. It never changes the earlier run's verdict.
+    first = case.get("first_n", base["start"])
+    if not base["start"] <= first < base["wired"]:
+        raise ValueError("first size outside the cheaper-than-Clos interval")
+    for n in range(first, base["wired"]):
         cand = candidate(case, n)
         if isinstance(cand, str):
             attempts.append(dict(n=n, verdict="ineligible", reason=cand))

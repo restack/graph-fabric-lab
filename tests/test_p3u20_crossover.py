@@ -101,3 +101,19 @@ def test_reusing_search_seed_is_invalid(cfg):
     cfg["seeds"][3] = 1
     with pytest.raises(ValueError, match="partition"):
         pc.run(cfg, None)
+
+
+def test_extension_does_not_reuse_any_prior_plant_for_validation(cfg):
+    extension = yaml.safe_load(Path("experiments/p3u20-expanded-sample.yaml").read_text())
+    for key in ("kind", "plant", "spraypoint", "draws", "lp", "pass_tolerance"):
+        assert cfg[key] == extension[key]
+    assert set(cfg["seeds"]) <= set(extension["search_seeds"])
+    assert set(extension["holdout_seeds"]).isdisjoint(extension["search_seeds"])
+    assert [case["first_n"] for case in extension["cases"]] == [160, 300]
+    for group, sizes in (("search_seeds", [12, 24, 24]), ("holdout_seeds", [6, 12, 12])):
+        assert list(map(len, pc.waves(extension[group], extension["draws"]))) == sizes
+
+
+def test_inadmissible_start_size_rejected(cfg):
+    with pytest.raises(ValueError, match="outside"):
+        pc.search(None, dict(cfg["cases"][0], first_n=203), cfg, logging.getLogger("test"))

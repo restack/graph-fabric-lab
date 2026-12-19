@@ -1,4 +1,4 @@
-"""P3-U20 C. Verify the ordered search and replay its primal and dual evidence.
+"""P3-U20 C and D. Verify the ordered search and replay its primal and dual evidence.
 
 Run from the repo root with uv run python scripts/gate_units/p3u20.py.
 No LP solver runs here. A holdout failure is a result, not a record defect.
@@ -23,10 +23,10 @@ from rnglab.experiments import physical_witness as pw
 
 ROOT = Path(__file__).resolve().parents[2]
 NAME = "p3u20-physical-crossover"
-UNIT = "P3-U20C"
-SETTINGS = f"experiments/{NAME}.yaml"
-# The YAML was committed before measurement, on 77a9c95.
-CONFIG_HASH = "8e98c9d15744e1944b4b3a9bcdb0c5b054650fdec926f03de621e3ceb6d2d13a"
+EXTENSION = "p3u20-expanded-sample"
+# Both YAML files are pinned separately. D does not change C.
+CONFIG_HASH = {NAME: "8e98c9d15744e1944b4b3a9bcdb0c5b054650fdec926f03de621e3ceb6d2d13a",
+               EXTENSION: "2ff4684295d12ee930ffb0de8c99c7dfef4d74cbcc87b442ef63c5be61fa8e17"}
 LIMIT = Fraction(10001, 10000)
 
 
@@ -39,22 +39,23 @@ def positive(value):
     return type(value) in (float, int) and math.isfinite(value) and value > 0
 
 
-def provenance(record):
-    raw = (ROOT / SETTINGS).read_bytes()
+def provenance(record, name=NAME):
+    settings = f"experiments/{name}.yaml"
+    raw = (ROOT / settings).read_bytes()
     cfg = yaml.safe_load(raw)
-    require(hashlib.sha256(raw).hexdigest() == CONFIG_HASH, "registered YAML changed")
-    require(record["experiment"] == NAME and record["kind"] == cfg["kind"]
+    require(hashlib.sha256(raw).hexdigest() == CONFIG_HASH[name], "registered YAML changed")
+    require(record["experiment"] == name and record["kind"] == cfg["kind"]
             and record["config"] == cfg and record["seeds"] == cfg["seeds"], "run settings")
     sha = record["git"]["commit"]
     require(record["git"]["dirty"] is False and re.fullmatch("[a-f0-9]{40}", sha), "git provenance")
     require(subprocess.run(["git", "merge-base", "--is-ancestor", sha, "HEAD"],
                            cwd=ROOT, capture_output=True).returncode == 0, "missing run commit")
-    require(subprocess.check_output(["git", "show", f"{sha}:{SETTINGS}"], cwd=ROOT) == raw,
+    require(subprocess.check_output(["git", "show", f"{sha}:{settings}"], cwd=ROOT) == raw,
             "YAML at run commit")
     start = datetime.fromisoformat(record["started_utc"])
     run = start.strftime("%Y%m%dT%H%M%SZ-") + sha[:7]
     require(record["run"] == run and positive(record["elapsed_s"]), "run identity or timing")
-    folder = ROOT / "results" / NAME / run
+    folder = ROOT / "results" / name / run
     require((folder / "config.yaml").read_bytes() == raw, "copied settings")
     log = (folder / "run.log").read_text()
     require(f"git commit {sha}\n" in log and f"done in {record['elapsed_s']:.1f} s" in log, "run log")
@@ -140,7 +141,8 @@ def verify_case(case, cfg, stored, lines):
     require(stored["case"] == case and stored["baseline"] == base, "Clos baseline")
     selected = None
     attempts = stored["attempts"]
-    for n, entry in enumerate(attempts, base["start"]):
+    start = case.get("first_n", base["start"])
+    for n, entry in enumerate(attempts, start):
         require(n == entry["n"] and n < base["wired"] and selected is None, "gap in ascending search")
         cand = pc.candidate(case, n)
         if isinstance(cand, str):
@@ -161,7 +163,7 @@ def verify_case(case, cfg, stored, lines):
         if sample(cand, cfg, entry, "search", lines):
             selected = cand
     if selected is None:
-        require(len(attempts) == base["wired"] - base["start"] and
+        require(len(attempts) == base["wired"] - start and
                 all(stored[k] is None for k in ("selected", "cost", "holdout")), "truncated search")
         return f"{case['gpus']}: no sampled win"
     n = selected.n
@@ -172,8 +174,8 @@ def verify_case(case, cfg, stored, lines):
             f"{1-n/base['wired']:.2%} fewer switches than wired Clos, holdout {text}")
 
 
-def validate(record):
-    cfg, logged = provenance(record)
+def validate(record, name=NAME):
+    cfg, logged = provenance(record, name)
     data = record["result"]["cases"]
     require(len(data) == len(cfg["cases"]), "case inventory")
     lines = []
@@ -183,17 +185,20 @@ def validate(record):
 
 
 def check(gate, newest_result, notes):
-    try:
-        count, findings = validate(newest_result(NAME))
-    except (OSError, ValueError, TypeError, IndexError, KeyError, OverflowError, zlib.error, subprocess.SubprocessError) as exc:
-        gate(UNIT, "physical crossover audit", False, f"withheld ({str(exc)[:130]})", "valid evidence")
-        return
-    gate(UNIT, "ordered sizes, disjoint seeds and exact certificates", True,
-         f"{count} LPs", "clean run, all earlier sizes accounted for, integer flow or price proof")
-    notes.extend(f"{UNIT} {x}" for x in findings)
+    for unit, name in (("P3-U20C", NAME), ("P3-U20D", EXTENSION)):
+        try:
+            count, findings = validate(newest_result(name), name)
+        except (OSError, ValueError, TypeError, IndexError, KeyError, OverflowError,
+                zlib.error, subprocess.SubprocessError) as exc:
+            gate(unit, "physical crossover audit", False, f"withheld ({str(exc)[:130]})", "valid evidence")
+            continue
+        gate(unit, "ordered sizes, disjoint seeds and exact certificates", True,
+             f"{count} LPs", "clean run, all earlier sizes accounted for, integer flow or price proof")
+        notes.extend(f"{unit} {x}" for x in findings)
 
 
 if __name__ == "__main__":
-    result = sorted((ROOT / "results" / NAME).glob("*/result.json"))[-1]
-    total, messages = validate(json.loads(result.read_text()))
-    print(f"{total} LPs verified", *messages, sep="\n")
+    for name in CONFIG_HASH:
+        result = sorted((ROOT / "results" / name).glob("*/result.json"))[-1]
+        total, messages = validate(json.loads(result.read_text()), name)
+        print(f"{name}: {total} LPs verified", *messages, sep="\n")
