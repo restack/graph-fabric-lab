@@ -2,7 +2,7 @@
 
 [graph-fabric-lab](../README.md) · [논문 PDF](../paper/main.pdf) · [LaTeX 소스](../paper/) · [v1.2.0 릴리스](https://github.com/restack/graph-fabric-lab/releases/tag/v1.2.0) · [논문 주장별 근거](../paper/CLAIMS.md) · [실험 설정과 실행 기록](experiments/README.md) · [발표 자료](https://restack.github.io/graph-fabric-lab/slides/)
 
-**스위치를 줄여도 학습 통신이 빨리 끝날까?** GPU 20,480개와 81,920개 설계에서 레일별 RNG는 [균형 배선한 Clos](topologies/rail-fat-tree.md)보다 스위치를 각각 **27.6%**, 스위치 간 링크를 각각 **34.0%와 34.6%** 적게 썼다. 두 패브릭 모두 균등 분할하면 RNG가 두 작업에서 더 오래 걸렸다. RNG가 각 작업의 트래픽 행렬에 맞춰 경로 가중치를 정하면 두 규모에서 모두 가장 먼저 끝났다 [측정].
+**스위치를 줄여도 학습 통신이 빨리 끝날까?** GPU 20,480개와 81,920개 설계에서 레일별 RNG의 논리 정규 그래프는 [균형 배선한 Clos](topologies/rail-fat-tree.md)보다 스위치를 각각 **27.6%**, 스위치 간 링크를 각각 **34.0%와 34.6%** 적게 썼다. 두 패브릭 모두 균등 분할하면 RNG가 두 작업에서 더 오래 걸렸다. RNG가 각 작업의 트래픽 행렬에 맞춰 경로 가중치를 정하면 두 규모에서 모두 가장 먼저 끝났다 [측정].
 
 [v1.2.0 논문](https://github.com/restack/graph-fabric-lab/releases/download/v1.2.0/graph-fabric-lab-v1.2.0.pdf)은 **20쪽**이며 P3-U14부터 U19까지의 연구를 담았다. 그림 5는 네 가지 전송 방식을 같은 기준으로 비교하고 부록 C의 표 12·13은 시드별 시간 비율의 평균과 범위를 보여 준다. [v1.1.0 PDF](https://github.com/restack/graph-fabric-lab/releases/download/v1.1.0/graph-fabric-lab-v1.1.0.pdf)는 P3-U13까지 담은 17쪽 판이다.
 
@@ -21,6 +21,19 @@
 
 [규모별 NIC 하한 대비 시간](routing/htsim.md) · [시드별 짝비 계산](routing/splits.md) · [균등 분할 Clos 기준 그림](readme/rail-packet-times.svg) · [스위치 수 검증](../phase3/notes/u8.md)
 
+## v1.2.0 이후 · 같은 스위치 수로 물리 배선도 가능한가?
+
+[P3-U20](../phase3/notes/u20.md)에서 [ShuffleBox 배선](topologies/rng-shufflebox.md)을 직접 생성했다. 원 논문의 예처럼 **400G 패브릭 포트 하나를 100G 레인 네 개로 분할**하면 레일당 147대와 291대에서 [검사한 순열 135건](../phase3/notes/u20h.md) 모두를 용량 1 이내로 보낼 수 있었다. 8개 레일에서 스위치 수는 각각 1,176대와 2,328대다. 같은 400G 포트 네 개를 묶는 별도 가정에서는 두 설계 모두 반례가 나왔다 [측정].
+
+| GPU | 4×100G 배선에서 검사한 수요 | 그중 새 시드 | 새 시드의 LP 분할 최대 부하 평균 [최소, 최대] |
+|---:|---:|---:|---:|
+| 20,480 | 69건 | 36건 | 0.934 [0.919, 0.974] |
+| 81,920 | 66건 | 36건 | 0.940 [0.930, 0.967] |
+
+수요마다 LP로 분할을 정했다. 균등 분할은 135건 모두에서 링크 용량을 넘었다. 실제 장비가 스위치당 패브릭 레인 184개 또는 368개를 지원하는지는 미확인이다. 100G 레인 하나에 고정된 흐름은 400G NIC 속도의 25%까지만 쓸 수 있다. 표본 밖 순열과 패킷 전송 시간도 별도 검증이 필요하다. 위 패킷 실험은 논리 정규 그래프를 사용했다 [측정, 추론].
+
+[같은 수요 30개 비교](../phase3/figures/p3u20-matched.svg) · [포트 단위 그림](../phase3/figures/p3u20-port-units.svg) · [실험 설정과 원자료](experiments/p3u20-breakout.md)
+
 ## v1.2.0에서 검증한 후속 질문
 
 - **[작업 배치가 바뀌어도 가중치를 재사용할 수 있나?](../phase3/notes/u15.md)** GPU 4,096개에서 다른 배치의 가중치를 쓰면 균등 분할 대비 ring은 1.58배, MoE는 1.56배 걸렸다.
@@ -33,7 +46,7 @@
 
 ### 왜 레일별 RNG의 스위치를 늘렸나?
 
-레일당 142·282대 설계는 [추가 순열](experiments/p3u8-crossover-audit.md)에서 과부하가 생겼다. 147·291대로 늘린 뒤에는 검사한 표본을 모두 통과했다. [Clos 배선과 스위치 수](topologies/rail-fat-tree.md)에서 두 규모의 절감률을 계산한 과정을 볼 수 있다 [측정].
+레일당 142·282대 설계는 [추가 순열](experiments/p3u8-crossover-audit.md)에서 과부하가 생겼다. 논리 정규 그래프를 147·291대로 늘린 뒤에는 검사한 표본을 모두 통과했다. [Clos 배선과 스위치 수](topologies/rail-fat-tree.md)에서 두 규모의 절감률을 계산한 과정을 볼 수 있다 [측정].
 
 ### 모든 레일을 하나의 RNG로 연결하면?
 

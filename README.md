@@ -4,7 +4,7 @@
 
 **Can a random graph save switches without slowing down AI training?** We rebuilt [AWS’s RNG](https://arxiv.org/abs/2604.15261), a flat network of rack switches, from public sources and simulated ring all-reduce and mixture-of-experts (MoE) all-to-all.
 
-At **20,480 and 81,920 GPUs**, RNG used **27.6% fewer switches** than the [wired Clos layouts](docs/topologies/rail-fat-tree.md). On both workloads, RNG finished last with even packet spraying and first when an oracle computed path weights for each job.
+At **20,480 and 81,920 GPUs**, the logical RNG designs used **27.6% fewer switches** than the [wired Clos layouts](docs/topologies/rail-fat-tree.md). On both workloads, RNG finished last with even packet spraying and first when an oracle computed path weights for each job.
 
 <p align="center">
   <img src="docs/readme/rail-nic-bound.svg" width="100%" alt="Mean completion times as multiples of the NIC time bound. RNG oracle took 1.01–1.13×, Clos REPS 1.17–1.39×, Clos even spray 1.18–1.45× and RNG even spray 1.71–1.77×. Lower is faster.">
@@ -15,6 +15,8 @@ At **20,480 and 81,920 GPUs**, RNG used **27.6% fewer switches** than the [wired
 For the 81,920-GPU MoE job, the NIC bound was **2.28 ms**. RNG averaged **2.31 ms** with oracle weights and 4.00 ms with even spray. Clos averaged **3.16 ms** with recycled entropy packet spraying (REPS) and 3.30 ms with even spray.
 
 We simulated **one of eight independent rails**. The oracle knew the exact traffic matrix in advance. Timings exclude computing and installing its weights. Only Clos ran REPS at these sizes, and REPS used fewer path identifiers than even spray. These results cannot isolate the effect of topology.
+
+**Wiring study after v1.2.0.** A [ShuffleBox model](phase3/notes/u20h.md) split each 400G fabric port into four 100G lanes. At the same switch counts, all 135 sampled permutations fit with demand-specific flow splits. Even splitting overloaded at least one link every time. Support for 184 or 368 fabric lanes per switch remains unverified. The packet times above come from the original logical graphs.
 
 <details>
 <summary><strong>See all 16 averages, hardware counts and raw data</strong></summary>
@@ -28,7 +30,7 @@ We divided each run’s completion time by its own NIC bound before averaging. T
 | 81,920 Ring | 1.133 | 1.200 | 1.181 | 1.772 |
 | 81,920 MoE | 1.012 | 1.386 | 1.448 | 1.753 |
 
-Hardware counts cover all eight rails. We count only links between switches.
+The table covers all eight rails and counts logical links between switches. The [physical wiring comparison](phase3/notes/u20h.md) counts 100G fiber pairs separately.
 
 | Measurement | 20,480 GPUs | 81,920 GPUs |
 | --- | ---: | ---: |

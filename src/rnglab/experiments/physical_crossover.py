@@ -140,14 +140,22 @@ def full_permutation(topo, sigma):
     return pa._traffic(nodes, targets, np.ones(topo.n), "reassigned")
 
 
+def dual_lower(topo, route, tr, duals):
+    """Exact price bound from the capacity duals (any signs), or None without usable duals."""
+    if not duals.size or (lengths := aa.lengths_from_duals(np.abs(duals), 1, 32)) is None:
+        return None
+    prices = aa.pack(lengths, "<u4")
+    return dict(prices=prices, **witness.check_prices(topo, route, tr, prices))
+
+
 def solve(cand, config, seed, kind, index, *, sigma=None):
     start = time.monotonic()
     topo, route, a, via, plant_info = fabric(cand, seed, config)
     if sigma is None:
         tr = matrix(topo, a, via, seed, kind, index)
     else:
-        if kind != "reassigned":
-            raise ValueError("an explicit permutation is reserved for the follow-up")
+        if kind not in ("reassigned", "u8_counting", "a_plant", "a_template"):
+            raise ValueError("an explicit permutation is reserved for a follow-up or control")
         tr = full_permutation(topo, sigma)
     result, x, c, columns, duals, info = aa.solve(topo, route, tr, **config["lp"])
     if result.status == aa.TIMEOUT or time.monotonic() - start >= HOUR:
@@ -168,9 +176,13 @@ def solve(cand, config, seed, kind, index, *, sigma=None):
         strict = "refine" in config or config.get("strict_witness", False)
         goal = Fraction(1) if strict else 1 + Fraction(str(tol))
         row["upper"] = witness.primal(topo, route, tr, c, x, columns, goal)
-    elif duals.size and (lengths := aa.lengths_from_duals(np.abs(duals), 1, 32)) is not None:
-        prices = aa.pack(lengths, "<u4")
-        row["lower"] = dict(prices=prices, **witness.check_prices(topo, route, tr, prices))
+        # G and H onward: a pass whose exact flow stays above one also keeps the duals' exact bound, which
+        # tells a load certified above one from one undecided at one. The 1.0001 verdict does not change.
+        if config.get("strict_witness", False) and row["upper"]["num"] > row["upper"]["den"]:
+            if (lower := dual_lower(topo, route, tr, duals)) is not None:
+                row["lower"] = lower
+    elif (lower := dual_lower(topo, route, tr, duals)) is not None:
+        row["lower"] = lower
     row["verdict"] = aa.classify(row, row.get("lower"), tol)
     row["elapsed_s"] = time.monotonic() - start
     if row["elapsed_s"] >= HOUR:

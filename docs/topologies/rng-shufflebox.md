@@ -1,6 +1,6 @@
 # RNG: ShuffleBox 그래프
 
-논문 §6의 물리 배선을 그대로 짓고, 광섬유 경로를 하나씩 따라가 라우터 그래프를 얻는다. 무작위성은 ToR uplink가 꽂히는 r-port와 패널 사이 트렁크 두 곳에서만 나온다. 방, 패널, 박스, 포트가 실제로 있으므로 상관 장애와 증설을 이 그래프에서만 잴 수 있다.
+논문 §6을 바탕으로 물리 배선을 생성하고 광섬유 경로를 하나씩 따라가 라우터 그래프를 얻는다. ToR의 r-port 배정과 패널 사이 트렁크 연결에 난수를 쓴다. 방과 패널, 박스와 포트를 기록하므로 이 구성 요소를 공유하는 링크의 동시 장애와 증설 효과를 계산할 수 있다. 원문에서 정하지 않은 배선 규칙은 [U7의 구현 선택](../../phase1/notes/u7.md)에 정리했다 [논문 §6 p.6] [추론].
 
 - 코드: [`src/rnglab/shufflebox.py`](../../src/rnglab/shufflebox.py)(`build_plant`, `trace`, `generate`, `lost_links`, `audit`), 증설은 [`src/rnglab/expansion.py`](../../src/rnglab/expansion.py)
 - 라우팅: [Spraypoint](../routing/spraypoint.md)
@@ -13,13 +13,26 @@
 
 - ShuffleBox는 전원이 없는 수동 광학 장치다. r-port d_r개(FP f_r개씩)와 c-port d_c개(FP f_c개씩)가 있고 d_r·f_r = d_c·f_c다. 채택값은 d_r = 32, f_r = 4, d_c = 4, f_c = 32다 [논문 §6, Figure 4, p.5–6].
 - 내부는 full bipartite다. r-port의 FP 4개는 서로 다른 c-port 4개로 가고, c-port의 FP 32개는 서로 다른 r-port 32개에서 온다 [논문 §6, p.6]. 코드는 r-port i의 lane j를 c-port j로 잇는다.
-- f_r = 4는 400G 포트의 breakout lane 수다. 라우터 uplink 하나가 lane 하나이고 FP 하나다 [논문 §4 p.3, §6 p.6]. 코드는 라우터의 400G 포트 하나를 r-port 하나로 보고, 라우터마다 d/4개의 r-port를 쓴다 [추론, `phase1/notes/u7.md` 3절 선택 4].
+- 원문의 예에서 400G 패브릭 포트 하나는 100G 레인 네 개로 나뉜다. 레인 하나가 광섬유 쌍(FP) 하나에 대응한다 [논문 §4 p.3, §6 p.6]. 생성기는 라우터마다 FP를 `d`개, r-port를 `d/4`개 할당한다. 레인과 NIC의 상대 속도는 각 실험에서 정한다 [추론, [U7 §3 선택 4](../../phase1/notes/u7.md)].
 - 방마다 shuffle panel이 하나 있다. 패널은 ShuffleBox의 줄이다. 라우터 uplink는 자기 방 패널의 무작위 r-port에 꽂는다 [논문 §6, p.6].
 - 다른 방 패널의 c-port끼리 트렁크로 잇는다. 패널마다 약 (R − 1)·C·d_c/R개를 다른 패널에 잇고 나머지 c-port에는 ShuffleBack을 꽂는다 [논문 §6, p.6]. 편향 배선은 패널 쌍마다 α·(1/R)·C·d_c개를 잇고 기본은 α = 1이다 [논문 부록 B, p.18].
 - ShuffleBack은 FP1–FP2, FP3–FP4처럼 짝을 잇는다 [논문 §6, p.6]. c-port ShuffleBack은 같은 박스의 두 r-port를 다리 놓고, r-port ShuffleBack은 다른 방에서 들어온 경로를 되돌려 보낸다 [논문 §6, Figure 6, p.6].
 - 같은 §6의 "Resulting graphs" 문단은 "deterministic router-to-ShuffleBox connections"라고 써서 무작위 r-port 배정과 충돌한다. 생성기는 무작위 r-port를 따른다 [논문 §6, p.6–7] [추론].
 
 ![방 세 개의 패널, ToR uplink, 트렁크와 장애 단위](figures/shufflebox-plant.svg)
+
+### 물리 포트와 LP 용량의 단위
+
+![같은 400G NIC에 등속 링크 네 개를 묶는 경우와 400G 포트를 네 레인으로 나누는 경우](../../phase3/figures/p3u20-port-units.svg)
+
+[P3-U20](../../phase3/notes/u20.md)은 NIC 속도를 400G로 두고 두 가지 배선 가정을 비교한다. 아래 표는 64포트 ToR에서 NIC가 최대 18개인 경우다. LP에서 한 단위는 광섬유 한 쌍으로 한 방향에 보낼 수 있는 양이다 [추론].
+
+| 조건 | r-port 하나에 연결하는 포트 | ToR당 FP | ToR당 r-port | NIC 한 개의 LP 수요 |
+|---|---|---:|---:|---:|
+| [A의 44포트 대안](../experiments/p3u20-baseline.md) | 400G 포트 4개 | 44 | 11 | 1 |
+| [H의 46포트 설계](../experiments/p3u20-breakout.md) | 400G 포트 1개를 4×100G로 분할 | 184 | 46 | 4 |
+
+A–G에서는 등속 포트를 네 개씩 묶도록 제한했다. 46개 가운데 두 개가 남는 이유다. H에서는 46개를 모두 사용할 수 있다. 128포트 설계의 92개는 두 방식 모두 묶을 수 있지만, 92개의 400G 연결과 368개의 100G 연결은 이웃과 병렬 경로의 분포가 다르다. 이 비교로 실제 장비의 레인 분할 지원 범위나 사업자의 광학 사양을 확인할 수는 없다 [추론].
 
 ## 코드가 만드는 법
 
