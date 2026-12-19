@@ -40,6 +40,19 @@ def test_pilot_from_raw_times(tool, pilot):
     moe = next(x for x in verified if x["workload"] == "all_to_all")
     assert moe["serial_ps"] == 14 * 20 * (62500 + 16 * 64)
     assert moe["nic_ps"] == 14 * 20 * 16 * 4096
+    assert moe["remote_flows"] is None
+    ring = next(x for x in verified if x["workload"] == "ring" and x["fabric"] == "breakout")
+    assert 0 < ring["remote_flows"] < 2560
+    single = next(x for x in verified if x["mode"] == "single")
+    assert single["remote_flows"] == 2560 and single["above_100g"] == 0
+    assert single["remote_max"] < 100
+
+
+def test_only_remote_connections_strictly_above_one_lane(tool):
+    # One local transfer, one at the line rate, one faster and one slower.
+    rates = tool.lane_rates(np.array([200, 800, 400, 1600]), 10, np.array([False, True, True, True]),
+                            {"first_hop": {"connections": 3}})
+    assert rates == dict(remote_flows=3, above_100g=1, remote_min=50., remote_median=100., remote_max=200.)
 
 
 def test_rejects_impossible_combine_even_when_last_finish_is_unchanged(tool, pilot):
