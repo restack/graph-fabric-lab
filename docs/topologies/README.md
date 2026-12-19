@@ -13,6 +13,7 @@ AI 패브릭은 GPU NIC의 배치(`Attachment`)도 돌려준다. 한 `Routing` �
 | 읽고 싶은 결과 | 설계와 경로 | 실험 근거 |
 |---|---|---|
 | 20,480·81,920 GPU의 비용 절감과 완료 시간 | [레일별 Clos 배선](rail-fat-tree.md)과 [RNG 가중치](../routing/splits.md) | [비용 검증](../experiments/p3u8-crossover-audit.md) → [균등 분할 Clos](../../phase3/notes/u11.md) → [Clos REPS](../../phase3/notes/u17.md) |
+| 같은 스위치 수에서 포트 분할이 용량에 미치는 영향 | [ShuffleBox와 광섬유 쌍](rng-shufflebox.md) | [등속 링크 묶음](../../phase3/notes/u20.md) · [400G 포트의 4×100G 분할](../../phase3/notes/u20h.md) |
 | 4,096 GPU에서 LP 가중치의 배치 의존성과 정밀도 | [232대 RNG](rng-random-regular.md)와 [경로 분할](../routing/splits.md) | [배치 변경](../../phase3/notes/u15.md) · [정수 반올림](../../phase3/notes/u16.md) |
 | GPU 랙에 경로를 예약한 뒤의 배경 용량 | [128대 RNG](rng-random-regular.md)와 [Spraypoint](../routing/spraypoint.md) | [GPU 랙 예약](../../phase3/notes/u14.md) → [경로 제약 제거](../../phase3/notes/u18.md) |
 | 호스트 1,024개에서 시뮬레이터 검증 | [fat tree](fat-tree.md)와 [패킷 경로 선택](../routing/htsim.md) | [원본 uet-htsim 대조](../../phase3/notes/u19.md) |
