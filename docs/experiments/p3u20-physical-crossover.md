@@ -52,10 +52,19 @@ ToR마다 완전한 4쌍 묶음을 최대한 사용한다. 시드 1–3에서 �
 uv run rnglab run experiments/p3u20-physical-crossover.yaml
 ```
 
-이 실험의 `result.json`을 읽는 게이트: 없음.
+이 실험의 `result.json`을 읽는 게이트: [`scripts/gate_units/p3u20.py`](../../scripts/gate_units/p3u20.py).
 
 ## 최근 실행
 
-`results/`에 git이 무시하지 않는 실행 기록이 없다.
+| 항목 | 값 |
+| --- | --- |
+| 실행 | `20261219T030442Z-0ba332b` |
+| commit | `0ba332b` |
+| 시작 (UTC) | 2026-12-19T03:04:42+00:00 |
+| 걸린 시간 | 7분 5초 (425.339 s) |
+| seed | `[1, 2, 3, 4, 5, 6]` |
+| 환경 | python 3.13.9, numpy 2.5.5, scipy 1.18.1, networkx 3.7. 기계 정보는 기록하지 않는다 |
+| 실행 config | 현재 yaml과 같다 |
+| 결과 | [`results/p3u20-physical-crossover/20261219T030442Z-0ba332b/result.json`](../../results/p3u20-physical-crossover/20261219T030442Z-0ba332b/result.json), [`run.log`](../../results/p3u20-physical-crossover/20261219T030442Z-0ba332b/run.log) |
 
 <!-- generated:end -->
