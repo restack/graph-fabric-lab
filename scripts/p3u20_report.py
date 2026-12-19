@@ -118,6 +118,7 @@ RUNS = {
     "shared-links": "20261219T034336Z-09eb9b8",
     "reassigned-load": "20261219T034958Z-dafec72",
     "reassigned-tight": "20261219T035304Z-bc57a51",
+    "breakout": "20261219T040925Z-98bdd5f",
 }
 
 
@@ -242,7 +243,15 @@ def report_fixed(batch):
     print("statuses", dict(Counter(r["status"] for r in all_rows)),
           "max seconds", max(r["elapsed_s"] for r in all_rows))
     upper = [bound(r["upper"]) for r in all_rows if "upper" in r]
-    print("max integer upper", max(upper, default=None))
+    if upper:
+        top = max((r for r in all_rows if "upper" in r), key=lambda r: bound(r["upper"]))
+        print("max integer upper", max(upper), "seed", top["seed"], top["kind"], top["index"])
+    print("scales", dict(Counter(r["upper"]["scale"] for r in all_rows if "upper" in r)))
+    for kind in sorted({r["kind"] for r in all_rows}):
+        selected = [r for r in all_rows if r["kind"] == kind]
+        vals = [r["r_split"] for r in selected if r["r_split"] is not None]
+        print(kind, dict(Counter(r["verdict"] for r in selected)),
+              "observed splits", len(vals), summary(vals) if vals else "unavailable")
     for r in all_rows:
         if "upper" not in r or bound(r["upper"]) > 1:
             print("boundary or rejected", r["seed"], r["kind"], r["index"], r["verdict"],
@@ -290,6 +299,9 @@ def plot_breakout(baseline, batches, path):
     for i, batch in enumerate(historical):
         case = batch["case"]
         n, d = case["n"], case["fabric_ports"]
+        plants = [p["plant"] for b in batches if b["case"]["n"] == n for p in b["blocks"]]
+        print(n, "all H plants, active lanes across eight rails",
+              summary([8 * p["active_links"] for p in plants], 1))
         loads = matched_loads(baseline, batch)
         print(n, "matched U8, A, H", [summary(x) for x in loads.T],
               "H below U8", (loads[:, 2] < loads[:, 0]).sum(),
@@ -333,3 +345,7 @@ if __name__ == "__main__":
             report(item)
     plot(initial, larger, OUTPUT)
     report_attacks()
+    breakout = load("breakout")["batches"]
+    for batch in breakout:
+        report_fixed(batch)
+    plot_breakout(load("baseline")["lps"], breakout, OUTPUT.with_name("p3u20-matched.svg"))

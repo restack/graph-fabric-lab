@@ -106,3 +106,51 @@ def test_matched_comparison_refuses_unpaired_or_missing_inputs(change):
         rows.pop()
     with pytest.raises(ValueError):
         report.matched_loads(baseline, batch)
+
+
+@pytest.fixture(scope="module")
+def breakout():
+    return report.load("breakout")["batches"]
+
+
+def test_breakout_preserves_port_budget_and_separates_held_out_traffic(breakout):
+    assert [(b["case"]["n"], b["stage"]) for b in breakout] == [
+        (147, "historical"), (147, "holdout"), (291, "historical"), (291, "holdout")]
+    totals = []
+    for b in breakout:
+        small = b["case"]["n"] == 147
+        historical = b["stage"] == "historical"
+        cost = b["cost"]
+        assert cost["switches"] == (1176 if small else 2328)
+        assert cost["allocated_400g_pairs"] == (27048 if small else 107088)
+        assert cost["allocated_100g_pairs"] == 4 * cost["allocated_400g_pairs"]
+        seeds = [block["plant"]["seed"] for block in b["blocks"]]
+        assert seeds == ([1, 2, 3] if historical else list(range(25, 31)))
+        assert all(block["stress"]["distinct"] == 75 for block in b["blocks"])
+        counts = list(map(len, report.groups(b).values()))
+        expected = [15, 6 if small else 3, 12] if historical else [36]
+        assert counts == expected
+        totals.append(sum(counts))
+    assert totals == [33, 36, 30, 36]
+
+
+def test_all_breakout_instances_have_strict_flows_while_even_splits_overload(breakout):
+    expected = [Fraction(997, 1024), Fraction(3989, 4096), Fraction(31, 32), Fraction(991, 1024)]
+    observed = set()
+    for b, peak in zip(breakout, expected, strict=True):
+        rows = [r for group in report.groups(b).values() for r in group]
+        assert all(r["status"] == "Optimal" and r["verdict"] == "pass" for r in rows)
+        assert all(r["upper"]["scale"] == 4096 and r["ecmp_r"] > 1 for r in rows)
+        assert max(report.bound(r["upper"]) for r in rows) == peak < 1
+        assert report.fixed_evidence(rows) == (len(rows), 0, 0)
+        observed.update((r["fabric_sha256"], r["traffic_sha"]) for r in rows)
+    assert len(observed) == 135
+
+
+def test_matched_traffic_uses_only_the_thirty_original_u8_draws(breakout):
+    old = report.load("baseline")["lps"]
+    for batch, better in zip(breakout[::2], [12, 15], strict=True):
+        comparison = report.matched_loads(old, batch)
+        assert comparison.shape == (15, 3)
+        assert (comparison[:, 2] < comparison[:, 1]).all()
+        assert (comparison[:, 2] < comparison[:, 0]).sum() == better
