@@ -51,6 +51,7 @@ KIND_TOPOLOGIES = {
     "crossover_audit": ["random_regular", "rail_fat_tree"],
     "physical_screen": ["shufflebox"],
     "physical_crossover": ["shufflebox", "rail_fat_tree"],
+    "shared_links": ["shufflebox"],
     "tier_crossover_figure": [],
 }
 

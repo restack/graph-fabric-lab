@@ -1,0 +1,14 @@
+# P3-U20 E. Diagnostic on frozen C/D records. No sizing or new LP.
+experiment: p3u20-shared-links
+kind: shared_links
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+inputs:
+  - label: C
+    experiment: p3u20-physical-crossover
+    run: 20261219T030442Z-0ba332b
+    sha256: 2922621be388a32ad37f78b854faace3463a72161fe268f35ea2efee515f6527
+  - label: D
+    experiment: p3u20-expanded-sample
+    run: 20261219T032818Z-413d5fe
+    sha256: a012f87aed992f26a49995db85a1a1265a0a8f28fb282f25384c7094c6c467f0
+stress: {stream: 91, weights: [1, 2], rounds: 12}  # first three counting starts on each D finalist
