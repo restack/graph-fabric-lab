@@ -14,6 +14,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from rnglab import weight_precision as wp
 from rnglab.htsim_export import parse
 
 BUILD = Path(__file__).resolve().parents[1] / "third_party" / "uet-htsim" / "build"
@@ -159,6 +160,38 @@ def test_one_400g_unit_matches_four_sprayed_lanes(tmp_path):
     r = parse(out)
     assert r.header["nic_bps"] == r.header["linkspeed_bps"] == 400e9
     assert 0.95 < r.rate()[0] <= 1.0
+
+
+def test_integer_weights_on_parallel_spray_and_pointing_lanes(tmp_path):
+    """Follow an entire 15-bit entropy cycle across two weighted switches.
+
+    Both switches use the same packet entropy. The second switch sees only
+    the subset that the first sent to it. At each switch the weight assigned
+    to a neighbor is applied separately to each of its physical lanes.
+    """
+    links = [(0, 1)] * 3 + [(0, 2)] * 4 + [(1, 3)] + [(1, 4)] * 2 + [(2, 4)] * 4 + [(3, 4)]
+    routes = [(4, 0, [1, 2]), (4, 1, [3, 4]), (4, 2, [4]), (4, 3, [4]),
+              (0, 4, [1, 2]), (0, 3, [1]), (0, 1, [0]), (0, 2, [0])]
+    plant = graph(5, links, [(0, 4), (4, 4)], routes, 3)
+    weights = "htsim-weights 1\nswitches 5\nspray 1\n4 0 1:5 2:7\npoint 1\n4 1 3:2 4:3\n"
+    packets, seed = 32768, 1
+    tm = matrix(2, [(0, 1, packets * (MTU - 64), 0)])
+    path = run(tmp_path, BREAKOUT, plant, tm, "-linkspeed_gbps", LANE_GBPS, "-lb", "oblivious",
+               "-paths", packets, "-seed", seed, "-trace", "-end_us", 30000, weights=weights)
+    result = parse(path)
+    assert result.finish_ps[0] > 0 and np.array_equal(result.trace[:, 2], result.trace[:, 3])
+    first = data_on(result, range(0, 14, 2))
+    second = data_on(result, [14, 16, 18])
+    assert first.sum() == packets and second.sum() == first[:3].sum()
+    for top in (0, 1):
+        ids = np.arange(packets) | (top << 15)
+        a = wp.predicted_picks([5] * 3 + [7] * 4, 1, ids, wp.free_bsd_hash(0, seed, 0x5EED))
+        if np.array_equal(np.bincount(a, minlength=7), first):
+            b = wp.predicted_picks([2, 3, 3], 1, ids[a < 3], wp.free_bsd_hash(1, seed, 0x5EED))
+            assert np.array_equal(np.bincount(b, minlength=3), second)
+            break
+    else:
+        pytest.fail("first-hop counts differ from both UEC entropy cycles")
 
 
 @pytest.mark.parametrize("weights, low, high", [(None, 3.6, 4.0), ("0 1:1 2:0", 2.85, 3.0)])
