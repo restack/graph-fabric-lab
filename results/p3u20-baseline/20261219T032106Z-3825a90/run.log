@@ -1,0 +1,54 @@
+2026-12-19 12:21:06,852 INFO experiment p3u20-baseline kind physical_baseline seeds [1, 2, 3]
+2026-12-19 12:21:06,852 INFO git commit 3825a90b3da1edb9cc61e7289ac0303cab7800a0
+2026-12-19 12:21:08,129 INFO source 20261214T023447Z-ae40bcb (ded2646c3c64), 2 designs, plants [(20480, 'plant', 44), (20480, 'template', 48), (81920, 'plant', 92)]
+2026-12-19 12:21:08,438 INFO 20480 GPUs seed 1 plant d=44: 3180 links on 2752 pairs (mean 37.44 neighbours), counting witness needs 6949 of 6360 units (excess 589), r >= 7680/7091 = 1.083063, proven_overload
+2026-12-19 12:21:08,448 INFO 20480 GPUs seed 1 template d=48: 3447 links on 2883 pairs (mean 39.22 neighbours), counting witness needs 6812 of 6762 units (excess 50), r >= 7680/7630 = 1.006553, proven_overload
+2026-12-19 12:21:08,751 INFO 20480 GPUs seed 2 plant d=44: 3182 links on 2754 pairs (mean 37.47 neighbours), counting witness needs 6955 of 6364 units (excess 591), r >= 7680/7089 = 1.083369, proven_overload
+2026-12-19 12:21:08,761 INFO 20480 GPUs seed 2 template d=48: 3451 links on 2885 pairs (mean 39.25 neighbours), counting witness needs 6846 of 6762 units (excess 84), r >= 7680/7596 = 1.011058, proven_overload
+2026-12-19 12:21:09,061 INFO 20480 GPUs seed 3 plant d=44: 3190 links on 2748 pairs (mean 37.39 neighbours), counting witness needs 6967 of 6380 units (excess 587), r >= 7680/7093 = 1.082758, proven_overload
+2026-12-19 12:21:09,070 INFO 20480 GPUs seed 3 template d=48: 3463 links on 2896 pairs (mean 39.40 neighbours), counting witness needs 6803 of 6762 units (excess 41), r >= 7680/7639 = 1.005367, proven_overload
+2026-12-19 12:21:10,810 INFO 81920 GPUs seed 1 plant d=92: 13331 links on 11444 pairs (mean 78.65 neighbours), counting witness needs 26776 of 26662 units (excess 114), r >= 30720/30606 = 1.003725, proven_overload
+2026-12-19 12:21:12,430 INFO 81920 GPUs seed 2 plant d=92: 13322 links on 11433 pairs (mean 78.58 neighbours), counting witness needs 26867 of 26644 units (excess 223), r >= 30720/30497 = 1.007312, proven_overload
+2026-12-19 12:21:14,025 INFO 81920 GPUs seed 3 plant d=92: 13328 links on 11439 pairs (mean 78.62 neighbours), counting witness needs 26828 of 26656 units (excess 172), r >= 30720/30548 = 1.005630, proven_overload
+2026-12-19 12:21:14,026 INFO 39 LPs (30 replays, 9 controls), 3 at once, 3600 s per LP process
+2026-12-19 12:22:49,021 INFO [95 s] replay 81920 seed 1 counting 2: Optimal r_feasible 0.980234 r_split 0.980252 r_lb 0.980201 ECMP 3.395592 (solve 91.4 s, wall 95 s)
+2026-12-19 12:22:55,404 INFO [101 s] replay 81920 seed 1 counting 1: Optimal r_feasible 0.981496 r_split 0.981518 r_lb 0.981455 ECMP 3.395592 (solve 97.3 s, wall 101 s)
+2026-12-19 12:23:01,463 INFO [107 s] replay 81920 seed 1 counting 0: Optimal r_feasible 0.979914 r_split 0.979933 r_lb 0.979882 ECMP 3.493418 (solve 104.2 s, wall 107 s)
+2026-12-19 12:24:11,372 INFO [177 s] replay 81920 seed 1 search 0: Optimal r_feasible 0.982537 r_split 0.982558 r_lb 0.982513 ECMP 3.753623 (solve 78.1 s, wall 82 s)
+2026-12-19 12:24:21,068 INFO [187 s] control 81920 seed 1 plant witness: Optimal r_feasible 0.940582 r_split 0.940604 r_lb 0.940539 ECMP 2.383152 (solve 75.7 s, wall 80 s)
+2026-12-19 12:24:26,645 INFO [193 s] replay 81920 seed 1 search 1: Optimal r_feasible 0.984108 r_split 0.984125 r_lb 0.984078 ECMP 3.594429 (solve 87.1 s, wall 91 s)
+2026-12-19 12:25:16,068 INFO [242 s] replay 81920 seed 2 counting 1: Optimal r_feasible 0.985571 r_split 0.985596 r_lb 0.985526 ECMP 3.473792 (solve 52.3 s, wall 55 s)
+2026-12-19 12:25:27,064 INFO [253 s] replay 81920 seed 2 counting 2: Optimal r_feasible 0.985388 r_split 0.985418 r_lb 0.985353 ECMP 3.378684 (solve 57.6 s, wall 60 s)
+2026-12-19 12:25:29,336 INFO [255 s] replay 81920 seed 2 counting 0: Optimal r_feasible 0.985278 r_split 0.985298 r_lb 0.985256 ECMP 3.378684 (solve 75.0 s, wall 78 s)
+2026-12-19 12:26:40,564 INFO [327 s] control 81920 seed 2 plant witness: Optimal r_feasible 0.940946 r_split 0.940975 r_lb 0.940919 ECMP 2.288043 (solve 67.5 s, wall 71 s)
+2026-12-19 12:26:45,170 INFO [331 s] replay 81920 seed 2 search 0: Optimal r_feasible 0.981736 r_split 0.981752 r_lb 0.981712 ECMP 3.744094 (solve 86.3 s, wall 89 s)
+2026-12-19 12:26:46,267 INFO [332 s] replay 81920 seed 2 search 1: Optimal r_feasible 0.983032 r_split 0.983049 r_lb 0.982996 ECMP 3.347283 (solve 75.7 s, wall 79 s)
+2026-12-19 12:28:00,992 INFO [407 s] replay 81920 seed 3 counting 1: Optimal r_feasible 0.984191 r_split 0.984216 r_lb 0.984165 ECMP 3.317935 (solve 73.2 s, wall 76 s)
+2026-12-19 12:28:02,258 INFO [408 s] replay 81920 seed 3 counting 0: Optimal r_feasible 0.985185 r_split 0.985202 r_lb 0.985156 ECMP 3.317935 (solve 79.0 s, wall 82 s)
+2026-12-19 12:28:18,982 INFO [425 s] replay 81920 seed 3 counting 2: Optimal r_feasible 0.984631 r_split 0.984665 r_lb 0.984591 ECMP 3.394022 (solve 90.2 s, wall 93 s)
+2026-12-19 12:28:50,792 INFO [457 s] replay 81920 seed 3 search 1: Optimal r_feasible 0.985116 r_split 0.985133 r_lb 0.985079 ECMP 3.558696 (solve 46.2 s, wall 49 s)
+2026-12-19 12:28:54,595 INFO [461 s] replay 81920 seed 3 search 0: Optimal r_feasible 0.982102 r_split 0.982125 r_lb 0.982076 ECMP 3.105435 (solve 51.1 s, wall 54 s)
+2026-12-19 12:28:55,835 INFO [462 s] replay 20480 seed 1 counting 0: Optimal r_feasible 1.041396 r_split 1.041431 r_lb 1.041265 ECMP 3.127298 (solve 3.0 s, wall 5 s)
+2026-12-19 12:29:00,938 INFO [467 s] replay 20480 seed 1 counting 1: Optimal r_feasible 1.042638 r_split 1.042687 r_lb 1.042577 ECMP 3.226135 (solve 4.2 s, wall 6 s)
+2026-12-19 12:29:04,681 INFO [471 s] replay 20480 seed 1 counting 2: Optimal r_feasible 1.041354 r_split 1.041391 r_lb 1.041276 ECMP 3.226135 (solve 6.4 s, wall 9 s)
+2026-12-19 12:29:04,822 INFO [471 s] replay 20480 seed 1 search 0: Optimal r_feasible 1.032065 r_split 1.032103 r_lb 1.032023 ECMP 2.903198 (solve 1.8 s, wall 4 s)
+2026-12-19 12:29:05,968 INFO [472 s] control 81920 seed 3 plant witness: Optimal r_feasible 0.938595 r_split 0.938626 r_lb 0.938559 ECMP 2.187500 (solve 44.1 s, wall 47 s)
+2026-12-19 12:29:08,769 INFO [475 s] replay 20480 seed 1 search 1: Optimal r_feasible 1.033717 r_split 1.033752 r_lb 1.033664 ECMP 3.200028 (solve 2.2 s, wall 4 s)
+2026-12-19 12:29:08,812 INFO [475 s] control 20480 seed 1 plant witness: Optimal r_feasible 0.931985 r_split 0.932036 r_lb 0.931954 ECMP 2.043478 (solve 2.1 s, wall 4 s)
+2026-12-19 12:29:11,468 INFO [477 s] control 20480 seed 1 template witness: Optimal r_feasible 0.927398 r_split 0.927445 r_lb 0.927365 ECMP 2.233696 (solve 2.8 s, wall 5 s)
+2026-12-19 12:29:14,790 INFO [481 s] replay 20480 seed 2 counting 1: Optimal r_feasible 1.033588 r_split 1.033627 r_lb 1.033551 ECMP 3.235369 (solve 2.9 s, wall 6 s)
+2026-12-19 12:29:16,317 INFO [482 s] replay 20480 seed 2 counting 0: Optimal r_feasible 1.032404 r_split 1.032458 r_lb 1.032316 ECMP 2.999208 (solve 5.2 s, wall 8 s)
+2026-12-19 12:29:17,327 INFO [483 s] replay 20480 seed 2 counting 2: Optimal r_feasible 1.031621 r_split 1.031655 r_lb 1.031492 ECMP 2.997325 (solve 3.0 s, wall 6 s)
+2026-12-19 12:29:20,889 INFO [487 s] replay 20480 seed 2 search 0: Optimal r_feasible 1.031295 r_split 1.031330 r_lb 1.031259 ECMP 2.953483 (solve 3.4 s, wall 6 s)
+2026-12-19 12:29:21,166 INFO [487 s] replay 20480 seed 2 search 1: Optimal r_feasible 1.030750 r_split 1.030783 r_lb 1.030703 ECMP 3.146735 (solve 2.3 s, wall 5 s)
+2026-12-19 12:29:23,010 INFO [489 s] control 20480 seed 2 plant witness: Optimal r_feasible 0.927923 r_split 0.927942 r_lb 0.927876 ECMP 2.222826 (solve 2.7 s, wall 6 s)
+2026-12-19 12:29:25,584 INFO [492 s] replay 20480 seed 3 counting 0: Optimal r_feasible 1.037236 r_split 1.037278 r_lb 1.037186 ECMP 3.185606 (solve 2.0 s, wall 4 s)
+2026-12-19 12:29:25,952 INFO [492 s] control 20480 seed 2 template witness: Optimal r_feasible 0.931158 r_split 0.931216 r_lb 0.931111 ECMP 2.429348 (solve 2.1 s, wall 5 s)
+2026-12-19 12:29:29,877 INFO [496 s] replay 20480 seed 3 counting 1: Optimal r_feasible 1.034996 r_split 1.035030 r_lb 1.034907 ECMP 3.185606 (solve 3.9 s, wall 7 s)
+2026-12-19 12:29:30,525 INFO [496 s] replay 20480 seed 3 counting 2: Optimal r_feasible 1.036978 r_split 1.037009 r_lb 1.036910 ECMP 3.499560 (solve 2.5 s, wall 5 s)
+2026-12-19 12:29:31,762 INFO [498 s] replay 20480 seed 3 search 0: Optimal r_feasible 1.030335 r_split 1.030369 r_lb 1.030288 ECMP 3.069365 (solve 2.6 s, wall 6 s)
+2026-12-19 12:29:34,358 INFO [500 s] replay 20480 seed 3 search 1: Optimal r_feasible 1.031313 r_split 1.031357 r_lb 1.031267 ECMP 3.322409 (solve 2.0 s, wall 4 s)
+2026-12-19 12:29:37,020 INFO [503 s] control 20480 seed 3 plant witness: Optimal r_feasible 0.931816 r_split 0.931862 r_lb 0.931787 ECMP 2.320652 (solve 3.3 s, wall 6 s)
+2026-12-19 12:29:37,145 INFO [503 s] control 20480 seed 3 template witness: Optimal r_feasible 0.933099 r_split 0.933142 r_lb 0.933053 ECMP 2.135870 (solve 2.3 s, wall 5 s)
+2026-12-19 12:29:37,147 INFO replay {'20480': {'proven_overload': 15}, '81920': {'pass': 15}}; witnesses {'20480/plant': {'proven_overload': 3}, '20480/template': {'proven_overload': 3}, '81920/plant': {'proven_overload': 3}}; controls {'20480/plant': {'pass': 3}, '20480/template': {'pass': 3}, '81920/plant': {'pass': 3}}; early stop: none
+2026-12-19 12:29:37,147 INFO done in 509.0 s
