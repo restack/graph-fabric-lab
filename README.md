@@ -91,7 +91,7 @@ uv run --frozen pytest
 uv run --frozen python scripts/gates.py
 ```
 
-The [wiring study verification](docs/research-gates-analysis.md) passed all 1,904 software tests and 372 of 397 gates with local checkpoints. All 24 new gates passed. **The gate command exits with status 1.** The 25 unmet targets match v1.2.0, including the 1 ps simulator timing difference. A fresh checkout can skip checks that require local artifacts.
+The [packet study verification](docs/research-gates-analysis.md) passed all 2,075 software tests and 378 of 403 gates with local checkpoints. All six new gates verified the packet records, including the runs that missed the performance target. **The gate command exits with status 1.** The 25 unmet targets match the wiring study and v1.2.0, including the 1 ps simulator timing difference. A fresh checkout can skip checks that require local artifacts.
 
 To build the paper from the [LaTeX sources](paper/), run `cd paper && tectonic -X compile main.tex`.
 

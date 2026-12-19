@@ -88,7 +88,7 @@ uv run --frozen pytest -q \
 - **계산 결과**는 [Figure 14](../phase1/figures/u5-figure14.svg)와 출력된 실행 디렉터리의 `config.yaml`, `run.log`, `result.json`에서 본다. 패킷 실험은 [uet-htsim 빌드](../third_party/uet-htsim/README.md)가 필요하다. 물리 배선의 패킷 실험에는 [별도 빌드](../third_party/uet-htsim/breakout/README.md)도 필요하다.
 - **P3-U21 저장 결과**는 `uv run --frozen python scripts/p3u21_verify.py`로 재검산한다. `--tsv`는 시드별 수치를, `--rts`는 제어 패킷으로 누적 ACK가 하나 더 잡힌 두 연결의 시각을 출력한다.
 - **LP 재개**는 `tier_crossover`와 `adversarial_audit`에서 지원한다. 이전 실행의 `lp/`가 로컬에 남아 있으면 `--resume-from`에 그 상위 실행 디렉터리를 지정한다. [131,072 GPU 재개 예시](experiments/p3u8-resume-131072.md)와 [적대적 순열 재개 예시](experiments/p3u12-adversarial-131072.md)를 참고한다.
-- **버전별 검증**에는 `uv run --frozen pytest -q`와 `uv run --frozen python scripts/gates.py`를 쓴다. 로컬 체크포인트가 있는 환경에서 v1.2.0은 테스트 1,362건과 게이트 348/373건을 통과했다. P3-U20 통합 후에는 테스트 1,904건과 게이트 372/397건을 통과했다. [미통과 25건](research-gates-analysis.md)의 측정값과 목표는 같고 종료 코드는 1이다. 로컬 자료에 따라 검사 수가 달라질 수 있다 [측정].
+- **버전별 검증**에는 `uv run --frozen pytest -q`와 `uv run --frozen python scripts/gates.py`를 쓴다. 로컬 체크포인트가 있는 환경에서 P3-U21 통합 후 테스트 2,075건과 게이트 378/403건이 통과했다. U21의 기록 검사는 6건 모두 통과했다. [미통과 25건](research-gates-analysis.md)은 U20과 v1.2.0 때의 측정값·목표와 같고 전체 게이트 종료 코드는 1이다. 로컬 자료에 따라 검사 수가 달라질 수 있다 [측정].
 - **릴리스 자료**는 [LaTeX 압축 파일](https://github.com/restack/graph-fabric-lab/releases/download/v1.2.0/graph-fabric-lab-v1.2.0-tex.tar.gz), [SHA-256 체크섬](https://github.com/restack/graph-fabric-lab/releases/download/v1.2.0/SHA256SUMS), [인용 정보](../CITATION.cff)에서 확인한다. [v1.1.0 대비 변경 내역](https://github.com/restack/graph-fabric-lab/compare/v1.1.0...v1.2.0)에는 코드와 실행 기록도 포함된다.
 - **기록 추적**에는 [판정 변경 이력](../decisions.tsv), [공개 전후 커밋 대응표](commit-map.tsv), [진행 현황](status.md)을 쓴다.
 
