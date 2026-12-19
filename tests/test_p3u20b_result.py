@@ -73,3 +73,34 @@ def test_export_identifies_every_point(record):
     assert rows[0].split("\t") == list(ps.COLUMNS)
     keys = {tuple(r.split("\t")[i] for i in (0, 3, 4)) for r in rows[1:]}
     assert len(keys) == len(rows) - 1 == 1095
+
+@pytest.mark.parametrize("field", ["experiment", "commit", "started_utc", "elapsed_s", "ancestor", "renamed"])
+def test_registered_archive_rejects_mismatched_identity(gate, record, field):
+    rows = gate.parse(record, gate.PLAN)
+    gate.archive(record, rows)
+    bad = dict(record)
+    if field == "experiment":
+        bad[field] = "p3u20-expanded-sample"
+    if field == "commit":
+        bad["git"] = {"commit": "a"*39 + "?", "dirty": False}
+        bad["run"] = record["run"][:-7] + "a"*7
+    if field == "ancestor":
+        sha = "a07947cf7b916f3beea4ce7055a872a09fa6d5fc"
+        bad["git"] = {"commit": sha, "dirty": False}
+        bad["run"] = record["run"][:-7] + sha[:7]
+    if field == "renamed":
+        bad["run"] = "other-" + record["git"]["commit"][:7]
+    if field == "started_utc":
+        bad[field] = "2026-12-19T09:30:00+00:00"
+    if field == "elapsed_s":
+        bad[field] = float("nan")
+    with pytest.raises(gate.Invalid):
+        gate.archive(bad, rows)
+
+
+def test_log_matches_every_point_including_non_spot_seeds(gate, record):
+    rows = gate.parse(record, gate.PLAN)
+    row = next(r for r in rows if r["seed"] == 3 and r["status"] == "not_excluded")
+    row["r_star_float"] += 1e-3
+    with pytest.raises(gate.Invalid, match="run.log"):
+        gate.archive(record, rows)

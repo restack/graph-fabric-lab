@@ -21,8 +21,11 @@ replays every point of the newest record (about one minute).
 
 import hashlib
 import json
+import math
+import re
 import subprocess
 import sys
+from datetime import datetime
 from fractions import Fraction
 from pathlib import Path
 
@@ -235,11 +238,45 @@ def provenance(record: dict) -> None:
     if git.get("dirty") is not False:
         raise Invalid("run used a dirty code tree")
     commit = git.get("commit", "")
-    if not (len(commit) == 40 and record.get("run", "").endswith(commit[:7])):
+    if not (re.fullmatch(r"[0-9a-f]{40}", commit) and record.get("run", "").endswith(commit[:7])):
         raise Invalid("run name does not carry its commit")
     ok = subprocess.run(["git", "merge-base", "--is-ancestor", commit, "HEAD"], cwd=ROOT, capture_output=True)
     if ok.returncode != 0:
         raise Invalid("run commit is not an ancestor of HEAD")
+
+
+def archive(record: dict, rows: list[dict]) -> None:
+    """Connect the stored screen to its actual clean run and registered YAML."""
+    provenance(record)
+    sha = record["git"]["commit"]
+    start = datetime.fromisoformat(record["started_utc"])
+    if record["experiment"] != NAME or record["run"] != start.strftime("%Y%m%dT%H%M%SZ-") + sha[:7]:
+        raise Invalid("wrong experiment or start time")
+    settings = f"experiments/{NAME}.yaml"
+    raw = (ROOT / settings).read_bytes()
+    folder = ROOT / "results" / NAME / record["run"]
+    source = subprocess.run(["git", "show", f"{sha}:{settings}"], cwd=ROOT, capture_output=True)
+    if (source.returncode or source.stdout != raw or (folder / "config.yaml").read_bytes() != raw
+            or yaml.safe_load(raw) != PLAN):
+        raise Invalid("screen settings differ at source or in run copy")
+    log = (folder / "run.log").read_text()
+    elapsed = record["elapsed_s"]
+    if (type(elapsed) not in (float, int) or not math.isfinite(elapsed) or elapsed <= 0
+            or f"git commit {sha}\n" not in log or f"done in {elapsed:.1f} s" not in log):
+        raise Invalid("inconsistent run log")
+    events = [line.split(" INFO ")[1] for line in log.splitlines()
+              if re.search(r" INFO \d+ GPUs n \d+ d ", line)]
+    expected = []
+    for p in rows:
+        line = f"{p['gpus']} GPUs n {p['n']} d {p['d']} seed {p['seed']}: {p['status']}"
+        if p["R1"] is None:
+            line += f" {p['reasons'] or p['wiring_error']}"
+        else:
+            line += (f", links {p['links']} of {p['allocated_links']}, R1 {p['R1']} "
+                     f"vs U {p['U']}, r* {p['r_star_float']:.6f}")
+        expected.append(line)
+    if events != expected:
+        raise Invalid("point inventory or values differ from run.log")
 
 
 # ---------------------------------------------------------------- independent replay
@@ -389,10 +426,10 @@ def check(gate, newest_result, notes):
     if not valid:
         return
     try:
-        provenance(record)
         checked = audit(record, PLAN)
+        archive(record, checked["rows"])
         replayed = replay_rows(checked["rows"], spot_points(checked["summaries"], PLAN), PLAN)
-    except (Invalid, KeyError, TypeError, ValueError, IndexError, AttributeError) as error:
+    except (Invalid, KeyError, TypeError, ValueError, IndexError, AttributeError, OSError, OverflowError) as error:
         gate(UNIT, "record, identities and spot replay", False, str(error), "clean run, exact rows, replay equal")
         return
     gate(UNIT, "record, identities and spot replay", True,
@@ -408,8 +445,8 @@ def check(gate, newest_result, notes):
 def main(argv) -> int:
     path = max((ROOT / "results" / NAME).glob("*/result.json"))
     record = json.loads(path.read_text())
-    provenance(record)
     checked = audit(record, PLAN)
+    archive(record, checked["rows"])
     targets = spot_points(checked["summaries"], PLAN)
     if "--replay" in argv:
         targets = [(s, n, seed) for s in PLAN["scales"] for n in range(s["n"][0], s["n"][1] + 1)
