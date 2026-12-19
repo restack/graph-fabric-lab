@@ -1,6 +1,6 @@
 # p3u20-screen
 
-- 논문 대상: RQ1 후속 P3-U20 B. ShuffleBox로 배선한 rail별 RNG가 n마다 경로와 무관한 용량 필요조건을 만족하는지와 스위치·링크 비용을 정수로 선별한다 [추론].
+- 논문 대상: RQ3 후속 P3-U20 B. 각 스위치 수에서 ShuffleBox 배선이 충족해야 하는 용량 하한을 계산하고 링크와 스위치 수를 비교한다.
 - 토폴로지와 라우팅: [ShuffleBox](../topologies/rng-shufflebox.md) 배선(방 10개, XOR, α = 1, 커넥터 7개 이하, 병렬 링크 보존). 라우팅은 고정하지 않는다. 한 링크·두 링크 경로의 용량 상한만 쓴다.
 - 트래픽: 시드마다 `capacity_bound.counting_permutation`이 고른 부하 집단 내 순열 하나. ToR i는 c_i개의 NIC를 σ(i)로 보낸다. 동률은 `default_rng([seed, 73, 0])`로 푼다.
 - 솔버: LP 없음. 정수 할당(`scipy.optimize.linear_sum_assignment`)과 유리수 계산만 쓴다.
