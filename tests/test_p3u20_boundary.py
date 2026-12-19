@@ -1,16 +1,17 @@
 """P3-U20 G/H boundary evidence: undecided solver stops, dual bounds on passes above one, fail-closed checks.
 
-Fabrics have 16 ToRs. Solver outcomes such as HiGHS "Unknown" are injected around the real HiGHS solve in
+The small fabrics have 16 ToRs. Outcomes such as "Unknown" are injected around the real HiGHS solve in
 this process (thread pools), so every flow and price certificate the gate replays is genuine. The design
 512 GPUs / 16 ports / 16 ToRs (4 NICs, 12 fabric links per ToR) gives, at the registered 1.0001, certified
 overloads, exact passes within one, and passes at r* = 1 whose integer flow stays at 1 + 2^-24 with a dual
 just below one (undecided at one). Tiny integer fabrics cannot put r* in (1, 1.0001], so one record widens
 the tolerance to 0.5 in the experiment, the E2 search and the gate together, to exercise passes certified
-above one.
+above one. An additional replay uses the exact prices and flows of the real 300-ToR F and F2 cases
+at the original threshold.
 """
 
 import copy
-import logging
+import json
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from fractions import Fraction
@@ -446,3 +447,29 @@ def test_damaged_h_records_fail(gate, h_real, monkeypatch, damage):
         lines[-1] = lines[-1].replace("unresolved", "pass")
     with pytest.raises(ValueError):
         validate(gate, monkeypatch, gate.BREAKOUT, plan, record, lines, source=source)
+
+
+def test_real_seed_18_bracket_is_decisive_only_when_the_dual_is_present(gate):
+    """Test the G/H evidence rule with real certificates at the original 1.0001."""
+    tight = json.loads((ROOT / "results/p3u20-reassigned-tight/20261219T035304Z-bc57a51/result.json").read_bytes())
+    cfg = tight["config"]
+    prior = gate.follow._read(cfg["refine"])["result"]["cases"][1]
+    original = {r["seed"]: r for r in prior["records"]}
+    case, = cfg["cases"]
+    cand = pc.candidate(case, case["n"])
+    candidates = gate.follow.inventory(cfg)
+    assert gate.LIMIT == 1 + Fraction(str(cfg["pass_tolerance"])) == Fraction(10001, 10000)
+    for row in tight["result"]["cases"][0]["records"]:
+        seed = row["seed"]
+        before = original[seed]
+        assert (row["fabric_sha256"], row["traffic_sha"]) == (before["fabric_sha256"], before["traffic_sha"])
+        g, route, _, _, plant = pc.fabric(cand, seed, cfg)
+        sigma = candidates[case["gpus"], seed]["sigma"]
+        tr = pc.full_permutation(g, sigma)
+        outcome = gate.check_lp(row, g, route, tr, plant, strict=True)
+        if seed == 7:
+            assert outcome == "pass_within_one"
+        else:
+            assert seed == 18 and outcome == "pass_undecided_at_one"
+            both = dict(row, lower=before["lower"])
+            assert gate.check_lp(both, g, route, tr, plant, strict=True) == "pass_above_one"
