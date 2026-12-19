@@ -289,8 +289,9 @@ def main():
                 writer.writeheader()
             writer.writerows(rows)
         else:
-            print(f"{name} verified {len(rows)} jobs including all per-expert barriers, "
-                  f"{sum(r['rts_packets'] for r in rows)} RTS confirmed by sender replay")
+            total = sum(r["rts_packets"] for r in rows)
+            status = f"{total} RTS confirmed by sender replay" if total else "no receive counter mismatch"
+            print(f"{name} verified {len(rows)} jobs including all per-expert barriers, {status}")
             if not args.pilot:
                 for mode, result, groups in verdicts(rows):
                     print(mode, result, *(f"{fmean(g):.5f} [{min(g):.5f}, {max(g):.5f}]" for g in groups))
