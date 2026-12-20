@@ -16,7 +16,7 @@ checks the built main.pdf for labels below 7 pt.
   function at the printed size.
 - Figure 4 redraws the P3-U5 report figure from the same stored results, with the same marks, seed
   ranges and references (LP bound, ECMP even split, max-min), and adds P3-U9's hose weights.
-- Figure 5 compares four modes on a common NIC bound in each P3-U11/P3-U17 plane.
+- Figure 5 compares four modes on a common NIC reference in each P3-U11/P3-U17 plane.
 - Figure 6 follows the paused links in the two observed P3-U13 cycles.
 """
 
@@ -177,7 +177,7 @@ def _bar(ax, x, t: dict, color: str, alpha: float, width: float, label=None) -> 
 
 def _finish(fig, axes, yticks: list, path: Path, ncols: int, top: float | None = None) -> None:
     for ax in axes.ravel():
-        ax.axhline(1.0, color="#888888", lw=0.8, label="NIC and LP bound")
+        ax.axhline(1.0, color="#888888", lw=0.8, label="NIC reference")
         ax.set_yscale("log")
         if top:
             ax.set_ylim(top=top)
@@ -186,7 +186,7 @@ def _finish(fig, axes, yticks: list, path: Path, ncols: int, top: float | None =
         ax.tick_params(colors="#444444", length=2.5, pad=1.5)
         for side in ("top", "right"):
             ax.spines[side].set_visible(False)
-    fig.supylabel("completion time / NIC bound", fontsize=8)
+    fig.supylabel("completion time / NIC reference", fontsize=8)
     legend = {}
     for ax in axes.ravel():
         for h, label in zip(*ax.get_legend_handles_labels()):
@@ -236,7 +236,7 @@ def rail_packets(pdf: Path) -> None:
     ax.set_xlim(0.965, 1.90)
     ax.set_ylim(-0.5, 3.5)
     ax.set_xticks([1, 1.2, 1.4, 1.6, 1.8], ["1.0", "1.2", "1.4", "1.6", "1.8"])
-    ax.set_xlabel("Completion time / NIC time bound", labelpad=3)
+    ax.set_xlabel("Completion time / NIC reference", labelpad=3)
     ax.axvline(1, color="#414141", lw=0.8)
     ax.grid(axis="x", color="#dddddd", lw=0.5)
     ax.set_axisbelow(True)
