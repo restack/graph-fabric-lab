@@ -6,7 +6,7 @@ We wrote rnglab, a Python package, from the RNG paper, its appendices and the ta
 
 \subsection{LP and ECMP split}
 
-Let arcs $a$ have capacity $u_a$, one per link direction, and let $D_{st}$ be the ToR-level demand. For each destination $t$, Spraypoint's next hops form a directed acyclic graph $N_t$. The LP has a pointing flow $x^t_a$ on each arc of $N_t$ and a spray flow $y^{t}_{s,a}$ for each pair $(s,t)$ on each arc $a$ leaving $s$. We solve
+Let each directed arc $a$ have capacity $u_a$, summing parallel links in that direction, and let $D_{st}$ be the ToR-level demand. For each destination $t$, Spraypoint's next hops form a directed acyclic graph $N_t$. The LP has a pointing flow $x^t_a$ on each arc of $N_t$ and a spray flow $y^{t}_{s,a}$ for each pair $(s,t)$ on each arc $a$ leaving $s$. We solve
 \begin{align*}
 \max\ & \lambda \\
 \text{s.t.}\ & \textstyle\sum_{a \in \delta^+(s)} y^t_{s,a} = \lambda D_{st} \quad \forall (s,t),\\
@@ -15,7 +15,7 @@ Let arcs $a$ have capacity $u_a$, one per link direction, and let $D_{st}$ be th
 \end{align*}
 and $r = 1/\lambda$. All flows are nonnegative. The sets $\delta^+(u)$ and $\delta^-(u)$ contain the arcs leaving and entering $u$. Variables on absent arcs are zero. Spraying happens only at the source, and traffic that later passes through $s$ follows $s$'s next hops. HiGHS~\cite{highs2018} solves the LP, with primal-dual linear programming (PDLP)~\cite{pdlp2021,cupdlpc2023} at a tolerance of $10^{-5}$ for large instances, and we scale the returned flow until no arc exceeds its capacity. On the twelve LPs behind the 4,096-GPU design of \S\ref{sec:cost}, PDLP's $r$ agrees with an interior-point solve at $10^{-9}$ within $1.9\times10^{-7}$. A dual-feasible lower bound and the load of the LP's split applied hop by hop bracket the optimum in an interval at most $10^{-4}$ wide.
 
-The ECMP split fixes every share instead. A source sprays $1/\deg(s)$ of its demand on each link, and each node splits what it forwards evenly over the links to its next hops. Then $r_{\mathrm{ECMP}}$ is the largest arc utilization, never below the LP's $r$. The trees and Clos planes use the same code with up-down shortest paths.
+The ECMP split fixes every share instead. A source divides its demand equally among active outgoing links, counting parallel lanes separately, and each node splits what it forwards evenly over the links to its next hops. Then $r_{\mathrm{ECMP}}$ is the largest arc utilization, never below the LP's $r$. The trees and Clos planes use the same code with up-down shortest paths.
 
 \subsection{Traffic}
 

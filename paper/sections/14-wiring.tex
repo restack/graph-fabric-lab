@@ -1,0 +1,42 @@
+\section{Wiring and breakout experiments}\label{app:wiring}
+
+\subsection{From a port budget to a flow certificate}
+
+The regular graph, the full-rate bundle and the four-lane breakout are three distinct models. Only the last two use our ShuffleBox wiring. Each uses ten rooms, XOR slot assignment and no spare ports. We retain parallel paths, discard loops and disable paths crossing more than seven connectors under our port-count convention. The same cutoff in the full-rate sensitivity study is a modeling choice. The wired Clos balances spine ports without modeling optical losses. These are generated designs. We have no measurements of deployed cabling.
+
+\paragraph{Counting with parallel links} Let $A_{uv}$ count active lanes from $u$ to $v$ and express demand in lane units. For a pair $(s,t)$ in isolation, the one-hop capacity is $A_{st}$ and the two-hop capacity is $\sum_v\min(A_{sv},A_{vt})$. These replace $a_i$ and $\mathit{cn}_i$ in Proposition~\ref{prop:counting}. At 291 ToRs with full-rate bundles, their sum fell short of demand on 175,230 of 175,290 ordered equal-NIC pairs across seeds 1--3. With breakout the count fell to zero. The switches have the same port budget in both cases.
+
+\paragraph{Sharing a directed link} Two pairs can use the same arc on different legs of their two-hop paths. To charge its capacity once, assign length $\ell_a\ge 2$ to every directed arc, length six to each demanded direct arc, and require the lengths on every demanded two-hop path to sum to at least six. Longer paths automatically cost at least six. If $D$ units of demand are carried at peak load $r$, then
+\[
+  6D \ \le\ \sum_a \ell_a\,\mathrm{flow}_a
+       \ \le\ r\sum_a A_a\ell_a .
+\]
+This bound holds for any routing. To construct lengths, make left and right copies of each arc without a direct demand, each of cost $A_a$. For every two-hop path with arcs $a,b$, connect $a_L$ to $b_R$ and $b_L$ to $a_R$. A demanded direct arc cannot occur on another such path in a permutation. Compute a minimum-weight vertex cover by a bipartite minimum cut. Add the number of selected copies of $a$ to its initial length two. Covering both edges adds at least two to each path. We verify the length inequalities directly.
+
+\paragraph{Choosing a stress permutation} On each wiring we start with three tie breaks of the counting assignment. Within each NIC class we fix half the sources and reassign the remaining destinations to favor pairs with little residual short-path capacity. Two scoring rules and twelve draws per starting assignment give 75 candidates including the three starts. We retain the first maximizer of the shared-link lower bound on the original capacities. The search was devised after the first full-rate bundle tests (\texttt{5b47bad}). It targets short paths and need not find the worst Spraypoint permutation.
+
+\begin{table}[!ht]
+\centering
+\caption{Four-lane breakout at fixed switch counts. Each row covers distinct wiring--demand pairs. The certified maximum is the largest load of an explicit feasible flow in the row. The last column gives the range of peak loads under even splitting.}
+\label{tab:breakoutflow}
+\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+GPUs & ToRs per rail & Wiring seeds & Flows at or below capacity & Certified maximum & Even split \\
+\midrule
+20,480 & 147 & 1--3   & 33/33 & $997/1024$  & 3.38--4.45 \\
+       &     & 25--30 & 36/36 & $3989/4096$ & 3.32--4.60 \\
+81,920 & 291 & 1--3   & 30/30 & $31/32$     & 3.83--4.70 \\
+       &     & 25--30 & 36/36 & $991/1024$  & 3.65--4.99 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Breakout sample (\textup{\texttt{cbad79e}})} We fixed the two original sizes after identifying the difference between full-rate bundles and the lane example in RNG. For seeds 1--3 we replayed the 30 logical demands and nine controls from the full-rate study, then added three counting assignments and one reassignment per new wiring. The random draws already appear in the 30. For seeds 25--30 we tested those four assignments and two random permutations per wiring. We checked the 135 flows in Table~\ref{tab:breakoutflow} by integer arithmetic, independently of the LP tolerance. A common seed number across models does not imply identical wiring.
+
+\paragraph{Full-rate sensitivity study} Under the alternative harness rule the number of links per ToR is $4\lfloor(P-c_{\max})/4\rfloor$. At 147 and 291 ToRs the counting test found a counterexample on all three wirings at each size. At 291, all 15 logical demands had passed on those same wirings. Scanning 1,095 size--seed combinations (\texttt{691e744}) first left 160 and 294 ToRs unexcluded on all three seeds. Spraypoint failed at each size from 294 through 298. At 299 ToRs the initial five-demand test passed on seeds 1--3 but failed on two of three new wirings. One input required 26,828 arc units by counting against 27,396 available, yet sharing forced $r\ge 61{,}440/61{,}432>1.0001$.
+
+At 300 ToRs the five tests passed on 18 wirings (\texttt{413d5fe}). Reassignment broke five at the $1.0001$ tolerance and a sixth at exact line rate. For that sixth input, a price certificate and a refined flow bracketed the Spraypoint optimum in $[1.00007828,1.00009788]$, rounded outward (\texttt{2ecf308}, \texttt{9bcb87f}).
+
+Finally, pooling six tests per wiring over seeds 1--24, 160 ToRs passed 144/144 (21.18\% fewer switches than the wired Clos). At 301 ToRs, 141/144 passed, including all 36 tests on reserved seeds 19--24 (\texttt{38b4034}). The three counterexamples were reassignments on seeds 2, 3 and 11. On seed 3, $r\ge 30{,}720/30{,}703$ under any routing. The other two certificates apply only to Spraypoint. The 25.12\% saving at 301 therefore describes a design with known overloads. We chose sizes adaptively and claim no minimum.
