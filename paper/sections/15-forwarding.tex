@@ -18,7 +18,7 @@ Write $B=\max_s b_s$. Let $(K_0,B)$ be $(64,72)$ or $(128,144)$ in order of incr
 On every sampled input, with a group of one to $K$ equal slots per row as in \S\ref{sec:forwarding}, the minimum peak load is $B/K$ for each integer $K_0\le K\le B$.
 \end{proposition}
 \begin{proof}
-Consider a source with $b_s=B$ and destination $t$. Bound the amount that can use first neighbor $v$ at unit load by $F_v$. Start with $u_{sv}$. If $v\ne t$, take the smaller of this and the onward capacity in isolation. Use $u_{vt}$ for a direct next hop, or $\sum_w\min(u_{vw},u_{wt})$ over eligible next hops if two hops remain. Ignoring competition only increases this bound. If $m_v$ of $k$ slots choose $v$ and $r<B/K$, then $m_vB/k\le rF_v$ implies $m_v\le\lfloor(kF_v-1)/K\rfloor$. For every input we found a source for which
+Consider a source with $b_s=B$ and destination $t$. Let $F_v$ bound the amount that can use first neighbor $v$ at unit load. If $v=t$, use $F_t=u_{st}$. Otherwise sum the capacities of the allowed continuations from $v$, counting $u_{vt}$ for a direct hop and $\min(u_{vw},u_{wt})$ for each continuation via $w$. Take $F_v$ to be the smaller of this sum and $u_{sv}$. Ignoring competition gives a valid upper bound. If $m_v$ of $k$ slots choose $v$ and $r<B/K$, then $m_vB/k\le rF_v$ implies $m_v\le\lfloor(kF_v-1)/K\rfloor$. For every input we found a source for which
 \[
   \sum_v\left\lfloor\frac{kF_v-1}{K}\right\rfloor < k \qquad (1\le k\le K).
 \]
