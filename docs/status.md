@@ -22,6 +22,7 @@
 | 3. Follow-up · P3-U22d | in progress · Compare the exported U22 tables against the six archived U21 H stress inputs. | [P3-U22d](../phase3/notes/u22d.md) |
 | 3. Follow-up · P3-U22e | done 2026-12-20 · On the six U21 stress inputs, demand-specific fluid allocations at line rate changed 49.1% and 52.1% fewer intermediate rows on average than the U20 H flows. All switches still had changes. | [P3-U22e](../phase3/notes/u22e.md) |
 | 3. Follow-up · P3-U22f | in progress · Replay the same six sparse assignments after two integer conversions, first as fluid loads and then as UEC transfers. | [P3-U22f](../phase3/notes/u22f.md) |
+| 3. Follow-up · P3-U22g | in progress · Apply both limits on the large U21 stress cohort. Keep the U22b neighbors while reducing changes to pointing rows. | [P3-U22g](../phase3/notes/u22g.md) |
 
 ## Publishing
 

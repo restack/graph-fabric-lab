@@ -1,0 +1,50 @@
+# p3u22g-joint-pointing
+
+- 논문 대상: §5.4와 §6.7의 GPU 81,920개 [ShuffleBox](../topologies/rng-shufflebox.md)에서 재배정 순열 세 건을 분석한다.
+- [U22b](p3u22b-neighbor-cap.md)와 같은 첫 홉 이웃 128개 안에서 [U22e](p3u22e-pointing-rows.md)의 세 목적함수로 [Spraypoint](../routing/spraypoint.md) 중간 분할 변경 행 수를 줄인다.
+- 하한은 선택한 첫 홉 집합에 한한다. 다른 이웃 조합의 해에 대해서는 [실험 노트](../../phase3/notes/u22g.md)의 조건을 적용할 수 없다.
+
+<!-- generated:start -->
+
+## 설정
+
+`experiments/p3u22g-joint-pointing.yaml`을 그대로 옮긴 표다. 설정 파일의 주석은 옮기지 않는다.
+
+| 키 | 값 |
+| --- | --- |
+| `experiment` | `p3u22g-joint-pointing` |
+| `kind` | `sparse_pointing` |
+| `seeds` | `[1, 2, 3]` |
+| `gpus` | `[81920]` |
+| `source.experiment` | `p3u22-first-hop` |
+| `source.run` | `20261220T021831Z-f6d730f` |
+| `source.sha256` | `50e4f2e5cf923091b34199de4c1cab847e37cc5274def4b1321856800f14fe84` |
+| `neighbor_source.experiment` | `p3u22b-neighbor-cap` |
+| `neighbor_source.run` | `20261220T024950Z-fca1a54` |
+| `neighbor_source.sha256` | `97bf7d6a480dab73d93b269761296d7efed260cc4cad16867a3b4fd0a6bad48b` |
+| `limit` | `128` |
+| `rounds` | `3` |
+| `margin_denominator` | `1024` |
+| `offset_denominator` | `10` |
+| `flow_scale` | `262144` |
+| `price_bits` | `32` |
+| `bound_scale` | `256` |
+| `workers` | `3` |
+| `lp.solver` | `pdlp` |
+| `lp.threads` | `1` |
+| `lp.tolerance` | `1e-07` |
+| `lp.time_limit` | `3430` |
+
+## 다시 돌리기
+
+```bash
+uv run rnglab run experiments/p3u22g-joint-pointing.yaml
+```
+
+이 실험의 `result.json`을 읽는 게이트: 없음.
+
+## 최근 실행
+
+`results/`에 git이 무시하지 않는 실행 기록이 없다.
+
+<!-- generated:end -->

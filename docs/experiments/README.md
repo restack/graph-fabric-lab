@@ -53,6 +53,7 @@
 | `p3u22d-slot-packets` | Phase 3 P3-U22d | §6.7 재배정 순열에서 첫 홉 가중치, 같은 확률 슬롯, 이웃 수 제약이 패킷 완료 시간에 주는 영향을 비교한다 | ShuffleBox | ToR 147–291 | - | [p3u22d-slot-packets.md](p3u22d-slot-packets.md) |
 | `p3u22e-pointing-rows` | Phase 3 P3-U22e | §5.4와 §6.7의(../topologies/rng-shufflebox.md) 재배정 순열에 필요한 중간 분할을 분석한다 | ShuffleBox | - | 10분 46초 | [p3u22e-pointing-rows.md](p3u22e-pointing-rows.md) |
 | `p3u22f-sparse-packets` | Phase 3 P3-U22f | §5.4와 §6.7의(../topologies/rng-shufflebox.md) 재배정 순열을 쓴다 | ShuffleBox | ToR 147–291 | - | [p3u22f-sparse-packets.md](p3u22f-sparse-packets.md) |
+| `p3u22g-joint-pointing` | Phase 3 P3-U22g | §5.4와 §6.7의 GPU 81,920개(../topologies/rng-shufflebox.md)에서 재배정 순열 세 건을 분석한다 | ShuffleBox | - | - | [p3u22g-joint-pointing.md](p3u22g-joint-pointing.md) |
 | `p3u3-htsim-validation` | Phase 3 P3-U3 | 없음 | random regular, fat-tree | ToR 32 | 1분 3초 | [p3u3-htsim-validation.md](p3u3-htsim-validation.md) |
 | `p3u4-figure` | Phase 3 P3-U4 | 없음 | - | - | 0.5초 | [p3u4-figure.md](p3u4-figure.md) |
 | `p3u4-steady-state` | Phase 3 P3-U4 | 없음 | - | - | 16분 23초 | [p3u4-steady-state.md](p3u4-steady-state.md) |

@@ -1,0 +1,22 @@
+# Same three objectives as U22e, with the first-hop support fixed as in U22b.
+experiment: p3u22g-joint-pointing
+kind: sparse_pointing
+seeds: [1, 2, 3]
+gpus: [81920]
+source:
+  experiment: p3u22-first-hop
+  run: 20261220T021831Z-f6d730f
+  sha256: 50e4f2e5cf923091b34199de4c1cab847e37cc5274def4b1321856800f14fe84
+neighbor_source:
+  experiment: p3u22b-neighbor-cap
+  run: 20261220T024950Z-fca1a54
+  sha256: 97bf7d6a480dab73d93b269761296d7efed260cc4cad16867a3b4fd0a6bad48b
+limit: 128
+rounds: 3
+margin_denominator: 1024
+offset_denominator: 10
+flow_scale: 262144
+price_bits: 32
+bound_scale: 256
+workers: 3
+lp: {solver: pdlp, threads: 1, tolerance: 1.0e-7, time_limit: 3430}
