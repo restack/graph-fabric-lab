@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>From Path Diversity to Usable Capacity</title>
-<meta name="description" content="A one-hour talk on evaluating random-graph datacenter fabrics (AWS RNG) for AI training, by Yeongpil Yoon.">
+<meta name="description" content="Yeongpil Yoon compares AWS RNG with Clos for AI training, including simulated 400 Gb/s NICs and four-lane wiring. Graph Fabric Lab v1.3.0.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -28,15 +28,15 @@
       <p style="font-size:32px;color:var(--text-strong)">Yeongpil Yoon</p>
       <p class="muted" style="font-size:26px">Independent Researcher</p>
     </div>
-    <p class="mono muted" style="font-size:24px">[Event] · 2026</p>
+    <p class="mono muted" style="font-size:24px">v1.3.0 · 20 December 2026</p>
   </div>
 </div>
 <aside class="notes">
-Hello, and thank you for coming. This talk is about a question I could not stop asking after AWS published RNG, its flat random-graph datacenter fabric: can a fabric like that carry AI training traffic as well as the Clos fabrics AI clusters use today?
+Can an AI cluster use fewer switches without making training collectives slower? I rebuilt Amazon’s random-graph fabric, RNG, from public material and compared it with Clos designs.
 
-I rebuilt RNG from public material, reproduced its published evaluation, and then tested it on synthetic training collectives with linear programs and packet simulation. Everything is open: code, configurations, results and the decision logs are at github.com/restack/graph-fabric-lab.
+I’ll follow two proposed networks all the way from counting switches to choosing individual packet paths. Everything here is a calculation or simulation. The repository includes the code, the plans and the data behind the paper.
 
-The talk runs about 55 minutes, with questions at the end.
+The talk takes about 55 minutes, leaving five minutes for questions.
 </aside>
 </section>
 
@@ -63,42 +63,41 @@ So we compare RNG with the two Clos designs AI clusters use today, measure capac
 </aside>
 </section>
 
-<!-- 3. Answer up front -->
+<!-- 3. Main findings -->
 <section data-background-color="#101218">
 <div class="frame">
   <p class="eyebrow"><span class="dot"></span>The answer up front</p>
-  <h2>Path diversity by itself is not usable capacity</h2>
+  <h2>When do fewer switches cost time?</h2>
   <div class="body mid">
     <div class="grid3">
-      <div class="card fragment fade-up">
-        <p class="label">Routing</p>
-        <p class="num mid">1.95 → 1.14</p>
-        <p class="cap">ring all-reduce, 4,096 GPUs, × NIC bound</p>
-        <p style="margin-top:22px">A Clos delivers its capacity with an even split. The RNG reaches it only with weights computed from the job’s own traffic matrix.</p>
+      <div class="card">
+        <p class="label">Two tiers per rail</p>
+        <p class="num mid">4P² GPUs</p>
+        <p class="cap">8 rails · P ports per switch</p>
+        <p style="margin-top:22px">Up to this size, a separate Clos per rail carried full demand. No RNG we tested used fewer switches.</p>
       </div>
-      <div class="card fragment fade-up">
-        <p class="label">Cost</p>
-        <p class="num mid">4P²</p>
-        <p class="cap">GPUs, 8 rails, P-port switches</p>
-        <p style="margin-top:22px">Up to that size a separate Clos per rail is the cheapest design we tested. Above it, per-rail RNGs use 15–30% fewer switches, under LP splitting only.</p>
+      <div class="card">
+        <p class="label">Four-lane wiring</p>
+        <p class="num mid lime">27.6% fewer</p>
+        <p class="cap">switches than the wired Clos</p>
+        <p style="margin-top:22px">Above that boundary, two RNG designs carried all 135 sampled demands when we optimized the split for each one.</p>
       </div>
-      <div class="card fragment fade-up">
-        <p class="label">Failures</p>
-        <p class="num mid">1.44–2.82</p>
-        <p class="cap">even-spray RNG, intact, × NIC bound</p>
-        <p style="margin-top:22px">Failure tolerance does not reverse these results. Even spray degrades less only because it starts slow.</p>
+      <div class="card">
+        <p class="label">Packet simulation</p>
+        <p class="num mid amber">31–63%</p>
+        <p class="cap">longer on RNG with REPS on both</p>
+        <p style="margin-top:22px">Only weights computed for the job kept mean completion time within 15% of Clos on both collectives at both sizes.</p>
       </div>
     </div>
+    <p class="source">20,480 and 81,920 GPUs · One simulated rail · 400 Gb/s NICs · Weight setup excluded · Support for 184 or 368 lanes unverified</p>
   </div>
 </div>
 <aside class="notes">
-Here is the answer before the evidence, so you know where we are going.
+The key distinction is between carrying a steady traffic matrix and finishing a finite job. On a two-tier Clos, equal shares already work well. Above the two-tier limit, an RNG can save switches. We tested two such designs with each 400 gigabit fabric port split into four 100 gigabit lanes.
 
-Routing: on a Clos, an even split across paths already delivers the capacity. On the RNG, even spraying ring all-reduce takes 1.95 times the NIC bound, and it drops to 1.14 only when we weight paths with the job's own traffic matrix.
+Recycled entropy packet spraying (REPS) reuses packet path identifiers that worked well. We used it on both networks. The RNG took longer in each of the four comparisons. We also tried an oracle, a controller with the exact traffic matrix in advance. That changes the answer, but it costs time to solve and install the weights. We exclude that time. Actual switch support for the required lane counts remains unverified.
 
-Cost: with eight rails and P-port switches, a separate Clos per rail is the cheapest design we tested up to 4P squared GPUs. Above that, RNGs built one per rail save 15 to 30 percent of switches, but that saving assumes LP-quality splitting on sampled permutations.
-
-Failures: they do not change the picture. The even-spray RNG degrades less, but from a starting point that is already 1.44 to 2.82 times the NIC bound.
+Paper §§5.3–5.4 and 6.7, Figure 7 and Appendix D.
 </aside>
 </section>
 
@@ -110,12 +109,12 @@ Failures: they do not change the picture. The even-spray RNG degrades less, but 
   <div class="body">
     <table class="data" style="font-size:32px">
       <tr><th style="width:110px">Part</th><th>Topic</th><th>What it answers</th><th class="n">Min</th></tr>
-      <tr><td class="mono lime">01</td><td>Background</td><td class="text-2">AI fabrics today, RNG and Spraypoint, the split question</td><td class="n">8</td></tr>
-      <tr><td class="mono lime">02</td><td>Method</td><td class="text-2">rnglab, reproduction, pre-registered rules</td><td class="n">8</td></tr>
-      <tr><td class="mono lime">03</td><td>Cost</td><td class="text-2">How many switches a 1:1 fabric needs</td><td class="n">10</td></tr>
-      <tr><td class="mono lime">04</td><td>Usable capacity</td><td class="text-2">How much of the LP’s capacity routing and transport use</td><td class="n">14</td></tr>
-      <tr><td class="mono lime">05</td><td>Failures</td><td class="text-2">Whether failure tolerance favors the RNG</td><td class="n">7</td></tr>
-      <tr><td class="mono lime">06</td><td>Design map and limits</td><td class="text-2">When each fabric fits, and what we did not show</td><td class="n">8</td></tr>
+      <tr><td class="mono lime">01</td><td>Background</td><td class="text-2">Rails, RNG and the choice of paths</td><td class="n">6</td></tr>
+      <tr><td class="mono lime">02</td><td>Method</td><td class="text-2">Reproduction, traffic and timing</td><td class="n">6</td></tr>
+      <tr><td class="mono lime">03</td><td>Cost</td><td class="text-2">Switch budgets and four-lane wiring</td><td class="n">11</td></tr>
+      <tr><td class="mono lime">04</td><td>Usable capacity</td><td class="text-2">How path weights change collective completion time</td><td class="n">19</td></tr>
+      <tr><td class="mono lime">05</td><td>Failures</td><td class="text-2">Link loss, failed switches and pause cycles</td><td class="n">6</td></tr>
+      <tr><td class="mono lime">06</td><td>Design map and limits</td><td class="text-2">When to use each fabric and what remains open</td><td class="n">7</td></tr>
     </table>
   </div>
 </div>
@@ -211,25 +210,25 @@ The tables are per destination, which is why the routing can stay distributed. H
 <section>
 <div class="frame">
   <p class="eyebrow"><span class="dot"></span>01 · Background</p>
-  <h2>The paper’s capacity figures assume the best split</h2>
+  <h2>How much does the traffic split matter?</h2>
   <div class="body mid">
     <div class="grid2">
       <div class="card"><p class="label">LP split</p><p class="num">r = 3.27</p><p class="cap">each pair’s traffic divided optimally over Spraypoint’s paths</p></div>
       <div class="card warn"><p class="label">ECMP even split</p><p class="num amber">r = 11.68</p><p class="cap">every hop divides evenly over its candidate links · 3.57 × the LP</p></div>
     </div>
     <ul style="margin-top:44px;font-size:29px" class="text-2">
-      <li>Default RNG of the paper’s Figure 11. The busiest link is always a destination’s last hop.</li>
+      <li>The LP gives 3.27, close to the 3.25 reported in RNG Figure 11. We infer how the authors split traffic.</li>
       <li>At paper-scale matchings the ratio is 6.7–12.1, while a fat tree’s LP and ECMP agree.</li>
-      <li>Switches never see the LP’s split. So the question becomes: how much do real routing and transport use?</li>
+      <li>Can the switches and senders realize the optimized split?</li>
     </ul>
   </div>
 </div>
 <aside class="notes">
-This slide sets up the whole talk. RNG's capacity numbers come from a multi-commodity linear program. We read the paper as letting that LP choose how each pair's traffic splits across Spraypoint's paths, because with a fixed split there is nothing to optimize.
+Here r is peak link demand divided by capacity. A value above one means at least one link is overloaded. A linear program, or LP, finds the smallest r over allowed paths. Equal-cost multipath, or ECMP, splits evenly at each hop in the fluid model.
 
-On the paper's default design, the LP gives oversubscription 3.27. If instead every hop splits evenly, which is what ECMP hashing approximates, the busiest link carries 3.57 times as much: r of 11.68. The overloaded link is always a destination's last hop, mostly fed by adjacent ToR pairs. On a fat tree the two numbers agree.
+At the default point in RNG Figure 11, the optimized result is close to the reported 3.25. Equal shares require 3.57 times the capacity in our reconstruction. The last hop into a destination carries the most traffic under that split. We infer the original LP’s behavior from this agreement. The paper leaves the split unspecified.
 
-Switches do not compute LPs. So the question is not how many paths there are, but how much of the LP's capacity real routing and real transports can use.
+Paper §§2–4. The original production transport is a separate question.
 </aside>
 </section>
 
@@ -238,7 +237,7 @@ Switches do not compute LPs. So the question is not how many paths there are, bu
 <div class="frame center">
   <p class="part">02</p>
   <h2>Method</h2>
-  <p class="lead">RNG rebuilt from public material, checked against the paper, and judged by rules registered before each run.</p>
+  <p class="lead">Reproducing the original results and measuring collective traffic.</p>
 </div>
 <aside class="notes">Part two: how the study was built, and why I trust its numbers.</aside>
 </section>
@@ -258,12 +257,12 @@ Switches do not compute LPs. So the question is not how many paths there are, bu
       <div class="arrow">→</div>
       <div class="col" style="flex:1;gap:20px">
         <div class="card"><p class="label">LP</p><p>HiGHS / PDLP, <span class="mono">r = 1/λ</span></p></div>
-        <div class="card"><p class="label">Packets</p><p>uet-htsim + GraphSwitch</p></div>
+        <div class="card"><p class="label">Packets</p><p>uet-htsim with 100G and 400G ports</p></div>
       </div>
     </div>
     <div class="row" style="margin-top:56px;gap:48px">
-      <p class="text-2"><span class="mono lime">63</span> experiment configs, one YAML each, explicit seeds</p>
-      <p class="text-2"><span class="mono lime">1</span> command per run: <span class="tag">uv run rnglab run experiments/&lt;name&gt;.yaml</span></p>
+      <p class="text-2"><span class="mono lime">93</span> experiment settings with explicit seeds</p>
+      <p class="text-2"><span class="mono lime">1</span> command per run <span class="tag">uv run rnglab run experiments/&lt;name&gt;.yaml</span></p>
     </div>
   </div>
 </div>
@@ -280,7 +279,7 @@ Because the split is its own layer, the same routing can be evaluated under the 
 <section>
 <div class="frame">
   <p class="eyebrow"><span class="dot"></span>02 · Method</p>
-  <h2>Phase 1 passed 107 of 113 mixed checks</h2>
+  <h2>Which RNG results could we reproduce?</h2>
   <div class="split" style="grid-template-columns:1.25fr 1fr;align-items:start;gap:56px">
     <table class="data">
       <tr><th>RNG figure</th><th>What we compared</th><th>Result</th></tr>
@@ -293,13 +292,13 @@ Because the split is its own layer, the same routing can be evaluated under the 
       <tr><td class="mono">Talk</td><td>30% failed links: RNG; fat tree</td><td>yes; no</td></tr>
     </table>
     <div class="col">
-      <div class="card flat"><p class="label">Most gaps</p><p>come from parameters the paper does not state. Figure 7 implies about 62 distinct neighbors per node, not 64.</p></div>
+      <div class="card flat"><p class="label">Unspecified parameters</p><p>Figure 7 implies about 62 distinct neighbors per node. Using 64 changes the three-hop share.</p></div>
       <div class="card flat"><p class="label">Not reproduced</p><p>Figure 12’s 64-shortest-path curve: median 17 in our runs, 34.4 in the paper.</p></div>
     </div>
   </div>
 </div>
 <aside class="notes">
-Before using rnglab on AI traffic, I checked it against the paper. The 113 checks include software, structural and numerical tests. Some tolerances followed diagnostics. At p = 16, Figure 7's measured 0.938 exceeded the original 0.920 ± 0.015. A later pixel reading of 0.925 would change that verdict. We retained the original criterion.
+Before using rnglab on AI traffic, I checked it against the paper. Some tolerances followed diagnostics. At p = 16, Figure 7's measured 0.938 exceeded the original 0.920 ± 0.015. A later pixel reading of 0.925 would change that verdict. We retained the original criterion.
 
 Where we disagree, the cause is usually a parameter the paper leaves out. For example, the share of paths within three hops in Figure 7 depends on the number of distinct neighbors per node, and the paper's numbers imply about 62, not 64. Figure 13 depends on the fat tree's pod size, which the paper does not give.
 
@@ -311,7 +310,7 @@ One result I could not reproduce: Figure 12's 64-shortest-path curve. Our median
 <section>
 <div class="frame">
   <p class="eyebrow"><span class="dot"></span>02 · Method</p>
-  <h2>Synthetic collectives, timed against the NIC bound</h2>
+  <h2>How we time a collective</h2>
   <div class="split" style="align-items:start">
     <div class="col" style="gap:30px">
       <div class="card"><h3>Ring all-reduce</h3><p>One channel per rail. Each ring edge carries all 2(N−1) steps.</p></div>
@@ -319,40 +318,48 @@ One result I could not reproduce: Figure 12's 64-shortest-path curve. Our median
       <div class="card"><h3>Long-lived permutation</h3><p>Reported as the inverse of the slowest GPU pair’s rate.</p></div>
     </div>
     <div class="col" style="gap:30px">
-      <div class="card sel"><p class="label">Metric</p><p class="num mid">T / t<sub style="font-size:0.5em">nic</sub></p><p style="margin-top:16px">Completion time over the time the busiest NIC needs at line rate. 1.00 means the fabric is not the bottleneck.</p></div>
-      <div class="card flat"><p class="label">Packet settings</p><p class="mono" style="font-size:25px">NSCC · 100 Gb/s · MTU 4096 · 1 µs/hop<br>1 BDP queues, trimming · seeds 1–3</p></div>
+      <div class="card sel"><p class="label">Metric</p><p class="num mid">T / t<sub style="font-size:0.5em">nic</sub></p><p style="margin-top:16px">We divide job time by the busiest NIC’s transfer time, counting every packet at 4,096 bytes. Lower is faster.</p></div>
+      <div class="card flat"><p class="label">Packet settings</p><p class="mono" style="font-size:25px">NSCC · 100 or 400 Gb/s NICs · 1 µs/hop<br>1 BDP queues, trimming · seeds 1–3</p></div>
     </div>
   </div>
 </div>
 <aside class="notes">
-The workloads are synthetic collectives, not NCCL runs. Ring all-reduce has one channel per rail. MoE all-to-all runs within expert groups of consecutive ranks; packet simulation uses uniform expert load, and the LP study adds Zipf skew. A long-lived permutation stresses the fabric hardest.
+We model a ring all-reduce, a mixture-of-experts exchange with dispatch and combine, and a permutation in which each sender has a single peer. These are synthetic workloads. They exclude local GPU transfers and overlap with compute.
 
-The metric is completion time over the NIC bound: how long the busiest NIC needs at line rate. A value of 1.00 means the fabric adds nothing. 1.95 means the job takes almost twice as long as the NICs allow.
+For the NIC reference we count every packet as a full MTU. Actual serialization uses only the payload plus the 64-byte header. In the 400 Gb/s jobs this padding changes the reference by less than 0.193%. We use the same convention across modes. A time of 1.95 means the job took 95% longer than the reference.
 
-Packet runs use UEC's NSCC congestion control at 100 Gb/s, one bandwidth-delay product of queue, and trimming instead of drops, averaged over three seeds.
+When we compare against Clos directly, we divide times within a seed first. A mean of 1.15 then means the RNG took 15% longer than Clos. The two denominators answer different questions. Paper §3 and Appendix D.
 </aside>
 </section>
 
-<!-- 14. Pre-registration -->
+<!-- 14. Decision rules -->
 <section>
 <div class="frame">
   <p class="eyebrow"><span class="dot"></span>02 · Method</p>
-  <h2>Decision rules were committed before each full run</h2>
+  <h2>What counts as a pass?</h2>
   <div class="body mid">
-    <div class="grid3">
-      <div class="card"><h3>Registered</h3><p>Each hypothesis committed its rule and prediction to an audit log first. Verdicts are reported as registered, interpretations separately.</p></div>
-      <div class="card"><h3>Changes logged</h3><p>Every choice made after seeing data is recorded. Example: 15 of the 19 crossings for H1 come from a placement added after a pilot.</p></div>
-      <div class="card"><h3>Claims traced</h3><p>Every number in the paper maps to a result file and line in <span class="mono">CLAIMS.md</span>.</p></div>
+    <div class="grid2">
+      <div class="card">
+        <p class="label">Fluid capacity</p>
+        <p class="num mid">r ≤ 1</p>
+        <p style="margin-top:24px">A feasible split keeps every link within capacity. A sample can rule out a design, but passing the sample gives no guarantee for other traffic.</p>
+      </div>
+      <div class="card">
+        <p class="label">Large packet comparisons</p>
+        <p class="num mid">T<sub>RNG</sub> / T<sub>Clos</sub> ≤ 1.15</p>
+        <p style="margin-top:24px">Pair runs by seed and average the three ratios. Ring and MoE must each meet the time target at the size under test.</p>
+      </div>
     </div>
-    <div class="card accent" style="margin-top:40px"><p>An external review of the first draft pointed out that a per-rail Clos also carries our collectives. Adding it changed the cost conclusion.</p></div>
+    <p class="lead" style="margin-top:46px">We fixed the decision rules before each full run and report later diagnostics separately.</p>
+    <p class="source">Paper §3 and Appendices A–D · evidence by result in paper/CLAIMS.md</p>
   </div>
 </div>
 <aside class="notes">
-One more piece of method, because it shapes how to read the results. Every experiment that judges a hypothesis committed its decision rule, with a prediction where I had one, before its full run. I report the verdict the rule returned, even when it is narrow, and keep interpretation separate.
+Fluid feasibility and packet performance are different tests. Some numerical screens allow a tolerance of 0.0001 above one. The four-lane results I’ll show have exact integer flows at or below one. They do not depend on that allowance.
 
-Anything chosen after seeing data is in the log. For example, most of the crossings behind hypothesis H1 come from a job placement I added after a pilot run, so they are not independent evidence, and the paper says so.
+For large packet comparisons we use the same jobs on one rail of each network. Compare even spray against even spray, and REPS against REPS where both are available. For the oracle comparison, only the RNG gets weights computed from the job. The primary control is even-spray Clos.
 
-And one honest note: the first draft compared RNG only with the all-rail tree. An external reviewer pointed out that our collectives stay within rails, so a per-rail Clos carries them too, with fewer switches. Adding that comparison changed the cost story, as you will see next.
+Plans, changes after pilots and later diagnostics are in the repository. For instance, the six stress permutations are outside the collective pass rule.
 </aside>
 </section>
 
@@ -361,7 +368,7 @@ And one honest note: the first draft compared RNG only with the all-rail tree. A
 <div class="frame center">
   <p class="part">03</p>
   <h2>Cost</h2>
-  <p class="lead">How many switches a fabric needs to carry every switch permutation at full rate.</p>
+  <p class="lead">Which designs carry full demand, and how the wiring changes the answer.</p>
 </div>
 <aside class="notes">Part three: cost. A switch count only means something if we say what the fabric must carry, so the first slide defines that.</aside>
 </section>
@@ -508,22 +515,83 @@ The dots are RNG designs that passed the sampled LP test. Below the boundary, ev
     <div class="grid3">
       <div class="card"><p class="label">64 ports · 20,480 GPUs</p><p class="num">29.0%</p><p class="cap">1,136 vs 1,600 switches</p></div>
       <div class="card"><p class="label">128 ports · 81,920 GPUs</p><p class="num">29.5%</p><p class="cap">2,256 vs 3,200 switches</p></div>
-      <div class="card"><p class="label">262,144 GPUs</p><p class="num">15.0 / 22.5%</p><p class="cap">64 / 128 ports, the largest size our LPs reached</p></div>
+      <div class="card"><p class="label">262,144 GPUs</p><p class="num mid">15% / 22.5%</p><p class="cap">64 / 128 ports, respectively</p></div>
     </div>
     <div class="card warn" style="margin-top:44px">
       <p class="label">LP splitting on random samples</p>
-      <p>The first two designs fail extra adversarial tests. After resizing, both pass the expanded sample and save 27.6% against the wired Clos.</p>
+      <p>Adversarial permutations overloaded the first two designs. We added switches and tested both again against fully wired Clos layouts.</p>
     </div>
   </div>
 </div>
 <aside class="notes">
-Above the boundary the per-rail RNG wins on switch count: 29 percent at the first three-tier size on 64 ports, 29.5 percent on 128 ports, and still 15 to 22.5 percent at 262,144 GPUs, the largest size our LPs reached. An all-rail RNG, which also connects rails, saves less: 3 to 20 percent.
+The first comparison counts switches in an ideal three-tier Clos. At 20,480 GPUs the sampled design needs 142 switches per rail. At 81,920 it needs 282. Both designs fail a later adversarial test, so I’ll use their enlarged versions for the rest of this comparison.
 
-The first two designs needed resizing in the follow-up. At 64 ports we used 1,176 switches versus a balanced Clos with 1,624. At 128 ports we used 2,328 versus 3,216. The expanded sample gives no worst-case guarantee. These savings assume the LP's split. The same designs under ECMP's even split have oversubscription between 2.2 and 12.1. And we did not packet-simulate these large designs. So the cost result is a conditional one: the RNG is cheaper above 4P squared if its routing can reach the LP split. Part four asks whether it can.
+A separate all-rail design at 131,072 GPUs saved 18.44% against the ideal per-rail Clos. All six random confirmation permutations passed. Of nine adversarial cases, seven passed and two returned an unknown solver status. The worst-case claim remains open. Paper §5.3.
 </aside>
 </section>
 
-<!-- 22. Part 04 divider -->
+<!-- 22. Wired Clos comparison -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>03 · Cost</p>
+  <h2>Resizing leaves a 27.6% switch saving</h2>
+  <div class="body mid">
+    <p class="lead">We added 3% more rack switches per rail, rounded up, then repeated the flow tests on the enlarged graphs.</p>
+    <table class="data ledger" style="margin-top:46px">
+      <thead>
+        <tr><th>Cluster</th><th class="n">RNG per rail</th><th class="n">Clos per rail</th><th class="n">RNG total</th><th class="n">Clos total</th><th class="n">Saving</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>20,480 GPUs</td><td class="n">142 → 147</td><td class="n">203</td><td class="n">1,176</td><td class="n">1,624</td><td class="n"><span class="lime">27.59%</span></td></tr>
+        <tr><td>81,920 GPUs</td><td class="n">282 → 291</td><td class="n">402</td><td class="n">2,328</td><td class="n">3,216</td><td class="n"><span class="lime">27.61%</span></td></tr>
+      </tbody>
+    </table>
+    <p class="lead" style="margin-top:52px">The larger graphs passed the expanded sample with optimized splits. Counting full-rate inter-switch links gives savings of 34.0% and 34.6%.</p>
+    <p class="source">Eight rails · switch and logical link counts · paper §5.3 and Table 10</p>
+  </div>
+</div>
+<aside class="notes">
+The earlier denominator counted a perfectly filled Clos. Here we actually assign the ports of the Clos in the model. That changes the denominators to 203 and 402 switches per rail. Multiply each by eight for the cluster totals.
+
+The regular RNG graphs need 27,048 versus 40,960 logical fabric links at the smaller size and 107,088 versus 163,840 at the larger size. These are pairs of full-rate ports. Splitting a port into lanes changes the number of optical paths, so these percentages do not predict optical cost.
+
+The enlarged samples say nothing about whether an actual cabling plan can support the flows. That is the next test. Paper §5.3, Table 10.
+</aside>
+</section>
+
+<!-- 23. Breakout flow certificates -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>03 · Cost · Four-lane wiring</p>
+  <h2>All 135 sampled demands fit with optimized splits</h2>
+  <div class="body mid">
+    <p class="lead">Each 400 Gb/s fabric port feeds four independently routed 100 Gb/s lanes. A 400 Gb/s NIC offers four lane units of demand.</p>
+    <table class="data ledger" style="margin-top:42px">
+      <thead>
+        <tr><th>Racks per rail</th><th class="n">Ports → lanes per rack</th><th class="n">Demands served</th><th class="n">Max certified r</th><th class="n">Even split r</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>147</td><td class="n">46 → 184</td><td class="n"><span class="lime">69 / 69</span></td><td class="n">3989 / 4096</td><td class="n"><span class="amber">3.32–4.60</span></td></tr>
+        <tr><td>291</td><td class="n">92 → 368</td><td class="n"><span class="lime">66 / 66</span></td><td class="n">31 / 32</td><td class="n"><span class="amber">3.65–4.99</span></td></tr>
+      </tbody>
+    </table>
+    <div class="grid2" style="margin-top:40px">
+      <div class="card"><h3>Every even split overloaded a link</h3><p>We verified a separate flow for each input. Support for 184 or 368 fabric lanes per switch remains unverified on hardware.</p></div>
+      <div class="card"><h3>Full-rate bundles behave differently</h3><p>When we bundled four 400 Gb/s links, some demands exceeded capacity under any routing at 147 and 291 racks.</p></div>
+    </div>
+    <p class="source">Nine generated wirings per size · 18 stress permutations included · paper §5.4 and Table 14</p>
+  </div>
+</div>
+<aside class="notes">
+We kept the enlarged switch counts and modeled ShuffleBox wiring. Some paths are unusable and some neighbors have parallel lanes. The host ports are in addition to the lane counts shown here. We checked the flows in integer units of one 4,096th of a lane, independently of solver tolerances.
+
+The second wiring model groups four full-rate links. At 291 switches, both models use 92 fabric ports per rack. A later comparison found that breakout increased the mean number of distinct neighbors from 78.6 to 207.9. That helps explain why splitting a port can matter.
+
+In the full-rate model, 160 switches passed 144 sampled tests at the smaller size. At 301 switches, three of 144 inputs still overloaded Spraypoint at the larger size. Only one of these three is proven impossible under any routing. These were adaptive tests, not a minimum sizing claim. Paper §5.4 and Appendix D.
+</aside>
+</section>
+
+<!-- 24. Part 04 divider -->
 <section class="divider" data-background-color="#0c0d12" data-background-gradient="radial-gradient(55% 85% at 10% 60%, rgba(72,92,249,0.30), transparent 72%), radial-gradient(48% 70% at 96% 100%, rgba(72,92,249,0.22), transparent 72%)">
 <div class="frame center">
   <p class="part">04</p>
@@ -533,7 +601,7 @@ The first two designs needed resizing in the follow-up. At 64 ports we used 1,17
 <aside class="notes">Part four, the core of the talk: usable capacity.</aside>
 </section>
 
-<!-- 23. ECMP overload -->
+<!-- 25. ECMP overload -->
 <section>
 <div class="frame">
   <p class="eyebrow"><span class="dot"></span>04 · Usable capacity</p>
@@ -545,8 +613,8 @@ The first two designs needed resizing in the follow-up. At 64 ports we used 1,17
       <div class="card"><p class="label">All-rail tree</p><p class="num">0</p><p class="cap">overloads in 314 active points</p></div>
     </div>
     <div class="card flat" style="margin-top:44px">
-      <p class="label">H1: does a dedicated AI fabric favor the RNG?</p>
-      <p>The registered rule found a crossing in 19 of 126 cases. In all 19, both fabrics have <span class="mono">r ≤ 1</span> at full occupancy, so the NICs set the time and the fabrics tie.</p>
+      <p class="label">Does a dedicated AI fabric favor the RNG?</p>
+      <p>The test found a crossing in 19 of 126 cases. In all 19, both fabrics have <span class="mono">r ≤ 1</span> at full occupancy, so the NICs set the time and the fabrics tie.</p>
     </div>
   </div>
 </div>
@@ -555,39 +623,37 @@ First, the LP view. We loaded three designs where both fabrics pass the sampled 
 
 Under ECMP, the RNG's oversubscription is 1.6 to 6.2 times its LP value across 2,364 active runs. The three-seed mean exceeds 1 at 134 of 788 active points, 109 per-rack and 25 rail. The grid has 250 additional points with no inter-switch demand. The tree's ECMP and LP values are the same and never exceed 1.
 
-Hypothesis H1 asked whether RNG's weakness with small jobs disappears on a dedicated AI fabric. Where the rule found a crossing, both fabrics were below r equals 1, so the NICs, not the fabric, set the time: a tie, not an RNG win.
+We asked whether RNG's weakness with small jobs disappears on a dedicated AI fabric. Where the rule found a crossing, both fabrics were below r equals 1, so the NICs, not the fabric, set the time: a tie, not an RNG win.
 </aside>
 </section>
 
-<!-- 24. Packet setup -->
+<!-- 26. Packet setup -->
 <section>
 <div class="frame">
   <p class="eyebrow"><span class="dot"></span>04 · Usable capacity</p>
-  <h2>Packet simulation: uet-htsim with a GraphSwitch overlay</h2>
+  <h2>Packet simulation with uet-htsim</h2>
   <div class="split" style="grid-template-columns:1.2fr 1fr;align-items:start;gap:56px">
     <ul style="font-size:30px">
       <li>uet-htsim pinned at <span class="mono">65ea315</span>. Upstream files untouched.</li>
       <li>From a host port, a packet may take any fabric link (spray). From a fabric port, a next hop.</li>
       <li>The switch hashes flow id, entropy and a per-switch salt to pick a link, optionally by integer weights.</li>
-      <li>With all weights 1 it reproduced 74 earlier runs exactly, event counts included.</li>
-      <li>42 validation runs, no forbidden link use. Spray’s busiest link within −0.7% to +1.1% of the fluid value.</li>
+      <li>With all weights set to one, we reproduced 74 earlier runs, including event counts.</li>
+      <li>A separate mixed-rate build gives each 100 Gb/s lane its own queue and keeps the NIC at 400 Gb/s.</li>
     </ul>
     <div class="col">
-      <div class="card"><p class="label">Transports</p><p><b>Single-N</b>: N QPs, one entropy each<br><b>Flowlet</b>: new entropy after 10 µs idle<br><b>Oblivious</b>: new entropy per packet<br><b>REPS</b>: recycles good entropies</p></div>
-      <div class="card flat"><p class="label">Beside each run</p><p>LP bound, ECMP bound, and the max-min fluid time on the paths the run used.</p></div>
+      <div class="card"><p class="label">Transports</p><p><b>Single-N</b>: N QPs, one entropy each<br><b>Flowlet</b>: new entropy after 10 µs idle<br><b>Oblivious</b>: new entropy per packet<br><b>REPS</b> reuses path identifiers after an uncongested delivery</p></div>
+      <div class="card flat"><p class="label">Calibration on a 1,024-host tree</p><p>Mean last-flow times differed from upstream by less than 1% in four settings. The simulated round-trip time differed by 1 ps.</p></div>
     </div>
   </div>
 </div>
 <aside class="notes">
-For packets I used Ultra Ethernet's htsim, pinned at one commit, and added a GraphSwitch that can run any graph without changing upstream files. A packet from a host may take any fabric link, which is Spraypoint's spray, and a packet from the fabric takes a next hop. The switch picks among candidates by hashing the flow, the packet's entropy and a salt, and it can read integer weights, which matters later.
+The packet engine is Ultra Ethernet’s htsim with a graph overlay. It makes an explicit choice for every packet, using the flow identifier, a packet field called entropy and a per-switch salt. The weighted mode also looks up integer shares. In our mixed-rate build, the sender and receiver use the NIC rate while fabric queues use the lane rate.
 
-I validated it hard: with unit weights it reproduces 74 earlier runs exactly, and 42 validation runs showed no illegal link use.
-
-The transports differ only in how senders choose entropy: one per connection, one per flowlet, one per packet, or REPS, which recycles entropies that were not congested. Beside each run we also compute the max-min fluid time on the paths it actually used, which lets us separate routing from congestion control.
+Recycled entropy packet spraying, or REPS, tries to reuse identifiers for paths that avoided congestion. To check our implementation, we compared the overlay with upstream on one fat-tree permutation over 20 samples per implementation. Mean last-flow times differed by −0.67% for REPS and +0.98% for even spray. A separate exact timing check found one picosecond of truncation. Six other upstream settings were outside the comparison. This check covers the fat tree, not the mixed-rate hardware. Paper §3.4 and Appendix C.
 </aside>
 </section>
 
-<!-- 25. Transports -->
+<!-- 27. Transports -->
 <section>
 <div class="frame">
   <p class="eyebrow"><span class="dot"></span>04 · Usable capacity</p>
@@ -603,34 +669,34 @@ The transports differ only in how senders choose entropy: one per connection, on
         <tr><td>REPS</td><td class="n">2.12 / 1.12</td><td class="n">1.61 / 1.02</td></tr>
         <tr class="dim"><td>ECMP even split</td><td class="n">2.92 / 1.00</td><td class="n">1.76 / 1.00</td></tr>
       </table>
-      <p class="source">1,024 GPUs, sparse pair: RNG 128 switches, tree 160. × NIC bound, seed means.</p>
+      <p class="source">1,024 GPUs, sparse pair: RNG 128 switches, tree 160. × NIC reference, seed means.</p>
     </div>
     <div class="col">
-      <div class="card"><p class="label">Single path hurts both</p><p>The hash lands 5–6 connections on one link. H3 is rejected, narrowly.</p></div>
+      <div class="card"><p class="label">Single path hurts both</p><p>The hash lands 5–6 connections on one link. More queue pairs reduced both times.</p></div>
       <div class="card"><p class="label">Spray helps only the tree</p><p>The tree reaches 1.01–1.12. The sparse RNG stays near its even split. REPS closes 41% of the gap on the ring.</p></div>
       <div class="card warn"><p class="label">Permutation</p><p>RNG 8.3 (spray), 4.1 (REPS), 1.70 (16 QPs) against the tree’s 1.13–1.16.</p></div>
     </div>
   </div>
 </div>
 <aside class="notes">
-To afford a sweep of transports, we simulated 1,024 GPUs, using a sparse RNG whose density matches a 4,096-GPU design. Every workload here has LP r at or below 1 on both fabrics, so the LP predicts the NIC bound for both.
+To afford a sweep of transports, we simulated 1,024 GPUs, using a sparse RNG whose density matches a 4,096-GPU design. Every workload here has LP r at or below 1 on both fabrics, so the LP predicts the NIC reference for both.
 
-Single path hurts both fabrics alike: hashing piles several connections onto one link. Our hypothesis H3 said multipath would restore parity. The rule rejected it, narrowly.
+Single path hurts both fabrics alike: hashing piles several connections onto one link. The multipath modes fell short of our parity criterion.
 
-Packet spray brings the tree to within 1 to 12 percent of the NIC bound. The sparse RNG under oblivious spray stays near its even-split bound, 2.75 on the ring. REPS does better, 2.12, closing 41 percent of the gap to the LP. On the long-lived permutation the gap is dramatic. And ring times match the max-min time on each run's own paths within a few percent, so it is the routing, not congestion control, that decides the ring.
+Packet spray brings the tree to within 1 to 12 percent of the NIC reference. The sparse RNG under oblivious spray stays near its even-split bound, 2.75 on the ring. REPS does better, 2.12, closing 41 percent of the gap to the LP. On the long-lived permutation the gap is dramatic. And ring times match the max-min time on each run's own paths within a few percent, so it is the routing, not congestion control, that decides the ring.
 </aside>
 </section>
 
-<!-- 26. Completion chart -->
+<!-- 28. Completion chart -->
 <section>
 <div class="frame">
   <p class="eyebrow"><span class="dot"></span>04 · Usable capacity</p>
-  <h2>Only job-specific weights matched the tree</h2>
+  <h2>At 4,096 GPUs, only job-specific weights matched the tree</h2>
   <div class="body">
     <div class="legend" style="margin-bottom:22px;margin-left:324px">
       <span><span class="sw" style="background:var(--viz-2)"></span>ring all-reduce</span>
       <span><span class="sw" style="background:var(--viz-3)"></span>MoE all-to-all</span>
-      <span><span class="sw" style="background:transparent;border-left:2px dashed var(--border-strong);border-radius:0"></span>NIC bound (1.0)</span>
+      <span><span class="sw" style="background:transparent;border-left:2px dashed var(--border-strong);border-radius:0"></span>NIC reference (1.0)</span>
     </div>
     <div class="bars tight">
       <p class="lab">Tree · REPS</p>
@@ -650,19 +716,19 @@ Packet spray brings the tree to within 1 to 12 percent of the NIC bound. The spa
       <p class="lab">RNG · shortest weights</p>
       <div class="track"><div class="nic" style="left:250px"></div><div class="grid" style="left:500px"></div><div class="grid" style="left:750px"></div><div class="grid" style="left:1000px"></div><div class="bar ring" style="width:1210px"><span class="v">4.84</span></div><div class="bar a2a" style="width:670px"><span class="v">2.68</span></div></div>
     </div>
-    <p class="source">4,096 GPUs, 64-port switches. 232-ToR RNG (d = p = 46, h = 4) vs 320-switch all-rail tree. × NIC bound, seed means. Agnostic weights: 4.84 / 2.62.</p>
+    <p class="source">4,096 GPUs, 64-port switches. 232-ToR RNG (d = p = 46, h = 4) vs 320-switch all-rail tree. × NIC reference, seed means. Agnostic weights: 4.84 / 2.62.</p>
   </div>
 </div>
 <aside class="notes">
-This is the central chart. Same 4,096 GPUs, the 232-ToR RNG from the cost table against the 320-switch all-rail tree. Bars are completion time over the NIC bound; the dashed line is the bound itself.
+At 4,096 GPUs, compare the 232-ToR RNG from the cost table with the 320-switch all-rail tree. The bars show completion time relative to the NIC reference. The dashed line marks that reference at 1.0.
 
 The tree sits at 1.10 to 1.17 with either spray mode. On the RNG, oblivious spray takes 1.95 and 1.75, REPS 1.60 and 1.62, more queue pairs do worse, and the two switch-local weightings I designed do not help: hose 1.82 on the ring, shortest 4.84.
 
-Only one RNG row reaches the tree: oracle weights, computed from the LP of the exact traffic matrix being simulated. 1.14 and 1.01, at or below the tree. The registered rule calls this verdict "weights needed". The next two slides explain how those weights work and why the others fail.
+Only one RNG row reaches the tree: oracle weights, computed from the LP of the exact traffic matrix being simulated. 1.14 and 1.01, at or below the tree. The decision rule calls this verdict "weights needed". The next two slides explain how those weights work and why the others fail.
 </aside>
 </section>
 
-<!-- 27. LP to tables -->
+<!-- 29. LP to tables -->
 <section>
 <div class="frame">
   <p class="eyebrow"><span class="dot"></span>04 · Usable capacity</p>
@@ -689,7 +755,7 @@ To be clear about novelty: weighting next hops is what WCMP does, and computing 
 </aside>
 </section>
 
-<!-- 28. Why the others lose -->
+<!-- 30. Why the others lose -->
 <section>
 <div class="frame">
   <p class="eyebrow"><span class="dot"></span>04 · Usable capacity</p>
@@ -711,7 +777,7 @@ Even the oracle is not perfect on the long-lived permutation: 1.40 against the t
 </aside>
 </section>
 
-<!-- 29. Robustness -->
+<!-- 31. Robustness -->
 <section>
 <div class="frame">
   <p class="eyebrow"><span class="dot"></span>04 · Usable capacity</p>
@@ -736,7 +802,185 @@ One thing does not hold, and I want to flag it: the ordering between oblivious s
 </aside>
 </section>
 
-<!-- 30. Part 05 divider -->
+<!-- 32. Weight reuse and precision -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>04 · Usable capacity · 4,096 GPUs</p>
+  <h2>How placement and precision affect routing weights</h2>
+  <div class="body mid">
+    <p class="lead">We tested weights from another placement on the same graph. In a separate test, we rounded the current job’s weights.</p>
+    <table class="data ledger" style="margin-top:42px">
+      <thead><tr><th>RNG weights</th><th>Time divided by</th><th class="n">Ring</th><th class="n">MoE</th></tr></thead>
+      <tbody>
+        <tr><td>Previous placement</td><td>Even spray</td><td class="n"><span class="amber">1.58</span></td><td class="n"><span class="amber">1.56</span></td></tr>
+        <tr><td>Current placement, scale 128</td><td>Current weights at scale 65,536</td><td class="n">1.0066</td><td class="n">0.9998</td></tr>
+        <tr><td>Current placement, scale 64</td><td>Current weights at scale 65,536</td><td class="n">1.0125</td><td class="n">0.9999</td></tr>
+        <tr><td>Current placement, 64 slots</td><td>Current weights at scale 65,536</td><td class="n">1.0038</td><td class="n">0.9999</td></tr>
+      </tbody>
+    </table>
+    <p class="lead" style="margin-top:38px">Reusing weights lost to even spray on all six runs. Rounding the correct weights increased mean time by at most 1.25%.</p>
+    <p class="source">Mean of three paired time ratios · lower is faster · paper §6.3 and Table 12</p>
+  </div>
+</div>
+<aside class="notes">
+The first row asks whether a controller can reuse a solution when the job moves. On MoE the old matrix still covered 99% of target demand by pair, yet a few pairs sent much more than before.
+
+The other rows keep the placement fixed. We multiplied shares by 128 or 64 and rounded. That is different from imposing a hard slot budget, since one rounded share can equal the scale. In the last row every group has exactly 64 slots. All three variants met our 3% criterion on these collectives. The matrices had spare capacity. We did not test rounding on a nearly saturated permutation. Paper §6.3 and Appendix C.
+</aside>
+</section>
+
+<!-- 33. Per-rail packet controls -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>04 · Usable capacity · 100 Gb/s NICs</p>
+  <h2>One rail of the enlarged logical designs</h2>
+  <div class="body mid">
+    <p class="lead">At 20,480 and 81,920 GPUs, we replayed the same ring order and MoE groups on one of eight rails. Each link carried 100 Gb/s.</p>
+    <div class="split wide-l" style="flex:none;margin-top:52px">
+      <table class="data ledger">
+        <thead><tr><th>Fabric and policy</th><th class="n">Job time / NIC reference</th></tr></thead>
+        <tbody>
+          <tr class="sel"><td>RNG with oracle weights</td><td class="n">1.01–1.13</td></tr>
+          <tr><td>Clos with REPS</td><td class="n">1.17–1.39</td></tr>
+          <tr><td>Clos with even spray</td><td class="n">1.18–1.45</td></tr>
+          <tr><td>RNG with even spray</td><td class="n">1.71–1.77</td></tr>
+        </tbody>
+      </table>
+      <div>
+        <p class="num mid lime">2.31 ms</p>
+        <p class="cap">oracle RNG · 81,920 GPUs · MoE</p>
+        <p class="text-2" style="margin-top:26px">The NIC reference was 2.28 ms. Clos took 3.16 ms with REPS and 3.30 ms with even spray.</p>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:50px">Only the RNG received job-specific weights. At 100 Gb/s, only Clos ran REPS at these sizes.</p>
+    <p class="source">Ranges span four three-seed means · paper §6.4, Figure 5 and Table 13</p>
+  </div>
+</div>
+<aside class="notes">
+The previous comparison used one graph across rails at 4,096 GPUs. Here we switch to the 147- and 291-rack graphs per rail. We keep all the traffic assigned to that rail. These regular graphs have no optical lane model yet.
+
+For the larger MoE exchange the Clos has an even-split fluid load of one. Transport still takes longer than the NIC reference. Changing Clos to REPS leaves both verdicts unchanged. The Clos modes use different numbers of path identifiers, and the oracle is the only policy with advance knowledge of demand. We cannot infer an advantage from topology alone.
+
+For the next experiment, we raise NIC speed to 400 Gb/s and rerun both controls at that same rate. Paper §6.4 and Appendix C.
+</aside>
+</section>
+
+<!-- 34. Four-lane completion times -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>04 · Usable capacity · 400 Gb/s NICs</p>
+  <h2>Only job-specific weights met the 1.15 time target</h2>
+  <div class="body">
+    <p class="lead">Time on the four-lane RNG divided by time on the wired Clos. Lower is faster.</p>
+    <table class="data comparisons" aria-label="Mean job time ratios across three paired seeds. Even and oracle use even-spray Clos. REPS uses REPS Clos.">
+      <thead>
+        <tr>
+          <th>GPUs · job</th>
+          <th class="plot"><div class="ticks"><span style="left:11.1111%">1.0</span><span class="lime" style="left:27.7778%">1.15</span><span style="left:55.5556%">1.4</span><span style="left:77.7778%">1.6</span><span style="left:100%">1.8</span></div></th>
+          <th class="n oracle">Oracle</th><th class="n reps">REPS</th><th class="n even">Even</th>
+        </tr>
+      </thead>
+      <tbody>
+      <tr>
+        <td>20,480 · Ring</td>
+        <td class="plot" aria-hidden="true"><div class="axis">
+          <span class="interval oracle" style="--low:9.7390%;--mid:10.3368%;--high:11.0587%"><span class="measure"></span><span class="point"></span></span>
+          <span class="interval reps" style="--low:75.7116%;--mid:81.6334%;--high:85.2887%"><span class="measure"></span><span class="point"></span></span>
+          <span class="interval even" style="--low:92.6385%;--mid:95.1218%;--high:98.4334%"><span class="measure"></span><span class="point"></span></span>
+        </div></td>
+        <td class="n oracle">0.993</td>
+        <td class="n reps">1.635</td>
+        <td class="n even">1.756</td>
+      </tr>
+      <tr>
+        <td>20,480 · MoE</td>
+        <td class="plot" aria-hidden="true"><div class="axis">
+          <span class="interval oracle" style="--low:5.5904%;--mid:5.6561%;--high:5.7173%"><span class="measure"></span><span class="point"></span></span>
+          <span class="interval reps" style="--low:44.9397%;--mid:45.7225%;--high:47.1161%"><span class="measure"></span><span class="point"></span></span>
+          <span class="interval even" style="--low:60.0777%;--mid:71.6809%;--high:84.3702%"><span class="measure"></span><span class="point"></span></span>
+        </div></td>
+        <td class="n oracle">0.951</td>
+        <td class="n reps">1.312</td>
+        <td class="n even">1.545</td>
+      </tr>
+      <tr>
+        <td>81,920 · Ring</td>
+        <td class="plot" aria-hidden="true"><div class="axis">
+          <span class="interval oracle" style="--low:9.8344%;--mid:10.1496%;--high:10.5019%"><span class="measure"></span><span class="point"></span></span>
+          <span class="interval reps" style="--low:76.0694%;--mid:79.1900%;--high:84.1974%"><span class="measure"></span><span class="point"></span></span>
+          <span class="interval even" style="--low:91.8798%;--mid:93.1188%;--high:94.6863%"><span class="measure"></span><span class="point"></span></span>
+        </div></td>
+        <td class="n oracle">0.991</td>
+        <td class="n reps">1.613</td>
+        <td class="n even">1.738</td>
+      </tr>
+      <tr>
+        <td>81,920 · MoE</td>
+        <td class="plot" aria-hidden="true"><div class="axis">
+          <span class="interval oracle" style="--low:5.5631%;--mid:5.6269%;--high:5.6744%"><span class="measure"></span><span class="point"></span></span>
+          <span class="interval reps" style="--low:43.2637%;--mid:45.3875%;--high:47.6206%"><span class="measure"></span><span class="point"></span></span>
+          <span class="interval even" style="--low:57.9237%;--mid:63.4740%;--high:73.2807%"><span class="measure"></span><span class="point"></span></span>
+        </div></td>
+        <td class="n oracle">0.951</td>
+        <td class="n reps">1.308</td>
+        <td class="n even">1.471</td>
+      </tr>
+      </tbody>
+    </table>
+    <p class="small text-2" style="margin-top:24px">Three-seed means and ranges. REPS runs on both fabrics. Oracle and even spray use even-spray Clos.</p>
+    <p class="source">One simulated rail · 126 runs across three fabrics · weight setup excluded · paper Figure 7</p>
+  </div>
+</div>
+<aside class="notes">
+Both the breakout fabric and its controls now use 400 gigabit NICs. We ran 126 jobs, including a regular RNG control, on one isolated rail at each size. For each row we compared identical traffic and divided the completion times before averaging.
+
+The vertical guide at 1.15 marks the time limit. The amber points correspond to even spray on both networks. With REPS on both, the RNG still took 31 to 63 percent longer. Only the job-specific oracle met both collective targets at both sizes. It also met them against Clos running REPS.
+
+Only the RNG gets advance knowledge of the traffic matrix. Its rounded tables put peak fluid load at 0.680 to 0.687 on the ring and 0.544 to 0.549 on MoE, versus one for the even-split Clos. The comparison cannot isolate topology. Holding oracle routing fixed, the four-lane wiring added about 5% to ring time and 0.5% to MoE time relative to the regular RNG at the same NIC speed.
+
+Paper §6.7 and Figure 7. Recompute with scripts/p3u21_verify.py.
+</aside>
+</section>
+
+<!-- 35. Stress permutations -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>04 · Usable capacity · Stress test</p>
+  <h2>Using several lanes did not prevent slow jobs</h2>
+  <div class="body mid">
+    <div class="split wide-r" style="flex:none">
+      <div>
+        <p class="num mid">97.87 Gb/s</p>
+        <p class="cap">fastest connection on a fixed path</p>
+        <p class="num mid lime" style="margin-top:52px">38,400 / 38,400</p>
+        <p class="cap">inter-rack connections exceeded 100 Gb/s in each spray mode</p>
+      </div>
+      <div>
+        <table class="data ledger">
+          <thead><tr><th>Oracle RNG</th><th class="n">20,480 GPUs</th><th class="n">81,920 GPUs</th></tr></thead>
+          <tbody>
+            <tr><td>Ring</td><td class="n">0.993</td><td class="n">0.991</td></tr>
+            <tr><td>MoE</td><td class="n">0.951</td><td class="n">0.951</td></tr>
+            <tr><td>Stress</td><td class="n"><span class="amber">1.174</span></td><td class="n"><span class="amber">1.165</span></td></tr>
+          </tbody>
+        </table>
+        <p class="cap">Mean job time relative to even-spray Clos</p>
+      </div>
+    </div>
+    <p class="lead" style="margin-top:60px">All six stress permutations fit the fluid model. Even the oracle took over 15% longer than Clos on every one.</p>
+    <p class="source">Separate diagnostic · 16 MB per NIC · wiring seeds 1–3 · paper §6.7 and Table 15</p>
+  </div>
+</div>
+<aside class="notes">
+We replayed six of the 18 stress permutations in the wiring study, one connection per NIC. A single fixed path limits a flow to one lane. Every inter-rack connection crossed that ceiling with even spray, REPS and the oracle. The last sender still determines the job’s completion time.
+
+The oracle delivered about 305 to 306 gigabits per second of payload per NIC on these stress jobs, versus 356 to 358 on the even-spray Clos. That was the only Clos control here. The comparison to 1.15 is descriptive and does not enter the collective decision rule.
+
+A later replay helps explain why these inputs differ. For ring and MoE, the oracle only changed first-hop weights. On the stress cases, restoring even downstream splits while retaining that first hop pushed peak fluid load above 2.7. We did not reoptimize the first hop. Paper §6.7 and Appendix D.
+</aside>
+</section>
+
+<!-- 36. Part 05 divider -->
 <section class="divider" data-background-color="#0c0d12" data-background-gradient="radial-gradient(55% 85% at 10% 60%, rgba(72,92,249,0.30), transparent 72%), radial-gradient(48% 70% at 96% 100%, rgba(72,92,249,0.22), transparent 72%)">
 <div class="frame center">
   <p class="part">05</p>
@@ -746,7 +990,7 @@ One thing does not hold, and I want to flag it: the ordering between oblivious s
 <aside class="notes">Part five: failures. Expanders are often said to degrade gracefully. Let us check whether that is a reason to choose one.</aside>
 </section>
 
-<!-- 31. Failure units at RNG scale -->
+<!-- 37. Failure units at RNG scale -->
 <section>
 <div class="frame">
   <p class="eyebrow"><span class="dot"></span>05 · Failures</p>
@@ -772,7 +1016,7 @@ And under ECMP's split, the RNG is worse than the tree at every failure level: 2
 </aside>
 </section>
 
-<!-- 32. Failure table -->
+<!-- 38. Failure table -->
 <section>
 <div class="frame">
   <p class="eyebrow"><span class="dot"></span>05 · Failures</p>
@@ -802,7 +1046,7 @@ Oracle weights barely move under random link loss: 1.00, 1.04, 1.11. A failed le
 </aside>
 </section>
 
-<!-- 33. Failure verdict -->
+<!-- 39. Failure verdict -->
 <section>
 <div class="frame">
   <p class="eyebrow"><span class="dot"></span>05 · Failures</p>
@@ -817,7 +1061,7 @@ Oracle weights barely move under random link loss: 1.00, 1.04, 1.11. A failed le
   </div>
 </div>
 <aside class="notes">
-Under the rule I registered, failure behavior counts for the RNG only if it degrades more gracefully in every class and is never slower than the Clos afterwards.
+Under the rule fixed before the run, failure behavior counts for the RNG only if it degrades more gracefully in every class and is never slower than the Clos afterwards.
 
 The even-spray RNG degrades more gracefully, but it is still slower than the Clos after a failure, because it started slow. Not an argument.
 
@@ -827,7 +1071,35 @@ The Clos's weakness is specific: plain ECMP over parallel links. When one of fou
 </aside>
 </section>
 
-<!-- 34. Part 06 divider -->
+<!-- 40. Pause cycles -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>05 · Failures · Lossless transport</p>
+  <h2>Seven channels held one another paused for 1 ms</h2>
+  <div class="body mid">
+    <p class="lead">With priority flow control (PFC), an input can hold its upstream link paused while it waits for a downstream output. These dependencies can form a cycle.</p>
+    <table class="data ledger" style="margin-top:42px">
+      <thead><tr><th>1,024 GPUs</th><th class="n">RNG seed 1</th><th class="n">Seed 2</th><th class="n">Seed 3</th><th class="n">Clos, each seed</th></tr></thead>
+      <tbody>
+        <tr><td>Pairs below 0.1% of line rate</td><td class="n">215</td><td class="n">48</td><td class="n">4</td><td class="n">0</td></tr>
+        <tr><td>Continuously paused outputs</td><td class="n">266</td><td class="n">68</td><td class="n">8</td><td class="n">0</td></tr>
+        <tr><td>Detected cycle length</td><td class="n"><span class="amber">7 links</span></td><td class="n">None</td><td class="n">None</td><td class="n">None</td></tr>
+      </tbody>
+    </table>
+    <p class="lead" style="margin-top:42px">A later window revealed a six-link cycle on seed 2. Slow pairs alone cannot establish a circular wait.</p>
+    <p class="source">Single-path RoCE with PFC · 1–2 ms window · paper §6.5 and Figure 6</p>
+  </div>
+</div>
+<aside class="notes">
+The earlier collective results used packet trimming. This is a different experiment with single-path RoCE and a single lossless priority. We measured a permutation on the sparse RNG and its tree control.
+
+For a cycle to count, every output had to stay paused throughout the window, with enough input bytes still waiting on other paused outputs to prevent resumption. On seed one, seven channels met that test. The up-down Clos route set allowed no channel dependency cycle.
+
+In a later exploratory replay from two to three milliseconds, the first cycle persisted, a second appeared on seed two, and seed three still had slow flows with no detected cycle. These finite windows do not prove a permanent deadlock. Paper §6.5 and Figure 6.
+</aside>
+</section>
+
+<!-- 41. Part 06 divider -->
 <section class="divider" data-background-color="#0c0d12" data-background-gradient="radial-gradient(55% 85% at 10% 60%, rgba(72,92,249,0.30), transparent 72%), radial-gradient(48% 70% at 96% 100%, rgba(72,92,249,0.22), transparent 72%)">
 <div class="frame center">
   <p class="part">06</p>
@@ -837,7 +1109,7 @@ The Clos's weakness is specific: plain ECMP over parallel links. When one of fou
 <aside class="notes">Part six: turning the results into guidance, and being clear about the limits.</aside>
 </section>
 
-<!-- 35. Design map: topology -->
+<!-- 42. Design map: topology -->
 <section>
 <div class="frame">
   <p class="eyebrow"><span class="dot"></span>06 · Design map</p>
@@ -849,124 +1121,136 @@ The Clos's weakness is specific: plain ECMP over parallel links. When one of fou
       <tr><td>Traffic crosses rails without PXN</td><td>All-rail tree, or all-rail RNG with matrix-aware weights</td><td>Per-rail Clos reaches 7.8–13.3% of cross-rail demand; the RNG saves 20.6–27.5% against the tree</td></tr>
       <tr><td>Up to 4P² GPUs</td><td>Per-rail Clos</td><td>Bound 3G/P; no tested RNG costs less</td></tr>
       <tr><td>Above 4P², up to 262,144 GPUs</td><td>RNG, if its routing reaches the LP split</td><td>Ideal Clos comparison on random samples. Per-rail savings 15.0–29.5%, all-rail 3.1–19.8%</td></tr>
-      <tr><td>Larger switch radix</td><td>Per-rail Clos up to a larger size</td><td>Doubling P quadruples the boundary</td></tr>
+      <tr><td>Larger switch radix</td><td>Per-rail Clos up to a larger size</td><td>At P = 256, two tiers reach 262,144 GPUs in the model.</td></tr>
     </table>
   </div>
 </div>
 <aside class="notes">
-The design map has four axes; this slide covers the two that choose a topology.
+Rail alignment and switch size guide the topology choice.
 
 If your collectives stay within rails, which PXN arranges, and each rail fits in two tiers, use a per-rail Clos. It is the cheapest design we tested and needs only ECMP.
 
 If traffic must cross rails without PXN, you need an all-rail fabric: a tree, or an RNG with weights computed from the traffic matrix.
 
-Size relative to switch radix is the other switch. Below 4P squared GPUs the per-rail Clos wins, provably for the permutation class we studied. Above it, an RNG becomes a candidate, but only if its routing reaches the LP split. Bigger switches push the boundary out quadratically.
+Switch size sets the crossover. Below 4P squared GPUs the per-rail Clos wins, provably for the permutation class we studied. Above it, an RNG becomes a candidate, but only if its routing reaches the LP split. Bigger switches push the boundary out quadratically.
 </aside>
 </section>
 
-<!-- 36. Design map: routing and failures -->
+<!-- 43. GPU reservations -->
+<section>
+<div class="frame">
+  <p class="eyebrow"><span class="dot"></span>06 · Design map · Shared fabric</p>
+  <h2>What can 16 GPU racks reserve on a shared fabric?</h2>
+  <div class="body mid">
+    <p class="lead">On five 128-rack RNGs, eight link-disjoint stars carried every admissible traffic matrix within a group of 16 GPU racks.</p>
+    <table class="data ledger" style="margin-top:44px">
+      <thead><tr><th>Star centers</th><th class="n">GPU guarantee</th><th class="n">Background via Spraypoint</th><th class="n">Unrestricted flow</th></tr></thead>
+      <tbody>
+        <tr><td>Outside GPU group</td><td class="n">5 / 5 graphs</td><td class="n"><span class="amber">0 / 15 samples</span></td><td class="n"><span class="lime">15 / 15 samples</span></td></tr>
+        <tr><td>Inside GPU group</td><td class="n">5 / 5 graphs</td><td class="n"><span class="amber">5 / 15 samples</span></td><td class="n"><span class="lime">15 / 15 samples</span></td></tr>
+      </tbody>
+    </table>
+    <p class="lead" style="margin-top:54px">Allowing all routes resolved the 25 background overloads. Outside centers used all their remaining capacity.</p>
+    <p class="source">Fluid model · eight NICs and 24 fabric ports per rack · paper §6.6 and Appendix C</p>
+  </div>
+</div>
+<aside class="notes">
+The 128-rack networks are a separate case study. Each GPU rack can send and receive at most eight units. We send one eighth of each demand over each of eight explicit stars. The arms share no physical links. With nonblocking switches, that gives a bound for every GPU demand within the stated limits. It assumes fluid splitting and explicit path forwarding.
+
+The other 112 racks exchange only background traffic. Their numbers are sample results, based on three permutations on each graph. An outside relay uses 16 of its 24 links for the reservation. In the exact construction it needs all eight remaining links for its own demand. The margin at that relay is zero. Paper §6.6 and Appendix C.
+</aside>
+</section>
+
+<!-- 44. Design map: routing and failures -->
 <section>
 <div class="frame">
   <p class="eyebrow"><span class="dot"></span>06 · Design map</p>
-  <h2>Routing intelligence decides what an RNG delivers</h2>
+  <h2>Routing and failure trade-offs</h2>
   <div class="body">
     <table class="data" style="font-size:27px">
-      <tr><th style="width:31%">Condition</th><th style="width:25%">Fits</th><th>Evidence, × NIC bound</th></tr>
-      <tr><td>ECMP or oblivious spray</td><td>Clos</td><td>Tree 1.17 on both collectives; RNG 1.95 and 1.75</td></tr>
-      <tr><td>Load-aware spray or switch-local weights</td><td>Clos</td><td>RNG: REPS 1.60, 1.62; hose 1.82, 1.57; shortest 4.84, 2.68</td></tr>
-      <tr class="sel"><td>A controller that knows the job’s matrix</td><td>Either, with headroom on the RNG</td><td>Oracle 1.14, 1.01 vs tree 1.16, 1.10; RNG LP r 0.70, 0.68</td></tr>
-      <tr><td>Random link failures</td><td>Oracle RNG; reweighting the Clos narrows the gap</td><td>1–10% of links: oracle 1.00–1.11, Clos ECMP 2.07–5.33, Clos LP 1.14–1.60</td></tr>
+      <tr><th style="width:31%">Condition</th><th style="width:25%">Fits</th><th>Evidence</th></tr>
+      <tr><td>ECMP or oblivious spray</td><td>Clos</td><td>At 4,096 GPUs, ring and MoE took 1.17× the NIC reference on the tree, 1.95× and 1.75× on RNG.</td></tr>
+      <tr><td>REPS on both networks</td><td>Clos</td><td>At 400 Gb/s, the four-lane RNG took 31–63% longer on the collectives.</td></tr>
+      <tr class="sel"><td>Job-specific weights on the RNG</td><td>Either for the tested collectives</td><td>At 400 Gb/s, oracle RNG took 0.95–0.99× the time of even-spray Clos, excluding weight setup.</td></tr>
+      <tr><td>Random link failures</td><td>Oracle RNG; reweighting the Clos narrows the gap</td><td>At 4,096 GPUs with 1–10% link loss, reweighting cut the worst Clos slowdown from 5.33× to 1.60×.</td></tr>
       <tr><td>A switch with NICs fails</td><td>Tie</td><td>Worst 2.00 with one backup NIC, 1.14 with seven</td></tr>
       <tr><td>One panel or pod fails, 960 ToRs</td><td>Tree</td><td>A panel isolates 19.3% of live demand; a pod 4.9%</td></tr>
     </table>
   </div>
 </div>
 <aside class="notes">
-The other two axes. Routing intelligence: with ECMP or oblivious spray, choose a Clos. With load-aware spray like REPS, or with weights a switch can compute locally, still a Clos. Only when a controller knows the job's traffic matrix do the two fabrics tie, and then the RNG even has about 30 percent LP headroom on these collectives.
+The first row uses the NIC reference at 4,096 GPUs. The next two compare against the wired Clos on the two larger designs. With REPS on both sides, the Clos wins on time. The RNG oracle meets the collective target but misses the stress comparison.
 
-Failures: under random link loss the oracle RNG holds best, but reweighting the Clos closes much of the gap. When a switch with NICs fails, everyone ties. And for correlated failure units, a shuffle panel is a bigger blast radius than a fat-tree pod.
+Reweighting a Clos after random link loss also changes the design choice. Static routing after convergence is only part of the cost of a failure. Paper §§6–8.
 </aside>
 </section>
 
-<!-- 37. Controller cost -->
+<!-- 45. Controller cost -->
 <section>
 <div class="frame">
   <p class="eyebrow"><span class="dot"></span>06 · Design map</p>
-  <h2>A weighted RNG needs a central controller</h2>
+  <h2>What the oracle needs from a controller</h2>
   <div class="body">
     <div class="grid2">
       <div class="card"><p class="label">Tables</p><p>Per ToR of the 232-ToR design: up to 231 spray groups of 46 weighted links and 231 pointing groups of up to 4 next hops. WCMP-style slot replication is limited by table size.</p></div>
       <div class="card"><p class="label">Sharing</p><p>Spray weights belong to a pair of ToRs. Each rail-attached ToR serves NICs of 17–18 servers, so jobs that share ToRs need weights from their combined matrix.</p></div>
-      <div class="card"><p class="label">Timing</p><p>Each job start, job end or link failure changes the LP: 10–82 s per solve. MoE traffic matrices may vary across iterations with token routing and expert load.</p></div>
-      <div class="card"><p class="label">Architecture</p><p>Collecting matrices, solving LPs and installing weights is central control, which conflicts with the distributed routing RNG presents as a strength.</p></div>
+      <div class="card"><p class="label">Timing</p><p>LP solves took 10–82 s at 4,096 GPUs and up to 478 s in the breakout study. Job times exclude solving and installing weights.</p></div>
+      <div class="card"><p class="label">Architecture</p><p>A controller needs current demand. Ring traffic is predictable, but expert choices can change the MoE matrix every iteration.</p></div>
     </div>
   </div>
 </div>
 <aside class="notes">
-So what would it take to deploy the one mode that works? Four things.
+The oracle has the exact demand matrix before traffic starts. Both the weights and the traffic matrix are shared across jobs using a pair of racks. The table sizes here refer to the smaller 4,096-GPU experiment. We have not shown that all groups fit on a real switch.
 
-Tables: weighted spray needs a group per destination, not one group of all neighbors. On the 232-ToR design that is up to 231 groups of 46 weighted links per switch, and real switches express weights by replicating entries, which table size limits.
-
-Sharing: weights belong to ToR pairs, and a rail-attached ToR serves NICs from 17 or 18 servers, so co-located jobs need weights from their combined matrix.
-
-Timing: every job start, job end or failure means a new LP, tens of seconds each. Ring all-reduce is predictable, but MoE matrices can change every iteration with token routing, and our synthetic workloads used fixed matrices.
-
-Architecture: all of this is a central controller, which is exactly what RNG's distributed design avoids.
+The largest LP solve in the logical per-rail packet comparison took 449 seconds. In the breakout study it took 478 seconds. Those are offline solve times, not predictions of a production controller’s latency. Neither solving nor installing the weights is included in the packet timings. Paper §9.
 </aside>
 </section>
 
-<!-- 38. Limitations -->
+<!-- 46. Limits -->
 <section>
 <div class="frame">
   <p class="eyebrow"><span class="dot"></span>06 · Limits</p>
-  <h2>What this study does not show</h2>
-  <div class="body">
-    <div class="grid2" style="row-gap:28px">
-      <div class="card flat"><p><b>No hardware.</b> Packet runs cover 1,024 and 4,096 GPUs with three seeds; sensitivity runs use one.</p></div>
-      <div class="card flat"><p><b>Synthetic collectives.</b> One job on an idle fabric. No NCCL chunking or overlap. NVLink time excluded.</p></div>
-      <div class="card flat"><p><b>LP-only crossover.</b> The per-rail Clos and the large cost-saving RNGs were not packet-simulated.</p></div>
-      <div class="card flat"><p><b>PFC stalls.</b> RoCE over PFC stalled on Spraypoint: 215, 48 and 4 of 1,024 pairs below 0.001 of line rate. No cycle analysis yet.</p></div>
-      <div class="card flat"><p><b>RNG’s own transport.</b> The paper’s production flowlet transport, which picks among tens of flowlets partly by latency, was not tested.</p></div>
-      <div class="card flat"><p><b>Untested.</b> Mixed traffic, stale-weight intervals, failure frequency, worst-case 1:1 at the sizes found.</p></div>
+  <h2>Which results still need validation?</h2>
+  <div class="body mid">
+    <div class="grid2">
+      <div class="card flat"><h3>Hardware</h3><p>We generated ShuffleBox wiring in software. A switch would need 184 or 368 fabric lanes alongside its host ports. Optical loss and table capacity remain open.</p></div>
+      <div class="card flat"><h3>Training jobs</h3><p>Each large comparison simulated one rail with three seeds. We have no end-to-end training times, mixed jobs or measurements of compute overlap.</p></div>
+      <div class="card flat"><h3>Worst-case traffic</h3><p>The 135 breakout cases are a sample. At 131,072 GPUs, two of nine separate all-rail adversarial tests ended with unknown solver status.</p></div>
+      <div class="card flat"><h3>Production transport</h3><p>Our simulation tested even spray, REPS and an oracle. AWS’s production transport chooses among flowlets partly by latency. We did not test it.</p></div>
     </div>
+    <p class="source">Scope and limitations · paper §§5.3–5.4 and 9</p>
   </div>
 </div>
 <aside class="notes">
-Limits, plainly. Nothing here comes from switches or NICs. Packet simulations cover two sizes with three seeds. The collectives are synthetic, one job runs on an otherwise idle fabric, and NVLink time is not counted.
+I would check hardware feasibility first. Counting ports and passing flow tests does not establish breakout support or optical cost. The wired Clos is also a model. Neither design includes measured optical loss.
 
-The cost crossover is an LP result: I did not packet-simulate the per-rail Clos or the large cost-saving RNGs.
+For the 400 gigabit experiment, the longest permitted path differs across fabrics. That changes the queue sizes and congestion-control settings. The comparison therefore covers the full simulated configurations. It cannot isolate wiring as the only cause.
 
-RoCE over PFC stalled on Spraypoint in our runs, possibly from cyclic buffer dependencies, which Flattened Clos documents for expanders, but I did not search for cycles.
-
-And importantly, the RNG paper's production benchmark uses its own multipath transport with tens of flowlets, picked partly by latency, and finds parity with a fat tree. I did not test that transport. It is the most interesting next experiment.
+The exact stress inputs and timing controls are available for anyone who wants to test a deployable routing policy. Paper §9 and Appendix D.
 </aside>
 </section>
 
-<!-- 39. Conclusion -->
+<!-- 47. Conclusion -->
 <section data-background-color="#101218">
 <div class="frame">
   <p class="eyebrow"><span class="dot"></span>Conclusion</p>
-  <h2>Three findings</h2>
+  <h2>When does RNG save switches without slowing a job?</h2>
   <div class="body mid">
     <div class="col" style="gap:30px">
-      <div class="card accent fragment fade-up"><p style="font-size:31px;color:var(--text)">For collectives within rails, the per-rail Clos carried full-rate demand with an even split. No tested RNG used fewer switches while each rail fit two tiers.</p></div>
-      <div class="card accent fragment fade-up"><p style="font-size:31px;color:var(--text)">Above 4P² GPUs, per-rail RNGs saved 15–30% of switches under the LP split on sampled permutations. Resizing for extra adversarial samples saved 27.6% against both wired Clos layouts.</p></div>
-      <div class="card accent fragment fade-up"><p style="font-size:31px;color:var(--text)">At 4,096 GPUs, only weights from the exact traffic matrix matched the tree on both collectives. Whether a controller can estimate demand and update weights in time remains open.</p></div>
+      <div class="card accent"><p style="font-size:31px;color:var(--text)"><b>Within two tiers, per-rail Clos carried full demand.</b> With eight rails this region extends to 4P² GPUs. No RNG we tested used fewer switches there.</p></div>
+      <div class="card accent fragment fade-up"><p style="font-size:31px;color:var(--text)"><b>Above that boundary, two four-lane designs used 27.6% fewer switches.</b> Optimized flows fit all 135 samples. Hardware support for the lane counts remains open.</p></div>
+      <div class="card accent fragment fade-up"><p style="font-size:31px;color:var(--text)"><b>Only the oracle met the collective time target at 400 Gb/s.</b> Its times exclude weight setup. On all six stress inputs it still took over 15% longer than even-spray Clos.</p></div>
     </div>
   </div>
 </div>
 <aside class="notes">
-To close, three findings.
+Within the two-tier region I would choose a per-rail Clos for jobs that stay within rails. At the larger sizes, RNG can save switches in the wiring model. What matters in practice is whether a controller can supply useful weights before demand changes.
 
-One: for collectives that stay within rails, a per-rail Clos carries full-rate demand with nothing smarter than ECMP, and while every rail fits two tiers, no RNG we tested was cheaper.
-
-Two: above 4P squared GPUs, RNGs built one per rail save 15 to 30 percent of switches, but only under the LP's split and on sampled permutations; adversarial permutations push r above 1.
-
-Three: at 4,096 GPUs, the only way the RNG matched the tree on both collectives was with weights computed from the exact traffic matrix. Path diversity becomes usable capacity only through that split. Whether a real controller can estimate demand and update weights fast enough, especially for MoE, is the open question I would most like to see answered.
+The remaining question is whether a deployable policy can match the oracle once we include setup, traffic changes and the behavior of real hardware.
 </aside>
 </section>
 
-<!-- 40. Thanks -->
+<!-- 48. Thanks -->
 <section data-background-color="#0c0d12" data-background-gradient="radial-gradient(18% 26% at 14% 58%, rgba(133,149,250,0.30), transparent 100%), radial-gradient(55% 85% at 10% 60%, rgba(72,92,249,0.38), transparent 72%), radial-gradient(22% 30% at 94% 104%, rgba(133,149,250,0.34), transparent 100%), radial-gradient(48% 70% at 96% 100%, rgba(72,92,249,0.30), transparent 72%)">
 <div class="frame">
   <div class="wordmark">Graph Fabric <span class="w">Lab</span><span class="dot"></span></div>
@@ -974,15 +1258,15 @@ Three: at 4,096 GPUs, the only way the RNG matched the tree on both collectives 
     <h1>Thank you</h1>
     <p class="lead" style="margin-top:28px">Questions and discussion</p>
     <div class="links">
-      <p class="muted">Code, data, logs</p><p><a href="https://github.com/restack/graph-fabric-lab">github.com/restack/graph-fabric-lab</a></p>
-      <p class="muted">Paper (PDF)</p><p><a href="https://github.com/restack/graph-fabric-lab/blob/main/paper/main.pdf">paper/main.pdf</a></p>
-      <p class="muted">arXiv</p><p class="text-2">[link pending]</p>
+      <p class="muted">Code and data</p><p><a href="https://github.com/restack/graph-fabric-lab/tree/v1.3.0">github.com/restack/graph-fabric-lab</a></p>
+      <p class="muted">Paper (PDF)</p><p><a href="https://github.com/restack/graph-fabric-lab/releases/download/v1.3.0/graph-fabric-lab-v1.3.0.pdf">From Path Diversity to Usable Capacity</a></p>
+      <p class="muted">Release</p><p><a href="https://github.com/restack/graph-fabric-lab/releases/tag/v1.3.0">v1.3.0 · paper, slides and sources</a></p>
     </div>
   </div>
   <p class="muted" style="font-size:26px">Yeongpil Yoon · Independent Researcher</p>
 </div>
 <aside class="notes">
-Thank you. The code, configurations, results, decision logs and the paper are all in the repository, and the arXiv version is coming. I am happy to take questions, and especially interested in hearing from anyone who has run weighted multipath or RNG-style fabrics in production.
+Thank you. The release links to the paper, the slides and the data behind each comparison. I welcome questions about routing weights, breakout support and what to measure in a hardware trial.
 </aside>
 </section>
 
@@ -1003,6 +1287,7 @@ Thank you. The code, configurations, results, decision logs and the paper are al
     transition: 'fade',
     transitionSpeed: 'fast',
     backgroundTransition: 'fade',
+    pdfSeparateFragments: false,
     plugins: [RevealNotes]
   });
 </script>
