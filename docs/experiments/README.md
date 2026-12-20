@@ -47,6 +47,7 @@
 | `p3u21-packets-20480` | Phase 3 P3-U21 | GPU 20,480개에서 400G NIC와 4×100G 물리 배선의 패킷 완료 시간을 비교한다 | random regular, ShuffleBox, rail-optimized fat-tree | ToR 147 | 1시간 54분 | [p3u21-packets-20480.md](p3u21-packets-20480.md) |
 | `p3u21-packets-81920` | Phase 3 P3-U21 | GPU 81,920개에서 400G NIC와 4×100G 물리 배선의 패킷 완료 시간을 비교한다 | random regular, ShuffleBox, rail-optimized fat-tree | ToR 291 | 11시간 51분 | [p3u21-packets-81920.md](p3u21-packets-81920.md) |
 | `p3u21-pilot` | Phase 3 P3-U21 | P3-U21의 소규모 패킷 예비 실행으로 단위와 추적을 점검한다 | random regular, ShuffleBox, rail-optimized fat-tree | ToR 147 | 1분 46초 | [p3u21-pilot.md](p3u21-pilot.md) |
+| `p3u22-first-hop` | Phase 3 P3-U22 | §6.7과 부록 D의 4×100G 재배정 순열에서 출발지의 가중치만으로 1:1이 가능한지 확인한다 | ShuffleBox | ToR 147–291 | - | [p3u22-first-hop.md](p3u22-first-hop.md) |
 | `p3u3-htsim-validation` | Phase 3 P3-U3 | 없음 | random regular, fat-tree | ToR 32 | 1분 3초 | [p3u3-htsim-validation.md](p3u3-htsim-validation.md) |
 | `p3u4-figure` | Phase 3 P3-U4 | 없음 | - | - | 0.5초 | [p3u4-figure.md](p3u4-figure.md) |
 | `p3u4-steady-state` | Phase 3 P3-U4 | 없음 | - | - | 16분 23초 | [p3u4-steady-state.md](p3u4-steady-state.md) |

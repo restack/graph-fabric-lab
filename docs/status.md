@@ -17,6 +17,7 @@
 | 3. Follow-up · P3-U19 | 2026-12-17 · Both upstream builds reproduced all 10 recorded rows. On the four comparable fat-tree settings, mean tail flow completion times differed by less than 1% over 20 seeds, including −0.67% for REPS. The C1–C4 verdict is CALIBRATED. S2 fails because the GraphSwitch RTT is 1 ps short. The comparison leaves six settings and RNG performance untested. | [phase3/notes/u19.md](../phase3/notes/u19.md) |
 | 3. Follow-up · P3-U20 | 2026-12-19 · At 147 and 291 ToRs per rail (27.6% fewer switches than wired Clos), all 135 samples fit the fluid model with demand-specific splits and four 100G lanes per 400G fabric port. Even splits overloaded every sample. Hardware support for 184 or 368 fabric lanes per switch remains unverified. U21 tests packet completion on six of the wirings. | [Wiring study](../phase3/notes/u20.md) · [Port breakout](../phase3/notes/u20h.md) |
 | 3. Follow-up · P3-U21 | 2026-12-20 · 126 packet simulations on one rail at 400G per NIC. Only the oracle met the 1.15 criterion on ring and MoE at both scales. Even spray and REPS missed it. On all six separate reassigned permutations the oracle took more than 1.15 times as long as Clos with even spray. | [Breakout packets](../phase3/notes/u21.md) · [Seed-level results](../phase3/notes/u21-data.md) |
+| 3. Follow-up · P3-U22 | In progress. Reoptimize the first hop with uniform forwarding on downstream lanes for the six U21 stress cases and the full U20 H sample. | [phase3/notes/u22.md](../phase3/notes/u22.md) |
 
 ## Publishing
 
