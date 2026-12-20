@@ -58,37 +58,39 @@ def describe(findings):
                f"[{min(ratios):.6f}, {max(ratios):.6f}], vs even Clos {fmean(clos):.6f}")
 
 
-def check_item(trial, item, scene, static, engine, commit, local=False, evidence=None):
+def check_item(trial, item, scene, static, engine, commit, local=False, evidence=None, name=NAME):
     require(set(item) == {"static", "packet"} and archive.matches(item["static"], static), "table mismatch")
     packet = item["packet"]
-    cfg = {**trial.cfg, "experiment": NAME}
+    cfg = {**trial.cfg, "experiment": name}
     p3u21.check_packet(cfg, static, "oracle", packet, engine, commit, evidence)
     p3u21.check_schedule(scene, packet)
     require(packet["args"] == trial.oracle["args"], "changed simulator arguments")
     if trial.variant == "repeat":
         require(sp.same_repeat(packet, trial.oracle), "repeat changed the simulation")
     if local:
-        cache = bi.ROOT / "results" / (NAME + "-checkpoint")
+        cache = bi.ROOT / "results" / (name + "-checkpoint")
         bs.check_weight(cache, static)
         p3u21.compare_checkpoint(cache / (packet["key"] + ".sim"), packet)
     return tuple(int(p3u21.finishes(r, scene.inputs).max()) for r in (packet, trial.oracle, trial.clos))
 
 
-def validate(record, *, local=False):
-    cfg, messages = p3u22.provenance(record, NAME, CONFIG)
-    engine = p3u21.envelope(record, NAME, cfg)
+def validate(record, *, local=False, name=NAME, digest=CONFIG):
+    cfg, messages = p3u22.provenance(record, name, digest)
+    count = len(cfg["seeds"]) * sum(len(spec["variants"]) for spec in cfg["cases"])
+    jobs = count + len(cfg["cases"])
+    engine = p3u21.envelope(record, name, cfg)
     require(engine["binary_sha256"] == cfg["binary_sha256"], "different binary")
     if local:
         require(engine["binary_sha256"] == bi.sha(bp.BINARY), "local binary mismatch")
     rows = record["result"]["records"]
-    require(set(record["result"]) == {"records", "engine"} and type(rows) is list and len(rows) == 23,
+    require(set(record["result"]) == {"records", "engine"} and type(rows) is list and len(rows) == jobs,
             "incomplete job list")
-    require(messages[0] == f"engine {bi.digest(engine)} prepared 23 jobs"
+    require(messages[0] == f"engine {bi.digest(engine)} prepared {jobs} jobs"
             and Counter(messages[1:]) == Counter(map(sp.logline, rows)), "packet log")
     indexed = {(s["gpus"], s["variant"], s["case"]["seed"]): item for item in rows for s in [item["static"]]}
     require(len(indexed) == len(rows), "duplicate packets")
     findings = {}
-    folder = bi.ROOT / "results" / NAME / record["run"] / "ack-replay"
+    folder = bi.ROOT / "results" / name / record["run"] / "ack-replay"
     evidence = {p.stem: json.loads(p.read_bytes()) for p in folder.glob("*.json")}
     with tempfile.TemporaryDirectory() as directory:
         for trial in sp.trials(cfg):
@@ -96,10 +98,10 @@ def validate(record, *, local=False):
             key = trial.size, trial.variant, trial.seed
             item = indexed.pop(key)
             receipt = evidence.pop(item["packet"]["key"], None)
-            times = check_item(trial, item, scene, st, engine, record["git"]["commit"], local, receipt)
+            times = check_item(trial, item, scene, st, engine, record["git"]["commit"], local, receipt, name)
             if trial.variant != "repeat":
                 findings[key] = times
-    require(not evidence and not indexed and len(findings) == 21, "unexpected jobs or receipts")
+    require(not evidence and not indexed and len(findings) == count, "unexpected jobs or receipts")
     return decisions(cfg, findings)
 
 
