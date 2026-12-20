@@ -81,5 +81,5 @@ def test_only_expected_stops_can_be_unresolved(gate, sample, status):
 @pytest.mark.parametrize("value", [None, {}, "bad", {"experiment": "p3u20-breakout"}])
 def test_withhold_malformed_record(gate, value):
     calls, notes = [], []
-    gate.check(lambda *args: calls.append(args), lambda _: value, notes)
+    gate.check_first(lambda *args: calls.append(args), lambda _: value, notes)
     assert len(calls) == 1 and calls[0][2] is False and not notes

@@ -23,6 +23,7 @@ import yaml
 from rnglab import first_hop as fh
 from rnglab import oversub
 from rnglab.experiments import first_hop as exp
+from rnglab.experiments import neighbor_cap as cap
 from rnglab.experiments import physical_archive as archive
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -36,18 +37,18 @@ def require(condition, reason):
         raise ValueError(reason)
 
 
-def provenance(record):
-    settings = f"experiments/{NAME}.yaml"
+def provenance(record, name=NAME, digest=CONFIG):
+    settings = f"experiments/{name}.yaml"
     raw = (ROOT / settings).read_bytes()
-    require(hashlib.sha256(raw).hexdigest() == CONFIG, "registered config")
+    require(hashlib.sha256(raw).hexdigest() == digest, "registered config")
     cfg = yaml.safe_load(raw)
-    require(record["experiment"] == NAME and record["kind"] == cfg["kind"], "experiment")
+    require(record["experiment"] == name and record["kind"] == cfg["kind"], "experiment")
     sha = record["git"]["commit"]
     require(record["git"]["dirty"] is False and re.fullmatch("[0-9a-f]{40}", sha), "git provenance")
     stamp = datetime.fromisoformat(record["started_utc"]).strftime("%Y%m%dT%H%M%SZ")
     require(record["run"] == f"{stamp}-{sha[:7]}", "run name")
-    archive.check_path(ROOT / "results", NAME, record)
-    folder = ROOT / "results" / NAME / record["run"]
+    archive.check_path(ROOT / "results", name, record)
+    folder = ROOT / "results" / name / record["run"]
     require(subprocess.run(["git", "merge-base", "--is-ancestor", sha, "HEAD"],
                            cwd=ROOT, capture_output=True, check=False).returncode == 0, "need full run history")
     require(subprocess.check_output(["git", "show", f"{sha}:{settings}"], cwd=ROOT)
@@ -134,7 +135,7 @@ def findings(rows):
         yield f"{size} all H samples {describe(scale)}"
 
 
-def check(gate, newest_result, notes):
+def check_first(gate, newest_result, notes):
     try:
         rows = validate(newest_result(NAME))
     except (KeyError, IndexError, TypeError, ValueError, ArithmeticError, OSError, zlib.error,
@@ -149,10 +150,82 @@ def check(gate, newest_result, notes):
     notes.extend(f"P3-U22 {line}" for line in findings(rows))
 
 
+CAP = "p3u22b-neighbor-cap"
+CAP_CONFIG = "bc73a655fb38ce86f2c2c4bc3c59663063825a5501b6c3b03735acafad4d06cd"
+
+
+def cap_row(row, item, cfg):
+    g, route, tr, mask, identity = cap.prepare(item, cfg["limit"])
+    require(row.keys() == identity.keys() | (METRICS - {"flow"}) | {"width", "peak"}, "neighbor row keys")
+    require(archive.matches({k: row[k] for k in identity}, identity), "wrong neighbor input or selection")
+    require(row["status"] == "Optimal", "neighbor solver")
+    require(type(row["elapsed_s"]) is float and 0 < row["elapsed_s"] < 3600, "neighbor LP wall time")
+    upper = row["upper"]
+    require(upper.keys() == {"num", "den", "flow", "scale"}
+            and all(type(upper[k]) is int for k in ("num", "den", "scale")), "invalid flow fields")
+    require(type(upper["flow"]) is str and type(row["prices"]) is str, "missing neighbor evidence")
+    require(row["digest"] == cap.digest(row), "changed neighbor certificate")
+    cm = oversub._Commodities(g, route, tr)
+    size = int((cm.valid & cm.reachable()[:, :, None]).sum()) + cm.spray_arc.size
+    unpack(upper["flow"], size)
+    volume = cap.spray(g, route, tr, upper)
+    # Select again with Python sorting, including the deterministic switch-id tie break.
+    old = cap.spray(g, route, tr, item[-1]["upper"])
+    for lo, hi in zip(g.indptr[:-1], g.indptr[1:], strict=True):
+        chosen = sorted(range(lo, hi), key=lambda a: (-int(old[a]), int(g.nbr[a])))[:cfg["limit"]]
+        require(int(mask[lo:hi].sum()) == cfg["limit"] and mask[chosen].all(), "selection order")
+    require(type(row["width"]) is int and row["width"] == cap.width(g, volume) <= cfg["limit"]
+            and not volume[~mask].any(), "flow not limited to selected neighbors")
+    prices = unpack(row["prices"], g.nbr.size)
+    low = cap.price_bound(g, route, tr, mask, prices)
+    high = Fraction(upper["num"], upper["den"])
+    r = row["lp_r"]
+    require(upper["num"] == high.numerator and upper["den"] == high.denominator, "unreduced peak")
+    require((row["lower"], row["peak"]) == (str(low), str(high))
+            and fh.classify(low, high) == row["verdict"], "wrong neighbor bounds or verdict")
+    require(type(r) is float and math.isfinite(r) and 0 < r and low - 1e-4 <= r <= high + 1e-4,
+            "neighbor LP outside certificate interval")
+
+
+def validate_cap(record):
+    cfg, messages = provenance(record, CAP, CAP_CONFIG)
+    rows = record["result"]["records"]
+    require(set(record["result"]) == {"records"} and type(rows) is list and len(rows) == 9, "neighbor sample")
+    require(messages == [cap.logline(r) for r in rows], "neighbor log mismatch")
+    for row, item in zip(rows, cap.sample(cfg), strict=True):
+        cap_row(row, item, cfg)
+        require(row["elapsed_s"] <= record["elapsed_s"] + .001, "neighbor LP longer than run")
+    return rows
+
+
+def cap_findings(rows):
+    peaks = [float(Fraction(r["peak"])) for r in rows]
+    return (f"81920 restricted to 128 selected neighbors {dict(Counter(r['verdict'] for r in rows))}, "
+            f"peak mean {fmean(peaks):.6f} [{min(peaks):.6f}, {max(peaks):.6f}]")
+
+
+def check(gate, newest_result, notes):
+    check_first(gate, newest_result, notes)
+    try:
+        rows = validate_cap(newest_result(CAP))
+    except (KeyError, IndexError, TypeError, ValueError, ArithmeticError, OSError, zlib.error,
+            subprocess.CalledProcessError, yaml.YAMLError, AttributeError) as exc:
+        gate("P3-U22b", "selected-neighbor evidence", False, str(exc)[:150], "nine checked stress cases")
+        return
+    gate("P3-U22b", "selected neighbors and flows", True, "9 mask, flow and price checks",
+         "pinned H sample, at most 128 neighbors")
+    notes.append(f"P3-U22b {cap_findings(rows)}")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--replay", action="store_true", help="also traverse every hop through oversub.split_load")
+    parser.add_argument("--cap", action="store_true", help="check U22b on the selected first-hop neighbors")
     args = parser.parse_args()
+    if args.cap:
+        path = max((ROOT / "results" / CAP).glob("*/result.json"))
+        print(cap_findings(validate_cap(json.loads(path.read_bytes()))))
+        raise SystemExit
     path = max((ROOT / "results" / NAME).glob("*/result.json"))
     checked = validate(json.loads(path.read_bytes()), args.replay)
     print(*findings(checked), sep="\n")
