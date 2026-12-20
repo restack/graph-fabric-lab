@@ -8,7 +8,7 @@ from fractions import Fraction
 
 import numpy as np
 
-from rnglab import oversub
+from rnglab import first_hop, oversub
 from rnglab.experiments import adversarial_audit as aa
 from rnglab.experiments import physical_witness as witness
 
@@ -16,15 +16,13 @@ from rnglab.experiments import physical_witness as witness
 def price_rows(g, route, sigma, prices, scale):
     """Replay L without the visit matrix. Bound potential discounts at unit capacity.
 
-    Requires the H dimensions and the at-most-three-hop check in first_hop.build.
+    Validate all allowed branches even when called outside the U22 report.
     The costs of all continuations (including their final arc) are integers.
     """
     if (prices.dtype != np.int64 or prices.shape != g.nbr.shape or prices.min() < 0
             or not 0 < prices.max() < 2**32 or type(scale) is not int or not 1 <= scale <= 256):
         raise ValueError("invalid price witness")
-    if (sigma.shape != (g.n,) or not np.array_equal(np.sort(sigma), np.arange(g.n))
-            or (sigma == np.arange(g.n)).any()):
-        raise ValueError("point rows require a permutation")
+    first_hop.checked_branches(g, route, sigma)
     p = np.zeros((g.n, g.n), dtype=np.int64)
     c = np.zeros_like(p)
     s, u = g.arc_src, g.nbr

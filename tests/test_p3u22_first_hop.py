@@ -10,6 +10,7 @@ from scipy.optimize import linprog
 from rnglab import first_hop as fh
 from rnglab import oversub, spraypoint, topology, traffic
 from rnglab.experiments import adversarial_audit as aa
+from rnglab.experiments import first_hop_rows as audit
 
 OPTIONS = {"solver": "pdlp", "tolerance": 1e-7, "threads": 1, "time_limit": 30}
 SCALES = {"flow_scale": 2**22, "bound_scale": 256}
@@ -106,8 +107,11 @@ def test_invalid_next_hop(hops):
     table = route.next_hop.copy()
     table[2, 1] = -1
     table[2, 1, :len(hops)] = hops
+    bad = replace(route, next_hop=table)
     with pytest.raises(ValueError):
-        fh.build(g, replace(route, next_hop=table), sigma)
+        fh.build(g, bad, sigma)
+    with pytest.raises(ValueError):
+        audit.price_rows(g, bad, sigma, np.ones(g.nbr.size, dtype=np.int64), 256)
 
 
 @pytest.mark.parametrize("bad", [-1, 2**32, 0, 1.5, np.nan])

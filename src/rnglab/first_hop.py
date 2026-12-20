@@ -23,9 +23,12 @@ class FixedPointing:
         return self.visits @ (flow / self.divisor)
 
 
-def build(graph: Topology, route: Routing, sigma: np.ndarray) -> FixedPointing:
-    """All sources send to one equal-sized partner. At most two hops follow spraying."""
-    g = graph
+def checked_branches(g: Topology, route: Routing, sigma: np.ndarray):
+    """Return first arc, choice index, second arc, continuation mask and final arcs.
+
+    First arcs ending at the destination have no continuation and are absent here.
+    The last array has one element per true entry in the continuation mask.
+    """
     if (route.first_hop != "all_neighbors" or np.any(route.dst_index < 0)
             or sigma.dtype.kind not in "iu" or sigma.shape != (g.n,)
             or not np.array_equal(np.sort(sigma), np.arange(g.n)) or np.any(sigma == np.arange(g.n))
@@ -58,6 +61,15 @@ def build(graph: Topology, route: Routing, sigma: np.ndarray) -> FixedPointing:
             or np.any(onward[:, 1:] != -1)):
         raise ValueError("non-link or pointing needs more than two hops")
 
+    return first, slot, second, more, last
+
+
+def build(graph: Topology, route: Routing, sigma: np.ndarray) -> FixedPointing:
+    """All sources send to one equal-sized partner. At most two hops follow spraying."""
+    g = graph
+    first, _, second, more, last = checked_branches(g, route, sigma)
+    arc = np.arange(g.nbr.size)
+    target = sigma[g.arc_src]
     # One branch per eligible *lane*. Its mass also traverses the final arc, if any.
     widths = g.arc_capacity[second]
     d = np.zeros(arc.size, dtype=np.int64)
