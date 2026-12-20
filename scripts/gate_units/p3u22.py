@@ -1,6 +1,6 @@
 """Check every first-hop certificate from the pinned U20 H and U21 inputs without an LP solve.
 
-    uv run --frozen python scripts/gate_units/p3u22.py [--replay]
+    uv run --frozen python scripts/gate_units/p3u22.py [--replay | --cap | --slots]
 """
 
 import argparse
@@ -22,6 +22,7 @@ import yaml
 
 from rnglab import first_hop as fh
 from rnglab import oversub
+from rnglab.experiments import equal_slots as slots
 from rnglab.experiments import first_hop as exp
 from rnglab.experiments import neighbor_cap as cap
 from rnglab.experiments import physical_archive as archive
@@ -204,8 +205,49 @@ def cap_findings(rows):
             f"peak mean {fmean(peaks):.6f} [{min(peaks):.6f}, {max(peaks):.6f}]")
 
 
-def check(gate, newest_result, notes):
-    check_first(gate, newest_result, notes)
+SLOTS = "p3u22c-equal-slots"
+SLOT_CONFIG = "f778b445d794112db5cdc70b0eb20e4221465c41cc8c913d08f8130def432e3a"
+
+
+def slot_row(row, item, cfg):
+    """Replay the deterministic algorithm, including missing units and tie order."""
+    expected = slots.solve(item, cfg)
+    counts = row.get("counts")
+    require(isinstance(counts, str) and counts == expected["counts"], "different path packing")
+    require(archive.matches(row, expected), "slot witness, cohort or repair mismatch")
+
+
+def validate_slots(record):
+    cfg, messages = provenance(record, SLOTS, SLOT_CONFIG)
+    rows = record["result"]["records"]
+    require(set(record["result"]) == {"records"} and type(rows) is list and len(rows) == 135, "slot sample")
+    require(messages == [slots.logline(r) for r in rows], "slot log mismatch")
+    for row, item in zip(rows, slots.sample(cfg), strict=True):
+        slot_row(row, item, cfg)
+    return rows
+
+
+def slot_findings(rows):
+    for size in (20480, 81920):
+        cases = [r for r in rows if r["gpus"] == size]
+        verdicts = dict(Counter(r["verdict"] for r in cases))
+        yield f"{size} width {cases[0]['width']} to {cases[0]['demand']}, paired bounds {verdicts}"
+
+
+def check_slots(gate, newest_result, notes):
+    try:
+        rows = validate_slots(newest_result(SLOTS))
+    except (KeyError, IndexError, TypeError, ValueError, ArithmeticError, OSError, zlib.error,
+            subprocess.CalledProcessError, yaml.YAMLError, AttributeError) as exc:
+        gate("P3-U22c", "equal-slot evidence", False, str(exc)[:150], "135 reproducible slot tests")
+        return
+    gate("P3-U22c", "equal-slot evidence", True, "135 complete replays",
+         "slot enumeration, path counts, repair outcomes and provenance")
+    notes.extend(f"P3-U22c {line}" for line in slot_findings(rows))
+
+
+
+def check_cap(gate, newest_result, notes):
     try:
         rows = validate_cap(newest_result(CAP))
     except (KeyError, IndexError, TypeError, ValueError, ArithmeticError, OSError, zlib.error,
@@ -217,11 +259,23 @@ def check(gate, newest_result, notes):
     notes.append(f"P3-U22b {cap_findings(rows)}")
 
 
+def check(gate, newest_result, notes):
+    check_first(gate, newest_result, notes)
+    check_cap(gate, newest_result, notes)
+    check_slots(gate, newest_result, notes)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--replay", action="store_true", help="also traverse every hop through oversub.split_load")
-    parser.add_argument("--cap", action="store_true", help="check U22b on the selected first-hop neighbors")
+    choice = parser.add_mutually_exclusive_group()
+    choice.add_argument("--replay", action="store_true", help="also traverse every hop through oversub.split_load")
+    choice.add_argument("--cap", action="store_true", help="check U22b on the selected first-hop neighbors")
+    choice.add_argument("--slots", action="store_true", help="rebuild all equal-slot certificates")
     args = parser.parse_args()
+    if args.slots:
+        path = max((ROOT / "results" / SLOTS).glob("*/result.json"))
+        print(*slot_findings(validate_slots(json.loads(path.read_bytes()))), sep="\n")
+        raise SystemExit
     if args.cap:
         path = max((ROOT / "results" / CAP).glob("*/result.json"))
         print(cap_findings(validate_cap(json.loads(path.read_bytes()))))

@@ -37,7 +37,7 @@
 uv run rnglab run experiments/p3u22c-equal-slots.yaml
 ```
 
-이 실험의 `result.json`을 읽는 게이트: 없음.
+이 실험의 `result.json`을 읽는 게이트: [`scripts/gate_units/p3u22.py`](../../scripts/gate_units/p3u22.py).
 
 ## 최근 실행
 

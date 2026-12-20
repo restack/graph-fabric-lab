@@ -124,10 +124,11 @@ def test_registered_population():
         cap.sample({**CFG, "seeds": [1, 2, 3]})
 
 
-def test_both_units_fail_closed_without_records(gate):
+def test_all_units_fail_closed_without_records(gate):
     checks, notes = [], []
     gate.check(lambda *args: checks.append(args), lambda _: None, notes)
-    assert [(unit, passed) for unit, _, passed, *_ in checks] == [("P3-U22", False), ("P3-U22b", False)]
+    assert [(unit, passed) for unit, _, passed, *_ in checks] == [
+        ("P3-U22", False), ("P3-U22b", False), ("P3-U22c", False)]
     assert not notes
 
 
