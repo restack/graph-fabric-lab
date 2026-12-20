@@ -43,7 +43,7 @@ AI 패브릭은 GPU NIC의 배치(`Attachment`)도 돌려준다. 한 `Routing` �
 
 ## 실험 설정별 토폴로지와 라우팅
 
-[실험 설정 93개](../experiments/README.md)가 쓰는 그래프와 라우팅이다. [v1.1.0의 설정 71개](https://github.com/restack/graph-fabric-lab/tree/v1.1.0/experiments)에 v1.2.0의 P3-U14–U19 설정 10개와 이후 P3-U20의 9개, P3-U21의 3개를 더했다. 설계 수치는 각 페이지의 "실험에 쓰인 설계" 표에 있다. 자동 생성되는 실험 목록에서 U17과 U21의 ToR 수는 레일당 RNG의 크기다. 실제로 REPS를 실행한 Clos의 스위치 수는 아래 표에 따로 적었다.
+[실험 설정 93개](../experiments/README.md)가 쓰는 그래프와 라우팅이다. [v1.1.0의 설정 71개](https://github.com/restack/graph-fabric-lab/tree/v1.1.0/experiments)에 v1.2.0의 P3-U14–U19 설정 10개와 v1.3.0의 P3-U20 설정 9개, P3-U21의 3개를 더했다. 설계 수치는 각 페이지의 "실험에 쓰인 설계" 표에 있다. 자동 생성되는 실험 목록에서 U17과 U21의 ToR 수는 레일당 RNG의 크기다. 실제로 REPS를 실행한 Clos의 스위치 수는 아래 표에 따로 적었다.
 
 | 설정 | 토폴로지 | 라우팅 |
 |---|---|---|

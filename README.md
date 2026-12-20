@@ -1,40 +1,35 @@
 # graph-fabric-lab
 
-[**Current paper (PDF)**](paper/main.pdf) · [v1.2.0 release](https://github.com/restack/graph-fabric-lab/releases/tag/v1.2.0) · [Slides](https://restack.github.io/graph-fabric-lab/slides/) · [Reproduce a result](#reproduce-a-result) · [Experiments](docs/experiments/README.md) · [한국어 가이드](docs/README.md)
+[**Current paper (PDF)**](paper/main.pdf) · [v1.3.0 release](https://github.com/restack/graph-fabric-lab/releases/tag/v1.3.0) · [Slides](https://restack.github.io/graph-fabric-lab/slides/) · [Reproduce a result](#reproduce-a-result) · [Experiments](docs/experiments/README.md) · [한국어 가이드](docs/README.md)
 
 **Can a random graph save switches without slowing down AI training?** We rebuilt [AWS’s RNG](https://arxiv.org/abs/2604.15261), a flat network of rack switches, from public sources and simulated ring all-reduce and mixture-of-experts (MoE) all-to-all.
 
-At **20,480 and 81,920 GPUs**, the logical RNG designs used **27.6% fewer switches** than the [wired Clos layouts](docs/topologies/rail-fat-tree.md). On both workloads, RNG finished last with even packet spraying and first when an oracle computed path weights for each job.
+At **20,480 and 81,920 GPUs**, the simulated RNG used **27.6% fewer switches** than the [wired Clos](docs/topologies/rail-fat-tree.md). With recycled entropy packet spraying (REPS) on both fabrics, the RNG took **31–63% longer**. Only an oracle that knew each job’s traffic matrix kept the mean completion time within 15% of Clos on both collectives at both sizes.
+
+<p align="center">
+  <img src="phase3/figures/p3u21-completion.svg" width="100%" alt="Four-lane RNG completion time divided by Clos time. Across four workload and size combinations, three-seed means ranged from 0.95 to 0.99 with oracle weights, 1.31 to 1.63 with REPS and 1.47 to 1.76 with even spray.">
+</p>
+
+We simulated **one of eight rails at 400 Gb/s per NIC**. Each dot averages three paired time ratios. The REPS comparison uses REPS on both fabrics. The other two compare against even-spray Clos. Only the RNG received job-specific weights. Timings exclude computing and installing them, so the comparison cannot isolate topology.
+
+**Four-lane wiring · [§5.4](paper/sections/05-cost.tex) and [Table 14](paper/sections/14-wiring.tex).** With [four 100G lanes per 400G fabric port](phase3/notes/u20h.md), optimized fluid splits carried all 135 sampled wiring and demand pairs. Even splitting overloaded a link in every case. [Bundling four full-rate links](phase3/notes/u20.md) produced counterexamples at both sizes. Hardware support for 184 or 368 fabric lanes per switch remains unverified.
+
+**Stress test · [§6.7](paper/sections/06-capacity.tex) and [Table 15](paper/sections/14-wiring.tex).** Each spray policy exceeded 100 Gb/s on all 38,400 inter-rack transfers in six separate stress permutations. No fixed-path transfer exceeded one lane’s rate. Even with oracle weights, these jobs took 17.4% longer on average than even-spray Clos at 20,480 GPUs and 16.5% longer at 81,920.
+
+[Figure 7](paper/figures/fig7-breakout.pdf) · [All 126 runs](phase3/notes/u21.md) · [Per-seed data](phase3/notes/u21-data.md) · [20,480 GPUs](docs/experiments/p3u21-packets-20480.md) · [81,920 GPUs](docs/experiments/p3u21-packets-81920.md) · [Slide 34](https://restack.github.io/graph-fabric-lab/slides/#/33)
+
+<details>
+<summary><strong>Compare the earlier 100G logical graphs</strong> · NIC reference, 16 means and hardware counts</summary>
 
 <p align="center">
   <img src="docs/readme/rail-nic-bound.svg" width="100%" alt="Mean completion times as multiples of the 100G NIC reference time. RNG oracle took 1.01–1.13×, Clos REPS 1.17–1.39×, Clos even spray 1.18–1.45× and RNG even spray 1.71–1.77×. Lower is faster.">
 </p>
 
-**1×** is the v1.2.0 reference time for the busiest network interface (NIC), counting each packet at the full MTU. A [short final packet](phase3/notes/u21.md) uses slightly less wire time. Each line spans four averages, one per workload and cluster size, with three runs per average.
+**1×** is the 100 Gb/s reference time for the busiest network interface (NIC), counting each packet at the full MTU. A [short final packet](phase3/notes/u21.md) uses slightly less wire time. Each line spans four averages, one per workload and cluster size, with three runs per average.
 
 For the 81,920-GPU MoE job, the NIC reference time was **2.28 ms**. RNG averaged **2.31 ms** with oracle weights and 4.00 ms with even spray. Clos averaged **3.16 ms** with recycled entropy packet spraying (REPS) and 3.30 ms with even spray.
 
-We simulated **one of eight independent rails**. The oracle knew the exact traffic matrix in advance. Timings exclude computing and installing its weights. In the published 100G NIC comparison, only Clos ran REPS at these sizes, and REPS used fewer path identifiers than even spray. These results cannot isolate the effect of topology.
-
-**Wiring study · [§5.4](paper/sections/05-cost.tex) and [Table 14](paper/sections/14-wiring.tex).** With [four 100G lanes per 400G fabric port](phase3/notes/u20h.md), demand-specific fluid splits carried all 135 sampled permutations at the original switch counts. Even splits overloaded every sample. [Bundling four 400G links](phase3/notes/u20.md) produced counterexamples at both sizes. Support for 184 or 368 fabric lanes per switch remains unverified. The packet times above use the original logical graphs.
-
-**400G NICs · [Figure 7](paper/figures/fig7-breakout.pdf) and [Table 15](paper/sections/14-wiring.tex).** We [simulated the 4×100G wiring](phase3/notes/u21.md) and reran both controls at 400G per NIC. Only demand-specific weights kept mean completion time within 15% of Clos on both ring and MoE at both sizes. Even spray and REPS missed that target. On a separate set of six stress permutations, the oracle averaged 17.4% longer than Clos with even spray at 20,480 GPUs and 16.5% longer at 81,920.
-
-<details>
-<summary><strong>Compare the 126 new packet runs</strong></summary>
-
-![Paired completion time ratios for physical RNG relative to Clos at 20,480 and 81,920 GPUs](phase3/figures/p3u21-completion.svg)
-
-Each dot averages three same-seed ratios on one rail. The oracle and even spray use Clos with even spray as the reference. REPS uses Clos with REPS. Each spraying policy exceeded 100 Gb/s on all 38,400 inter-rack stress transfers. No fixed-path transfer exceeded one lane’s rate. The oracle needs the traffic matrix in advance.
-
-[Per-seed results](phase3/notes/u21-data.md) · [20,480-GPU run](docs/experiments/p3u21-packets-20480.md) · [81,920-GPU run](docs/experiments/p3u21-packets-81920.md)
-
-Run `uv run --frozen python scripts/p3u21_verify.py` on `main` to recompute the comparisons from stored flow times. The v1.2.0 tag predates these runs.
-
-</details>
-
-<details>
-<summary><strong>See the 16 published averages, hardware counts and raw data</strong></summary>
+We simulated **one of eight independent rails**. The oracle knew the exact traffic matrix in advance. Timings exclude computing and installing its weights. In the 100G NIC comparison, only Clos ran REPS at these sizes, and REPS used fewer path identifiers than even spray. These results cannot isolate the effect of topology.
 
 We divided each run’s completion time by its own NIC reference time before averaging. The RNG oracle finished ahead of Clos REPS in all 12 paired runs. [Figure 5](paper/figures/fig5-rail-packets.pdf) shows the spread across seeds.
 
@@ -91,7 +86,7 @@ uv run --frozen pytest
 uv run --frozen python scripts/gates.py
 ```
 
-The [packet study verification](docs/research-gates-analysis.md) passed all 2,075 software tests and 378 of 403 gates with local checkpoints. All six new gates verified the packet records, including the runs that missed the performance target. **The gate command exits with status 1.** The 25 unmet targets match the wiring study and v1.2.0, including the 1 ps simulator timing difference. A fresh checkout can skip checks that require local artifacts.
+With local checkpoints, [verification](docs/research-gates-analysis.md) passed all 2,075 software tests and 378 of 403 gates. All 24 wiring checks and six packet checks passed, including checks on runs that missed the performance target. **The gate command exits with status 1.** The 25 unmet targets match the wiring study and v1.2.0, including the 1 ps simulator timing difference. A fresh checkout can skip checks that require local artifacts.
 
 To build the paper from the [LaTeX sources](paper/), run `cd paper && tectonic -X compile main.tex`.
 
@@ -99,15 +94,24 @@ To build the paper from the [LaTeX sources](paper/), run `cd paper && tectonic -
 
 </details>
 
-## What changed in v1.2.0
+## What changed in v1.3.0
 
-The [six follow-up studies](phase3/README.md) added the Clos REPS comparison above and addressed three more questions.
+The [wiring study](phase3/notes/u20.md) and [mixed-rate packet study](phase3/notes/u21.md) add 12 settings, bringing the total to [93 experiments](docs/experiments/README.md). The [23-page paper](paper/main.pdf) reports the new results in §§5.4 and 6.7 and Appendix D. The [48-slide talk](slides/README.md) includes speaker notes and an [offline PDF](https://github.com/restack/graph-fabric-lab/releases/download/v1.3.0/graph-fabric-lab-v1.3.0-slides.pdf).
+
+[Compare v1.2.0 and v1.3.0](https://github.com/restack/graph-fabric-lab/compare/v1.2.0...v1.3.0)
+
+<details>
+<summary><strong>Earlier results from v1.2.0</strong> · Routing, GPU reservations and simulator calibration</summary>
+
+The [six follow-up studies](phase3/README.md) added the 100G Clos REPS comparison and addressed three more questions.
 
 - **Can a job reuse path weights after moving?** At 4,096 GPUs, [reusing another placement’s weights](phase3/notes/u15.md) took 1.58× as long as even spray on ring all-reduce and 1.56× on MoE. [Rounding the current placement’s weights](phase3/notes/u16.md) at scales of 64 or 128 increased mean paired time by at most 1.25% versus a scale of 65,536.
 - **Can GPU racks reserve full bandwidth?** On five 128-rack graphs, [splitting each demand evenly across eight reserved routes](phase3/notes/u14.md) guaranteed 1:1 bandwidth within a 16-rack GPU group in the fluid model. Spraypoint overloaded links in 25 background cases. [Allowing all paths](phase3/notes/u18.md) resolved all 25, leaving no spare capacity on external relays.
 - **How closely does the simulator match upstream?** In [four comparable fat-tree settings](phase3/notes/u19.md), the mean time for the last flow to finish differed by less than 1% from upstream uet-htsim. A separate round-trip time check missed by 1 ps.
 
 [Compare v1.1.0 and v1.2.0](https://github.com/restack/graph-fabric-lab/compare/v1.1.0...v1.2.0) · [4,096-GPU comparison](docs/readme/ring-all-reduce.svg) · [Transport results](phase3/figures/p3u5-completion.svg)
+
+</details>
 
 <details>
 <summary><strong>Earlier results from v1.1.0</strong> · Switch counts, worst-case capacity and priority flow control</summary>
@@ -130,17 +134,17 @@ The [six follow-up studies](phase3/README.md) added the Clos REPS comparison abo
 
 Yeongpil Yoon · [Current manuscript](paper/main.pdf) · 23 pages · 7 figures · 15 tables · [LaTeX sources](paper/)
 
-The current manuscript adds P3-U20 and P3-U21 in §§5.4 and 6.7 and Appendix D. The citation below covers the [v1.2.0 release](https://github.com/restack/graph-fabric-lab/releases/tag/v1.2.0) with its 20-page paper, code and results through P3-U19. The [v1.1.0 release](https://github.com/restack/graph-fabric-lab/releases/tag/v1.1.0) preserves the earlier 17-page edition.
+The citation below covers the paper, rnglab and results through P3-U21. [v1.2.0](https://github.com/restack/graph-fabric-lab/releases/tag/v1.2.0) preserves the 20-page edition through P3-U19. [v1.1.0](https://github.com/restack/graph-fabric-lab/releases/tag/v1.1.0) preserves the 17-page edition through P3-U13.
 
-[Released PDF](https://github.com/restack/graph-fabric-lab/releases/download/v1.2.0/graph-fabric-lab-v1.2.0.pdf) · [LaTeX archive](https://github.com/restack/graph-fabric-lab/releases/download/v1.2.0/graph-fabric-lab-v1.2.0-tex.tar.gz) · [SHA-256 checksums](https://github.com/restack/graph-fabric-lab/releases/download/v1.2.0/SHA256SUMS) · [CITATION.cff](CITATION.cff)
+[Released PDF](https://github.com/restack/graph-fabric-lab/releases/download/v1.3.0/graph-fabric-lab-v1.3.0.pdf) · [LaTeX archive](https://github.com/restack/graph-fabric-lab/releases/download/v1.3.0/graph-fabric-lab-v1.3.0-tex.tar.gz) · [SHA-256 checksums](https://github.com/restack/graph-fabric-lab/releases/download/v1.3.0/SHA256SUMS) · [CITATION.cff](CITATION.cff)
 
 ```bibtex
 @misc{yoon2026graphfabric,
   author        = {Yeongpil Yoon},
   title         = {From Path Diversity to Usable Capacity: Evaluating Random-Graph Fabrics for {AI} Training},
   year          = {2026},
-  note          = {Version 1.2.0},
-  url           = {https://github.com/restack/graph-fabric-lab/releases/tag/v1.2.0}
+  note          = {Version 1.3.0},
+  url           = {https://github.com/restack/graph-fabric-lab/releases/tag/v1.3.0}
 }
 ```
 
