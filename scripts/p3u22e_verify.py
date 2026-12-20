@@ -1,6 +1,6 @@
-"""P3-U22e. Recheck the integer certificates by direct path enumeration.
+"""P3-U22e and U22g. Recheck the integer certificates by direct path enumeration.
 
-Run uv run --frozen python scripts/p3u22e_verify.py [--check] after the gate.
+Run uv run --frozen python scripts/p3u22e_verify.py [--joint] [--check] after the gate.
 No sparse visit matrix, LP or vectorized credit computation is used here.
 """
 
@@ -35,6 +35,7 @@ class Network:
         self.demand = [int(x) for x in g.capacity]
         self.destination = dict(zip(traffic.src.tolist(), traffic.dst.tolist(), strict=True))
         self.neighbors = [g.neighbors(s).tolist() for s in range(g.n)]
+        self.allowed = [set(row) for row in self.neighbors]
         self.arcs = [(s, u) for s in range(g.n) for u in self.neighbors[s]]
         self.lanes = dict(zip(self.arcs, g.arc_capacity.tolist(), strict=True))
         # All reachable (u,t) and their successors in routing-table order.
@@ -51,6 +52,17 @@ class Network:
                     require([i for i in hops[t][v] if i >= 0] == [t], "unexpected final hop")
                     self.paths[v, t] = [t]
         self.reachable = sorted(self.paths, key=lambda pair: (int(route.dst_index[pair[1]]), pair[0]))
+
+    def restrict(self, original, control, limit):
+        """Rebuild the U22b choices from the H injections in source order."""
+        old = iter(aa.unpack(original["flow"], "<u4")[-len(self.arcs):].tolist())
+        new = iter(aa.unpack(control["flow"], "<u4")[-len(self.arcs):].tolist())
+        for s in self.destination:
+            mass = {u: next(old) for u in self.neighbors[s]}
+            self.allowed[s] = set(sorted(mass, key=lambda u: (-mass[u], u))[:limit])
+            for u in self.neighbors[s]:
+                require(not next(new) or u in self.allowed[s], "U22b support")
+        return bi.digest([u in self.allowed[s] for s, u in self.arcs])
 
     def h_control(self, proof):
         """Count overrides in the original H table, in reachable-DAG order."""
@@ -70,6 +82,7 @@ class Network:
         load, delivered, changed = Counter(), Counter(), Counter()
         for (s, u), x in zip(self.arcs, uniform, strict=True):
             t = self.destination[s]
+            require(not x or u in self.allowed[s], "forbidden uniform column")
             if u == t:
                 load[s, u] += x * common
                 delivered[s] += x * common
@@ -80,6 +93,7 @@ class Network:
             rates = set()
             for v in choices:
                 y = next(amounts) if v != t else 0
+                require(not y or u in self.allowed[s], "forbidden explicit path")
                 mass = (common // width) * self.lanes[u, v] * x + common * y
                 load[s, u] += mass
                 load[u, v] += mass
@@ -102,7 +116,7 @@ class Network:
         for s, demand in enumerate(self.demand):
             t = self.destination[s]
             costs, alternatives = [], {}
-            for u in self.neighbors[s]:
+            for u in self.allowed[s]:
                 start = price[s, u] * scale
                 if u == t:
                     costs.append(start)
@@ -144,10 +158,15 @@ class Network:
 
 
 def verify(item, row, cfg):
-    draw, original, proof = item
+    draw, original, proof = item[:3]
     fixed, route, traffic = exp.reconstruct(draw)
     net = Network(fixed.graph, route, traffic)
     old = net.h_control(proof)
+    restricted = []
+    if "neighbor_source" in cfg:
+        require(net.restrict(proof, item[3], cfg["limit"]) == row["first_hops_sha256"], "wrong mask")
+        restricted = net.h_control(item[3])
+        require(row["cap_changed"] == restricted, "U22b changes")
     base = net.prices(original, cfg["bound_scale"])
     require(old == row["h_changed"] and base == row["original_price_bound"], "control")
     bounds = [base]
@@ -161,7 +180,7 @@ def verify(item, row, cfg):
         if Fraction(peak) <= 1:
             available.append((changed[0], changed[2], changed[1], i))
         output.append([row["gpus"], row["seed"], i, int(row["selected"] == i), peak, *changed,
-                       *necessary, *old, *base, r["objective"], r["elapsed_s"]])
+                       *necessary, *old, *base, *restricted, r["objective"], r["elapsed_s"]])
     require([max(v) for v in zip(*bounds, strict=True)] == row["necessary"], "lower bound")
     pick = min(available)[-1] if available else None
     require(pick == row["selected"] and (output[pick - 1][5:8] if pick else None) == row["achieved"], "choice")
@@ -172,26 +191,32 @@ def report(record):
     cfg = record["config"]
     buf = io.StringIO()
     writer = csv.writer(buf, delimiter="\t", lineterminator="\n")
+    controls = ["", "lower_", "H_", "U22_price_"]
+    if "neighbor_source" in cfg:
+        controls.append("U22b_")
     writer.writerow(["gpus", "seed", "round", "selected", "peak",
-                     *(label + k for label in ("", "lower_", "H_", "U22_price_")
+                     *(label + k for label in controls
                        for k in ("rows", "switches", "busiest")), "objective", "elapsed_s"])
     n = 0
     for item, row in zip(study.sample(cfg), record["result"]["records"], strict=True):
         outputs = verify(item, row, cfg)
         writer.writerows(outputs)
         n += len(outputs)
-    require(n == 18, "incomplete archive")
+    require(n == (9 if "neighbor_source" in cfg else 18), "incomplete archive")
     return buf.getvalue()
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--joint", action="store_true", help="use the 128-neighbor U22g study")
     args = parser.parse_args()
-    path = max((bi.ROOT / "results" / NAME).glob("*/result.json"))
+    name = "p3u22g-joint-pointing" if args.joint else NAME
+    table = TABLE.with_name("u22g-rows.tsv") if args.joint else TABLE
+    path = max((bi.ROOT / "results" / name).glob("*/result.json"))
     text = report(json.loads(path.read_bytes()))
     if args.check:
-        require(TABLE.read_text() == text, "changed table")
+        require(table.read_text() == text, "changed table")
     else:
-        TABLE.write_text(text)
+        table.write_text(text)
     print(text, end="")
