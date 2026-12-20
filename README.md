@@ -62,7 +62,7 @@ The table covers all eight rails and counts logical links between switches. The 
 
 ## Reproduce a result
 
-With [uv](https://docs.astral.sh/uv/) installed, clone the repository with its Git history. Recompute [Figure 7](paper/figures/fig7-breakout.pdf) from archived sender times and verify the earlier Clos REPS comparisons. Both checks run without the packet simulator.
+With [uv](https://docs.astral.sh/uv/) installed, clone the repository with its Git history. Recompute the ratios in [Figure 7](paper/figures/fig7-breakout.pdf) from archived sender times and verify the earlier Clos REPS comparisons. Both checks run without the packet simulator.
 
 ```sh
 git clone https://github.com/restack/graph-fabric-lab
