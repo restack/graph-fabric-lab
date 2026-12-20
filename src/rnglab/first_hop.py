@@ -72,7 +72,7 @@ def build(graph: Topology, route: Routing, sigma: np.ndarray) -> FixedPointing:
 
 
 def optimize(model: FixedPointing, *, solver, threads, time_limit, tolerance):
-    """Maximize lambda with one conservation row per source and one limit per directed arc."""
+    """Maximize the demand multiplier. The reciprocal is an estimate, use bounds() for proof."""
     g = model.graph
     arcs = g.nbr.size
     sources = sparse.csr_matrix((np.ones(arcs), (g.arc_src, np.arange(arcs))), shape=(g.n, arcs))
@@ -132,7 +132,7 @@ def bounds(model: FixedPointing, ticks, prices, *, flow_scale, bound_scale):
                 or vector.min() < 0 or vector.max() >= 2**32):
             raise ValueError("expected one unsigned 32-bit value per directed arc")
     # At most 291 * 144 demand units, 291 * 290 arcs, 9 lanes per arc,
-    # three visits per unit, and 20 branches per column keep sums within int64.
+    # three visits per unit, and at most 20 downstream lanes per column keep sums within int64.
     if not (1 <= flow_scale <= 2**22 and 1 <= bound_scale <= 256):
         raise ValueError("scale outside the integer replay budget")
     demand = g.capacity.astype(np.int64)
