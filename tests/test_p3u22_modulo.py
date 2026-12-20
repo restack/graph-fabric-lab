@@ -118,3 +118,25 @@ def test_archived_peaks_and_exact_decisions():
             assert Fraction(row["file_r"]) < peak < 1
         assert (Fraction(row["max_lane_change"]) > 0) == (int(row["changed_lanes"]) > 0)
     assert not expected
+
+
+def test_reported_three_seed_means_and_extrema():
+    groups = {}
+    with mod.OUT.open() as stream:
+        for row in csv.DictReader(stream, delimiter="\t"):
+            key = row["unit"], row["variant"], int(row["gpus"])
+            groups.setdefault(key, []).append(row)
+    assert len(groups) == 12
+    summary = (mod.NOTES / "u22-modulo.md").read_text().splitlines()
+    for (unit, _, size), rows in groups.items():
+        assert sorted(r["seed"] for r in rows) == ["1", "2", "3"]
+        original = sum(Fraction(r["file_r"]) for r in rows) / 3
+        peaks = [Fraction(r["word_peak"]) for r in rows]
+        end = (
+            f"| {float(original):.9f} | {float(sum(peaks) / 3):.9f} "
+            f"[{float(min(peaks)):.9f}, {float(max(peaks)):.9f}] |"
+        )
+        prefix = f"| {size:,} | {unit.capitalize()} "
+        assert (
+            sum(line.startswith(prefix) and line.endswith(end) for line in summary) == 1
+        )
