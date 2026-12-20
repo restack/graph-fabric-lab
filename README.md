@@ -57,7 +57,10 @@ The table covers all eight rails and counts logical links between switches. The 
 
 ## After v1.3.0 · Can we update fewer forwarding entries?
 
-On the four-lane wiring, [optimizing only the first hop](phase3/notes/u22.md) still overloaded a link on all 135 sampled permutations when downstream switches split evenly. At 81,920 GPUs, [packet simulations on three stress permutations](phase3/notes/u22d.md) show why the meaning of **128** matters. With demand-specific downstream weights, up to 128 weighted first-hop neighbors took **0.56% longer** on average than the full LP on the same wiring. The design with 128 equal-probability slots took **23.73% longer**. The weighted-neighbor design still took 17.17% longer than even-spray Clos. These times exclude computing and installing the weights.
+On the four-lane wiring, [optimizing only the first hop](phase3/notes/u22.md) still overloaded a link on all 135 sampled permutations when downstream switches split evenly. At 81,920 GPUs, [three stress permutations](phase3/notes/u22d.md) illustrate two ways to limit the first hop. We averaged paired completion-time ratios against the full LP on the same wiring, excluding weight computation and installation.
+
+- With **up to 128 weighted neighbors**, transfers took **0.56% longer** on average and 17.17% longer than even-spray Clos. We scaled weights by 2¹⁶ at both stages. Reproducing these [exact ratios](phase3/notes/u22-hardware.md#42-중간-행을-줄이면-저장-항목도-그만큼-줄어드는가) with equal slots would take over 65,000 slots in the widest rows.
+- With **128 equal-probability slots**, we kept the first 128 paths in neighbor order. This particular allocation took **23.73% longer** on average. Other allocations could give different times.
 
 Using the same set of up to 128 neighbors per source, we found a second allocation with **32.24% fewer** downstream rows that override even splitting on average. Counting individual lane entries across both stages gives a smaller reduction of **5.29%**. All 291 switches still had changes. With weights already installed, transfers took an average of 1.75% longer than the full LP and 18.55% longer than even-spray Clos. Hardware support for these tables remains unverified.
 
