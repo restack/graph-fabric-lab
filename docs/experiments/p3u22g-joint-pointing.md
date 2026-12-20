@@ -41,7 +41,7 @@
 uv run rnglab run experiments/p3u22g-joint-pointing.yaml
 ```
 
-이 실험의 `result.json`을 읽는 게이트: 없음.
+이 실험의 `result.json`을 읽는 게이트: [`scripts/gate_units/p3u22g.py`](../../scripts/gate_units/p3u22g.py).
 
 ## 최근 실행
 

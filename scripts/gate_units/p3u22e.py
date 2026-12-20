@@ -57,11 +57,12 @@ def check_row(row, item, cfg, elapsed):
     require(archive.matches(row, expected), "identity, controls or selection")
 
 
-def validate(record):
-    cfg, messages = p3u22.provenance(record, NAME, CONFIG)
+def validate(record, name=NAME, digest=CONFIG):
+    cfg, messages = p3u22.provenance(record, name, digest)
     result = record["result"]
     rows = result["records"]
-    require(set(result) == {"records"} and type(rows) is list and len(rows) == 6, "sample coverage")
+    expected = len(cfg["seeds"]) * len(cfg["gpus"])
+    require(set(result) == {"records"} and type(rows) is list and len(rows) == expected, "sample coverage")
     require(messages == [study.logline(r) for r in rows], "row digest or log mismatch")
     for row, item in zip(rows, study.sample(cfg), strict=True):
         check_row(row, item, cfg, record["elapsed_s"])
