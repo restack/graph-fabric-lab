@@ -38,6 +38,7 @@ The release adds 12 settings and a mixed-rate simulator while preserving the ear
 
 ## Resume note (updated 2026-12-20)
 
+- [Verification of the U22 studies](research-gates-analysis.md) at `af5cda2` passed 2,524 tests and 387 of 412 gates with local checkpoints. All nine U22 checks passed. The 25 unmet gates match the v1.3.0 rerun, including the measured values and targets. The full gate command exits with code 1.
 - [P3-U22](../phase3/notes/u22.md) through [U22g](../phase3/notes/u22g.md) follow v1.3.0. With uniform downstream forwarding, the six U21 stress cases carry about 90.7–92.1% of demand after reoptimizing the first hop. All 135 H cases have a certified overload under that constraint.
 - A [post hoc calculation of the 32-bit remainder](../phase3/notes/u22-modulo.md) leaves 0.018–0.020% headroom on the busiest lane for the three joint allocations under an independent uniform word per switch. The six U22d full-slot tables exceed one by less than 5 ppm in this model. Packet measurements use the simulator’s actual hash sequence.
 - At 81,920 GPUs, the U22b and U22g first-hop tables allow 128 selected neighbors and use parallel lanes. A group with 128 equal slots has a different constraint. Its best fluid load is 9/8 on all 66 large permutations. The [hardware analysis](../phase3/notes/u22-hardware.md) separates group width and member counts. Simultaneous port support, table installation and hardware performance remain open.
