@@ -307,3 +307,36 @@ html, body, .reveal-viewport { background: var(--canvas); }
 @media print {
   html, body { background: var(--canvas) !important; }
 }
+
+/* Numeric comparisons retain the same baseline across both cluster sizes. */
+.reveal table.ledger td { padding: 20px 18px; font-size: 30px; }
+.reveal .num sub { font-size: .5em; vertical-align: -.2em; }
+.reveal table.comparisons { margin-top: 36px; table-layout: fixed; }
+.reveal .comparisons th:first-child { width: 250px; }
+.reveal .comparisons th.n { width: 134px; }
+.reveal table.comparisons td { font-size: 30px; vertical-align: middle; }
+.reveal .comparisons .oracle { color: var(--lime); }
+.reveal .comparisons .reps { color: var(--cyan); }
+.reveal .comparisons .even { color: var(--amber); }
+.reveal table.comparisons .plot { padding: 0 42px 0 18px; }
+.comparisons .ticks, .comparisons .axis { position: relative; }
+.comparisons .ticks { height: 30px; }
+.comparisons .ticks span { position: absolute; transform: translateX(-50%); }
+.comparisons .axis {
+  height: 112px;
+  display: grid;
+  align-content: center;
+  gap: 11px;
+  background: linear-gradient(to right, var(--lime-surface) 27.7778%, transparent 27.7778%);
+}
+.comparisons .axis::before, .comparisons .axis::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 11.1111%;
+  border-left: 1px dashed var(--border-strong);
+}
+.comparisons .axis::after { left: 27.7778%; border-left: 2px solid var(--lime-subtle); }
+.comparisons .interval { position: relative; height: 18px; z-index: 1; }
+.comparisons .measure, .comparisons .point { position: absolute; background: currentColor; }
+.comparisons .measure { top: 7px; height: 4px; left: var(--low); right: calc(100% - var(--high)); }
+.comparisons .point { left: var(--mid); transform: translateX(-50%); width: 18px; height: 18px; border-radius: 50%; }
