@@ -45,6 +45,15 @@ uv run rnglab run experiments/p3u22f-sparse-packets.yaml
 
 ## 최근 실행
 
-`results/`에 git이 무시하지 않는 실행 기록이 없다.
+| 항목 | 값 |
+| --- | --- |
+| 실행 | `20261220T042955Z-427c9ef` |
+| commit | `427c9ef` |
+| 시작 (UTC) | 2026-12-20T04:29:55+00:00 |
+| 걸린 시간 | 1시간 15분 (4501.123 s) |
+| seed | `[1, 2, 3]` |
+| 환경 | python 3.13.9, numpy 2.5.5, scipy 1.18.1, networkx 3.7. 기계 정보는 기록하지 않는다 |
+| 실행 config | 현재 yaml과 같다 |
+| 결과 | [`results/p3u22f-sparse-packets/20261220T042955Z-427c9ef/result.json`](../../results/p3u22f-sparse-packets/20261220T042955Z-427c9ef/result.json), [`run.log`](../../results/p3u22f-sparse-packets/20261220T042955Z-427c9ef/run.log) |
 
 <!-- generated:end -->
