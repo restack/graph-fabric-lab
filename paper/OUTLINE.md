@@ -48,7 +48,7 @@ The enlarged per-rail designs use 27.6% fewer switches than the wired Clos. The 
 | 2 | Ideal switch counts, model curves and sampled LP designs | P3-U8 and the clean 131,072-GPU follow-up |
 | 3 | Ring LP and ECMP load by job share | P3-U2 |
 | 4 | Completion times by routing scheme at 4,096 GPUs | P3-U5 and P3-U9 |
-| 5 | Times over the NIC bound for RNG oracle, RNG even, Clos even and Clos REPS on one rail | P3-U11 and P3-U17 |
+| 5 | Times over the 100 Gb/s NIC reference for RNG oracle, RNG even, Clos even and Clos REPS on one rail | P3-U11 and P3-U17 |
 | 6 | Paused channels and retained KiB in the initial and post-hoc RoCE windows | P3-U13 |
 | 7 | Three paired policy comparisons on the four-lane RNG and wired Clos at 400 Gb/s per NIC | P3-U21 |
 
