@@ -4,6 +4,10 @@
 - [U22b](p3u22b-neighbor-cap.md)와 같은 첫 홉 이웃 128개 안에서 [U22e](p3u22e-pointing-rows.md)의 세 목적함수로 [Spraypoint](../routing/spraypoint.md) 중간 분할 변경 행 수를 줄인다.
 - 하한은 선택한 첫 홉 집합에 한한다. 다른 이웃 조합의 해에 대해서는 [실험 노트](../../phase3/notes/u22g.md)의 조건을 적용할 수 없다.
 
+## 결과
+
+세 시드에서 LP를 세 번씩 풀어 유체 용량을 지킨 [정수 해 9개](../../phase3/notes/u22g-rows.tsv)를 얻었다. 각 시드에서 고른 해의 중간 분할 변경 행은 같은 이웃을 허용한 U22b보다 평균 32.24% 적었다. 모두 스위치 291대에서 변경이 있었다. [가중치 변환](../../phase3/notes/u22g-weights.tsv) 후에는 행별 최댓값 방식 세 건만 유체 용량을 지켰다. [패킷 실험](p3u22g-joint-packets.md)에서 이 세 표로 보냈다.
+
 <!-- generated:start -->
 
 ## 설정
