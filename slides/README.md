@@ -32,7 +32,7 @@ The v1.4.0 research tag predates the slide update. Download the **editable slide
 
 ## Checking the charts
 
-Run these commands from the root of the [research repository at v1.4.0](https://github.com/restack/graph-fabric-lab/tree/v1.4.0). [Evidence by claim](https://github.com/restack/graph-fabric-lab/blob/v1.4.0/paper/CLAIMS.md) links each result to the experiment records.
+Clone the [research repository at v1.4.0](https://github.com/restack/graph-fabric-lab/tree/v1.4.0) with full Git history. The scripts check the commits that produced each record. From the repository root, run the commands below. [Evidence by claim](https://github.com/restack/graph-fabric-lab/blob/v1.4.0/paper/CLAIMS.md) links each result to the experiment records.
 
 ```sh
 uv run --frozen python scripts/p3u21_verify.py
@@ -41,6 +41,8 @@ uv run --frozen python scripts/p3u22d_report.py --sparse --check
 uv run --frozen python scripts/p3u22d_report.py --joint --check
 uv run --frozen python scripts/p3u22_members.py --check
 ```
+
+The last command checks the weighted lane entries. Without cached reference weights it solves six linear programs, which can take several minutes. These checks run without the packet simulator.
 
 Both charts show the mean and range of three paired time ratios. **Slide 34** divides RNG time by Clos time within each seed. REPS uses REPS on both fabrics. The oracle and even-spray series use even-spray Clos. **Slide 38** divides time by the fully weighted RNG time on the same wiring and demand. The 1.05 limit applies to each seed. **Slide 39** counts entries in the weight files. Actual switch memory use remains unmeasured.
 

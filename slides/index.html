@@ -1155,7 +1155,7 @@ Paper §6.8, Figure 8 and Table 17. The paired times are in phase3/notes/u22d-ti
       <div class="card"><h3>We changed rows on all 291 switches</h3><p>On seed 2, the maximum per switch rose from 449 to 455 lane entries even as the total fell.</p></div>
       <div class="card"><h3>How long did the jobs take?</h3><p>With fewer rows, jobs took 1.018× as long as on the fully weighted RNG and 1.185× as long as on even-spray Clos, on average.</p></div>
     </div>
-    <p class="source">Ranges and paired reductions across three seeds · file entries, no hardware measurements · paper Appendix E and Table 17</p>
+    <p class="source">Three seeds · file entries, no hardware measurements · paper §6.8 and Table 17 · u22-packet-members.tsv</p>
   </div>
 </div>
 <aside class="notes">
@@ -1165,7 +1165,7 @@ The proof also bounds the work a controller can avoid. For example, on the first
 
 The encoding changed too. We scaled each row by its largest weight, leaving peak fluid load near 0.999 versus about 0.976 for the original 128-neighbor tables. Without the neighbor cap, using one fixed scale instead left all six reduced tables slightly over capacity even though they passed the time test. A short packet job alone cannot certify full steady throughput.
 
-Paper Appendix E, Tables 16 and 17. See phase3/notes/u22e.md, u22f.md, u22g.md and u22-packet-members.tsv.
+Paper §6.8 gives the average reductions. Appendix E, Tables 16 and 17 give the row bounds and timings. The entry ranges and per-switch peaks come from phase3/notes/u22-packet-members.tsv. See also u22e.md, u22f.md and u22g.md.
 </aside>
 </section>
 
