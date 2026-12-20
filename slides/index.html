@@ -89,7 +89,7 @@ So we compare RNG with the two Clos designs AI clusters use today, measure capac
         <p style="margin-top:22px">Only weights computed for the job kept mean completion time within 15% of Clos on both collectives at both sizes.</p>
       </div>
     </div>
-    <p class="source">20,480 and 81,920 GPUs · one simulated rail · 400 Gb/s NICs · weight setup time excluded</p>
+    <p class="source">20,480 and 81,920 GPUs · One simulated rail · 400 Gb/s NICs · Weight setup excluded · Support for 184 or 368 lanes unverified</p>
   </div>
 </div>
 <aside class="notes">
@@ -720,7 +720,7 @@ Packet spray brings the tree to within 1 to 12 percent of the NIC reference. The
   </div>
 </div>
 <aside class="notes">
-At 4,096 GPUs, compare the 232-ToR RNG from the cost table with the 320-switch all-rail tree. Bars are completion time over the NIC reference; the dashed line is the bound itself.
+At 4,096 GPUs, compare the 232-ToR RNG from the cost table with the 320-switch all-rail tree. The bars show completion time relative to the NIC reference. The dashed line marks that reference at 1.0.
 
 The tree sits at 1.10 to 1.17 with either spray mode. On the RNG, oblivious spray takes 1.95 and 1.75, REPS 1.60 and 1.62, more queue pairs do worse, and the two switch-local weightings I designed do not help: hose 1.82 on the ring, shortest 4.84.
 
