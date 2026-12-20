@@ -50,7 +50,7 @@
 | `p3u22-first-hop` | Phase 3 P3-U22 | §6.7과 부록 D의 4×100G 재배정 순열에서 출발지의 가중치만으로 1:1이 가능한지 확인한다 | ShuffleBox | ToR 147–291 | 28분 4초 | [p3u22-first-hop.md](p3u22-first-hop.md) |
 | `p3u22b-neighbor-cap` | Phase 3 P3-U22b | §6.7 재배정 순열에서 첫 홉의 이웃 수를 줄이고 중간 분할을 다시 정하는 후속 분석이다 | ShuffleBox | GPU 81,920 | 6분 30초 | [p3u22b-neighbor-cap.md](p3u22b-neighbor-cap.md) |
 | `p3u22c-equal-slots` | Phase 3 P3-U22c | §6.7, 부록 D에 사용한 배선에서 첫 홉과 중간 홉의 분할을 표시하는 데 필요한 동일 확률 슬롯 수다 | ShuffleBox | ToR 147–291 | 44초 | [p3u22c-equal-slots.md](p3u22c-equal-slots.md) |
-| `p3u22d-slot-packets` | Phase 3 P3-U22d | §6.7 재배정 순열에서 첫 홉 가중치, 같은 확률 슬롯, 이웃 수 제약이 패킷 완료 시간에 주는 영향을 비교한다 | ShuffleBox | ToR 147–291 | - | [p3u22d-slot-packets.md](p3u22d-slot-packets.md) |
+| `p3u22d-slot-packets` | Phase 3 P3-U22d | §6.7 재배정 순열에서 첫 홉 가중치, 같은 확률 슬롯, 이웃 수 제약이 패킷 완료 시간에 주는 영향을 비교한다 | ShuffleBox | ToR 147–291 | 2시간 4분 | [p3u22d-slot-packets.md](p3u22d-slot-packets.md) |
 | `p3u22e-pointing-rows` | Phase 3 P3-U22e | §5.4와 §6.7의 ShuffleBox 재배정 순열에 필요한 중간 분할을 분석한다 | ShuffleBox | GPU 20,480 · 81,920 | 10분 46초 | [p3u22e-pointing-rows.md](p3u22e-pointing-rows.md) |
 | `p3u22f-sparse-packets` | Phase 3 P3-U22f | §5.4와 §6.7의 ShuffleBox 재배정 순열을 쓴다 | ShuffleBox | ToR 147–291 | - | [p3u22f-sparse-packets.md](p3u22f-sparse-packets.md) |
 | `p3u22g-joint-packets` | Phase 3 P3-U22g | §5.4와 §6.7의 GPU 81,920개 ShuffleBox 재배정 순열 세 건이다 | ShuffleBox | ToR 291 | - | [p3u22g-joint-packets.md](p3u22g-joint-packets.md) |
