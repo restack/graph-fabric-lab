@@ -3,9 +3,11 @@
 uv run --frozen python scripts/p3u22_ports.py
 uv run --frozen python scripts/p3u22_ports.py --weights  # U21 local checkpoints
 uv run --frozen python scripts/p3u22_ports.py --resolve  # redo 18 U21 LPs if needed
+Add --members to --weights or --resolve to count entries per switch.
 """
 
 import argparse
+import math
 import tempfile
 from pathlib import Path
 
@@ -61,8 +63,51 @@ def plants(cfg):
                   (values > LIMIT).sum(), sep="\t")
 
 
-def tables(cfg, resolve):
-    print("gpus\tworkload\tseed\tkind\trows\tmax_neighbors\tneighbors_over_128\tmax_lanes\tlanes_over_128")
+def local_counts(graph, tab):
+    """One group per explicit row, grouped by the switch that forwards it.
+
+    Also count a more permissive encoding. Coalesce scalar multiples of
+    the same weight vector across destinations and roles, and do not
+    charge deterministic single-lane rows. This preserves proportions
+    but can change hashed paths. Implicit default rows are never charged.
+    """
+    widths = np.zeros((graph.n, graph.n), dtype=int)
+    widths[graph.arc_src, graph.nbr] = graph.arc_capacity
+    sums = {k: np.zeros(graph.n, dtype=int)
+            for k in ("groups", "neighbors", "lanes", "shared_lanes")}
+    seen = [set() for _ in range(graph.n)]
+    for (_, _, u), w in tab.items():
+        positive = sorted((v, c) for v, c in w.items() if c)
+        if not positive or any(c < 0 or not widths[u, v] for v, c in positive):
+            raise ValueError("invalid choice")
+        lanes = sum(widths[u, v] for v, _ in positive)
+        sums["groups"][u] += 1
+        sums["neighbors"][u] += len(positive)
+        sums["lanes"][u] += lanes
+        if lanes > 1:
+            gcd = math.gcd(*(c for v, c in positive))
+            key = tuple((v, c // gcd) for v, c in positive)
+            if key not in seen[u]:
+                sums["shared_lanes"][u] += lanes
+                seen[u].add(key)
+    return sums
+
+
+def members(cfg, resolve):
+    print("gpus\tworkload\tseed\tmetric\tswitches\tmin\tmean\tmax\targmax\tgt_16000\tgt_16384")
+    for size, st, scene, tab in weight_files(cfg, resolve):
+        wp.validate(tab, scene.topo, scene.route)
+        case = st["case"]
+        data = local_counts(scene.topo, tab)
+        if int(data["groups"].sum()) != sum(st["rows"].values()):
+            raise ValueError("wrong local row total")
+        for name, counts in data.items():
+            print(size, case["workload"], case["seed"], name, len(counts), counts.min(),
+                  f"{counts.mean():.6f}", counts.max(), counts.argmax(),
+                  (counts > 16_000).sum(), (counts > 16_384).sum(), sep="\t", flush=True)
+
+
+def weight_files(cfg, resolve):
     with tempfile.TemporaryDirectory() as temp:
         folder = Path(temp)
         for src in cfg["packet_sources"]:
@@ -83,12 +128,19 @@ def tables(cfg, resolve):
                 if bi.sha(path) != st["weight_sha256"]:
                     raise ValueError("different weight file")
                 tab = wp.parse_weights(path, scene.topo.n)
-                for kind, neighbors, lanes in written_rows(scene.topo, scene.route, tab):
-                    if neighbors.size != st["rows"][kind]:
-                        raise ValueError("wrong number of overrides")
-                    print(packet["design"]["gpus"], case["workload"], case["seed"], kind, len(neighbors),
-                          neighbors.max(initial=0), (neighbors > LIMIT).sum(), lanes.max(initial=0),
-                          (lanes > LIMIT).sum(), sep="\t", flush=True)
+                yield packet["design"]["gpus"], st, scene, tab
+
+
+def tables(cfg, resolve):
+    print("gpus\tworkload\tseed\tkind\trows\tmax_neighbors\tneighbors_over_128\tmax_lanes\tlanes_over_128")
+    for size, st, scene, tab in weight_files(cfg, resolve):
+        case = st["case"]
+        for kind, neighbors, lanes in written_rows(scene.topo, scene.route, tab):
+            if neighbors.size != st["rows"][kind]:
+                raise ValueError("wrong number of overrides")
+            print(size, case["workload"], case["seed"], kind, len(neighbors),
+                  neighbors.max(initial=0), (neighbors > LIMIT).sum(), lanes.max(initial=0),
+                  (lanes > LIMIT).sum(), sep="\t", flush=True)
 
 
 if __name__ == "__main__":
@@ -96,9 +148,12 @@ if __name__ == "__main__":
     how = parser.add_mutually_exclusive_group()
     how.add_argument("--weights", action="store_true", help="inspect U21 overrides from local weight files")
     how.add_argument("--resolve", action="store_true", help="regenerate and inspect U21 overrides")
+    parser.add_argument("--members", action="store_true", help="count U21 group entries per switch")
     args = parser.parse_args()
+    if args.members and not (args.weights or args.resolve):
+        parser.error("--members requires --weights or --resolve")
     config = yaml.safe_load((bi.ROOT / "experiments/p3u22-first-hop.yaml").read_bytes())
     if args.weights or args.resolve:
-        tables(config, args.resolve)
+        (members if args.members else tables)(config, args.resolve)
     else:
         plants(config)
