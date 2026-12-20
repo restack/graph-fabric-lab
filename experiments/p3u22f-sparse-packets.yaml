@@ -1,0 +1,14 @@
+# Paired replay of both representations, with the U21 reference on seed 1 of each scale.
+experiment: p3u22f-sparse-packets
+kind: slot_packets
+seeds: [1, 2, 3]
+cases:
+  - {gpus: 20480, tors: 147, variants: [sparse_scale, sparse_max]}
+  - {gpus: 81920, tors: 291, variants: [sparse_scale, sparse_max]}
+repeat_seed: 1
+workers: 3
+overhead_limit: 1.05
+binary_sha256: 6fc11564451073021294bd382496b156c26cc5b7c6ac4ffd6f1e67c48d97dd12
+sources:
+  first_only: {experiment: p3u22-first-hop, run: 20261220T021831Z-f6d730f, sha256: 50e4f2e5cf923091b34199de4c1cab847e37cc5274def4b1321856800f14fe84}
+  sparse: {experiment: p3u22e-pointing-rows, run: 20261220T041617Z-23ef0a8, sha256: 30401779645a011ae2b6fb1e4998e5b4b8af0c969ec4feb8982b75d54ff17759}

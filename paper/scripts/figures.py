@@ -19,6 +19,7 @@ checks the built main.pdf for labels below 7 pt.
 - Figure 5 compares four modes on a common NIC reference in each P3-U11/P3-U17 plane.
 - Figure 6 follows the paused links in the two observed P3-U13 cycles.
 - Figure 7 compares the P3-U21 four-lane RNG and Clos on the same 400 Gb/s jobs.
+- Figure 8 compares constrained tables with the full breakout weights on six stress permutations.
 """
 
 import json
@@ -366,6 +367,65 @@ def breakout_packets(pdf: Path) -> None:
     fig.savefig(pdf)
 
 
+def forwarding_packets(pdf: Path) -> None:
+    """U22 stress jobs paired with the original fully weighted breakout RNG on each seed."""
+    from gate_units import p3u22d, p3u22f, p3u22g_packets
+    from p3u22d_report import DESIGNS, JOINT, SPARSE, read_evidence
+
+    # Read the pinned packet vectors and verify the controls before plotting.
+    ratios = {}
+    for unit, gate, designs in (("u22d", p3u22d, DESIGNS), ("u22f", p3u22f, SPARSE),
+                                ("u22g", p3u22g_packets, JOINT)):
+        rows, _, _ = read_evidence(unit, gate, designs)
+        for size, variants in designs.items():
+            for variant in variants:
+                trials = [r for r in rows if r["gpus"] == size and r["variant"] == variant]
+                ratios[unit, size, variant] = [r["T_ps"] / r["H_LP_ps"] for r in trials]
+
+    # Show only the row-maximum encoding for sparse tables. The appendix compares both.
+    comparisons = [
+        ("First hop only", "u22d", "first_only"),
+        ("64/128 prefix", "u22d", "slots_narrow"),
+        ("72/144 slots", "u22d", "slots_full"),
+        ("Sparse", "u22f", "sparse_max"),
+        ("128 weighted", "u22d", "neighbors"),
+        ("128 + sparse", "u22g", "sparse_max"),
+    ]
+    fig = Figure(figsize=(COLUMNWIDTH, 2.27))
+    ax = fig.add_axes((.263, .185, .712, .705))
+    ax.set(xlim=(.94, 1.32), ylim=(-.48, 5.5), xlabel="Time / full-weight RNG time")
+    ax.set_xticks([.95, 1, 1.05, 1.1, 1.2, 1.3], ["0.95", "1.00", "1.05", "1.10", "1.20", "1.30"])
+    ax.set_yticks(range(5, -1, -1), [row[0] for row in comparisons])
+    ax.tick_params(axis="y", length=0, pad=4)
+    ax.tick_params(axis="x", length=2, pad=3)
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    ax.spines["bottom"].set_linewidth(.6)
+    ax.set_axisbelow(True)
+    ax.grid(axis="x", color="#e4e5e7", lw=.45)
+    ax.axvline(1, color="#7d8389", lw=.65)
+    ax.axvline(1.05, color="#373c40", lw=.85, ls="--")
+    for y in (.5, 1.5, 2.5, 3.5, 4.5):
+        ax.axhline(y, color="#dcdfe2", lw=.5)
+    for y, (_, unit, variant) in enumerate(reversed(comparisons)):
+        for size, color, marker, offset in ((20480, "#106397", "o", .165), (81920, "#a34213", "D", -.165)):
+            if size == 20480 and (variant == "neighbors" or unit == "u22g"):
+                continue
+            times = ratios[unit, size, variant]
+            lo, hi = min(times), max(times)
+            mean = np.mean(times)
+            pos = y + (offset if y > 1 else 0)
+            ax.errorbar(mean, pos, xerr=[[mean - lo], [hi - mean]], fmt=marker, ms=3, capsize=1.6,
+                        color=color, lw=.95, label=f"{size:,} GPUs" if y == 5 else None)
+            left = hi > 1.25
+            # Keep the labels for short ranges clear of the dashed 1.05 guide.
+            anchor = lo if left else max(hi, 1.05)
+            ax.annotate(f"{mean:.3f}", (anchor, pos), xytext=(-5 if left else 5, 0),
+                        textcoords="offset points", ha="right" if left else "left", va="center",
+                        color=color, fontsize=7.15, bbox={"facecolor": "white", "edgecolor": "none", "pad": 0})
+    fig.legend(loc="upper center", frameon=False, ncols=2, borderaxespad=.22, handlelength=1.2)
+    fig.savefig(pdf)
+
+
 def main() -> None:
     os.environ.setdefault("SOURCE_DATE_EPOCH", "0")  # reproducible PDF dates
     OUT.mkdir(parents=True, exist_ok=True)
@@ -377,6 +437,7 @@ def main() -> None:
         rail_packets(OUT / "fig5-rail-packets.pdf")
         pfc_cycles(OUT / "fig6-pfc-cycles.pdf")
         breakout_packets(OUT / "fig7-breakout.pdf")
+        forwarding_packets(OUT / "fig8-forwarding.pdf")
     for pdf in sorted(OUT.glob("*.pdf")):
         print(pdf.relative_to(ROOT), pdf.stat().st_size)
 

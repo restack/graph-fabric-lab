@@ -39,6 +39,8 @@ SPRAYPOINT_PAGE = "../routing/spraypoint.md"
 SHORTEST_PAGE = "../routing/shortest-path.md"
 TOPOLOGY_NAMES = {"random_regular": "random regular", "configuration_model": "configuration model",
                   "shufflebox": "ShuffleBox", "fat_tree": "fat-tree", "rail_fat_tree": "rail-optimized fat-tree"}
+# These studies inherit the Spraypoint paths from the pinned H wiring.
+H_STUDIES = ("first_hop", "neighbor_cap", "equal_slots", "slot_packets", "sparse_pointing")
 # Kinds whose graph is not named by an {n, d, graph} mapping in the config.
 KIND_TOPOLOGIES = {
     "empty": [], "model_oversub": [], "model_paths": [], "figure14": [],
@@ -49,6 +51,7 @@ KIND_TOPOLOGIES = {
     "collective_lp": ["random_regular", "rail_fat_tree"],
     "tier_crossover": ["random_regular", "rail_fat_tree"],
     "crossover_audit": ["random_regular", "rail_fat_tree"],
+    **{kind: ["shufflebox"] for kind in H_STUDIES},
     "physical_screen": ["shufflebox"],
     "physical_crossover": ["shufflebox", "rail_fat_tree"],
     "fixed_confirmation": ["shufflebox", "rail_fat_tree"],
@@ -85,7 +88,7 @@ def topologies(config: dict) -> list[str]:
 
 
 def routings(config: dict) -> list[str]:
-    spray = any(m.get("spraypoint") or "p" in m or "ps" in m for m in walk(config))
+    spray = config["kind"] in H_STUDIES or any(m.get("spraypoint") or "p" in m or "ps" in m for m in walk(config))
     trees = {"fat_tree", "rail_fat_tree"} & set(topologies(config))
     shortest = bool(trees) or any("shortest_path" in m for m in walk(config))
     return [page for page, used in ((SPRAYPOINT_PAGE, spray), (SHORTEST_PAGE, shortest)) if used]
@@ -111,8 +114,11 @@ def tor_counts(config: dict) -> list[int]:
 
 
 def scale(config: dict) -> str:
-    """ToR counts in the config; Figure 14 sizes come from server counts in code, so it has none."""
+    """ToR counts, or the explicit GPU selection for H studies that import their ToRs."""
     counts = [] if config["kind"] == "figure14" else tor_counts(config)
+    if not counts and config["kind"] in H_STUDIES and "gpus" in config:
+        gpus = config["gpus"]
+        return "GPU " + " · ".join(f"{n:,}" for n in (gpus if isinstance(gpus, list) else [gpus]))
     if not counts:
         return "-"
     lo, hi = min(counts), max(counts)
@@ -120,7 +126,7 @@ def scale(config: dict) -> str:
 
 
 def unit(name: str) -> str:
-    m = re.match(r"(?:p(\d+))?u(\d+b?)-", name)
+    m = re.match(r"(?:p(\d+))?u(\d+[a-z]?)-", name)
     if not m:
         return "-"
     phase, u = m.groups()
@@ -138,8 +144,11 @@ def newest_run(name: str) -> tuple[Path, dict] | None:
     if not runs:
         return None
     rel = "\n".join(str(p.relative_to(REPO)) for p in runs)
-    ignored = subprocess.run(["git", "check-ignore", "--stdin"], cwd=REPO, input=rel, capture_output=True,
-                             text=True).stdout.split()
+    result = subprocess.run(["git", "check-ignore", "--stdin"], cwd=REPO, input=rel, capture_output=True,
+                            text=True, check=False)
+    if result.returncode not in (0, 1):  # 1 means no ignored results
+        result.check_returncode()
+    ignored = set(result.stdout.splitlines())
     kept = [p for p in runs if str(p.relative_to(REPO)) not in ignored]
     return (kept[-1], json.loads(kept[-1].read_text())) if kept else None
 
@@ -218,8 +227,8 @@ def generated(name: str, config: dict) -> str:
                 f"| seed | `{inline(record['seeds'])}` |",
                 "| 환경 | " + ", ".join(f"{k} {v}" for k, v in env.items()) + ". 기계 정보는 기록하지 않는다 |",
                 "| 실행 config | " + ("현재 yaml과 같다" if same else "현재 yaml과 다르다. 다시 돌려야 이 표와 맞는다") + " |",
-                f"| 결과 | [`{run_dir}/result.json`](../../{run_dir}/result.json), "
-                f"[`run.log`](../../{run_dir}/run.log) |", ""]
+                (f"| 결과 | [`{run_dir}/result.json`](../../{run_dir}/result.json), "
+                 f"[`run.log`](../../{run_dir}/run.log) |"), ""]
     out.append(GENERATED_END)
     return "\n".join(out) + "\n"
 
@@ -248,15 +257,16 @@ def target(text: str) -> str:
     """The TARGET_PREFIX line's first sentence, source tags dropped, for the index."""
     for line in hand_part(text).splitlines():
         if line.startswith(TARGET_PREFIX):
-            first = line[len(TARGET_PREFIX):].split(". ")[0]
+            plain = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", line[len(TARGET_PREFIX):])
+            first = plain.split(". ")[0]
             return re.sub(r"\s*\[[^\]]*\]", "", first).strip().rstrip(".")
     return ""
 
 
 def index(entries: list[tuple[str, dict, str]]) -> str:
     out = ["# 실험 설정", "",
-           "`experiments/*.yaml` 하나마다 설정 페이지가 하나 있다. 이 파일과 각 페이지의 생성 블록은 "
-           "`uv run python scripts/docs_experiments.py`가 쓴다. 손으로 고치지 않는다.", "",
+           ("`experiments/*.yaml` 하나마다 설정 페이지가 하나 있다. 이 파일과 각 페이지의 생성 블록은 "
+            "`uv run python scripts/docs_experiments.py`가 쓴다. 손으로 고치지 않는다."), "",
            "| 실험 | 단계·단위 | 논문 대상 | 토폴로지 | 규모 | 최근 실행 시간 | 페이지 |",
            "| --- | --- | --- | --- | --- | --- | --- |"]
     for name, config, text in entries:

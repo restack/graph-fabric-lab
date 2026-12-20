@@ -1,0 +1,12 @@
+experiment: p3u22b-neighbor-cap
+kind: neighbor_cap
+seeds: [1, 2, 3, 25, 26, 27, 28, 29, 30]
+gpus: 81920
+limit: 128
+selection: largest_full_flow_then_neighbor_id
+source:
+  experiment: p3u20-breakout
+  run: 20261219T040925Z-98bdd5f
+  sha256: 61be66b0bec15c8782519fdc2355a97c68e5ac976a6d7605c2eee192f5a61701
+workers: 3
+lp: {solver: pdlp, threads: 1, tolerance: 1.0e-6, time_limit: 3480}

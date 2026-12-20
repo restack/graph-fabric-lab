@@ -43,7 +43,7 @@ AI 패브릭은 GPU NIC의 배치(`Attachment`)도 돌려준다. 한 `Routing` �
 
 ## 실험 설정별 토폴로지와 라우팅
 
-[실험 설정 93개](../experiments/README.md)가 쓰는 그래프와 라우팅이다. [v1.1.0의 설정 71개](https://github.com/restack/graph-fabric-lab/tree/v1.1.0/experiments)에 v1.2.0의 P3-U14–U19 설정 10개와 v1.3.0의 P3-U20 설정 9개, P3-U21의 3개를 더했다. 설계 수치는 각 페이지의 "실험에 쓰인 설계" 표에 있다. 자동 생성되는 실험 목록에서 U17과 U21의 ToR 수는 레일당 RNG의 크기다. 실제로 REPS를 실행한 Clos의 스위치 수는 아래 표에 따로 적었다.
+[실험 설정 101개](../experiments/README.md)가 쓰는 그래프와 라우팅이다. [v1.1.0의 설정 71개](https://github.com/restack/graph-fabric-lab/tree/v1.1.0/experiments)에 v1.2.0의 P3-U14–U19 설정 10개와 v1.3.0의 P3-U20 설정 9개, P3-U21의 3개를 더했다. v1.4.0에서는 같은 4×100G 배선에 포워딩 제약을 적용하는 설정 8개를 추가했다. 설계 수치는 각 페이지의 "실험에 쓰인 설계" 표에 있다. 자동 생성되는 실험 목록에서 U17과 U21의 ToR 수는 레일당 RNG의 크기다. 실제로 REPS를 실행한 Clos의 스위치 수는 아래 표에 따로 적었다.
 
 | 설정 | 토폴로지 | 라우팅 |
 |---|---|---|
@@ -103,6 +103,8 @@ AI 패브릭은 GPU NIC의 배치(`Attachment`)도 돌려준다. 한 `Routing` �
 | [F](../experiments/p3u20-reassigned-load.md), [F2](../experiments/p3u20-reassigned-tight.md), [G](../experiments/p3u20-fixed-confirmation.md) | 등속 링크 묶음, 최종 검사 시 160·301대 | 재배정 순열, 정수 흐름, 고정 설계의 추가 배선 검사 |
 | [H](../experiments/p3u20-breakout.md) | 147·291대, 400G 포트 하나를 100G 레인 네 개로 분할 | 물리 배선 위의 Spraypoint 유체 부하와 흐름 검증 |
 | [P3-U21 예비 실행](../experiments/p3u21-pilot.md), [20,480](../experiments/p3u21-packets-20480.md), [81,920](../experiments/p3u21-packets-81920.md) | H와 논리 정규 RNG 각각 147·291대, 레일별 Clos 203·402대 | 400G NIC에서 RNG의 Spraypoint와 Clos의 최단 경로로 패킷 전송 |
+| [첫 홉](../experiments/p3u22-first-hop.md), [이웃 수](../experiments/p3u22b-neighbor-cap.md), [슬롯 수](../experiments/p3u22c-equal-slots.md), [패킷 비교](../experiments/p3u22d-slot-packets.md) | U20 H의 4×100G 배선, 레일당 147·291대 | Spraypoint의 첫 홉 가중치와 그룹 폭에 따른 부하 및 완료 시간 |
+| [중간 행](../experiments/p3u22e-pointing-rows.md), [정수 변환](../experiments/p3u22f-sparse-packets.md), [공동 제약](../experiments/p3u22g-joint-pointing.md), [패킷 검증](../experiments/p3u22g-joint-packets.md) | 같은 배선의 재배정 순열 6건, 공동 제약은 291대에서 3건 | 균등 분할에서 바뀌는 중간 행의 수와 장비에 쓸 가중치의 정밀도 |
 | `p3u4-figure`, `p3u5-figure`, `p3u6-figure`, `p3u8-figure`, `p3u9-figure`, `p3u9-sensitivity-figure`, `p3u10-figure` | 각 설정의 원본 실험 결과를 읽어 그린다 | 새 라우팅 계산 없음 |
 
 각 설정의 원본 YAML과 실행 기록은 [실험 설정 목록](../experiments/README.md), 설계별 측정값과 판정 근거는 [Phase 3 보고서](../../phase3/README.md)에서 볼 수 있다.

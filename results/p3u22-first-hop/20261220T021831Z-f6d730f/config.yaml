@@ -1,0 +1,24 @@
+experiment: p3u22-first-hop
+kind: first_hop
+seeds: [1, 2, 3, 25, 26, 27, 28, 29, 30]
+primary_seeds: [1, 2, 3]
+cases:
+  - {gpus: 20480, tors: 147, fabric_ports: 46, samples: 69}
+  - {gpus: 81920, tors: 291, fabric_ports: 92, samples: 66}
+spraypoint: {p: 3, h: 4}
+source:
+  experiment: p3u20-breakout
+  run: 20261219T040925Z-98bdd5f
+  sha256: 61be66b0bec15c8782519fdc2355a97c68e5ac976a6d7605c2eee192f5a61701
+packet_sources:
+  - experiment: p3u21-packets-20480
+    run: 20261219T090041Z-7454bbc
+    sha256: 2c319b585a73f3c6a55c1dcea8ff52cc37678b3d28e7865f851ede50d2b8d98b
+  - experiment: p3u21-packets-81920
+    run: 20261219T091838Z-bf45c02
+    sha256: ea50deb3a5439208a8da23ed91a6ec582c57259217b5acab5b86873814134d58
+workers: 3
+lp: {solver: pdlp, threads: 1, tolerance: 1.0e-7, time_limit: 3480}
+flow_scale: 4194304
+price_bits: 32
+bound_scale: 256

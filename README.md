@@ -1,6 +1,6 @@
 # graph-fabric-lab
 
-[**Current paper (PDF)**](paper/main.pdf) · [v1.3.0 release](https://github.com/restack/graph-fabric-lab/releases/tag/v1.3.0) · [Slides](https://restack.github.io/graph-fabric-lab/slides/) · [Reproduce a result](#reproduce-a-result) · [Experiments](docs/experiments/README.md) · [한국어 가이드](docs/README.md)
+[**Current paper (PDF)**](paper/main.pdf) · [v1.4.0 tag](https://github.com/restack/graph-fabric-lab/tree/v1.4.0) · [Slides (v1.3.0)](https://restack.github.io/graph-fabric-lab/slides/) · [Reproduce a result](#reproduce-a-result) · [Experiments](docs/experiments/README.md) · [한국어 가이드](docs/README.md)
 
 **Can a random graph save switches without slowing down AI training?** We rebuilt [AWS’s RNG](https://arxiv.org/abs/2604.15261), a flat network of rack switches, from public sources and simulated ring all-reduce and mixture-of-experts (MoE) all-to-all.
 
@@ -55,16 +55,35 @@ The table covers all eight rails and counts logical links between switches. The 
 
 </details>
 
+## How much control does Spraypoint need?
+
+On the four-lane wiring, [optimizing only the first hop](phase3/notes/u22.md) still overloaded a link on all 135 sampled permutations when downstream switches split evenly. At 81,920 GPUs, [three stress permutations](phase3/notes/u22d.md) illustrate two ways to limit the first hop. We averaged paired completion-time ratios against the full LP on the same wiring, excluding weight computation and installation.
+
+- With **up to 128 weighted neighbors**, transfers took **0.56% longer** on average and 17.17% longer than even-spray Clos. We scaled weights by 2¹⁶ at both stages. Reproducing these [exact ratios](phase3/notes/u22-hardware.md#42-중간-행을-줄이면-저장-항목도-그만큼-줄어드는가) with equal slots would take over 65,000 slots in the widest rows.
+- With **128 equal-probability slots**, we kept the first 128 paths in neighbor order. This particular allocation took **23.73% longer** on average. Other allocations could give different times.
+
+Using the same set of up to 128 neighbors per source, we found a second allocation with **32.24% fewer** downstream rows that override even splitting on average. Counting individual lane entries across both stages gives a smaller reduction of **5.29%**. All 291 switches still had changes. With weights already installed, transfers took an average of 1.75% longer than the full LP and 18.55% longer than even-spray Clos. Hardware support for these tables remains unverified.
+
+[Figure 8](paper/figures/fig8-forwarding.pdf) · [Proof and Tables 16–17](paper/sections/15-forwarding.tex) · [Paired times](phase3/figures/p3u22d-packets.svg) · [Reducing downstream changes](phase3/notes/u22g.md) · [Port and table requirements](phase3/notes/u22-hardware.md)
+
 ## Reproduce a result
 
 With [uv](https://docs.astral.sh/uv/) installed, clone the repository with its Git history. Recompute the ratios in [Figure 7](paper/figures/fig7-breakout.pdf) from archived sender times and verify the earlier Clos REPS comparisons. Both checks run without the packet simulator.
 
 ```sh
-git clone https://github.com/restack/graph-fabric-lab
+git clone --branch v1.4.0 https://github.com/restack/graph-fabric-lab
 cd graph-fabric-lab
 uv run --frozen python scripts/p3u21_verify.py
 uv run --frozen pytest -q \
   tests/test_p3u17_clos_reps.py
+```
+
+For [Figure 8](paper/figures/fig8-forwarding.pdf) and Table 17, check the stored completion times against the same full-weight RNG and even-spray Clos controls. These checks require the full Git history. See the [hardware analysis](phase3/notes/u22-hardware.md) for the separate LP replay.
+
+```sh
+uv run --frozen python scripts/p3u22d_report.py --check
+uv run --frozen python scripts/p3u22d_report.py --sparse --check
+uv run --frozen python scripts/p3u22d_report.py --joint --check
 ```
 
 The following experiment reconstructs the switch savings in [Figure 14 of the AWS paper](docs/experiments/u5-figure14.md).
@@ -79,14 +98,14 @@ Open the [generated figure](phase1/figures/u5-figure14.svg) or inspect `config.y
 <details>
 <summary><strong>More experiments, research gates and the paper build</strong></summary>
 
-Choose a YAML file from the [experiment index](docs/experiments/README.md). For packet simulations, run [the uet-htsim build script](third_party/uet-htsim/build.sh) first. For P3-U21, also [build the mixed-rate simulator](third_party/uet-htsim/breakout/README.md) with `scripts/p3u21_build.sh`. Capacity tests use HiGHS. The `tier_crossover` and `adversarial_audit` experiments accept `--resume-from <run-directory>` to reuse linear programming checkpoints.
+Choose a YAML file from the [experiment index](docs/experiments/README.md). For packet simulations, run [the uet-htsim build script](third_party/uet-htsim/build.sh) first. For mixed-rate packet runs in P3-U21 and P3-U22, also [build the mixed-rate simulator](third_party/uet-htsim/breakout/README.md) with `scripts/p3u21_build.sh`. Capacity tests use HiGHS. The `tier_crossover` and `adversarial_audit` experiments accept `--resume-from <run-directory>` to reuse linear programming checkpoints.
 
 ```sh
 uv run --frozen pytest
 uv run --frozen python scripts/gates.py
 ```
 
-With local checkpoints, [verification](docs/research-gates-analysis.md) passed all 2,075 software tests and 378 of 403 gates. All 24 wiring checks and six packet checks passed, including checks on runs that missed the performance target. **The gate command exits with status 1.** The 25 unmet targets match the wiring study and v1.2.0, including the 1 ps simulator timing difference. A fresh checkout can skip checks that require local artifacts.
+With local checkpoints, [verification at `af5cda2`](docs/research-gates-analysis.md) passed 2,524 software tests and 387 of 412 gates. All nine checks for the new studies passed. **The gate command exits with status 1.** The 25 unmet checks match v1.3.0 in name, measurement and target, including the 1 ps simulator timing difference. A fresh checkout can skip checks that require local artifacts.
 
 To build the paper from the [LaTeX sources](paper/), run `cd paper && tectonic -X compile main.tex`.
 
@@ -94,11 +113,13 @@ To build the paper from the [LaTeX sources](paper/), run `cd paper && tectonic -
 
 </details>
 
-## What changed in v1.3.0
+## What changed in v1.4.0
 
-The [wiring study](phase3/notes/u20.md) and [mixed-rate packet study](phase3/notes/u21.md) add 12 settings, bringing the total to [93 experiments](docs/experiments/README.md). The [23-page paper](paper/main.pdf) reports the new results in §§5.4 and 6.7 and Appendix D. The [48-slide talk](slides/README.md) includes speaker notes and an [offline PDF](https://github.com/restack/graph-fabric-lab/releases/download/v1.3.0/graph-fabric-lab-v1.3.0-slides.pdf).
+[Section 6.8](paper/sections/06-capacity.tex) and [Appendix E](paper/sections/15-forwarding.tex) cover the eight new forwarding experiments. On all 135 sampled rack permutations, first-hop weights alone could not carry full demand. With a variable number of equal-probability slots per group, the minimum cap was **72 at 20,480 GPUs** and **144 at 81,920 GPUs**. The packet study reused six of those inputs.
 
-[Compare v1.2.0 and v1.3.0](https://github.com/restack/graph-fabric-lab/compare/v1.2.0...v1.3.0)
+[Compare v1.3.0 and v1.4.0](https://github.com/restack/graph-fabric-lab/compare/v1.3.0...v1.4.0) · [101 experiment settings](docs/experiments/README.md) · [Claims and evidence](paper/CLAIMS.md)
+
+The [48-slide talk](slides/README.md) and its [offline PDF](https://github.com/restack/graph-fabric-lab/releases/download/v1.3.0/graph-fabric-lab-v1.3.0-slides.pdf) cover the v1.3.0 wiring and mixed-rate packet studies.
 
 <details>
 <summary><strong>Earlier results from v1.2.0</strong> · Routing, GPU reservations and simulator calibration</summary>
@@ -132,19 +153,19 @@ The [six follow-up studies](phase3/README.md) added the 100G Clos REPS compariso
 
 *From Path Diversity to Usable Capacity: Evaluating Random-Graph Fabrics for AI Training*
 
-Yeongpil Yoon · [Current manuscript](paper/main.pdf) · 23 pages · 7 figures · 15 tables · [LaTeX sources](paper/)
+Yeongpil Yoon · [Current manuscript](paper/main.pdf) · 26 pages · 8 figures · 17 tables · [LaTeX sources](paper/)
 
-The citation below covers the paper, rnglab and results through P3-U21. [v1.2.0](https://github.com/restack/graph-fabric-lab/releases/tag/v1.2.0) preserves the 20-page edition through P3-U19. [v1.1.0](https://github.com/restack/graph-fabric-lab/releases/tag/v1.1.0) preserves the 17-page edition through P3-U13.
+The citation below covers the paper, rnglab and results through P3-U22g. [v1.3.0](https://github.com/restack/graph-fabric-lab/releases/tag/v1.3.0) preserves the 23-page edition through P3-U21. [v1.2.0](https://github.com/restack/graph-fabric-lab/releases/tag/v1.2.0) preserves the 20-page edition through P3-U19. [v1.1.0](https://github.com/restack/graph-fabric-lab/releases/tag/v1.1.0) preserves the 17-page edition through P3-U13.
 
-[Released PDF](https://github.com/restack/graph-fabric-lab/releases/download/v1.3.0/graph-fabric-lab-v1.3.0.pdf) · [LaTeX archive](https://github.com/restack/graph-fabric-lab/releases/download/v1.3.0/graph-fabric-lab-v1.3.0-tex.tar.gz) · [SHA-256 checksums](https://github.com/restack/graph-fabric-lab/releases/download/v1.3.0/SHA256SUMS) · [CITATION.cff](CITATION.cff)
+[Tagged PDF](https://github.com/restack/graph-fabric-lab/blob/v1.4.0/paper/main.pdf) · [Tagged sources](https://github.com/restack/graph-fabric-lab/tree/v1.4.0/paper) · [CITATION.cff](CITATION.cff)
 
 ```bibtex
 @misc{yoon2026graphfabric,
   author        = {Yeongpil Yoon},
   title         = {From Path Diversity to Usable Capacity: Evaluating Random-Graph Fabrics for {AI} Training},
   year          = {2026},
-  note          = {Version 1.3.0},
-  url           = {https://github.com/restack/graph-fabric-lab/releases/tag/v1.3.0}
+  note          = {Version 1.4.0},
+  url           = {https://github.com/restack/graph-fabric-lab/tree/v1.4.0}
 }
 ```
 

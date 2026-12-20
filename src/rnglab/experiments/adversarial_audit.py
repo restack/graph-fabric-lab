@@ -156,8 +156,8 @@ def integer_demand(tr, capacity) -> np.ndarray:
 # ----- LP with duals and the realized split -----
 
 def solve(topo, routing, traffic, *, solver: str = "ipm", tolerance: float = 1e-7, threads: int = 1,
-          time_limit: float = math.inf):
-    """oversub._solve's model and HiGHS options; also returns the capacity-row duals and solver info."""
+          time_limit: float = math.inf, allowed_spray: np.ndarray | None = None):
+    """Solve the path-set LP. An optional arc mask restricts only the initial spray."""
     oversub._reset_peak_rss()
     t0 = time.perf_counter()
     c = oversub._Commodities(topo, routing, traffic)
@@ -168,7 +168,13 @@ def solve(topo, routing, traffic, *, solver: str = "ipm", tolerance: float = 1e-
     model.num_col_, model.num_row_ = matrix_.shape[1], matrix_.shape[0]
     model.col_cost_ = np.eye(1, matrix_.shape[1]).ravel()
     model.col_lower_ = np.zeros(matrix_.shape[1])
-    model.col_upper_ = np.full(matrix_.shape[1], highspy.kHighsInf)
+    bounds = np.full(matrix_.shape[1], highspy.kHighsInf)
+    if allowed_spray is not None:
+        if not c.spray_arc.size or allowed_spray.shape != topo.nbr.shape or allowed_spray.dtype != np.bool_:
+            raise ValueError("expected a Boolean arc mask for spray variables")
+        # LP column order is lambda, pointing variables, then spray variables.
+        bounds[1 + point_index[0].size:] = np.where(allowed_spray[c.spray_arc], highspy.kHighsInf, 0.)
+    model.col_upper_ = bounds
     model.row_lower_ = np.where(row_upper == 0, 0.0, -highspy.kHighsInf)
     model.row_upper_ = row_upper
     model.sense_ = highspy.ObjSense.kMaximize

@@ -1,0 +1,13 @@
+# U22g, same 128 candidates as U22b. Only the row-wise representation goes to packets.
+experiment: p3u22g-joint-packets
+kind: slot_packets
+seeds: [1, 2, 3]
+cases:
+  - {gpus: 81920, tors: 291, variants: [sparse_max]}
+repeat_seed: 1
+workers: 2
+overhead_limit: 1.05
+binary_sha256: 6fc11564451073021294bd382496b156c26cc5b7c6ac4ffd6f1e67c48d97dd12
+sources:
+  first_only: {experiment: p3u22-first-hop, run: 20261220T021831Z-f6d730f, sha256: 50e4f2e5cf923091b34199de4c1cab847e37cc5274def4b1321856800f14fe84}
+  sparse: {experiment: p3u22g-joint-pointing, run: 20261220T044355Z-ee368ed, sha256: ca6db8898b610ad23075aaab51a973fd631eb911284d02db5eb2b214a2bd3e76}
