@@ -7,10 +7,11 @@ No sparse visit matrix, LP or vectorized credit computation is used here.
 import argparse
 import csv
 import io
-import json
 import math
 from collections import Counter
 from fractions import Fraction
+
+from p3u22_archive import capacity_record
 
 from rnglab.experiments import adversarial_audit as aa
 from rnglab.experiments import breakout_inputs as bi
@@ -213,8 +214,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     name = "p3u22g-joint-pointing" if args.joint else NAME
     table = TABLE.with_name("u22g-rows.tsv") if args.joint else TABLE
-    path = max((bi.ROOT / "results" / name).glob("*/result.json"))
-    text = report(json.loads(path.read_bytes()))
+    record, _ = capacity_record(name)
+    text = report(record)
     if args.check:
         require(table.read_text() == text, "changed table")
     else:

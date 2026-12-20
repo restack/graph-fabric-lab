@@ -8,7 +8,6 @@ of each permutation and counts distinct neighbors, not replicated ECMP slots.
 
 import argparse
 import hashlib
-import json
 import math
 import tempfile
 from collections import defaultdict
@@ -19,6 +18,7 @@ import numpy as np
 import yaml
 from gate_units import p3u22 as gate
 from p3u20_verify_flows import cables, replay, require, unpack
+from p3u22_archive import capacity_record
 
 from rnglab import htsim_export, oversub
 from rnglab import weight_precision as wp
@@ -139,8 +139,8 @@ def main():
     parser.add_argument("--check", action="store_true", help="compare the full TSV and weight file digests")
     args = parser.parse_args()
     cfg = yaml.safe_load((gate.ROOT / "experiments" / f"{gate.CAP}.yaml").read_bytes())
-    path = max((gate.ROOT / "results" / gate.CAP).glob("*/result.json"))
-    rows = gate.validate_cap(json.loads(path.read_bytes()))
+    record, pinned = capacity_record(gate.CAP)
+    rows = gate.validate_cap(record, pinned=pinned)
     lines = [("seed\told_width\twidth\tmin_lanes\tquantized_width\tpoint_rows\tmax_weight\tflow_upper"
              "\texact_table_peak\ttable_peak\tverdict\tweight_sha256")]
     with tempfile.TemporaryDirectory() as temp:

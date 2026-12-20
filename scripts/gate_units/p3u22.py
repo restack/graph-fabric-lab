@@ -111,8 +111,8 @@ def check_row(row, draw, cfg, independent):
         require(low - 1e-11 <= load <= high + 1e-11, "realized load outside bounds")
 
 
-def validate(record, independent=False):
-    cfg, messages = provenance(record)
+def validate(record, independent=False, *, pinned=None):
+    cfg, messages = provenance(record, pinned=pinned)
     rows = record["result"]["records"]
     require(set(record["result"]) == {"records"} and type(rows) is list, "record format")
     require(messages == [exp.logline(r) for r in rows], "per-LP log mismatch")
@@ -195,8 +195,8 @@ def cap_row(row, item, cfg):
             "neighbor LP outside certificate interval")
 
 
-def validate_cap(record):
-    cfg, messages = provenance(record, CAP, CAP_CONFIG)
+def validate_cap(record, *, pinned=None):
+    cfg, messages = provenance(record, CAP, CAP_CONFIG, pinned=pinned)
     rows = record["result"]["records"]
     require(set(record["result"]) == {"records"} and type(rows) is list and len(rows) == 9, "neighbor sample")
     require(messages == [cap.logline(r) for r in rows], "neighbor log mismatch")

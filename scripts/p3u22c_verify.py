@@ -9,13 +9,13 @@ trimming the paths at every integer width in the claimed interval.
 
 import argparse
 import base64
-import json
 import zlib
 from pathlib import Path
 
 import numpy as np
 from gate_units import p3u22 as gate
 from p3u20_verify_flows import cables, require
+from p3u22_archive import capacity_record
 
 from rnglab.experiments import adversarial_audit as aa
 from rnglab.experiments import first_hop as exp
@@ -132,9 +132,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="check the tracked TSV without modifying it")
     args = parser.parse_args()
-    path = max((ROOT / "results" / gate.SLOTS).glob("*/result.json"))
-    record = json.loads(path.read_bytes())
-    cfg, messages = gate.provenance(record, gate.SLOTS, gate.SLOT_CONFIG)
+    record, pinned = capacity_record(gate.SLOTS)
+    cfg, messages = gate.provenance(record, gate.SLOTS, gate.SLOT_CONFIG, pinned=pinned)
     rows = record["result"]["records"]
     require(messages == [gate.slots.logline(row) for row in rows], "different log")
     parent = source._read(cfg["source"])

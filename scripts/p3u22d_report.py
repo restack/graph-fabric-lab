@@ -19,6 +19,7 @@ import matplotlib as mpl
 from gate_units import p3u22d, p3u22f, p3u22g_packets
 from matplotlib.figure import Figure
 from matplotlib.ticker import MultipleLocator, PercentFormatter
+from p3u22_archive import ARCHIVED_RUNS
 
 from rnglab.experiments import breakout_inputs as bi
 from rnglab.experiments import reassigned_load as source
@@ -30,14 +31,6 @@ DESIGNS = {20480: {"slots_full": "≤72 slots", "slots_narrow": "64 slots", "fir
                    "neighbors": "≤128 neighbors"}}
 SPARSE = {size: {"sparse_scale": "Fixed scale", "sparse_max": "Row maximum"} for size in DESIGNS}
 JOINT = {81920: {"sparse_max": "Joint constraints"}}
-ARCHIVED_RUNS = {
-    p3u22d.NAME: ("20261220T033037Z-9c07331",
-                  "e49791ab2e7727c077366f4a8690a60e26e63bdb4b5030178515373300c1346b"),
-    p3u22f.NAME: ("20261220T042955Z-427c9ef",
-                  "55ec8b0987d0f33e37a3ee34981b97401d6c852871c3aa1691cacc118f205c64"),
-    p3u22g_packets.NAME: ("20261220T053602Z-752e40d",
-                          "42cefd0d6f0ac49372291560bdfd1b82048a438e60ea0bd2d4cedcbebca681e3"),
-}
 NAVY, TEAL, GRAY, RUST = "#17324D", "#087D72", "#536C82", "#A94B19"
 
 

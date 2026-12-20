@@ -5,13 +5,13 @@ Run with uv run --frozen python scripts/p3u22_report.py [--check] from a full ch
 
 import argparse
 import io
-import json
 import math
 from fractions import Fraction
 
 import matplotlib as mpl
 from gate_units import p3u22 as gate
 from matplotlib.figure import Figure
+from p3u22_archive import capacity_record
 
 from rnglab.experiments import adversarial_audit as aa
 from rnglab.experiments import first_hop as exp
@@ -155,10 +155,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="verify the table and SVG without modifying either")
     args = parser.parse_args()
-    path = max((ROOT / "results" / gate.NAME).glob("*/result.json"))
-    record = json.loads(path.read_bytes())
+    record, pinned = capacity_record(gate.NAME)
     cfg = record["config"]
-    pending = {identity(r): r for r in gate.validate(record)}
+    pending = {identity(r): r for r in gate.validate(record, pinned=pinned)}
     full = controls(cfg)
     rows = []
     for group in exp.groups(cfg):
