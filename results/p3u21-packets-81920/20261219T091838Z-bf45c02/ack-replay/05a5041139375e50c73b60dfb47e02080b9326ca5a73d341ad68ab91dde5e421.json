@@ -1,0 +1,50 @@
+{
+  "schema": "rnglab.u21.rts/1",
+  "key": "05a5041139375e50c73b60dfb47e02080b9326ca5a73d341ad68ab91dde5e421",
+  "args": [
+    "-graph",
+    "graph.txt",
+    "-tm",
+    "matrix.cm",
+    "-o",
+    "trace.txt",
+    "-trace",
+    "-transport",
+    "uec",
+    "-lb",
+    "oblivious",
+    "-paths",
+    "32768",
+    "-linkspeed_gbps",
+    "100",
+    "-mtu",
+    "4096",
+    "-hop_latency_us",
+    "1",
+    "-switch_latency_us",
+    "0",
+    "-seed",
+    "1",
+    "-end_us",
+    "100000",
+    "-window_us",
+    "0",
+    "100000",
+    "-stdout",
+    "senders.log"
+  ],
+  "sender_bytes": 72792339,
+  "sender_sha256": "563d939f8ab0979dc5927d9fa78ef29d42ea8605a1ab65983c4c619026f6d0e7",
+  "matched_bytes": 1454175928,
+  "matched_sha256": "5ab4ce9234552846993b6e5dbe429f16823ae8d0a92e3afe0d72b27b02936c39",
+  "connections": 143360,
+  "counters_sha256": "4276c56065609d15ded7cf820eafad5374a2e009674c8a40f521aa7fae772062",
+  "exceptions": [
+    {
+      "receiver": "136398 951 4149 2000000 -1 720343360 0 2039808 2039808",
+      "sender": "Flow Uec_951_4149_136398 flowId 136399 uecSrc 136398 finished at 720.343 total messages 1 total packets 498 RTS 1 total bytes 2003904 in_flight now 0 fair_inc 13438 prop_inc 141791 fast_inc 0 eta_inc 60750 multi_dec -207261 quick_dec -368951 nack_dec -163840"
+    }
+  ],
+  "replay_commit": "0c454f000176b8d638b7f783e976f997e7837026",
+  "script_sha256": "89e509fd1255c127c71ddfd91ac5c0595fcb305a4f59c075b781971a95c03105"
+}

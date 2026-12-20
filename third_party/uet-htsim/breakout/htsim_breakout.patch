@@ -1,0 +1,252 @@
+diff -ruN a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1,20 +1,20 @@
+-# Builds htsim_graph: upstream uet-htsim's libraries plus the GraphSwitch overlay in this folder.
+-# Upstream stays untouched; build.sh points HTSIM_SIM at its checkout.
++# Builds htsim_breakout: htsim_graph with a NIC rate apart from the fabric link rate, from a scratch
++# copy of the overlay patched by scripts/p3u21_build.sh. Upstream stays untouched.
+ cmake_minimum_required(VERSION 3.16)
+-project(htsim_graph LANGUAGES CXX)
++project(htsim_breakout LANGUAGES CXX)
+ 
+ set(HTSIM_SIM "" CACHE PATH "uet-htsim's htsim/sim folder")
+ if(NOT EXISTS "${HTSIM_SIM}/CMakeLists.txt")
+     message(FATAL_ERROR "HTSIM_SIM=${HTSIM_SIM} is not an htsim/sim checkout; run build.sh")
+ endif()
+ 
+-# Upstream's targets, built only as far as htsim_graph needs them.
++# Upstream's targets, built only as far as htsim_breakout needs them.
+ add_subdirectory(${HTSIM_SIM} htsim EXCLUDE_FROM_ALL)
+ 
+ set(CMAKE_CXX_STANDARD 17)
+ set(CMAKE_CXX_STANDARD_REQUIRED ON)
+ # Same flags as upstream, asserts kept on.
+-add_executable(htsim_graph main_graph.cpp graph_switch.cpp graph_topology.cpp uec_mp_flowlet.cpp)
+-target_compile_options(htsim_graph PRIVATE -Wall -Wsign-compare -Wuninitialized -O3 -g)
+-target_include_directories(htsim_graph PRIVATE ${HTSIM_SIM} ${HTSIM_SIM}/datacenter)
+-target_link_libraries(htsim_graph PRIVATE htsim_dc htsim)
++add_executable(htsim_breakout main_graph.cpp graph_switch.cpp graph_topology.cpp uec_mp_flowlet.cpp)
++target_compile_options(htsim_breakout PRIVATE -Wall -Wsign-compare -Wuninitialized -O3 -g)
++target_include_directories(htsim_breakout PRIVATE ${HTSIM_SIM} ${HTSIM_SIM}/datacenter)
++target_link_libraries(htsim_breakout PRIVATE htsim_dc htsim)
+diff -ruN a/graph_topology.cpp b/graph_topology.cpp
+--- a/graph_topology.cpp
++++ b/graph_topology.cpp
+@@ -193,7 +193,7 @@
+                 _watched.push_back(watched);
+                 q = watched;
+             } else {
+-                q = allocQueue(linkspeed);
++                q = allocQueue(linkspeed, false);
+             }
+             q->setName("L" + ntoa(i) + (dir ? "<" : ">") + "S" + ntoa(tail) + "->S" + ntoa(head));
+             Pipe* p = new Pipe(hop_latency, eventlist);
+@@ -220,7 +220,7 @@
+             new LosslessInputQueue(eventlist, up, sw, hop_latency);
+         else
+             up->setRemoteEndpoint(sw);
+-        BaseQueue* down = allocQueue(speed);
++        BaseQueue* down = allocQueue(speed, true);
+         down->setName("S" + ntoa(sw->getID()) + "->H" + ntoa(h));
+         Pipe* down_pipe = new Pipe(hop_latency, eventlist);
+         down_pipe->setName("Pipe-H" + ntoa(h) + "-down");
+@@ -265,17 +265,22 @@
+     }
+ }
+ 
+-BaseQueue* GraphTopology::allocQueue(linkspeed_bps speed) {
++BaseQueue* GraphTopology::allocQueue(linkspeed_bps speed, bool to_host) {
++    mem_b size = to_host ? _queues.nic_queuesize : _queues.queuesize;
+     switch (_queues.qt) {
+     case COMPOSITE: {
+-        CompositeQueue* q = new CompositeQueue(speed, _queues.queuesize, _eventlist, nullptr,
++        CompositeQueue* q = new CompositeQueue(speed, size, _eventlist, nullptr,
+                                                _queues.trim_size, _queues.disable_trim);
+-        if (_queues.ecn)
+-            q->set_ecn_thresholds(_queues.ecn_low, _queues.ecn_high);
++        if (_queues.ecn) {
++            if (to_host)
++                q->set_ecn_thresholds(_queues.nic_ecn_low, _queues.nic_ecn_high);
++            else
++                q->set_ecn_thresholds(_queues.ecn_low, _queues.ecn_high);
++        }
+         return q;
+     }
+     case LOSSLESS_INPUT:
+-        return new LosslessOutputQueue(speed, _queues.queuesize, _eventlist, nullptr);
++        return new LosslessOutputQueue(speed, size, _eventlist, nullptr);
+     default:
+         cerr << "GraphTopology supports queue types COMPOSITE and LOSSLESS_INPUT" << endl;
+         abort();
+diff -ruN a/graph_topology.h b/graph_topology.h
+--- a/graph_topology.h
++++ b/graph_topology.h
+@@ -59,9 +59,11 @@
+ struct GraphQueues {
+     bool watch_pfc = false;
+     queue_type qt;           // COMPOSITE (trimming, ECN) or LOSSLESS_INPUT (PFC, optional ECN)
+-    mem_b queuesize;
++    mem_b queuesize;         // fabric outputs
+     bool ecn;                // COMPOSITE: mark between ecn_low and ecn_high
+     mem_b ecn_low, ecn_high;
++    mem_b nic_queuesize;     // host downlinks, which run at the NIC rate
++    mem_b nic_ecn_low, nic_ecn_high;
+     uint16_t trim_size;
+     bool disable_trim;
+ };
+@@ -89,7 +91,7 @@
+     std::vector<uint64_t> link_bytes;  // per directed link, bytes that arrived over it (see GraphSwitch)
+ 
+ private:
+-    BaseQueue* allocQueue(linkspeed_bps speed);
++    BaseQueue* allocQueue(linkspeed_bps speed, bool to_host);
+ 
+     const GraphSpec& _spec;
+     linkspeed_bps _linkspeed;
+diff -ruN a/main_graph.cpp b/main_graph.cpp
+--- a/main_graph.cpp
++++ b/main_graph.cpp
+@@ -1,5 +1,21 @@
+ // -*- c-basic-offset: 4; indent-tabs-mode: nil -*-
+ /*
++ * htsim_breakout: htsim_graph (below) with a NIC rate apart from the fabric link rate, built by
++ * scripts/p3u21_build.sh from a scratch copy of the overlay and breakout/htsim_breakout.patch.
++ *
++ * Inputs, options and output are htsim_graph's. -linkspeed_gbps L is one fabric lane; the graph's
++ * host speed s (link units, the same for every host) sets the NIC rate N = L * s, e.g. 4 x 100G
++ * lanes as parallel links with s = 4, or one 400G link unit with -linkspeed_gbps 400 and s = 1.
++ * With K = max_switch_hops and W = K + 2 wires:
++ *   rtt         = 2 * (W * hop + (K + 1) * switch) + (mtu + 64) * 8 * (K / L + 2 / N)
++ *   bdp_pkt     = ceil(rtt * L / 8 / mtu)       fabric outputs: queue and ECN 0.2 / 0.8 of it
++ *   nic_bdp_pkt = ceil(rtt * N / 8 / mtu)       host downlinks: queue and ECN 0.2 / 0.8 of it
++ * NSCC takes (rtt, N). -q PKTS sets every switch output; -q_bdp X takes X of each output's own
++ * BDP. A NIC rate other than L needs -transport uec (PFC and DCQCN thresholds are one upstream
++ * value for every port). With N = L every number above is htsim_graph's, bit for bit. The header
++ * adds "nic_bps N nic_bdp_pkt B nic_queue_bytes Q"; linkspeed_bps, bdp_pkt and queue_bytes stay
++ * in fabric units. Trace rows stream from the counting map in htsim_graph's row order.
++ *
+  * htsim_graph: UEC, RoCE or DCQCN transports on a GraphTopology (graph_topology.h).
+  *
+  *   htsim_graph -graph G.txt -tm M.cm -o OUT.txt [options]
+@@ -94,7 +110,7 @@
+ };
+ 
+ [[noreturn]] void usage(const string& why) {
+-    cerr << "htsim_graph: " << why << "\nsee the comment at the top of main_graph.cpp" << endl;
++    cerr << "htsim_breakout: " << why << "\nsee the comment at the top of main_graph.cpp" << endl;
+     exit(2);
+ }
+ 
+@@ -220,26 +236,44 @@
+ 
+     GraphSpec spec = GraphSpec::load(o.graph);
+     uint32_t H = spec.host_switch.size();
++    if (H == 0)
++        usage("the graph has no hosts");
++    for (double s : spec.host_speed)
++        if (s != spec.host_speed[0])
++            usage("every host needs the same speed, the one NIC rate");
++    linkspeed_bps nic = (linkspeed_bps)(linkspeed * spec.host_speed[0]);  // as GraphTopology::hostSpeed
++    if (nic != linkspeed && o.transport != "uec")
++        usage("a NIC rate other than the link rate needs -transport uec");
+ 
+     // Worst unloaded RTT: host, max_switch_hops + 1 switches, host; data out and an ACK back.
++    // Serialization in fabric wires: K at the link rate and the 2 NIC wires at L / N each. With
++    // N = L the sum is exactly K + 2.0, so rtt and bdp_pkt are htsim_graph's to the bit.
+     uint32_t wires = spec.max_switch_hops + 2;
++    double serial_wires = spec.max_switch_hops + 2.0 * linkspeed / nic;
+     simtime_picosec rtt = 2 * (wires * hop_latency + (spec.max_switch_hops + 1) * switch_latency)
+-        + timeFromSec((double)(o.mtu + 64) * 8 * wires / linkspeed);
++        + timeFromSec((double)(o.mtu + 64) * 8 * serial_wires / linkspeed);
+     uint32_t bdp_pkt = (uint32_t)ceil(timeAsSec(rtt) * linkspeed / 8 / o.mtu);
+-    if (o.queue_bdp > 0)
++    uint32_t nic_bdp_pkt = (uint32_t)ceil(timeAsSec(rtt) * nic / 8 / o.mtu);
++    int nic_queue_pkts = o.queue_pkts;  // -q sets every switch output
++    if (o.queue_bdp > 0) {
+         o.queue_pkts = (int)ceil(o.queue_bdp * bdp_pkt);
++        nic_queue_pkts = (int)ceil(o.queue_bdp * nic_bdp_pkt);
++    }
+ 
+     GraphQueues queues{};
+     queues.trim_size = 64;
+     if (o.transport == "uec") {
+         queues.qt = COMPOSITE;
+         queues.queuesize = memFromPkt(o.queue_pkts ? o.queue_pkts : bdp_pkt);
++        queues.nic_queuesize = memFromPkt(nic_queue_pkts ? nic_queue_pkts : nic_bdp_pkt);
+         queues.ecn = o.ecn;
+         queues.ecn_low = memFromPkt(ceil(bdp_pkt * 0.2));
+         queues.ecn_high = memFromPkt(ceil(bdp_pkt * 0.8));
++        queues.nic_ecn_low = memFromPkt(ceil(nic_bdp_pkt * 0.2));
++        queues.nic_ecn_high = memFromPkt(ceil(nic_bdp_pkt * 0.8));
+         UecSrc::_mtu = Packet::data_packet_size();
+         UecSrc::_mss = UecSrc::_mtu - UecSrc::_hdr_size;
+-        UecSrc::initNsccParams(rtt, linkspeed, 0, -1, true);
++        UecSrc::initNsccParams(rtt, nic, 0, -1, true);
+     } else if (o.lossy) {
+         // RoCE over drop-tail queues: a drop shows up as a gap, the sink NACKs, the source goes
+         // back N. DCQCN marks above K like the lossless case.
+@@ -261,11 +295,18 @@
+             LosslessOutputQueue::_K = (o.dcqcn_k ? o.dcqcn_k : std::max(1u, bdp_pkt / 5)) * Packet::data_packet_size();
+         }
+     }
++    if (o.transport != "uec") {  // one rate, checked above: host downlinks match the fabric
++        queues.nic_queuesize = queues.queuesize;
++        queues.nic_ecn_low = queues.ecn_low;
++        queues.nic_ecn_high = queues.ecn_high;
++    }
+ 
+     queues.watch_pfc = !o.pfc_window.empty();
+     if (queues.watch_pfc && queues.qt != LOSSLESS_INPUT)
+         usage("-pfc_window requires lossless input queues");
+     GraphTopology topo(spec, linkspeed, queues, hop_latency, switch_latency, o.seed, eventlist);
++    if (topo.hostSpeed(0) != nic)
++        usage("NIC rate differs from the topology's host speed");
+     if (!o.weights.empty())
+         topo.loadWeights(o.weights);
+     std::unordered_map<uint64_t, std::array<uint64_t, 2>> trace;
+@@ -380,6 +421,8 @@
+     out << "transport " << o.transport << " lb " << o.lb << " paths " << o.paths << "\n";
+     out << "linkspeed_bps " << linkspeed << " mtu " << o.mtu << " bdp_pkt " << bdp_pkt
+         << " rtt_ps " << rtt << " queue_bytes " << queues.queuesize << "\n";
++    out << "nic_bps " << nic << " nic_bdp_pkt " << nic_bdp_pkt << " nic_queue_bytes " << queues.nic_queuesize
++        << "\n";
+     out << "end_ps " << eventlist.now() << " events " << events << " wall_s " << wall << "\n";
+     out << "window_ps " << timeFromUs(o.window_us[0]) << " " << timeFromUs(o.window_us[1]) << "\n";
+     out << "flows " << flows.size() << "\n";
+@@ -394,17 +437,26 @@
+     std::unordered_map<flowid_t, size_t> index;
+     for (size_t i = 0; i < flows.size(); i++)
+         index[flows[i].flow_id] = i;
+-    std::vector<std::string> rows;
++    // Rows stream from the map in its iteration order, htsim_graph's row order, skipping keys of
++    // flows outside the matrix; a first pass counts them for the "trace" line.
++    uint64_t rows = 0;
++    for (const auto& entry : trace)
++        rows += index.count(entry.first >> 32);
++    out << "trace " << rows << "\n";
++    uint64_t written = 0;
+     for (const auto& [key, counts] : trace) {
+         auto it = index.find(key >> 32);
+-        if (it != index.end())
+-            rows.push_back(std::to_string(it->second) + " " + std::to_string(key & 0xffffffff) + " "
+-                           + std::to_string(counts[0]) + " " + std::to_string(counts[1]));
+-    }
+-    out << "trace " << rows.size() << "\n";
+-    for (const auto& r : rows)
+-        out << r << "\n";
+-    cerr << "htsim_graph: " << flows.size() << " flows, " << events << " events, "
++        if (it == index.end())
++            continue;
++        out << it->second << " " << (key & 0xffffffff) << " " << counts[0] << " " << counts[1] << "\n";
++        written++;
++    }
++    out.close();
++    if (written != rows || !out) {
++        cerr << "htsim_breakout: wrote " << written << " of " << rows << " trace rows to " << o.out << endl;
++        return 1;
++    }
++    cerr << "htsim_breakout: " << flows.size() << " flows, " << events << " events, "
+          << timeAsUs(eventlist.now()) << " us simulated in " << wall << " s" << endl;
+     cout.rdbuf(terminal);
+     return 0;

@@ -16,8 +16,9 @@ checks the built main.pdf for labels below 7 pt.
   function at the printed size.
 - Figure 4 redraws the P3-U5 report figure from the same stored results, with the same marks, seed
   ranges and references (LP bound, ECMP even split, max-min), and adds P3-U9's hose weights.
-- Figure 5 compares four modes on a common NIC bound in each P3-U11/P3-U17 plane.
+- Figure 5 compares four modes on a common NIC reference in each P3-U11/P3-U17 plane.
 - Figure 6 follows the paused links in the two observed P3-U13 cycles.
+- Figure 7 compares the P3-U21 four-lane RNG and Clos on the same 400 Gb/s jobs.
 """
 
 import json
@@ -37,6 +38,7 @@ from rnglab.experiments.tier_crossover_figure import lp_points
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
+import p3u21_verify  # noqa: E402
 from gate_units import p3u17  # noqa: E402
 
 OUT = ROOT / "paper" / "figures"
@@ -54,6 +56,10 @@ P3U11_RUNS = {
 P3U17_RUNS = {
     20480: RESULTS / "p3u17-clos-reps-20480" / "20261216T124910Z-de95006" / "result.json",
     81920: RESULTS / "p3u17-clos-reps-81920" / "20261216T140556Z-1d17607" / "result.json",
+}
+P3U21_RUNS = {
+    20480: RESULTS / "p3u21-packets-20480" / "20261219T090041Z-7454bbc" / "result.json",
+    81920: RESULTS / "p3u21-packets-81920" / "20261219T091838Z-bf45c02" / "result.json",
 }
 P3U13_RUNS = (
     RESULTS / "p3u13-pfc-dependencies" / "20261215T173729Z-65f9ec3" / "result.json",
@@ -177,7 +183,7 @@ def _bar(ax, x, t: dict, color: str, alpha: float, width: float, label=None) -> 
 
 def _finish(fig, axes, yticks: list, path: Path, ncols: int, top: float | None = None) -> None:
     for ax in axes.ravel():
-        ax.axhline(1.0, color="#888888", lw=0.8, label="NIC and LP bound")
+        ax.axhline(1.0, color="#888888", lw=0.8, label="NIC reference")
         ax.set_yscale("log")
         if top:
             ax.set_ylim(top=top)
@@ -186,7 +192,7 @@ def _finish(fig, axes, yticks: list, path: Path, ncols: int, top: float | None =
         ax.tick_params(colors="#444444", length=2.5, pad=1.5)
         for side in ("top", "right"):
             ax.spines[side].set_visible(False)
-    fig.supylabel("completion time / NIC bound", fontsize=8)
+    fig.supylabel("completion time / NIC reference", fontsize=8)
     legend = {}
     for ax in axes.ravel():
         for h, label in zip(*ax.get_legend_handles_labels()):
@@ -236,7 +242,7 @@ def rail_packets(pdf: Path) -> None:
     ax.set_xlim(0.965, 1.90)
     ax.set_ylim(-0.5, 3.5)
     ax.set_xticks([1, 1.2, 1.4, 1.6, 1.8], ["1.0", "1.2", "1.4", "1.6", "1.8"])
-    ax.set_xlabel("Completion time / NIC time bound", labelpad=3)
+    ax.set_xlabel("Completion time / NIC reference", labelpad=3)
     ax.axvline(1, color="#414141", lw=0.8)
     ax.grid(axis="x", color="#dddddd", lw=0.5)
     ax.set_axisbelow(True)
@@ -316,6 +322,50 @@ def pfc_cycles(pdf: Path) -> None:
     fig.savefig(pdf)
 
 
+def breakout_packets(pdf: Path) -> None:
+    """Reconstruct each paired ratio from the 400 Gb/s runs, excluding the pilot and stress jobs."""
+    fig = Figure(figsize=(COLUMNWIDTH, 2.50))
+    ax = fig.add_axes((0.177, 0.184, 0.799, 0.69))
+    ax.set_xlim(0.89, 1.87)
+    ax.set_ylim(-0.5, 3.5)
+    ax.set_xticks([1, 1.15, 1.4, 1.6, 1.8], ["1.0", "1.15", "1.4", "1.6", "1.8"])
+    ax.set_xlabel("Completion time, breakout RNG / Clos", labelpad=3)
+    ax.axvspan(0.89, 1.15, color="#eef3f7", lw=0)
+    ax.axvline(1, color="#858585", lw=0.6)
+    ax.axvline(1.15, color="#363636", lw=0.85, ls="--")
+    ax.set_axisbelow(True)
+    ax.grid(axis="x", color="#dddddd", lw=0.5)
+    for y in (0.5, 1.5, 2.5):
+        ax.axhline(y, color="#adadad" if y == 1.5 else "#d6d6d6", lw=0.6)
+    labels = []
+    modes = [("oracle", "oblivious", "Oracle / even", "#106397", "o"),
+             ("reps", "reps", "REPS / REPS", "#166746", "D"),
+             ("oblivious", "oblivious", "Even / even", "#af400f", "s")]
+    for gpus, source in P3U21_RUNS.items():
+        jobs = p3u21_verify.verify(json.loads(source.read_bytes()), gpus)
+        for work, title in (("ring", "Ring"), ("all_to_all", "MoE")):
+            y = 3 - len(labels)
+            labels.append(f"{gpus:,}\n{title}")
+            for i, (mode, control, label, color, marker) in enumerate(modes):
+                ratios = p3u21_verify.ratios(jobs, work, ("breakout", mode), ("fat_tree", control))
+                lo, mean, hi = min(ratios), np.mean(ratios), max(ratios)
+                center = y + (1 - i) * 0.29
+                ax.errorbar(mean, center, xerr=[[mean - lo], [hi - mean]], fmt=marker, ms=3.15, lw=1,
+                            capsize=1.9, color=color, label=label if y == 3 else None)
+                left = hi > 1.55
+                ax.annotate(f"{mean:.3f}", (lo if left else hi, center), xytext=(-5 if left else 5, 0),
+                            textcoords="offset points", ha="right" if left else "left", va="center",
+                            color=color, fontsize=7.1)
+    ax.set_yticks([3, 2, 1, 0], labels)
+    ax.tick_params(axis="y", length=0, pad=4)
+    ax.tick_params(axis="x", length=2, pad=3)
+    ax.spines[["top", "right", "left"]].set_visible(False)
+    ax.spines["bottom"].set_linewidth(0.6)
+    fig.legend(loc="upper center", frameon=False, ncols=3, handletextpad=0.3, handlelength=1.1,
+               columnspacing=1.25, borderaxespad=0.3)
+    fig.savefig(pdf)
+
+
 def main() -> None:
     os.environ.setdefault("SOURCE_DATE_EPOCH", "0")  # reproducible PDF dates
     OUT.mkdir(parents=True, exist_ok=True)
@@ -326,6 +376,7 @@ def main() -> None:
         weighted(OUT / "fig4-weighted.pdf")
         rail_packets(OUT / "fig5-rail-packets.pdf")
         pfc_cycles(OUT / "fig6-pfc-cycles.pdf")
+        breakout_packets(OUT / "fig7-breakout.pdf")
     for pdf in sorted(OUT.glob("*.pdf")):
         print(pdf.relative_to(ROOT), pdf.stat().st_size)
 

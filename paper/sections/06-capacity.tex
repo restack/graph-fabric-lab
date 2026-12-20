@@ -1,6 +1,6 @@
 \section{Usable capacity}\label{sec:capacity}
 
-Section~\ref{sec:cost} counted capacity under the LP split. This section asks how much of it ECMP, transports and switch weights use. On the intact Clos, agreement between LP and ECMP loads leaves open how close packet times come to the NIC bound.
+Section~\ref{sec:cost} counted capacity under the LP split. This section asks how much of it ECMP, transports and switch weights use. On the intact Clos, agreement between LP and ECMP loads leaves open how close packet times come to the NIC reference.
 
 \subsection{Collectives under LP and ECMP}\label{sec:collectives}
 
@@ -22,10 +22,10 @@ We loaded three designs where both fabrics carried the sampled permutations at f
 
 \subsection{Transport modes}\label{sec:transport}
 
-To keep the sweep affordable we simulated 1,024 GPUs (Table~\ref{tab:designs}). In the \emph{sparse} pair the RNG uses 128 switches against the three-tier tree's 160, and its NIC-to-link ratio, density and permutation LP $r$ match a 4,096-GPU RNG. In the \emph{dense} pair the RNG has short paths and more switches. RNG NICs attach per rack and tree NICs by rail. The workloads are a 100~MB ring all-reduce, a 16~MB-per-GPU MoE all-to-all whose combine phase at a GPU starts once all dispatch traffic into it has been sent, and a long-lived permutation. Every workload has LP $r \le 1$ on both fabrics, so the LP predicts the NIC bound for both (Table~\ref{tab:transport}).
+To keep the sweep affordable we simulated 1,024 GPUs (Table~\ref{tab:designs}). In the \emph{sparse} pair the RNG uses 128 switches against the three-tier tree's 160, and its NIC-to-link ratio, density and permutation LP $r$ match a 4,096-GPU RNG. In the \emph{dense} pair the RNG has short paths and more switches. RNG NICs attach per rack and tree NICs by rail. The workloads are a 100~MB ring all-reduce, a 16~MB-per-GPU MoE all-to-all whose combine phase at a GPU starts once all dispatch traffic into it has been sent, and a long-lived permutation. Every workload has LP $r \le 1$ on both fabrics, so the LP predicts the NIC reference for both (Table~\ref{tab:transport}).
 
 \begin{table}[t]
-\caption{Completion time over the NIC bound, RNG / all-rail tree, seed means, 1,024 GPUs.}
+\caption{Completion time over the NIC reference, RNG / all-rail tree, seed means, 1,024 GPUs.}
 \label{tab:transport}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -44,17 +44,17 @@ ECMP even split & 2.92 / 1.00 & 1.76 / 1.00 & 1.56 / 1.00 & 1.41 / 1.00 \\
 \end{tabular}
 \end{table}
 
-\paragraph{Single path hurts both fabrics alike} With one QP per GPU pair, both fabrics take 2--6 times the NIC bound, and the RNG takes 1.12--1.21 times as long as the tree. In a ring each NIC has one connection, and the hash lands 5--6 connections on one link. We predicted that single-path hashing alone breaks the RNG's parity with the tree and that more QPs, flowlets or spray restore it. The measured ratios narrowly miss our criterion. The sparse ring's ratio of 1.21 has a seed range of 1.07--1.38 that straddles the 1.25 threshold.
+\paragraph{Single path hurts both fabrics alike} With one QP per GPU pair, both fabrics take 2--6 times the NIC reference, and the RNG takes 1.12--1.21 times as long as the tree. In a ring each NIC has one connection, and the hash lands 5--6 connections on one link. We predicted that single-path hashing alone breaks the RNG's parity with the tree and that more QPs, flowlets or spray restore it. The measured ratios narrowly miss our criterion. The sparse ring's ratio of 1.21 has a seed range of 1.07--1.38 that straddles the 1.25 threshold.
 
-\paragraph{The sparse RNG loses throughput under multipath} Under packet spray the tree reaches 1.01--1.12 times the NIC bound. The sparse RNG's oblivious spray stays near its ECMP even split, 2.75 against 2.92 on the ring and 1.83 against 1.76 on the all-to-all. REPS reaches 2.12 on the sparse ring, which closes 41\% of the distance from the even split to the LP bound. We infer that trimming makes oblivious spray partly load-adaptive, because a packet cut at a full queue still reaches the receiver as a header and the sender resends its data on another entropy. On the long-lived permutation, the sparse RNG reaches 8.3 times the NIC bound under oblivious spray, 4.1 under REPS and 1.70 with 16 QPs, against the tree's 1.13--1.16 under spray. Ring times sit within 1--2\% on average of the max-min fluid time on each run's paths, so routing decides the ring result.
+\paragraph{The sparse RNG loses throughput under multipath} Under packet spray the tree reaches 1.01--1.12 times the NIC reference. The sparse RNG's oblivious spray stays near its ECMP even split, 2.75 against 2.92 on the ring and 1.83 against 1.76 on the all-to-all. REPS reaches 2.12 on the sparse ring, which closes 41\% of the distance from the even split to the LP bound. We infer that trimming makes oblivious spray partly load-adaptive, because a packet cut at a full queue still reaches the receiver as a header and the sender resends its data on another entropy. On the long-lived permutation, the sparse RNG reaches 8.3 times the NIC reference under oblivious spray, 4.1 under REPS and 1.70 with 16 QPs, against the tree's 1.13--1.16 under spray. Ring times sit within 1--2\% on average of the max-min fluid time on each run's paths, so routing decides the ring result.
 
 \subsection{Weighted splitting}\label{sec:weighted}
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig4-weighted.pdf}
-\caption{Completion time over the NIC bound on the 232-ToR RNG ($h=4$) and the all-rail tree (320 switches), 4,096 GPUs, log scale. Oracle weights come from the LP of the simulated matrix, agnostic weights from the LP of a uniform all-to-all, and hose weights from the topology alone. Bars are seed means with seed ranges. Diamonds mark each split's fluid time including the NIC bound and black dashes the max-min time on the run's paths. The permutation panel plots the inverse of the slowest pair's rate.}
-\Description{Bars compare ring, all-to-all and permutation times. Job-specific weights give the RNG its lowest times on both collectives. On a permutation, two of the alternative weights reach 51.4 times the NIC bound.}
+\caption{Completion time over the NIC reference on the 232-ToR RNG ($h=4$) and the all-rail tree (320 switches), 4,096 GPUs, log scale. Oracle weights come from the LP of the simulated matrix, agnostic weights from the LP of a uniform all-to-all, and hose weights from the topology alone. Bars are seed means with seed ranges. Diamonds mark each split's fluid time including the NIC reference and black dashes the max-min time on the run's paths. The permutation panel plots the inverse of the slowest pair's rate.}
+\Description{Bars compare ring, all-to-all and permutation times. Job-specific weights give the RNG its lowest times on both collectives. On a permutation, two of the alternative weights reach 51.4 times the NIC reference.}
 \label{fig:weighted}
 \end{figure*}
 
@@ -65,7 +65,7 @@ We simulated the 232-ToR sampled 1:1 RNG of \S\ref{sec:cost} at 4,096 GPUs. It u
 \paragraph{Four weight sources} \emph{Oracle} weights come from the LP of the exact matrix being simulated. The phases of each workload here have the same switch-level matrix, so one set of weights covers a run. \emph{Agnostic} weights come from one LP per graph for a uniform all-to-all among switches. Two switch-local weightings need only the topology and the source's NIC count. \emph{Shortest} sprays only to the source's neighbors nearest the destination, as RNG Appendix~B suggests for latency~\cite{rng2026}. \emph{Hose} fills the nearest neighbors first but caps each source link at $1/C_s$ of a pair's demand, where $C_s$ is the source's NIC capacity in links, so the source's own spray traffic stays within link capacity. Transit traffic also uses those links. Only the spray can be weighted by distance here. With $n/(2d^2) = 0.055$ there is one waypoint level, so every pointing next hop of a node is one hop closer to the destination.
 
 \begin{table}[t]
-\caption{Completion time over the NIC bound, 4,096 GPUs, seed means. The first row is the RNG's ECMP even-split bound. The LP bound is 1.00 everywhere.}
+\caption{Completion time over the NIC reference, 4,096 GPUs, seed means. The first row is the RNG's ECMP even-split bound. The LP bound is 1.00 everywhere.}
 \label{tab:weighted}
 \footnotesize
 \begin{tabular}{@{}lrrr@{}}
@@ -106,27 +106,27 @@ Some weights rounded to $2^b$, which exceeds the largest unsigned $b$-bit intege
 
 \subsection{Packet times on the resized RNGs}\label{sec:planes}
 
-Do the designs that save 27.6\% of switches also deliver comparable packet times? We simulated one complete rail from each eight-rail layout in Table~\ref{tab:crossoveraudit}. At 20,480 GPUs the plane connects 2,560 NICs through 147 RNG switches ($d=46$) or 203 Clos switches. At 81,920 GPUs it connects 10,240 NICs through 291 RNG switches ($d=92$) or 402 Clos switches. Both RNGs use $p=3,h=4$.
+We first tested the logical regular graphs with 100~Gb/s NICs and links, simulating one complete rail from each eight-rail layout in Table~\ref{tab:crossoveraudit}. At 20,480 GPUs the plane connects 2,560 NICs through 147 RNG switches ($d=46$) or 203 Clos switches. At 81,920 GPUs it connects 10,240 NICs through 291 RNG switches ($d=92$) or 402 Clos switches. Both RNGs use $p=3,h=4$.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig5-rail-packets.pdf}
-\caption{One rail of each resized design. Each point gives the mean of three completion times normalized by the same seed's NIC bound. Bars span the seeds. Rows identify the full cluster size and collective. The vertical line marks the NIC bound. Lower is faster.}
-\Description{The RNG with job-specific weights is closest to the NIC bound on all four workloads. The two Clos modes lie between the oracle and even-spray RNG times. REPS shortens the mean time on both MoE workloads and increases it on the larger ring.}
+\caption{One rail of each logical design at 100~Gb/s. Each point gives the mean of three completion times normalized by the same seed's NIC reference. Bars span the seeds. Rows identify the full cluster size and collective. The vertical line marks the NIC reference. Lower is faster.}
+\Description{The RNG with job-specific weights is closest to the NIC reference on all four workloads. The two Clos modes lie between the oracle and even-spray RNG times. REPS shortens the mean time on both MoE workloads and increases it on the larger ring.}
 \label{fig:railpackets}
 \end{figure}
 
 We kept the full job's traffic on that rail. Each ring edge carries $2(G-1)/G$ times 100~MB divided by eight. Each GPU splits 16~MB evenly over eight MoE group members on the same rail. Seven shares cross the network in each direction, for 14~MB each in dispatch and combine. For each seed we used the same server order or groups on both fabrics. We paired each RNG time with the corresponding Clos time and required the mean ratio to be at most 1.15 on \emph{each} collective.
 
-\paragraph{Common NIC bound} We first ran even spray with 32,768 entropies on both fabrics and oracle spray on the RNG. All 36 packet runs finished without missing traces or forbidden hops. The solver reported optimal solutions for all 24 reference LPs. We then ran REPS with 256 entropies on the same Clos layouts for all 12 workload--seed pairs. Three even-spray controls reproduced the archived runs, including event counts. All 12 Clos LPs matched the original solutions.
+\paragraph{Common NIC reference} We first ran even spray with 32,768 entropies on both fabrics and oracle spray on the RNG. All 36 packet runs finished without missing traces or forbidden hops. The solver reported optimal solutions for all 24 reference LPs. We then ran REPS with 256 entropies on the same Clos layouts for all 12 workload--seed pairs. Three even-spray controls reproduced the archived runs, including event counts. All 12 Clos LPs matched the original solutions.
 
-Figure~\ref{fig:railpackets} puts all four modes on a common scale. Mean times in units of $\tnic$ spanned 1.71--1.77 on the RNG and 1.18--1.45 on the Clos under even spray. Clos REPS took 1.17--1.39 and the oracle RNG took 1.01--1.13. On the larger MoE job the oracle averaged 2.31~ms, Clos REPS 3.16~ms and even-spray Clos 3.30~ms, against the same 2.28~ms NIC bound.
+Figure~\ref{fig:railpackets} puts all four modes on a common scale. Mean times in units of $\tnic$ spanned 1.71--1.77 on the RNG and 1.18--1.45 on the Clos under even spray. Clos REPS took 1.17--1.39 and the oracle RNG took 1.01--1.13. On the larger MoE job the oracle averaged 2.31~ms, Clos REPS 3.16~ms and even-spray Clos 3.30~ms, against the same 2.28~ms NIC reference.
 
 \paragraph{How much did REPS change the comparison?} With even spray on both fabrics, mean paired RNG-to-Clos ratios were 1.464 and 1.293 at 20,480 GPUs (ring and MoE), and 1.500 and 1.211 at 81,920. Changing only the RNG to oracle weights gave 0.961 and 0.764, then 0.959 and 0.699. With REPS on the Clos, even-spray RNG ratios ranged from 1.271 to 1.476 and oracle ratios from 0.734 to 0.968 (Table~\ref{tab:adaptive}).
 
 Only the smaller MoE job met our criterion for a faster Clos under REPS, a mean paired ratio to even spray of at most 0.95 with all seeds below one. Its mean was 0.945, with one seed at 0.996. On the larger MoE job the three ratios were 0.872, 0.992 and 1.008. Both ring means were within 2\% of parity.
 
-The oracle met the 1.15 limit against either Clos mode. This was predictable once its mean time was below $1.15\tnic$, since even an ideal Clos needs at least $\tnic$. The stronger observation is that it finished sooner than Clos REPS in all 12 pairs. The Clos has $r_{\mathrm{ECMP}}=1$ on the larger MoE job, yet packets take longer than the NIC bound. The RNG has spare capacity and its oracle knows the demand. The two Clos modes also differ in entropy count, and we did not run REPS on the RNG at these sizes. These comparisons cannot isolate a topology advantage.
+The oracle met the 1.15 limit against either Clos mode and finished sooner than Clos REPS in all 12 pairs. The Clos has $r_{\mathrm{ECMP}}=1$ on the larger MoE job, yet packets take longer than the NIC reference. The RNG has spare capacity and its oracle knows the demand. The two Clos modes also differ in entropy count, and this 100~Gb/s study ran REPS only on the Clos. These comparisons cannot isolate a topology advantage.
 
 \subsection{Circular waits under priority flow control}\label{sec:pfc}
 
@@ -185,3 +185,23 @@ At 12 GPU racks both constructions passed all 15 background samples (Table~\ref{
 All 45 cases met the $1+10^{-4}$ limit. Without reservations $r^*$ ranged from 0.756 to 0.771, and with inside centers from 0.903 to 0.926 (rounded). With outside centers the cut gave $r^*\geq 1$ and the paths gave $r^*<1+2\times10^{-10}$. Thus the 25 overloads in the two reserved layouts arose from the Spraypoint path restriction on these samples.
 
 A separate post-hoc construction established $r^*=1$ exactly in all 15 outside cases. Each center sent and received one unit on each of its eight remaining links. We routed the residual demands on the graph without the centers and verified peak load below 0.917 there. This meets the cut bound but leaves no spare capacity at the centers. Only the GPU group has an all-demand guarantee. The background routes depend on the permutation.
+
+\subsection{Spraypoint on four-lane ports}\label{sec:breakout}
+
+Can one 400~Gb/s NIC use several 100~Gb/s lanes, and does doing so preserve job completion time? We simulated one rail of each breakout design in \S\ref{sec:wiring}. We reran both controls, the regular RNG and the wired Clos, with 400~Gb/s links. All three fabrics used 400~Gb/s NICs and the same sender--receiver matrices as in \S\ref{sec:planes}. Each active lane has its own hash choice and output queue. Even spray samples lanes uniformly. The oracle divides each neighbor's LP share among its parallel lanes before rounding. REPS reuses entropies on the uniform tables.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig7-breakout.pdf}
+\caption{One rail at 400~Gb/s per NIC. The legend lists the breakout RNG policy first and its Clos control second. Points give means of three paired time ratios and bars span the seeds. Means at or below 1.15 (shaded) meet the target for that workload.}
+\Description{Both scales show the same order. Only oracle weights on the breakout RNG meet the time target. With REPS on both fabrics the ratios range from 1.31 to 1.63 and with even spray from 1.47 to 1.76.}
+\label{fig:breakout}
+\end{figure}
+
+\paragraph{Two collectives} We again required the mean paired ratio to be at most 1.15 on both the ring and MoE. Even spray on both fabrics missed on all four size--workload combinations. REPS on both reduced the ratios but still missed all four (Figure~\ref{fig:breakout}). Only the oracle met the criterion. Across sizes it delivered 356~Gb/s of payload per NIC on the ring and 378--379~Gb/s on MoE, against 353--354 and 360~Gb/s on the even-spray Clos (Table~\ref{tab:breakoutpayload}). The oracle also met the target against Clos REPS. Only the RNG received job-specific weights. Its rounded tables gave mean peak fluid loads of 0.680--0.687 on the ring and 0.544--0.549 on MoE, against 1.00 on the even-split Clos. The time ratios cannot isolate the effect of topology.
+
+Holding the oracle policy fixed across the two RNGs, breakout took 5.38\% longer on the smaller ring and 4.90\% longer on the larger one. The corresponding MoE penalties were 0.45\% and 0.53\%. The regular graph thus slightly overstated oracle performance, especially on the ring. With REPS on both the regular RNG and Clos, mean time ratios were 1.28--1.61.
+
+\paragraph{One connection versus the whole job} Of the 18 reassignments in \S\ref{sec:wiring}, we replayed the six from wiring seeds 1--3, sending 16~MB in one connection per NIC. All six had feasible fluid flows. With a fixed path, the fastest of 38,400 inter-rack connections reached 97.87~Gb/s. With even spray, REPS or the oracle, every connection exceeded 100~Gb/s in each mode. The oracle's mean time ratios to the sole control, even-spray Clos, were 1.174 and 1.165. All six ratios exceeded 1.15, a descriptive comparison outside the planned collective test.
+
+\paragraph{Which weights mattered?} We replayed the installed integer tables as fluid splits after the packet runs. In the twelve collective inputs, the oracle changed only first-hop weights. All inter-rack demand took one or two hops, whereas even splitting sent about 28\% over three. For the stress permutations, 30--32\% still took three hops on average. Keeping the first hop fixed and restoring even splitting downstream raised peak load from 0.969--0.977 to 2.729--3.515. We did not reoptimize the first hop in this test.

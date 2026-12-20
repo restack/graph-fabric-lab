@@ -1,0 +1,1187 @@
+2026-12-19 12:09:18,365 INFO experiment p3u20-screen kind physical_screen seeds [1, 2, 3]
+2026-12-19 12:09:18,365 INFO git commit 924721ef622f4fe5af3b06062bbbfe667f9595be
+2026-12-19 12:09:19,284 INFO 20480 GPUs n 80 seed 1: wiring failed (trunks_exceed_cports: trunk counts [9, 9, 9, 9, 9, 9, 9, 9, 9, 9] exceed panel c-ports [8, 8, 8, 8, 8, 8, 8, 8, 8, 8]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,284 INFO 20480 GPUs n 80 d 32 seed 1: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,284 INFO 20480 GPUs n 80 seed 2: wiring failed (trunks_exceed_cports: trunk counts [9, 9, 9, 9, 9, 9, 9, 9, 9, 9] exceed panel c-ports [8, 8, 8, 8, 8, 8, 8, 8, 8, 8]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,284 INFO 20480 GPUs n 80 d 32 seed 2: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,285 INFO 20480 GPUs n 80 seed 3: wiring failed (trunks_exceed_cports: trunk counts [9, 9, 9, 9, 9, 9, 9, 9, 9, 9] exceed panel c-ports [8, 8, 8, 8, 8, 8, 8, 8, 8, 8]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,285 INFO 20480 GPUs n 80 d 32 seed 3: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,285 INFO 20480 GPUs n 81 seed 1: wiring failed (trunks_exceed_cports: trunk counts [9, 9, 9, 9, 9, 9, 9, 9, 9, 9] exceed panel c-ports [12, 8, 8, 8, 8, 8, 8, 8, 8, 8]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,285 INFO 20480 GPUs n 81 d 32 seed 1: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,285 INFO 20480 GPUs n 81 seed 2: wiring failed (trunks_exceed_cports: trunk counts [9, 9, 9, 9, 9, 9, 9, 9, 9, 9] exceed panel c-ports [12, 8, 8, 8, 8, 8, 8, 8, 8, 8]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,285 INFO 20480 GPUs n 81 d 32 seed 2: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,285 INFO 20480 GPUs n 81 seed 3: wiring failed (trunks_exceed_cports: trunk counts [9, 9, 9, 9, 9, 9, 9, 9, 9, 9] exceed panel c-ports [12, 8, 8, 8, 8, 8, 8, 8, 8, 8]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,285 INFO 20480 GPUs n 81 d 32 seed 3: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,285 INFO 20480 GPUs n 82 seed 1: wiring failed (trunks_exceed_cports: trunk counts [10, 10, 9, 9, 9, 9, 9, 9, 9, 9] exceed panel c-ports [12, 12, 8, 8, 8, 8, 8, 8, 8, 8]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,285 INFO 20480 GPUs n 82 d 32 seed 1: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,285 INFO 20480 GPUs n 82 seed 2: wiring failed (trunks_exceed_cports: trunk counts [10, 10, 9, 9, 9, 9, 9, 9, 9, 9] exceed panel c-ports [12, 12, 8, 8, 8, 8, 8, 8, 8, 8]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,285 INFO 20480 GPUs n 82 d 32 seed 2: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,285 INFO 20480 GPUs n 82 seed 3: wiring failed (trunks_exceed_cports: trunk counts [10, 10, 9, 9, 9, 9, 9, 9, 9, 9] exceed panel c-ports [12, 12, 8, 8, 8, 8, 8, 8, 8, 8]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,285 INFO 20480 GPUs n 82 d 32 seed 3: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,285 INFO 20480 GPUs n 83 seed 1: wiring failed (trunks_exceed_cports: trunk counts [11, 11, 11, 9, 9, 9, 9, 9, 9, 9] exceed panel c-ports [12, 12, 12, 8, 8, 8, 8, 8, 8, 8]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,286 INFO 20480 GPUs n 83 d 32 seed 1: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,286 INFO 20480 GPUs n 83 seed 2: wiring failed (trunks_exceed_cports: trunk counts [11, 11, 11, 9, 9, 9, 9, 9, 9, 9] exceed panel c-ports [12, 12, 12, 8, 8, 8, 8, 8, 8, 8]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,286 INFO 20480 GPUs n 83 d 32 seed 2: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,286 INFO 20480 GPUs n 83 seed 3: wiring failed (trunks_exceed_cports: trunk counts [11, 11, 11, 9, 9, 9, 9, 9, 9, 9] exceed panel c-ports [12, 12, 12, 8, 8, 8, 8, 8, 8, 8]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,286 INFO 20480 GPUs n 83 d 32 seed 3: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,286 INFO 20480 GPUs n 84 seed 1: wiring failed (trunks_exceed_cports: trunk counts [12, 12, 12, 12, 9, 9, 9, 9, 9, 9] exceed panel c-ports [12, 12, 12, 12, 8, 8, 8, 8, 8, 8]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,286 INFO 20480 GPUs n 84 d 32 seed 1: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,286 INFO 20480 GPUs n 84 seed 2: wiring failed (trunks_exceed_cports: trunk counts [12, 12, 12, 12, 9, 9, 9, 9, 9, 9] exceed panel c-ports [12, 12, 12, 12, 8, 8, 8, 8, 8, 8]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,286 INFO 20480 GPUs n 84 d 32 seed 2: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,286 INFO 20480 GPUs n 84 seed 3: wiring failed (trunks_exceed_cports: trunk counts [12, 12, 12, 12, 9, 9, 9, 9, 9, 9] exceed panel c-ports [12, 12, 12, 12, 8, 8, 8, 8, 8, 8]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,286 INFO 20480 GPUs n 84 d 32 seed 3: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,286 INFO 20480 GPUs n 85 seed 1: wiring failed (trunks_exceed_cports: trunk counts [9, 9, 9, 9, 9, 9, 9, 9, 9, 9] exceed panel c-ports [12, 12, 12, 12, 12, 8, 8, 8, 8, 8]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,286 INFO 20480 GPUs n 85 d 32 seed 1: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,286 INFO 20480 GPUs n 85 seed 2: wiring failed (trunks_exceed_cports: trunk counts [9, 9, 9, 9, 9, 9, 9, 9, 9, 9] exceed panel c-ports [12, 12, 12, 12, 12, 8, 8, 8, 8, 8]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,286 INFO 20480 GPUs n 85 d 32 seed 2: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,287 INFO 20480 GPUs n 85 seed 3: wiring failed (trunks_exceed_cports: trunk counts [9, 9, 9, 9, 9, 9, 9, 9, 9, 9] exceed panel c-ports [12, 12, 12, 12, 12, 8, 8, 8, 8, 8]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,287 INFO 20480 GPUs n 85 d 32 seed 3: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,287 INFO 20480 GPUs n 86 seed 1: wiring failed (trunks_exceed_cports: trunk counts [9, 9, 9, 9, 9, 9, 9, 9, 9, 9] exceed panel c-ports [12, 12, 12, 12, 12, 12, 8, 8, 8, 8]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,287 INFO 20480 GPUs n 86 d 32 seed 1: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,287 INFO 20480 GPUs n 86 seed 2: wiring failed (trunks_exceed_cports: trunk counts [9, 9, 9, 9, 9, 9, 9, 9, 9, 9] exceed panel c-ports [12, 12, 12, 12, 12, 12, 8, 8, 8, 8]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,287 INFO 20480 GPUs n 86 d 32 seed 2: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,287 INFO 20480 GPUs n 86 seed 3: wiring failed (trunks_exceed_cports: trunk counts [9, 9, 9, 9, 9, 9, 9, 9, 9, 9] exceed panel c-ports [12, 12, 12, 12, 12, 12, 8, 8, 8, 8]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,287 INFO 20480 GPUs n 86 d 32 seed 3: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,287 INFO 20480 GPUs n 87 seed 1: wiring failed (trunks_exceed_cports: trunk counts [9, 9, 9, 9, 9, 9, 9, 9, 9, 9] exceed panel c-ports [12, 12, 12, 12, 12, 12, 12, 8, 8, 8]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,287 INFO 20480 GPUs n 87 d 32 seed 1: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,287 INFO 20480 GPUs n 87 seed 2: wiring failed (trunks_exceed_cports: trunk counts [9, 9, 9, 9, 9, 9, 9, 9, 9, 9] exceed panel c-ports [12, 12, 12, 12, 12, 12, 12, 8, 8, 8]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,287 INFO 20480 GPUs n 87 d 32 seed 2: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,287 INFO 20480 GPUs n 87 seed 3: wiring failed (trunks_exceed_cports: trunk counts [9, 9, 9, 9, 9, 9, 9, 9, 9, 9] exceed panel c-ports [12, 12, 12, 12, 12, 12, 12, 8, 8, 8]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,287 INFO 20480 GPUs n 87 d 32 seed 3: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,287 INFO 20480 GPUs n 88 seed 1: wiring failed (trunks_exceed_cports: trunk counts [9, 9, 9, 9, 9, 9, 9, 9, 9, 9] exceed panel c-ports [12, 12, 12, 12, 12, 12, 12, 12, 8, 8]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,287 INFO 20480 GPUs n 88 d 32 seed 1: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,287 INFO 20480 GPUs n 88 seed 2: wiring failed (trunks_exceed_cports: trunk counts [9, 9, 9, 9, 9, 9, 9, 9, 9, 9] exceed panel c-ports [12, 12, 12, 12, 12, 12, 12, 12, 8, 8]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,288 INFO 20480 GPUs n 88 d 32 seed 2: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,288 INFO 20480 GPUs n 88 seed 3: wiring failed (trunks_exceed_cports: trunk counts [9, 9, 9, 9, 9, 9, 9, 9, 9, 9] exceed panel c-ports [12, 12, 12, 12, 12, 12, 12, 12, 8, 8]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,288 INFO 20480 GPUs n 88 d 32 seed 3: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,288 INFO 20480 GPUs n 89 seed 1: wiring failed (trunks_exceed_cports: trunk counts [9, 9, 9, 9, 9, 9, 9, 9, 9, 9] exceed panel c-ports [12, 12, 12, 12, 12, 12, 12, 12, 12, 8]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,288 INFO 20480 GPUs n 89 d 32 seed 1: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,288 INFO 20480 GPUs n 89 seed 2: wiring failed (trunks_exceed_cports: trunk counts [9, 9, 9, 9, 9, 9, 9, 9, 9, 9] exceed panel c-ports [12, 12, 12, 12, 12, 12, 12, 12, 12, 8]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,288 INFO 20480 GPUs n 89 d 32 seed 2: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,288 INFO 20480 GPUs n 89 seed 3: wiring failed (trunks_exceed_cports: trunk counts [9, 9, 9, 9, 9, 9, 9, 9, 9, 9] exceed panel c-ports [12, 12, 12, 12, 12, 12, 12, 12, 12, 8]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,288 INFO 20480 GPUs n 89 d 32 seed 3: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,292 INFO 20480 GPUs n 90 d 32 seed 1: overloaded, links 1333 of 1440, R1 7356 vs U 2666, r* 2.568562
+2026-12-19 12:09:19,295 INFO 20480 GPUs n 90 d 32 seed 2: overloaded, links 1340 of 1440, R1 7382 vs U 2680, r* 2.578912
+2026-12-19 12:09:19,298 INFO 20480 GPUs n 90 d 32 seed 3: overloaded, links 1340 of 1440, R1 7382 vs U 2680, r* 2.578912
+2026-12-19 12:09:19,302 INFO 20480 GPUs n 91 d 32 seed 1: overloaded, links 1353 of 1456, R1 7361 vs U 2706, r* 2.538843
+2026-12-19 12:09:19,305 INFO 20480 GPUs n 91 d 32 seed 2: overloaded, links 1359 of 1456, R1 7389 vs U 2718, r* 2.552343
+2026-12-19 12:09:19,308 INFO 20480 GPUs n 91 d 32 seed 3: overloaded, links 1361 of 1456, R1 7384 vs U 2722, r* 2.544732
+2026-12-19 12:09:19,311 INFO 20480 GPUs n 92 d 36 seed 1: overloaded, links 1592 of 1656, R1 7202 vs U 3184, r* 2.097215
+2026-12-19 12:09:19,315 INFO 20480 GPUs n 92 d 36 seed 2: overloaded, links 1593 of 1656, R1 7254 vs U 3186, r* 2.126246
+2026-12-19 12:09:19,318 INFO 20480 GPUs n 92 d 36 seed 3: overloaded, links 1602 of 1656, R1 7184 vs U 3204, r* 2.075676
+2026-12-19 12:09:19,321 INFO 20480 GPUs n 93 d 36 seed 1: overloaded, links 1613 of 1674, R1 7175 vs U 3226, r* 2.058429
+2026-12-19 12:09:19,325 INFO 20480 GPUs n 93 d 36 seed 2: overloaded, links 1614 of 1674, R1 7217 vs U 3228, r* 2.080737
+2026-12-19 12:09:19,328 INFO 20480 GPUs n 93 d 36 seed 3: overloaded, links 1623 of 1674, R1 7189 vs U 3246, r* 2.055124
+2026-12-19 12:09:19,331 INFO 20480 GPUs n 94 d 36 seed 1: overloaded, links 1633 of 1692, R1 7189 vs U 3266, r* 2.044184
+2026-12-19 12:09:19,335 INFO 20480 GPUs n 94 d 36 seed 2: overloaded, links 1635 of 1692, R1 7228 vs U 3270, r* 2.063407
+2026-12-19 12:09:19,338 INFO 20480 GPUs n 94 d 36 seed 3: overloaded, links 1641 of 1692, R1 7182 vs U 3282, r* 2.031746
+2026-12-19 12:09:19,341 INFO 20480 GPUs n 95 d 36 seed 1: overloaded, links 1655 of 1710, R1 7205 vs U 3310, r* 2.029062
+2026-12-19 12:09:19,345 INFO 20480 GPUs n 95 d 36 seed 2: overloaded, links 1656 of 1710, R1 7246 vs U 3312, r* 2.050187
+2026-12-19 12:09:19,348 INFO 20480 GPUs n 95 d 36 seed 3: overloaded, links 1663 of 1710, R1 7194 vs U 3326, r* 2.014690
+2026-12-19 12:09:19,352 INFO 20480 GPUs n 96 d 36 seed 1: overloaded, links 1676 of 1728, R1 7184 vs U 3352, r* 1.995842
+2026-12-19 12:09:19,355 INFO 20480 GPUs n 96 d 36 seed 2: overloaded, links 1674 of 1728, R1 7218 vs U 3348, r* 2.015748
+2026-12-19 12:09:19,359 INFO 20480 GPUs n 96 d 36 seed 3: overloaded, links 1685 of 1728, R1 7174 vs U 3370, r* 1.981424
+2026-12-19 12:09:19,362 INFO 20480 GPUs n 97 d 36 seed 1: overloaded, links 1696 of 1746, R1 7171 vs U 3392, r* 1.968726
+2026-12-19 12:09:19,366 INFO 20480 GPUs n 97 d 36 seed 2: overloaded, links 1694 of 1746, R1 7183 vs U 3388, r* 1.976834
+2026-12-19 12:09:19,369 INFO 20480 GPUs n 97 d 36 seed 3: overloaded, links 1706 of 1746, R1 7168 vs U 3412, r* 1.957187
+2026-12-19 12:09:19,373 INFO 20480 GPUs n 98 d 36 seed 1: overloaded, links 1715 of 1764, R1 7187 vs U 3430, r* 1.957685
+2026-12-19 12:09:19,376 INFO 20480 GPUs n 98 d 36 seed 2: overloaded, links 1712 of 1764, R1 7226 vs U 3424, r* 1.980402
+2026-12-19 12:09:19,380 INFO 20480 GPUs n 98 d 36 seed 3: overloaded, links 1725 of 1764, R1 7168 vs U 3450, r* 1.938415
+2026-12-19 12:09:19,383 INFO 20480 GPUs n 99 d 36 seed 1: overloaded, links 1735 of 1782, R1 7202 vs U 3470, r* 1.945289
+2026-12-19 12:09:19,387 INFO 20480 GPUs n 99 d 36 seed 2: overloaded, links 1732 of 1782, R1 7232 vs U 3464, r* 1.963190
+2026-12-19 12:09:19,391 INFO 20480 GPUs n 99 d 36 seed 3: overloaded, links 1746 of 1782, R1 7171 vs U 3492, r* 1.919520
+2026-12-19 12:09:19,394 INFO 20480 GPUs n 100 d 36 seed 1: overloaded, links 1755 of 1800, R1 7178 vs U 3510, r* 1.914257
+2026-12-19 12:09:19,398 INFO 20480 GPUs n 100 d 36 seed 2: overloaded, links 1752 of 1800, R1 7220 vs U 3504, r* 1.937437
+2026-12-19 12:09:19,401 INFO 20480 GPUs n 100 d 36 seed 3: overloaded, links 1765 of 1800, R1 7166 vs U 3530, r* 1.899110
+2026-12-19 12:09:19,402 INFO 20480 GPUs n 101 seed 1: wiring failed (trunks_exceed_cports: trunk counts [18, 10, 10, 10, 10, 10, 10, 10, 10, 10] exceed panel c-ports [16, 12, 12, 12, 12, 12, 12, 12, 12, 12]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,402 INFO 20480 GPUs n 101 d 36 seed 1: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,402 INFO 20480 GPUs n 101 seed 2: wiring failed (trunks_exceed_cports: trunk counts [18, 10, 10, 10, 10, 10, 10, 10, 10, 10] exceed panel c-ports [16, 12, 12, 12, 12, 12, 12, 12, 12, 12]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,402 INFO 20480 GPUs n 101 d 36 seed 2: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,402 INFO 20480 GPUs n 101 seed 3: wiring failed (trunks_exceed_cports: trunk counts [18, 10, 10, 10, 10, 10, 10, 10, 10, 10] exceed panel c-ports [16, 12, 12, 12, 12, 12, 12, 12, 12, 12]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,402 INFO 20480 GPUs n 101 d 36 seed 3: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,402 INFO 20480 GPUs n 102 seed 1: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 11, 11, 11, 11, 11, 11, 11, 11] exceed panel c-ports [16, 16, 12, 12, 12, 12, 12, 12, 12, 12]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,402 INFO 20480 GPUs n 102 d 36 seed 1: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,402 INFO 20480 GPUs n 102 seed 2: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 11, 11, 11, 11, 11, 11, 11, 11] exceed panel c-ports [16, 16, 12, 12, 12, 12, 12, 12, 12, 12]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,402 INFO 20480 GPUs n 102 d 36 seed 2: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,402 INFO 20480 GPUs n 102 seed 3: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 11, 11, 11, 11, 11, 11, 11, 11] exceed panel c-ports [16, 16, 12, 12, 12, 12, 12, 12, 12, 12]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,402 INFO 20480 GPUs n 102 d 36 seed 3: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,406 INFO 20480 GPUs n 103 d 36 seed 1: overloaded, links 1771 of 1854, R1 7250 vs U 3542, r* 1.933535
+2026-12-19 12:09:19,410 INFO 20480 GPUs n 103 d 36 seed 2: overloaded, links 1794 of 1854, R1 7245 vs U 3588, r* 1.909023
+2026-12-19 12:09:19,414 INFO 20480 GPUs n 103 d 36 seed 3: overloaded, links 1798 of 1854, R1 7215 vs U 3596, r* 1.891160
+2026-12-19 12:09:19,417 INFO 20480 GPUs n 104 d 36 seed 1: overloaded, links 1801 of 1872, R1 7204 vs U 3602, r* 1.883276
+2026-12-19 12:09:19,421 INFO 20480 GPUs n 104 d 36 seed 2: overloaded, links 1799 of 1872, R1 7212 vs U 3598, r* 1.888834
+2026-12-19 12:09:19,425 INFO 20480 GPUs n 104 d 36 seed 3: overloaded, links 1777 of 1872, R1 7212 vs U 3554, r* 1.909498
+2026-12-19 12:09:19,429 INFO 20480 GPUs n 105 d 36 seed 1: overloaded, links 1803 of 1890, R1 7238 vs U 3606, r* 1.897233
+2026-12-19 12:09:19,433 INFO 20480 GPUs n 105 d 36 seed 2: overloaded, links 1798 of 1890, R1 7239 vs U 3596, r* 1.902403
+2026-12-19 12:09:19,437 INFO 20480 GPUs n 105 d 36 seed 3: overloaded, links 1811 of 1890, R1 7207 vs U 3622, r* 1.875458
+2026-12-19 12:09:19,440 INFO 20480 GPUs n 106 d 36 seed 1: overloaded, links 1820 of 1908, R1 7258 vs U 3640, r* 1.890694
+2026-12-19 12:09:19,444 INFO 20480 GPUs n 106 d 36 seed 2: overloaded, links 1813 of 1908, R1 7278 vs U 3626, r* 1.906653
+2026-12-19 12:09:19,448 INFO 20480 GPUs n 106 d 36 seed 3: overloaded, links 1819 of 1908, R1 7260 vs U 3638, r* 1.892558
+2026-12-19 12:09:19,448 INFO 20480 GPUs n 107 seed 1: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,448 INFO 20480 GPUs n 107 d 40 seed 1: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,449 INFO 20480 GPUs n 107 seed 2: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,449 INFO 20480 GPUs n 107 d 40 seed 2: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,449 INFO 20480 GPUs n 107 seed 3: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,449 INFO 20480 GPUs n 107 d 40 seed 3: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,449 INFO 20480 GPUs n 108 seed 1: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,449 INFO 20480 GPUs n 108 d 40 seed 1: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,449 INFO 20480 GPUs n 108 seed 2: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,449 INFO 20480 GPUs n 108 d 40 seed 2: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,449 INFO 20480 GPUs n 108 seed 3: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,449 INFO 20480 GPUs n 108 d 40 seed 3: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,449 INFO 20480 GPUs n 109 seed 1: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,449 INFO 20480 GPUs n 109 d 40 seed 1: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,449 INFO 20480 GPUs n 109 seed 2: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,449 INFO 20480 GPUs n 109 d 40 seed 2: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,449 INFO 20480 GPUs n 109 seed 3: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,449 INFO 20480 GPUs n 109 d 40 seed 3: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,450 INFO 20480 GPUs n 110 seed 1: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,450 INFO 20480 GPUs n 110 d 40 seed 1: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,450 INFO 20480 GPUs n 110 seed 2: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,450 INFO 20480 GPUs n 110 d 40 seed 2: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,450 INFO 20480 GPUs n 110 seed 3: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,450 INFO 20480 GPUs n 110 d 40 seed 3: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,450 INFO 20480 GPUs n 111 seed 1: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,450 INFO 20480 GPUs n 111 d 40 seed 1: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,450 INFO 20480 GPUs n 111 seed 2: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,450 INFO 20480 GPUs n 111 d 40 seed 2: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,450 INFO 20480 GPUs n 111 seed 3: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,450 INFO 20480 GPUs n 111 d 40 seed 3: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,450 INFO 20480 GPUs n 112 seed 1: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,450 INFO 20480 GPUs n 112 d 40 seed 1: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,450 INFO 20480 GPUs n 112 seed 2: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,450 INFO 20480 GPUs n 112 d 40 seed 2: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,451 INFO 20480 GPUs n 112 seed 3: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,451 INFO 20480 GPUs n 112 d 40 seed 3: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,451 INFO 20480 GPUs n 113 seed 1: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,451 INFO 20480 GPUs n 113 d 40 seed 1: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,451 INFO 20480 GPUs n 113 seed 2: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,451 INFO 20480 GPUs n 113 d 40 seed 2: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,451 INFO 20480 GPUs n 113 seed 3: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,451 INFO 20480 GPUs n 113 d 40 seed 3: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,451 INFO 20480 GPUs n 114 seed 1: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,451 INFO 20480 GPUs n 114 d 40 seed 1: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,451 INFO 20480 GPUs n 114 seed 2: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,451 INFO 20480 GPUs n 114 d 40 seed 2: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,451 INFO 20480 GPUs n 114 seed 3: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,451 INFO 20480 GPUs n 114 d 40 seed 3: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,451 INFO 20480 GPUs n 115 seed 1: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,451 INFO 20480 GPUs n 115 d 40 seed 1: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,452 INFO 20480 GPUs n 115 seed 2: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,452 INFO 20480 GPUs n 115 d 40 seed 2: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,452 INFO 20480 GPUs n 115 seed 3: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,452 INFO 20480 GPUs n 115 d 40 seed 3: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,452 INFO 20480 GPUs n 116 seed 1: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,452 INFO 20480 GPUs n 116 d 40 seed 1: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,452 INFO 20480 GPUs n 116 seed 2: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,452 INFO 20480 GPUs n 116 d 40 seed 2: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,452 INFO 20480 GPUs n 116 seed 3: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,452 INFO 20480 GPUs n 116 d 40 seed 3: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,452 INFO 20480 GPUs n 117 seed 1: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,452 INFO 20480 GPUs n 117 d 40 seed 1: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,452 INFO 20480 GPUs n 117 seed 2: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,452 INFO 20480 GPUs n 117 d 40 seed 2: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,452 INFO 20480 GPUs n 117 seed 3: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,452 INFO 20480 GPUs n 117 d 40 seed 3: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,453 INFO 20480 GPUs n 118 seed 1: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,453 INFO 20480 GPUs n 118 d 40 seed 1: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,453 INFO 20480 GPUs n 118 seed 2: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,453 INFO 20480 GPUs n 118 d 40 seed 2: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,453 INFO 20480 GPUs n 118 seed 3: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,453 INFO 20480 GPUs n 118 d 40 seed 3: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,453 INFO 20480 GPUs n 119 seed 1: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,453 INFO 20480 GPUs n 119 d 40 seed 1: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,453 INFO 20480 GPUs n 119 seed 2: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,453 INFO 20480 GPUs n 119 d 40 seed 2: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,453 INFO 20480 GPUs n 119 seed 3: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,453 INFO 20480 GPUs n 119 d 40 seed 3: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,453 INFO 20480 GPUs n 120 seed 1: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,453 INFO 20480 GPUs n 120 d 40 seed 1: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,453 INFO 20480 GPUs n 120 seed 2: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,453 INFO 20480 GPUs n 120 d 40 seed 2: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,454 INFO 20480 GPUs n 120 seed 3: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [16, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,454 INFO 20480 GPUs n 120 d 40 seed 3: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,454 INFO 20480 GPUs n 121 seed 1: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [20, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,454 INFO 20480 GPUs n 121 d 40 seed 1: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,454 INFO 20480 GPUs n 121 seed 2: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [20, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,454 INFO 20480 GPUs n 121 d 40 seed 2: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,454 INFO 20480 GPUs n 121 seed 3: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [20, 16, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,454 INFO 20480 GPUs n 121 d 40 seed 3: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,454 INFO 20480 GPUs n 122 seed 1: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [20, 20, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,454 INFO 20480 GPUs n 122 d 40 seed 1: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,454 INFO 20480 GPUs n 122 seed 2: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [20, 20, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,454 INFO 20480 GPUs n 122 d 40 seed 2: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,454 INFO 20480 GPUs n 122 seed 3: wiring failed (trunks_exceed_cports: trunk counts [18, 18, 18, 18, 18, 18, 18, 18, 18, 18] exceed panel c-ports [20, 20, 16, 16, 16, 16, 16, 16, 16, 16]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:19,454 INFO 20480 GPUs n 122 d 40 seed 3: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:19,460 INFO 20480 GPUs n 123 d 40 seed 1: overloaded, links 2398 of 2460, R1 7084 vs U 4796, r* 1.424332
+2026-12-19 12:09:19,465 INFO 20480 GPUs n 123 d 40 seed 2: overloaded, links 2392 of 2460, R1 7146 vs U 4784, r* 1.444152
+2026-12-19 12:09:19,471 INFO 20480 GPUs n 123 d 40 seed 3: overloaded, links 2404 of 2460, R1 7144 vs U 4808, r* 1.437126
+2026-12-19 12:09:19,477 INFO 20480 GPUs n 124 d 40 seed 1: overloaded, links 2416 of 2480, R1 7090 vs U 4832, r* 1.416451
+2026-12-19 12:09:19,482 INFO 20480 GPUs n 124 d 40 seed 2: overloaded, links 2413 of 2480, R1 7093 vs U 4826, r* 1.418807
+2026-12-19 12:09:19,486 INFO 20480 GPUs n 124 d 40 seed 3: overloaded, links 2420 of 2480, R1 7118 vs U 4840, r* 1.421696
+2026-12-19 12:09:19,491 INFO 20480 GPUs n 125 d 40 seed 1: overloaded, links 2453 of 2500, R1 7094 vs U 4906, r* 1.398398
+2026-12-19 12:09:19,496 INFO 20480 GPUs n 125 d 40 seed 2: overloaded, links 2432 of 2500, R1 7079 vs U 4864, r* 1.405306
+2026-12-19 12:09:19,501 INFO 20480 GPUs n 125 d 40 seed 3: overloaded, links 2440 of 2500, R1 7064 vs U 4880, r* 1.397380
+2026-12-19 12:09:19,506 INFO 20480 GPUs n 126 d 40 seed 1: overloaded, links 2447 of 2520, R1 7146 vs U 4894, r* 1.414886
+2026-12-19 12:09:19,512 INFO 20480 GPUs n 126 d 40 seed 2: overloaded, links 2450 of 2520, R1 7096 vs U 4900, r* 1.400438
+2026-12-19 12:09:19,517 INFO 20480 GPUs n 126 d 40 seed 3: overloaded, links 2455 of 2520, R1 7108 vs U 4910, r* 1.400949
+2026-12-19 12:09:19,523 INFO 20480 GPUs n 127 d 40 seed 1: overloaded, links 2468 of 2540, R1 7119 vs U 4936, r* 1.397126
+2026-12-19 12:09:19,528 INFO 20480 GPUs n 127 d 40 seed 2: overloaded, links 2460 of 2540, R1 7127 vs U 4920, r* 1.403252
+2026-12-19 12:09:19,534 INFO 20480 GPUs n 127 d 40 seed 3: overloaded, links 2464 of 2540, R1 7158 vs U 4928, r* 1.409174
+2026-12-19 12:09:19,542 INFO 20480 GPUs n 128 d 44 seed 1: overloaded, links 2764 of 2816, R1 6958 vs U 5528, r* 1.228800
+2026-12-19 12:09:19,548 INFO 20480 GPUs n 128 d 44 seed 2: overloaded, links 2759 of 2816, R1 6952 vs U 5518, r* 1.229587
+2026-12-19 12:09:19,556 INFO 20480 GPUs n 128 d 44 seed 3: overloaded, links 2758 of 2816, R1 7010 vs U 5516, r* 1.241513
+2026-12-19 12:09:19,562 INFO 20480 GPUs n 129 d 44 seed 1: overloaded, links 2788 of 2838, R1 6911 vs U 5576, r* 1.210402
+2026-12-19 12:09:19,567 INFO 20480 GPUs n 129 d 44 seed 2: overloaded, links 2784 of 2838, R1 6910 vs U 5568, r* 1.211739
+2026-12-19 12:09:19,573 INFO 20480 GPUs n 129 d 44 seed 3: overloaded, links 2781 of 2838, R1 6969 vs U 5562, r* 1.224295
+2026-12-19 12:09:19,579 INFO 20480 GPUs n 130 d 44 seed 1: overloaded, links 2810 of 2860, R1 6910 vs U 5620, r* 1.201878
+2026-12-19 12:09:19,584 INFO 20480 GPUs n 130 d 44 seed 2: overloaded, links 2811 of 2860, R1 6890 vs U 5622, r* 1.197754
+2026-12-19 12:09:19,589 INFO 20480 GPUs n 130 d 44 seed 3: overloaded, links 2805 of 2860, R1 6934 vs U 5610, r* 1.208307
+2026-12-19 12:09:19,595 INFO 20480 GPUs n 131 d 44 seed 1: overloaded, links 2836 of 2882, R1 6898 vs U 5672, r* 1.189960
+2026-12-19 12:09:19,600 INFO 20480 GPUs n 131 d 44 seed 2: overloaded, links 2838 of 2882, R1 6884 vs U 5676, r* 1.186650
+2026-12-19 12:09:19,606 INFO 20480 GPUs n 131 d 44 seed 3: overloaded, links 2830 of 2882, R1 6948 vs U 5660, r* 1.201502
+2026-12-19 12:09:19,612 INFO 20480 GPUs n 132 d 44 seed 1: overloaded, links 2863 of 2904, R1 6921 vs U 5726, r* 1.184271
+2026-12-19 12:09:19,617 INFO 20480 GPUs n 132 d 44 seed 2: overloaded, links 2864 of 2904, R1 6888 vs U 5728, r* 1.177914
+2026-12-19 12:09:19,623 INFO 20480 GPUs n 132 d 44 seed 3: overloaded, links 2857 of 2904, R1 6926 vs U 5714, r* 1.187384
+2026-12-19 12:09:19,629 INFO 20480 GPUs n 133 d 44 seed 1: overloaded, links 2888 of 2926, R1 6906 vs U 5776, r* 1.172519
+2026-12-19 12:09:19,634 INFO 20480 GPUs n 133 d 44 seed 2: overloaded, links 2888 of 2926, R1 6897 vs U 5776, r* 1.170910
+2026-12-19 12:09:19,640 INFO 20480 GPUs n 133 d 44 seed 3: overloaded, links 2883 of 2926, R1 6946 vs U 5766, r* 1.181538
+2026-12-19 12:09:19,646 INFO 20480 GPUs n 134 d 44 seed 1: overloaded, links 2913 of 2948, R1 6926 vs U 5826, r* 1.167173
+2026-12-19 12:09:19,652 INFO 20480 GPUs n 134 d 44 seed 2: overloaded, links 2914 of 2948, R1 6921 vs U 5828, r* 1.165933
+2026-12-19 12:09:19,658 INFO 20480 GPUs n 134 d 44 seed 3: overloaded, links 2909 of 2948, R1 6969 vs U 5818, r* 1.176290
+2026-12-19 12:09:19,665 INFO 20480 GPUs n 135 d 44 seed 1: overloaded, links 2937 of 2970, R1 6936 vs U 5874, r* 1.160471
+2026-12-19 12:09:19,671 INFO 20480 GPUs n 135 d 44 seed 2: overloaded, links 2938 of 2970, R1 6939 vs U 5876, r* 1.160647
+2026-12-19 12:09:19,677 INFO 20480 GPUs n 135 d 44 seed 3: overloaded, links 2934 of 2970, R1 6974 vs U 5868, r* 1.168239
+2026-12-19 12:09:19,684 INFO 20480 GPUs n 136 d 44 seed 1: overloaded, links 2963 of 2992, R1 6922 vs U 5926, r* 1.149013
+2026-12-19 12:09:19,690 INFO 20480 GPUs n 136 d 44 seed 2: overloaded, links 2963 of 2992, R1 6910 vs U 5926, r* 1.146953
+2026-12-19 12:09:19,696 INFO 20480 GPUs n 136 d 44 seed 3: overloaded, links 2959 of 2992, R1 6954 vs U 5918, r* 1.155930
+2026-12-19 12:09:19,703 INFO 20480 GPUs n 137 d 44 seed 1: overloaded, links 2988 of 3014, R1 6908 vs U 5976, r* 1.138115
+2026-12-19 12:09:19,708 INFO 20480 GPUs n 137 d 44 seed 2: overloaded, links 2986 of 3014, R1 6896 vs U 5972, r* 1.136767
+2026-12-19 12:09:19,715 INFO 20480 GPUs n 137 d 44 seed 3: overloaded, links 2984 of 3014, R1 6952 vs U 5968, r* 1.146953
+2026-12-19 12:09:19,722 INFO 20480 GPUs n 138 d 44 seed 1: overloaded, links 3013 of 3036, R1 6896 vs U 6026, r* 1.127753
+2026-12-19 12:09:19,727 INFO 20480 GPUs n 138 d 44 seed 2: overloaded, links 3008 of 3036, R1 6912 vs U 6016, r* 1.132075
+2026-12-19 12:09:19,734 INFO 20480 GPUs n 138 d 44 seed 3: overloaded, links 3008 of 3036, R1 6944 vs U 6016, r* 1.137441
+2026-12-19 12:09:19,740 INFO 20480 GPUs n 139 d 44 seed 1: overloaded, links 3037 of 3058, R1 6891 vs U 6074, r* 1.119044
+2026-12-19 12:09:19,746 INFO 20480 GPUs n 139 d 44 seed 2: overloaded, links 3033 of 3058, R1 6909 vs U 6066, r* 1.123300
+2026-12-19 12:09:19,753 INFO 20480 GPUs n 139 d 44 seed 3: overloaded, links 3030 of 3058, R1 6935 vs U 6060, r* 1.128582
+2026-12-19 12:09:19,760 INFO 20480 GPUs n 140 d 44 seed 1: overloaded, links 3061 of 3080, R1 6902 vs U 6122, r* 1.113043
+2026-12-19 12:09:19,765 INFO 20480 GPUs n 140 d 44 seed 2: overloaded, links 3057 of 3080, R1 6921 vs U 6114, r* 1.117416
+2026-12-19 12:09:19,772 INFO 20480 GPUs n 140 d 44 seed 3: overloaded, links 3056 of 3080, R1 6940 vs U 6112, r* 1.120841
+2026-12-19 12:09:19,779 INFO 20480 GPUs n 141 d 44 seed 1: overloaded, links 3075 of 3102, R1 6939 vs U 6150, r* 1.114497
+2026-12-19 12:09:19,786 INFO 20480 GPUs n 141 d 44 seed 2: overloaded, links 3077 of 3102, R1 6957 vs U 6154, r* 1.116766
+2026-12-19 12:09:19,794 INFO 20480 GPUs n 141 d 44 seed 3: overloaded, links 3062 of 3102, R1 6959 vs U 6124, r* 1.121987
+2026-12-19 12:09:19,801 INFO 20480 GPUs n 142 d 44 seed 1: overloaded, links 3089 of 3124, R1 7016 vs U 6178, r* 1.122479
+2026-12-19 12:09:19,808 INFO 20480 GPUs n 142 d 44 seed 2: overloaded, links 3097 of 3124, R1 6978 vs U 6194, r* 1.113689
+2026-12-19 12:09:19,816 INFO 20480 GPUs n 142 d 44 seed 3: overloaded, links 3086 of 3124, R1 7000 vs U 6172, r* 1.120841
+2026-12-19 12:09:19,822 INFO 20480 GPUs n 143 d 44 seed 1: overloaded, links 3108 of 3146, R1 6966 vs U 6216, r* 1.108225
+2026-12-19 12:09:19,830 INFO 20480 GPUs n 143 d 44 seed 2: overloaded, links 3101 of 3146, R1 6965 vs U 6202, r* 1.110308
+2026-12-19 12:09:19,837 INFO 20480 GPUs n 143 d 44 seed 3: overloaded, links 3102 of 3146, R1 6926 vs U 6204, r* 1.103765
+2026-12-19 12:09:19,843 INFO 20480 GPUs n 144 d 44 seed 1: overloaded, links 3099 of 3168, R1 6968 vs U 6198, r* 1.111433
+2026-12-19 12:09:19,851 INFO 20480 GPUs n 144 d 44 seed 2: overloaded, links 3118 of 3168, R1 6964 vs U 6236, r* 1.104718
+2026-12-19 12:09:19,858 INFO 20480 GPUs n 144 d 44 seed 3: overloaded, links 3115 of 3168, R1 6974 vs U 6230, r* 1.107266
+2026-12-19 12:09:19,865 INFO 20480 GPUs n 145 d 44 seed 1: overloaded, links 3129 of 3190, R1 6952 vs U 6258, r* 1.099342
+2026-12-19 12:09:19,873 INFO 20480 GPUs n 145 d 44 seed 2: overloaded, links 3133 of 3190, R1 6998 vs U 6266, r* 1.105354
+2026-12-19 12:09:19,880 INFO 20480 GPUs n 145 d 44 seed 3: overloaded, links 3144 of 3190, R1 6935 vs U 6288, r* 1.091995
+2026-12-19 12:09:19,887 INFO 20480 GPUs n 146 d 44 seed 1: overloaded, links 3159 of 3212, R1 6956 vs U 6318, r* 1.090599
+2026-12-19 12:09:19,894 INFO 20480 GPUs n 146 d 44 seed 2: overloaded, links 3161 of 3212, R1 6924 vs U 6322, r* 1.085052
+2026-12-19 12:09:19,901 INFO 20480 GPUs n 146 d 44 seed 3: overloaded, links 3168 of 3212, R1 6980 vs U 6336, r* 1.091529
+2026-12-19 12:09:19,910 INFO 20480 GPUs n 147 d 44 seed 1: overloaded, links 3180 of 3234, R1 6949 vs U 6360, r* 1.083063
+2026-12-19 12:09:19,917 INFO 20480 GPUs n 147 d 44 seed 2: overloaded, links 3182 of 3234, R1 6955 vs U 6364, r* 1.083369
+2026-12-19 12:09:19,925 INFO 20480 GPUs n 147 d 44 seed 3: overloaded, links 3190 of 3234, R1 6967 vs U 6380, r* 1.082758
+2026-12-19 12:09:19,933 INFO 20480 GPUs n 148 d 44 seed 1: overloaded, links 3158 of 3256, R1 7018 vs U 6316, r* 1.100602
+2026-12-19 12:09:19,941 INFO 20480 GPUs n 148 d 44 seed 2: overloaded, links 3160 of 3256, R1 6987 vs U 6320, r* 1.095109
+2026-12-19 12:09:19,950 INFO 20480 GPUs n 148 d 44 seed 3: overloaded, links 3162 of 3256, R1 7018 vs U 6324, r* 1.099342
+2026-12-19 12:09:19,958 INFO 20480 GPUs n 149 d 44 seed 1: overloaded, links 3177 of 3278, R1 7035 vs U 6354, r* 1.097300
+2026-12-19 12:09:19,966 INFO 20480 GPUs n 149 d 44 seed 2: overloaded, links 3181 of 3278, R1 7009 vs U 6362, r* 1.091995
+2026-12-19 12:09:19,975 INFO 20480 GPUs n 149 d 44 seed 3: overloaded, links 3176 of 3278, R1 7024 vs U 6352, r* 1.095890
+2026-12-19 12:09:19,984 INFO 20480 GPUs n 150 d 44 seed 1: overloaded, links 3184 of 3300, R1 7082 vs U 6368, r* 1.102498
+2026-12-19 12:09:19,995 INFO 20480 GPUs n 150 d 44 seed 2: overloaded, links 3195 of 3300, R1 7062 vs U 6390, r* 1.095890
+2026-12-19 12:09:20,005 INFO 20480 GPUs n 150 d 44 seed 3: overloaded, links 3207 of 3300, R1 7080 vs U 6414, r* 1.094953
+2026-12-19 12:09:20,013 INFO 20480 GPUs n 151 d 44 seed 1: overloaded, links 3209 of 3322, R1 7102 vs U 6418, r* 1.097770
+2026-12-19 12:09:20,025 INFO 20480 GPUs n 151 d 44 seed 2: overloaded, links 3220 of 3322, R1 7087 vs U 6440, r* 1.091995
+2026-12-19 12:09:20,035 INFO 20480 GPUs n 151 d 44 seed 3: overloaded, links 3233 of 3322, R1 7083 vs U 6466, r* 1.087357
+2026-12-19 12:09:20,043 INFO 20480 GPUs n 152 d 44 seed 1: overloaded, links 3236 of 3344, R1 7083 vs U 6472, r* 1.086434
+2026-12-19 12:09:20,054 INFO 20480 GPUs n 152 d 44 seed 2: overloaded, links 3251 of 3344, R1 7026 vs U 6502, r* 1.073225
+2026-12-19 12:09:20,064 INFO 20480 GPUs n 152 d 44 seed 3: overloaded, links 3259 of 3344, R1 7052 vs U 6518, r* 1.074727
+2026-12-19 12:09:20,072 INFO 20480 GPUs n 153 d 44 seed 1: overloaded, links 3266 of 3366, R1 7054 vs U 6532, r* 1.072925
+2026-12-19 12:09:20,084 INFO 20480 GPUs n 153 d 44 seed 2: overloaded, links 3276 of 3366, R1 7005 vs U 6552, r* 1.062682
+2026-12-19 12:09:20,094 INFO 20480 GPUs n 153 d 44 seed 3: overloaded, links 3285 of 3366, R1 7025 vs U 6570, r* 1.062976
+2026-12-19 12:09:20,102 INFO 20480 GPUs n 154 d 44 seed 1: overloaded, links 3290 of 3388, R1 7032 vs U 6580, r* 1.062535
+2026-12-19 12:09:20,114 INFO 20480 GPUs n 154 d 44 seed 2: overloaded, links 3301 of 3388, R1 6986 vs U 6602, r* 1.052632
+2026-12-19 12:09:20,124 INFO 20480 GPUs n 154 d 44 seed 3: overloaded, links 3310 of 3388, R1 7046 vs U 6620, r* 1.058726
+2026-12-19 12:09:20,132 INFO 20480 GPUs n 155 d 44 seed 1: overloaded, links 3314 of 3410, R1 7002 vs U 6628, r* 1.051191
+2026-12-19 12:09:20,144 INFO 20480 GPUs n 155 d 44 seed 2: overloaded, links 3330 of 3410, R1 6988 vs U 6660, r* 1.044614
+2026-12-19 12:09:20,154 INFO 20480 GPUs n 155 d 44 seed 3: overloaded, links 3335 of 3410, R1 7040 vs U 6670, r* 1.050616
+2026-12-19 12:09:20,163 INFO 20480 GPUs n 156 d 44 seed 1: overloaded, links 3338 of 3432, R1 7027 vs U 6676, r* 1.047892
+2026-12-19 12:09:20,175 INFO 20480 GPUs n 156 d 44 seed 2: overloaded, links 3356 of 3432, R1 6994 vs U 6712, r* 1.038118
+2026-12-19 12:09:20,185 INFO 20480 GPUs n 156 d 44 seed 3: overloaded, links 3360 of 3432, R1 7033 vs U 6720, r* 1.042487
+2026-12-19 12:09:20,193 INFO 20480 GPUs n 157 d 44 seed 1: overloaded, links 3365 of 3454, R1 7024 vs U 6730, r* 1.039805
+2026-12-19 12:09:20,206 INFO 20480 GPUs n 157 d 44 seed 2: overloaded, links 3385 of 3454, R1 7025 vs U 6770, r* 1.034343
+2026-12-19 12:09:20,216 INFO 20480 GPUs n 157 d 44 seed 3: overloaded, links 3385 of 3454, R1 7053 vs U 6770, r* 1.038259
+2026-12-19 12:09:20,225 INFO 20480 GPUs n 158 d 44 seed 1: overloaded, links 3389 of 3476, R1 7042 vs U 6778, r* 1.035599
+2026-12-19 12:09:20,238 INFO 20480 GPUs n 158 d 44 seed 2: overloaded, links 3409 of 3476, R1 7024 vs U 6818, r* 1.027562
+2026-12-19 12:09:20,248 INFO 20480 GPUs n 158 d 44 seed 3: overloaded, links 3411 of 3476, R1 7050 vs U 6822, r* 1.030596
+2026-12-19 12:09:20,257 INFO 20480 GPUs n 159 d 44 seed 1: overloaded, links 3412 of 3498, R1 7080 vs U 6824, r* 1.034483
+2026-12-19 12:09:20,271 INFO 20480 GPUs n 159 d 44 seed 2: overloaded, links 3435 of 3498, R1 7053 vs U 6870, r* 1.024410
+2026-12-19 12:09:20,281 INFO 20480 GPUs n 159 d 44 seed 3: overloaded, links 3436 of 3498, R1 7057 vs U 6872, r* 1.024683
+2026-12-19 12:09:20,291 INFO 20480 GPUs n 160 d 48 seed 1: not_excluded, links 3775 of 3840, R1 6951 vs U 7550, r* 0.927648
+2026-12-19 12:09:20,301 INFO 20480 GPUs n 160 d 48 seed 2: not_excluded, links 3775 of 3840, R1 6968 vs U 7550, r* 0.929557
+2026-12-19 12:09:20,312 INFO 20480 GPUs n 160 d 48 seed 3: not_excluded, links 3793 of 3840, R1 6942 vs U 7586, r* 0.922633
+2026-12-19 12:09:20,321 INFO 20480 GPUs n 161 d 48 seed 1: not_excluded, links 3825 of 3864, R1 6834 vs U 7650, r* 0.903955
+2026-12-19 12:09:20,332 INFO 20480 GPUs n 161 d 48 seed 2: not_excluded, links 3823 of 3864, R1 6876 vs U 7646, r* 0.908876
+2026-12-19 12:09:20,343 INFO 20480 GPUs n 161 d 48 seed 3: not_excluded, links 3831 of 3864, R1 6828 vs U 7662, r* 0.902044
+2026-12-19 12:09:20,353 INFO 20480 GPUs n 162 d 48 seed 1: not_excluded, links 3853 of 3888, R1 6887 vs U 7706, r* 0.903636
+2026-12-19 12:09:20,361 INFO 20480 GPUs n 162 d 48 seed 2: not_excluded, links 3848 of 3888, R1 6780 vs U 7696, r* 0.893439
+2026-12-19 12:09:20,370 INFO 20480 GPUs n 162 d 48 seed 3: not_excluded, links 3849 of 3888, R1 6824 vs U 7698, r* 0.897826
+2026-12-19 12:09:20,381 INFO 20480 GPUs n 163 d 48 seed 1: not_excluded, links 3892 of 3912, R1 6777 vs U 7784, r* 0.884080
+2026-12-19 12:09:20,391 INFO 20480 GPUs n 163 d 48 seed 2: not_excluded, links 3885 of 3912, R1 6822 vs U 7770, r* 0.890125
+2026-12-19 12:09:20,400 INFO 20480 GPUs n 163 d 48 seed 3: not_excluded, links 3891 of 3912, R1 6791 vs U 7782, r* 0.885711
+2026-12-19 12:09:20,409 INFO 20480 GPUs n 164 d 48 seed 1: not_excluded, links 3917 of 3936, R1 6796 vs U 7834, r* 0.880936
+2026-12-19 12:09:20,419 INFO 20480 GPUs n 164 d 48 seed 2: not_excluded, links 3917 of 3936, R1 6806 vs U 7834, r* 0.881948
+2026-12-19 12:09:20,428 INFO 20480 GPUs n 164 d 48 seed 3: not_excluded, links 3918 of 3936, R1 6754 vs U 7836, r* 0.876512
+2026-12-19 12:09:20,437 INFO 20480 GPUs n 165 d 48 seed 1: not_excluded, links 3935 of 3960, R1 6821 vs U 7870, r* 0.879826
+2026-12-19 12:09:20,447 INFO 20480 GPUs n 165 d 48 seed 2: not_excluded, links 3950 of 3960, R1 6772 vs U 7900, r* 0.871935
+2026-12-19 12:09:20,456 INFO 20480 GPUs n 165 d 48 seed 3: not_excluded, links 3945 of 3960, R1 6789 vs U 7890, r* 0.874616
+2026-12-19 12:09:20,466 INFO 20480 GPUs n 166 d 48 seed 1: not_excluded, links 3968 of 3984, R1 6824 vs U 7936, r* 0.873521
+2026-12-19 12:09:20,477 INFO 20480 GPUs n 166 d 48 seed 2: not_excluded, links 3975 of 3984, R1 6742 vs U 7950, r* 0.864086
+2026-12-19 12:09:20,486 INFO 20480 GPUs n 166 d 48 seed 3: not_excluded, links 3969 of 3984, R1 6810 vs U 7938, r* 0.871935
+2026-12-19 12:09:20,487 INFO 20480 GPUs n 167 seed 1: wiring failed (trunks_exceed_cports: trunk counts [27, 27, 27, 27, 27, 27, 27, 25, 25, 25] exceed panel c-ports [28, 28, 28, 28, 28, 28, 28, 24, 24, 24]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:20,487 INFO 20480 GPUs n 167 d 48 seed 1: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:20,487 INFO 20480 GPUs n 167 seed 2: wiring failed (trunks_exceed_cports: trunk counts [27, 27, 27, 27, 27, 27, 27, 25, 25, 25] exceed panel c-ports [28, 28, 28, 28, 28, 28, 28, 24, 24, 24]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:20,487 INFO 20480 GPUs n 167 d 48 seed 2: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:20,487 INFO 20480 GPUs n 167 seed 3: wiring failed (trunks_exceed_cports: trunk counts [27, 27, 27, 27, 27, 27, 27, 25, 25, 25] exceed panel c-ports [28, 28, 28, 28, 28, 28, 28, 24, 24, 24]; use fewer rooms or a smaller alpha)
+2026-12-19 12:09:20,487 INFO 20480 GPUs n 167 d 48 seed 3: wiring_failed trunks_exceed_cports
+2026-12-19 12:09:20,497 INFO 20480 GPUs n 168 d 48 seed 1: not_excluded, links 3985 of 4032, R1 6840 vs U 7970, r* 0.871737
+2026-12-19 12:09:20,507 INFO 20480 GPUs n 168 d 48 seed 2: not_excluded, links 3979 of 4032, R1 6870 vs U 7958, r* 0.875912
+2026-12-19 12:09:20,518 INFO 20480 GPUs n 168 d 48 seed 3: not_excluded, links 3979 of 4032, R1 6842 vs U 7958, r* 0.873124
+2026-12-19 12:09:20,529 INFO 20480 GPUs n 169 d 48 seed 1: not_excluded, links 4003 of 4056, R1 6834 vs U 8006, r* 0.867601
+2026-12-19 12:09:20,539 INFO 20480 GPUs n 169 d 48 seed 2: not_excluded, links 4015 of 4056, R1 6799 vs U 8030, r* 0.861856
+2026-12-19 12:09:20,551 INFO 20480 GPUs n 169 d 48 seed 3: not_excluded, links 4017 of 4056, R1 6872 vs U 8034, r* 0.868582
+2026-12-19 12:09:20,561 INFO 20480 GPUs n 170 d 48 seed 1: not_excluded, links 4045 of 4080, R1 6860 vs U 8090, r* 0.861953
+2026-12-19 12:09:20,572 INFO 20480 GPUs n 170 d 48 seed 2: not_excluded, links 4043 of 4080, R1 6862 vs U 8086, r* 0.862534
+2026-12-19 12:09:20,583 INFO 20480 GPUs n 170 d 48 seed 3: not_excluded, links 4046 of 4080, R1 6864 vs U 8092, r* 0.862146
+2026-12-19 12:09:20,594 INFO 20480 GPUs n 171 d 48 seed 1: not_excluded, links 4073 of 4104, R1 6865 vs U 8146, r* 0.857047
+2026-12-19 12:09:20,605 INFO 20480 GPUs n 171 d 48 seed 2: not_excluded, links 4071 of 4104, R1 6863 vs U 8142, r* 0.857239
+2026-12-19 12:09:20,616 INFO 20480 GPUs n 171 d 48 seed 3: not_excluded, links 4072 of 4104, R1 6880 vs U 8144, r* 0.858676
+2026-12-19 12:09:20,627 INFO 20480 GPUs n 172 d 48 seed 1: not_excluded, links 4100 of 4128, R1 6844 vs U 8200, r* 0.849934
+2026-12-19 12:09:20,638 INFO 20480 GPUs n 172 d 48 seed 2: not_excluded, links 4099 of 4128, R1 6837 vs U 8198, r* 0.849464
+2026-12-19 12:09:20,649 INFO 20480 GPUs n 172 d 48 seed 3: not_excluded, links 4100 of 4128, R1 6835 vs U 8200, r* 0.849088
+2026-12-19 12:09:20,659 INFO 20480 GPUs n 173 d 48 seed 1: not_excluded, links 4127 of 4152, R1 6836 vs U 8254, r* 0.844142
+2026-12-19 12:09:20,670 INFO 20480 GPUs n 173 d 48 seed 2: not_excluded, links 4127 of 4152, R1 6803 vs U 8254, r* 0.841091
+2026-12-19 12:09:20,682 INFO 20480 GPUs n 173 d 48 seed 3: not_excluded, links 4126 of 4152, R1 6826 vs U 8252, r* 0.843400
+2026-12-19 12:09:20,693 INFO 20480 GPUs n 174 d 48 seed 1: not_excluded, links 4153 of 4176, R1 6809 vs U 8306, r* 0.836875
+2026-12-19 12:09:20,704 INFO 20480 GPUs n 174 d 48 seed 2: not_excluded, links 4156 of 4176, R1 6798 vs U 8312, r* 0.835327
+2026-12-19 12:09:20,715 INFO 20480 GPUs n 174 d 48 seed 3: not_excluded, links 4156 of 4176, R1 6819 vs U 8312, r* 0.837240
+2026-12-19 12:09:20,726 INFO 20480 GPUs n 175 d 48 seed 1: not_excluded, links 4180 of 4200, R1 6812 vs U 8360, r* 0.832250
+2026-12-19 12:09:20,737 INFO 20480 GPUs n 175 d 48 seed 2: not_excluded, links 4181 of 4200, R1 6777 vs U 8362, r* 0.828926
+2026-12-19 12:09:20,748 INFO 20480 GPUs n 175 d 48 seed 3: not_excluded, links 4183 of 4200, R1 6794 vs U 8366, r* 0.830091
+2026-12-19 12:09:20,759 INFO 20480 GPUs n 176 d 48 seed 1: not_excluded, links 4204 of 4224, R1 6825 vs U 8408, r* 0.829105
+2026-12-19 12:09:20,770 INFO 20480 GPUs n 176 d 48 seed 2: not_excluded, links 4205 of 4224, R1 6766 vs U 8410, r* 0.823681
+2026-12-19 12:09:20,781 INFO 20480 GPUs n 176 d 48 seed 3: not_excluded, links 4210 of 4224, R1 6794 vs U 8420, r* 0.825274
+2026-12-19 12:09:20,793 INFO 20480 GPUs n 177 d 48 seed 1: not_excluded, links 4229 of 4248, R1 6829 vs U 8458, r* 0.825008
+2026-12-19 12:09:20,804 INFO 20480 GPUs n 177 d 48 seed 2: not_excluded, links 4232 of 4248, R1 6773 vs U 8464, r* 0.819550
+2026-12-19 12:09:20,815 INFO 20480 GPUs n 177 d 48 seed 3: not_excluded, links 4235 of 4248, R1 6781 vs U 8470, r* 0.819725
+2026-12-19 12:09:20,827 INFO 20480 GPUs n 178 d 48 seed 1: not_excluded, links 4256 of 4272, R1 6828 vs U 8512, r* 0.820162
+2026-12-19 12:09:20,838 INFO 20480 GPUs n 178 d 48 seed 2: not_excluded, links 4258 of 4272, R1 6784 vs U 8516, r* 0.815980
+2026-12-19 12:09:20,849 INFO 20480 GPUs n 178 d 48 seed 3: not_excluded, links 4261 of 4272, R1 6789 vs U 8522, r* 0.815893
+2026-12-19 12:09:20,861 INFO 20480 GPUs n 179 d 48 seed 1: not_excluded, links 4282 of 4296, R1 6831 vs U 8564, r* 0.815893
+2026-12-19 12:09:20,872 INFO 20480 GPUs n 179 d 48 seed 2: not_excluded, links 4285 of 4296, R1 6786 vs U 8570, r* 0.811496
+2026-12-19 12:09:20,884 INFO 20480 GPUs n 179 d 48 seed 3: not_excluded, links 4286 of 4296, R1 6812 vs U 8572, r* 0.813559
+2026-12-19 12:09:20,896 INFO 20480 GPUs n 180 d 48 seed 1: not_excluded, links 4306 of 4320, R1 6838 vs U 8612, r* 0.812355
+2026-12-19 12:09:20,907 INFO 20480 GPUs n 180 d 48 seed 2: not_excluded, links 4309 of 4320, R1 6814 vs U 8618, r* 0.809785
+2026-12-19 12:09:20,919 INFO 20480 GPUs n 180 d 48 seed 3: not_excluded, links 4311 of 4320, R1 6828 vs U 8622, r* 0.810640
+2026-12-19 12:09:20,937 INFO 20480 GPUs n 181 d 48 seed 1: not_excluded, links 4320 of 4344, R1 6913 vs U 8640, r* 0.816413
+2026-12-19 12:09:20,952 INFO 20480 GPUs n 181 d 48 seed 2: not_excluded, links 4326 of 4344, R1 6875 vs U 8652, r* 0.812097
+2026-12-19 12:09:20,965 INFO 20480 GPUs n 181 d 48 seed 3: not_excluded, links 4328 of 4344, R1 6876 vs U 8656, r* 0.811839
+2026-12-19 12:09:20,977 INFO 20480 GPUs n 182 d 48 seed 1: not_excluded, links 4340 of 4368, R1 6930 vs U 8680, r* 0.814422
+2026-12-19 12:09:20,990 INFO 20480 GPUs n 182 d 48 seed 2: not_excluded, links 4341 of 4368, R1 6858 vs U 8682, r* 0.808081
+2026-12-19 12:09:21,002 INFO 20480 GPUs n 182 d 48 seed 3: not_excluded, links 4340 of 4368, R1 6888 vs U 8680, r* 0.810811
+2026-12-19 12:09:21,016 INFO 20480 GPUs n 183 d 48 seed 1: not_excluded, links 4366 of 4392, R1 6916 vs U 8732, r* 0.808762
+2026-12-19 12:09:21,029 INFO 20480 GPUs n 183 d 48 seed 2: not_excluded, links 4364 of 4392, R1 6908 vs U 8728, r* 0.808421
+2026-12-19 12:09:21,042 INFO 20480 GPUs n 183 d 48 seed 3: not_excluded, links 4358 of 4392, R1 6914 vs U 8716, r* 0.809956
+2026-12-19 12:09:21,055 INFO 20480 GPUs n 184 d 48 seed 1: not_excluded, links 4389 of 4416, R1 6910 vs U 8778, r* 0.804357
+2026-12-19 12:09:21,068 INFO 20480 GPUs n 184 d 48 seed 2: not_excluded, links 4376 of 4416, R1 6868 vs U 8752, r* 0.803011
+2026-12-19 12:09:21,081 INFO 20480 GPUs n 184 d 48 seed 3: not_excluded, links 4383 of 4416, R1 6918 vs U 8766, r* 0.806045
+2026-12-19 12:09:21,094 INFO 20480 GPUs n 185 d 48 seed 1: not_excluded, links 4400 of 4440, R1 6892 vs U 8800, r* 0.801001
+2026-12-19 12:09:21,107 INFO 20480 GPUs n 185 d 48 seed 2: not_excluded, links 4398 of 4440, R1 6896 vs U 8796, r* 0.801670
+2026-12-19 12:09:21,121 INFO 20480 GPUs n 185 d 48 seed 3: not_excluded, links 4381 of 4440, R1 6902 vs U 8762, r* 0.805031
+2026-12-19 12:09:21,131 INFO 20480 GPUs n 186 d 48 seed 1: not_excluded, links 4416 of 4464, R1 6902 vs U 8832, r* 0.799168
+2026-12-19 12:09:21,144 INFO 20480 GPUs n 186 d 48 seed 2: not_excluded, links 4420 of 4464, R1 6906 vs U 8840, r* 0.798835
+2026-12-19 12:09:21,155 INFO 20480 GPUs n 186 d 48 seed 3: not_excluded, links 4403 of 4464, R1 6883 vs U 8806, r* 0.799750
+2026-12-19 12:09:21,168 INFO 20480 GPUs n 187 d 48 seed 1: not_excluded, links 4418 of 4488, R1 6918 vs U 8836, r* 0.800167
+2026-12-19 12:09:21,181 INFO 20480 GPUs n 187 d 48 seed 2: not_excluded, links 4437 of 4488, R1 6897 vs U 8874, r* 0.795278
+2026-12-19 12:09:21,192 INFO 20480 GPUs n 187 d 48 seed 3: not_excluded, links 4410 of 4488, R1 6902 vs U 8820, r* 0.800167
+2026-12-19 12:09:21,205 INFO 20480 GPUs n 188 d 48 seed 1: not_excluded, links 4452 of 4512, R1 6918 vs U 8904, r* 0.794538
+2026-12-19 12:09:21,221 INFO 20480 GPUs n 188 d 48 seed 2: not_excluded, links 4441 of 4512, R1 6905 vs U 8882, r* 0.795278
+2026-12-19 12:09:21,234 INFO 20480 GPUs n 188 d 48 seed 3: not_excluded, links 4443 of 4512, R1 6826 vs U 8886, r* 0.788501
+2026-12-19 12:09:21,248 INFO 20480 GPUs n 189 d 48 seed 1: not_excluded, links 4462 of 4536, R1 6881 vs U 8924, r* 0.789880
+2026-12-19 12:09:21,262 INFO 20480 GPUs n 189 d 48 seed 2: not_excluded, links 4462 of 4536, R1 6868 vs U 8924, r* 0.788825
+2026-12-19 12:09:21,276 INFO 20480 GPUs n 189 d 48 seed 3: not_excluded, links 4453 of 4536, R1 6888 vs U 8906, r* 0.791916
+2026-12-19 12:09:21,287 INFO 20480 GPUs n 190 d 48 seed 1: not_excluded, links 4476 of 4560, R1 6869 vs U 8952, r* 0.786643
+2026-12-19 12:09:21,302 INFO 20480 GPUs n 190 d 48 seed 2: not_excluded, links 4475 of 4560, R1 6885 vs U 8950, r* 0.788096
+2026-12-19 12:09:21,317 INFO 20480 GPUs n 190 d 48 seed 3: not_excluded, links 4476 of 4560, R1 6888 vs U 8952, r* 0.788177
+2026-12-19 12:09:21,329 INFO 20480 GPUs n 191 d 48 seed 1: not_excluded, links 4507 of 4584, R1 6861 vs U 9014, r* 0.781043
+2026-12-19 12:09:21,343 INFO 20480 GPUs n 191 d 48 seed 2: not_excluded, links 4504 of 4584, R1 6896 vs U 9008, r* 0.784314
+2026-12-19 12:09:21,358 INFO 20480 GPUs n 191 d 48 seed 3: not_excluded, links 4502 of 4584, R1 6904 vs U 9004, r* 0.785276
+2026-12-19 12:09:21,373 INFO 20480 GPUs n 192 d 48 seed 1: not_excluded, links 4534 of 4608, R1 6867 vs U 9068, r* 0.777249
+2026-12-19 12:09:21,392 INFO 20480 GPUs n 192 d 48 seed 2: not_excluded, links 4531 of 4608, R1 6903 vs U 9062, r* 0.780567
+2026-12-19 12:09:21,410 INFO 20480 GPUs n 192 d 48 seed 3: not_excluded, links 4529 of 4608, R1 6904 vs U 9058, r* 0.780964
+2026-12-19 12:09:21,423 INFO 20480 GPUs n 193 d 48 seed 1: not_excluded, links 4564 of 4632, R1 6869 vs U 9128, r* 0.772714
+2026-12-19 12:09:21,438 INFO 20480 GPUs n 193 d 48 seed 2: not_excluded, links 4562 of 4632, R1 6920 vs U 9124, r* 0.777013
+2026-12-19 12:09:21,453 INFO 20480 GPUs n 193 d 48 seed 3: not_excluded, links 4559 of 4632, R1 6904 vs U 9118, r* 0.776228
+2026-12-19 12:09:21,467 INFO 20480 GPUs n 194 d 48 seed 1: not_excluded, links 4590 of 4656, R1 6870 vs U 9180, r* 0.768769
+2026-12-19 12:09:21,483 INFO 20480 GPUs n 194 d 48 seed 2: not_excluded, links 4588 of 4656, R1 6915 vs U 9176, r* 0.772558
+2026-12-19 12:09:21,499 INFO 20480 GPUs n 194 d 48 seed 3: not_excluded, links 4586 of 4656, R1 6910 vs U 9172, r* 0.772480
+2026-12-19 12:09:21,513 INFO 20480 GPUs n 195 d 48 seed 1: not_excluded, links 4620 of 4680, R1 6908 vs U 9240, r* 0.767080
+2026-12-19 12:09:21,528 INFO 20480 GPUs n 195 d 48 seed 2: not_excluded, links 4615 of 4680, R1 6936 vs U 9230, r* 0.770002
+2026-12-19 12:09:21,545 INFO 20480 GPUs n 195 d 48 seed 3: not_excluded, links 4612 of 4680, R1 6932 vs U 9224, r* 0.770156
+2026-12-19 12:09:21,558 INFO 20480 GPUs n 196 d 48 seed 1: not_excluded, links 4648 of 4704, R1 6944 vs U 9296, r* 0.765550
+2026-12-19 12:09:21,574 INFO 20480 GPUs n 196 d 48 seed 2: not_excluded, links 4641 of 4704, R1 6962 vs U 9282, r* 0.768000
+2026-12-19 12:09:21,591 INFO 20480 GPUs n 196 d 48 seed 3: not_excluded, links 4640 of 4704, R1 6962 vs U 9280, r* 0.768154
+2026-12-19 12:09:21,595 INFO 20480 GPUs n 197 d 48 seed 1: ineligible single_member_class
+2026-12-19 12:09:21,598 INFO 20480 GPUs n 197 d 48 seed 2: ineligible single_member_class
+2026-12-19 12:09:21,602 INFO 20480 GPUs n 197 d 48 seed 3: ineligible single_member_class
+2026-12-19 12:09:21,616 INFO 20480 GPUs n 198 d 48 seed 1: not_excluded, links 4702 of 4752, R1 6942 vs U 9404, r* 0.757247
+2026-12-19 12:09:21,633 INFO 20480 GPUs n 198 d 48 seed 2: not_excluded, links 4697 of 4752, R1 6959 vs U 9394, r* 0.759268
+2026-12-19 12:09:21,650 INFO 20480 GPUs n 198 d 48 seed 3: not_excluded, links 4696 of 4752, R1 6935 vs U 9392, r* 0.757621
+2026-12-19 12:09:21,664 INFO 20480 GPUs n 199 d 48 seed 1: not_excluded, links 4726 of 4776, R1 6917 vs U 9452, r* 0.751836
+2026-12-19 12:09:21,681 INFO 20480 GPUs n 199 d 48 seed 2: not_excluded, links 4725 of 4776, R1 6929 vs U 9450, r* 0.752867
+2026-12-19 12:09:21,698 INFO 20480 GPUs n 199 d 48 seed 3: not_excluded, links 4725 of 4776, R1 6944 vs U 9450, r* 0.753976
+2026-12-19 12:09:21,713 INFO 20480 GPUs n 200 d 48 seed 1: not_excluded, links 4753 of 4800, R1 6900 vs U 9506, r* 0.746646
+2026-12-19 12:09:21,729 INFO 20480 GPUs n 200 d 48 seed 2: not_excluded, links 4753 of 4800, R1 6924 vs U 9506, r* 0.748392
+2026-12-19 12:09:21,747 INFO 20480 GPUs n 200 d 48 seed 3: not_excluded, links 4749 of 4800, R1 6942 vs U 9498, r* 0.750293
+2026-12-19 12:09:21,762 INFO 20480 GPUs n 201 d 48 seed 1: not_excluded, links 4778 of 4824, R1 6897 vs U 9556, r* 0.742818
+2026-12-19 12:09:21,779 INFO 20480 GPUs n 201 d 48 seed 2: not_excluded, links 4779 of 4824, R1 6905 vs U 9558, r* 0.743250
+2026-12-19 12:09:21,796 INFO 20480 GPUs n 201 d 48 seed 3: not_excluded, links 4777 of 4824, R1 6937 vs U 9554, r* 0.745848
+2026-12-19 12:09:21,809 INFO 20480 GPUs n 202 d 48 seed 1: not_excluded, links 4804 of 4848, R1 6908 vs U 9608, r* 0.739884
+2026-12-19 12:09:21,826 INFO 20480 GPUs n 202 d 48 seed 2: not_excluded, links 4803 of 4848, R1 6888 vs U 9606, r* 0.738604
+2026-12-19 12:09:21,844 INFO 20480 GPUs n 202 d 48 seed 3: not_excluded, links 4803 of 4848, R1 6918 vs U 9606, r* 0.740741
+2026-12-19 12:09:21,844 INFO 20480 GPUs: first n not excluded on every seed 160; excluded above it [167, 197]; points {'ineligible': 3, 'wiring_failed': 87, 'overloaded': 156, 'not_excluded': 123}
+2026-12-19 12:09:21,860 INFO 81920 GPUs n 160 d 64 seed 1: overloaded, links 5071 of 5120, R1 29008 vs U 10142, r* 2.591530
+2026-12-19 12:09:21,871 INFO 81920 GPUs n 160 d 64 seed 2: overloaded, links 5081 of 5120, R1 28922 vs U 10162, r* 2.568562
+2026-12-19 12:09:21,881 INFO 81920 GPUs n 160 d 64 seed 3: overloaded, links 5073 of 5120, R1 28937 vs U 10146, r* 2.575237
+2026-12-19 12:09:21,892 INFO 81920 GPUs n 161 d 64 seed 1: overloaded, links 5117 of 5152, R1 28945 vs U 10234, r* 2.558081
+2026-12-19 12:09:21,904 INFO 81920 GPUs n 161 d 64 seed 2: overloaded, links 5114 of 5152, R1 28852 vs U 10228, r* 2.539683
+2026-12-19 12:09:21,915 INFO 81920 GPUs n 161 d 64 seed 3: overloaded, links 5123 of 5152, R1 28866 vs U 10246, r* 2.538843
+2026-12-19 12:09:21,926 INFO 81920 GPUs n 162 d 64 seed 1: overloaded, links 5157 of 5184, R1 28813 vs U 10314, r* 2.513706
+2026-12-19 12:09:21,938 INFO 81920 GPUs n 162 d 64 seed 2: overloaded, links 5165 of 5184, R1 28920 vs U 10330, r* 2.532564
+2026-12-19 12:09:21,948 INFO 81920 GPUs n 162 d 64 seed 3: overloaded, links 5150 of 5184, R1 28874 vs U 10300, r* 2.529228
+2026-12-19 12:09:21,961 INFO 81920 GPUs n 163 d 64 seed 1: overloaded, links 5156 of 5216, R1 28901 vs U 10312, r* 2.532355
+2026-12-19 12:09:21,975 INFO 81920 GPUs n 163 d 64 seed 2: overloaded, links 5159 of 5216, R1 28885 vs U 10318, r* 2.527771
+2026-12-19 12:09:21,989 INFO 81920 GPUs n 163 d 64 seed 3: overloaded, links 5166 of 5216, R1 28853 vs U 10332, r* 2.518239
+2026-12-19 12:09:22,001 INFO 81920 GPUs n 164 d 64 seed 1: overloaded, links 5189 of 5248, R1 28880 vs U 10378, r* 2.514323
+2026-12-19 12:09:22,012 INFO 81920 GPUs n 164 d 64 seed 2: overloaded, links 5193 of 5248, R1 28854 vs U 10386, r* 2.507346
+2026-12-19 12:09:22,023 INFO 81920 GPUs n 164 d 64 seed 3: overloaded, links 5197 of 5248, R1 28826 vs U 10394, r* 2.500000
+2026-12-19 12:09:22,035 INFO 81920 GPUs n 165 d 64 seed 1: overloaded, links 5236 of 5280, R1 28916 vs U 10472, r* 2.502444
+2026-12-19 12:09:22,046 INFO 81920 GPUs n 165 d 64 seed 2: overloaded, links 5216 of 5280, R1 28910 vs U 10432, r* 2.509394
+2026-12-19 12:09:22,060 INFO 81920 GPUs n 165 d 64 seed 3: overloaded, links 5228 of 5280, R1 28949 vs U 10456, r* 2.512472
+2026-12-19 12:09:22,072 INFO 81920 GPUs n 166 d 64 seed 1: overloaded, links 5272 of 5312, R1 28908 vs U 10544, r* 2.486242
+2026-12-19 12:09:22,084 INFO 81920 GPUs n 166 d 64 seed 2: overloaded, links 5275 of 5312, R1 28832 vs U 10550, r* 2.469850
+2026-12-19 12:09:22,097 INFO 81920 GPUs n 166 d 64 seed 3: overloaded, links 5286 of 5312, R1 28842 vs U 10572, r* 2.467470
+2026-12-19 12:09:22,110 INFO 81920 GPUs n 167 d 64 seed 1: overloaded, links 5305 of 5344, R1 28906 vs U 10610, r* 2.472634
+2026-12-19 12:09:22,121 INFO 81920 GPUs n 167 d 64 seed 2: overloaded, links 5296 of 5344, R1 28867 vs U 10592, r* 2.468461
+2026-12-19 12:09:22,133 INFO 81920 GPUs n 167 d 64 seed 3: overloaded, links 5297 of 5344, R1 28882 vs U 10594, r* 2.471042
+2026-12-19 12:09:22,145 INFO 81920 GPUs n 168 d 64 seed 1: overloaded, links 5341 of 5376, R1 28962 vs U 10682, r* 2.469453
+2026-12-19 12:09:22,158 INFO 81920 GPUs n 168 d 64 seed 2: overloaded, links 5340 of 5376, R1 29062 vs U 10680, r* 2.489869
+2026-12-19 12:09:22,170 INFO 81920 GPUs n 168 d 64 seed 3: overloaded, links 5328 of 5376, R1 28984 vs U 10656, r* 2.479019
+2026-12-19 12:09:22,184 INFO 81920 GPUs n 169 d 64 seed 1: overloaded, links 5377 of 5408, R1 28899 vs U 10754, r* 2.442942
+2026-12-19 12:09:22,196 INFO 81920 GPUs n 169 d 64 seed 2: overloaded, links 5391 of 5408, R1 28827 vs U 10782, r* 2.423669
+2026-12-19 12:09:22,207 INFO 81920 GPUs n 169 d 64 seed 3: overloaded, links 5382 of 5408, R1 28871 vs U 10764, r* 2.435582
+2026-12-19 12:09:22,221 INFO 81920 GPUs n 170 d 64 seed 1: overloaded, links 5421 of 5440, R1 28968 vs U 10842, r* 2.439257
+2026-12-19 12:09:22,235 INFO 81920 GPUs n 170 d 64 seed 2: overloaded, links 5417 of 5440, R1 28894 vs U 10834, r* 2.426540
+2026-12-19 12:09:22,249 INFO 81920 GPUs n 170 d 64 seed 3: overloaded, links 5418 of 5440, R1 28948 vs U 10836, r* 2.436548
+2026-12-19 12:09:22,262 INFO 81920 GPUs n 171 d 68 seed 1: overloaded, links 5724 of 5814, R1 28689 vs U 11448, r* 2.279101
+2026-12-19 12:09:22,276 INFO 81920 GPUs n 171 d 68 seed 2: overloaded, links 5727 of 5814, R1 28636 vs U 11454, r* 2.269168
+2026-12-19 12:09:22,289 INFO 81920 GPUs n 171 d 68 seed 3: overloaded, links 5736 of 5814, R1 28613 vs U 11472, r* 2.262317
+2026-12-19 12:09:22,302 INFO 81920 GPUs n 172 d 68 seed 1: overloaded, links 5761 of 5848, R1 28623 vs U 11522, r* 2.255672
+2026-12-19 12:09:22,314 INFO 81920 GPUs n 172 d 68 seed 2: overloaded, links 5764 of 5848, R1 28579 vs U 11528, r* 2.247421
+2026-12-19 12:09:22,327 INFO 81920 GPUs n 172 d 68 seed 3: overloaded, links 5774 of 5848, R1 28580 vs U 11548, r* 2.244302
+2026-12-19 12:09:22,340 INFO 81920 GPUs n 173 d 68 seed 1: overloaded, links 5800 of 5882, R1 28658 vs U 11600, r* 2.248573
+2026-12-19 12:09:22,353 INFO 81920 GPUs n 173 d 68 seed 2: overloaded, links 5803 of 5882, R1 28613 vs U 11606, r* 2.240210
+2026-12-19 12:09:22,366 INFO 81920 GPUs n 173 d 68 seed 3: overloaded, links 5810 of 5882, R1 28574 vs U 11620, r* 2.231585
+2026-12-19 12:09:22,380 INFO 81920 GPUs n 174 d 68 seed 1: overloaded, links 5839 of 5916, R1 28685 vs U 11678, r* 2.240210
+2026-12-19 12:09:22,393 INFO 81920 GPUs n 174 d 68 seed 2: overloaded, links 5841 of 5916, R1 28662 vs U 11682, r* 2.235808
+2026-12-19 12:09:22,406 INFO 81920 GPUs n 174 d 68 seed 3: overloaded, links 5850 of 5916, R1 28600 vs U 11700, r* 2.222865
+2026-12-19 12:09:22,419 INFO 81920 GPUs n 175 d 68 seed 1: overloaded, links 5875 of 5950, R1 28621 vs U 11750, r* 2.218211
+2026-12-19 12:09:22,432 INFO 81920 GPUs n 175 d 68 seed 2: overloaded, links 5876 of 5950, R1 28602 vs U 11752, r* 2.214852
+2026-12-19 12:09:22,445 INFO 81920 GPUs n 175 d 68 seed 3: overloaded, links 5888 of 5950, R1 28570 vs U 11776, r* 2.205946
+2026-12-19 12:09:22,458 INFO 81920 GPUs n 176 d 68 seed 1: overloaded, links 5915 of 5984, R1 28660 vs U 11830, r* 2.211663
+2026-12-19 12:09:22,472 INFO 81920 GPUs n 176 d 68 seed 2: overloaded, links 5911 of 5984, R1 28617 vs U 11822, r* 2.206104
+2026-12-19 12:09:22,485 INFO 81920 GPUs n 176 d 68 seed 3: overloaded, links 5927 of 5984, R1 28603 vs U 11854, r* 2.198840
+2026-12-19 12:09:22,499 INFO 81920 GPUs n 177 d 68 seed 1: overloaded, links 5953 of 6018, R1 28691 vs U 11906, r* 2.204521
+2026-12-19 12:09:22,513 INFO 81920 GPUs n 177 d 68 seed 2: overloaded, links 5950 of 6018, R1 28635 vs U 11900, r* 2.196639
+2026-12-19 12:09:22,527 INFO 81920 GPUs n 177 d 68 seed 3: overloaded, links 5967 of 6018, R1 28605 vs U 11934, r* 2.186633
+2026-12-19 12:09:22,540 INFO 81920 GPUs n 178 d 68 seed 1: overloaded, links 5992 of 6052, R1 28616 vs U 11984, r* 2.180579
+2026-12-19 12:09:22,553 INFO 81920 GPUs n 178 d 68 seed 2: overloaded, links 5989 of 6052, R1 28603 vs U 11978, r* 2.179496
+2026-12-19 12:09:22,566 INFO 81920 GPUs n 178 d 68 seed 3: overloaded, links 6005 of 6052, R1 28592 vs U 12010, r* 2.172867
+2026-12-19 12:09:22,580 INFO 81920 GPUs n 179 d 68 seed 1: overloaded, links 6031 of 6086, R1 28646 vs U 12062, r* 2.173175
+2026-12-19 12:09:22,593 INFO 81920 GPUs n 179 d 68 seed 2: overloaded, links 6031 of 6086, R1 28639 vs U 12062, r* 2.172099
+2026-12-19 12:09:22,607 INFO 81920 GPUs n 179 d 68 seed 3: overloaded, links 6040 of 6086, R1 28603 vs U 12080, r* 2.163837
+2026-12-19 12:09:22,621 INFO 81920 GPUs n 180 d 68 seed 1: overloaded, links 6068 of 6120, R1 28686 vs U 12136, r* 2.167960
+2026-12-19 12:09:22,635 INFO 81920 GPUs n 180 d 68 seed 2: overloaded, links 6069 of 6120, R1 28646 vs U 12138, r* 2.161554
+2026-12-19 12:09:22,649 INFO 81920 GPUs n 180 d 68 seed 3: overloaded, links 6077 of 6120, R1 28624 vs U 12154, r* 2.155789
+2026-12-19 12:09:22,663 INFO 81920 GPUs n 181 d 68 seed 1: overloaded, links 6103 of 6154, R1 28609 vs U 12206, r* 2.145701
+2026-12-19 12:09:22,679 INFO 81920 GPUs n 181 d 68 seed 2: overloaded, links 6102 of 6154, R1 28535 vs U 12204, r* 2.134964
+2026-12-19 12:09:22,693 INFO 81920 GPUs n 181 d 68 seed 3: overloaded, links 6109 of 6154, R1 28596 vs U 12218, r* 2.141961
+2026-12-19 12:09:22,708 INFO 81920 GPUs n 182 d 68 seed 1: overloaded, links 6141 of 6188, R1 28640 vs U 12282, r* 2.138978
+2026-12-19 12:09:22,722 INFO 81920 GPUs n 182 d 68 seed 2: overloaded, links 6134 of 6188, R1 28613 vs U 12268, r* 2.137043
+2026-12-19 12:09:22,738 INFO 81920 GPUs n 182 d 68 seed 3: overloaded, links 6128 of 6188, R1 28668 vs U 12256, r* 2.147051
+2026-12-19 12:09:22,756 INFO 81920 GPUs n 183 d 72 seed 1: overloaded, links 6491 of 6588, R1 28522 vs U 12982, r* 2.023715
+2026-12-19 12:09:22,776 INFO 81920 GPUs n 183 d 72 seed 2: overloaded, links 6494 of 6588, R1 28448 vs U 12988, r* 2.013106
+2026-12-19 12:09:22,795 INFO 81920 GPUs n 183 d 72 seed 3: overloaded, links 6502 of 6588, R1 28569 vs U 13004, r* 2.027054
+2026-12-19 12:09:22,811 INFO 81920 GPUs n 184 d 72 seed 1: overloaded, links 6528 of 6624, R1 28472 vs U 13056, r* 2.007318
+2026-12-19 12:09:22,830 INFO 81920 GPUs n 184 d 72 seed 2: overloaded, links 6533 of 6624, R1 28360 vs U 13066, r* 1.991443
+2026-12-19 12:09:22,849 INFO 81920 GPUs n 184 d 72 seed 3: overloaded, links 6539 of 6624, R1 28470 vs U 13078, r* 2.004175
+2026-12-19 12:09:22,866 INFO 81920 GPUs n 185 d 72 seed 1: overloaded, links 6566 of 6660, R1 28443 vs U 13132, r* 1.993640
+2026-12-19 12:09:22,885 INFO 81920 GPUs n 185 d 72 seed 2: overloaded, links 6570 of 6660, R1 28413 vs U 13140, r* 1.988736
+2026-12-19 12:09:22,902 INFO 81920 GPUs n 185 d 72 seed 3: overloaded, links 6579 of 6660, R1 28436 vs U 13158, r* 1.989380
+2026-12-19 12:09:22,920 INFO 81920 GPUs n 186 d 72 seed 1: overloaded, links 6605 of 6696, R1 28524 vs U 13210, r* 1.994028
+2026-12-19 12:09:22,939 INFO 81920 GPUs n 186 d 72 seed 2: overloaded, links 6613 of 6696, R1 28458 vs U 13226, r* 1.983471
+2026-12-19 12:09:22,958 INFO 81920 GPUs n 186 d 72 seed 3: overloaded, links 6618 of 6696, R1 28558 vs U 13236, r* 1.995064
+2026-12-19 12:09:22,976 INFO 81920 GPUs n 187 d 72 seed 1: overloaded, links 6644 of 6732, R1 28468 vs U 13288, r* 1.976834
+2026-12-19 12:09:22,995 INFO 81920 GPUs n 187 d 72 seed 2: overloaded, links 6652 of 6732, R1 28400 vs U 13304, r* 1.966206
+2026-12-19 12:09:23,013 INFO 81920 GPUs n 187 d 72 seed 3: overloaded, links 6659 of 6732, R1 28503 vs U 13318, r* 1.977470
+2026-12-19 12:09:23,030 INFO 81920 GPUs n 188 d 72 seed 1: overloaded, links 6682 of 6768, R1 28420 vs U 13364, r* 1.961185
+2026-12-19 12:09:23,050 INFO 81920 GPUs n 188 d 72 seed 2: overloaded, links 6694 of 6768, R1 28409 vs U 13388, r* 1.956813
+2026-12-19 12:09:23,068 INFO 81920 GPUs n 188 d 72 seed 3: overloaded, links 6701 of 6768, R1 28445 vs U 13402, r* 1.959559
+2026-12-19 12:09:23,086 INFO 81920 GPUs n 189 d 72 seed 1: overloaded, links 6723 of 6804, R1 28438 vs U 13446, r* 1.953204
+2026-12-19 12:09:23,104 INFO 81920 GPUs n 189 d 72 seed 2: overloaded, links 6731 of 6804, R1 28433 vs U 13462, r* 1.950600
+2026-12-19 12:09:23,123 INFO 81920 GPUs n 189 d 72 seed 3: overloaded, links 6739 of 6804, R1 28487 vs U 13478, r* 1.955318
+2026-12-19 12:09:23,140 INFO 81920 GPUs n 190 d 72 seed 1: overloaded, links 6762 of 6840, R1 28510 vs U 13524, r* 1.952460
+2026-12-19 12:09:23,159 INFO 81920 GPUs n 190 d 72 seed 2: overloaded, links 6770 of 6840, R1 28444 vs U 13540, r* 1.942337
+2026-12-19 12:09:23,177 INFO 81920 GPUs n 190 d 72 seed 3: overloaded, links 6776 of 6840, R1 28539 vs U 13552, r* 1.952584
+2026-12-19 12:09:23,195 INFO 81920 GPUs n 191 d 72 seed 1: overloaded, links 6811 of 6876, R1 28454 vs U 13622, r* 1.933535
+2026-12-19 12:09:23,213 INFO 81920 GPUs n 191 d 72 seed 2: overloaded, links 6825 of 6876, R1 28244 vs U 13650, r* 1.904998
+2026-12-19 12:09:23,229 INFO 81920 GPUs n 191 d 72 seed 3: overloaded, links 6819 of 6876, R1 28341 vs U 13638, r* 1.917962
+2026-12-19 12:09:23,249 INFO 81920 GPUs n 192 d 72 seed 1: overloaded, links 6852 of 6912, R1 28342 vs U 13704, r* 1.910210
+2026-12-19 12:09:23,272 INFO 81920 GPUs n 192 d 72 seed 2: overloaded, links 6858 of 6912, R1 28412 vs U 13716, r* 1.917124
+2026-12-19 12:09:23,293 INFO 81920 GPUs n 192 d 72 seed 3: overloaded, links 6857 of 6912, R1 28342 vs U 13714, r* 1.909023
+2026-12-19 12:09:23,310 INFO 81920 GPUs n 193 d 72 seed 1: overloaded, links 6901 of 6948, R1 28409 vs U 13802, r* 1.906535
+2026-12-19 12:09:23,333 INFO 81920 GPUs n 193 d 72 seed 2: overloaded, links 6901 of 6948, R1 28364 vs U 13802, r* 1.901225
+2026-12-19 12:09:23,350 INFO 81920 GPUs n 193 d 72 seed 3: overloaded, links 6904 of 6948, R1 28447 vs U 13808, r* 1.910329
+2026-12-19 12:09:23,369 INFO 81920 GPUs n 194 d 72 seed 1: overloaded, links 6954 of 6984, R1 28354 vs U 13908, r* 1.887674
+2026-12-19 12:09:23,388 INFO 81920 GPUs n 194 d 72 seed 2: overloaded, links 6937 of 6984, R1 28378 vs U 13874, r* 1.894425
+2026-12-19 12:09:23,404 INFO 81920 GPUs n 194 d 72 seed 3: overloaded, links 6947 of 6984, R1 28408 vs U 13894, r* 1.895594
+2026-12-19 12:09:23,421 INFO 81920 GPUs n 195 d 72 seed 1: overloaded, links 6985 of 7020, R1 28367 vs U 13970, r* 1.882007
+2026-12-19 12:09:23,440 INFO 81920 GPUs n 195 d 72 seed 2: overloaded, links 6970 of 7020, R1 28313 vs U 13940, r* 1.879244
+2026-12-19 12:09:23,457 INFO 81920 GPUs n 195 d 72 seed 3: overloaded, links 6994 of 7020, R1 28292 vs U 13988, r* 1.871345
+2026-12-19 12:09:23,476 INFO 81920 GPUs n 196 d 72 seed 1: overloaded, links 7032 of 7056, R1 28338 vs U 14064, r* 1.867931
+2026-12-19 12:09:23,496 INFO 81920 GPUs n 196 d 72 seed 2: overloaded, links 7012 of 7056, R1 28392 vs U 14024, r* 1.878669
+2026-12-19 12:09:23,515 INFO 81920 GPUs n 196 d 72 seed 3: overloaded, links 7005 of 7056, R1 28372 vs U 14010, r* 1.877980
+2026-12-19 12:09:23,538 INFO 81920 GPUs n 197 d 76 seed 1: overloaded, links 7464 of 7486, R1 28142 vs U 14928, r* 1.754827
+2026-12-19 12:09:23,559 INFO 81920 GPUs n 197 d 76 seed 2: overloaded, links 7461 of 7486, R1 28170 vs U 14922, r* 1.758242
+2026-12-19 12:09:23,580 INFO 81920 GPUs n 197 d 76 seed 3: overloaded, links 7459 of 7486, R1 28140 vs U 14918, r* 1.755629
+2026-12-19 12:09:23,599 INFO 81920 GPUs n 198 d 76 seed 1: overloaded, links 7504 of 7524, R1 28026 vs U 15008, r* 1.735397
+2026-12-19 12:09:23,619 INFO 81920 GPUs n 198 d 76 seed 2: overloaded, links 7499 of 7524, R1 28062 vs U 14998, r* 1.739918
+2026-12-19 12:09:23,639 INFO 81920 GPUs n 198 d 76 seed 3: overloaded, links 7500 of 7524, R1 28040 vs U 15000, r* 1.737557
+2026-12-19 12:09:23,659 INFO 81920 GPUs n 199 d 76 seed 1: overloaded, links 7543 of 7562, R1 28013 vs U 15086, r* 1.726522
+2026-12-19 12:09:23,680 INFO 81920 GPUs n 199 d 76 seed 2: overloaded, links 7538 of 7562, R1 28021 vs U 15076, r* 1.728270
+2026-12-19 12:09:23,700 INFO 81920 GPUs n 199 d 76 seed 3: overloaded, links 7539 of 7562, R1 28027 vs U 15078, r* 1.728659
+2026-12-19 12:09:23,720 INFO 81920 GPUs n 200 d 76 seed 1: overloaded, links 7581 of 7600, R1 28075 vs U 15162, r* 1.725164
+2026-12-19 12:09:23,740 INFO 81920 GPUs n 200 d 76 seed 2: overloaded, links 7576 of 7600, R1 28072 vs U 15152, r* 1.725843
+2026-12-19 12:09:23,760 INFO 81920 GPUs n 200 d 76 seed 3: overloaded, links 7578 of 7600, R1 28065 vs U 15156, r* 1.724777
+2026-12-19 12:09:23,778 INFO 81920 GPUs n 201 d 76 seed 1: overloaded, links 7611 of 7638, R1 28111 vs U 15222, r* 1.722842
+2026-12-19 12:09:23,800 INFO 81920 GPUs n 201 d 76 seed 2: overloaded, links 7608 of 7638, R1 28079 vs U 15216, r* 1.720334
+2026-12-19 12:09:23,821 INFO 81920 GPUs n 201 d 76 seed 3: overloaded, links 7615 of 7638, R1 28129 vs U 15230, r* 1.723809
+2026-12-19 12:09:23,839 INFO 81920 GPUs n 202 d 76 seed 1: overloaded, links 7647 of 7676, R1 28033 vs U 15294, r* 1.708470
+2026-12-19 12:09:23,863 INFO 81920 GPUs n 202 d 76 seed 2: overloaded, links 7653 of 7676, R1 28093 vs U 15306, r* 1.713043
+2026-12-19 12:09:23,881 INFO 81920 GPUs n 202 d 76 seed 3: overloaded, links 7656 of 7676, R1 28080 vs U 15312, r* 1.711230
+2026-12-19 12:09:23,899 INFO 81920 GPUs n 203 d 76 seed 1: overloaded, links 7688 of 7714, R1 28013 vs U 15376, r* 1.698833
+2026-12-19 12:09:23,917 INFO 81920 GPUs n 203 d 76 seed 2: overloaded, links 7675 of 7714, R1 28101 vs U 15350, r* 1.709611
+2026-12-19 12:09:23,941 INFO 81920 GPUs n 203 d 76 seed 3: overloaded, links 7685 of 7714, R1 28017 vs U 15370, r* 1.699773
+2026-12-19 12:09:23,959 INFO 81920 GPUs n 204 d 76 seed 1: overloaded, links 7729 of 7752, R1 28068 vs U 15458, r* 1.696300
+2026-12-19 12:09:23,978 INFO 81920 GPUs n 204 d 76 seed 2: overloaded, links 7707 of 7752, R1 28028 vs U 15414, r* 1.696675
+2026-12-19 12:09:23,996 INFO 81920 GPUs n 204 d 76 seed 3: overloaded, links 7725 of 7752, R1 28029 vs U 15450, r* 1.693402
+2026-12-19 12:09:24,016 INFO 81920 GPUs n 205 d 76 seed 1: overloaded, links 7761 of 7790, R1 28202 vs U 15522, r* 1.702882
+2026-12-19 12:09:24,038 INFO 81920 GPUs n 205 d 76 seed 2: overloaded, links 7747 of 7790, R1 28142 vs U 15494, r* 1.699867
+2026-12-19 12:09:24,058 INFO 81920 GPUs n 205 d 76 seed 3: overloaded, links 7751 of 7790, R1 28075 vs U 15502, r* 1.692842
+2026-12-19 12:09:24,080 INFO 81920 GPUs n 206 d 76 seed 1: overloaded, links 7782 of 7828, R1 28116 vs U 15564, r* 1.690885
+2026-12-19 12:09:24,102 INFO 81920 GPUs n 206 d 76 seed 2: overloaded, links 7787 of 7828, R1 28062 vs U 15574, r* 1.684950
+2026-12-19 12:09:24,124 INFO 81920 GPUs n 206 d 76 seed 3: overloaded, links 7789 of 7828, R1 28200 vs U 15578, r* 1.697425
+2026-12-19 12:09:24,147 INFO 81920 GPUs n 207 d 76 seed 1: overloaded, links 7813 of 7866, R1 28035 vs U 15626, r* 1.677680
+2026-12-19 12:09:24,167 INFO 81920 GPUs n 207 d 76 seed 2: overloaded, links 7806 of 7866, R1 27971 vs U 15612, r* 1.673111
+2026-12-19 12:09:24,186 INFO 81920 GPUs n 207 d 76 seed 3: overloaded, links 7820 of 7866, R1 28086 vs U 15640, r* 1.681077
+2026-12-19 12:09:24,210 INFO 81920 GPUs n 208 d 76 seed 1: overloaded, links 7838 of 7904, R1 28126 vs U 15676, r* 1.681445
+2026-12-19 12:09:24,232 INFO 81920 GPUs n 208 d 76 seed 2: overloaded, links 7839 of 7904, R1 28096 vs U 15678, r* 1.678505
+2026-12-19 12:09:24,255 INFO 81920 GPUs n 208 d 76 seed 3: overloaded, links 7851 of 7904, R1 28172 vs U 15702, r* 1.683288
+2026-12-19 12:09:24,261 INFO 81920 GPUs n 209 d 76 seed 1: ineligible single_member_class
+2026-12-19 12:09:24,266 INFO 81920 GPUs n 209 d 76 seed 2: ineligible single_member_class
+2026-12-19 12:09:24,271 INFO 81920 GPUs n 209 d 76 seed 3: ineligible single_member_class
+2026-12-19 12:09:24,293 INFO 81920 GPUs n 210 d 76 seed 1: overloaded, links 7916 of 7980, R1 28035 vs U 15832, r* 1.659016
+2026-12-19 12:09:24,313 INFO 81920 GPUs n 210 d 76 seed 2: overloaded, links 7921 of 7980, R1 28111 vs U 15842, r* 1.664950
+2026-12-19 12:09:24,335 INFO 81920 GPUs n 210 d 76 seed 3: overloaded, links 7921 of 7980, R1 28130 vs U 15842, r* 1.666667
+2026-12-19 12:09:24,358 INFO 81920 GPUs n 211 d 76 seed 1: overloaded, links 7962 of 8018, R1 28100 vs U 15924, r* 1.656601
+2026-12-19 12:09:24,380 INFO 81920 GPUs n 211 d 76 seed 2: overloaded, links 7960 of 8018, R1 28015 vs U 15920, r* 1.649396
+2026-12-19 12:09:24,404 INFO 81920 GPUs n 211 d 76 seed 3: overloaded, links 7977 of 8018, R1 28047 vs U 15954, r* 1.649219
+2026-12-19 12:09:24,429 INFO 81920 GPUs n 212 d 76 seed 1: overloaded, links 8012 of 8056, R1 28078 vs U 16024, r* 1.645773
+2026-12-19 12:09:24,452 INFO 81920 GPUs n 212 d 76 seed 2: overloaded, links 8009 of 8056, R1 28107 vs U 16018, r* 1.648865
+2026-12-19 12:09:24,475 INFO 81920 GPUs n 212 d 76 seed 3: overloaded, links 8008 of 8056, R1 28104 vs U 16016, r* 1.648776
+2026-12-19 12:09:24,502 INFO 81920 GPUs n 213 d 76 seed 1: overloaded, links 8020 of 8094, R1 28199 vs U 16040, r* 1.655083
+2026-12-19 12:09:24,526 INFO 81920 GPUs n 213 d 76 seed 2: overloaded, links 8020 of 8094, R1 28199 vs U 16040, r* 1.655083
+2026-12-19 12:09:24,550 INFO 81920 GPUs n 213 d 76 seed 3: overloaded, links 8028 of 8094, R1 28184 vs U 16056, r* 1.652324
+2026-12-19 12:09:24,572 INFO 81920 GPUs n 214 d 80 seed 1: overloaded, links 8513 of 8560, R1 27850 vs U 17026, r* 1.544029
+2026-12-19 12:09:24,596 INFO 81920 GPUs n 214 d 80 seed 2: overloaded, links 8529 of 8560, R1 27778 vs U 17058, r* 1.536000
+2026-12-19 12:09:24,622 INFO 81920 GPUs n 214 d 80 seed 3: overloaded, links 8526 of 8560, R1 27793 vs U 17052, r* 1.537614
+2026-12-19 12:09:24,643 INFO 81920 GPUs n 215 d 80 seed 1: overloaded, links 8557 of 8600, R1 27822 vs U 17114, r* 1.535079
+2026-12-19 12:09:24,667 INFO 81920 GPUs n 215 d 80 seed 2: overloaded, links 8575 of 8600, R1 27703 vs U 17150, r* 1.523281
+2026-12-19 12:09:24,693 INFO 81920 GPUs n 215 d 80 seed 3: overloaded, links 8572 of 8600, R1 27815 vs U 17144, r* 1.532246
+2026-12-19 12:09:24,714 INFO 81920 GPUs n 216 d 80 seed 1: overloaded, links 8601 of 8640, R1 27774 vs U 17202, r* 1.524717
+2026-12-19 12:09:24,738 INFO 81920 GPUs n 216 d 80 seed 2: overloaded, links 8621 of 8640, R1 27700 vs U 17242, r* 1.516139
+2026-12-19 12:09:24,762 INFO 81920 GPUs n 216 d 80 seed 3: overloaded, links 8615 of 8640, R1 27788 vs U 17230, r* 1.523658
+2026-12-19 12:09:24,784 INFO 81920 GPUs n 217 d 80 seed 1: overloaded, links 8644 of 8680, R1 27812 vs U 17288, r* 1.521093
+2026-12-19 12:09:24,809 INFO 81920 GPUs n 217 d 80 seed 2: overloaded, links 8661 of 8680, R1 27746 vs U 17322, r* 1.513599
+2026-12-19 12:09:24,834 INFO 81920 GPUs n 217 d 80 seed 3: overloaded, links 8656 of 8680, R1 27816 vs U 17312, r* 1.519588
+2026-12-19 12:09:24,857 INFO 81920 GPUs n 218 d 80 seed 1: overloaded, links 8689 of 8720, R1 27913 vs U 17378, r* 1.521922
+2026-12-19 12:09:24,879 INFO 81920 GPUs n 218 d 80 seed 2: overloaded, links 8702 of 8720, R1 27836 vs U 17404, r* 1.514196
+2026-12-19 12:09:24,905 INFO 81920 GPUs n 218 d 80 seed 3: overloaded, links 8696 of 8720, R1 27938 vs U 17392, r* 1.522752
+2026-12-19 12:09:24,927 INFO 81920 GPUs n 219 d 80 seed 1: overloaded, links 8733 of 8760, R1 27793 vs U 17466, r* 1.506399
+2026-12-19 12:09:24,949 INFO 81920 GPUs n 219 d 80 seed 2: overloaded, links 8744 of 8760, R1 27747 vs U 17488, r* 1.501393
+2026-12-19 12:09:24,975 INFO 81920 GPUs n 219 d 80 seed 3: overloaded, links 8736 of 8760, R1 27844 vs U 17472, r* 1.509731
+2026-12-19 12:09:24,997 INFO 81920 GPUs n 220 d 80 seed 1: overloaded, links 8774 of 8800, R1 27784 vs U 17548, r* 1.499707
+2026-12-19 12:09:25,019 INFO 81920 GPUs n 220 d 80 seed 2: overloaded, links 8785 of 8800, R1 27722 vs U 17570, r* 1.493582
+2026-12-19 12:09:25,044 INFO 81920 GPUs n 220 d 80 seed 3: overloaded, links 8777 of 8800, R1 27839 vs U 17554, r* 1.503303
+2026-12-19 12:09:25,071 INFO 81920 GPUs n 221 d 80 seed 1: overloaded, links 8819 of 8840, R1 27793 vs U 17638, r* 1.493800
+2026-12-19 12:09:25,094 INFO 81920 GPUs n 221 d 80 seed 2: overloaded, links 8814 of 8840, R1 27691 vs U 17628, r* 1.487147
+2026-12-19 12:09:25,121 INFO 81920 GPUs n 221 d 80 seed 3: overloaded, links 8817 of 8840, R1 27716 vs U 17634, r* 1.488516
+2026-12-19 12:09:25,144 INFO 81920 GPUs n 222 d 80 seed 1: overloaded, links 8854 of 8880, R1 27830 vs U 17708, r* 1.491407
+2026-12-19 12:09:25,167 INFO 81920 GPUs n 222 d 80 seed 2: overloaded, links 8861 of 8880, R1 27850 vs U 17722, r* 1.491841
+2026-12-19 12:09:25,194 INFO 81920 GPUs n 222 d 80 seed 3: overloaded, links 8848 of 8880, R1 27763 vs U 17696, r* 1.487435
+2026-12-19 12:09:25,222 INFO 81920 GPUs n 223 d 80 seed 1: overloaded, links 8850 of 8920, R1 27897 vs U 17700, r* 1.496857
+2026-12-19 12:09:25,246 INFO 81920 GPUs n 223 d 80 seed 2: overloaded, links 8867 of 8920, R1 27816 vs U 17734, r* 1.488516
+2026-12-19 12:09:25,275 INFO 81920 GPUs n 223 d 80 seed 3: overloaded, links 8869 of 8920, R1 27736 vs U 17738, r* 1.482482
+2026-12-19 12:09:25,304 INFO 81920 GPUs n 224 d 80 seed 1: overloaded, links 8915 of 8960, R1 27636 vs U 17830, r* 1.468873
+2026-12-19 12:09:25,343 INFO 81920 GPUs n 224 d 80 seed 2: overloaded, links 8896 of 8960, R1 27782 vs U 17792, r* 1.481910
+2026-12-19 12:09:25,381 INFO 81920 GPUs n 224 d 80 seed 3: overloaded, links 8910 of 8960, R1 27829 vs U 17820, r* 1.483270
+2026-12-19 12:09:25,405 INFO 81920 GPUs n 225 d 80 seed 1: overloaded, links 8951 of 9000, R1 27745 vs U 17902, r* 1.471476
+2026-12-19 12:09:25,432 INFO 81920 GPUs n 225 d 80 seed 2: overloaded, links 8948 of 9000, R1 27757 vs U 17896, r* 1.472746
+2026-12-19 12:09:25,462 INFO 81920 GPUs n 225 d 80 seed 3: overloaded, links 8944 of 9000, R1 27765 vs U 17888, r* 1.473876
+2026-12-19 12:09:25,486 INFO 81920 GPUs n 226 d 80 seed 1: overloaded, links 8995 of 9040, R1 27780 vs U 17990, r* 1.467750
+2026-12-19 12:09:25,514 INFO 81920 GPUs n 226 d 80 seed 2: overloaded, links 8982 of 9040, R1 27798 vs U 17964, r* 1.470842
+2026-12-19 12:09:25,538 INFO 81920 GPUs n 226 d 80 seed 3: overloaded, links 9001 of 9040, R1 27747 vs U 18002, r* 1.464601
+2026-12-19 12:09:25,562 INFO 81920 GPUs n 227 d 80 seed 1: overloaded, links 9031 of 9080, R1 27823 vs U 18062, r* 1.465719
+2026-12-19 12:09:25,591 INFO 81920 GPUs n 227 d 80 seed 2: overloaded, links 9037 of 9080, R1 27769 vs U 18074, r* 1.461118
+2026-12-19 12:09:25,620 INFO 81920 GPUs n 227 d 80 seed 3: overloaded, links 9028 of 9080, R1 27890 vs U 18056, r* 1.470842
+2026-12-19 12:09:25,644 INFO 81920 GPUs n 228 d 80 seed 1: overloaded, links 9075 of 9120, R1 27872 vs U 18150, r* 1.462996
+2026-12-19 12:09:25,672 INFO 81920 GPUs n 228 d 80 seed 2: overloaded, links 9064 of 9120, R1 27832 vs U 18128, r* 1.461743
+2026-12-19 12:09:25,701 INFO 81920 GPUs n 228 d 80 seed 3: overloaded, links 9080 of 9120, R1 27833 vs U 18160, r* 1.459590
+2026-12-19 12:09:25,732 INFO 81920 GPUs n 229 d 80 seed 1: overloaded, links 9110 of 9160, R1 27751 vs U 18220, r* 1.449809
+2026-12-19 12:09:25,757 INFO 81920 GPUs n 229 d 80 seed 2: overloaded, links 9112 of 9160, R1 27730 vs U 18224, r* 1.448100
+2026-12-19 12:09:25,786 INFO 81920 GPUs n 229 d 80 seed 3: overloaded, links 9111 of 9160, R1 27832 vs U 18222, r* 1.455234
+2026-12-19 12:09:25,815 INFO 81920 GPUs n 230 d 80 seed 1: overloaded, links 9148 of 9200, R1 27672 vs U 18296, r* 1.439280
+2026-12-19 12:09:25,844 INFO 81920 GPUs n 230 d 80 seed 2: overloaded, links 9126 of 9200, R1 27796 vs U 18252, r* 1.450699
+2026-12-19 12:09:25,871 INFO 81920 GPUs n 230 d 80 seed 3: overloaded, links 9139 of 9200, R1 27818 vs U 18278, r* 1.450425
+2026-12-19 12:09:25,900 INFO 81920 GPUs n 231 d 80 seed 1: overloaded, links 9191 of 9240, R1 27708 vs U 18382, r* 1.435917
+2026-12-19 12:09:25,929 INFO 81920 GPUs n 231 d 80 seed 2: overloaded, links 9173 of 9240, R1 27820 vs U 18346, r* 1.445919
+2026-12-19 12:09:25,955 INFO 81920 GPUs n 231 d 80 seed 3: overloaded, links 9184 of 9240, R1 27798 vs U 18368, r* 1.442931
+2026-12-19 12:09:25,984 INFO 81920 GPUs n 232 d 80 seed 1: overloaded, links 9234 of 9280, R1 27736 vs U 18468, r* 1.432034
+2026-12-19 12:09:26,013 INFO 81920 GPUs n 232 d 80 seed 2: overloaded, links 9217 of 9280, R1 27875 vs U 18434, r* 1.443677
+2026-12-19 12:09:26,038 INFO 81920 GPUs n 232 d 80 seed 3: overloaded, links 9225 of 9280, R1 27826 vs U 18450, r* 1.439280
+2026-12-19 12:09:26,067 INFO 81920 GPUs n 233 d 84 seed 1: overloaded, links 9698 of 9786, R1 27589 vs U 19396, r* 1.363697
+2026-12-19 12:09:26,096 INFO 81920 GPUs n 233 d 84 seed 2: overloaded, links 9708 of 9786, R1 27617 vs U 19416, r* 1.364181
+2026-12-19 12:09:26,130 INFO 81920 GPUs n 233 d 84 seed 3: overloaded, links 9713 of 9786, R1 27542 vs U 19426, r* 1.359051
+2026-12-19 12:09:26,156 INFO 81920 GPUs n 234 d 84 seed 1: overloaded, links 9743 of 9828, R1 27492 vs U 19486, r* 1.352470
+2026-12-19 12:09:26,183 INFO 81920 GPUs n 234 d 84 seed 2: overloaded, links 9755 of 9828, R1 27511 vs U 19510, r* 1.352172
+2026-12-19 12:09:26,217 INFO 81920 GPUs n 234 d 84 seed 3: overloaded, links 9757 of 9828, R1 27460 vs U 19514, r* 1.348907
+2026-12-19 12:09:26,245 INFO 81920 GPUs n 235 d 84 seed 1: overloaded, links 9790 of 9870, R1 27487 vs U 19580, r* 1.346601
+2026-12-19 12:09:26,272 INFO 81920 GPUs n 235 d 84 seed 2: overloaded, links 9798 of 9870, R1 27478 vs U 19596, r* 1.345127
+2026-12-19 12:09:26,306 INFO 81920 GPUs n 235 d 84 seed 3: overloaded, links 9802 of 9870, R1 27450 vs U 19604, r* 1.343010
+2026-12-19 12:09:26,334 INFO 81920 GPUs n 236 d 84 seed 1: overloaded, links 9833 of 9912, R1 27466 vs U 19666, r* 1.340314
+2026-12-19 12:09:26,360 INFO 81920 GPUs n 236 d 84 seed 2: overloaded, links 9842 of 9912, R1 27484 vs U 19684, r* 1.340314
+2026-12-19 12:09:26,394 INFO 81920 GPUs n 236 d 84 seed 3: overloaded, links 9846 of 9912, R1 27424 vs U 19692, r* 1.336349
+2026-12-19 12:09:26,423 INFO 81920 GPUs n 237 d 84 seed 1: overloaded, links 9875 of 9954, R1 27492 vs U 19750, r* 1.336931
+2026-12-19 12:09:26,451 INFO 81920 GPUs n 237 d 84 seed 2: overloaded, links 9886 of 9954, R1 27517 vs U 19772, r* 1.337106
+2026-12-19 12:09:26,486 INFO 81920 GPUs n 237 d 84 seed 3: overloaded, links 9890 of 9954, R1 27443 vs U 19780, r* 1.332350
+2026-12-19 12:09:26,515 INFO 81920 GPUs n 238 d 84 seed 1: overloaded, links 9918 of 9996, R1 27632 vs U 19836, r* 1.340080
+2026-12-19 12:09:26,544 INFO 81920 GPUs n 238 d 84 seed 2: overloaded, links 9931 of 9996, R1 27593 vs U 19862, r* 1.336291
+2026-12-19 12:09:26,580 INFO 81920 GPUs n 238 d 84 seed 3: overloaded, links 9932 of 9996, R1 27558 vs U 19864, r* 1.334144
+2026-12-19 12:09:26,609 INFO 81920 GPUs n 239 d 84 seed 1: overloaded, links 9962 of 10038, R1 27571 vs U 19924, r* 1.331426
+2026-12-19 12:09:26,638 INFO 81920 GPUs n 239 d 84 seed 2: overloaded, links 9976 of 10038, R1 27498 vs U 19952, r* 1.325624
+2026-12-19 12:09:26,673 INFO 81920 GPUs n 239 d 84 seed 3: overloaded, links 9977 of 10038, R1 27477 vs U 19954, r* 1.324309
+2026-12-19 12:09:26,702 INFO 81920 GPUs n 240 d 84 seed 1: overloaded, links 10009 of 10080, R1 27524 vs U 20018, r* 1.323339
+2026-12-19 12:09:26,729 INFO 81920 GPUs n 240 d 84 seed 2: overloaded, links 10019 of 10080, R1 27478 vs U 20038, r* 1.319588
+2026-12-19 12:09:26,761 INFO 81920 GPUs n 240 d 84 seed 3: overloaded, links 10022 of 10080, R1 27422 vs U 20044, r* 1.316083
+2026-12-19 12:09:26,800 INFO 81920 GPUs n 241 d 84 seed 1: overloaded, links 10071 of 10122, R1 27411 vs U 20142, r* 1.309965
+2026-12-19 12:09:26,829 INFO 81920 GPUs n 241 d 84 seed 2: overloaded, links 10058 of 10122, R1 27377 vs U 20116, r* 1.309519
+2026-12-19 12:09:26,863 INFO 81920 GPUs n 241 d 84 seed 3: overloaded, links 10057 of 10122, R1 27445 vs U 20114, r* 1.313438
+2026-12-19 12:09:26,896 INFO 81920 GPUs n 242 d 84 seed 1: overloaded, links 10119 of 10164, R1 27536 vs U 20238, r* 1.311587
+2026-12-19 12:09:26,929 INFO 81920 GPUs n 242 d 84 seed 2: overloaded, links 10126 of 10164, R1 27329 vs U 20252, r* 1.299327
+2026-12-19 12:09:26,962 INFO 81920 GPUs n 242 d 84 seed 3: overloaded, links 10108 of 10164, R1 27370 vs U 20216, r* 1.303573
+2026-12-19 12:09:26,997 INFO 81920 GPUs n 243 d 84 seed 1: overloaded, links 10159 of 10206, R1 27489 vs U 20318, r* 1.304514
+2026-12-19 12:09:27,026 INFO 81920 GPUs n 243 d 84 seed 2: overloaded, links 10166 of 10206, R1 27433 vs U 20332, r* 1.300648
+2026-12-19 12:09:27,055 INFO 81920 GPUs n 243 d 84 seed 3: overloaded, links 10161 of 10206, R1 27610 vs U 20322, r* 1.311028
+2026-12-19 12:09:27,090 INFO 81920 GPUs n 244 d 84 seed 1: overloaded, links 10207 of 10248, R1 27560 vs U 20414, r* 1.303131
+2026-12-19 12:09:27,120 INFO 81920 GPUs n 244 d 84 seed 2: overloaded, links 10206 of 10248, R1 27592 vs U 20412, r* 1.305013
+2026-12-19 12:09:27,157 INFO 81920 GPUs n 244 d 84 seed 3: overloaded, links 10209 of 10248, R1 27588 vs U 20418, r* 1.304459
+2026-12-19 12:09:27,198 INFO 81920 GPUs n 245 d 84 seed 1: overloaded, links 10252 of 10290, R1 27425 vs U 20504, r* 1.290811
+2026-12-19 12:09:27,228 INFO 81920 GPUs n 245 d 84 seed 2: overloaded, links 10247 of 10290, R1 27418 vs U 20494, r* 1.290973
+2026-12-19 12:09:27,257 INFO 81920 GPUs n 245 d 84 seed 3: overloaded, links 10255 of 10290, R1 27511 vs U 20510, r* 1.295164
+2026-12-19 12:09:27,292 INFO 81920 GPUs n 246 d 84 seed 1: overloaded, links 10297 of 10332, R1 27422 vs U 20594, r* 1.285786
+2026-12-19 12:09:27,322 INFO 81920 GPUs n 246 d 84 seed 2: overloaded, links 10296 of 10332, R1 27440 vs U 20592, r* 1.286863
+2026-12-19 12:09:27,352 INFO 81920 GPUs n 246 d 84 seed 3: overloaded, links 10292 of 10332, R1 27372 vs U 20584, r* 1.283637
+2026-12-19 12:09:27,382 INFO 81920 GPUs n 247 d 84 seed 1: overloaded, links 10339 of 10374, R1 27412 vs U 20678, r* 1.280747
+2026-12-19 12:09:27,424 INFO 81920 GPUs n 247 d 84 seed 2: overloaded, links 10354 of 10374, R1 27424 vs U 20708, r* 1.279787
+2026-12-19 12:09:27,463 INFO 81920 GPUs n 247 d 84 seed 3: overloaded, links 10348 of 10374, R1 27421 vs U 20696, r* 1.280267
+2026-12-19 12:09:27,496 INFO 81920 GPUs n 248 d 84 seed 1: overloaded, links 10358 of 10416, R1 27445 vs U 20716, r* 1.280480
+2026-12-19 12:09:27,532 INFO 81920 GPUs n 248 d 84 seed 2: overloaded, links 10371 of 10416, R1 27441 vs U 20742, r* 1.278881
+2026-12-19 12:09:27,563 INFO 81920 GPUs n 248 d 84 seed 3: overloaded, links 10362 of 10416, R1 27432 vs U 20724, r* 1.279360
+2026-12-19 12:09:27,601 INFO 81920 GPUs n 249 d 84 seed 1: overloaded, links 10410 of 10458, R1 27547 vs U 20820, r* 1.280373
+2026-12-19 12:09:27,637 INFO 81920 GPUs n 249 d 84 seed 2: overloaded, links 10392 of 10458, R1 27521 vs U 20784, r* 1.280907
+2026-12-19 12:09:27,675 INFO 81920 GPUs n 249 d 84 seed 3: overloaded, links 10398 of 10458, R1 27545 vs U 20796, r* 1.281549
+2026-12-19 12:09:27,708 INFO 81920 GPUs n 250 d 84 seed 1: overloaded, links 10464 of 10500, R1 27610 vs U 20928, r* 1.277977
+2026-12-19 12:09:27,745 INFO 81920 GPUs n 250 d 84 seed 2: overloaded, links 10451 of 10500, R1 27575 vs U 20902, r* 1.277498
+2026-12-19 12:09:27,777 INFO 81920 GPUs n 250 d 84 seed 3: overloaded, links 10464 of 10500, R1 27585 vs U 20928, r* 1.276649
+2026-12-19 12:09:27,815 INFO 81920 GPUs n 251 d 84 seed 1: overloaded, links 10502 of 10542, R1 27469 vs U 21004, r* 1.266543
+2026-12-19 12:09:27,850 INFO 81920 GPUs n 251 d 84 seed 2: overloaded, links 10489 of 10542, R1 27533 vs U 20978, r* 1.271260
+2026-12-19 12:09:27,883 INFO 81920 GPUs n 251 d 84 seed 3: overloaded, links 10496 of 10542, R1 27508 vs U 20992, r* 1.269212
+2026-12-19 12:09:27,918 INFO 81920 GPUs n 252 d 84 seed 1: overloaded, links 10534 of 10584, R1 27472 vs U 21068, r* 1.263366
+2026-12-19 12:09:27,950 INFO 81920 GPUs n 252 d 84 seed 2: overloaded, links 10529 of 10584, R1 27444 vs U 21058, r* 1.262431
+2026-12-19 12:09:27,990 INFO 81920 GPUs n 252 d 84 seed 3: overloaded, links 10537 of 10584, R1 27442 vs U 21074, r* 1.261498
+2026-12-19 12:09:28,024 INFO 81920 GPUs n 253 d 84 seed 1: overloaded, links 10574 of 10626, R1 27435 vs U 21148, r* 1.257316
+2026-12-19 12:09:28,062 INFO 81920 GPUs n 253 d 84 seed 2: overloaded, links 10561 of 10626, R1 27520 vs U 21122, r* 1.263054
+2026-12-19 12:09:28,103 INFO 81920 GPUs n 253 d 84 seed 3: overloaded, links 10565 of 10626, R1 27465 vs U 21130, r* 1.259791
+2026-12-19 12:09:28,142 INFO 81920 GPUs n 254 d 84 seed 1: overloaded, links 10615 of 10668, R1 27484 vs U 21230, r* 1.255620
+2026-12-19 12:09:28,181 INFO 81920 GPUs n 254 d 84 seed 2: overloaded, links 10608 of 10668, R1 27486 vs U 21216, r* 1.256442
+2026-12-19 12:09:28,223 INFO 81920 GPUs n 254 d 84 seed 3: overloaded, links 10610 of 10668, R1 27474 vs U 21220, r* 1.255620
+2026-12-19 12:09:28,263 INFO 81920 GPUs n 255 d 84 seed 1: overloaded, links 10661 of 10710, R1 27463 vs U 21322, r* 1.249847
+2026-12-19 12:09:28,307 INFO 81920 GPUs n 255 d 84 seed 2: overloaded, links 10648 of 10710, R1 27453 vs U 21296, r* 1.250662
+2026-12-19 12:09:28,344 INFO 81920 GPUs n 255 d 84 seed 3: overloaded, links 10643 of 10710, R1 27567 vs U 21286, r* 1.257007
+2026-12-19 12:09:28,417 INFO 81920 GPUs n 256 d 88 seed 1: overloaded, links 11209 of 11264, R1 27252 vs U 22418, r* 1.186742
+2026-12-19 12:09:28,476 INFO 81920 GPUs n 256 d 88 seed 2: overloaded, links 11207 of 11264, R1 27222 vs U 22414, r* 1.185551
+2026-12-19 12:09:28,534 INFO 81920 GPUs n 256 d 88 seed 3: overloaded, links 11201 of 11264, R1 27294 vs U 22402, r* 1.189407
+2026-12-19 12:09:28,578 INFO 81920 GPUs n 257 d 88 seed 1: overloaded, links 11254 of 11308, R1 27136 vs U 22508, r* 1.177372
+2026-12-19 12:09:28,617 INFO 81920 GPUs n 257 d 88 seed 2: overloaded, links 11255 of 11308, R1 27122 vs U 22510, r* 1.176651
+2026-12-19 12:09:28,655 INFO 81920 GPUs n 257 d 88 seed 3: overloaded, links 11249 of 11308, R1 27131 vs U 22498, r* 1.177598
+2026-12-19 12:09:28,700 INFO 81920 GPUs n 258 d 88 seed 1: overloaded, links 11298 of 11352, R1 27066 vs U 22596, r* 1.170286
+2026-12-19 12:09:28,739 INFO 81920 GPUs n 258 d 88 seed 2: overloaded, links 11299 of 11352, R1 27098 vs U 22598, r* 1.171625
+2026-12-19 12:09:28,777 INFO 81920 GPUs n 258 d 88 seed 3: overloaded, links 11295 of 11352, R1 27094 vs U 22590, r* 1.171803
+2026-12-19 12:09:28,821 INFO 81920 GPUs n 259 d 88 seed 1: overloaded, links 11343 of 11396, R1 27039 vs U 22686, r* 1.165093
+2026-12-19 12:09:28,860 INFO 81920 GPUs n 259 d 88 seed 2: overloaded, links 11344 of 11396, R1 27060 vs U 22688, r* 1.165933
+2026-12-19 12:09:28,898 INFO 81920 GPUs n 259 d 88 seed 3: overloaded, links 11339 of 11396, R1 27052 vs U 22678, r* 1.166021
+2026-12-19 12:09:28,943 INFO 81920 GPUs n 260 d 88 seed 1: overloaded, links 11387 of 11440, R1 27094 vs U 22774, r* 1.163636
+2026-12-19 12:09:28,979 INFO 81920 GPUs n 260 d 88 seed 2: overloaded, links 11389 of 11440, R1 27069 vs U 22778, r* 1.162360
+2026-12-19 12:09:29,014 INFO 81920 GPUs n 260 d 88 seed 3: overloaded, links 11384 of 11440, R1 27062 vs U 22768, r* 1.162491
+2026-12-19 12:09:29,058 INFO 81920 GPUs n 261 d 88 seed 1: overloaded, links 11442 of 11484, R1 27011 vs U 22884, r* 1.155191
+2026-12-19 12:09:29,097 INFO 81920 GPUs n 261 d 88 seed 2: overloaded, links 11431 of 11484, R1 27047 vs U 22862, r* 1.157716
+2026-12-19 12:09:29,137 INFO 81920 GPUs n 261 d 88 seed 3: overloaded, links 11434 of 11484, R1 27143 vs U 22868, r* 1.161656
+2026-12-19 12:09:29,185 INFO 81920 GPUs n 262 d 88 seed 1: overloaded, links 11493 of 11528, R1 27112 vs U 22986, r* 1.155148
+2026-12-19 12:09:29,226 INFO 81920 GPUs n 262 d 88 seed 2: overloaded, links 11489 of 11528, R1 27124 vs U 22978, r* 1.156017
+2026-12-19 12:09:29,270 INFO 81920 GPUs n 262 d 88 seed 3: overloaded, links 11483 of 11528, R1 27234 vs U 22966, r* 1.161349
+2026-12-19 12:09:29,319 INFO 81920 GPUs n 263 d 88 seed 1: overloaded, links 11523 of 11572, R1 27247 vs U 23046, r* 1.158415
+2026-12-19 12:09:29,360 INFO 81920 GPUs n 263 d 88 seed 2: overloaded, links 11522 of 11572, R1 27241 vs U 23044, r* 1.158240
+2026-12-19 12:09:29,402 INFO 81920 GPUs n 263 d 88 seed 3: overloaded, links 11514 of 11572, R1 27273 vs U 23028, r* 1.160340
+2026-12-19 12:09:29,450 INFO 81920 GPUs n 264 d 88 seed 1: overloaded, links 11558 of 11616, R1 27250 vs U 23116, r* 1.155495
+2026-12-19 12:09:29,491 INFO 81920 GPUs n 264 d 88 seed 2: overloaded, links 11567 of 11616, R1 27108 vs U 23134, r* 1.148583
+2026-12-19 12:09:29,536 INFO 81920 GPUs n 264 d 88 seed 3: overloaded, links 11562 of 11616, R1 27178 vs U 23124, r* 1.152029
+2026-12-19 12:09:29,585 INFO 81920 GPUs n 265 d 88 seed 1: overloaded, links 11611 of 11660, R1 27169 vs U 23222, r* 1.147425
+2026-12-19 12:09:29,634 INFO 81920 GPUs n 265 d 88 seed 2: overloaded, links 11610 of 11660, R1 27123 vs U 23220, r* 1.145542
+2026-12-19 12:09:29,677 INFO 81920 GPUs n 265 d 88 seed 3: overloaded, links 11612 of 11660, R1 27085 vs U 23224, r* 1.143751
+2026-12-19 12:09:29,724 INFO 81920 GPUs n 266 d 88 seed 1: overloaded, links 11658 of 11704, R1 27028 vs U 23316, r* 1.137441
+2026-12-19 12:09:29,767 INFO 81920 GPUs n 266 d 88 seed 2: overloaded, links 11664 of 11704, R1 27088 vs U 23328, r* 1.139466
+2026-12-19 12:09:29,807 INFO 81920 GPUs n 266 d 88 seed 3: overloaded, links 11657 of 11704, R1 27128 vs U 23314, r* 1.141753
+2026-12-19 12:09:29,856 INFO 81920 GPUs n 267 d 88 seed 1: overloaded, links 11687 of 11748, R1 27087 vs U 23374, r* 1.137483
+2026-12-19 12:09:29,897 INFO 81920 GPUs n 267 d 88 seed 2: overloaded, links 11690 of 11748, R1 27210 vs U 23380, r* 1.142432
+2026-12-19 12:09:29,937 INFO 81920 GPUs n 267 d 88 seed 3: overloaded, links 11702 of 11748, R1 27135 vs U 23404, r* 1.138242
+2026-12-19 12:09:29,986 INFO 81920 GPUs n 268 d 88 seed 1: overloaded, links 11744 of 11792, R1 27198 vs U 23488, r* 1.137357
+2026-12-19 12:09:30,028 INFO 81920 GPUs n 268 d 88 seed 2: overloaded, links 11750 of 11792, R1 27128 vs U 23500, r* 1.133914
+2026-12-19 12:09:30,077 INFO 81920 GPUs n 268 d 88 seed 3: overloaded, links 11756 of 11792, R1 27112 vs U 23512, r* 1.132743
+2026-12-19 12:09:30,129 INFO 81920 GPUs n 269 d 88 seed 1: overloaded, links 11792 of 11836, R1 27246 vs U 23584, r* 1.135339
+2026-12-19 12:09:30,174 INFO 81920 GPUs n 269 d 88 seed 2: overloaded, links 11799 of 11836, R1 27247 vs U 23598, r* 1.134794
+2026-12-19 12:09:30,232 INFO 81920 GPUs n 269 d 88 seed 3: overloaded, links 11809 of 11836, R1 27154 vs U 23618, r* 1.130077
+2026-12-19 12:09:30,285 INFO 81920 GPUs n 270 d 88 seed 1: overloaded, links 11851 of 11880, R1 27192 vs U 23702, r* 1.128167
+2026-12-19 12:09:30,331 INFO 81920 GPUs n 270 d 88 seed 2: overloaded, links 11854 of 11880, R1 27222 vs U 23708, r* 1.129163
+2026-12-19 12:09:30,379 INFO 81920 GPUs n 270 d 88 seed 3: overloaded, links 11851 of 11880, R1 27233 vs U 23702, r* 1.129869
+2026-12-19 12:09:30,433 INFO 81920 GPUs n 271 d 88 seed 1: overloaded, links 11887 of 11924, R1 27092 vs U 23774, r* 1.121086
+2026-12-19 12:09:30,478 INFO 81920 GPUs n 271 d 88 seed 2: overloaded, links 11893 of 11924, R1 27183 vs U 23786, r* 1.124327
+2026-12-19 12:09:30,535 INFO 81920 GPUs n 271 d 88 seed 3: overloaded, links 11879 of 11924, R1 27238 vs U 23758, r* 1.127753
+2026-12-19 12:09:30,593 INFO 81920 GPUs n 272 d 88 seed 1: overloaded, links 11948 of 11968, R1 27080 vs U 23896, r* 1.115630
+2026-12-19 12:09:30,647 INFO 81920 GPUs n 272 d 88 seed 2: overloaded, links 11927 of 11968, R1 27141 vs U 23854, r* 1.119819
+2026-12-19 12:09:30,701 INFO 81920 GPUs n 272 d 88 seed 3: overloaded, links 11923 of 11968, R1 27154 vs U 23846, r* 1.120677
+2026-12-19 12:09:30,746 INFO 81920 GPUs n 273 d 88 seed 1: overloaded, links 11945 of 12012, R1 27118 vs U 23890, r* 1.117416
+2026-12-19 12:09:30,799 INFO 81920 GPUs n 273 d 88 seed 2: overloaded, links 11954 of 12012, R1 27116 vs U 23908, r* 1.116604
+2026-12-19 12:09:30,852 INFO 81920 GPUs n 273 d 88 seed 3: overloaded, links 11953 of 12012, R1 27118 vs U 23906, r* 1.116766
+2026-12-19 12:09:30,898 INFO 81920 GPUs n 274 d 88 seed 1: overloaded, links 12006 of 12056, R1 27084 vs U 24012, r* 1.111111
+2026-12-19 12:09:30,952 INFO 81920 GPUs n 274 d 88 seed 2: overloaded, links 11991 of 12056, R1 27118 vs U 23982, r* 1.113689
+2026-12-19 12:09:30,998 INFO 81920 GPUs n 274 d 88 seed 3: overloaded, links 12001 of 12056, R1 27120 vs U 24002, r* 1.112963
+2026-12-19 12:09:31,054 INFO 81920 GPUs n 275 d 88 seed 1: overloaded, links 12050 of 12100, R1 27103 vs U 24100, r* 1.108345
+2026-12-19 12:09:31,109 INFO 81920 GPUs n 275 d 88 seed 2: overloaded, links 12037 of 12100, R1 27229 vs U 24074, r* 1.114457
+2026-12-19 12:09:31,159 INFO 81920 GPUs n 275 d 88 seed 3: overloaded, links 12043 of 12100, R1 27075 vs U 24086, r* 1.107786
+2026-12-19 12:09:31,215 INFO 81920 GPUs n 276 d 88 seed 1: overloaded, links 12091 of 12144, R1 27194 vs U 24182, r* 1.108705
+2026-12-19 12:09:31,262 INFO 81920 GPUs n 276 d 88 seed 2: overloaded, links 12087 of 12144, R1 27230 vs U 24174, r* 1.110468
+2026-12-19 12:09:31,309 INFO 81920 GPUs n 276 d 88 seed 3: overloaded, links 12094 of 12144, R1 27208 vs U 24188, r* 1.109025
+2026-12-19 12:09:31,367 INFO 81920 GPUs n 277 d 88 seed 1: overloaded, links 12137 of 12188, R1 27288 vs U 24274, r* 1.108785
+2026-12-19 12:09:31,425 INFO 81920 GPUs n 277 d 88 seed 2: overloaded, links 12136 of 12188, R1 27310 vs U 24272, r* 1.109746
+2026-12-19 12:09:31,482 INFO 81920 GPUs n 277 d 88 seed 3: overloaded, links 12139 of 12188, R1 27261 vs U 24278, r* 1.107546
+2026-12-19 12:09:31,542 INFO 81920 GPUs n 278 d 88 seed 1: overloaded, links 12181 of 12232, R1 27228 vs U 24362, r* 1.102894
+2026-12-19 12:09:31,609 INFO 81920 GPUs n 278 d 88 seed 2: overloaded, links 12184 of 12232, R1 27177 vs U 24368, r* 1.100641
+2026-12-19 12:09:31,662 INFO 81920 GPUs n 278 d 88 seed 3: overloaded, links 12172 of 12232, R1 27248 vs U 24344, r* 1.104400
+2026-12-19 12:09:31,711 INFO 81920 GPUs n 279 d 88 seed 1: overloaded, links 12218 of 12276, R1 27176 vs U 24436, r* 1.097927
+2026-12-19 12:09:31,760 INFO 81920 GPUs n 279 d 88 seed 2: overloaded, links 12208 of 12276, R1 27266 vs U 24416, r* 1.102260
+2026-12-19 12:09:31,816 INFO 81920 GPUs n 279 d 88 seed 3: overloaded, links 12212 of 12276, R1 27127 vs U 24424, r* 1.096477
+2026-12-19 12:09:31,866 INFO 81920 GPUs n 280 d 88 seed 1: overloaded, links 12270 of 12320, R1 27156 vs U 24540, r* 1.093083
+2026-12-19 12:09:31,915 INFO 81920 GPUs n 280 d 88 seed 2: overloaded, links 12253 of 12320, R1 27067 vs U 24506, r* 1.090948
+2026-12-19 12:09:31,968 INFO 81920 GPUs n 280 d 88 seed 3: overloaded, links 12246 of 12320, R1 27154 vs U 24492, r* 1.094875
+2026-12-19 12:09:32,020 INFO 81920 GPUs n 281 d 88 seed 1: overloaded, links 12317 of 12364, R1 27115 vs U 24634, r* 1.087857
+2026-12-19 12:09:32,071 INFO 81920 GPUs n 281 d 88 seed 2: overloaded, links 12299 of 12364, R1 27080 vs U 24598, r* 1.087896
+2026-12-19 12:09:32,125 INFO 81920 GPUs n 281 d 88 seed 3: overloaded, links 12294 of 12364, R1 27167 vs U 24588, r* 1.091646
+2026-12-19 12:09:32,177 INFO 81920 GPUs n 282 d 88 seed 1: overloaded, links 12363 of 12408, R1 27127 vs U 24726, r* 1.084784
+2026-12-19 12:09:32,228 INFO 81920 GPUs n 282 d 88 seed 2: overloaded, links 12345 of 12408, R1 27102 vs U 24690, r* 1.085206
+2026-12-19 12:09:32,285 INFO 81920 GPUs n 282 d 88 seed 3: overloaded, links 12343 of 12408, R1 27214 vs U 24686, r* 1.089671
+2026-12-19 12:09:32,338 INFO 81920 GPUs n 283 d 88 seed 1: overloaded, links 12411 of 12452, R1 27183 vs U 24822, r* 1.083254
+2026-12-19 12:09:32,389 INFO 81920 GPUs n 283 d 88 seed 2: overloaded, links 12390 of 12452, R1 27158 vs U 24780, r* 1.083904
+2026-12-19 12:09:32,446 INFO 81920 GPUs n 283 d 88 seed 3: overloaded, links 12389 of 12452, R1 27268 vs U 24778, r* 1.088204
+2026-12-19 12:09:32,498 INFO 81920 GPUs n 284 d 88 seed 1: overloaded, links 12457 of 12496, R1 27222 vs U 24914, r* 1.081233
+2026-12-19 12:09:32,550 INFO 81920 GPUs n 284 d 88 seed 2: overloaded, links 12438 of 12496, R1 27194 vs U 24876, r* 1.081614
+2026-12-19 12:09:32,601 INFO 81920 GPUs n 284 d 88 seed 3: overloaded, links 12438 of 12496, R1 27352 vs U 24876, r* 1.087665
+2026-12-19 12:09:32,654 INFO 81920 GPUs n 285 d 92 seed 1: overloaded, links 13035 of 13110, R1 26912 vs U 26070, r* 1.028181
+2026-12-19 12:09:32,720 INFO 81920 GPUs n 285 d 92 seed 2: overloaded, links 13043 of 13110, R1 26910 vs U 26086, r* 1.027562
+2026-12-19 12:09:32,782 INFO 81920 GPUs n 285 d 92 seed 3: overloaded, links 13033 of 13110, R1 26866 vs U 26066, r* 1.026738
+2026-12-19 12:09:32,835 INFO 81920 GPUs n 286 d 92 seed 1: overloaded, links 13082 of 13156, R1 26809 vs U 26164, r* 1.021446
+2026-12-19 12:09:32,900 INFO 81920 GPUs n 286 d 92 seed 2: overloaded, links 13092 of 13156, R1 26832 vs U 26184, r* 1.021548
+2026-12-19 12:09:32,962 INFO 81920 GPUs n 286 d 92 seed 3: overloaded, links 13082 of 13156, R1 26808 vs U 26164, r* 1.021412
+2026-12-19 12:09:33,014 INFO 81920 GPUs n 287 d 92 seed 1: overloaded, links 13130 of 13202, R1 26787 vs U 26260, r* 1.017454
+2026-12-19 12:09:33,082 INFO 81920 GPUs n 287 d 92 seed 2: overloaded, links 13138 of 13202, R1 26817 vs U 26276, r* 1.017926
+2026-12-19 12:09:33,144 INFO 81920 GPUs n 287 d 92 seed 3: overloaded, links 13132 of 13202, R1 26769 vs U 26264, r* 1.016714
+2026-12-19 12:09:33,213 INFO 81920 GPUs n 288 d 92 seed 1: overloaded, links 13176 of 13248, R1 26798 vs U 26352, r* 1.014732
+2026-12-19 12:09:33,296 INFO 81920 GPUs n 288 d 92 seed 2: overloaded, links 13185 of 13248, R1 26790 vs U 26370, r* 1.013861
+2026-12-19 12:09:33,379 INFO 81920 GPUs n 288 d 92 seed 3: overloaded, links 13179 of 13248, R1 26694 vs U 26358, r* 1.011058
+2026-12-19 12:09:33,438 INFO 81920 GPUs n 289 d 92 seed 1: overloaded, links 13222 of 13294, R1 26772 vs U 26444, r* 1.010792
+2026-12-19 12:09:33,504 INFO 81920 GPUs n 289 d 92 seed 2: overloaded, links 13235 of 13294, R1 26829 vs U 26470, r* 1.011824
+2026-12-19 12:09:33,571 INFO 81920 GPUs n 289 d 92 seed 3: overloaded, links 13226 of 13294, R1 26722 vs U 26452, r* 1.008867
+2026-12-19 12:09:33,625 INFO 81920 GPUs n 290 d 92 seed 1: overloaded, links 13269 of 13340, R1 26813 vs U 26538, r* 1.009033
+2026-12-19 12:09:33,692 INFO 81920 GPUs n 290 d 92 seed 2: overloaded, links 13281 of 13340, R1 26822 vs U 26562, r* 1.008536
+2026-12-19 12:09:33,760 INFO 81920 GPUs n 290 d 92 seed 3: overloaded, links 13273 of 13340, R1 26737 vs U 26546, r* 1.006256
+2026-12-19 12:09:33,828 INFO 81920 GPUs n 291 d 92 seed 1: overloaded, links 13331 of 13386, R1 26776 vs U 26662, r* 1.003725
+2026-12-19 12:09:33,895 INFO 81920 GPUs n 291 d 92 seed 2: overloaded, links 13322 of 13386, R1 26867 vs U 26644, r* 1.007312
+2026-12-19 12:09:33,949 INFO 81920 GPUs n 291 d 92 seed 3: overloaded, links 13328 of 13386, R1 26828 vs U 26656, r* 1.005630
+2026-12-19 12:09:34,006 INFO 81920 GPUs n 292 d 92 seed 1: overloaded, links 13378 of 13432, R1 26934 vs U 26756, r* 1.005828
+2026-12-19 12:09:34,074 INFO 81920 GPUs n 292 d 92 seed 2: overloaded, links 13379 of 13432, R1 26961 vs U 26758, r* 1.006652
+2026-12-19 12:09:34,138 INFO 81920 GPUs n 292 d 92 seed 3: overloaded, links 13372 of 13432, R1 26998 vs U 26744, r* 1.008337
+2026-12-19 12:09:34,195 INFO 81920 GPUs n 293 d 92 seed 1: overloaded, links 13431 of 13478, R1 26878 vs U 26862, r* 1.000521
+2026-12-19 12:09:34,263 INFO 81920 GPUs n 293 d 92 seed 2: overloaded, links 13441 of 13478, R1 26909 vs U 26882, r* 1.000880
+2026-12-19 12:09:34,330 INFO 81920 GPUs n 293 d 92 seed 3: overloaded, links 13425 of 13478, R1 27044 vs U 26850, r* 1.006355
+2026-12-19 12:09:34,398 INFO 81920 GPUs n 294 d 92 seed 1: not_excluded, links 13485 of 13524, R1 26811 vs U 26970, r* 0.994851
+2026-12-19 12:09:34,454 INFO 81920 GPUs n 294 d 92 seed 2: not_excluded, links 13477 of 13524, R1 26790 vs U 26954, r* 0.994690
+2026-12-19 12:09:34,514 INFO 81920 GPUs n 294 d 92 seed 3: not_excluded, links 13474 of 13524, R1 26890 vs U 26948, r* 0.998116
+2026-12-19 12:09:34,572 INFO 81920 GPUs n 295 d 92 seed 1: not_excluded, links 13528 of 13570, R1 26742 vs U 27056, r* 0.989882
+2026-12-19 12:09:34,629 INFO 81920 GPUs n 295 d 92 seed 2: not_excluded, links 13529 of 13570, R1 26782 vs U 27058, r* 0.991096
+2026-12-19 12:09:34,687 INFO 81920 GPUs n 295 d 92 seed 3: not_excluded, links 13520 of 13570, R1 26823 vs U 27040, r* 0.992986
+2026-12-19 12:09:34,754 INFO 81920 GPUs n 296 d 92 seed 1: not_excluded, links 13569 of 13616, R1 26797 vs U 27138, r* 0.989022
+2026-12-19 12:09:34,822 INFO 81920 GPUs n 296 d 92 seed 2: not_excluded, links 13586 of 13616, R1 26800 vs U 27172, r* 0.988036
+2026-12-19 12:09:34,889 INFO 81920 GPUs n 296 d 92 seed 3: not_excluded, links 13582 of 13616, R1 26702 vs U 27164, r* 0.985184
+2026-12-19 12:09:34,948 INFO 81920 GPUs n 297 d 92 seed 1: not_excluded, links 13617 of 13662, R1 26803 vs U 27234, r* 0.986164
+2026-12-19 12:09:35,018 INFO 81920 GPUs n 297 d 92 seed 2: not_excluded, links 13612 of 13662, R1 26801 vs U 27224, r* 0.986417
+2026-12-19 12:09:35,076 INFO 81920 GPUs n 297 d 92 seed 3: not_excluded, links 13620 of 13662, R1 26786 vs U 27240, r* 0.985437
+2026-12-19 12:09:35,146 INFO 81920 GPUs n 298 d 92 seed 1: not_excluded, links 13667 of 13708, R1 26840 vs U 27334, r* 0.984174
+2026-12-19 12:09:35,214 INFO 81920 GPUs n 298 d 92 seed 2: not_excluded, links 13662 of 13708, R1 26792 vs U 27324, r* 0.982977
+2026-12-19 12:09:35,283 INFO 81920 GPUs n 298 d 92 seed 3: not_excluded, links 13658 of 13708, R1 26697 vs U 27316, r* 0.980248
+2026-12-19 12:09:35,355 INFO 81920 GPUs n 299 d 92 seed 1: not_excluded, links 13713 of 13754, R1 26766 vs U 27426, r* 0.978967
+2026-12-19 12:09:35,426 INFO 81920 GPUs n 299 d 92 seed 2: not_excluded, links 13719 of 13754, R1 26782 vs U 27438, r* 0.979092
+2026-12-19 12:09:35,496 INFO 81920 GPUs n 299 d 92 seed 3: not_excluded, links 13712 of 13754, R1 26772 vs U 27424, r* 0.979217
+2026-12-19 12:09:35,577 INFO 81920 GPUs n 300 d 92 seed 1: not_excluded, links 13769 of 13800, R1 26840 vs U 27538, r* 0.977783
+2026-12-19 12:09:35,648 INFO 81920 GPUs n 300 d 92 seed 2: not_excluded, links 13761 of 13800, R1 26855 vs U 27522, r* 0.978749
+2026-12-19 12:09:35,720 INFO 81920 GPUs n 300 d 92 seed 3: not_excluded, links 13749 of 13800, R1 26899 vs U 27498, r* 0.980874
+2026-12-19 12:09:35,807 INFO 81920 GPUs n 301 d 92 seed 1: not_excluded, links 13812 of 13846, R1 26958 vs U 27624, r* 0.978780
+2026-12-19 12:09:35,883 INFO 81920 GPUs n 301 d 92 seed 2: not_excluded, links 13800 of 13846, R1 27019 vs U 27600, r* 0.981438
+2026-12-19 12:09:35,962 INFO 81920 GPUs n 301 d 92 seed 3: not_excluded, links 13801 of 13846, R1 27014 vs U 27602, r* 0.981219
+2026-12-19 12:09:36,023 INFO 81920 GPUs n 302 d 92 seed 1: not_excluded, links 13850 of 13892, R1 26938 vs U 27700, r* 0.975796
+2026-12-19 12:09:36,084 INFO 81920 GPUs n 302 d 92 seed 2: not_excluded, links 13843 of 13892, R1 26974 vs U 27686, r* 0.977348
+2026-12-19 12:09:36,148 INFO 81920 GPUs n 302 d 92 seed 3: not_excluded, links 13846 of 13892, R1 26888 vs U 27692, r* 0.974496
+2026-12-19 12:09:36,220 INFO 81920 GPUs n 303 d 92 seed 1: not_excluded, links 13885 of 13938, R1 26895 vs U 27770, r* 0.972306
+2026-12-19 12:09:36,281 INFO 81920 GPUs n 303 d 92 seed 2: not_excluded, links 13887 of 13938, R1 26870 vs U 27774, r* 0.971414
+2026-12-19 12:09:36,354 INFO 81920 GPUs n 303 d 92 seed 3: not_excluded, links 13885 of 13938, R1 26945 vs U 27770, r* 0.973847
+2026-12-19 12:09:36,428 INFO 81920 GPUs n 304 d 92 seed 1: not_excluded, links 13925 of 13984, R1 26768 vs U 27850, r* 0.965977
+2026-12-19 12:09:36,507 INFO 81920 GPUs n 304 d 92 seed 2: not_excluded, links 13940 of 13984, R1 26852 vs U 27880, r* 0.967620
+2026-12-19 12:09:36,582 INFO 81920 GPUs n 304 d 92 seed 3: not_excluded, links 13935 of 13984, R1 26753 vs U 27870, r* 0.964915
+2026-12-19 12:09:36,644 INFO 81920 GPUs n 305 d 92 seed 1: not_excluded, links 13968 of 14030, R1 26754 vs U 27936, r* 0.962949
+2026-12-19 12:09:36,706 INFO 81920 GPUs n 305 d 92 seed 2: not_excluded, links 13968 of 14030, R1 26849 vs U 27936, r* 0.965825
+2026-12-19 12:09:36,779 INFO 81920 GPUs n 305 d 92 seed 3: not_excluded, links 13978 of 14030, R1 26826 vs U 27956, r* 0.964521
+2026-12-19 12:09:36,841 INFO 81920 GPUs n 306 d 92 seed 1: not_excluded, links 14008 of 14076, R1 26810 vs U 28016, r* 0.962225
+2026-12-19 12:09:36,921 INFO 81920 GPUs n 306 d 92 seed 2: not_excluded, links 14017 of 14076, R1 26796 vs U 28034, r* 0.961262
+2026-12-19 12:09:36,996 INFO 81920 GPUs n 306 d 92 seed 3: not_excluded, links 14014 of 14076, R1 26890 vs U 28028, r* 0.964279
+2026-12-19 12:09:37,070 INFO 81920 GPUs n 307 d 92 seed 1: not_excluded, links 14063 of 14122, R1 26835 vs U 28126, r* 0.959670
+2026-12-19 12:09:37,144 INFO 81920 GPUs n 307 d 92 seed 2: not_excluded, links 14062 of 14122, R1 26900 vs U 28124, r* 0.961683
+2026-12-19 12:09:37,223 INFO 81920 GPUs n 307 d 92 seed 3: not_excluded, links 14060 of 14122, R1 26782 vs U 28120, r* 0.958263
+2026-12-19 12:09:37,296 INFO 81920 GPUs n 308 d 92 seed 1: not_excluded, links 14107 of 14168, R1 26866 vs U 28214, r* 0.957964
+2026-12-19 12:09:37,364 INFO 81920 GPUs n 308 d 92 seed 2: not_excluded, links 14105 of 14168, R1 26894 vs U 28210, r* 0.958921
+2026-12-19 12:09:37,442 INFO 81920 GPUs n 308 d 92 seed 3: not_excluded, links 14103 of 14168, R1 26794 vs U 28206, r* 0.956056
+2026-12-19 12:09:37,512 INFO 81920 GPUs n 309 d 92 seed 1: not_excluded, links 14150 of 14214, R1 26909 vs U 28300, r* 0.956682
+2026-12-19 12:09:37,589 INFO 81920 GPUs n 309 d 92 seed 2: not_excluded, links 14160 of 14214, R1 26902 vs U 28320, r* 0.955878
+2026-12-19 12:09:37,653 INFO 81920 GPUs n 309 d 92 seed 3: not_excluded, links 14149 of 14214, R1 26954 vs U 28298, r* 0.958084
+2026-12-19 12:09:37,718 INFO 81920 GPUs n 310 d 92 seed 1: not_excluded, links 14188 of 14260, R1 27025 vs U 28376, r* 0.957875
+2026-12-19 12:09:37,802 INFO 81920 GPUs n 310 d 92 seed 2: not_excluded, links 14178 of 14260, R1 26986 vs U 28356, r* 0.957308
+2026-12-19 12:09:37,873 INFO 81920 GPUs n 310 d 92 seed 3: not_excluded, links 14172 of 14260, R1 27084 vs U 28344, r* 0.960600
+2026-12-19 12:09:37,940 INFO 81920 GPUs n 311 d 92 seed 1: not_excluded, links 14237 of 14306, R1 26964 vs U 28474, r* 0.953149
+2026-12-19 12:09:38,021 INFO 81920 GPUs n 311 d 92 seed 2: not_excluded, links 14228 of 14306, R1 26986 vs U 28456, r* 0.954334
+2026-12-19 12:09:38,089 INFO 81920 GPUs n 311 d 92 seed 3: not_excluded, links 14222 of 14306, R1 27024 vs U 28444, r* 0.955818
+2026-12-19 12:09:38,154 INFO 81920 GPUs n 312 d 92 seed 1: not_excluded, links 14284 of 14352, R1 26878 vs U 28568, r* 0.947856
+2026-12-19 12:09:38,230 INFO 81920 GPUs n 312 d 92 seed 2: not_excluded, links 14278 of 14352, R1 26940 vs U 28556, r* 0.950025
+2026-12-19 12:09:38,294 INFO 81920 GPUs n 312 d 92 seed 3: not_excluded, links 14269 of 14352, R1 26930 vs U 28538, r* 0.950260
+2026-12-19 12:09:38,360 INFO 81920 GPUs n 313 d 92 seed 1: not_excluded, links 14333 of 14398, R1 26850 vs U 28666, r* 0.944185
+2026-12-19 12:09:38,437 INFO 81920 GPUs n 313 d 92 seed 2: not_excluded, links 14330 of 14398, R1 26862 vs U 28660, r* 0.944708
+2026-12-19 12:09:38,503 INFO 81920 GPUs n 313 d 92 seed 3: not_excluded, links 14321 of 14398, R1 26850 vs U 28642, r* 0.944882
+2026-12-19 12:09:38,569 INFO 81920 GPUs n 314 d 92 seed 1: not_excluded, links 14381 of 14444, R1 26821 vs U 28762, r* 0.940571
+2026-12-19 12:09:38,647 INFO 81920 GPUs n 314 d 92 seed 2: not_excluded, links 14379 of 14444, R1 26862 vs U 28758, r* 0.941869
+2026-12-19 12:09:38,712 INFO 81920 GPUs n 314 d 92 seed 3: not_excluded, links 14369 of 14444, R1 26833 vs U 28738, r* 0.941609
+2026-12-19 12:09:38,779 INFO 81920 GPUs n 315 d 92 seed 1: not_excluded, links 14429 of 14490, R1 26851 vs U 28858, r* 0.938674
+2026-12-19 12:09:38,860 INFO 81920 GPUs n 315 d 92 seed 2: not_excluded, links 14426 of 14490, R1 26848 vs U 28852, r* 0.938761
+2026-12-19 12:09:38,927 INFO 81920 GPUs n 315 d 92 seed 3: not_excluded, links 14420 of 14490, R1 26826 vs U 28840, r* 0.938474
+2026-12-19 12:09:38,992 INFO 81920 GPUs n 316 d 92 seed 1: not_excluded, links 14478 of 14536, R1 26866 vs U 28956, r* 0.936300
+2026-12-19 12:09:39,072 INFO 81920 GPUs n 316 d 92 seed 2: not_excluded, links 14474 of 14536, R1 26846 vs U 28948, r* 0.935958
+2026-12-19 12:09:39,137 INFO 81920 GPUs n 316 d 92 seed 3: not_excluded, links 14467 of 14536, R1 26859 vs U 28934, r* 0.936728
+2026-12-19 12:09:39,206 INFO 81920 GPUs n 317 d 92 seed 1: not_excluded, links 14524 of 14582, R1 26879 vs U 29048, r* 0.934051
+2026-12-19 12:09:39,288 INFO 81920 GPUs n 317 d 92 seed 2: not_excluded, links 14523 of 14582, R1 26869 vs U 29046, r* 0.933824
+2026-12-19 12:09:39,356 INFO 81920 GPUs n 317 d 92 seed 3: not_excluded, links 14514 of 14582, R1 26885 vs U 29028, r* 0.934790
+2026-12-19 12:09:39,422 INFO 81920 GPUs n 318 d 92 seed 1: not_excluded, links 14570 of 14628, R1 26946 vs U 29140, r* 0.933341
+2026-12-19 12:09:39,502 INFO 81920 GPUs n 318 d 92 seed 2: not_excluded, links 14569 of 14628, R1 26863 vs U 29138, r* 0.931050
+2026-12-19 12:09:39,568 INFO 81920 GPUs n 318 d 92 seed 3: not_excluded, links 14562 of 14628, R1 26948 vs U 29124, r* 0.933852
+2026-12-19 12:09:39,639 INFO 81920 GPUs n 319 d 92 seed 1: not_excluded, links 14616 of 14674, R1 26978 vs U 29232, r* 0.931643
+2026-12-19 12:09:39,724 INFO 81920 GPUs n 319 d 92 seed 2: not_excluded, links 14616 of 14674, R1 26940 vs U 29232, r* 0.930571
+2026-12-19 12:09:39,795 INFO 81920 GPUs n 319 d 92 seed 3: not_excluded, links 14610 of 14674, R1 26995 vs U 29220, r* 0.932463
+2026-12-19 12:09:39,910 INFO 81920 GPUs n 320 d 96 seed 1: not_excluded, links 15334 of 15360, R1 26590 vs U 30668, r* 0.882809
+2026-12-19 12:09:40,005 INFO 81920 GPUs n 320 d 96 seed 2: not_excluded, links 15337 of 15360, R1 26532 vs U 30674, r* 0.881189
+2026-12-19 12:09:40,120 INFO 81920 GPUs n 320 d 96 seed 3: not_excluded, links 15328 of 15360, R1 26664 vs U 30656, r* 0.884997
+2026-12-19 12:09:40,192 INFO 81920 GPUs n 321 d 96 seed 1: not_excluded, links 15391 of 15408, R1 26491 vs U 30782, r* 0.877439
+2026-12-19 12:09:40,297 INFO 81920 GPUs n 321 d 96 seed 2: not_excluded, links 15376 of 15408, R1 26497 vs U 30752, r* 0.878342
+2026-12-19 12:09:40,385 INFO 81920 GPUs n 321 d 96 seed 3: not_excluded, links 15378 of 15408, R1 26503 vs U 30756, r* 0.878392
+2026-12-19 12:09:40,484 INFO 81920 GPUs n 322 d 96 seed 1: not_excluded, links 15427 of 15456, R1 26508 vs U 30854, r* 0.876062
+2026-12-19 12:09:40,553 INFO 81920 GPUs n 322 d 96 seed 2: not_excluded, links 15427 of 15456, R1 26470 vs U 30854, r* 0.875114
+2026-12-19 12:09:40,636 INFO 81920 GPUs n 322 d 96 seed 3: not_excluded, links 15427 of 15456, R1 26554 vs U 30854, r* 0.877213
+2026-12-19 12:09:40,719 INFO 81920 GPUs n 323 d 96 seed 1: not_excluded, links 15457 of 15504, R1 26496 vs U 30914, r* 0.874267
+2026-12-19 12:09:40,803 INFO 81920 GPUs n 323 d 96 seed 2: not_excluded, links 15444 of 15504, R1 26385 vs U 30888, r* 0.872157
+2026-12-19 12:09:40,887 INFO 81920 GPUs n 323 d 96 seed 3: not_excluded, links 15453 of 15504, R1 26463 vs U 30906, r* 0.873646
+2026-12-19 12:09:40,956 INFO 81920 GPUs n 324 d 96 seed 1: not_excluded, links 15505 of 15552, R1 26448 vs U 31010, r* 0.870699
+2026-12-19 12:09:41,045 INFO 81920 GPUs n 324 d 96 seed 2: not_excluded, links 15509 of 15552, R1 26332 vs U 31018, r* 0.867650
+2026-12-19 12:09:41,136 INFO 81920 GPUs n 324 d 96 seed 3: not_excluded, links 15519 of 15552, R1 26458 vs U 31038, r* 0.870255
+2026-12-19 12:09:41,224 INFO 81920 GPUs n 325 d 96 seed 1: not_excluded, links 15558 of 15600, R1 26495 vs U 31116, r* 0.869245
+2026-12-19 12:09:41,317 INFO 81920 GPUs n 325 d 96 seed 2: not_excluded, links 15556 of 15600, R1 26416 vs U 31112, r* 0.867405
+2026-12-19 12:09:41,391 INFO 81920 GPUs n 325 d 96 seed 3: not_excluded, links 15550 of 15600, R1 26465 vs U 31100, r* 0.868901
+2026-12-19 12:09:41,480 INFO 81920 GPUs n 326 d 96 seed 1: not_excluded, links 15607 of 15648, R1 26444 vs U 31214, r* 0.865596
+2026-12-19 12:09:41,569 INFO 81920 GPUs n 326 d 96 seed 2: not_excluded, links 15603 of 15648, R1 26418 vs U 31206, r* 0.865157
+2026-12-19 12:09:41,659 INFO 81920 GPUs n 326 d 96 seed 3: not_excluded, links 15603 of 15648, R1 26484 vs U 31206, r* 0.866768
+2026-12-19 12:09:41,749 INFO 81920 GPUs n 327 d 96 seed 1: not_excluded, links 15654 of 15696, R1 26462 vs U 31308, r* 0.863746
+2026-12-19 12:09:41,843 INFO 81920 GPUs n 327 d 96 seed 2: not_excluded, links 15644 of 15696, R1 26346 vs U 31288, r* 0.861421
+2026-12-19 12:09:41,933 INFO 81920 GPUs n 327 d 96 seed 3: not_excluded, links 15651 of 15696, R1 26470 vs U 31302, r* 0.864086
+2026-12-19 12:09:42,013 INFO 81920 GPUs n 328 d 96 seed 1: not_excluded, links 15696 of 15744, R1 26482 vs U 31392, r* 0.862195
+2026-12-19 12:09:42,106 INFO 81920 GPUs n 328 d 96 seed 2: not_excluded, links 15694 of 15744, R1 26498 vs U 31388, r* 0.862679
+2026-12-19 12:09:42,198 INFO 81920 GPUs n 328 d 96 seed 3: not_excluded, links 15701 of 15744, R1 26540 vs U 31402, r* 0.863358
+2026-12-19 12:09:42,276 INFO 81920 GPUs n 329 d 96 seed 1: not_excluded, links 15756 of 15792, R1 26491 vs U 31512, r* 0.859517
+2026-12-19 12:09:42,370 INFO 81920 GPUs n 329 d 96 seed 2: not_excluded, links 15753 of 15792, R1 26605 vs U 31506, r* 0.862413
+2026-12-19 12:09:42,467 INFO 81920 GPUs n 329 d 96 seed 3: not_excluded, links 15743 of 15792, R1 26464 vs U 31486, r* 0.859493
+2026-12-19 12:09:42,565 INFO 81920 GPUs n 330 d 96 seed 1: not_excluded, links 15801 of 15840, R1 26691 vs U 31602, r* 0.862171
+2026-12-19 12:09:42,643 INFO 81920 GPUs n 330 d 96 seed 2: not_excluded, links 15805 of 15840, R1 26572 vs U 31610, r* 0.859108
+2026-12-19 12:09:42,736 INFO 81920 GPUs n 330 d 96 seed 3: not_excluded, links 15794 of 15840, R1 26616 vs U 31588, r* 0.860697
+2026-12-19 12:09:42,820 INFO 81920 GPUs n 331 d 96 seed 1: not_excluded, links 15836 of 15888, R1 26589 vs U 31672, r* 0.858029
+2026-12-19 12:09:42,918 INFO 81920 GPUs n 331 d 96 seed 2: not_excluded, links 15838 of 15888, R1 26607 vs U 31676, r* 0.858364
+2026-12-19 12:09:43,002 INFO 81920 GPUs n 331 d 96 seed 3: not_excluded, links 15834 of 15888, R1 26621 vs U 31668, r* 0.858892
+2026-12-19 12:09:43,095 INFO 81920 GPUs n 332 d 96 seed 1: not_excluded, links 15884 of 15936, R1 26539 vs U 31768, r* 0.854544
+2026-12-19 12:09:43,208 INFO 81920 GPUs n 332 d 96 seed 2: not_excluded, links 15888 of 15936, R1 26536 vs U 31776, r* 0.854283
+2026-12-19 12:09:43,305 INFO 81920 GPUs n 332 d 96 seed 3: not_excluded, links 15873 of 15936, R1 26463 vs U 31746, r* 0.853262
+2026-12-19 12:09:43,390 INFO 81920 GPUs n 333 d 96 seed 1: not_excluded, links 15926 of 15984, R1 26533 vs U 31852, r* 0.852410
+2026-12-19 12:09:43,474 INFO 81920 GPUs n 333 d 96 seed 2: not_excluded, links 15934 of 15984, R1 26532 vs U 31868, r* 0.852008
+2026-12-19 12:09:43,559 INFO 81920 GPUs n 333 d 96 seed 3: not_excluded, links 15951 of 15984, R1 26454 vs U 31902, r* 0.849370
+2026-12-19 12:09:43,662 INFO 81920 GPUs n 334 d 96 seed 1: not_excluded, links 15987 of 16032, R1 26442 vs U 31974, r* 0.847402
+2026-12-19 12:09:43,763 INFO 81920 GPUs n 334 d 96 seed 2: not_excluded, links 15990 of 16032, R1 26486 vs U 31980, r* 0.848291
+2026-12-19 12:09:43,847 INFO 81920 GPUs n 334 d 96 seed 3: not_excluded, links 15986 of 16032, R1 26479 vs U 31972, r* 0.848314
+2026-12-19 12:09:43,948 INFO 81920 GPUs n 335 d 96 seed 1: not_excluded, links 16026 of 16080, R1 26435 vs U 32052, r* 0.845419
+2026-12-19 12:09:44,030 INFO 81920 GPUs n 335 d 96 seed 2: not_excluded, links 16026 of 16080, R1 26488 vs U 32052, r* 0.846654
+2026-12-19 12:09:44,111 INFO 81920 GPUs n 335 d 96 seed 3: not_excluded, links 16036 of 16080, R1 26469 vs U 32072, r* 0.845745
+2026-12-19 12:09:44,212 INFO 81920 GPUs n 336 d 96 seed 1: not_excluded, links 16080 of 16128, R1 26484 vs U 32160, r* 0.844049
+2026-12-19 12:09:44,295 INFO 81920 GPUs n 336 d 96 seed 2: not_excluded, links 16069 of 16128, R1 26420 vs U 32138, r* 0.843076
+2026-12-19 12:09:44,395 INFO 81920 GPUs n 336 d 96 seed 3: not_excluded, links 16089 of 16128, R1 26423 vs U 32178, r* 0.842221
+2026-12-19 12:09:44,480 INFO 81920 GPUs n 337 d 96 seed 1: not_excluded, links 16120 of 16176, R1 26496 vs U 32240, r* 0.842475
+2026-12-19 12:09:44,562 INFO 81920 GPUs n 337 d 96 seed 2: not_excluded, links 16126 of 16176, R1 26416 vs U 32252, r* 0.840355
+2026-12-19 12:09:44,659 INFO 81920 GPUs n 337 d 96 seed 3: not_excluded, links 16140 of 16176, R1 26456 vs U 32280, r* 0.840630
+2026-12-19 12:09:44,758 INFO 81920 GPUs n 338 d 96 seed 1: not_excluded, links 16160 of 16224, R1 26513 vs U 32320, r* 0.841022
+2026-12-19 12:09:44,841 INFO 81920 GPUs n 338 d 96 seed 2: not_excluded, links 16167 of 16224, R1 26495 vs U 32334, r* 0.840286
+2026-12-19 12:09:44,923 INFO 81920 GPUs n 338 d 96 seed 3: not_excluded, links 16165 of 16224, R1 26507 vs U 32330, r* 0.840653
+2026-12-19 12:09:45,009 INFO 81920 GPUs n 339 d 96 seed 1: not_excluded, links 16210 of 16272, R1 26615 vs U 32420, r* 0.841068
+2026-12-19 12:09:45,094 INFO 81920 GPUs n 339 d 96 seed 2: not_excluded, links 16212 of 16272, R1 26566 vs U 32424, r* 0.839849
+2026-12-19 12:09:45,179 INFO 81920 GPUs n 339 d 96 seed 3: not_excluded, links 16214 of 16272, R1 26578 vs U 32428, r* 0.840033
+2026-12-19 12:09:45,265 INFO 81920 GPUs n 340 d 96 seed 1: not_excluded, links 16271 of 16320, R1 26578 vs U 32542, r* 0.837422
+2026-12-19 12:09:45,365 INFO 81920 GPUs n 340 d 96 seed 2: not_excluded, links 16268 of 16320, R1 26592 vs U 32536, r* 0.837879
+2026-12-19 12:09:45,450 INFO 81920 GPUs n 340 d 96 seed 3: not_excluded, links 16253 of 16320, R1 26633 vs U 32506, r* 0.839505
+2026-12-19 12:09:45,537 INFO 81920 GPUs n 341 d 96 seed 1: not_excluded, links 16321 of 16368, R1 26647 vs U 32642, r* 0.836715
+2026-12-19 12:09:45,625 INFO 81920 GPUs n 341 d 96 seed 2: not_excluded, links 16302 of 16368, R1 26660 vs U 32604, r* 0.837879
+2026-12-19 12:09:45,729 INFO 81920 GPUs n 341 d 96 seed 3: not_excluded, links 16307 of 16368, R1 26770 vs U 32614, r* 0.840171
+2026-12-19 12:09:45,817 INFO 81920 GPUs n 342 d 96 seed 1: not_excluded, links 16366 of 16416, R1 26639 vs U 32732, r* 0.834488
+2026-12-19 12:09:45,907 INFO 81920 GPUs n 342 d 96 seed 2: not_excluded, links 16360 of 16416, R1 26692 vs U 32720, r* 0.835964
+2026-12-19 12:09:46,010 INFO 81920 GPUs n 342 d 96 seed 3: not_excluded, links 16356 of 16416, R1 26604 vs U 32712, r* 0.834148
+2026-12-19 12:09:46,096 INFO 81920 GPUs n 343 d 96 seed 1: not_excluded, links 16413 of 16464, R1 26575 vs U 32826, r* 0.830922
+2026-12-19 12:09:46,199 INFO 81920 GPUs n 343 d 96 seed 2: not_excluded, links 16411 of 16464, R1 26560 vs U 32822, r* 0.830674
+2026-12-19 12:09:46,286 INFO 81920 GPUs n 343 d 96 seed 3: not_excluded, links 16412 of 16464, R1 26605 vs U 32824, r* 0.831641
+2026-12-19 12:09:46,387 INFO 81920 GPUs n 344 d 96 seed 1: not_excluded, links 16456 of 16512, R1 26546 vs U 32912, r* 0.828345
+2026-12-19 12:09:46,473 INFO 81920 GPUs n 344 d 96 seed 2: not_excluded, links 16464 of 16512, R1 26528 vs U 32928, r* 0.827586
+2026-12-19 12:09:46,558 INFO 81920 GPUs n 344 d 96 seed 3: not_excluded, links 16467 of 16512, R1 26568 vs U 32934, r* 0.828345
+2026-12-19 12:09:46,646 INFO 81920 GPUs n 345 d 96 seed 1: not_excluded, links 16520 of 16560, R1 26499 vs U 33040, r* 0.824455
+2026-12-19 12:09:46,755 INFO 81920 GPUs n 345 d 96 seed 2: not_excluded, links 16527 of 16560, R1 26413 vs U 33054, r* 0.822248
+2026-12-19 12:09:46,862 INFO 81920 GPUs n 345 d 96 seed 3: not_excluded, links 16508 of 16560, R1 26575 vs U 33016, r* 0.826673
+2026-12-19 12:09:46,950 INFO 81920 GPUs n 346 d 96 seed 1: not_excluded, links 16560 of 16608, R1 26546 vs U 33120, r* 0.823725
+2026-12-19 12:09:47,040 INFO 81920 GPUs n 346 d 96 seed 2: not_excluded, links 16573 of 16608, R1 26494 vs U 33146, r* 0.822006
+2026-12-19 12:09:47,125 INFO 81920 GPUs n 346 d 96 seed 3: not_excluded, links 16568 of 16608, R1 26472 vs U 33136, r* 0.821742
+2026-12-19 12:09:47,212 INFO 81920 GPUs n 347 d 96 seed 1: not_excluded, links 16615 of 16656, R1 26469 vs U 33230, r* 0.819615
+2026-12-19 12:09:47,300 INFO 81920 GPUs n 347 d 96 seed 2: not_excluded, links 16612 of 16656, R1 26528 vs U 33224, r* 0.821039
+2026-12-19 12:09:47,409 INFO 81920 GPUs n 347 d 96 seed 3: not_excluded, links 16621 of 16656, R1 26502 vs U 33242, r* 0.820075
+2026-12-19 12:09:47,512 INFO 81920 GPUs n 348 d 96 seed 1: not_excluded, links 16636 of 16704, R1 26554 vs U 33272, r* 0.820557
+2026-12-19 12:09:47,615 INFO 81920 GPUs n 348 d 96 seed 2: not_excluded, links 16651 of 16704, R1 26439 vs U 33302, r* 0.817391
+2026-12-19 12:09:47,719 INFO 81920 GPUs n 348 d 96 seed 3: not_excluded, links 16647 of 16704, R1 26534 vs U 33294, r* 0.819637
+2026-12-19 12:09:47,808 INFO 81920 GPUs n 349 d 96 seed 1: not_excluded, links 16697 of 16752, R1 26495 vs U 33394, r* 0.816609
+2026-12-19 12:09:47,896 INFO 81920 GPUs n 349 d 96 seed 2: not_excluded, links 16692 of 16752, R1 26494 vs U 33384, r* 0.816804
+2026-12-19 12:09:48,008 INFO 81920 GPUs n 349 d 96 seed 3: not_excluded, links 16699 of 16752, R1 26496 vs U 33398, r* 0.816544
+2026-12-19 12:09:48,115 INFO 81920 GPUs n 350 d 96 seed 1: not_excluded, links 16753 of 16800, R1 26658 vs U 33506, r* 0.817717
+2026-12-19 12:09:48,204 INFO 81920 GPUs n 350 d 96 seed 2: not_excluded, links 16759 of 16800, R1 26537 vs U 33518, r* 0.814832
+2026-12-19 12:09:48,294 INFO 81920 GPUs n 350 d 96 seed 3: not_excluded, links 16754 of 16800, R1 26618 vs U 33508, r* 0.816804
+2026-12-19 12:09:48,402 INFO 81920 GPUs n 351 d 96 seed 1: not_excluded, links 16806 of 16848, R1 26699 vs U 33612, r* 0.816305
+2026-12-19 12:09:48,492 INFO 81920 GPUs n 351 d 96 seed 2: not_excluded, links 16809 of 16848, R1 26573 vs U 33618, r* 0.813452
+2026-12-19 12:09:48,586 INFO 81920 GPUs n 351 d 96 seed 3: not_excluded, links 16803 of 16848, R1 26668 vs U 33606, r* 0.815763
+2026-12-19 12:09:48,732 INFO 81920 GPUs n 352 d 96 seed 1: not_excluded, links 16857 of 16896, R1 26740 vs U 33714, r* 0.814984
+2026-12-19 12:09:48,854 INFO 81920 GPUs n 352 d 96 seed 2: not_excluded, links 16859 of 16896, R1 26657 vs U 33718, r* 0.813107
+2026-12-19 12:09:48,976 INFO 81920 GPUs n 352 d 96 seed 3: not_excluded, links 16853 of 16896, R1 26713 vs U 33706, r* 0.814573
+2026-12-19 12:09:49,091 INFO 81920 GPUs n 353 d 96 seed 1: not_excluded, links 16907 of 16944, R1 26826 vs U 33814, r* 0.814681
+2026-12-19 12:09:49,188 INFO 81920 GPUs n 353 d 96 seed 2: not_excluded, links 16909 of 16944, R1 26729 vs U 33818, r* 0.812505
+2026-12-19 12:09:49,284 INFO 81920 GPUs n 353 d 96 seed 3: not_excluded, links 16903 of 16944, R1 26818 vs U 33806, r* 0.814681
+2026-12-19 12:09:49,396 INFO 81920 GPUs n 354 d 96 seed 1: not_excluded, links 16959 of 16992, R1 26764 vs U 33918, r* 0.811111
+2026-12-19 12:09:49,489 INFO 81920 GPUs n 354 d 96 seed 2: not_excluded, links 16958 of 16992, R1 26681 vs U 33916, r* 0.809380
+2026-12-19 12:09:49,582 INFO 81920 GPUs n 354 d 96 seed 3: not_excluded, links 16954 of 16992, R1 26726 vs U 33908, r* 0.810511
+2026-12-19 12:09:49,695 INFO 81920 GPUs n 355 d 96 seed 1: not_excluded, links 17009 of 17040, R1 26670 vs U 34018, r* 0.806977
+2026-12-19 12:09:49,792 INFO 81920 GPUs n 355 d 96 seed 2: not_excluded, links 17007 of 17040, R1 26641 vs U 34014, r* 0.806447
+2026-12-19 12:09:49,886 INFO 81920 GPUs n 355 d 96 seed 3: not_excluded, links 17003 of 17040, R1 26668 vs U 34006, r* 0.807189
+2026-12-19 12:09:49,997 INFO 81920 GPUs n 356 d 96 seed 1: not_excluded, links 17057 of 17088, R1 26650 vs U 34114, r* 0.804525
+2026-12-19 12:09:50,088 INFO 81920 GPUs n 356 d 96 seed 2: not_excluded, links 17056 of 17088, R1 26606 vs U 34112, r* 0.803642
+2026-12-19 12:09:50,180 INFO 81920 GPUs n 356 d 96 seed 3: not_excluded, links 17052 of 17088, R1 26604 vs U 34104, r* 0.803768
+2026-12-19 12:09:50,296 INFO 81920 GPUs n 357 d 96 seed 1: not_excluded, links 17105 of 17136, R1 26626 vs U 34210, r* 0.802005
+2026-12-19 12:09:50,392 INFO 81920 GPUs n 357 d 96 seed 2: not_excluded, links 17104 of 17136, R1 26551 vs U 34208, r* 0.800479
+2026-12-19 12:09:50,488 INFO 81920 GPUs n 357 d 96 seed 3: not_excluded, links 17100 of 17136, R1 26564 vs U 34200, r* 0.800918
+2026-12-19 12:09:50,599 INFO 81920 GPUs n 358 d 96 seed 1: not_excluded, links 17155 of 17184, R1 26609 vs U 34310, r* 0.799563
+2026-12-19 12:09:50,692 INFO 81920 GPUs n 358 d 96 seed 2: not_excluded, links 17152 of 17184, R1 26572 vs U 34304, r* 0.798918
+2026-12-19 12:09:50,786 INFO 81920 GPUs n 358 d 96 seed 3: not_excluded, links 17149 of 17184, R1 26571 vs U 34298, r* 0.799022
+2026-12-19 12:09:50,901 INFO 81920 GPUs n 359 d 96 seed 1: not_excluded, links 17203 of 17232, R1 26618 vs U 34406, r* 0.797756
+2026-12-19 12:09:50,996 INFO 81920 GPUs n 359 d 96 seed 2: not_excluded, links 17200 of 17232, R1 26526 vs U 34400, r* 0.795979
+2026-12-19 12:09:51,091 INFO 81920 GPUs n 359 d 96 seed 3: not_excluded, links 17197 of 17232, R1 26556 vs U 34394, r* 0.796722
+2026-12-19 12:09:51,200 INFO 81920 GPUs n 360 d 96 seed 1: not_excluded, links 17251 of 17280, R1 26622 vs U 34502, r* 0.795855
+2026-12-19 12:09:51,292 INFO 81920 GPUs n 360 d 96 seed 2: not_excluded, links 17248 of 17280, R1 26518 vs U 34496, r* 0.793839
+2026-12-19 12:09:51,383 INFO 81920 GPUs n 360 d 96 seed 3: not_excluded, links 17245 of 17280, R1 26555 vs U 34490, r* 0.794723
+2026-12-19 12:09:51,479 INFO 81920 GPUs n 361 d 96 seed 1: not_excluded, links 17294 of 17328, R1 26486 vs U 34588, r* 0.791304
+2026-12-19 12:09:51,577 INFO 81920 GPUs n 361 d 96 seed 2: not_excluded, links 17291 of 17328, R1 26546 vs U 34582, r* 0.792651
+2026-12-19 12:09:51,670 INFO 81920 GPUs n 361 d 96 seed 3: not_excluded, links 17282 of 17328, R1 26564 vs U 34564, r* 0.793388
+2026-12-19 12:09:51,803 INFO 81920 GPUs n 362 d 96 seed 1: not_excluded, links 17333 of 17376, R1 26578 vs U 34666, r* 0.791589
+2026-12-19 12:09:51,897 INFO 81920 GPUs n 362 d 96 seed 2: not_excluded, links 17340 of 17376, R1 26524 vs U 34680, r* 0.790205
+2026-12-19 12:09:52,011 INFO 81920 GPUs n 362 d 96 seed 3: not_excluded, links 17333 of 17376, R1 26566 vs U 34666, r* 0.791345
+2026-12-19 12:09:52,106 INFO 81920 GPUs n 363 d 96 seed 1: not_excluded, links 17380 of 17424, R1 26619 vs U 34760, r* 0.790510
+2026-12-19 12:09:52,203 INFO 81920 GPUs n 363 d 96 seed 2: not_excluded, links 17383 of 17424, R1 26637 vs U 34766, r* 0.790754
+2026-12-19 12:09:52,301 INFO 81920 GPUs n 363 d 96 seed 3: not_excluded, links 17385 of 17424, R1 26535 vs U 34770, r* 0.788602
+2026-12-19 12:09:52,417 INFO 81920 GPUs n 364 d 96 seed 1: not_excluded, links 17432 of 17472, R1 26688 vs U 34864, r* 0.789798
+2026-12-19 12:09:52,515 INFO 81920 GPUs n 364 d 96 seed 2: not_excluded, links 17435 of 17472, R1 26701 vs U 34870, r* 0.789941
+2026-12-19 12:09:52,612 INFO 81920 GPUs n 364 d 96 seed 3: not_excluded, links 17426 of 17472, R1 26644 vs U 34852, r* 0.789149
+2026-12-19 12:09:52,713 INFO 81920 GPUs n 365 d 96 seed 1: not_excluded, links 17481 of 17520, R1 26668 vs U 34962, r* 0.787410
+2026-12-19 12:09:52,814 INFO 81920 GPUs n 365 d 96 seed 2: not_excluded, links 17476 of 17520, R1 26737 vs U 34952, r* 0.789007
+2026-12-19 12:09:52,914 INFO 81920 GPUs n 365 d 96 seed 3: not_excluded, links 17469 of 17520, R1 26737 vs U 34938, r* 0.789291
+2026-12-19 12:09:53,022 INFO 81920 GPUs n 366 d 100 seed 1: not_excluded, links 18250 of 18300, R1 26411 vs U 36500, r* 0.752775
+2026-12-19 12:09:53,130 INFO 81920 GPUs n 366 d 100 seed 2: not_excluded, links 18269 of 18300, R1 26361 vs U 36538, r* 0.751155
+2026-12-19 12:09:53,237 INFO 81920 GPUs n 366 d 100 seed 3: not_excluded, links 18275 of 18300, R1 26288 vs U 36550, r* 0.749597
+2026-12-19 12:09:53,342 INFO 81920 GPUs n 367 d 100 seed 1: not_excluded, links 18301 of 18350, R1 26339 vs U 36602, r* 0.749579
+2026-12-19 12:09:53,446 INFO 81920 GPUs n 367 d 100 seed 2: not_excluded, links 18320 of 18350, R1 26275 vs U 36640, r* 0.747718
+2026-12-19 12:09:53,551 INFO 81920 GPUs n 367 d 100 seed 3: not_excluded, links 18325 of 18350, R1 26187 vs U 36650, r* 0.745939
+2026-12-19 12:09:53,666 INFO 81920 GPUs n 368 d 100 seed 1: not_excluded, links 18354 of 18400, R1 26303 vs U 36708, r* 0.746991
+2026-12-19 12:09:53,781 INFO 81920 GPUs n 368 d 100 seed 2: not_excluded, links 18372 of 18400, R1 26240 vs U 36744, r* 0.745197
+2026-12-19 12:09:53,896 INFO 81920 GPUs n 368 d 100 seed 3: not_excluded, links 18376 of 18400, R1 26118 vs U 36752, r* 0.742854
+2026-12-19 12:09:53,995 INFO 81920 GPUs n 369 d 100 seed 1: not_excluded, links 18405 of 18450, R1 26286 vs U 36810, r* 0.744836
+2026-12-19 12:09:54,095 INFO 81920 GPUs n 369 d 100 seed 2: not_excluded, links 18423 of 18450, R1 26186 vs U 36846, r* 0.742388
+2026-12-19 12:09:54,199 INFO 81920 GPUs n 369 d 100 seed 3: not_excluded, links 18426 of 18450, R1 26079 vs U 36852, r* 0.740366
+2026-12-19 12:09:54,299 INFO 81920 GPUs n 370 d 100 seed 1: not_excluded, links 18456 of 18500, R1 26265 vs U 36912, r* 0.742621
+2026-12-19 12:09:54,399 INFO 81920 GPUs n 370 d 100 seed 2: not_excluded, links 18473 of 18500, R1 26176 vs U 36946, r* 0.740419
+2026-12-19 12:09:54,499 INFO 81920 GPUs n 370 d 100 seed 3: not_excluded, links 18476 of 18500, R1 26043 vs U 36952, r* 0.737947
+2026-12-19 12:09:54,600 INFO 81920 GPUs n 371 d 100 seed 1: not_excluded, links 18504 of 18550, R1 26162 vs U 37008, r* 0.739066
+2026-12-19 12:09:54,700 INFO 81920 GPUs n 371 d 100 seed 2: not_excluded, links 18514 of 18550, R1 26165 vs U 37028, r* 0.738763
+2026-12-19 12:09:54,801 INFO 81920 GPUs n 371 d 100 seed 3: not_excluded, links 18514 of 18550, R1 26118 vs U 37028, r* 0.737929
+2026-12-19 12:09:54,900 INFO 81920 GPUs n 372 d 100 seed 1: not_excluded, links 18563 of 18600, R1 26106 vs U 37126, r* 0.735985
+2026-12-19 12:09:55,023 INFO 81920 GPUs n 372 d 100 seed 2: not_excluded, links 18567 of 18600, R1 26179 vs U 37134, r* 0.737133
+2026-12-19 12:09:55,122 INFO 81920 GPUs n 372 d 100 seed 3: not_excluded, links 18564 of 18600, R1 26109 vs U 37128, r* 0.736002
+2026-12-19 12:09:55,223 INFO 81920 GPUs n 373 d 100 seed 1: not_excluded, links 18599 of 18650, R1 26099 vs U 37198, r* 0.734594
+2026-12-19 12:09:55,329 INFO 81920 GPUs n 373 d 100 seed 2: not_excluded, links 18598 of 18650, R1 26098 vs U 37196, r* 0.734612
+2026-12-19 12:09:55,430 INFO 81920 GPUs n 373 d 100 seed 3: not_excluded, links 18593 of 18650, R1 26116 vs U 37186, r* 0.735104
+2026-12-19 12:09:55,533 INFO 81920 GPUs n 374 d 100 seed 1: not_excluded, links 18658 of 18700, R1 26129 vs U 37316, r* 0.733052
+2026-12-19 12:09:55,634 INFO 81920 GPUs n 374 d 100 seed 2: not_excluded, links 18651 of 18700, R1 26062 vs U 37302, r* 0.732126
+2026-12-19 12:09:55,740 INFO 81920 GPUs n 374 d 100 seed 3: not_excluded, links 18643 of 18700, R1 26064 vs U 37286, r* 0.732440
+2026-12-19 12:09:55,847 INFO 81920 GPUs n 375 d 100 seed 1: not_excluded, links 18702 of 18750, R1 26210 vs U 37404, r* 0.732929
+2026-12-19 12:09:55,955 INFO 81920 GPUs n 375 d 100 seed 2: not_excluded, links 18691 of 18750, R1 26246 vs U 37382, r* 0.733945
+2026-12-19 12:09:56,105 INFO 81920 GPUs n 375 d 100 seed 3: not_excluded, links 18697 of 18750, R1 26068 vs U 37394, r* 0.730628
+2026-12-19 12:09:56,211 INFO 81920 GPUs n 376 d 100 seed 1: not_excluded, links 18754 of 18800, R1 26226 vs U 37508, r* 0.731394
+2026-12-19 12:09:56,314 INFO 81920 GPUs n 376 d 100 seed 2: not_excluded, links 18745 of 18800, R1 26150 vs U 37490, r* 0.730385
+2026-12-19 12:09:56,438 INFO 81920 GPUs n 376 d 100 seed 3: not_excluded, links 18763 of 18800, R1 26184 vs U 37526, r* 0.730350
+2026-12-19 12:09:56,566 INFO 81920 GPUs n 377 d 100 seed 1: not_excluded, links 18807 of 18850, R1 26225 vs U 37614, r* 0.729535
+2026-12-19 12:09:56,672 INFO 81920 GPUs n 377 d 100 seed 2: not_excluded, links 18802 of 18850, R1 26195 vs U 37604, r* 0.729189
+2026-12-19 12:09:56,778 INFO 81920 GPUs n 377 d 100 seed 3: not_excluded, links 18801 of 18850, R1 26171 vs U 37602, r* 0.728808
+2026-12-19 12:09:56,906 INFO 81920 GPUs n 378 d 100 seed 1: not_excluded, links 18854 of 18900, R1 26284 vs U 37708, r* 0.728929
+2026-12-19 12:09:57,012 INFO 81920 GPUs n 378 d 100 seed 2: not_excluded, links 18852 of 18900, R1 26225 vs U 37704, r* 0.727979
+2026-12-19 12:09:57,119 INFO 81920 GPUs n 378 d 100 seed 3: not_excluded, links 18857 of 18900, R1 26359 vs U 37714, r* 0.730125
+2026-12-19 12:09:57,254 INFO 81920 GPUs n 379 d 100 seed 1: not_excluded, links 18891 of 18950, R1 26371 vs U 37782, r* 0.729154
+2026-12-19 12:09:57,365 INFO 81920 GPUs n 379 d 100 seed 2: not_excluded, links 18883 of 18950, R1 26400 vs U 37766, r* 0.729934
+2026-12-19 12:09:57,479 INFO 81920 GPUs n 379 d 100 seed 3: not_excluded, links 18905 of 18950, R1 26387 vs U 37810, r* 0.728947
+2026-12-19 12:09:57,589 INFO 81920 GPUs n 380 d 100 seed 1: not_excluded, links 18936 of 19000, R1 26368 vs U 37872, r* 0.727548
+2026-12-19 12:09:57,721 INFO 81920 GPUs n 380 d 100 seed 2: not_excluded, links 18951 of 19000, R1 26356 vs U 37902, r* 0.726825
+2026-12-19 12:09:57,852 INFO 81920 GPUs n 380 d 100 seed 3: not_excluded, links 18943 of 19000, R1 26330 vs U 37886, r* 0.726653
+2026-12-19 12:09:57,962 INFO 81920 GPUs n 381 d 100 seed 1: not_excluded, links 19002 of 19050, R1 26267 vs U 38004, r* 0.723556
+2026-12-19 12:09:58,094 INFO 81920 GPUs n 381 d 100 seed 2: not_excluded, links 18987 of 19050, R1 26316 vs U 37974, r* 0.724904
+2026-12-19 12:09:58,226 INFO 81920 GPUs n 381 d 100 seed 3: not_excluded, links 18997 of 19050, R1 26262 vs U 37994, r* 0.723641
+2026-12-19 12:09:58,335 INFO 81920 GPUs n 382 d 100 seed 1: not_excluded, links 19040 of 19100, R1 26250 vs U 38080, r* 0.721974
+2026-12-19 12:09:58,443 INFO 81920 GPUs n 382 d 100 seed 2: not_excluded, links 19041 of 19100, R1 26306 vs U 38082, r* 0.722892
+2026-12-19 12:09:58,552 INFO 81920 GPUs n 382 d 100 seed 3: not_excluded, links 19051 of 19100, R1 26221 vs U 38102, r* 0.721110
+2026-12-19 12:09:58,660 INFO 81920 GPUs n 383 d 100 seed 1: not_excluded, links 19108 of 19150, R1 26268 vs U 38216, r* 0.719978
+2026-12-19 12:09:58,791 INFO 81920 GPUs n 383 d 100 seed 2: not_excluded, links 19093 of 19150, R1 26247 vs U 38186, r* 0.720129
+2026-12-19 12:09:58,923 INFO 81920 GPUs n 383 d 100 seed 3: not_excluded, links 19098 of 19150, R1 26205 vs U 38196, r* 0.719253
+2026-12-19 12:09:59,131 INFO 81920 GPUs n 384 d 100 seed 1: not_excluded, links 19143 of 19200, R1 26174 vs U 38286, r* 0.717221
+2026-12-19 12:09:59,341 INFO 81920 GPUs n 384 d 100 seed 2: not_excluded, links 19143 of 19200, R1 26216 vs U 38286, r* 0.717925
+2026-12-19 12:09:59,550 INFO 81920 GPUs n 384 d 100 seed 3: not_excluded, links 19150 of 19200, R1 26214 vs U 38300, r* 0.717656
+2026-12-19 12:09:59,660 INFO 81920 GPUs n 385 d 100 seed 1: not_excluded, links 19200 of 19250, R1 26193 vs U 38400, r* 0.715634
+2026-12-19 12:09:59,795 INFO 81920 GPUs n 385 d 100 seed 2: not_excluded, links 19196 of 19250, R1 26256 vs U 38392, r* 0.716819
+2026-12-19 12:09:59,907 INFO 81920 GPUs n 385 d 100 seed 3: not_excluded, links 19202 of 19250, R1 26224 vs U 38404, r* 0.716084
+2026-12-19 12:10:00,021 INFO 81920 GPUs n 386 d 100 seed 1: not_excluded, links 19249 of 19300, R1 26241 vs U 38498, r* 0.714801
+2026-12-19 12:10:00,158 INFO 81920 GPUs n 386 d 100 seed 2: not_excluded, links 19246 of 19300, R1 26084 vs U 38492, r* 0.712298
+2026-12-19 12:10:00,296 INFO 81920 GPUs n 386 d 100 seed 3: not_excluded, links 19256 of 19300, R1 26118 vs U 38512, r* 0.712530
+2026-12-19 12:10:00,412 INFO 81920 GPUs n 387 d 100 seed 1: not_excluded, links 19298 of 19350, R1 26228 vs U 38596, r* 0.712960
+2026-12-19 12:10:00,554 INFO 81920 GPUs n 387 d 100 seed 2: not_excluded, links 19305 of 19350, R1 26220 vs U 38610, r* 0.712596
+2026-12-19 12:10:00,674 INFO 81920 GPUs n 387 d 100 seed 3: not_excluded, links 19311 of 19350, R1 26220 vs U 38622, r* 0.712397
+2026-12-19 12:10:00,792 INFO 81920 GPUs n 388 d 100 seed 1: not_excluded, links 19316 of 19400, R1 26219 vs U 38632, r* 0.712216
+2026-12-19 12:10:00,910 INFO 81920 GPUs n 388 d 100 seed 2: not_excluded, links 19325 of 19400, R1 26225 vs U 38650, r* 0.712018
+2026-12-19 12:10:01,051 INFO 81920 GPUs n 388 d 100 seed 3: not_excluded, links 19341 of 19400, R1 26224 vs U 38682, r* 0.711473
+2026-12-19 12:10:01,195 INFO 81920 GPUs n 389 d 100 seed 1: not_excluded, links 19389 of 19450, R1 26190 vs U 38778, r* 0.709338
+2026-12-19 12:10:01,316 INFO 81920 GPUs n 389 d 100 seed 2: not_excluded, links 19383 of 19450, R1 26237 vs U 38766, r* 0.710305
+2026-12-19 12:10:01,461 INFO 81920 GPUs n 389 d 100 seed 3: not_excluded, links 19376 of 19450, R1 26245 vs U 38752, r* 0.710667
+2026-12-19 12:10:01,607 INFO 81920 GPUs n 390 d 100 seed 1: not_excluded, links 19433 of 19500, R1 26302 vs U 38866, r* 0.709731
+2026-12-19 12:10:01,729 INFO 81920 GPUs n 390 d 100 seed 2: not_excluded, links 19430 of 19500, R1 26238 vs U 38860, r* 0.708781
+2026-12-19 12:10:01,850 INFO 81920 GPUs n 390 d 100 seed 3: not_excluded, links 19422 of 19500, R1 26318 vs U 38844, r* 0.710355
+2026-12-19 12:10:01,999 INFO 81920 GPUs n 391 d 100 seed 1: not_excluded, links 19486 of 19550, R1 26270 vs U 38972, r* 0.707475
+2026-12-19 12:10:02,148 INFO 81920 GPUs n 391 d 100 seed 2: not_excluded, links 19502 of 19550, R1 26328 vs U 39004, r* 0.707899
+2026-12-19 12:10:02,273 INFO 81920 GPUs n 391 d 100 seed 3: not_excluded, links 19484 of 19550, R1 26216 vs U 38968, r* 0.706662
+2026-12-19 12:10:02,421 INFO 81920 GPUs n 392 d 100 seed 1: not_excluded, links 19545 of 19600, R1 26314 vs U 39090, r* 0.706272
+2026-12-19 12:10:02,544 INFO 81920 GPUs n 392 d 100 seed 2: not_excluded, links 19555 of 19600, R1 26273 vs U 39110, r* 0.705283
+2026-12-19 12:10:02,693 INFO 81920 GPUs n 392 d 100 seed 3: not_excluded, links 19553 of 19600, R1 26376 vs U 39106, r* 0.707020
+2026-12-19 12:10:02,822 INFO 81920 GPUs n 393 d 100 seed 1: not_excluded, links 19598 of 19650, R1 26403 vs U 39196, r* 0.705996
+2026-12-19 12:10:02,951 INFO 81920 GPUs n 393 d 100 seed 2: not_excluded, links 19598 of 19650, R1 26442 vs U 39196, r* 0.706629
+2026-12-19 12:10:03,106 INFO 81920 GPUs n 393 d 100 seed 3: not_excluded, links 19592 of 19650, R1 26344 vs U 39184, r* 0.705234
+2026-12-19 12:10:03,240 INFO 81920 GPUs n 394 d 100 seed 1: not_excluded, links 19653 of 19700, R1 26459 vs U 39306, r* 0.705121
+2026-12-19 12:10:03,378 INFO 81920 GPUs n 394 d 100 seed 2: not_excluded, links 19650 of 19700, R1 26391 vs U 39300, r* 0.704119
+2026-12-19 12:10:03,516 INFO 81920 GPUs n 394 d 100 seed 3: not_excluded, links 19633 of 19700, R1 26448 vs U 39266, r* 0.705591
+2026-12-19 12:10:03,647 INFO 81920 GPUs n 395 d 100 seed 1: not_excluded, links 19707 of 19750, R1 26466 vs U 39414, r* 0.703490
+2026-12-19 12:10:03,778 INFO 81920 GPUs n 395 d 100 seed 2: not_excluded, links 19708 of 19750, R1 26332 vs U 39416, r* 0.701306
+2026-12-19 12:10:03,911 INFO 81920 GPUs n 395 d 100 seed 3: not_excluded, links 19703 of 19750, R1 26341 vs U 39406, r* 0.701610
+2026-12-19 12:10:04,039 INFO 81920 GPUs n 396 d 100 seed 1: not_excluded, links 19757 of 19800, R1 26356 vs U 39514, r* 0.700123
+2026-12-19 12:10:04,192 INFO 81920 GPUs n 396 d 100 seed 2: not_excluded, links 19745 of 19800, R1 26344 vs U 39490, r* 0.700315
+2026-12-19 12:10:04,319 INFO 81920 GPUs n 396 d 100 seed 3: not_excluded, links 19753 of 19800, R1 26290 vs U 39506, r* 0.699199
+2026-12-19 12:10:04,449 INFO 81920 GPUs n 397 d 100 seed 1: not_excluded, links 19800 of 19850, R1 26387 vs U 39600, r* 0.699247
+2026-12-19 12:10:04,578 INFO 81920 GPUs n 397 d 100 seed 2: not_excluded, links 19786 of 19850, R1 26261 vs U 39572, r* 0.697690
+2026-12-19 12:10:04,735 INFO 81920 GPUs n 397 d 100 seed 3: not_excluded, links 19808 of 19850, R1 26272 vs U 39616, r* 0.697168
+2026-12-19 12:10:04,893 INFO 81920 GPUs n 398 d 100 seed 1: not_excluded, links 19835 of 19900, R1 26236 vs U 39670, r* 0.695747
+2026-12-19 12:10:05,029 INFO 81920 GPUs n 398 d 100 seed 2: not_excluded, links 19840 of 19900, R1 26238 vs U 39680, r* 0.695621
+2026-12-19 12:10:05,166 INFO 81920 GPUs n 398 d 100 seed 3: not_excluded, links 19840 of 19900, R1 26322 vs U 39680, r* 0.696946
+2026-12-19 12:10:05,359 INFO 81920 GPUs n 399 d 100 seed 1: not_excluded, links 19894 of 19950, R1 26274 vs U 39788, r* 0.694488
+2026-12-19 12:10:05,494 INFO 81920 GPUs n 399 d 100 seed 2: not_excluded, links 19889 of 19950, R1 26303 vs U 39778, r* 0.695101
+2026-12-19 12:10:05,629 INFO 81920 GPUs n 399 d 100 seed 3: not_excluded, links 19884 of 19950, R1 26288 vs U 39768, r* 0.695023
+2026-12-19 12:10:05,793 INFO 81920 GPUs n 400 d 100 seed 1: not_excluded, links 19952 of 20000, R1 26117 vs U 39904, r* 0.690229
+2026-12-19 12:10:05,991 INFO 81920 GPUs n 400 d 100 seed 2: not_excluded, links 19952 of 20000, R1 26228 vs U 39904, r* 0.691954
+2026-12-19 12:10:06,152 INFO 81920 GPUs n 400 d 100 seed 3: not_excluded, links 19950 of 20000, R1 26290 vs U 39900, r* 0.692984
+2026-12-19 12:10:06,283 INFO 81920 GPUs n 401 d 100 seed 1: not_excluded, links 19992 of 20050, R1 26216 vs U 39984, r* 0.690523
+2026-12-19 12:10:06,442 INFO 81920 GPUs n 401 d 100 seed 2: not_excluded, links 20000 of 20050, R1 26171 vs U 40000, r* 0.689578
+2026-12-19 12:10:06,575 INFO 81920 GPUs n 401 d 100 seed 3: not_excluded, links 20003 of 20050, R1 26238 vs U 40006, r* 0.690523
+2026-12-19 12:10:06,576 INFO 81920 GPUs: first n not excluded on every seed 294; excluded above it []; points {'ineligible': 3, 'wiring_failed': 0, 'overloaded': 399, 'not_excluded': 324}
+2026-12-19 12:10:06,579 INFO done in 47.3 s

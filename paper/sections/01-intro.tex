@@ -4,16 +4,16 @@ Researchers have studied datacenter fabrics built from random or expander graphs
 
 When does a random-graph fabric suit AI training? A switch count answers that question only if the routing can use the capacity assumed in sizing the fabric. RNG's capacity figures come from a linear program (LP) over Spraypoint's paths, and we infer that the LP also chooses how each pair's traffic splits across those paths. Switches do not see that split. Equal-cost multipath (ECMP) hashing, packet spraying and adaptive load balancing each produce their own split, and on an RNG they leave much of the LP's capacity unused. On an intact, full-bisection Clos, the ideal even split carries admissible permutations within each connected plane. Individual flow hashes can still collide.
 
-Our packet workloads stay within rails. An all-rail RNG additionally connects endpoints across rails.
+Our packet workloads stay within rails. An all-rail RNG also connects endpoints across rails. We follow two per-rail designs from a logical port budget through optical wiring to packet delivery.
 
 We make six contributions.
 \begin{enumerate}
-\item A reimplementation of RNG's graph generator, Spraypoint, oversubscription LP and closed-form model from public material, checked against the paper's figures (\S\ref{sec:repro}).
-\item Switch counts for all-rail and per-rail designs (\S\ref{sec:cost}). An RNG that carries a permutation of nonadjacent switches at full rate needs at least $3G/P$ switches for $G$ graphics processing units (GPUs) and $P$ ports per switch. A fully populated two-tier Clos per rail meets this bound. Adversarial permutations overload five sampled RNG designs. Two adversarial tests of a 131,072-GPU all-rail design remain inconclusive.
-\item A comparison of traffic splits (\S\ref{sec:capacity}). Even splitting overloads the RNG at 134 of 788 points with inter-switch traffic and the tree at none of its 314 points. On the 4,096-GPU RNG, neither recycled entropy packet spraying (REPS) nor local weights close the packet-level gap. Ring all-reduce and mixture-of-experts (MoE) all-to-all tolerate rounding of their LP weights but slow down when we reuse weights across placements. We test both even spraying and REPS on the larger Clos layouts. We also trace a seven-channel circular wait under priority flow control (PFC).
-\item A way to reserve full bandwidth for a subset of GPU racks on an existing RNG (\S\ref{sec:slice}). We certify every admissible demand within the subset and use unrestricted flows to distinguish a shortage of paths from a shortage of physical capacity for the remaining racks.
-\item A failure analysis (\S\ref{sec:failures}). With job-specific weights, the RNG ties the per-rail Clos after a switch failure and slows less under 10\% random link loss (1.11 against 1.60 with an LP split), using 21\% more switches.
-\item A design map that turns these results into guidance, each entry tied to its evidence (\S\ref{sec:map}).
+\item An open reimplementation of RNG's graph generator, Spraypoint, oversubscription LP and closed-form model, checked against the original figures (\S\ref{sec:repro}).
+\item A switch-count bound and sizing study (\S\ref{sec:cost}). Carrying a nonadjacent permutation at full rate needs at least $3G/P$ switches for $G$ graphics processing units (GPUs) and $P$ ports per switch. We construct adversarial permutations that overload five sampled designs, then test two resized designs on 18 ShuffleBox wirings.
+\item Packet measurements of how much capacity different splits deliver (\S\ref{sec:capacity}). We vary the source and precision of routing weights and compare even spray with recycled entropy packet spraying (REPS). We test when first-hop weights suffice for ring all-reduce and mixture-of-experts (MoE) all-to-all. We also trace a seven-channel circular wait under priority flow control (PFC).
+\item A bandwidth reservation for a subset of GPU racks (\S\ref{sec:slice}). For the remaining racks we use unrestricted flows to separate path restrictions from physical bottlenecks.
+\item A failure analysis (\S\ref{sec:failures}). With job-specific weights, the RNG ties the per-rail Clos after a switch failure and slows less under 10\% random link loss, using 21\% more switches.
+\item A design map linking each recommendation to the corresponding measurements or bounds (\S\ref{sec:map}).
 \end{enumerate}
 
-Appendices~\ref{app:rules} and~\ref{app:followup} separate decisions recorded before each full run from later changes. We release the code, configurations, seeds, results and decision logs at \url{https://github.com/restack/graph-fabric-lab}.
+Appendices~\ref{app:rules}, \ref{app:followup} and~\ref{app:wiring} separate planned decisions from later changes. Code, seeds, results and decision logs are at \url{https://github.com/restack/graph-fabric-lab}.

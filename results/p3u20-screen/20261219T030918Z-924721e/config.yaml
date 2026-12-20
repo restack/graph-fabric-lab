@@ -1,0 +1,13 @@
+# P3-U20 B. Exact integer necessary-condition and cost screen of ShuffleBox-wired per-rail RNGs.
+# Plan: phase3/notes/u20.md sections 2-3 B; record and analysis: phase3/notes/u20b.md. No LP.
+experiment: p3u20-screen
+kind: physical_screen
+seeds: [1, 2, 3]
+scales:
+  - {gpus: 20480, nics: 2560, ports: 64, n: [80, 202], clos_ideal: 200, clos_wired: 203}
+  - {gpus: 81920, nics: 10240, ports: 128, n: [160, 401], clos_ideal: 400, clos_wired: 402}
+rails: 8
+group: 4
+wiring: {rooms: 10, alpha: 1.0, spare: 0.0, wiring: xor, max_connectors: 7, keep_parallel: true}
+counting_stream: [73, 0]
+overload: [10001, 10000]

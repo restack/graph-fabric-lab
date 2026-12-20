@@ -1,0 +1,19 @@
+# P3-U20 F2. Refine precisely the two F cases lacking a proof at r = 1 or above the tolerance.
+experiment: p3u20-reassigned-tight
+kind: reassigned_load
+seeds: [7, 18]
+source:
+  experiment: p3u20-shared-links
+  run: 20261219T034336Z-09eb9b8
+  sha256: 26585839d8139b51d9a8eb8265afd270e87594c0007f1ca5196e85e1139128af
+refine:
+  experiment: p3u20-reassigned-load
+  run: 20261219T034958Z-dafec72
+  sha256: 9e0a65cb044f87804be08139f3b86cd824d429a0c7ace106028405699a893be3
+cases:
+  - {gpus: 81920, ports: 128, n: 300, d: 92, graph: shufflebox}
+plant: {rooms: 10, alpha: 1.0, spare: 0.0, wiring: xor, max_connectors: 7, keep_parallel: true}
+spraypoint: {p: 3, h: 4}
+pass_tolerance: 0.0001
+workers: 2
+lp: {solver: pdlp, threads: 1, tolerance: 1.0e-8, time_limit: 3480}

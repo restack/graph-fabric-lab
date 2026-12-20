@@ -1,0 +1,17 @@
+# P3-U20 G. One additional size. Fix the design and the six demands before looking at seeds 19-24.
+experiment: p3u20-fixed-confirmation
+kind: fixed_confirmation
+seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+historical_seeds: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+holdout_seeds: [19, 20, 21, 22, 23, 24]
+cases:
+  - {gpus: 20480, ports: 64, u8_tors: 147, n: 160, d: 48, stages: [holdout]}
+  - {gpus: 81920, ports: 128, u8_tors: 291, n: 301, d: 92, stages: [historical, holdout]}
+plant: {rooms: 10, alpha: 1.0, spare: 0.0, wiring: xor, max_connectors: 7, keep_parallel: true}
+spraypoint: {p: 3, h: 4}
+draws: {counting: [0, 1, 2], search: [0, 1]}
+stress: {stream: 91, weights: [1, 2], rounds: 12}
+pass_tolerance: 0.0001
+strict_witness: true
+workers: 6
+lp: {solver: pdlp, threads: 1, tolerance: 1.0e-8, time_limit: 3480}

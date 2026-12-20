@@ -1,0 +1,22 @@
+# P3-U20 H. Same two U8 switch counts and NICs. Split each fabric-facing 400G port into four lanes.
+experiment: p3u20-breakout
+kind: physical_breakout
+seeds: [1, 2, 3, 25, 26, 27, 28, 29, 30]
+historical_seeds: [1, 2, 3]
+holdout_seeds: [25, 26, 27, 28, 29, 30]
+source:
+  experiment: p3u20-baseline
+  run: 20261219T032106Z-3825a90
+  sha256: c8b55e0d64926c0e89a326ab6b5edc82157f0343e403282f364cd27cbb8ddde7
+units: {port_gbps: 400, nic_gbps: 400, lane_gbps: 100, lanes_per_port: 4}
+cases:
+  - {gpus: 20480, ports: 64, u8_tors: 147, n: 147, fabric_ports: 46}
+  - {gpus: 81920, ports: 128, u8_tors: 291, n: 291, fabric_ports: 92}
+plant: {rooms: 10, alpha: 1.0, spare: 0.0, wiring: xor, max_connectors: 7, keep_parallel: true}
+spraypoint: {p: 3, h: 4}
+draws: {counting: [0, 1, 2], search: [0, 1]}
+stress: {stream: 91, weights: [1, 2], rounds: 12}
+pass_tolerance: 0.0001
+strict_witness: true
+workers: 3
+lp: {solver: pdlp, threads: 1, tolerance: 1.0e-5, time_limit: 3480}

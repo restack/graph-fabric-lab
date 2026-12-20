@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
      width="1200" height="536" viewBox="0 0 1200 536" role="img" aria-labelledby="title desc">
-  <title id="title">Collective completion time relative to the NIC time bound</title>
+  <title id="title">Collective completion time relative to the 100G NIC reference time</title>
   <desc id="desc">Each line spans four three-seed means for ring all-reduce and MoE all-to-all
     on one rail of the 20,480 and 81,920 GPU designs. RNG with oracle weights took 1.01–1.13
-    times the NIC bound, Clos with REPS 1.17–1.39, Clos with even spray 1.18–1.45 and RNG
+    times the NIC reference time, Clos with REPS 1.17–1.39, Clos with even spray 1.18–1.45 and RNG
     with even spray 1.71–1.77. Lower is faster.</desc>
   <style>
     svg {
@@ -46,7 +46,7 @@
     </g>
   </defs>
   <rect width="1200" height="536" rx="16" fill="var(--bg)"/>
-  <text class="heading" x="48" y="78">Completion time / NIC bound</text>
+  <text class="heading" x="48" y="78">Time / 100G NIC reference</text>
   <text class="label" x="1152" y="76" text-anchor="end">Lower is faster</text>
   <g id="scale">
     <text class="label" x="48" y="150">Fabric and routing</text>

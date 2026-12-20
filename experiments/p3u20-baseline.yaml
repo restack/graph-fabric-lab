@@ -1,0 +1,22 @@
+# P3-U20 A: replication of the session pre-check on actual ShuffleBox plants (phase3/notes/u20.md section 3 A).
+# The U8 enlarged designs' 30 recorded demands are re-solved on the d=44 and d=92 plants; 9 plant-specific
+# counting permutations get exact rational bounds and an LP control on the logical graph. Rules: phase3/notes/u20a.md.
+experiment: p3u20-baseline
+kind: physical_baseline
+seeds: [1, 2, 3]
+source:
+  record: results/p3u8-crossover-audit/20261214T023447Z-ae40bcb/result.json
+  sha256: ded2646c3c6410d38cb7cb001358bf6240c74e10880a5821055b497e87971cc4
+designs:
+  - {gpus: 20480, ports: 64, n: 147, d: 46, c_lo: 17, c_hi: 18, count_hi: 61, p: 3, h: 4}
+  - {gpus: 81920, ports: 128, n: 291, d: 92, c_lo: 35, c_hi: 36, count_hi: 55, p: 3, h: 4}
+plants:
+  - {gpus: 20480, role: plant, graph: shufflebox, n: 147, d: 44}
+  - {gpus: 20480, role: template, graph: shufflebox, n: 147, d: 48, budget_d: 46}
+  - {gpus: 81920, role: plant, graph: shufflebox, n: 291, d: 92}
+wiring: {rooms: 10, alpha: 1.0, spare: 0.0, wiring: xor, max_connectors: 7, keep_parallel: true}
+counting: {stream: 73, draw: 0}
+pass_tolerance: 1.0e-4
+certificate: {scale_bits: 32}
+lp: {solver: pdlp, tolerance: 1.0e-5, threads: 1, time_limit: 3600}
+budget: {workers: 3, process_s: 3600, post_reserve_s: 60}

@@ -16,6 +16,8 @@ results/**
 !results/**/result.json
 !results/**/*.svg
 !results/**/*.png
+# U21 retains only the small RTS checks, never the full packet traces.
+!results/p3u21-packets-*/*/ack-replay/*.json
 # The U0 gate writes a fresh empty run each time it runs.
 results/u0-empty/
 # uet-htsim checkout and build, recreated by third_party/uet-htsim/build.sh
