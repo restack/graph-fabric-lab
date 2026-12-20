@@ -55,6 +55,14 @@ The table covers all eight rails and counts logical links between switches. The 
 
 </details>
 
+## After v1.3.0 · Can we update fewer forwarding entries?
+
+On the four-lane wiring, [optimizing only the first hop](phase3/notes/u22.md) still overloaded a link on all 135 sampled permutations when downstream switches split evenly. At 81,920 GPUs, [packet simulations on three stress permutations](phase3/notes/u22d.md) show why the meaning of **128** matters. With demand-specific downstream weights, up to 128 weighted first-hop neighbors took **0.56% longer** on average than the full LP on the same wiring. The design with 128 equal-probability slots took **23.73% longer**. The weighted-neighbor design still took 17.17% longer than even-spray Clos. These times exclude computing and installing the weights.
+
+Using the same set of up to 128 neighbors per source, we found a second allocation with **32.24% fewer** downstream rows that override even splitting on average. Counting individual lane entries across both stages gives a smaller reduction of **5.29%**. All 291 switches still had changes. With weights already installed, transfers took an average of 1.75% longer than the full LP and 18.55% longer than even-spray Clos. Hardware support for these tables remains unverified.
+
+[Paired times](phase3/figures/p3u22d-packets.svg) · [Reducing downstream changes](phase3/notes/u22g.md) · [Port and table requirements](phase3/notes/u22-hardware.md)
+
 ## Reproduce a result
 
 With [uv](https://docs.astral.sh/uv/) installed, clone the repository with its Git history. Recompute the ratios in [Figure 7](paper/figures/fig7-breakout.pdf) from archived sender times and verify the earlier Clos REPS comparisons. Both checks run without the packet simulator.
@@ -65,6 +73,14 @@ cd graph-fabric-lab
 uv run --frozen python scripts/p3u21_verify.py
 uv run --frozen pytest -q \
   tests/test_p3u17_clos_reps.py
+```
+
+For the post-release packet studies, the commands below check the stored completion times and figures against the same U21 controls. These checks require the full Git history. See the [hardware analysis](phase3/notes/u22-hardware.md) for the separate LP replay.
+
+```sh
+uv run --frozen python scripts/p3u22d_report.py --check
+uv run --frozen python scripts/p3u22d_report.py --sparse --check
+uv run --frozen python scripts/p3u22d_report.py --joint --check
 ```
 
 The following experiment reconstructs the switch savings in [Figure 14 of the AWS paper](docs/experiments/u5-figure14.md).
@@ -79,14 +95,14 @@ Open the [generated figure](phase1/figures/u5-figure14.svg) or inspect `config.y
 <details>
 <summary><strong>More experiments, research gates and the paper build</strong></summary>
 
-Choose a YAML file from the [experiment index](docs/experiments/README.md). For packet simulations, run [the uet-htsim build script](third_party/uet-htsim/build.sh) first. For P3-U21, also [build the mixed-rate simulator](third_party/uet-htsim/breakout/README.md) with `scripts/p3u21_build.sh`. Capacity tests use HiGHS. The `tier_crossover` and `adversarial_audit` experiments accept `--resume-from <run-directory>` to reuse linear programming checkpoints.
+Choose a YAML file from the [experiment index](docs/experiments/README.md). For packet simulations, run [the uet-htsim build script](third_party/uet-htsim/build.sh) first. For mixed-rate packet runs in P3-U21 and P3-U22, also [build the mixed-rate simulator](third_party/uet-htsim/breakout/README.md) with `scripts/p3u21_build.sh`. Capacity tests use HiGHS. The `tier_crossover` and `adversarial_audit` experiments accept `--resume-from <run-directory>` to reuse linear programming checkpoints.
 
 ```sh
 uv run --frozen pytest
 uv run --frozen python scripts/gates.py
 ```
 
-With local checkpoints, [verification](docs/research-gates-analysis.md) passed all 2,075 software tests and 378 of 403 gates. All 24 wiring checks and six packet checks passed, including checks on runs that missed the performance target. **The gate command exits with status 1.** The 25 unmet targets match the wiring study and v1.2.0, including the 1 ps simulator timing difference. A fresh checkout can skip checks that require local artifacts.
+At v1.3.0, with local checkpoints, [verification](docs/research-gates-analysis.md) passed all 2,075 software tests and 378 of 403 gates. All 24 wiring checks and six packet checks passed, including checks on runs that missed the performance target. **The gate command exits with status 1.** The 25 unmet targets match the wiring study and v1.2.0, including the 1 ps simulator timing difference. A fresh checkout can skip checks that require local artifacts.
 
 To build the paper from the [LaTeX sources](paper/), run `cd paper && tectonic -X compile main.tex`.
 
@@ -96,7 +112,7 @@ To build the paper from the [LaTeX sources](paper/), run `cd paper && tectonic -
 
 ## What changed in v1.3.0
 
-The [wiring study](phase3/notes/u20.md) and [mixed-rate packet study](phase3/notes/u21.md) add 12 settings, bringing the total to [93 experiments](docs/experiments/README.md). The [23-page paper](paper/main.pdf) reports the new results in §§5.4 and 6.7 and Appendix D. The [48-slide talk](slides/README.md) includes speaker notes and an [offline PDF](https://github.com/restack/graph-fabric-lab/releases/download/v1.3.0/graph-fabric-lab-v1.3.0-slides.pdf).
+The [wiring study](phase3/notes/u20.md) and [mixed-rate packet study](phase3/notes/u21.md) add 12 settings, bringing that release to [93 experiments](https://github.com/restack/graph-fabric-lab/blob/v1.3.0/docs/experiments/README.md). The [current index](docs/experiments/README.md) also includes eight later settings for the forwarding studies. The [23-page paper](paper/main.pdf) reports the new results in §§5.4 and 6.7 and Appendix D. The [48-slide talk](slides/README.md) includes speaker notes and an [offline PDF](https://github.com/restack/graph-fabric-lab/releases/download/v1.3.0/graph-fabric-lab-v1.3.0-slides.pdf).
 
 [Compare v1.2.0 and v1.3.0](https://github.com/restack/graph-fabric-lab/compare/v1.2.0...v1.3.0)
 
