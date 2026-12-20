@@ -19,6 +19,7 @@
 | 3. Follow-up · P3-U21 | 2026-12-20 · 126 packet simulations on one rail at 400G per NIC. Only the oracle met the 1.15 criterion on ring and MoE at both scales. Even spray and REPS missed it. On all six separate reassigned permutations the oracle took more than 1.15 times as long as Clos with even spray. | [Breakout packets](../phase3/notes/u21.md) · [Seed-level results](../phase3/notes/u21-data.md) |
 | 3. Follow-up · P3-U22 and U22b | done 2026-12-20 · First-hop optimization with uniform downstream lanes overloads all 135 H cases. Allowing downstream weights with 128 selected first-hop neighbors fits the nine large reassigned permutations in the fluid model. | [P3-U22](../phase3/notes/u22.md), [P3-U22b](../phase3/notes/u22b.md) |
 | 3. Follow-up · P3-U22c | done 2026-12-20 · With at most K equal-probability slots per row and a separate uniform split over parallel lanes, the smallest K for line rate is 72 on 69 small and 144 on 66 large permutations. The large 128-slot optimum is 9/8. | [P3-U22c](../phase3/notes/u22c.md) |
+| 3. Follow-up · P3-U22d | in progress · Compare the exported U22 tables against the six archived U21 H stress inputs. | [P3-U22d](../phase3/notes/u22d.md) |
 
 ## Publishing
 

@@ -1,0 +1,15 @@
+# Same U21 simulator, inputs and command-line arguments. Only the weights change.
+experiment: p3u22d-slot-packets
+kind: slot_packets
+seeds: [1, 2, 3]
+cases:
+  - {gpus: 20480, tors: 147, narrow: 64, full: 72, variants: [slots_full, slots_narrow, first_only]}
+  - {gpus: 81920, tors: 291, narrow: 128, full: 144, variants: [slots_full, slots_narrow, first_only, neighbors]}
+repeat_seed: 1
+workers: 3
+overhead_limit: 1.05
+binary_sha256: 6fc11564451073021294bd382496b156c26cc5b7c6ac4ffd6f1e67c48d97dd12
+sources:
+  first_only: {experiment: p3u22-first-hop, run: 20261220T021831Z-f6d730f, sha256: 50e4f2e5cf923091b34199de4c1cab847e37cc5274def4b1321856800f14fe84}
+  neighbors: {experiment: p3u22b-neighbor-cap, run: 20261220T024950Z-fca1a54, sha256: 97bf7d6a480dab73d93b269761296d7efed260cc4cad16867a3b4fd0a6bad48b}
+  slots: {experiment: p3u22c-equal-slots, run: 20261220T031646Z-d0bdf1c, sha256: bf8fd37f5cb8c55ec6d65fc349a7a44b6f2fbd4d4e0ff450e8aece6745a1bae5}
