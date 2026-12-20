@@ -1,0 +1,17 @@
+# Post hoc on the six U21 stress pairs. Three fixed objectives, one HiGHS thread per LP.
+experiment: p3u22e-pointing-rows
+kind: sparse_pointing
+seeds: [1, 2, 3]
+gpus: [20480, 81920]
+source:
+  experiment: p3u22-first-hop
+  run: 20261220T021831Z-f6d730f
+  sha256: 50e4f2e5cf923091b34199de4c1cab847e37cc5274def4b1321856800f14fe84
+rounds: 3
+margin_denominator: 1024
+offset_denominator: 10
+flow_scale: 262144
+price_bits: 32
+bound_scale: 256
+workers: 3
+lp: {solver: pdlp, threads: 1, tolerance: 1.0e-7, time_limit: 3430}

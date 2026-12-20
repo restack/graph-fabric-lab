@@ -53,6 +53,7 @@ KIND_TOPOLOGIES = {
     "neighbor_cap": ["shufflebox"],
     "equal_slots": ["shufflebox"],
     "slot_packets": ["shufflebox"],
+    "sparse_pointing": ["shufflebox"],
     "physical_screen": ["shufflebox"],
     "physical_crossover": ["shufflebox", "rail_fat_tree"],
     "fixed_confirmation": ["shufflebox", "rail_fat_tree"],
