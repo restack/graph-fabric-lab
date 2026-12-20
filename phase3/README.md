@@ -6,6 +6,8 @@
 
 2026-12-19에는 [P3-U20](notes/u20.md)에서 포트 분할과 ShuffleBox 배선을 적용해 원래 스위치 수에서의 유체 용량을 검사했다. 이어 [P3-U21](notes/u21.md)에서 같은 배선의 100G 레인들에 400G NIC의 패킷을 분산해 완료 시간을 측정했다.
 
+2026-12-20에는 [P3-U22](notes/u22.md)에서 중간 분할을 고정하고 출발지 가중치를 다시 풀었다. [P3-U22b](notes/u22b.md)는 중간 분할을 허용하되 첫 홉 이웃을 128개로 제한했다. [공개 장비 사양 대조](notes/u22-hardware.md)는 논리적인 선택 수와 물리 레인 수를 구분한다.
+
 ## 설정과 토폴로지
 
 | 실험 | 내용 | 토폴로지 |
@@ -17,6 +19,7 @@
 | [p3u4-transport](../docs/experiments/p3u4-transport.md) | 단일 경로(QP 1/4/16), flowlet, packet spray(oblivious, REPS)의 collective 완료 시간 | GPU 1,024개. sparse: RNG 128 ToR d=24 대 3계층 fat-tree 160, dense: RNG 64 ToR d=48 대 2계층 fat-tree 48 |
 | [p3u20-baseline](../docs/experiments/p3u20-baseline.md), [p3u20-breakout](../docs/experiments/p3u20-breakout.md) | GPU 20,480·81,920개에서 같은 수요를 두 가지 포트 구성으로 비교 | [ShuffleBox](../docs/topologies/rng-shufflebox.md), [레일별 Clos](../docs/topologies/rail-fat-tree.md) |
 | [p3u20-fixed-confirmation](../docs/experiments/p3u20-fixed-confirmation.md) | 등속 링크를 네 개씩 묶은 설계에서 160대와 301대를 고정하고 시드 19–24로 검증 | [ShuffleBox](../docs/topologies/rng-shufflebox.md), [Spraypoint](../docs/routing/spraypoint.md) |
+| [p3u22-first-hop](../docs/experiments/p3u22-first-hop.md), [p3u22b-neighbor-cap](../docs/experiments/p3u22b-neighbor-cap.md) | 중간 분할이 필요한지와 출발지에서 이웃 128개로 충분한지를 따로 검사 | [ShuffleBox](../docs/topologies/rng-shufflebox.md) 4×100G |
 
 GPU NIC이 스위치에 붙는 방식은 두 가지다. per_rack은 서버의 NIC 8개가 모두 같은 ToR에 붙고, rail은 NIC i가 rail i의 스위치에 붙는다. 같은 서버 안 트래픽(NVLink)은 패브릭 수요에서 뺀다. 1:1은 모든 스위치 순열 수요에서 LP r ≤ 1이다.
 
@@ -170,6 +173,14 @@ U11·U17의 100G NIC 실험에서는 두 규모의 RNG에 REPS를 적용하지 �
 
 별도로 U20 H의 재배정 순열 여섯 개를 재생했다. 한 경로에 고정한 연결은 38,400개 중 하나도 100 Gb/s를 넘지 못했다. 균등, REPS, 수요별 LP로 각각 분산했을 때는 모든 연결이 100 Gb/s를 넘었다. 그럼에도 재배정의 완료 시간은 수요별 LP를 써도 균등 Clos의 1.174배와 1.165배였다. [시드별 결과](notes/u21-data.md)와 [전송률 그림](figures/p3u21-payload.svg)은 작업 전체와 연결 한 개의 전송률을 구분한다. [측정]
 
+### 중간 스위치의 분할을 바꿔야 하는가
+
+[P3-U22](notes/u22.md)는 같은 4×100G 배선에서 중간 스위치가 허용된 레인마다 같은 비율로 나누게 하고 출발지 가중치를 다시 구했다. U20 H에서 전체 가중치로 1:1이었던 **135건 모두**가 이 제약에서 용량을 넘었다. U21 재배정 순열 6건의 최적 최대 부하는 1.08549~1.10303 범위다. 1:1에 도달하려면 중간 분할을 바꿔야 하는 스위치 수의 하한은 147대 중 시드별로 34~37대, 291대 중 세 시드 모두 72대다. 이 하한은 사후에 구했다. Ring·MoE에서는 U21이 중간 분할을 바꾸지 않고도 목표를 달성했다. [측정, 추론]
+
+![중간 분할을 허용한 해와 첫 홉만 조정했을 때의 하한](figures/p3u22-first-hop.svg)
+
+[P3-U22b](notes/u22b.md)에서 81,920 GPU의 재배정 순열 9건은 병렬 링크를 같은 이웃으로 묶고 이웃 128개 안에서 첫 홉과 중간 홉을 함께 조정해 유체 모델에서 1:1에 도달했다. [정수 가중치 재생](notes/u22b-weights.tsv)에서도 최대 부하는 0.9763 이하였다. 물리 레인을 128개로 제한하면 랙당 최대 144개 레인에 해당하는 수요를 실을 수 없다. [장비 사양](notes/u22-hardware.md)만으로 동시 분할과 경로별 가중치 적재는 확인할 수 없다. [측정, 추론, 미확인]
+
 ### 시뮬레이터가 공개된 fat-tree 실험을 얼마나 잘 재현하는가
 
 [P3-U19](notes/u19.md)는 uet-htsim의 [공개 검증 기록](https://github.com/ultraethernet/uet-htsim/blob/26582774401d2679e13a1141b3aad652dff34b63/htsim/sim/datacenter/validate_outputs/validate_load_balancing_snd.out)을 기준으로 삼았다. 호스트 1,024개가 3계층 fat-tree에서 각각 2 MB를 한 상대에게 보내는 순열을 썼다. 원본 실행 파일을 기록 당시 커밋과 이 저장소의 고정 커밋에서 각각 빌드해 10개 조건을 모두 재현했다. 두 버전 모두 최단·최장 흐름 완료 시간과 송신 카운터가 공개 기록의 표시 자릿수까지 일치했다 [측정].
@@ -243,6 +254,7 @@ outside의 [본실험](../docs/experiments/p3u18-unrestricted-flow.md)에서는 
 | P3-U19 | 실행별 메모리 최댓값에 부모 프로세스의 메모리가 포함돼 이후 실행부터 별도 필드에 시뮬레이터의 최댓값을 기록한다. 원래 측정값과 S2 판정은 보존했다 | [u19.md](notes/u19.md) 2.4–2.7절 |
 | P3-U20 | C의 299대 반례를 본 뒤 D에서 300대를 검사했다. E–F2에서 재배정으로 추가 반례를 확인해 G는 301대로 고정하고 시드 19–24를 따로 검증했다. H는 원 논문의 4×100G 포트 단위를 적용하고 별도 시드 25–30을 썼다. | [u20.md](notes/u20.md) §5–11, [u20h.md](notes/u20h.md) |
 | P3-U21 | U11과 같은 MTU 환산 시간과 짧은 마지막 패킷의 직렬화 하한을 구분했다. 누적 ACK 초과를 본 뒤 송신 로그를 대조하는 규칙을 추가했다. 두 건 모두 RTS 1개였고 원래 완료 시각과 1.15 기준을 유지했다. 홉별 분할은 사후 분석이다. | [u21.md](notes/u21.md) §6·9 |
+| P3-U22·U22b | 첫 홉 전용 실험과 별도로 가격 하한에서 필요한 중간 행 수를 추정했다. 기존 표와 예비 배정을 보고 이웃 128개 제한을 정했으며, 새 표본은 없다. | [u22.md](notes/u22.md) §6, [u22b.md](notes/u22b.md) |
 
 ## 한계
 
@@ -252,7 +264,7 @@ outside의 [본실험](../docs/experiments/p3u18-unrestricted-flow.md)에서는 
 
 ## 다음 단계 후보
 
-- **배선과 전송**에서는 NIC 포트와 패브릭 레인 184·368개를 함께 지원하는 장비 구성이 미확인이다. [U21](notes/u21.md)의 Ring·MoE에서는 첫 홉에만 가중치를 썼다. 재배정 순열에서도 중간 스위치의 균등 분할을 고정하고 첫 홉을 다시 최적화해 용량을 맞출 수 있는지는 열려 있다.
+- **배선과 전송**에서는 [U22b](notes/u22b.md)의 이웃 128개 분할을 패킷으로 검증하지 않았다. 수요별로 바꾸는 중간 행 수를 줄이는 문제와 실제 장비에서의 184·368개 패브릭 레인, NIC 포트, 포워딩 기능 동시 지원도 남아 있다.
 - **논문(arXiv 개인 제출)**: 중심 주장은 "비용 절감이 나는 sparse RNG가 AI collective에서 LP 용량에 닿으려면 잡 트래픽에 맞춘 가중 분할이 필요하다. 균등 spray, REPS, 행렬 무관 가중치로는 부족하다"이다. 한계도 함께 적는다. 순열에서는 oracle도 1.40이고, ring은 기준에 걸치며, 시험한 행렬 무관 가중치는 하나이고, 혼잡 제어는 UEC 기본 하나다. 관련 연구(Jellyfish, Kassing 등의 HYB, MoX)와의 차이는 ToR 수준 RNG, AI collective, 실제 transport 방식 위의 측정이다.
 - **RQ5 후속**으로는 GPU 랙 13–15개에서의 배경 부하, 예약 링크를 줄이는 탐색, GPU 랙과 다른 랙 사이의 트래픽이 남아 있다. [P3-U18](notes/u18.md)에서 확인한 여유를 제한된 경로 수로도 확보할 수 있는지는 미확인이다.
 - **공개 전 정리**: 2026-12-09에 끝냈다. 언론 기사·발표 사본과 `paper/paper-review.md`를 git 이력에서 지웠다. RNG 논문(CC BY 4.0)은 남겼다. 목록은 `sources/README.md`, 옛 커밋 id 대응은 `docs/commit-map.tsv`에 있다.
