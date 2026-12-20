@@ -21,6 +21,7 @@
 | 3. Follow-up · P3-U22c | done 2026-12-20 · With at most K equal-probability slots per row and a separate uniform split over parallel lanes, the smallest K for line rate is 72 on 69 small and 144 on 66 large permutations. The large 128-slot optimum is 9/8. | [P3-U22c](../phase3/notes/u22c.md) |
 | 3. Follow-up · P3-U22d | in progress · Compare the exported U22 tables against the six archived U21 H stress inputs. | [P3-U22d](../phase3/notes/u22d.md) |
 | 3. Follow-up · P3-U22e | done 2026-12-20 · On the six U21 stress inputs, demand-specific fluid allocations at line rate changed 49.1% and 52.1% fewer intermediate rows on average than the U20 H flows. All switches still had changes. | [P3-U22e](../phase3/notes/u22e.md) |
+| 3. Follow-up · P3-U22f | in progress · Replay the same six sparse assignments after two integer conversions, first as fluid loads and then as UEC transfers. | [P3-U22f](../phase3/notes/u22f.md) |
 | 3. Follow-up · P3-U22e | in progress · Bound and reduce the number of nonuniform intermediate rows on the same six stress inputs. | [P3-U22e](../phase3/notes/u22e.md) |
 
 ## Publishing
