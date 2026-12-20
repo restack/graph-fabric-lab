@@ -1,0 +1,45 @@
+# p3u22b-neighbor-cap
+
+- 논문 대상: §6.7 재배정 순열에서 첫 홉의 이웃 수를 줄이고 중간 분할을 다시 정하는 후속 분석이다.
+- 입력은 [U20 H](p3u20-breakout.md)의 81,920 GPU 재배정 순열 9개다. [U22](p3u22-first-hop.md)의 보조 실험으로 분리했다.
+- [ShuffleBox](../topologies/rng-shufflebox.md) 291대에서 링크는 100G 레인 단위다. [Spraypoint](../routing/spraypoint.md) p = 3, h = 4를 쓴다.
+- U20 H의 정수 유량이 큰 이웃 128개를 출발지마다 고르고, 그 안에서 첫 홉과 중간 홉의 분할을 함께 푼다. 병렬 레인은 같은 이웃으로 센다.
+- 솔버는 HiGHS PDLP다. LP당 스레드 1개, 동시에 최대 3개, 오차 설정 10⁻⁶을 쓴다.
+- [연구 노트](../../phase3/notes/u22b.md)와 [장비 사양 대조](../../phase3/notes/u22-hardware.md)에서 이웃 수와 물리 레인 수를 구분한다.
+
+<!-- generated:start -->
+
+## 설정
+
+`experiments/p3u22b-neighbor-cap.yaml`을 그대로 옮긴 표다. 설정 파일의 주석은 옮기지 않는다.
+
+| 키 | 값 |
+| --- | --- |
+| `experiment` | `p3u22b-neighbor-cap` |
+| `kind` | `neighbor_cap` |
+| `seeds` | `[1, 2, 3, 25, 26, 27, 28, 29, 30]` |
+| `gpus` | `81920` |
+| `limit` | `128` |
+| `selection` | `largest_full_flow_then_neighbor_id` |
+| `source.experiment` | `p3u20-breakout` |
+| `source.run` | `20261219T040925Z-98bdd5f` |
+| `source.sha256` | `61be66b0bec15c8782519fdc2355a97c68e5ac976a6d7605c2eee192f5a61701` |
+| `workers` | `3` |
+| `lp.solver` | `pdlp` |
+| `lp.threads` | `1` |
+| `lp.tolerance` | `1e-06` |
+| `lp.time_limit` | `3480` |
+
+## 다시 돌리기
+
+```bash
+uv run rnglab run experiments/p3u22b-neighbor-cap.yaml
+```
+
+이 실험의 `result.json`을 읽는 게이트: 없음.
+
+## 최근 실행
+
+`results/`에 git이 무시하지 않는 실행 기록이 없다.
+
+<!-- generated:end -->
