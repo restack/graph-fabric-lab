@@ -32,9 +32,11 @@ The operator decided on 2026-12-07 to keep the repository private through all ph
 
 [v1.2.0](https://github.com/restack/graph-fabric-lab/releases/tag/v1.2.0) (2026-12-17) pairs the [20-page paper](https://github.com/restack/graph-fabric-lab/releases/download/v1.2.0/graph-fabric-lab-v1.2.0.pdf) with rnglab and the records through P3-U19. The six new studies cover GPU rack reservations, path constraints, placement changes, weight precision, Clos REPS and simulator calibration. The release includes the PDF, LaTeX sources with the bibliography and SHA-256 checksums.
 
-[v1.3.0](https://github.com/restack/graph-fabric-lab/releases/tag/v1.3.0) (2026-12-20) includes the [revised paper](../paper/main.pdf) covering P3-U20 and P3-U21 in §§5.4 and 6.7 and Appendix D. It has 23 pages, 7 figures and 15 tables. Figure 5 retains the 100 Gb/s logical comparison. Figure 7 compares breakout and wired Clos at 400 Gb/s per NIC. Tables 14 and 15 report certified fluid loads and measured payload rates.
+[v1.3.0](https://github.com/restack/graph-fabric-lab/releases/tag/v1.3.0) (2026-12-20) includes the [revised paper](https://github.com/restack/graph-fabric-lab/releases/download/v1.3.0/graph-fabric-lab-v1.3.0.pdf) covering P3-U20 and P3-U21 in §§5.4 and 6.7 and Appendix D. It has 23 pages, 7 figures and 15 tables. Figure 5 retains the 100 Gb/s logical comparison. Figure 7 compares breakout and wired Clos at 400 Gb/s per NIC. Tables 14 and 15 report certified fluid loads and measured payload rates.
 
 The release adds 12 settings and a mixed-rate simulator while preserving the earlier settings, CLI commands and dependencies. The [48-slide talk](../slides/README.md) includes speaker notes and a [print edition](https://github.com/restack/graph-fabric-lab/releases/download/v1.3.0/graph-fabric-lab-v1.3.0-slides.pdf). The paper, slides and LaTeX archive have [SHA-256 checksums](https://github.com/restack/graph-fabric-lab/releases/download/v1.3.0/SHA256SUMS).
+
+The [v1.4.0 tag](https://github.com/restack/graph-fabric-lab/tree/v1.4.0) (2026-12-20) pairs the [26-page paper](../paper/main.pdf) with rnglab and results through P3-U22g. [Section 6.8](../paper/sections/06-capacity.tex), [Figure 8](../paper/figures/fig8-forwarding.pdf) and [Appendix E](../paper/sections/15-forwarding.tex) cover first-hop control, group width, downstream changes and packet times. The paper has 8 figures and 17 tables. The tag keeps the 93 existing configurations and adds 8. The slide deck covers v1.3.0.
 
 ## Resume note (updated 2026-12-20)
 

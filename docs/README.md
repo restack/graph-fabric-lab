@@ -1,10 +1,12 @@
 # AI 패브릭 연구 가이드
 
-[graph-fabric-lab](../README.md) · [논문 PDF](../paper/main.pdf) · [LaTeX 소스](../paper/) · [v1.3.0 릴리스](https://github.com/restack/graph-fabric-lab/releases/tag/v1.3.0) · [논문 주장별 근거](../paper/CLAIMS.md) · [실험 설정과 실행 기록](experiments/README.md) · [발표 자료](https://restack.github.io/graph-fabric-lab/slides/)
+[graph-fabric-lab](../README.md) · [논문 PDF](../paper/main.pdf) · [LaTeX 소스](../paper/) · [v1.4.0 태그](https://github.com/restack/graph-fabric-lab/tree/v1.4.0) · [논문 주장별 근거](../paper/CLAIMS.md) · [실험 설정과 실행 기록](experiments/README.md) · [v1.3.0 발표 자료](https://restack.github.io/graph-fabric-lab/slides/)
 
 **스위치를 줄여도 학습 통신이 빨리 끝날까?** GPU 20,480개와 81,920개 설계에서 레일별 RNG는 [균형 배선한 Clos](topologies/rail-fat-tree.md)보다 스위치를 **27.6%** 적게 썼다. 400G NIC와 4×100G 패브릭 배선을 시뮬레이션한 결과, 양쪽에 REPS를 적용하면 RNG의 작업 완료 시간이 **31~63% 길었다**. 두 규모에서 Ring과 MoE 모두 Clos 대비 평균 완료 시간 1.15배 이내에 든 방식은 작업별 수요를 미리 아는 가중치 방식뿐이었다 [측정].
 
-[v1.3.0 논문](../paper/main.pdf)은 **23쪽, 그림 7개, 표 15개**다. §5.4와 표 14에서 400G 포트를 100G 레인 네 개로 나눈 배선의 유체 용량을 검증했다. §6.7과 [그림 7](../paper/figures/fig7-breakout.pdf)은 같은 400G NIC를 쓴 RNG와 Clos의 완료 시간을 비교한다. [부록 D](../paper/sections/14-wiring.tex)의 표 15는 작업별 NIC당 유효 전송률을 보여 준다.
+[v1.4.0 논문](../paper/main.pdf)은 **26쪽, 그림 8개, 표 17개**다. §6.8과 [그림 8](../paper/figures/fig8-forwarding.pdf)은 같은 배선에서 첫 홉의 가중치, 슬롯 수, 중간 스위치의 분할을 바꾸면 패킷 완료 시간이 어떻게 달라지는지 보여 준다. [부록 E](../paper/sections/15-forwarding.tex)에는 최소 그룹 폭 증명과 표 16·17을 실었다.
+
+[v1.3.0 논문](https://github.com/restack/graph-fabric-lab/releases/download/v1.3.0/graph-fabric-lab-v1.3.0.pdf)은 23쪽이다. §5.4와 표 14에서 400G 포트를 100G 레인 네 개로 나눈 배선의 유체 용량을 검증했다. §6.7과 [그림 7](../paper/figures/fig7-breakout.pdf)은 같은 400G NIC를 쓴 RNG와 Clos의 완료 시간을 비교한다. [부록 D](../paper/sections/14-wiring.tex)의 표 15는 작업별 NIC당 유효 전송률을 보여 준다.
 
 [v1.2.0 논문](https://github.com/restack/graph-fabric-lab/releases/download/v1.2.0/graph-fabric-lab-v1.2.0.pdf)은 **20쪽**이며 P3-U14부터 U19까지의 연구를 담았다. 그림 5는 네 가지 전송 방식을 같은 기준으로 비교하고 부록 C의 표 12·13은 시드별 시간 비율의 평균과 범위를 보여 준다. [v1.1.0 PDF](https://github.com/restack/graph-fabric-lab/releases/download/v1.1.0/graph-fabric-lab-v1.1.0.pdf)는 P3-U13까지 담은 17쪽 판이다.
 
@@ -38,7 +40,7 @@
 
 [시드별 수치와 절대 전송률](../phase3/notes/u21-data.md) · [20,480 기록](experiments/p3u21-packets-20480.md) · [81,920 기록](experiments/p3u21-packets-81920.md) · [링크별 큐와 검산](routing/htsim.md)
 
-## v1.3.0 이후 · 첫 스위치만 조정하면 되는가?
+## v1.4.0 · 첫 스위치만 조정하면 되는가?
 
 [첫 홉 최적화](../phase3/notes/u22.md)에서는 출발지에서 분할을 다시 계산하더라도 중간 스위치가 허용 레인마다 같은 비율로 보내면 135개 순열 모두에서 용량이 부족했다. 이 중 같은 [재배정 순열 6건을 패킷으로 비교](../phase3/notes/u22d.md)하면 첫 홉만 조정한 표는 U21 전체 LP 대비 20,480 GPU에서 평균 9.90%, 81,920 GPU에서 14.96% 더 걸렸다 [측정].
 
@@ -112,6 +114,7 @@ uv run --frozen pytest -q \
 - **LP 재개**는 `tier_crossover`와 `adversarial_audit`에서 지원한다. 이전 실행의 `lp/`가 로컬에 남아 있으면 `--resume-from`에 그 상위 실행 디렉터리를 지정한다. [131,072 GPU 재개 예시](experiments/p3u8-resume-131072.md)와 [적대적 순열 재개 예시](experiments/p3u12-adversarial-131072.md)를 참고한다.
 - **P3-U22 통합 검증**에서는 로컬 체크포인트를 포함해 테스트 2,524건과 게이트 387/412건이 통과했다. 새 검사 9건은 모두 통과했고 [기존 미통과 25건](research-gates-analysis.md)의 측정값과 목표도 v1.3.0과 같다.
 - **버전별 검증**에는 `uv run --frozen pytest -q`와 `uv run --frozen python scripts/gates.py`를 쓴다. 로컬 체크포인트가 있는 환경에서 P3-U21 통합 후 테스트 2,075건과 게이트 378/403건이 통과했다. U21의 기록 검사는 6건 모두 통과했다. [미통과 25건](research-gates-analysis.md)은 U20과 v1.2.0 때의 측정값·목표와 같고 전체 게이트 종료 코드는 1이다. 로컬 자료에 따라 검사 수가 달라질 수 있다 [측정].
+- **[v1.4.0 태그](https://github.com/restack/graph-fabric-lab/tree/v1.4.0)**에서 논문과 실험 설정 101개를 함께 확인할 수 있다. [v1.3.0 대비 변경 사항](https://github.com/restack/graph-fabric-lab/compare/v1.3.0...v1.4.0)
 - **v1.3.0 릴리스 자료**에는 [논문 PDF](https://github.com/restack/graph-fabric-lab/releases/download/v1.3.0/graph-fabric-lab-v1.3.0.pdf), [발표 자료 48쪽](https://github.com/restack/graph-fabric-lab/releases/download/v1.3.0/graph-fabric-lab-v1.3.0-slides.pdf), [LaTeX 압축 파일](https://github.com/restack/graph-fabric-lab/releases/download/v1.3.0/graph-fabric-lab-v1.3.0-tex.tar.gz), [SHA-256 체크섬](https://github.com/restack/graph-fabric-lab/releases/download/v1.3.0/SHA256SUMS)이 있다. [웹 발표 자료](../slides/README.md)에는 발표자 노트가 있다. [인용 정보](../CITATION.cff)와 [v1.2.0 대비 변경 내역](https://github.com/restack/graph-fabric-lab/compare/v1.2.0...v1.3.0)도 확인할 수 있다.
 - **기록 추적**에는 [판정 변경 이력](../decisions.tsv), [공개 전후 커밋 대응표](commit-map.tsv), [진행 현황](status.md)을 쓴다.
 
