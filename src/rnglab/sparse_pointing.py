@@ -1,4 +1,4 @@
-"""P3-U22e. Combine uniform pointing with explicit three-hop paths.
+"""P3-U22e and U22g. Combine uniform pointing with explicit three-hop paths.
 
 A rack permutation gives a single source for each destination. Only the
 second hop can branch. The LP finds candidates. Integer replay determines
@@ -6,7 +6,7 @@ capacity, the actual number of changed rows and the independent price bound.
 """
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from fractions import Fraction
 
 import highspy
@@ -23,6 +23,19 @@ class Columns:
     # Each row of arcs is one explicit three-hop path (first, second, last).
     arcs: np.ndarray
     owner: np.ndarray  # the source switch for every uniform and explicit column
+
+    allowed: np.ndarray | None = None  # first hops only
+
+    def restrict(self, mask):
+        g = self.fixed.graph
+        if mask.shape != g.nbr.shape or mask.dtype != bool or not np.logical_or.reduceat(mask, g.indptr[:-1]).all():
+            raise ValueError("need at least one permitted first hop per source")
+        return replace(self, allowed=mask.copy())
+
+    def keep(self):
+        if self.allowed is None:
+            return slice(None)
+        return np.r_[self.allowed, self.allowed[self.arcs[:, 0]]]
 
     @property
     def split(self):
@@ -68,6 +81,12 @@ def costs(cols, offset_denominator, scale, previous=None):
 def solve(cols, constraints, cost, margin_denominator, *, threads, solver, time_limit, tolerance):
     """Reserve capacity only while searching. Prices will be charged against the full budget."""
     g = cols.fixed.graph
+    keep = cols.keep()
+    if cols.allowed is not None:
+        # Only the variable columns shrink. All directed arc constraints
+        # remain, since a forbidden first arc is still legal later.
+        constraints = constraints[:, keep]
+        cost = cost[keep]
     lp = highspy.HighsLp()
     lp.num_col_, lp.num_row_ = constraints.shape[::-1]
     lp.col_cost_ = cost
@@ -92,7 +111,8 @@ def solve(cols, constraints, cost, margin_denominator, *, threads, solver, time_
         raise TimeoutError("sparse pointing LP time budget exhausted")
     if status != "Optimal" or not solution.value_valid or not solution.dual_valid:
         raise RuntimeError(f"no optimal solution with prices ({status})")
-    primal = np.asarray(solution.col_value)
+    primal = np.zeros(len(cols.owner))
+    primal[keep] = solution.col_value
     prices = np.asarray(solution.row_dual)[g.n:]
     if not np.isfinite(primal).all() or not np.isfinite(prices).all():
         raise ValueError("non-finite LP solution")
@@ -120,6 +140,8 @@ def check_flow(cols, ticks, scale):
     if (type(scale) is not int or not 1 <= scale <= 2**18 or ticks.dtype != np.int64
             or ticks.shape != cols.owner.shape or ticks.min() < 0 or ticks.max() >= 2**32):
         raise ValueError("invalid flow certificate")
+    if cols.allowed is not None and np.any(ticks[~cols.keep()]):
+        raise ValueError("flow uses forbidden first hop")
     supplied = np.zeros(g.n, dtype=np.int64)
     np.add.at(supplied, cols.owner, ticks)
     if not np.array_equal(supplied, g.capacity.astype(np.int64) * scale):
@@ -164,10 +186,14 @@ def necessity(cols, prices, scale):
             or prices.shape != g.nbr.shape or prices.min() < 0 or not 0 < prices.max() < 2**32):
         raise ValueError("invalid price certificate")
     cost = (fixed.visits.T @ prices) * scale // fixed.divisor
+    if cols.allowed is not None:
+        cost[~cols.allowed] = np.iinfo(np.int64).max
     minimum = np.minimum.reduceat(cost, g.indptr[:-1])
     deficit = int(minimum @ g.capacity.astype(np.int64)) - scale * int(prices @ g.arc_capacity)
     first, second, last = cols.arcs.T
     gain = np.maximum(minimum[g.arc_src[first]] - prices[cols.arcs].sum(axis=1) * scale, 0)
     limits = np.minimum(g.arc_capacity[second], g.arc_capacity[last])
     discounts = joint_cap(first, g.arc_capacity, gain, limits)
+    if cols.allowed is not None:
+        discounts[~cols.allowed] = 0
     return audit.required(g, deficit, discounts)

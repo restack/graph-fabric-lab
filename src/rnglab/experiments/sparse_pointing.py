@@ -1,4 +1,4 @@
-"""P3-U22e. Three fixed surrogate LPs on each of the six U21 stress demands."""
+"""P3-U22e and U22g. Three fixed surrogate LPs on the selected U21 stress demands."""
 
 import multiprocessing
 import time
@@ -11,6 +11,7 @@ from rnglab.experiments import adversarial_audit as aa
 from rnglab.experiments import breakout_inputs as bi
 from rnglab.experiments import first_hop as exp
 from rnglab.experiments import first_hop_rows as audit
+from rnglab.experiments import neighbor_cap as cap
 from rnglab.experiments import reassigned_load as source
 
 
@@ -25,6 +26,17 @@ def sample(cfg):
     primaries = [r for r in base["result"]["records"] if r["primary"]]
     controls = {(r["fabric_sha256"], r["traffic_sha"]): r for r in primaries}
     draws = [draw for group in exp.groups(plan) for draw in group if draw.identity["primary"]]
+    limited = None
+    if "neighbor_source" in cfg:
+        restricted = source._read(cfg["neighbor_source"])
+        other = restricted["config"]
+        if (other["limit"] != cfg["limit"] or other["source"] != plan["source"]
+                or [other["gpus"]] != cfg["gpus"] or other["selection"] != "largest_full_flow_then_neighbor_id"):
+            raise ValueError("wrong neighbor study")
+        limited = {(r["fabric_sha256"], r["traffic_sha"]): r["upper"] for r in restricted["result"]["records"]}
+        primaries = [r for r in primaries if r["gpus"] == other["gpus"]]
+        controls = {k: r for k, r in controls.items() if r["gpus"] == other["gpus"]}
+        draws = [d for d in draws if d.identity["gpus"] == other["gpus"]]
     keys = [(d.identity["gpus"], d.identity["seed"]) for d in draws]
     if (keys != list(product(cfg["gpus"], cfg["seeds"])) or len(primaries) != len(controls)
             or len(keys) != len(controls)):
@@ -36,24 +48,37 @@ def sample(cfg):
         reference = controls.pop(key)
         if any(reference[k] != v for k, v in info.items()) or reference["status"] != "Optimal":
             raise ValueError("mismatched U22 reference")
-        cases.append((draw, reference["prices"], proofs[key]))
+        case = (draw, reference["prices"], proofs[key])
+        cases.append(case if limited is None else (*case, limited[key]))
     return cases
 
 
 def prepare(item, cfg):
-    draw, source_prices, proof = item
+    draw, source_prices, proof = item[:3]
     fixed, route, traffic = exp.reconstruct(draw)
     cols = sp.columns(fixed, route, aa.sigma_of(traffic))
-    ref = audit.feasible(fixed.graph, route, traffic, proof)
+    g = fixed.graph
+    info = {**draw.identity, "h_changed": list(audit.feasible(g, route, traffic, proof))}
+    if "neighbor_source" in cfg:
+        original = cap.spray(g, route, traffic, proof)
+        mask = cap.choose(g, original, cfg["limit"])
+        control = item[3]
+        if cap.spray(g, route, traffic, control)[~mask].any():
+            raise ValueError("U22b witness uses a forbidden first hop")
+        cols = cols.restrict(mask)
+        info["cap_changed"] = list(audit.feasible(g, route, traffic, control))
+        info["first_hops_sha256"] = bi.digest(mask.tolist())
     lower = sp.necessity(cols, aa.unpack(source_prices, "<u4"), cfg["bound_scale"])
-    return cols, {**draw.identity, "h_changed": list(ref), "original_price_bound": list(lower)}
+    return cols, {**info, "original_price_bound": list(lower)}
 
 
 def summary(initial, rounds):
     """Maxima for necessary conditions, one single witness for the upper bounds."""
     lower = list(map(max, zip(initial["original_price_bound"], *(r["necessary"] for r in rounds), strict=True)))
     feasible = {i: r["changed"] for i, r in enumerate(rounds, start=1) if Fraction(r["peak"]) <= 1}
-    for upper in [initial["h_changed"], *feasible.values()]:
+    # H may use first hops excluded in U22g. Compare against the U22b witness there.
+    control = initial.get("cap_changed", initial["h_changed"])
+    for upper in [control, *feasible.values()]:
         if any(lo > hi for lo, hi in zip(lower, upper, strict=True)):
             raise ValueError("price lower bound exceeds feasible changes")
 
