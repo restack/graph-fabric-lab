@@ -1,4 +1,4 @@
-"""P3-U22d. Replay the six U21 stress cases with constrained first-hop tables."""
+"""P3-U22d and U22f. Replay the six U21 stress cases with constrained first-hop tables."""
 
 import csv
 import multiprocessing
@@ -10,6 +10,7 @@ from pathlib import Path
 
 from rnglab import htsim_export as hx
 from rnglab import slot_tables as files
+from rnglab import sparse_tables
 from rnglab.experiments import breakout_inputs as bi
 from rnglab.experiments import breakout_packets as bp
 from rnglab.experiments import breakout_static as bs
@@ -40,8 +41,12 @@ def trials(cfg):
     plan = studies["first_only"]["config"]
     if cfg["seeds"] != plan["primary_seeds"] or cfg["repeat_seed"] not in cfg["seeds"]:
         raise ValueError("unexpected U21 seed set")
-    with (bi.ROOT / "phase3/notes/u22b-weights.tsv").open() as stream:
-        digests = {int(row["seed"]): row["weight_sha256"] for row in csv.DictReader(stream, delimiter="\t")}
+    digests = {}
+    if "neighbors" in studies:
+        with (bi.ROOT / "phase3/notes/u22b-weights.tsv").open() as stream:
+            digests = {int(row["seed"]): row["weight_sha256"] for row in csv.DictReader(stream, delimiter="\t")}
+    if "sparse" in studies and studies["sparse"]["config"]["source"] != cfg["sources"]["first_only"]:
+        raise ValueError("different U22e input")
     out = []
     for spec, ref in zip(cfg["cases"], plan["packet_sources"], strict=True):
         packet = source._read(ref)
@@ -66,9 +71,13 @@ def trials(cfg):
             labels = (["repeat"] if seed == cfg["repeat_seed"] else []) + spec["variants"]
             for variant in labels:
                 row = {}
+                scale = plan["flow_scale"]
                 digest = st["weight_sha256"] if variant == "repeat" else None
                 if variant != "repeat":
-                    origin = studies["slots" if variant.startswith("slots_") else variant]
+                    key = variant.partition("_")[0] if variant.startswith(("slots_", "sparse_")) else variant
+                    origin = studies[key]
+                    if variant.startswith("sparse_"):
+                        scale = origin["config"]["flow_scale"]
                     row, = (r for r in origin["result"]["records"] if r["fabric_sha256"] == inputs["plant_sha256"]
                             and r["traffic_sha"] == inputs["h_traffic_sha"])
                     if row["seed"] != seed:
@@ -78,7 +87,7 @@ def trials(cfg):
                         raise ValueError("different slot limits")
                     if variant == "neighbors":
                         digest = digests[seed]
-                out.append(Trial(size, variant, settings, st, oracle, clos, row, digest, plan["flow_scale"]))
+                out.append(Trial(size, variant, settings, st, oracle, clos, row, digest, scale))
     return out
 
 
@@ -101,6 +110,8 @@ def prepare(trial, directory, *, cache=None):
             actual = files.check_file(path, scene.topo, scene.route, scene.demand)
             if not archive.matches(actual, weights):
                 raise ValueError("different U21 repeat weights")
+    elif trial.variant in ("sparse_scale", "sparse_max"):
+        weights = sparse_tables.write(path, scene, trial.variant, trial.proof, trial.scale)
     else:
         weights = files.write(path, scene, trial.variant, trial.proof, flow_scale=trial.scale,
                               weight_scale=cfg["modes"]["oracle"]["weight_scale"])
