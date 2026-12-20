@@ -1,6 +1,6 @@
 # Claims ledger
 
-Paths are relative to the repository root. U0 through U21 refer to the numbered files in `phase3/notes/` (for example, U7:63–68 means lines 63–68 of `phase3/notes/u7.md`). P1, P2 and P3 refer to the respective phase README files. `s2r` is `phase0/section2-revised.md`, `rw` is `phase0/related-work.md`, and `sp` is `docs/routing/spraypoint.md`. Result paths below are fields of the stored `result.json`. Table rows cite the source for every cell, including denominators and reference fabrics.
+Paths are relative to the repository root. U0 through U22g refer to the numbered files in `phase3/notes/` (for example, U7:63–68 means lines 63–68 of `phase3/notes/u7.md`). P1, P2 and P3 refer to the respective phase README files. `s2r` is `phase0/section2-revised.md`, `rw` is `phase0/related-work.md`, and `sp` is `docs/routing/spraypoint.md`. Result paths below are fields of the stored `result.json`. Table rows cite the source for every cell, including denominators and reference fabrics.
 
 ## Abstract, introduction and conclusion
 
@@ -19,7 +19,8 @@ Paths are relative to the repository root. U0 through U21 refer to the numbered 
 | Abstract, introduction and conclusion, a seven-channel wait over 1 ms at 1,024 GPUs | U13 §§1, 4–5 and §6.5 below. The sparse RNG permutation had LP r of 0.914–0.921 on seeds 1–3 (rounded, U4 records for roce-pfc, phases[0].lp_r). The cycle is from the first seed. The conclusion concerns one simulated clock interval. |
 | 134/788 active RNG points (1,038 total), tree 0/314 active; exact fluid realization; worst modeled 1.11 versus 5.33 at 10% failed links, 232 RNG switches versus 192 in the per-rail Clos | U2:17; U5:30–35; U10:26–30,78–105. These failure results assume routing has converged. |
 | Abstract, introduction, §8, §9 and conclusion, breakout and job-specific weights | Appendix D below, U20 H §§4–7 and U21 §§7–11. The 27.6% switch count is conditional on a finite fluid sample with 4×100 Gb/s ports. The 400 Gb/s packet results apply to one simulated rail. |
-| Scope, release contents and decision history | §3 and Appendices A, C and D below. `experiments/*.yaml`, `results/`, `.audit/`, `decisions.tsv`. The original four axes and mixed-traffic question come from `phase3/PLAN.md` §8. U13 adds lossless transport and U14 adds bandwidth reservations. U15–U19 extend the tests of routing, reservation costs and simulator fidelity. |
+| Abstract, introduction, design map and conclusion, first-hop control and exact group widths | See §6.8 and Appendix E below. U21 §9 supplies the collective comparison. U22 covers the same 135 permutations as Appendix D. Proposition E.1 allows variable-length groups, equal slot probabilities and uniform splitting among parallel lanes. |
+| Scope, release contents and decision history | §3 and Appendices A, C, D and E below. `experiments/*.yaml`, `results/`, `.audit/`, `decisions.tsv`. The original four axes and mixed-traffic question come from `phase3/PLAN.md` §8. U13 adds lossless transport and U14 adds bandwidth reservations. U15–U19 extend the tests of routing, reservation costs and simulator fidelity. |
 
 ## 2. Background
 
@@ -262,6 +263,37 @@ The fixed records are [20,480 GPUs](../results/p3u21-packets-20480/20261219T0900
 | Fixed path and six stress diagnostics | U21 §8. For reassigned jobs use the original breakout permutation from U20 H and 16 MB per NIC. Sum remote_flows and above_100g separately per policy, then take the highest fixed-path remote_max. Pair each job with the same even Clos control. The smallest oracle ratio is 1.150502 rounded to six decimals. The 1.15 comparison on these six permutations is descriptive. No stress task enters Figure 7. |
 | Post-hoc split analysis and packet trimming | U21 §§9–10, [18 first-hop replays](../phase3/notes/u21-hops.tsv) and `scripts/p3u21_hops.py`. Average hop fractions by workload and scale, excluding same-ToR demand. Contrast oracle_r and spray_only_r without fitting new weights. Trimming uses the mean of trimmed/packets for each seed group, excluding the final downlink queue. |
 | Integrity checks, hardware limits and availability | U21 §§6.2–6.5, 10–11. Uniform pilot controls used the original binary, mixed-rate pilot checks used two readers. For the two MoE cases, the verification amendment `6ea30a9` preceded replay. The [two receipts](../results/p3u21-packets-81920/20261219T091838Z-bf45c02/ack-replay/) and `scripts/p3u21_verify.py --rts` identify the affected connections. The 478 s maximum is solver time. No hardware or deployment measurements enter the comparison. |
+
+## §6.8 and Appendix E. Forwarding constraints
+
+The inputs are the 135 pairs in Table 14. The six primary stress cases reuse the reassignments at wiring seeds 1–3 at each size. The extra six large reassignments use seeds 25–30 from the same study. All have already been seen. The first-hop question preceded that optimization. The width, mask, sparsity and encoding choices followed exploratory work, and the packet criteria preceded their respective full simulations.
+
+| Claim | Evidence and calculation |
+|---|---|
+| First-hop optimum and Table 16 intervals | [U22 §§1–5](../phase3/notes/u22.md), plan `0953066`, [135 records](../results/p3u22-first-hop/20261220T021831Z-f6d730f/result.json) and [bounds by input](../phase3/notes/u22-data.md). Match the wiring and traffic identifiers before comparing splits. Every `full_upper` is at most one and every `lower` exceeds one. For `primary` rows round `lower` down and `upper` up to five decimals. The reciprocal interval gives 90.7–92.1% of demand across the six. |
+| 128 distinct first-hop neighbors | [U22b §§2–5](../phase3/notes/u22b.md), plan `a0a6209` and [the nine fixed-mask LPs](../results/p3u22b-neighbor-cap/20261220T024950Z-fca1a54/result.json). Order each source's original integer flow by descending amount and ascending switch ID. The mask applies only at injection. [Exact ratios](../phase3/notes/u22b-weights.tsv) include parallel lanes after rounding. |
+| Proposition E.1, slot counts, group lengths and the example | [U22c §§1–6](../phase3/notes/u22c.md), plan `6d8426f`, [integer path assignments](../results/p3u22c-equal-slots/20261220T031646Z-d0bdf1c/result.json) and [independent checks](../phase3/notes/u22c-widths.tsv). Check every k through K for the witness source. Rebuild arc counts and slot ratios for 69 × 9 + 66 × 17 input–cap pairs. On 81,920 seed 1 the reassigned input has source 4 and histogram 149, 52, 3, 4. Slot probabilities assume uniform lanes within a neighbor. |
+| Table 16, transit-row bounds | [U22e §§2–5](../phase3/notes/u22e.md), plan `c7e810e`, [uncapped](../results/p3u22e-pointing-rows/20261220T041617Z-23ef0a8/result.json) and [fixed candidates](../results/p3u22g-joint-pointing/20261220T044355Z-ee368ed/result.json) under the [U22g plan](../phase3/notes/u22g.md) at `b289459`. In the [uncapped](../phase3/notes/u22e-rows.tsv) and [capped](../phase3/notes/u22g-rows.tsv) checks take the strongest price lower bound and the fewest changed rows among feasible constructions for each seed. These are bounds on the minimum for that input. |
+| Figure 8, Table 17, all measured times and controls | Plans `332006b`, `11f5151` and `b289459` with packet settings at `c040215`. The [slot](../results/p3u22d-slot-packets/20261220T033037Z-9c07331/result.json), [sparse](../results/p3u22f-sparse-packets/20261220T042955Z-427c9ef/result.json) and [joint](../results/p3u22g-joint-packets/20261220T053602Z-752e40d/result.json) series contain 23 + 14 + 4 runs including five repeats, 289,280 connections in all. See [U22d](../phase3/notes/u22d-times.tsv), [U22f](../phase3/notes/u22f-times.tsv) and [U22g](../phase3/notes/u22g-times.tsv). Divide `T_ps` by `H_LP_ps` and `Clos_ps` separately within seed, then take mean and extrema. Report file `point_rows` and `fluid_r` ranges. Figure 8 uses the first ratio and row scaling for the sparse variants. The 5% test is one-sided on each seed. The 23.73% timing belongs to one neighbor-ordered prefix. |
+| Integer encoding and footprint | [U22f §§2–5](../phase3/notes/u22f.md), [U22g §§4–6](../phase3/notes/u22g.md), [unrestricted](../phase3/notes/u22f-weights.tsv) and [joint weights](../phase3/notes/u22g-weights.tsv). In [42 tables](../phase3/notes/u22-packet-members.tsv), average one minus each paired count ratio. The uncapped sparse files save 49.81% and 52.86% of pointing rows versus U21. At 81,920 the joint files save 41.43% versus U21 or 32.24% versus U22b. The 5.29% lane reduction uses the latter comparison over both stages. See [hardware §§3–4](../phase3/notes/u22-hardware.md) and [per-switch counts](../phase3/notes/u22-members.tsv) for the 65,564 equal-slot maximum and the MoE peak of 17,636 per-lane entries. No ASIC was measured. |
+| Hash and finite-packet checks | [32-bit calculation](../phase3/notes/u22-modulo.md) and [all 36 peaks](../phase3/notes/u22-modulo.tsv). Use `switch_peak` for the uniform-word model that reuses the word at a revisited switch. The [joint packet counts](../phase3/notes/u22g-entropy.tsv) use the simulator's entropy sequence. Compare the means of four times peak packet count divided by 3,969 and 32,768. These are static counts. |
+
+The report scripts check the runs named in [the archive index](../scripts/p3u22_archive.py). Use a checkout with Git history. The following checks read the capacity witnesses and packet records. The ordinary research gates also check the latest run.
+
+```sh
+uv run --frozen python scripts/p3u22_report.py --check
+uv run --frozen python scripts/p3u22b_verify.py --check
+uv run --frozen python scripts/p3u22c_verify.py --check
+uv run --frozen python scripts/p3u22e_verify.py --check
+uv run --frozen python scripts/p3u22e_verify.py --joint --check
+uv run --frozen python scripts/p3u22f_verify.py --check
+uv run --frozen python scripts/p3u22f_verify.py --joint --check
+uv run --frozen python scripts/p3u22d_report.py --check
+uv run --frozen python scripts/p3u22d_report.py --sparse --check
+uv run --frozen python scripts/p3u22d_report.py --joint --check
+uv run --frozen python scripts/p3u22_members.py --check
+uv run --frozen python scripts/p3u22_modulo.py --check
+```
 
 ## Front matter and artifact availability
 

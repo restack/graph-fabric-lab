@@ -6,14 +6,15 @@ When does a random-graph fabric suit AI training? A switch count answers that qu
 
 Our packet workloads stay within rails. An all-rail RNG also connects endpoints across rails. We follow two per-rail designs from a logical port budget through optical wiring to packet delivery.
 
-We make six contributions.
+We make seven contributions.
 \begin{enumerate}
 \item An open reimplementation of RNG's graph generator, Spraypoint, oversubscription LP and closed-form model, checked against the original figures (\S\ref{sec:repro}).
 \item A switch-count bound and sizing study (\S\ref{sec:cost}). Carrying a nonadjacent permutation at full rate needs at least $3G/P$ switches for $G$ graphics processing units (GPUs) and $P$ ports per switch. We construct adversarial permutations that overload five sampled designs, then test two resized designs on 18 ShuffleBox wirings.
 \item Packet measurements of how much capacity different splits deliver (\S\ref{sec:capacity}). We vary the source and precision of routing weights and compare even spray with recycled entropy packet spraying (REPS). We test when first-hop weights suffice for ring all-reduce and mixture-of-experts (MoE) all-to-all. We also trace a seven-channel circular wait under priority flow control (PFC).
+\item A test of where Spraypoint needs routing control (\S\ref{sec:forwarding}). For the sampled breakout permutations we prove that changing only the source split cannot recover full rate. We give matching lower bounds and constructions for the number of equal-probability slots a group needs.
 \item A bandwidth reservation for a subset of GPU racks (\S\ref{sec:slice}). For the remaining racks we use unrestricted flows to separate path restrictions from physical bottlenecks.
 \item A failure analysis (\S\ref{sec:failures}). With job-specific weights, the RNG ties the per-rail Clos after a switch failure and slows less under 10\% random link loss, using 21\% more switches.
 \item A design map linking each recommendation to the corresponding measurements or bounds (\S\ref{sec:map}).
 \end{enumerate}
 
-Appendices~\ref{app:rules}, \ref{app:followup} and~\ref{app:wiring} separate planned decisions from later changes. Code, seeds, results and decision logs are at \url{https://github.com/restack/graph-fabric-lab}.
+Appendices~\ref{app:rules}, \ref{app:followup}, \ref{app:wiring} and~\ref{app:forwarding} separate planned decisions from later changes. Code, seeds, results and decision logs are at \url{https://github.com/restack/graph-fabric-lab}.

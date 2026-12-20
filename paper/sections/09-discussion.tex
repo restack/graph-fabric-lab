@@ -2,6 +2,8 @@
 
 \paragraph{What a controller must supply} At 4,096 GPUs, using another placement's weights erased the gain over even spray. Reducing precision did not. Three seeds cannot separate a small rounding penalty from hash variation. Each of 232 ToRs needs up to 231 spray groups of 46 weighted links and 231 pointing groups of up to four next hops. WCMP can encode weights by replicating entries~\cite{wcmp2014}. The 64-slot test (\S\ref{sec:weighted}) leaves open whether all groups fit on one switch.
 
+On the four-lane RNG, a controller must also distinguish a neighbor from a physical lane. Our sparse tables with 128 weighted first-hop neighbors used 220--276 active lanes per source. In a separate count for the large MoE workload, storing one entry per positively weighted lane took up to 17,636 entries on one switch. Group sharing and hardware encoding could change that count. A packet returning to its source ToR must use the pointing table there, so the switch must distinguish host and fabric ingress.
+
 \paragraph{When to recompute} Jobs sharing a ToR pair share spray weights. A ToR serves 17--18 servers at 4,096 GPUs and 35--36 at 81,920. A controller would need the combined matrix as jobs arrive, depart or encounter failures. Solves took 10--82~s at 4,096 GPUs, up to 449~s in the original per-rail comparison and up to 478~s in the breakout study. Packet times exclude computing and installing weights.
 
 Rings are predictable. MoE traffic can change each iteration with token routing~\cite{tutel2022}. Our fixed matrices leave open how to predict demand, when to refresh weights and how REPS would perform over weighted tables. Collecting the matrix also gives up some of Spraypoint's distributed operation~\cite{rng2026}.
