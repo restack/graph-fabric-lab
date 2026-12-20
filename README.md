@@ -1,6 +1,6 @@
 # graph-fabric-lab
 
-[**Paper (PDF)**](paper/main.pdf) · [v1.2.0 release](https://github.com/restack/graph-fabric-lab/releases/tag/v1.2.0) · [Slides](https://restack.github.io/graph-fabric-lab/slides/) · [Reproduce a result](#reproduce-a-result) · [Experiments](docs/experiments/README.md) · [한국어 가이드](docs/README.md)
+[**Current paper (PDF)**](paper/main.pdf) · [v1.2.0 release](https://github.com/restack/graph-fabric-lab/releases/tag/v1.2.0) · [Slides](https://restack.github.io/graph-fabric-lab/slides/) · [Reproduce a result](#reproduce-a-result) · [Experiments](docs/experiments/README.md) · [한국어 가이드](docs/README.md)
 
 **Can a random graph save switches without slowing down AI training?** We rebuilt [AWS’s RNG](https://arxiv.org/abs/2604.15261), a flat network of rack switches, from public sources and simulated ring all-reduce and mixture-of-experts (MoE) all-to-all.
 
@@ -16,9 +16,9 @@ For the 81,920-GPU MoE job, the NIC reference time was **2.28 ms**. RNG averaged
 
 We simulated **one of eight independent rails**. The oracle knew the exact traffic matrix in advance. Timings exclude computing and installing its weights. In the published 100G NIC comparison, only Clos ran REPS at these sizes, and REPS used fewer path identifiers than even spray. These results cannot isolate the effect of topology.
 
-**Wiring study after v1.2.0.** With [four 100G lanes per 400G fabric port](phase3/notes/u20h.md), demand-specific fluid splits carried all 135 sampled permutations at the original switch counts. Even splits overloaded every sample. [Bundling four 400G links](phase3/notes/u20.md) produced counterexamples at both sizes. Support for 184 or 368 fabric lanes per switch remains unverified. The packet times above use the original logical graphs.
+**Wiring study · [§5.4](paper/sections/05-cost.tex) and [Table 14](paper/sections/14-wiring.tex).** With [four 100G lanes per 400G fabric port](phase3/notes/u20h.md), demand-specific fluid splits carried all 135 sampled permutations at the original switch counts. Even splits overloaded every sample. [Bundling four 400G links](phase3/notes/u20.md) produced counterexamples at both sizes. Support for 184 or 368 fabric lanes per switch remains unverified. The packet times above use the original logical graphs.
 
-**Packet follow-up with 400G NICs.** We [simulated the 4×100G wiring](phase3/notes/u21.md) and reran both controls at 400G per NIC. Only demand-specific weights kept mean completion time within 15% of Clos on both ring and MoE at both sizes. Even spray and REPS missed that target. On a separate set of six stress permutations, the oracle averaged 17.4% longer than Clos with even spray at 20,480 GPUs and 16.5% longer at 81,920.
+**400G NICs · [Figure 7](paper/figures/fig7-breakout.pdf) and [Table 15](paper/sections/14-wiring.tex).** We [simulated the 4×100G wiring](phase3/notes/u21.md) and reran both controls at 400G per NIC. Only demand-specific weights kept mean completion time within 15% of Clos on both ring and MoE at both sizes. Even spray and REPS missed that target. On a separate set of six stress permutations, the oracle averaged 17.4% longer than Clos with even spray at 20,480 GPUs and 16.5% longer at 81,920.
 
 <details>
 <summary><strong>Compare the 126 new packet runs</strong></summary>
@@ -29,7 +29,7 @@ Each dot averages three same-seed ratios on one rail. The oracle and even spray 
 
 [Per-seed results](phase3/notes/u21-data.md) · [20,480-GPU run](docs/experiments/p3u21-packets-20480.md) · [81,920-GPU run](docs/experiments/p3u21-packets-81920.md)
 
-From a checkout containing P3-U21, run `uv run --frozen python scripts/p3u21_verify.py` to recompute the comparisons from stored flow times. The v1.2.0 tag predates these runs.
+Run `uv run --frozen python scripts/p3u21_verify.py` on `main` to recompute the comparisons from stored flow times. The v1.2.0 tag predates these runs.
 
 </details>
 
@@ -62,12 +62,12 @@ The table covers all eight rails and counts logical links between switches. The 
 
 ## Reproduce a result
 
-With [uv](https://docs.astral.sh/uv/) installed, clone the release and verify both Clos REPS comparisons using the stored runs. The checks need Git history and run without the packet simulator.
+With [uv](https://docs.astral.sh/uv/) installed, clone the repository with its Git history. Recompute [Figure 7](paper/figures/fig7-breakout.pdf) from archived sender times and verify the earlier Clos REPS comparisons. Both checks run without the packet simulator.
 
 ```sh
-git clone --branch v1.2.0 \
-  https://github.com/restack/graph-fabric-lab
+git clone https://github.com/restack/graph-fabric-lab
 cd graph-fabric-lab
+uv run --frozen python scripts/p3u21_verify.py
 uv run --frozen pytest -q \
   tests/test_p3u17_clos_reps.py
 ```
@@ -128,9 +128,9 @@ The [six follow-up studies](phase3/README.md) added the Clos REPS comparison abo
 
 *From Path Diversity to Usable Capacity: Evaluating Random-Graph Fabrics for AI Training*
 
-Yeongpil Yoon · [v1.2.0](https://github.com/restack/graph-fabric-lab/releases/tag/v1.2.0) · 20 pages · 6 figures · 13 tables · [LaTeX sources](paper/)
+Yeongpil Yoon · [Current manuscript](paper/main.pdf) · 23 pages · 7 figures · 15 tables · [LaTeX sources](paper/)
 
-The citation covers the paper, code and results. The [v1.1.0 release](https://github.com/restack/graph-fabric-lab/releases/tag/v1.1.0) preserves the earlier 17-page edition.
+The current manuscript adds P3-U20 and P3-U21 in §§5.4 and 6.7 and Appendix D. The citation below covers the [v1.2.0 release](https://github.com/restack/graph-fabric-lab/releases/tag/v1.2.0) with its 20-page paper, code and results through P3-U19. The [v1.1.0 release](https://github.com/restack/graph-fabric-lab/releases/tag/v1.1.0) preserves the earlier 17-page edition.
 
 [Released PDF](https://github.com/restack/graph-fabric-lab/releases/download/v1.2.0/graph-fabric-lab-v1.2.0.pdf) · [LaTeX archive](https://github.com/restack/graph-fabric-lab/releases/download/v1.2.0/graph-fabric-lab-v1.2.0-tex.tar.gz) · [SHA-256 checksums](https://github.com/restack/graph-fabric-lab/releases/download/v1.2.0/SHA256SUMS) · [CITATION.cff](CITATION.cff)
 

@@ -4,6 +4,8 @@
 
 **스위치를 줄여도 학습 통신이 빨리 끝날까?** GPU 20,480개와 81,920개 설계에서 레일별 RNG의 논리 정규 그래프는 [균형 배선한 Clos](topologies/rail-fat-tree.md)보다 스위치를 각각 **27.6%**, 스위치 간 링크를 각각 **34.0%와 34.6%** 적게 썼다. 두 패브릭 모두 균등 분할하면 RNG가 두 작업에서 더 오래 걸렸다. RNG가 각 작업의 트래픽 행렬에 맞춰 경로 가중치를 정하면 두 규모에서 모두 가장 먼저 끝났다 [측정].
 
+[현재 원고](../paper/main.pdf)는 **23쪽, 그림 7개, 표 15개**다. §5.4와 표 14에서 400G 포트를 100G 레인 네 개로 나눈 배선의 유체 용량을 검증했다. §6.7과 [그림 7](../paper/figures/fig7-breakout.pdf)은 같은 400G NIC를 쓴 RNG와 Clos의 완료 시간을 비교한다. [부록 D](../paper/sections/14-wiring.tex)의 표 15는 작업별 NIC당 유효 전송률을 보여 준다.
+
 [v1.2.0 논문](https://github.com/restack/graph-fabric-lab/releases/download/v1.2.0/graph-fabric-lab-v1.2.0.pdf)은 **20쪽**이며 P3-U14부터 U19까지의 연구를 담았다. 그림 5는 네 가지 전송 방식을 같은 기준으로 비교하고 부록 C의 표 12·13은 시드별 시간 비율의 평균과 범위를 보여 준다. [v1.1.0 PDF](https://github.com/restack/graph-fabric-lab/releases/download/v1.1.0/graph-fabric-lab-v1.1.0.pdf)는 P3-U13까지 담은 17쪽 판이다.
 
 ## v1.2.0은 패킷 완료 시간을 어떻게 비교했나?
