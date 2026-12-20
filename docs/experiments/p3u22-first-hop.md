@@ -1,6 +1,6 @@
 # p3u22-first-hop
 
-- 논문 대상: §6.7과 부록 D의 4×100G 재배정 순열에서 출발지의 가중치만으로 1:1이 가능한지 확인한다.
+- 논문 대상: §6.8과 부록 E.1의 첫 홉 최적화. 표 16은 중간 홉에서 균등 분할을 유지할 때의 최소 부하를 구간으로 제시한다.
 - 토폴로지와 라우팅: [ShuffleBox](../topologies/rng-shufflebox.md), [Spraypoint](../routing/spraypoint.md) p = 3, h = 4.
 - 트래픽: [U20 H](p3u20-breakout.md)의 135개 순열을 쓴다. 주 표본은 U21에서 패킷 전송을 측정한 재배정 6건이다.
 - 솔버: HiGHS PDLP, 오차 10⁻⁷, LP당 스레드 1개. 최대 3건을 동시에 푼다.

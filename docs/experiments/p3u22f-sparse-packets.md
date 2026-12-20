@@ -1,6 +1,6 @@
 # p3u22f-sparse-packets
 
-- 논문 대상: §5.4와 §6.7의 [ShuffleBox](../topologies/rng-shufflebox.md) 재배정 순열을 쓴다.
+- 논문 대상: 그림 8과 표 17에서 중간 행을 줄인 뒤 정수 가중치 변환 방식에 따른 유체 부하와 패킷 완료 시간을 비교한다. [ShuffleBox](../topologies/rng-shufflebox.md) 배선을 사용한다.
 - [U22e](p3u22e-pointing-rows.md)가 선택한 [Spraypoint](../routing/spraypoint.md) 분할을 전체 확률 기준과 행별 최대 확률 기준으로 각각 정수화한다.
 - 여섯 입력 모두에서 두 변환의 유체 부하와 패킷 완료 시간을 검사한다. 각 규모의 첫 시드는 원래 U21 전체 가중치 실행을 반복해 대조한다.
 - [실험 노트](../../phase3/notes/u22f.md)에 가중치 표현과 비교 규칙을 기록했다.

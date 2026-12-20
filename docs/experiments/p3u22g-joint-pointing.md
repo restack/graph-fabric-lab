@@ -1,6 +1,6 @@
 # p3u22g-joint-pointing
 
-- 논문 대상: §5.4와 §6.7의 GPU 81,920개 [ShuffleBox](../topologies/rng-shufflebox.md)에서 재배정 순열 세 건을 분석한다.
+- 논문 대상: 부록 E의 표 16에서 GPU 81,920개 설계의 첫 홉 후보를 128개로 고정하고 필요한 중간 행 수의 범위를 구한다. [ShuffleBox](../topologies/rng-shufflebox.md) 배선을 사용한다.
 - [U22b](p3u22b-neighbor-cap.md)와 같은 첫 홉 이웃 128개 안에서 [U22e](p3u22e-pointing-rows.md)의 세 목적함수로 [Spraypoint](../routing/spraypoint.md) 중간 분할 변경 행 수를 줄인다.
 - 하한은 선택한 첫 홉 집합에 한한다. 다른 이웃 조합의 해에 대해서는 [실험 노트](../../phase3/notes/u22g.md)의 조건을 적용할 수 없다.
 

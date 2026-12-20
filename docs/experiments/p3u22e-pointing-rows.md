@@ -1,6 +1,6 @@
 # p3u22e-pointing-rows
 
-- 논문 대상: §5.4와 §6.7의 [ShuffleBox](../topologies/rng-shufflebox.md) 재배정 순열에 필요한 중간 분할을 분석한다.
+- 논문 대상: 부록 E의 표 16에서 첫 홉 후보를 제한하지 않았을 때 균등 분할을 바꿔야 하는 중간 행 수의 범위를 구한다. [ShuffleBox](../topologies/rng-shufflebox.md) 배선을 사용한다.
 - [P3-U22](p3u22-first-hop.md)의 주 표본 여섯 건에서 [Spraypoint](../routing/spraypoint.md) 중간 분할을 바꾸는 논리 행 수를 줄이는 사후 실험이다.
 - [물리 배선 H](p3u20-breakout.md)에서 균등 분할과 개별 경로에 직접 배정한 유량을 함께 쓴다. LP를 세 번 풀고 매번 원래 용량에서 유량과 가격을 검산한다.
 - [실험 노트](../../phase3/notes/u22e.md)에 예비 계산, 비용 갱신과 선택 규칙을 기록했다.

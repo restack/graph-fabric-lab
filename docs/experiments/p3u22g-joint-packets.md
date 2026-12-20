@@ -1,6 +1,6 @@
 # p3u22g-joint-packets
 
-- 논문 대상: §5.4와 §6.7의 GPU 81,920개 [ShuffleBox](../topologies/rng-shufflebox.md) 재배정 순열 세 건이다.
+- 논문 대상: 그림 8과 표 17에서 첫 홉 후보를 128개로 고정하고 중간 행을 줄인 표의 패킷 완료 시간을 측정한다. [ShuffleBox](../topologies/rng-shufflebox.md) 배선을 사용한다.
 - [첫 홉 이웃 128개와 중간 행 변경을 함께 제한한 구성](p3u22g-joint-pointing.md)을 [Spraypoint](../routing/spraypoint.md) 패킷으로 검증한다.
 - 각 구성의 행별 최댓값 방식만 측정한다. 시드 1에서 U21 전체 LP 대조를 반복한다. 고정 배율 방식은 [유체 계산](../../phase3/notes/u22g.md)까지 확인한다.
 

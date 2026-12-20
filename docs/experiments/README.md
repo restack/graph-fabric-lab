@@ -47,14 +47,14 @@
 | `p3u21-packets-20480` | Phase 3 P3-U21 | GPU 20,480개에서 400G NIC와 4×100G 물리 배선의 패킷 완료 시간을 비교한다 | random regular, ShuffleBox, rail-optimized fat-tree | ToR 147 | 1시간 54분 | [p3u21-packets-20480.md](p3u21-packets-20480.md) |
 | `p3u21-packets-81920` | Phase 3 P3-U21 | GPU 81,920개에서 400G NIC와 4×100G 물리 배선의 패킷 완료 시간을 비교한다 | random regular, ShuffleBox, rail-optimized fat-tree | ToR 291 | 11시간 51분 | [p3u21-packets-81920.md](p3u21-packets-81920.md) |
 | `p3u21-pilot` | Phase 3 P3-U21 | P3-U21의 소규모 패킷 예비 실행으로 단위와 추적을 점검한다 | random regular, ShuffleBox, rail-optimized fat-tree | ToR 147 | 1분 46초 | [p3u21-pilot.md](p3u21-pilot.md) |
-| `p3u22-first-hop` | Phase 3 P3-U22 | §6.7과 부록 D의 4×100G 재배정 순열에서 출발지의 가중치만으로 1:1이 가능한지 확인한다 | ShuffleBox | ToR 147–291 | 28분 4초 | [p3u22-first-hop.md](p3u22-first-hop.md) |
-| `p3u22b-neighbor-cap` | Phase 3 P3-U22b | §6.7 재배정 순열에서 첫 홉의 이웃 수를 줄이고 중간 분할을 다시 정하는 후속 분석이다 | ShuffleBox | GPU 81,920 | 6분 30초 | [p3u22b-neighbor-cap.md](p3u22b-neighbor-cap.md) |
-| `p3u22c-equal-slots` | Phase 3 P3-U22c | §6.7, 부록 D에 사용한 배선에서 첫 홉과 중간 홉의 분할을 표시하는 데 필요한 동일 확률 슬롯 수다 | ShuffleBox | ToR 147–291 | 44초 | [p3u22c-equal-slots.md](p3u22c-equal-slots.md) |
-| `p3u22d-slot-packets` | Phase 3 P3-U22d | §6.7 재배정 순열에서 첫 홉 가중치, 동일 확률 슬롯, 이웃 수 제약이 패킷 완료 시간에 주는 영향을 비교한다 | ShuffleBox | ToR 147–291 | 2시간 4분 | [p3u22d-slot-packets.md](p3u22d-slot-packets.md) |
-| `p3u22e-pointing-rows` | Phase 3 P3-U22e | §5.4와 §6.7의 ShuffleBox 재배정 순열에 필요한 중간 분할을 분석한다 | ShuffleBox | GPU 20,480 · 81,920 | 10분 46초 | [p3u22e-pointing-rows.md](p3u22e-pointing-rows.md) |
-| `p3u22f-sparse-packets` | Phase 3 P3-U22f | §5.4와 §6.7의 ShuffleBox 재배정 순열을 쓴다 | ShuffleBox | ToR 147–291 | 1시간 15분 | [p3u22f-sparse-packets.md](p3u22f-sparse-packets.md) |
-| `p3u22g-joint-packets` | Phase 3 P3-U22g | §5.4와 §6.7의 GPU 81,920개 ShuffleBox 재배정 순열 세 건이다 | ShuffleBox | ToR 291 | 50분 0초 | [p3u22g-joint-packets.md](p3u22g-joint-packets.md) |
-| `p3u22g-joint-pointing` | Phase 3 P3-U22g | §5.4와 §6.7의 GPU 81,920개 ShuffleBox에서 재배정 순열 세 건을 분석한다 | ShuffleBox | GPU 81,920 | 7분 23초 | [p3u22g-joint-pointing.md](p3u22g-joint-pointing.md) |
+| `p3u22-first-hop` | Phase 3 P3-U22 | §6.8과 부록 E.1의 첫 홉 최적화 | ShuffleBox | ToR 147–291 | 28분 4초 | [p3u22-first-hop.md](p3u22-first-hop.md) |
+| `p3u22b-neighbor-cap` | Phase 3 P3-U22b | §6.8에서 GPU 81,920개 설계의 첫 홉 이웃을 출발지마다 최대 128개로 제한하고 두 단계의 가중치를 다시 계산한다 | ShuffleBox | GPU 81,920 | 6분 30초 | [p3u22b-neighbor-cap.md](p3u22b-neighbor-cap.md) |
+| `p3u22c-equal-slots` | Phase 3 P3-U22c | §6.8과 부록 E의 명제 E.1에서 135개 입력의 1:1에 필요한 동일 확률 슬롯 수를 증명한다 | ShuffleBox | ToR 147–291 | 44초 | [p3u22c-equal-slots.md](p3u22c-equal-slots.md) |
+| `p3u22d-slot-packets` | Phase 3 P3-U22d | 그림 8과 표 17에서 첫 홉만 변경한 경우, 동일 확률 슬롯, 가중치가 있는 이웃을 비교한다 | ShuffleBox | ToR 147–291 | 2시간 4분 | [p3u22d-slot-packets.md](p3u22d-slot-packets.md) |
+| `p3u22e-pointing-rows` | Phase 3 P3-U22e | 부록 E의 표 16에서 첫 홉 후보를 제한하지 않았을 때 균등 분할을 바꿔야 하는 중간 행 수의 범위를 구한다 | ShuffleBox | GPU 20,480 · 81,920 | 10분 46초 | [p3u22e-pointing-rows.md](p3u22e-pointing-rows.md) |
+| `p3u22f-sparse-packets` | Phase 3 P3-U22f | 그림 8과 표 17에서 중간 행을 줄인 뒤 정수 가중치 변환 방식에 따른 유체 부하와 패킷 완료 시간을 비교한다 | ShuffleBox | ToR 147–291 | 1시간 15분 | [p3u22f-sparse-packets.md](p3u22f-sparse-packets.md) |
+| `p3u22g-joint-packets` | Phase 3 P3-U22g | 그림 8과 표 17에서 첫 홉 후보를 128개로 고정하고 중간 행을 줄인 표의 패킷 완료 시간을 측정한다 | ShuffleBox | ToR 291 | 50분 0초 | [p3u22g-joint-packets.md](p3u22g-joint-packets.md) |
+| `p3u22g-joint-pointing` | Phase 3 P3-U22g | 부록 E의 표 16에서 GPU 81,920개 설계의 첫 홉 후보를 128개로 고정하고 필요한 중간 행 수의 범위를 구한다 | ShuffleBox | GPU 81,920 | 7분 23초 | [p3u22g-joint-pointing.md](p3u22g-joint-pointing.md) |
 | `p3u3-htsim-validation` | Phase 3 P3-U3 | 없음 | random regular, fat-tree | ToR 32 | 1분 3초 | [p3u3-htsim-validation.md](p3u3-htsim-validation.md) |
 | `p3u4-figure` | Phase 3 P3-U4 | 없음 | - | - | 0.5초 | [p3u4-figure.md](p3u4-figure.md) |
 | `p3u4-steady-state` | Phase 3 P3-U4 | 없음 | - | - | 16분 23초 | [p3u4-steady-state.md](p3u4-steady-state.md) |
