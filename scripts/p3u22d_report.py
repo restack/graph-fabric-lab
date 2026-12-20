@@ -1,6 +1,7 @@
 """Recalculate U22d, U22f and U22g comparisons from connection times, then render the figure.
 
 Run uv run --frozen python scripts/p3u22d_report.py [--sparse | --joint] [--check] in a full checkout.
+The report always uses the original runs. Research gates check the newest run.
 For the separate finite-entropy replay see p3u22d_entropy.py.
 """
 
@@ -29,6 +30,14 @@ DESIGNS = {20480: {"slots_full": "≤72 slots", "slots_narrow": "64 slots", "fir
                    "neighbors": "≤128 neighbors"}}
 SPARSE = {size: {"sparse_scale": "Fixed scale", "sparse_max": "Row maximum"} for size in DESIGNS}
 JOINT = {81920: {"sparse_max": "Joint constraints"}}
+ARCHIVED_RUNS = {
+    p3u22d.NAME: ("20261220T033037Z-9c07331",
+                  "e49791ab2e7727c077366f4a8690a60e26e63bdb4b5030178515373300c1346b"),
+    p3u22f.NAME: ("20261220T042955Z-427c9ef",
+                  "55ec8b0987d0f33e37a3ee34981b97401d6c852871c3aa1691cacc118f205c64"),
+    p3u22g_packets.NAME: ("20261220T053602Z-752e40d",
+                          "42cefd0d6f0ac49372291560bdfd1b82048a438e60ea0bd2d4cedcbebca681e3"),
+}
 NAVY, TEAL, GRAY, RUST = "#17324D", "#087D72", "#536C82", "#A94B19"
 
 
@@ -297,9 +306,10 @@ def profiles(unit, designs):
 
 
 def read_evidence(unit, gate, designs):
-    path = max((bi.ROOT / "results" / gate.NAME).glob("*/result.json"))
+    pinned = ARCHIVED_RUNS[gate.NAME]
+    path = bi.ROOT / "results" / gate.NAME / pinned[0] / "result.json"
     record = json.loads(path.read_bytes())
-    findings = gate.validate(record)
+    findings = gate.validate(record, pinned=pinned)
     rows = collect(record, profiles(unit, designs), designs)
     return rows, findings, list(groups(rows, findings, designs))
 

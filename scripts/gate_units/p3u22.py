@@ -38,7 +38,7 @@ def require(condition, reason):
         raise ValueError(reason)
 
 
-def provenance(record, name=NAME, digest=CONFIG):
+def provenance(record, name=NAME, digest=CONFIG, *, pinned=None):
     settings = f"experiments/{name}.yaml"
     raw = (ROOT / settings).read_bytes()
     require(hashlib.sha256(raw).hexdigest() == digest, "registered config")
@@ -48,8 +48,15 @@ def provenance(record, name=NAME, digest=CONFIG):
     require(record["git"]["dirty"] is False and re.fullmatch("[0-9a-f]{40}", sha), "git provenance")
     stamp = datetime.fromisoformat(record["started_utc"]).strftime("%Y%m%dT%H%M%SZ")
     require(record["run"] == f"{stamp}-{sha[:7]}", "run name")
-    archive.check_path(ROOT / "results", name, record)
     folder = ROOT / "results" / name / record["run"]
+    if pinned is None:
+        archive.check_path(ROOT / "results", name, record)
+    else:
+        # Publication tables must still refer to their original run after a local rerun.
+        run, sha256 = pinned
+        require(record["run"] == run, "wrong archived run")
+        require(hashlib.sha256((folder / "result.json").read_bytes()).hexdigest() == sha256,
+                "archived result digest")
     require(subprocess.run(["git", "merge-base", "--is-ancestor", sha, "HEAD"],
                            cwd=ROOT, capture_output=True, check=False).returncode == 0, "need full run history")
     require(subprocess.check_output(["git", "show", f"{sha}:{settings}"], cwd=ROOT)

@@ -20,8 +20,8 @@ NAME = "p3u22f-sparse-packets"
 CONFIG = "e81dbf318e201033d0d97e7549692ea510caae61ba01f3aa87e319738fb49068"
 
 
-def validate(record, *, local=False):
-    return p3u22d.validate(record, local=local, name=NAME, digest=CONFIG)
+def validate(record, *, local=False, pinned=None):
+    return p3u22d.validate(record, local=local, name=NAME, digest=CONFIG, pinned=pinned)
 
 
 def check(gate, newest_result, notes):

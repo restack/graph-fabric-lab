@@ -20,8 +20,8 @@ NAME = "p3u22g-joint-packets"
 CONFIG = "d045cd0a7b7f4c10a1ffb8d21d197a55487b12b03b7f1b5bd19202abac9453cd"
 
 
-def validate(record, *, local=False):
-    return p3u22d.validate(record, local=local, name=NAME, digest=CONFIG)
+def validate(record, *, local=False, pinned=None):
+    return p3u22d.validate(record, local=local, name=NAME, digest=CONFIG, pinned=pinned)
 
 
 def check(gate, newest_result, notes):

@@ -74,8 +74,8 @@ def check_item(trial, item, scene, static, engine, commit, local=False, evidence
     return tuple(int(p3u21.finishes(r, scene.inputs).max()) for r in (packet, trial.oracle, trial.clos))
 
 
-def validate(record, *, local=False, name=NAME, digest=CONFIG):
-    cfg, messages = p3u22.provenance(record, name, digest)
+def validate(record, *, local=False, name=NAME, digest=CONFIG, pinned=None):
+    cfg, messages = p3u22.provenance(record, name, digest, pinned=pinned)
     count = len(cfg["seeds"]) * sum(len(spec["variants"]) for spec in cfg["cases"])
     jobs = count + len(cfg["cases"])
     engine = p3u21.envelope(record, name, cfg)
