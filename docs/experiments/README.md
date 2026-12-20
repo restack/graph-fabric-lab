@@ -48,13 +48,13 @@
 | `p3u21-packets-81920` | Phase 3 P3-U21 | GPU 81,920개에서 400G NIC와 4×100G 물리 배선의 패킷 완료 시간을 비교한다 | random regular, ShuffleBox, rail-optimized fat-tree | ToR 291 | 11시간 51분 | [p3u21-packets-81920.md](p3u21-packets-81920.md) |
 | `p3u21-pilot` | Phase 3 P3-U21 | P3-U21의 소규모 패킷 예비 실행으로 단위와 추적을 점검한다 | random regular, ShuffleBox, rail-optimized fat-tree | ToR 147 | 1분 46초 | [p3u21-pilot.md](p3u21-pilot.md) |
 | `p3u22-first-hop` | Phase 3 P3-U22 | §6.7과 부록 D의 4×100G 재배정 순열에서 출발지의 가중치만으로 1:1이 가능한지 확인한다 | ShuffleBox | ToR 147–291 | 28분 4초 | [p3u22-first-hop.md](p3u22-first-hop.md) |
-| `p3u22b-neighbor-cap` | Phase 3 P3-U22b | §6.7 재배정 순열에서 첫 홉의 이웃 수를 줄이고 중간 분할을 다시 정하는 후속 분석이다 | ShuffleBox | - | 6분 30초 | [p3u22b-neighbor-cap.md](p3u22b-neighbor-cap.md) |
+| `p3u22b-neighbor-cap` | Phase 3 P3-U22b | §6.7 재배정 순열에서 첫 홉의 이웃 수를 줄이고 중간 분할을 다시 정하는 후속 분석이다 | ShuffleBox | GPU 81,920 | 6분 30초 | [p3u22b-neighbor-cap.md](p3u22b-neighbor-cap.md) |
 | `p3u22c-equal-slots` | Phase 3 P3-U22c | §6.7, 부록 D에 사용한 배선에서 첫 홉과 중간 홉의 분할을 표시하는 데 필요한 동일 확률 슬롯 수다 | ShuffleBox | ToR 147–291 | 44초 | [p3u22c-equal-slots.md](p3u22c-equal-slots.md) |
 | `p3u22d-slot-packets` | Phase 3 P3-U22d | §6.7 재배정 순열에서 첫 홉 가중치, 같은 확률 슬롯, 이웃 수 제약이 패킷 완료 시간에 주는 영향을 비교한다 | ShuffleBox | ToR 147–291 | - | [p3u22d-slot-packets.md](p3u22d-slot-packets.md) |
-| `p3u22e-pointing-rows` | Phase 3 P3-U22e | §5.4와 §6.7의(../topologies/rng-shufflebox.md) 재배정 순열에 필요한 중간 분할을 분석한다 | ShuffleBox | - | 10분 46초 | [p3u22e-pointing-rows.md](p3u22e-pointing-rows.md) |
-| `p3u22f-sparse-packets` | Phase 3 P3-U22f | §5.4와 §6.7의(../topologies/rng-shufflebox.md) 재배정 순열을 쓴다 | ShuffleBox | ToR 147–291 | - | [p3u22f-sparse-packets.md](p3u22f-sparse-packets.md) |
-| `p3u22g-joint-packets` | Phase 3 P3-U22g | §5.4와 §6.7의 GPU 81,920개(../topologies/rng-shufflebox.md) 재배정 순열 세 건이다 | ShuffleBox | ToR 291 | - | [p3u22g-joint-packets.md](p3u22g-joint-packets.md) |
-| `p3u22g-joint-pointing` | Phase 3 P3-U22g | §5.4와 §6.7의 GPU 81,920개(../topologies/rng-shufflebox.md)에서 재배정 순열 세 건을 분석한다 | ShuffleBox | - | 7분 23초 | [p3u22g-joint-pointing.md](p3u22g-joint-pointing.md) |
+| `p3u22e-pointing-rows` | Phase 3 P3-U22e | §5.4와 §6.7의 ShuffleBox 재배정 순열에 필요한 중간 분할을 분석한다 | ShuffleBox | GPU 20,480 · 81,920 | 10분 46초 | [p3u22e-pointing-rows.md](p3u22e-pointing-rows.md) |
+| `p3u22f-sparse-packets` | Phase 3 P3-U22f | §5.4와 §6.7의 ShuffleBox 재배정 순열을 쓴다 | ShuffleBox | ToR 147–291 | - | [p3u22f-sparse-packets.md](p3u22f-sparse-packets.md) |
+| `p3u22g-joint-packets` | Phase 3 P3-U22g | §5.4와 §6.7의 GPU 81,920개 ShuffleBox 재배정 순열 세 건이다 | ShuffleBox | ToR 291 | - | [p3u22g-joint-packets.md](p3u22g-joint-packets.md) |
+| `p3u22g-joint-pointing` | Phase 3 P3-U22g | §5.4와 §6.7의 GPU 81,920개 ShuffleBox에서 재배정 순열 세 건을 분석한다 | ShuffleBox | GPU 81,920 | 7분 23초 | [p3u22g-joint-pointing.md](p3u22g-joint-pointing.md) |
 | `p3u3-htsim-validation` | Phase 3 P3-U3 | 없음 | random regular, fat-tree | ToR 32 | 1분 3초 | [p3u3-htsim-validation.md](p3u3-htsim-validation.md) |
 | `p3u4-figure` | Phase 3 P3-U4 | 없음 | - | - | 0.5초 | [p3u4-figure.md](p3u4-figure.md) |
 | `p3u4-steady-state` | Phase 3 P3-U4 | 없음 | - | - | 16분 23초 | [p3u4-steady-state.md](p3u4-steady-state.md) |
@@ -79,10 +79,10 @@
 | `p3u8-crossover-audit` | Phase 3 P3-U8 | §5.3의 첫 두 rail별 RNG 비용 절감 지점에 대한 사후 검증 | random regular, rail-optimized fat-tree | - | 3분 30초 | [p3u8-crossover-audit.md](p3u8-crossover-audit.md) |
 | `p3u8-crossover` | Phase 3 P3-U8 | 리뷰 뒤 방향의 설계 지도(PLAN 8절) | random regular, rail-optimized fat-tree | - | 26분 30초 | [p3u8-crossover.md](p3u8-crossover.md) |
 | `p3u8-figure` | Phase 3 P3-U8 | 없음 | - | - | 0.1초 | [p3u8-figure.md](p3u8-figure.md) |
-| `p3u8-finish` | Phase 3 P3-U8 | (p3u8-crossover.md)와 같다 | random regular, rail-optimized fat-tree | - | 3분 20초 | [p3u8-finish.md](p3u8-finish.md) |
-| `p3u8-large` | Phase 3 P3-U8 | (p3u8-crossover.md)와 같다 | random regular, rail-optimized fat-tree | - | 1시간 47분 | [p3u8-large.md](p3u8-large.md) |
-| `p3u8-resume-131072` | Phase 3 P3-U8 | (p3u8-large.md)의 128포트 GPU 131,072개에서 rail 전체 RNG와 rail별 Clos 비교 | random regular, rail-optimized fat-tree | - | 1시간 51분 | [p3u8-resume-131072.md](p3u8-resume-131072.md) |
-| `p3u8-resume-262144` | Phase 3 P3-U8 | (p3u8-large.md)의 128포트 GPU 262,144개에서 rail 전체 RNG와 rail별 Clos 비교 | random regular, rail-optimized fat-tree | - | 1시간 0분 | [p3u8-resume-262144.md](p3u8-resume-262144.md) |
+| `p3u8-finish` | Phase 3 P3-U8 | p3u8-crossover와 같다 | random regular, rail-optimized fat-tree | - | 3분 20초 | [p3u8-finish.md](p3u8-finish.md) |
+| `p3u8-large` | Phase 3 P3-U8 | p3u8-crossover와 같다 | random regular, rail-optimized fat-tree | - | 1시간 47분 | [p3u8-large.md](p3u8-large.md) |
+| `p3u8-resume-131072` | Phase 3 P3-U8 | p3u8-large의 128포트 GPU 131,072개에서 rail 전체 RNG와 rail별 Clos 비교 | random regular, rail-optimized fat-tree | - | 1시간 51분 | [p3u8-resume-131072.md](p3u8-resume-131072.md) |
+| `p3u8-resume-262144` | Phase 3 P3-U8 | p3u8-large의 128포트 GPU 262,144개에서 rail 전체 RNG와 rail별 Clos 비교 | random regular, rail-optimized fat-tree | - | 1시간 0분 | [p3u8-resume-262144.md](p3u8-resume-262144.md) |
 | `p3u9-distributed` | Phase 3 P3-U9 | 없음 | - | ToR 232 | 1시간 9분 | [p3u9-distributed.md](p3u9-distributed.md) |
 | `p3u9-figure` | Phase 3 P3-U9 | 없음 | - | - | 0.4초 | [p3u9-figure.md](p3u9-figure.md) |
 | `p3u9-sensitivity-figure` | Phase 3 P3-U9 | 없음 | - | - | 0.2초 | [p3u9-sensitivity-figure.md](p3u9-sensitivity-figure.md) |
