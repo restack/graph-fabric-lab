@@ -79,3 +79,45 @@ def test_prices_against_enumerated_witnesses(counts, masks_expected, positive, a
             assert bound[0] <= best and bound[1] <= best and bound[2] <= (best > 0)
     assert masks == masks_expected and checks == 255 * masks
     assert (nonzero, tight) == (positive, attained)
+
+
+@pytest.mark.parametrize(("k", "demand", "other"), [(2, 3, 2), (3, 5, 3), (4, 8, 1), (6, 7, 3)])
+@pytest.mark.parametrize("scale", [1, 256])
+def test_several_mandatory_changes_at_one_relay(k, demand, other, scale):
+    """A saturated source and a shared relay certify all three restricted minima."""
+    m = k + 1
+    relay = 2 * m - 1
+    width = np.ones((m, m), dtype=int)
+    for i in range(k):
+        width[i, i] = demand - 1
+        width[(i + 1) % k, i] = demand
+    width[k, k] = other + k
+    edges = [(i, j + m) for i, j in np.ndindex(width.shape) for _ in range(width[i, j])]
+    amounts = [demand] * k + [other]
+    g = topology.from_edges(2 * m, edges, capacity=np.array(amounts * 2))
+    sigma = np.array([*range(m, 2 * m), *range(1, k), 0, k])
+    rt = spraypoint.build(g, spraypoint.SpraypointConfig(p=m, h=m, seed=1))
+    model = sparse_pointing.columns(first_hop.build(g, rt, sigma), rt, sigma)
+    arc = {pair: i for i, pair in enumerate(zip(g.arc_src, g.nbr, strict=True))}
+    mask = sigma[g.arc_src] == g.nbr
+    mask[(g.arc_src < k) & (g.nbr == relay)] = True
+    restricted = model.restrict(mask)
+    ticks = np.zeros(len(restricted.owner), dtype=np.int64)
+    prices = np.zeros(len(arc), dtype=np.int64)
+    paths = {tuple(p): j for j, p in enumerate(restricted.arcs, restricted.split)}
+    for s, t in enumerate(sigma):
+        ticks[arc[s, t]] = amounts[s % m]
+    for i in range(k):
+        direct = arc[i, m + i]
+        detour = arc[i, relay]
+        # Exactly one unit must take the detour. A uniform relay would
+        # return 1/(2k + other) of it to i, overloading the direct arc.
+        hops = rt.next_hop[rt.dst_index[m + i], relay]
+        assert sorted(hops[hops >= 0]) == list(range(m))
+        ticks[direct] -= 1
+        ticks[paths[detour, arc[relay, k], arc[k, m + i]]] = 1
+        prices[direct] = 2 * k + other
+        prices[detour] = prices[direct] - 1
+    assert sparse_pointing.check_flow(restricted, ticks, 1) == (Fraction(1), (k, 1, k))
+    assert sparse_pointing.necessity(restricted, prices, scale) == (k, 1, k)
+    assert sparse_pointing.necessity(model, prices, scale) == (0, 0, 0)
