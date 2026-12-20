@@ -340,3 +340,19 @@ html, body, .reveal-viewport { background: var(--canvas); }
 .comparisons .measure, .comparisons .point { position: absolute; background: currentColor; }
 .comparisons .measure { top: 7px; height: 4px; left: var(--low); right: calc(100% - var(--high)); }
 .comparisons .point { left: var(--mid); transform: translateX(-50%); width: 18px; height: 18px; border-radius: 50%; }
+
+/* Figure 8 plots time ratios from 0.94 to 1.34. The guides mark 1 and 1.05. */
+.reveal table.forwarding { margin-top: 24px; }
+.reveal .forwarding th:first-child { width: 366px; }
+.reveal .forwarding th.n { width: 175px; }
+.reveal .forwarding .smaller { color: var(--cyan); }
+.reveal .forwarding .larger { color: var(--amber); }
+.reveal .forwarding .muted { color: var(--muted); }
+.forwarding .axis {
+  height: 68px;
+  gap: 8px;
+  background: linear-gradient(to right, var(--lime-surface) 27.5%, transparent 27.5%);
+}
+.forwarding .axis::before { left: 15%; }
+.forwarding .axis::after { left: 27.5%; }
+.forwarding .larger .point { width: 15px; height: 15px; top: 1.5px; border-radius: 1px; transform: translateX(-50%) rotate(45deg); }

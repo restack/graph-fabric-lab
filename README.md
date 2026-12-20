@@ -1,6 +1,6 @@
 # graph-fabric-lab
 
-[**Current paper (PDF)**](paper/main.pdf) · [v1.4.0 tag](https://github.com/restack/graph-fabric-lab/tree/v1.4.0) · [Slides (v1.3.0)](https://restack.github.io/graph-fabric-lab/slides/) · [Reproduce a result](#reproduce-a-result) · [Experiments](docs/experiments/README.md) · [한국어 가이드](docs/README.md)
+[**Current paper (PDF)**](paper/main.pdf) · [v1.4.0 release](https://github.com/restack/graph-fabric-lab/releases/tag/v1.4.0) · [Slides (52)](https://restack.github.io/graph-fabric-lab/slides/) · [Reproduce a result](#reproduce-a-result) · [Experiments](docs/experiments/README.md) · [한국어 가이드](docs/README.md)
 
 **Can a random graph save switches without slowing down AI training?** We rebuilt [AWS’s RNG](https://arxiv.org/abs/2604.15261), a flat network of rack switches, from public sources and simulated ring all-reduce and mixture-of-experts (MoE) all-to-all.
 
@@ -119,7 +119,9 @@ To build the paper from the [LaTeX sources](paper/), run `cd paper && tectonic -
 
 [Compare v1.3.0 and v1.4.0](https://github.com/restack/graph-fabric-lab/compare/v1.3.0...v1.4.0) · [101 experiment settings](docs/experiments/README.md) · [Claims and evidence](paper/CLAIMS.md)
 
-The [48-slide talk](slides/README.md) and its [offline PDF](https://github.com/restack/graph-fabric-lab/releases/download/v1.3.0/graph-fabric-lab-v1.3.0-slides.pdf) cover the v1.3.0 wiring and mixed-rate packet studies.
+[Slides 36–39](https://restack.github.io/graph-fabric-lab/slides/#/35) compare forwarding policies on the same four-lane RNG and show how the number of weighted rows affects the number of lane entries. The [52-slide talk](slides/README.md) includes speaker notes. The research tag predates this update, so use the editable slides archive for this edition.
+
+[Paper PDF](https://github.com/restack/graph-fabric-lab/releases/download/v1.4.0/graph-fabric-lab-v1.4.0.pdf) · [Slides PDF](https://github.com/restack/graph-fabric-lab/releases/download/v1.4.0/graph-fabric-lab-v1.4.0-slides.pdf) · [Editable slides](https://github.com/restack/graph-fabric-lab/releases/download/v1.4.0/graph-fabric-lab-v1.4.0-slides.tar.gz) · [LaTeX sources](https://github.com/restack/graph-fabric-lab/releases/download/v1.4.0/graph-fabric-lab-v1.4.0-tex.tar.gz) · [SHA-256 checksums](https://github.com/restack/graph-fabric-lab/releases/download/v1.4.0/SHA256SUMS)
 
 <details>
 <summary><strong>Earlier results from v1.2.0</strong> · Routing, GPU reservations and simulator calibration</summary>
