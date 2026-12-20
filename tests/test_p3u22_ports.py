@@ -1,5 +1,6 @@
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
@@ -56,3 +57,39 @@ def test_local_budget_rejects_invalid_choices(invalid):
     g = topology.from_edges(3, [(0, 1), (1, 2)])
     with pytest.raises(ValueError, match="invalid choice"):
         ports.local_counts(g, {("spray", 2, 0): invalid})
+
+
+@pytest.mark.parametrize("changed", [None, "ports", "weights", "members"])
+def test_replay_checks_both_weight_reports_in_one_pass(tmp_path, monkeypatch, changed):
+    graph = topology.from_edges(3, [(0, 1)] * 2 + [(1, 2), (2, 0)], capacity=np.full(3, 4))
+    route = spraypoint.build(graph, spraypoint.SpraypointConfig(p=3, h=4, seed=1))
+    scene = SimpleNamespace(topo=graph, route=route)
+    st = {"case": {"workload": "ring", "seed": 1}, "rows": {"spray": 1, "point": 0}}
+    calls = []
+
+    def load(cfg, resolve):
+        calls.append(resolve)
+        yield 24, st, scene, {("spray", 2, 0): {1: 3, 2: 0}}
+
+    monkeypatch.setattr(ports, "weight_files", load)
+    monkeypatch.setattr(ports, "plants", lambda cfg, out: print("wiring", file=out))
+    (tmp_path / "u22-ports.tsv").write_text("wiring\n")
+    widths = tmp_path / "u22-weights.tsv"
+    counts = tmp_path / "u22-members.tsv"
+    with widths.open("w") as out:
+        ports.tables({}, False, weights=out)
+    with counts.open("w") as out:
+        ports.tables({}, False, members=out)
+    assert "24\tring\t1\tspray\t1\t1\t0\t2\t0\n" in widths.read_text()
+    assert "24\tring\t1\tlanes\t3\t0\t0.666667\t2\t0\t0\t0\n" in counts.read_text()
+    assert calls == [False, False]
+    calls.clear()
+    if changed:
+        (tmp_path / f"u22-{changed}.tsv").write_text("changed\n")
+        with pytest.raises(ValueError, match=f"u22-{changed}.tsv"):
+            ports.check({}, tmp_path, resolve=True)
+    else:
+        ports.check({}, tmp_path)
+        assert not calls
+        ports.check({}, tmp_path, resolve=True)
+    assert calls == ([] if changed == "ports" else [True])

@@ -4,10 +4,14 @@ uv run --frozen python scripts/p3u22_ports.py
 uv run --frozen python scripts/p3u22_ports.py --weights  # U21 local checkpoints
 uv run --frozen python scripts/p3u22_ports.py --resolve  # redo 18 U21 LPs if needed
 Add --members to --weights or --resolve to count entries per switch.
+Use --check to compare the wiring to u22-ports.tsv. With --weights or --resolve,
+also check u22-weights.tsv and u22-members.tsv in a single pass.
 """
 
 import argparse
+import io
 import math
+import sys
 import tempfile
 from pathlib import Path
 
@@ -49,8 +53,8 @@ def written_rows(graph, route, tab):
         yield kind, neighbors, lanes
 
 
-def plants(cfg):
-    print("gpus\tseed\tmetric\tcount\tmin\tmean\tmax\tover_128")
+def plants(cfg, out=None):
+    print("gpus\tseed\tmetric\tcount\tmin\tmean\tmax\tover_128", file=out)
     ports = {case["gpus"]: case["fabric_ports"] for case in cfg["cases"]}
     for group in exp.groups(cfg):
         draw = group[0]
@@ -60,7 +64,7 @@ def plants(cfg):
             raise ValueError("wrong plant")
         for label, values in wiring(graph, ports[size]).items():
             print(size, seed, label, len(values), values.min(), f"{values.mean():.6f}", values.max(),
-                  (values > LIMIT).sum(), sep="\t")
+                  (values > LIMIT).sum(), sep="\t", file=out)
 
 
 def local_counts(graph, tab):
@@ -93,20 +97,6 @@ def local_counts(graph, tab):
     return sums
 
 
-def members(cfg, resolve):
-    print("gpus\tworkload\tseed\tmetric\tswitches\tmin\tmean\tmax\targmax\tgt_16000\tgt_16384")
-    for size, st, scene, tab in weight_files(cfg, resolve):
-        wp.validate(tab, scene.topo, scene.route)
-        case = st["case"]
-        data = local_counts(scene.topo, tab)
-        if int(data["groups"].sum()) != sum(st["rows"].values()):
-            raise ValueError("wrong local row total")
-        for name, counts in data.items():
-            print(size, case["workload"], case["seed"], name, len(counts), counts.min(),
-                  f"{counts.mean():.6f}", counts.max(), counts.argmax(),
-                  (counts > 16_000).sum(), (counts > 16_384).sum(), sep="\t", flush=True)
-
-
 def weight_files(cfg, resolve):
     with tempfile.TemporaryDirectory() as temp:
         folder = Path(temp)
@@ -131,16 +121,49 @@ def weight_files(cfg, resolve):
                 yield packet["design"]["gpus"], st, scene, tab
 
 
-def tables(cfg, resolve):
-    print("gpus\tworkload\tseed\tkind\trows\tmax_neighbors\tneighbors_over_128\tmax_lanes\tlanes_over_128")
+def tables(cfg, resolve, *, weights=None, members=None):
+    """Share each checked weight file between the per-row and per-switch summaries."""
+    if weights is None and members is None:
+        weights = sys.stdout
+    if weights is not None:
+        print("gpus\tworkload\tseed\tkind\trows\tmax_neighbors\tneighbors_over_128\tmax_lanes\tlanes_over_128",
+              file=weights)
+    if members is not None:
+        print("gpus\tworkload\tseed\tmetric\tswitches\tmin\tmean\tmax\targmax\tgt_16000\tgt_16384", file=members)
     for size, st, scene, tab in weight_files(cfg, resolve):
         case = st["case"]
-        for kind, neighbors, lanes in written_rows(scene.topo, scene.route, tab):
-            if neighbors.size != st["rows"][kind]:
-                raise ValueError("wrong number of overrides")
-            print(size, case["workload"], case["seed"], kind, len(neighbors),
-                  neighbors.max(initial=0), (neighbors > LIMIT).sum(), lanes.max(initial=0),
-                  (lanes > LIMIT).sum(), sep="\t", flush=True)
+        key = size, case["workload"], case["seed"]
+        if weights is not None:
+            for kind, neighbors, lanes in written_rows(scene.topo, scene.route, tab):
+                if neighbors.size != st["rows"][kind]:
+                    raise ValueError("wrong number of overrides")
+                print(*key, kind, len(neighbors), neighbors.max(initial=0), (neighbors > LIMIT).sum(),
+                      lanes.max(initial=0), (lanes > LIMIT).sum(), sep="\t", file=weights, flush=True)
+        else:
+            wp.validate(tab, scene.topo, scene.route)
+        if members is not None:
+            data = local_counts(scene.topo, tab)
+            if int(data["groups"].sum()) != sum(st["rows"].values()):
+                raise ValueError("wrong local row total")
+            for name, counts in data.items():
+                print(*key, name, len(counts), counts.min(), f"{counts.mean():.6f}", counts.max(), counts.argmax(),
+                      (counts > 16_000).sum(), (counts > 16_384).sum(), sep="\t", file=members, flush=True)
+
+
+def check(cfg, notes, *, weights=False, resolve=False):
+    def compare(name, data):
+        path = notes / f"u22-{name}.tsv"
+        if path.read_text() != data.getvalue():
+            raise ValueError(f"changed {path.name}")
+
+    wiring_out = io.StringIO()
+    plants(cfg, wiring_out)
+    compare("ports", wiring_out)
+    if weights or resolve:
+        widths, counts = io.StringIO(), io.StringIO()
+        tables(cfg, resolve, weights=widths, members=counts)
+        compare("weights", widths)
+        compare("members", counts)
 
 
 if __name__ == "__main__":
@@ -149,11 +172,14 @@ if __name__ == "__main__":
     how.add_argument("--weights", action="store_true", help="inspect U21 overrides from local weight files")
     how.add_argument("--resolve", action="store_true", help="regenerate and inspect U21 overrides")
     parser.add_argument("--members", action="store_true", help="count U21 group entries per switch")
+    parser.add_argument("--check", action="store_true", help="check wiring and, if selected, both weight summaries")
     args = parser.parse_args()
     if args.members and not (args.weights or args.resolve):
         parser.error("--members requires --weights or --resolve")
     config = yaml.safe_load((bi.ROOT / "experiments/p3u22-first-hop.yaml").read_bytes())
-    if args.weights or args.resolve:
-        (members if args.members else tables)(config, args.resolve)
+    if args.check:
+        check(config, bi.ROOT / "phase3/notes", weights=args.weights, resolve=args.resolve)
+    elif args.weights or args.resolve:
+        tables(config, args.resolve, members=sys.stdout if args.members else None)
     else:
         plants(config)

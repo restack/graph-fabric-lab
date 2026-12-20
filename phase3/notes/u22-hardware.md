@@ -103,13 +103,14 @@ Arista의 [400G 광모듈 설명 p.18](https://www.arista.com/assets/data/pdf/Da
 
 ## 5. 재현
 
+아래 첫 명령은 18개 배선과 [포트 수](u22-ports.tsv)를 검사한다. 두 번째 명령은 U21에서 H의 LP 18개를 다시 풀어 [양의 가중치를 준 이웃과 레인](u22-weights.tsv), [스위치별 항목 수](u22-members.tsv)를 한 번에 검산한다. 원래 가중치 파일의 SHA-256과 일치해야 집계하며 결과는 저장된 세 표와 비교한다. 로컬에 U21 체크포인트가 있으면 두 번째 명령의 `--resolve`를 `--weights`로 바꿔 LP를 생략할 수 있다. [측정]
+
 ```sh
-uv run --frozen python scripts/p3u22_ports.py
-uv run --frozen python scripts/p3u22_ports.py --weights
-uv run --frozen python scripts/p3u22_ports.py --weights --members
+uv run --frozen python scripts/p3u22_ports.py --check
+uv run --frozen python scripts/p3u22_ports.py --resolve --check
 uv run --frozen python scripts/p3u22_members.py --check --summary
 ```
 
-첫 명령은 저장소에 포함된 H와 대조 실험 기록으로 배선을 복원한다. 두 번째와 세 번째는 로컬 U21 체크포인트가 필요하다. 공개 기록에서 같은 표를 다시 만들려면 각 명령에 `--weights` 대신 `--resolve`를 사용한다. 이 경우 U21 LP 18개를 다시 풀고 가중치 파일이 원래 해시와 일치할 때만 집계한다. 이 연구에서는 기존 파일을 사용했다. [측정]
+표 자체를 출력하려면 첫 두 명령에서 `--check`를 뺀다. 두 번째 명령에 `--members`를 추가하면 스위치별 집계표를 출력한다. [추론]
 
-마지막 명령은 §4.2의 42개 표를 다시 만들고 [레인 선택 검산](u22d-entropy.tsv)과 후속 표의 각 파일 해시를 대조한다. U21 재배정 대조 6개는 체크포인트가 없으면 해당 LP를 다시 푼다. [추론]
+마지막 명령은 §4.2의 [42개 패킷 표](u22-packet-members.tsv)를 다시 만들고 [레인 선택 검산](u22d-entropy.tsv)과 후속 표의 각 파일 해시를 대조한다. U21 재배정 대조 6개는 체크포인트가 없으면 해당 LP를 다시 푼다. [추론]
