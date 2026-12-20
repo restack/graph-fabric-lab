@@ -4,6 +4,7 @@ from types import SimpleNamespace
 
 import numpy as np
 import pytest
+import yaml
 
 from rnglab import htsim_export as hx
 from rnglab import topology
@@ -95,3 +96,18 @@ def test_no_silently_truncated_hops(replay):
     scene.inputs["max_switch_hops"] = 2
     with pytest.raises(ValueError, match="overlong"):
         list(replay.assignments(scene, table, 1, 100))
+
+
+def test_profiles_include_each_control_once(replay):
+    seen = set()
+    for name, n in ((replay.NAME, 27), (replay.SPARSE, 12)):
+        cfg = yaml.safe_load((replay.bi.ROOT / "experiments" / (name + ".yaml")).read_bytes())
+        keys = [(t.size, t.seed, t.variant) for t in replay.cases(cfg)]
+        assert len(keys) == len(set(keys)) == n
+        assert seen.isdisjoint(keys)
+        seen.update(keys)
+    for g in (20480, 81920):
+        for seed in (1, 2, 3):
+            labels = {v for size, s, v in seen if size == g and s == seed}
+            base = {"repeat", "first_only", "slots_full", "slots_narrow", "sparse_max", "sparse_scale"}
+            assert labels == (base | {"neighbors"} if g == 81920 else base)

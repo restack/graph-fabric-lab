@@ -1,8 +1,9 @@
-"""Post hoc U22d diagnostic: lane assignments of the UEC prefix and first cycle.
+"""Post hoc U22d and U22f diagnostic: lane assignments of the UEC prefix and first cycle.
 
 This is a fixed volume replay without time, reverse traffic or feedback.
 To test the lane choices against htsim_breakout, use --probe. The probe
 retains nine 16 MB transfers and shrinks the rest to one packet each.
+Use --sparse to profile only the 12 new sparse tables. The shared U21 controls are in U22d.
 If a U21 control table is missing locally, this re-solves its LP and checks its digest.
 """
 import argparse
@@ -27,7 +28,7 @@ from rnglab.experiments import breakout_static as bs
 from rnglab.experiments import slot_packets as sp
 
 NAME = "p3u22d-slot-packets"
-TABLE = bi.ROOT / "phase3/notes/u22d-entropy.tsv"
+SPARSE = "p3u22f-sparse-packets"
 
 
 def initial_entropy(hosts, flows, seed):
@@ -186,6 +187,8 @@ def profile(trial, directory, run_probe):
 
 def cases(cfg):
     for trial in sp.trials(cfg):
+        if cfg["experiment"] == SPARSE and trial.variant == "repeat":
+            continue
         if trial.variant == "first_only" and trial.seed != cfg["repeat_seed"]:
             yield replace(trial, variant="repeat", proof={}, digest=trial.reference["weight_sha256"])
         yield trial
@@ -196,8 +199,12 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--check", action="store_true", help="compare the complete table")
     group.add_argument("--probe", action="store_true", help="check a reduced matrix against htsim_breakout")
+    parser.add_argument("--sparse", action="store_true", help="profile U22f instead of U22d")
     args = parser.parse_args()
-    cfg = yaml.safe_load((bi.ROOT / "experiments" / (NAME + ".yaml")).read_text())
+    name = SPARSE if args.sparse else NAME
+    table = bi.ROOT / "phase3/notes" / ("u22f-entropy.tsv" if args.sparse else "u22d-entropy.tsv")
+    expected = 12 if args.sparse else 27
+    cfg = yaml.safe_load((bi.ROOT / "experiments" / (name + ".yaml")).read_text())
     if args.probe and bi.sha(bp.BINARY) != cfg["binary_sha256"]:
         raise ValueError("different binary")
     records = []
@@ -206,7 +213,7 @@ def main():
             row = profile(trial, Path(name), args.probe)
         records.append(row)
         print(*row.values(), flush=True)
-    if len({(r["gpus"], r["seed"], r["variant"]) for r in records}) != len(records) or len(records) != 27:
+    if len({(r["gpus"], r["seed"], r["variant"]) for r in records}) != len(records) or len(records) != expected:
         raise ValueError("incomplete replay grid")
     if args.probe:
         for field in ("flows", "crossings"):
@@ -218,10 +225,10 @@ def main():
     writer.writeheader()
     writer.writerows(records)
     if args.check:
-        if TABLE.read_text() != output.getvalue():
+        if table.read_text() != output.getvalue():
             raise ValueError("changed lane replay")
     else:
-        TABLE.write_text(output.getvalue())
+        table.write_text(output.getvalue())
 
 
 if __name__ == "__main__":
