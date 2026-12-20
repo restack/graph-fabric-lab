@@ -45,3 +45,11 @@ def test_check_fails_when_a_page_drifts(tmp_path, monkeypatch, capsys, damage):
 
     assert docs.main(["--check"]) == 1
     assert "u3-min-cut.md" in capsys.readouterr().err
+
+
+def test_equal_slot_study_is_indexed_as_a_phase_three_unit():
+    name = "p3u22c-equal-slots"
+    config = yaml.safe_load((REPO / "experiments" / f"{name}.yaml").read_text())
+    assert docs.unit(name) == "Phase 3 P3-U22c"
+    assert docs.scale(config) == "ToR 147–291"
+    assert docs.topologies(config) == ["shufflebox"]

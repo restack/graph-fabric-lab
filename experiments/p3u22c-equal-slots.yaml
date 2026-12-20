@@ -1,0 +1,12 @@
+experiment: p3u22c-equal-slots
+kind: equal_slots
+seeds: [1, 2, 3, 25, 26, 27, 28, 29, 30]
+source:
+  experiment: p3u22-first-hop
+  run: 20261220T021831Z-f6d730f
+  sha256: 50e4f2e5cf923091b34199de4c1cab847e37cc5274def4b1321856800f14fe84
+cases:
+  - {gpus: 20480, tors: 147, samples: 69, slots: 64}
+  - {gpus: 81920, tors: 291, samples: 66, slots: 128}
+repair_seed: 1
+repair_limit: 50000

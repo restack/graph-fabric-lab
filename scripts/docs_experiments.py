@@ -51,6 +51,7 @@ KIND_TOPOLOGIES = {
     "crossover_audit": ["random_regular", "rail_fat_tree"],
     "first_hop": ["shufflebox"],
     "neighbor_cap": ["shufflebox"],
+    "equal_slots": ["shufflebox"],
     "physical_screen": ["shufflebox"],
     "physical_crossover": ["shufflebox", "rail_fat_tree"],
     "fixed_confirmation": ["shufflebox", "rail_fat_tree"],
@@ -122,7 +123,7 @@ def scale(config: dict) -> str:
 
 
 def unit(name: str) -> str:
-    m = re.match(r"(?:p(\d+))?u(\d+b?)-", name)
+    m = re.match(r"(?:p(\d+))?u(\d+[a-z]?)-", name)
     if not m:
         return "-"
     phase, u = m.groups()
