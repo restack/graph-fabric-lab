@@ -1,6 +1,7 @@
 """Isolate the 32-bit remainder operation on the 36 new U22 packet tables.
 
-Give each lookup or each switch a uniform independent 32-bit word. Unlike UEC or
+A switch reuses its word on a revisit, as GraphSwitch does. For comparison,
+also give each lookup a fresh word. Both use uniform words. Unlike UEC or
 p3u22d_entropy.py this counterfactual has no flow IDs or finite entropy cycle.
 Run uv run --frozen python scripts/p3u22_modulo.py [--check].
 """
@@ -142,6 +143,7 @@ def replay(net, outgoing, toward, heads, table, words=WORDS):
 
 def measure(trial, directory, ref):
     scene, st = sp.prepare(trial, directory)
+    require(scene.route.first_hop == "all_neighbors", "expected a Spraypoint first hop")
     require(
         st["weight_sha256"] == ref["weight_sha256"],
         "weight file differs from packet run",

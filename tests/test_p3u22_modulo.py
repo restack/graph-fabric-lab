@@ -88,6 +88,13 @@ def test_reject_unsupported_revisit_rules():
         mod.replay(net, *graph, {})
 
 
+def test_reject_a_route_without_host_spray(monkeypatch, tmp_path):
+    scene = SimpleNamespace(route=SimpleNamespace(first_hop="shortest"))
+    monkeypatch.setattr(mod.sp, "prepare", lambda *_: (scene, {}))
+    with pytest.raises(ValueError, match="Spraypoint"):
+        mod.measure(None, tmp_path, {})
+
+
 def test_archived_peaks_and_exact_decisions():
     with mod.OUT.open() as stream:
         records = list(csv.DictReader(stream, delimiter="\t"))
@@ -128,15 +135,24 @@ def test_reported_three_seed_means_and_extrema():
             groups.setdefault(key, []).append(row)
     assert len(groups) == 12
     summary = (mod.NOTES / "u22-modulo.md").read_text().splitlines()
-    for (unit, _, size), rows in groups.items():
+    excess = []
+    for (unit, variant, size), rows in groups.items():
+        label = {
+            "first_only": "첫 홉만",
+            "slots_full": "최대 72슬롯" if size == 20480 else "최대 144슬롯",
+            "slots_narrow": "처음 64개 경로" if size == 20480 else "처음 128개 경로",
+            "neighbors": "이웃 최대 128개",
+            "sparse_scale": "고정 배율",
+            "sparse_max": "두 제약" if unit == "u22g" else "행별 최댓값",
+        }[variant]
         assert sorted(r["seed"] for r in rows) == ["1", "2", "3"]
         original = sum(Fraction(r["file_r"]) for r in rows) / 3
-        peaks = [Fraction(r["word_peak"]) for r in rows]
+        peaks = [Fraction(r["switch_peak"]) for r in rows]
+        if variant == "slots_full":
+            excess.extend(float(x - 1) * 10**6 for x in peaks)
         end = (
             f"| {float(original):.9f} | {float(sum(peaks) / 3):.9f} "
             f"[{float(min(peaks)):.9f}, {float(max(peaks)):.9f}] |"
         )
-        prefix = f"| {size:,} | {unit.capitalize()} "
-        assert (
-            sum(line.startswith(prefix) and line.endswith(end) for line in summary) == 1
-        )
+        assert summary.count(f"| {size:,} | {unit.capitalize()} {label} {end}") == 1
+    assert f"{min(excess):.3f}~{max(excess):.3f} ppm" in summary[2]
