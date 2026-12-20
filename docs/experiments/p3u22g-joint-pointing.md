@@ -45,6 +45,15 @@ uv run rnglab run experiments/p3u22g-joint-pointing.yaml
 
 ## 최근 실행
 
-`results/`에 git이 무시하지 않는 실행 기록이 없다.
+| 항목 | 값 |
+| --- | --- |
+| 실행 | `20261220T044355Z-ee368ed` |
+| commit | `ee368ed` |
+| 시작 (UTC) | 2026-12-20T04:43:55+00:00 |
+| 걸린 시간 | 7분 23초 (442.98 s) |
+| seed | `[1, 2, 3]` |
+| 환경 | python 3.13.9, numpy 2.5.5, scipy 1.18.1, networkx 3.7. 기계 정보는 기록하지 않는다 |
+| 실행 config | 현재 yaml과 같다 |
+| 결과 | [`results/p3u22g-joint-pointing/20261220T044355Z-ee368ed/result.json`](../../results/p3u22g-joint-pointing/20261220T044355Z-ee368ed/result.json), [`run.log`](../../results/p3u22g-joint-pointing/20261220T044355Z-ee368ed/run.log) |
 
 <!-- generated:end -->
