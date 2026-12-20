@@ -12,6 +12,7 @@ from rnglab.experiments import slot_packets as sp
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+import p3u22f_verify as proof
 from gate_units import p3u22f as gate
 
 CFG = yaml.safe_load((ROOT / "experiments" / (gate.NAME + ".yaml")).read_bytes())
@@ -60,3 +61,23 @@ def test_missing_evidence():
     gate.check(lambda *r: rows.append(r), lambda _: None, notes)
     assert len(rows) == 1 and rows[0][:3] == ("P3-U22f", "sparse packet comparisons", False)
     assert not notes
+
+
+@pytest.mark.parametrize("maximum", [True, False])
+def test_direct_conversion(maximum):
+    lanes = {1: 2, 2: 1, 3: 1}
+    # Per-lane mass 1:1:1 can be left as default. Excluding one output needs a row.
+    assert proof.encode({1: 2, 2: 1, 3: 1}, lanes, maximum) == {}
+    assert proof.encode({1: 2, 2: 1, 3: 0}, lanes, maximum) == {1: 1, 2: 1}
+    assert proof.encode({1: 0, 2: 0, 3: 0}, lanes, maximum) == {}
+    expected = {1: 65535, 2: 32768} if maximum else {1: 26214, 2: 13107}
+    assert proof.encode({1: 4, 2: 1, 3: 0}, lanes, maximum) == expected
+
+
+@pytest.mark.parametrize("variant", ["sparse_scale", "sparse_max"])
+def test_independent_packet_input(tmp_path, trials, variant):
+    t = next(t for t in trials if (t.size, t.seed, t.variant) == (20480, 1, variant))
+    row = proof.verify(t, tmp_path)
+    assert row[:7] == [20480, 1, variant, 3251, 3329, 1741, 1741]
+    assert row[-2] == (variant == "sparse_max")
+    assert (Fraction(row[-4]) <= 1) == bool(row[-2])
