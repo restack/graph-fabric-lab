@@ -1,3 +1,4 @@
+\clearpage
 \section{Wiring and breakout experiments}\label{app:wiring}
 
 \subsection{From a port budget to a flow certificate}
@@ -40,3 +41,42 @@ GPUs & ToRs per rail & Wiring seeds & Flows at or below capacity & Certified max
 At 300 ToRs the five tests passed on 18 wirings (\texttt{413d5fe}). Reassignment broke five at the $1.0001$ tolerance and a sixth at exact line rate. For that sixth input, a price certificate and a refined flow bracketed the Spraypoint optimum in $[1.00007828,1.00009788]$, rounded outward (\texttt{2ecf308}, \texttt{9bcb87f}).
 
 Finally, pooling six tests per wiring over seeds 1--24, 160 ToRs passed 144/144 (21.18\% fewer switches than the wired Clos). At 301 ToRs, 141/144 passed, including all 36 tests on reserved seeds 19--24 (\texttt{38b4034}). The three counterexamples were reassignments on seeds 2, 3 and 11. On seed 3, $r\ge 30{,}720/30{,}703$ under any routing. The other two certificates apply only to Spraypoint. The 25.12\% saving at 301 therefore describes a design with known overloads. We chose sizes adaptively and claim no minimum.
+
+\subsection{Packet measurements and validity checks}\label{app:breakout}
+
+\paragraph{Comparisons (\textup{\texttt{47e1e68}})} We paired the same seed on the two fabrics before taking the arithmetic mean. The controls were even-spray Clos for even and oracle RNG, and REPS Clos for REPS RNG. We used seeds 1--3, the same eight-member MoE groups and ring order as in \S\ref{sec:planes}, and one connection per communicating NIC pair. In the stress test we paired the $j$th NIC at each source ToR with the $j$th at its assigned peer and gave the same pairs to the Clos. We excluded the pilot, which used seed 1 at the smaller size with $1/32$ of the bytes.
+
+\begin{table}[!ht]
+\centering
+\caption{Job payload per NIC in Gb/s, averaged over three seeds. We divide total payload by the number of NICs and the last sender's completion time in each run. MoE includes 14~MB per NIC in each of two phases. Dashes mark untested combinations. All NICs run at 400~Gb/s.}
+\label{tab:breakoutpayload}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rlrrrrrrrrr@{}}
+\toprule
+ & & \multicolumn{4}{c}{Breakout RNG} & \multicolumn{2}{c}{Wired Clos} & \multicolumn{3}{c}{Regular RNG} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-8}\cmidrule(l){9-11}
+GPUs & Job & Even & REPS & Oracle & Fixed & Even & REPS & Even & REPS & Oracle \\
+\midrule
+20,480 & Ring   & 201.5 & 209.0 & 356.2 & ---  & 353.7 & 341.4 & 205.1 & 246.9 & 375.4 \\
+       & MoE    & 233.9 & 277.1 & 378.8 & ---  & 360.2 & 363.4 & 267.5 & 285.7 & 380.5 \\
+       & Stress & 161.0 & 176.7 & 305.0 & 21.7 & 358.0 & ---   & ---   & ---   & --- \\
+\addlinespace
+81,920 & Ring   & 203.1 & 212.9 & 356.1 & ---  & 353.1 & 343.2 & 196.4 & 212.9 & 373.6 \\
+       & MoE    & 244.9 & 276.8 & 378.4 & ---  & 359.7 & 362.1 & 268.0 & 270.2 & 380.4 \\
+       & Stress & 164.9 & 183.6 & 305.6 & 19.5 & 356.0 & ---   & ---   & ---   & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Stress diagnostic} The mean time ratios to the even-spray Clos were 17.09 and 18.22 with a fixed path, 2.22 and 2.16 with even spray, and 2.03 and 1.94 with REPS, in order of increasing size. The oracle ranges were $[1.1505,1.1977]$ and $[1.1535,1.1771]$. These ratios use paired times directly. A ratio of the mean payload rates in Table~\ref{tab:breakoutpayload} need not give the same value.
+
+\paragraph{Mixed rates} We configured NSCC at the NIC rate, serialized packets at each link's rate and sized each output queue at one bandwidth-delay product. The initial round-trip time uses the longest fabric path. With three fabric hops on breakout, it was 11.1648~$\mu$s, giving queues of 35 packets per lane and 137 toward each NIC. With four hops on the Clos it was 12.4992~$\mu$s, giving 153 packets at every output. The regular RNG used 128 or 153 packets depending on path length. The congestion target depends on this initial delay. A flow can lower its maximum window after seeing a shorter round trip.
+
+\paragraph{Trimming and retransmission} With even spray on breakout MoE, 7.33\% and 7.59\% of NIC packet transmissions, including retries, reached the destination switch as headers without payload. REPS reduced these fractions to 5.76\% and 5.95\%. We saw none in the twelve breakout oracle collective runs. These counts exclude trims on the final NIC downlink. A retransmission can use another entropy, so the distribution of attempted paths can differ from the distribution of delivered bytes.
+
+\paragraph{Checks} Eleven uniform-rate pilot jobs matched the original simulator. We checked the other ten pilot jobs with two trace readers on the mixed-rate simulator. All 48 full-run LPs returned optimal status. The 126 packet simulations covered 4.8 million connections with no unfinished or untraced connection or forbidden hop. We also verified per-NIC serialization and that each expert waited for its seven incoming dispatches before completing the corresponding replies.
+
+\paragraph{Two extra sequence numbers} At 81,920 GPUs one receiver counter exceeded the planned count by one MTU in each of two even-spray MoE runs (breakout seed 1 and regular RNG seed 3). We added a validity check after observing the first discrepancy and before replaying it (\texttt{6ea30a9}). Each replay had to reproduce the entire trace after normalizing only simulator wall time. For each of 143,360 connections per run we required the sender's sequence count to match the receiver's cumulative acknowledgment and the data count to match the requested payload.
+
+Both replays matched. Each excess came from one request-to-send control packet after a timeout. The sender accounts for this sequence number when testing completion. Neither affected connection set the job time or opened an expert barrier. Indirect effects through queues remain possible, and these counters cannot identify every timeout. We kept the original completion times, pairings and decision rule.

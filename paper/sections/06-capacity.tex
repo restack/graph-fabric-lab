@@ -185,3 +185,23 @@ At 12 GPU racks both constructions passed all 15 background samples (Table~\ref{
 All 45 cases met the $1+10^{-4}$ limit. Without reservations $r^*$ ranged from 0.756 to 0.771, and with inside centers from 0.903 to 0.926 (rounded). With outside centers the cut gave $r^*\geq 1$ and the paths gave $r^*<1+2\times10^{-10}$. Thus the 25 overloads in the two reserved layouts arose from the Spraypoint path restriction on these samples.
 
 A separate post-hoc construction established $r^*=1$ exactly in all 15 outside cases. Each center sent and received one unit on each of its eight remaining links. We routed the residual demands on the graph without the centers and verified peak load below 0.917 there. This meets the cut bound but leaves no spare capacity at the centers. Only the GPU group has an all-demand guarantee. The background routes depend on the permutation.
+
+\subsection{Spraypoint on four-lane ports}\label{sec:breakout}
+
+Can one 400~Gb/s NIC use several 100~Gb/s lanes, and does doing so preserve job completion time? We simulated one rail of each breakout design in \S\ref{sec:wiring}. We reran both controls, the regular RNG and the wired Clos, with 400~Gb/s links. All three fabrics used 400~Gb/s NICs and the same sender--receiver matrices as in \S\ref{sec:planes}. Each active lane has its own hash choice and output queue. Even spray samples lanes uniformly. The oracle divides each neighbor's LP share among its parallel lanes before rounding. REPS reuses entropies on the uniform tables.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig7-breakout.pdf}
+\caption{One rail at 400~Gb/s per NIC. The legend lists the breakout RNG policy first and its Clos control second. Points give means of three paired time ratios and bars span the seeds. Means at or below 1.15 (shaded) meet the target for that workload.}
+\Description{Both scales show the same order. Only oracle weights on the breakout RNG meet the time target. With REPS on both fabrics the ratios range from 1.31 to 1.63 and with even spray from 1.47 to 1.76.}
+\label{fig:breakout}
+\end{figure}
+
+\paragraph{Two collectives} We again required the mean paired ratio to be at most 1.15 on both the ring and MoE. Even spray on both fabrics missed on all four size--workload combinations. REPS on both reduced the ratios but still missed all four (Figure~\ref{fig:breakout}). Only the oracle met the criterion. Across sizes it delivered 356~Gb/s of payload per NIC on the ring and 378--379~Gb/s on MoE, against 353--354 and 360~Gb/s on the even-spray Clos (Table~\ref{tab:breakoutpayload}). The oracle also met the target against Clos REPS. Only the RNG received job-specific weights in these comparisons.
+
+Holding the oracle policy fixed across the two RNGs, breakout took 5.38\% longer on the smaller ring and 4.90\% longer on the larger one. The corresponding MoE penalties were 0.45\% and 0.53\%. The regular graph thus slightly overstated packet performance, especially on the ring.
+
+\paragraph{One connection versus the whole job} We also replayed the six stress permutations chosen by reassignment on wiring seeds 1--3, sending 16~MB in one connection per NIC. All six had feasible fluid flows. With a fixed path, the fastest of 38,400 inter-rack connections reached 97.87~Gb/s. With even spray, REPS or the oracle, every connection exceeded 100~Gb/s in each mode. Yet even the oracle took 1.174 and 1.165 times as long as the even-spray Clos on average at the two sizes. All six ratios exceeded 1.15. These permutations were a separate diagnostic, excluded from the collective criterion.
+
+\paragraph{Which weights mattered?} We replayed the installed integer tables as fluid splits after the packet runs. In the twelve collective inputs, the oracle changed only first-hop weights. All inter-rack demand took one or two hops, whereas even splitting sent about 28\% over three. For the stress permutations, 30--32\% still took three hops on average. Keeping the first hop fixed and restoring even splitting downstream raised peak load from 0.969--0.977 to 2.729--3.515. We did not reoptimize the first hop in this test.
