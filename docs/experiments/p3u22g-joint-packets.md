@@ -1,0 +1,48 @@
+# p3u22g-joint-packets
+
+- 논문 대상: §5.4와 §6.7의 GPU 81,920개 [ShuffleBox](../topologies/rng-shufflebox.md) 재배정 순열 세 건이다.
+- [첫 홉 이웃 128개와 중간 행 변경을 함께 제한한 구성](p3u22g-joint-pointing.md)을 [Spraypoint](../routing/spraypoint.md) 패킷으로 검증한다.
+- 각 구성의 행별 최댓값 방식만 측정한다. 시드 1에서 U21 전체 LP 대조를 반복한다. 고정 배율 방식은 [유체 계산](../../phase3/notes/u22g.md)까지 확인한다.
+
+<!-- generated:start -->
+
+## 설정
+
+`experiments/p3u22g-joint-packets.yaml`을 그대로 옮긴 표다. 설정 파일의 주석은 옮기지 않는다.
+
+| 키 | 값 |
+| --- | --- |
+| `experiment` | `p3u22g-joint-packets` |
+| `kind` | `slot_packets` |
+| `seeds` | `[1, 2, 3]` |
+| `cases` | 아래 `cases` 표, 1행 |
+| `repeat_seed` | `1` |
+| `workers` | `2` |
+| `overhead_limit` | `1.05` |
+| `binary_sha256` | `6fc11564451073021294bd382496b156c26cc5b7c6ac4ffd6f1e67c48d97dd12` |
+| `sources.first_only.experiment` | `p3u22-first-hop` |
+| `sources.first_only.run` | `20261220T021831Z-f6d730f` |
+| `sources.first_only.sha256` | `50e4f2e5cf923091b34199de4c1cab847e37cc5274def4b1321856800f14fe84` |
+| `sources.sparse.experiment` | `p3u22g-joint-pointing` |
+| `sources.sparse.run` | `20261220T044355Z-ee368ed` |
+| `sources.sparse.sha256` | `ca6db8898b610ad23075aaab51a973fd631eb911284d02db5eb2b214a2bd3e76` |
+
+`cases`:
+
+| # | `gpus` | `tors` | `variants` |
+| --- | --- | --- | --- |
+| 0 | `81920` | `291` | `[sparse_max]` |
+
+## 다시 돌리기
+
+```bash
+uv run rnglab run experiments/p3u22g-joint-packets.yaml
+```
+
+이 실험의 `result.json`을 읽는 게이트: [`scripts/gate_units/p3u22g_packets.py`](../../scripts/gate_units/p3u22g_packets.py).
+
+## 최근 실행
+
+`results/`에 git이 무시하지 않는 실행 기록이 없다.
+
+<!-- generated:end -->

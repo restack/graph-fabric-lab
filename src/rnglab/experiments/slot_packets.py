@@ -1,4 +1,4 @@
-"""P3-U22d and U22f. Replay the six U21 stress cases with constrained first-hop tables."""
+"""P3-U22d, U22f and U22g. Replay U21 stress cases with constrained first-hop tables."""
 
 import csv
 import multiprocessing
@@ -8,6 +8,8 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from dataclasses import dataclass
 from pathlib import Path
 
+import numpy as np
+
 from rnglab import htsim_export as hx
 from rnglab import slot_tables as files
 from rnglab import sparse_tables
@@ -16,6 +18,7 @@ from rnglab.experiments import breakout_packets as bp
 from rnglab.experiments import breakout_static as bs
 from rnglab.experiments import physical_archive as archive
 from rnglab.experiments import reassigned_load as source
+from rnglab.experiments import sparse_pointing as study
 
 
 @dataclass
@@ -29,6 +32,7 @@ class Trial:
     proof: dict
     digest: str | None
     scale: int
+    first_hops: np.ndarray | None = None
 
     @property
     def seed(self):
@@ -47,8 +51,18 @@ def trials(cfg):
             digests = {int(row["seed"]): row["weight_sha256"] for row in csv.DictReader(stream, delimiter="\t")}
     if "sparse" in studies and studies["sparse"]["config"]["source"] != cfg["sources"]["first_only"]:
         raise ValueError("different U22e input")
+    refs = plan["packet_sources"]
+    allowed = {}
+    if "sparse" in studies and "neighbor_source" in studies["sparse"]["config"]:
+        # Select the packet scale from the pinned study. Rebuild the allowed
+        # outputs from the H witness and check its U22b control on the way.
+        joint = studies["sparse"]["config"]
+        refs = [ref for case, ref in zip(plan["cases"], refs, strict=True) if case["gpus"] in joint["gpus"]]
+        for item in study.sample(joint):
+            cols, info = study.prepare(item, joint)
+            allowed[info["fabric_sha256"], info["traffic_sha"]] = (info["first_hops_sha256"], cols.allowed)
     out = []
-    for spec, ref in zip(cfg["cases"], plan["packet_sources"], strict=True):
+    for spec, ref in zip(cfg["cases"], refs, strict=True):
         packet = source._read(ref)
         settings, result = packet["config"], packet["result"]
         design, size = settings["design"], spec["gpus"]
@@ -71,6 +85,7 @@ def trials(cfg):
             labels = (["repeat"] if seed == cfg["repeat_seed"] else []) + spec["variants"]
             for variant in labels:
                 row = {}
+                mask = None
                 scale = plan["flow_scale"]
                 digest = st["weight_sha256"] if variant == "repeat" else None
                 if variant != "repeat":
@@ -80,6 +95,10 @@ def trials(cfg):
                         scale = origin["config"]["flow_scale"]
                     row, = (r for r in origin["result"]["records"] if r["fabric_sha256"] == inputs["plant_sha256"]
                             and r["traffic_sha"] == inputs["h_traffic_sha"])
+                    if allowed:
+                        expected, mask = allowed[row["fabric_sha256"], row["traffic_sha"]]
+                        if row["first_hops_sha256"] != expected:
+                            raise ValueError("wrong neighbor mask")
                     if row["seed"] != seed:
                         raise ValueError("wrong wiring seed")
                     if variant.startswith("slots_") and (row["width"], row["demand"], row["verdict"]) != (
@@ -87,7 +106,7 @@ def trials(cfg):
                         raise ValueError("different slot limits")
                     if variant == "neighbors":
                         digest = digests[seed]
-                out.append(Trial(size, variant, settings, st, oracle, clos, row, digest, scale))
+                out.append(Trial(size, variant, settings, st, oracle, clos, row, digest, scale, mask))
     return out
 
 
@@ -111,7 +130,8 @@ def prepare(trial, directory, *, cache=None):
             if not archive.matches(actual, weights):
                 raise ValueError("different U21 repeat weights")
     elif trial.variant in ("sparse_scale", "sparse_max"):
-        weights = sparse_tables.write(path, scene, trial.variant, trial.proof, trial.scale)
+        weights = sparse_tables.write(path, scene, trial.variant, trial.proof, trial.scale,
+                                      first_hops=trial.first_hops)
     else:
         weights = files.write(path, scene, trial.variant, trial.proof, flow_scale=trial.scale,
                               weight_scale=cfg["modes"]["oracle"]["weight_scale"])

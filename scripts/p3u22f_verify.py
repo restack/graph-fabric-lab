@@ -1,7 +1,7 @@
-"""Reconstruct both sparse weight tables with rational arithmetic from U22e.
+"""Reconstruct both sparse weight tables with rational arithmetic from U22e or U22g.
 
-Run uv run --frozen python scripts/p3u22f_verify.py [--check].
-Uses the six archived flows and the ordinary exporter. No simulator or LP.
+Run uv run --frozen python scripts/p3u22f_verify.py [--joint] [--check].
+Uses the archived flows and the ordinary exporter. No simulator or LP.
 """
 
 import argparse
@@ -9,6 +9,7 @@ import csv
 import io
 import tempfile
 from collections import Counter
+from dataclasses import replace
 from fractions import Fraction
 from pathlib import Path
 
@@ -108,23 +109,38 @@ def verify(trial, directory):
     require(raw == table, "exported integers differ from exact rounding")
     peak, active, width, wide = traverse(net, table)
     require(peak == Fraction(st["peak"]) and active == st["active_point"], "sparse replay")
+    stats = []
+    if trial.first_hops is not None:
+        allowed = {a for a, ok in zip(net.arcs, trial.first_hops, strict=True) if ok}
+        require(wide == 0 and width <= 128, "neighbor count")
+        lanes = []
+        for s, t in net.destination.items():
+            used = table.get(("spray", t, s), net.neighbors[s])
+            require(all((s, u) in allowed for u in used), "wrong neighbors after rounding")
+            lanes.append(sum(net.lanes[s, u] for u in used))
+        stats = [parent["cap_changed"][0], min(lanes), max(lanes)]
     return [trial.size, trial.seed, trial.variant, parent["h_changed"][0], trial.reference["rows"]["point"],
             st["point"], active, width, wide, st["max_weight"], st["max_sum"], str(peak),
-            f"{float(peak):.10f}", int(peak <= 1), st["weight_sha256"]]
+            f"{float(peak):.10f}", int(peak <= 1), st["weight_sha256"], *stats]
 
 
-def report():
-    cfg = yaml.safe_load((bi.ROOT / "experiments" / (NAME + ".yaml")).read_bytes())
+def report(joint=False):
+    name = "p3u22g-joint-packets" if joint else NAME
+    stats = ["U22b_changed", "min_lanes", "max_lanes"] if joint else []
+    cfg = yaml.safe_load((bi.ROOT / "experiments" / (name + ".yaml")).read_bytes())
     stream = io.StringIO()
     writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
     writer.writerow(["gpus", "seed", "variant", "H_changed", "U21_point", "written_point", "active_changed",
-                     "max_neighbors", "over_128", "max_weight", "max_active_sum", "peak", "r", "fits", "weight_sha256"])
+                     "max_neighbors", "over_128", "max_weight", "max_active_sum", "peak", "r", "fits", "weight_sha256", *stats])
     rows = []
     for trial in sp.trials(cfg):
         if trial.variant != "repeat":
-            with tempfile.TemporaryDirectory() as name:
-                rows.append(verify(trial, Path(name)))
-    require(len(rows) == 12 == len({tuple(row[:3]) for row in rows}), "missing weight tables")
+            with tempfile.TemporaryDirectory() as directory:
+                if joint:
+                    require(trial.variant == "sparse_max" and trial.first_hops is not None, "expected U22g")
+                    rows.append(verify(replace(trial, variant="sparse_scale"), Path(directory)))
+                rows.append(verify(trial, Path(directory)))
+    require(len(rows) == (6 if joint else 12) == len({tuple(row[:3]) for row in rows}), "missing weight tables")
     writer.writerows(rows)
     return stream.getvalue()
 
@@ -132,10 +148,12 @@ def report():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--joint", action="store_true", help="use both U22g weight conversions")
     args = parser.parse_args()
-    result = report()
+    result = report(args.joint)
+    table = TABLE.with_name("u22g-weights.tsv") if args.joint else TABLE
     if args.check:
-        require(TABLE.read_text() == result, "changed table")
+        require(table.read_text() == result, "changed table")
     else:
-        TABLE.write_text(result)
+        table.write_text(result)
     print(result, end="")
